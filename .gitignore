@@ -1,0 +1,24 @@
+# Large raw video and archive files
+3cb74da97968cffd.mp4
+ezgif-708a7b9584d415a1-jpg.zip
+
+# External cloned repositories & agent skill bundles
+agentic-awesome-skills/
+.agents/
+.gemini/
+
+# Temporary scratch and test files
+scratch/
+test_*.html
+*.pdf
+
+# Large video assets
+videos/laptop/intro-desktop.mp4
+videos/mobile/intro-mobile.mp4
+
+# System and editor files
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+*.pyc

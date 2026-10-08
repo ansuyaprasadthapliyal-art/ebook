@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en" data-app-theme="eyecare">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Liréa — Digital Sanctuary &amp; Interactive Book Library</title>
+  <meta name="description" content="Explore 310 full-length legal editions with bespoke book covers, interactive 2-page physics, and study highlights on Liréa.">
+  <meta property="og:site_name" content="Liréa Library">
+  <meta property="og:title" content="Liréa — Interactive Digital Book Sanctuary">
+  <meta property="og:description" content="Compelling bespoke book editions with real-time page-curl physics, multi-device sync, and study highlights.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta http-equiv="Permissions-Policy" content="autoplay=*, speaker-selection=*">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,600&family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json?v=3">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Liréa">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="icon-seal-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="icon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="icon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-seal-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-seal-512.png">
+  <link rel="apple-touch-icon" href="icon-seal-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-seal-192.png">
+  <link rel="stylesheet" href="style.css?v=v101_ambient">
+  <script>
+    if ('serviceWorker' in navigator && typeof caches !== 'undefined') {
+      caches.keys().then(function(keys) {
+        keys.forEach(function(k) {
+          if (k !== 'lirea-cache-v101') caches.delete(k);
+        });
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ========================================================
+       INTRO VIDEO (Responsive 16:9 Laptop/Tablet & 9:16 Mobile)
+       Starts immediately with sound at 0ms before book bundle loads
+       ======================================================== -->
+  <div id="intro-container" class="intro-container" title="Click or tap to enter sanctuary">
+    <video 
+      id="intro-video" 
+      class="intro-video" 
+      playsinline 
+      webkit-playsinline
+      autoplay 
+      allow="autoplay"
+      fetchpriority="high"
+      preload="metadata">
+      Your browser does not support HTML5 video.
+    </video>
+    <button type="button" id="skip-intro-btn" class="skip-intro-btn" aria-label="Enter Sanctuary">
+      <span>Enter Sanctuary</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+    </button>
+  </div>
+  <script>
+    (function () {
+      var v = document.getElementById('intro-video');
+      var container = document.getElementById('intro-container');
+      if (!v) return;
+
+      var w = window.innerWidth || 1024;
+      var h = window.innerHeight || 768;
+      var shortSide = Math.min(w, h);
+      var isMobile = (w < 680 || shortSide <= 540) && !(/iPad|Tablet/i.test(navigator.userAgent || ''));
+      var pool = isMobile
+        ? [
+            'videos/mobile/scene-1-sparks.mp4?v=2',
+            'videos/mobile/scene-2-petals.mp4?v=2',
+            'videos/mobile/scene-3-ink.mp4?v=2',
+            'videos/mobile/scene-4-clock.mp4?v=2',
+            'videos/mobile/scene-5-wax.mp4?v=2',
+            'videos/mobile/scene-6-curtains.mp4?v=2'
+          ]
+        : [
+            'videos/laptop/scene-1-lotus.mp4?v=2',
+            'videos/laptop/scene-2-gold-dust.mp4?v=2',
+            'videos/laptop/scene-3-silk.mp4?v=2',
+            'videos/laptop/scene-4-light.mp4?v=2',
+            'videos/laptop/scene-5-wax-reveal.mp4?v=2'
+          ];
+      var lastKey = isMobile ? 'ebook_mobile_last_video_v2' : 'ebook_widescreen_last_video_v2';
+      var lastVid = null;
+      try { lastVid = localStorage.getItem(lastKey); } catch (e) {}
+      var candidates = (pool.length > 1 && lastVid) ? pool.filter(function (x) { return x !== lastVid; }) : pool;
+      var chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      try { localStorage.setItem(lastKey, chosen); } catch (e) {}
+
+      window.__lireaIntroBootstrapped = chosen;
+      v.defaultMuted = false;
+      v.muted = false;
+      v.volume = 1.0;
+      v.src = chosen;
+
+      function triggerEnter() {
+        if (window.finishIntro) {
+          window.finishIntro(false);
+        } else {
+          if (container) container.classList.add('fade-out');
+          var main = document.getElementById('main-site');
+          if (main) main.classList.add('active');
+          setTimeout(function() {
+            if (container) container.style.display = 'none';
+            try { v.pause(); } catch (e) {}
+          }, 600);
+        }
+      }
+
+      var skipBtn = document.getElementById('skip-intro-btn');
+      if (skipBtn) {
+        skipBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          triggerEnter();
+        });
+      }
+
+      if (container) {
+        container.addEventListener('click', function() {
+          triggerEnter();
+        });
+      }
+
+      v.addEventListener('ended', triggerEnter);
+      v.addEventListener('error', function() { triggerEnter(); });
+
+      // Immediate 2.5s auto-transition watchdog so the screen never feels stuck
+      setTimeout(function() {
+        var c = document.getElementById('intro-container');
+        if (c && c.style.display !== 'none') {
+          triggerEnter();
+        }
+      }, 2500);
+
+      var p = v.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {
+          v.muted = true;
+          v.play().catch(function () {
+            triggerEnter();
+          });
+        });
+      }
+    })();
+  </script>
+
+  <!-- ========================================================
+       GOOGLE SIGN-IN SCREEN (Placed Right After Loading Screen)
+       Auto-Detects Active Gmail Accounts on Phone & Browser via Google OAuth
+       ======================================================== -->
+  <div id="google-auth-gate" class="google-auth-gate" aria-hidden="true" style="display:none !important;">
+    <div class="google-auth-card">
+      <button type="button" id="close-auth-gate-btn" class="auth-gate-close-btn" aria-label="Close" title="Explore library as guest">✕</button>
+      <div class="google-auth-brand">
+        <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="wax-logo-img">
+        <span class="google-auth-brand-title">Liréa</span>
+      </div>
+
+      <!-- STEP 1: GMAIL SIGN-IN -->
+      <div id="auth-step-gmail" class="auth-step-panel">
+        <div class="google-badge-row">
+          <svg class="google-g-icon" width="20" height="20" viewBox="0 0 48 48">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          <span>Verified Gmail Sign-In</span>
+        </div>
+
+        <h2 class="google-auth-heading">Welcome to Your Sanctuary</h2>
+        <p class="google-auth-sub">Sign in with your active Gmail account (<strong style="color:var(--text-primary)">@gmail.com</strong>) to access the library and keep your books &amp; reading progress synced.</p>
+
+        <!-- Previously Registered Gmail Accounts on This Device -->
+        <div id="saved-google-accounts-wrap" class="saved-accounts-wrap" hidden>
+          <div class="saved-accounts-label">Registered Accounts on This Device</div>
+          <div id="saved-google-accounts-list" class="saved-accounts-list"></div>
+          <div class="auth-divider"><span>or sign in with another Gmail account</span></div>
+        </div>
+
+        <!-- Status / Error Banner -->
+        <div id="google-auth-error" class="google-auth-error" hidden></div>
+
+        <!-- Official Google Identity Services Button -->
+        <div class="google-gsi-section">
+          <div id="google-gsi-btn-container" class="google-gsi-btn-container"></div>
+
+          <!-- Direct Google Account Chooser Popup Trigger -->
+          <button type="button" id="google-oauth-popup-btn" class="google-continue-btn">
+            <svg class="google-g-icon" width="20" height="20" viewBox="0 0 48 48">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            <span id="google-submit-btn-text">Choose Active Gmail Account</span>
+          </button>
+        </div>
+
+        <div class="auth-divider"><span>or enter your active Gmail address</span></div>
+
+        <!-- Direct Instant Gmail Sign-In Form (Validates Genuine @gmail.com) -->
+        <form id="direct-gmail-form" class="direct-gmail-form" onsubmit="return false;" style="width:100%; margin-top:0.6rem;">
+          <div class="auth-field" style="margin-bottom:0.75rem;">
+            <div class="direct-gmail-input-wrap" style="position:relative; width:100%;">
+              <input type="email" id="direct-gmail-input" class="auth-text-input" placeholder="e.g. yourname@gmail.com" required autocomplete="email" spellcheck="false" style="width:100%; padding-left:14px;">
+            </div>
+          </div>
+          <button type="button" id="direct-gmail-submit-btn" class="google-continue-btn primary-glow" style="width:100%;">
+            <span>Continue with Gmail &rarr;</span>
+          </button>
+        </form>
+
+        <div class="auth-requirement-note" style="margin-top:1rem; display:flex; flex-direction:column; gap:10px; align-items:center;">
+          <button type="button" id="auth-guest-explore-btn" class="google-continue-btn" style="width:100%; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.22); color:#f0f6fc; font-weight:600; padding:12px;">
+            ⚡ Instant 1-Click Access (Enter Sanctuary as Guest)
+          </button>
+          <span style="font-size:0.78rem; opacity:0.8;">* You can also browse all free books without signing in</span>
+        </div>
+      </div>
+
+      <!-- STEP 2: PROFILE SETUP (COMPULSORY NAME & MOBILE NUMBER, NO OTP) -->
+      <div id="auth-step-profile" class="auth-step-panel" hidden>
+        <div class="google-badge-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span>Step 2 &bull; Create Lir&eacute;a Account</span>
+        </div>
+
+        <h2 class="google-auth-heading">Complete Your Profile</h2>
+        <p class="google-auth-sub">Enter your compulsory name and mobile number to activate your personal Lir&eacute;a account. Instant setup &bull; No OTP needed.</p>
+
+        <!-- Verified Gmail Chip -->
+        <div class="verified-gmail-box">
+          <div id="profile-verified-avatar" class="google-user-avatar">G</div>
+          <div class="verified-gmail-meta">
+            <span id="profile-verified-email" class="verified-gmail-addr">reader@gmail.com</span>
+            <span class="verified-gmail-tag">Gmail Verified &check;</span>
+          </div>
+        </div>
+
+        <!-- Compulsory Profile Fields -->
+        <div class="profile-setup-form">
+          <div class="auth-field">
+            <div class="auth-label-row">
+              <label for="profile-name-input">Full Name <span class="field-compulsory">* Compulsory</span></label>
+            </div>
+            <input type="text" id="profile-name-input" class="auth-text-input" placeholder="Enter your full name" required autocomplete="name">
+          </div>
+
+          <div class="auth-field">
+            <div class="auth-label-row">
+              <label for="profile-phone-input">Mobile Number <span class="field-compulsory">* Compulsory</span></label>
+            </div>
+            <div class="phone-input-group">
+              <select id="profile-country-code" class="phone-country-select" aria-label="Country Code">
+                <option value="+91" selected>&#x1F1EE;&#x1F1F3; India (+91)</option>
+                <option value="+1">&#x1F1FA;&#x1F1F8; USA / Canada (+1)</option>
+                <option value="+44">&#x1F1EC;&#x1F1E7; UK (+44)</option>
+                <option value="+61">&#x1F1E6;&#x1F1FA; Australia (+61)</option>
+                <option value="+971">&#x1F1E6;&#x1F1EA; UAE (+971)</option>
+                <option value="+966">&#x1F1F8;&#x1F1E6; Saudi Arabia (+966)</option>
+                <option value="+49">&#x1F1E9;&#x1F1EA; Germany (+49)</option>
+                <option value="+33">&#x1F1EB;&#x1F1F7; France (+33)</option>
+                <option value="+39">&#x1F1EE;&#x1F1F9; Italy (+39)</option>
+                <option value="+34">&#x1F1EA;&#x1F1F8; Spain (+34)</option>
+                <option value="+31">&#x1F1F3;&#x1F1F1; Netherlands (+31)</option>
+                <option value="+41">&#x1F1E8;&#x1F1ED; Switzerland (+41)</option>
+                <option value="+46">&#x1F1F8;&#x1F1EA; Sweden (+46)</option>
+                <option value="+47">&#x1F1F3;&#x1F1F4; Norway (+47)</option>
+                <option value="+45">&#x1F1E9;&#x1F1F0; Denmark (+45)</option>
+                <option value="+353">&#x1F1EE;&#x1F1EA; Ireland (+353)</option>
+                <option value="+351">&#x1F1F5;&#x1F1F9; Portugal (+351)</option>
+                <option value="+48">&#x1F1F5;&#x1F1F1; Poland (+48)</option>
+                <option value="+7">&#x1F1F7;&#x1F1FA; Russia (+7)</option>
+                <option value="+90">&#x1F1F9;&#x1F1F7; Turkey (+90)</option>
+                <option value="+81">&#x1F1EF;&#x1F1F5; Japan (+81)</option>
+                <option value="+82">&#x1F1F0;&#x1F1F7; South Korea (+82)</option>
+                <option value="+86">&#x1F1E8;&#x1F1F3; China (+86)</option>
+                <option value="+852">&#x1F1ED;&#x1F1F0; Hong Kong (+852)</option>
+                <option value="+65">&#x1F1F8;&#x1F1EC; Singapore (+65)</option>
+                <option value="+60">&#x1F1F2;&#x1F1FE; Malaysia (+60)</option>
+                <option value="+62">&#x1F1EE;&#x1F1E9; Indonesia (+62)</option>
+                <option value="+63">&#x1F1F5;&#x1F1ED; Philippines (+63)</option>
+                <option value="+66">&#x1F1F9;&#x1F1ED; Thailand (+66)</option>
+                <option value="+84">&#x1F1FB;&#x1F1F3; Vietnam (+84)</option>
+                <option value="+64">&#x1F1F3;&#x1F1FF; New Zealand (+64)</option>
+                <option value="+55">&#x1F1E7;&#x1F1F7; Brazil (+55)</option>
+                <option value="+52">&#x1F1F2;&#x1F1FD; Mexico (+52)</option>
+                <option value="+54">&#x1F1E6;&#x1F1F7; Argentina (+54)</option>
+                <option value="+56">&#x1F1E8;&#x1F1F1; Chile (+56)</option>
+                <option value="+57">&#x1F1E8;&#x1F1F4; Colombia (+57)</option>
+                <option value="+27">&#x1F1FF;&#x1F1E6; South Africa (+27)</option>
+                <option value="+234">&#x1F1F3;&#x1F1EC; Nigeria (+234)</option>
+                <option value="+20">&#x1F1EA;&#x1F1EC; Egypt (+20)</option>
+                <option value="+254">&#x1F1F0;&#x1F1EA; Kenya (+254)</option>
+                <option value="+92">&#x1F1F5;&#x1F1F0; Pakistan (+92)</option>
+                <option value="+880">&#x1F1E7;&#x1F1E9; Bangladesh (+880)</option>
+                <option value="+977">&#x1F1F3;&#x1F1F5; Nepal (+977)</option>
+                <option value="+94">&#x1F1F1;&#x1F1F0; Sri Lanka (+94)</option>
+                <option value="+974">&#x1F1F6;&#x1F1E6; Qatar (+974)</option>
+                <option value="+965">&#x1F1F0;&#x1F1FC; Kuwait (+965)</option>
+                <option value="+968">&#x1F1F4;&#x1F1F2; Oman (+968)</option>
+                <option value="+973">&#x1F1E7;&#x1F1ED; Bahrain (+973)</option>
+              </select>
+              <input type="tel" id="profile-phone-input" class="phone-number-input" placeholder="Mobile number" required inputmode="tel" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="no-otp-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>Direct Account Creation &bull; No OTP Required</span>
+          </div>
+
+          <!-- Profile Error Banner -->
+          <div id="profile-step-error" class="google-auth-error" hidden></div>
+
+          <button type="button" id="create-lirea-account-btn" class="google-continue-btn primary-glow">
+            Create Lir&eacute;a Account &amp; Enter Sanctuary
+          </button>
+
+          <button type="button" id="profile-back-to-gmail-btn" class="profile-back-btn">
+            &larr; Sign in with a different Gmail
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       BOOXREADER-INSPIRED APPLICATION SHELL (LIRÉA READER)
+       ======================================================== -->
+  <div id="main-site" class="app-shell">
+
+    <!-- Left Navigation Sidebar (Bottom Nav on Mobile) -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <img src="logo-seal.png?v=3" alt="Liréa Logo" class="wax-logo-img">
+        <span class="brand-title">Liréa</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <button class="nav-item active" data-nav-mode="home" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Home</span>
+          <span class="nav-badge" id="nav-home-badge" style="display:none;">0</span>
+        </button>
+
+        <button class="nav-item" data-nav-mode="recent" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Recent</span>
+          <span class="nav-badge" id="nav-recent-badge">8</span>
+        </button>
+
+        <button class="nav-item" data-nav-mode="paid" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+            <path d="m9 10 2 2 4-4"></path>
+          </svg>
+          <span>Paid Book</span>
+          <span class="nav-badge" id="nav-paid-badge">50</span>
+        </button>
+
+        <button class="nav-item" data-nav-mode="free" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span>Free Book</span>
+          <span class="nav-badge" id="nav-free-badge">260</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="offline-pill">
+          <span class="offline-dot"></span>
+          <span id="sidebar-device-status">Private Library</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="app-main">
+
+      <!-- Top Bar: Top-Left Logo (Mobile/Tablet), Search, Category Selector, Theme & Effects Selector & Google Profile -->
+      <header class="topbar">
+        <div class="topbar-left-brand">
+          <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="wax-logo-img">
+          <span class="topbar-brand-name">Liréa</span>
+        </div>
+
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input type="search" id="library-search" placeholder="Search all 310 books, categories, authors..." autocomplete="off">
+        </div>
+
+        <div class="topbar-actions">
+          <!-- Option 1: Toggle Hidden Top 30 Categories Section -->
+          <div class="theme-picker-wrap">
+            <button id="category-drawer-toggle-btn" class="theme-select-btn" type="button" aria-expanded="false" title="Choose from Top 30 Categories">
+              <span id="active-category-swatch" class="theme-btn-swatch category-btn-swatch">ALL</span>
+              <span class="theme-btn-text">
+                <span class="theme-btn-kicker">Categories</span>
+                <span id="active-category-name" class="theme-btn-current">All Books</span>
+              </span>
+              <svg class="theme-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Option 2: Toggle Hidden Themes & Effects Section -->
+          <div class="theme-picker-wrap">
+            <button id="theme-drawer-toggle-btn" class="theme-select-btn" type="button" aria-expanded="false" title="Choose Reading Theme & Surface Effect (Wooden, Eye-Care Sage & 20+ Effects)">
+              <span id="active-theme-swatch" class="theme-btn-swatch"></span>
+              <span class="theme-btn-text">
+                <span class="theme-btn-kicker">Website Theme</span>
+                <span id="active-theme-name" class="theme-btn-current">Eye-Care Sage</span>
+              </span>
+              <svg class="theme-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Option 2.5: Ambient Soundscapes Quick Toggle -->
+          <div class="theme-picker-wrap">
+            <button id="main-ambient-toggle-btn" class="theme-select-btn ambient-audio-toggle-btn" type="button" title="Ambient Soundscapes (Rain, Fireplace, Cafe, Library)">
+              <span class="theme-btn-swatch" style="background:linear-gradient(135deg, #10b981, #047857); display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px;">🎧</span>
+              <span class="theme-btn-text">
+                <span class="theme-btn-kicker">Immersion</span>
+                <span class="theme-btn-current">Soundscapes</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Option 3: Reader Sanctuary Profile Pill -->
+          <div class="google-account-wrap">
+            <button id="google-topbar-btn" class="google-topbar-btn" type="button" title="Reader Sanctuary Profile">
+              <span id="google-user-avatar" class="google-user-avatar" style="background:var(--burgundy-dark); color:var(--gold-main); font-weight:700;">L</span>
+              <span class="theme-btn-text">
+                <span id="google-user-kicker" class="theme-btn-kicker">Library</span>
+                <span id="google-user-name" class="theme-btn-current">Reader</span>
+              </span>
+            </button>
+
+            <!-- Dropdown Account & Reading Stats Card -->
+            <div id="account-dropdown-panel" class="account-dropdown-panel" hidden>
+              <div class="account-dropdown-header">
+                <span id="dropdown-avatar" class="google-user-avatar lg" style="background:var(--burgundy-dark); color:var(--gold-main); font-weight:700;">L</span>
+                <div class="account-dropdown-meta">
+                  <div id="dropdown-user-name" class="account-dropdown-name">Reader Sanctuary</div>
+                  <div id="dropdown-user-email" class="account-dropdown-email">Full Access Unlocked</div>
+                  <div id="dropdown-user-phone" class="account-dropdown-phone" hidden></div>
+                </div>
+              </div>
+              <div class="account-stats-row">
+                <div class="account-stat-box">
+                  <span class="stat-num" id="dropdown-owned-count">All</span>
+                  <span class="stat-lbl">Books Unlocked</span>
+                </div>
+                <div class="account-stat-box">
+                  <span class="stat-num" id="dropdown-device-id">Active</span>
+                  <span class="stat-lbl">Local Sanctuary</span>
+                </div>
+              </div>
+              <div class="account-dropdown-actions" style="display:none;">
+                <button type="button" id="switch-google-account-btn" class="account-action-btn primary" style="display:none;">Switch</button>
+                <button type="button" id="signout-google-btn" class="account-action-btn" style="display:none;">Sign Out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hidden Top 30 eBook Categories Vault (Same interactive gallery pattern as Themes) -->
+      <section id="categories-vault-section" class="theme-effects-vault" hidden>
+        <div class="theme-vault-header">
+          <div>
+            <h3 class="theme-vault-title">Top 30 Categories</h3>
+            <p class="theme-vault-sub">Click any category to update the bookshelf below</p>
+          </div>
+          <button id="close-category-vault-btn" class="icon-btn" type="button" aria-label="Close Categories Section">✕</button>
+        </div>
+        <div id="topbar-category-grid" class="theme-vault-grid category-vault-grid">
+          <!-- Populated dynamically with All Books & Top 30 Categories by app.js -->
+        </div>
+      </section>
+
+      <!-- Hidden Theme & Surface Effects Vault (24 Curated Effects including Eye-Care Sage, Wooden & 22 more) -->
+      <section id="theme-effects-section" class="theme-effects-vault" hidden>
+        <div class="theme-vault-header">
+          <div>
+            <h3 class="theme-vault-title">Website Themes &amp; Surface Effects</h3>
+            <p class="theme-vault-sub">Choose the appearance of the library website. Reading themes are selected inside the reader.</p>
+          </div>
+          <button id="close-theme-vault-btn" class="icon-btn" type="button" aria-label="Close Themes Section">✕</button>
+        </div>
+        <div id="topbar-theme-grid" class="theme-vault-grid">
+          <!-- Populated dynamically with all 24 themes & effects by app.js -->
+        </div>
+      </section>
+
+      <!-- ====================================================
+           MAIN LIBRARY WORKSPACE (HOME, RECENT, PAID BOOK, FREE BOOK)
+           ==================================================== -->
+      <section id="view-library" class="view-section active">
+
+        <!-- Empty Home Canvas (Everything removed from Home section as requested; all 60 books live in Free Book section) -->
+        <div id="home-empty-section" class="home-empty-section"></div>
+
+        <!-- Continue Reading Banner (Hidden on Home) -->
+        <div id="continue-reading-card" class="continue-banner" style="display: none;">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- Quick Category Chips Bar (Hidden on Home) -->
+        <div class="mobile-categories" id="mobile-categories" style="display: none;">
+          <!-- Populated dynamically with All Books & Top 30 Categories by app.js -->
+        </div>
+
+        <!-- Bookshelf Master Header (Hidden on Home) -->
+        <div class="section-header" id="library-master-header" style="display: none;">
+          <div>
+            <h2 class="section-title" id="shelf-heading">Free Book · All Books</h2>
+            <p class="section-sub" id="shelf-count-label">260 free editions • Complete Collection</p>
+          </div>
+          <div class="layout-toggle" role="group" aria-label="Shelf Layout">
+            <button id="grid-view-btn" class="icon-btn active" title="Grid View" type="button">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+                <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+                <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+                <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+              </svg>
+            </button>
+            <button id="list-view-btn" class="icon-btn" title="List View" type="button">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="8" x2="21" y1="6" y2="6"></line>
+                <line x1="8" x2="21" y1="12" y2="12"></line>
+                <line x1="8" x2="21" y1="18" y2="18"></line>
+                <line x1="3" x2="3.01" y1="6" y2="6"></line>
+                <line x1="3" x2="3.01" y1="12" y2="12"></line>
+                <line x1="3" x2="3.01" y1="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- SECTION R: RECENT BOOKS -->
+        <div id="recent-books-section" class="shelf-tier-block" style="display: none;">
+          <div class="shelf-tier-header">
+            <div class="shelf-tier-title-wrap">
+              <span class="tier-pill tier-pill-recent">RECENT</span>
+              <h3 class="shelf-tier-title">Recent Books</h3>
+              <span class="shelf-tier-sub">Recently Read &amp; Opened Editions</span>
+            </div>
+            <span id="recent-count-badge" class="shelf-tier-count">8 Books</span>
+          </div>
+          <div id="recent-books-grid" class="bookshelf-grid">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- SECTION A: PAID BOOKS (50 Full-Length 200+ Page Collector Editions) -->
+        <div id="paid-books-section" class="shelf-tier-block" style="display: none;">
+          <div class="shelf-tier-header">
+            <div class="shelf-tier-title-wrap">
+              <span class="tier-pill tier-pill-paid">PAID</span>
+              <h3 class="shelf-tier-title">Paid Book</h3>
+              <span class="shelf-tier-sub">50 Full-Length Collector Editions (200+ Pages Each)</span>
+            </div>
+            <span id="paid-count-badge" class="shelf-tier-count">50 Books</span>
+          </div>
+          <div id="paid-books-grid" class="bookshelf-grid">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- SECTION B: FREE BOOKS (All 260 Free Books) -->
+        <div id="free-books-section" class="shelf-tier-block" style="display: none;">
+          <div class="shelf-tier-header">
+            <div class="shelf-tier-title-wrap">
+              <span class="tier-pill tier-pill-free">FREE</span>
+              <h3 class="shelf-tier-title">Free Book</h3>
+              <span class="shelf-tier-sub">All 260 Unabridged Editions • Open Sanctuary</span>
+            </div>
+            <span id="free-count-badge" class="shelf-tier-count">260 Books</span>
+          </div>
+          <div id="free-books-grid" class="bookshelf-grid">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================
+       BOOK READER LOADING MODAL (NO PUBLISHING — DIRECT READING)
+       ======================================================== -->
+  <div id="pdf-processor-modal" class="pdf-processor-modal" aria-hidden="true" role="dialog" aria-labelledby="pdf-proc-title">
+    <div class="pdf-processor-card">
+      <div class="pdf-proc-header">
+        <div class="pdf-proc-brand">
+          <span class="pdf-proc-emblem">L</span>
+          <div>
+            <span class="pdf-proc-kicker">Liréa Interactive Reader</span>
+            <h3 id="pdf-proc-title" class="pdf-proc-heading">Opening your book...</h3>
+          </div>
+        </div>
+        <button id="close-pdf-proc-btn" class="icon-btn" type="button" aria-label="Close" hidden>✕</button>
+      </div>
+
+      <p id="pdf-proc-status-text" class="pdf-proc-status-text" aria-live="polite">
+        Preparing pages, cover, and book illustrations for reading...
+      </p>
+
+      <div class="pdf-proc-progress-track">
+        <div id="pdf-proc-progress-fill" class="pdf-proc-progress-fill" style="width: 12%;"></div>
+      </div>
+
+      <!-- Pipeline Steps Checklist -->
+      <ul class="pdf-proc-steps" id="pdf-proc-steps-list">
+        <li class="proc-step active" data-proc-step="1">
+          <span class="proc-step-dot"></span>
+          <span>Reading book pages &amp; dimensions (supports 500+ pages)...</span>
+        </li>
+        <li class="proc-step" data-proc-step="2">
+          <span class="proc-step-dot"></span>
+          <span>Preparing book cover, chapters &amp; typography...</span>
+        </li>
+        <li class="proc-step" data-proc-step="3">
+          <span class="proc-step-dot"></span>
+          <span>Loading inline book images &amp; illustrations...</span>
+        </li>
+        <li class="proc-step" data-proc-step="4">
+          <span class="proc-step-dot"></span>
+          <span>Optimizing book size silently for smooth reading...</span>
+        </li>
+        <li class="proc-step" data-proc-step="5">
+          <span class="proc-step-dot"></span>
+          <span>Opening your book for reading...</span>
+        </li>
+      </ul>
+
+      <div id="pdf-proc-publish-box" class="pdf-proc-publish-box" hidden>
+        <div class="pdf-proc-metrics" id="pdf-proc-metrics"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       GOOGLE PLAY BOOKS 100% MATCHING EBOOK READING INTERFACE
+       Flowing Text & Original Pages • Exact Google Play Books Aa Theme Menu
+       ======================================================== -->
+  <div id="reader-modal" class="reader-modal gpb-reader-modal" data-paper-stock="night" data-view-mode="flowing" data-aa-tab="primary" aria-hidden="true" role="application" aria-label="Google Play Books Reading Interface">
+
+    <!-- Warm Amber Night Light Overlay (Google Play Books Night Light Filter) -->
+    <div id="gpb-night-light-overlay" class="gpb-night-light-overlay" aria-hidden="true"></div>
+
+    <!-- Dual Circular Spinner & 3D Page Riffle Overlay (Matches Video 00:22, 00:37–00:39, 01:02, 01:18–01:22) -->
+    <div id="gpb-loading-transition" class="gpb-loading-transition" aria-hidden="true">
+      <div class="gpb-riffle-stage" aria-hidden="true">
+        <div class="gpb-riffle-sheet gpb-riffle-sheet-1"></div>
+        <div class="gpb-riffle-sheet gpb-riffle-sheet-2"></div>
+      </div>
+      <div class="gpb-spinner-pair">
+        <span class="gpb-spinner-ring"></span>
+        <span class="gpb-spinner-ring"></span>
+      </div>
+    </div>
+
+    <!-- Google Play Books Top App Bar (Dark Chrome #131314 — Shown in HUD Mode) -->
+    <header id="lirea-reader-topbar" class="lirea-topbar gpb-topbar">
+      <div class="lirea-topbar-left gpb-topbar-left">
+        <button id="close-reader-btn" class="lirea-ctrl-btn gpb-icon-btn gpb-back-btn" title="Back to Library (Esc)" aria-label="Back to Library" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+
+        <img src="logo-seal.png?v=3" alt="Liréa" class="wax-logo-img reader-wax-logo" title="Liréa Digital Sanctuary">
+
+        <div class="lirea-title-cluster gpb-title-cluster" style="cursor:pointer;" title="Tap to view Table of Contents">
+          <span id="reader-book-title" class="lirea-book-title gpb-book-title">Activate</span>
+          <span id="reader-chapter-title" class="lirea-chapter-title gpb-chapter-title" hidden>Chapter 1</span>
+        </div>
+      </div>
+
+      <div class="lirea-topbar-right gpb-topbar-right">
+        <!-- 0. Table of Contents & Chapter Index (TOC) -->
+        <button id="toc-toggle-btn" class="lirea-ctrl-btn gpb-icon-btn" title="Table of Contents & Chapters (T)" aria-label="Table of Contents & Chapters" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+        </button>
+
+        <!-- 1. Search Inside Book (Magnifying Glass) -->
+        <button id="search-toggle-btn" class="lirea-ctrl-btn gpb-icon-btn" title="Search in book (F)" aria-label="Search in book" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <path d="m20 20-4.2-4.2"></path>
+          </svg>
+        </button>
+
+        <!-- 2. Translate Book (Google Translate) -->
+        <button id="reader-translate-btn" class="lirea-ctrl-btn gpb-icon-btn" title="Translate book (Google Translate)" aria-label="Translate book" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 8 6 6"></path>
+            <path d="m4 14 6-6 2-3"></path>
+            <path d="M2 5h12"></path>
+            <path d="M7 2h1"></path>
+            <path d="m22 22-5-10-5 10"></path>
+            <path d="M14 18h6"></path>
+          </svg>
+        </button>
+
+        <!-- Ambient Soundscapes Button (🎧) -->
+        <button id="ambient-audio-toggle-btn" class="lirea-ctrl-btn gpb-icon-btn" title="Ambient Soundscapes (🎧)" aria-label="Ambient Soundscapes" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+          </svg>
+        </button>
+
+        <!-- 3. Google Play Books Aa Display Options Button -->
+        <button id="settings-toggle-btn" class="lirea-ctrl-btn gpb-icon-btn gpb-aa-trigger" title="Display options (Aa)" aria-label="Display options" type="button">
+          <span class="lirea-aa-icon gpb-aa-glyph">Aa</span>
+        </button>
+
+        <!-- 3. Google Play Books 3-Dots Overflow Menu (⋮ — Video 00:34 & 00:52) -->
+        <button id="gpb-more-menu-btn" class="lirea-ctrl-btn gpb-icon-btn" title="More options" aria-label="More options" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="5" r="2"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+            <circle cx="12" cy="19" r="2"></circle>
+          </svg>
+        </button>
+
+        <!-- Hidden Legacy Controls for Keyboard/JS Compatibility -->
+        <div hidden>
+          <button id="tts-toggle-btn" type="button"><span id="tts-btn-label">Listen</span></button>
+          <button id="zoom-out-btn" type="button">−</button>
+          <span id="zoom-val-label">100%</span>
+          <button id="zoom-in-btn" type="button">+</button>
+          <button id="bookmark-page-btn" type="button"></button>
+          <button id="fullscreen-toggle-btn" type="button"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================
+         GOOGLE PLAY BOOKS 3-DOTS (`⋮`) OVERFLOW MENU (Video 00:34 & 00:52)
+         ======================================================== -->
+    <div id="gpb-more-menu" class="gpb-more-menu" hidden>
+      <button type="button" id="gpb-switch-viewmode-item" class="gpb-more-item">Original pages</button>
+      <button type="button" id="gpb-menu-translate" class="gpb-more-item">Translate book</button>
+      <button type="button" id="gpb-menu-about-book" class="gpb-more-item">About this book</button>
+      <button type="button" id="gpb-menu-next-series" class="gpb-more-item">Next in series</button>
+      <button type="button" id="gpb-menu-share" class="gpb-more-item">Share</button>
+      <button type="button" id="gpb-menu-bookmark" class="gpb-more-item">Add bookmark</button>
+      <button type="button" id="gpb-menu-readaloud" class="gpb-more-item">Read aloud</button>
+      <button type="button" id="gpb-menu-settings" class="gpb-more-item">Settings</button>
+    </div>
+
+    <!-- ========================================================
+         GOOGLE TRANSLATE READER POPOVER
+         Translates book in real-time into any language
+         ======================================================== -->
+    <div id="lirea-translate-popover" class="lirea-translate-popover" hidden>
+      <div class="lirea-translate-header">
+        <div class="lirea-translate-title-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path>
+          </svg>
+          <span>Select Reading Language</span>
+        </div>
+        <button id="close-translate-btn" class="lirea-panel-close gpb-close-btn" type="button" aria-label="Close Translate">✕</button>
+      </div>
+      <div class="lirea-translate-desc">Translate this book into any language in real-time. Default is original English.</div>
+      
+      <div class="lirea-translate-field">
+        <label for="lirea-language-select" class="lirea-translate-label">Language:</label>
+        <select id="lirea-language-select" class="lirea-language-dropdown">
+          <option value="en">English (Default Original)</option>
+          <option value="es">Spanish (Español)</option>
+          <option value="fr">French (Français)</option>
+          <option value="de">German (Deutsch)</option>
+          <option value="hi">Hindi (हिन्दी)</option>
+          <option value="zh-CN">Chinese (简体中文)</option>
+          <option value="ja">Japanese (日本語)</option>
+          <option value="ar">Arabic (العربية)</option>
+          <option value="ru">Russian (Русский)</option>
+          <option value="pt">Portuguese (Português)</option>
+          <option value="it">Italian (Italiano)</option>
+          <option value="nl">Dutch (Nederlands)</option>
+          <option value="ko">Korean (한국어)</option>
+          <option value="tr">Turkish (Türkçe)</option>
+          <option value="pl">Polish (Polski)</option>
+          <option value="sv">Swedish (Svenska)</option>
+          <option value="bn">Bengali (বাংলা)</option>
+          <option value="mr">Marathi (मराठी)</option>
+          <option value="ta">Tamil (தமிழ்)</option>
+          <option value="te">Telugu (తెలుగు)</option>
+          <option value="gu">Gujarati (ગુજરાતી)</option>
+          <option value="kn">Kannada (ಕನ್ನಡ)</option>
+          <option value="ml">Malayalam (മലയാളം)</option>
+          <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+          <option value="ur">Urdu (اردو)</option>
+          <option value="id">Indonesian (Bahasa Indonesia)</option>
+          <option value="vi">Vietnamese (Tiếng Việt)</option>
+          <option value="th">Thai (ไทย)</option>
+          <option value="el">Greek (Ελληνικά)</option>
+          <option value="he">Hebrew (עברית)</option>
+          <option value="uk">Ukrainian (Українська)</option>
+          <option value="cs">Czech (Čeština)</option>
+          <option value="ro">Romanian (Română)</option>
+          <option value="hu">Hungarian (Magyar)</option>
+        </select>
+      </div>
+
+      <button type="button" id="reset-language-btn" class="lirea-reset-lang-btn">Restore Original (English)</button>
+    </div>
+
+    <!-- ========================================================
+         GOOGLE PLAY BOOKS FULL-SCREEN `Chapters | Bookmarks | Notes` VIEW
+         Matches Video 01:51–01:58 100%
+         ======================================================== -->
+    <aside id="toc-drawer" class="lirea-panel lirea-toc-panel gpb-fullscreen-toc" aria-label="Chapters, Bookmarks, and Notes">
+      <div class="gpb-toc-topbar">
+        <button id="close-toc-btn" class="gpb-icon-btn gpb-back-btn" type="button" aria-label="Back to book">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <span id="gpb-toc-book-title" class="gpb-book-title">Activate</span>
+      </div>
+
+      <div class="gpb-toc-tabs" role="tablist">
+        <button type="button" class="gpb-toc-tab active" data-toc-tab="chapters" role="tab" aria-selected="true">Chapters</button>
+        <button type="button" class="gpb-toc-tab" data-toc-tab="bookmarks" role="tab" aria-selected="false">Bookmarks</button>
+        <button type="button" class="gpb-toc-tab" data-toc-tab="notes" role="tab" aria-selected="false">Notes</button>
+      </div>
+
+      <div class="gpb-toc-tab-panels">
+        <div id="toc-list" class="lirea-toc-list gpb-chapters-list" data-toc-panel="chapters"></div>
+
+        <div id="gpb-toc-bookmarks-list" class="gpb-chapters-list" data-toc-panel="bookmarks" hidden></div>
+
+        <div id="gpb-toc-notes-list" class="gpb-chapters-list" data-toc-panel="notes" hidden>
+          <div class="gpb-notes-empty-state">
+            <svg width="88" height="72" viewBox="0 0 100 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M52 46C60 28 74 14 88 10C84 24 72 38 56 48L52 46Z" fill="#7cacf8"/>
+              <path d="M48 52L58 44" stroke="#e8eaed" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M30 68H64L58 50H36L30 68Z" stroke="#e8eaed" stroke-width="2.2" fill="none"/>
+              <path d="M18 68H82" stroke="#e8eaed" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M40 50H54" stroke="#e8eaed" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <h4>Add your own thoughts</h4>
+            <p>Touch &amp; hold the text to take some notes about what you're reading. We'll save them all right here.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Google Play Books Search Inside Book Drawer -->
+    <aside id="search-drawer" class="lirea-panel lirea-search-panel gpb-drawer" aria-label="Search Inside Book">
+      <div class="lirea-panel-header gpb-panel-header">
+        <div>
+          <span class="lirea-panel-kicker">Google Play Books</span>
+          <h3>Search in book</h3>
+        </div>
+        <button id="close-search-btn" class="lirea-panel-close" type="button" aria-label="Close Search">✕</button>
+      </div>
+      <div class="lirea-search-box-wrap">
+        <input type="search" id="book-search-input" class="lirea-search-input" placeholder="Search word or phrase..." autocomplete="off">
+        <span id="book-search-count" class="lirea-search-count">Type to search all pages</span>
+      </div>
+      <div id="book-search-results" class="lirea-search-results"></div>
+    </aside>
+
+    <!-- ========================================================
+         GOOGLE PLAY BOOKS EXACT `Aa` POPOVER CARD (Video 00:17–00:28 & 00:58–01:28)
+         - Flowing text mode tabs: `Text` | `Lighting`
+         - Original pages mode tabs: `Zoom` | `Lighting`
+         ======================================================== -->
+    <aside id="reader-settings-panel" class="lirea-panel lirea-settings-popover gpb-aa-sheet" aria-label="Display Options (Aa)">
+      <!-- Top 2-Tab Header (`Text` / `Zoom` | `Lighting`) -->
+      <div class="gpb-aa-tabs-bar" role="tablist">
+        <button type="button" id="gpb-aa-tab-primary" class="gpb-aa-top-tab active" data-aa-tab-btn="primary" role="tab" aria-selected="true">Text</button>
+        <button type="button" id="gpb-aa-tab-lighting" class="gpb-aa-top-tab" data-aa-tab-btn="lighting" role="tab" aria-selected="false">Lighting</button>
+        <button id="close-settings-btn" class="lirea-panel-close gpb-close-btn" type="button" aria-label="Close Display Options" hidden>✕</button>
+      </div>
+
+      <!-- Hidden view-mode buttons synced with 3-dots menu -->
+      <div hidden>
+        <button type="button" data-view-mode="flowing">Flowing text</button>
+        <button type="button" data-view-mode="original">Original pages</button>
+      </div>
+
+      <div class="lirea-settings-body gpb-settings-body">
+
+        <!-- ====================================================
+             TAB 1A: `Text` TAB (Shown in `Flowing text` mode — Video 00:58–01:24)
+             ==================================================== -->
+        <div id="gpb-aa-pane-text" class="gpb-aa-pane">
+          <!-- 1. Circular Font Buttons: Original, Sans, Literata, Merriweather -->
+          <div class="gpb-font-circles-strip">
+            <button type="button" class="gpb-font-circle-item active" data-font="serif">
+              <span class="gpb-font-circle-avatar" style="font-family:'Lora',Georgia,serif;">A</span>
+              <span class="gpb-font-circle-label">Original</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="sans">
+              <span class="gpb-font-circle-avatar" style="font-family:'Roboto',sans-serif;">A</span>
+              <span class="gpb-font-circle-label">Sans</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="literata">
+              <span class="gpb-font-circle-avatar" style="font-family:'Literata',Georgia,serif;">A</span>
+              <span class="gpb-font-circle-label">Literata</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="merriweather">
+              <span class="gpb-font-circle-avatar" style="font-family:'Merriweather',serif;">A</span>
+              <span class="gpb-font-circle-label">Merriweather</span>
+            </button>
+          </div>
+
+          <!-- 2. Font Size Row: [ T↓ ]  100%  [ T↑ ] -->
+          <div class="gpb-stepper-pill-row">
+            <button id="font-dec-btn" class="gpb-dark-pill-btn" type="button" aria-label="Decrease font size">
+              <span class="gpb-t-small">T</span>
+            </button>
+            <span id="font-size-val" class="gpb-center-pct">100%</span>
+            <button id="font-inc-btn" class="gpb-dark-pill-btn" type="button" aria-label="Increase font size">
+              <span class="gpb-t-large">T</span>
+            </button>
+            <input type="range" id="font-size-range" min="12" max="32" step="1" value="16" hidden>
+          </div>
+
+          <!-- 3. Line Spacing Row: [ ↕≡- ]  139%  [ ↕≡+ ] -->
+          <div class="gpb-stepper-pill-row">
+            <button id="line-dec-btn" class="gpb-dark-pill-btn" type="button" aria-label="Decrease line spacing">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 4v16M3 8l3-3 3 3M3 16l3 3 3-3"></path>
+                <line x1="12" y1="7" x2="21" y2="7"></line>
+                <line x1="12" y1="12" x2="21" y2="12"></line>
+                <line x1="12" y1="17" x2="21" y2="17"></line>
+              </svg>
+            </button>
+            <span id="line-spacing-val" class="gpb-center-pct">139%</span>
+            <button id="line-inc-btn" class="gpb-dark-pill-btn" type="button" aria-label="Increase line spacing">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 3v18M3 6l3-3 3 3M3 18l3 3 3-3"></path>
+                <line x1="12" y1="5" x2="21" y2="5"></line>
+                <line x1="12" y1="12" x2="21" y2="12"></line>
+                <line x1="12" y1="19" x2="21" y2="19"></line>
+              </svg>
+            </button>
+            <div hidden>
+              <button type="button" data-line="1.45"></button>
+              <button type="button" data-line="1.65"></button>
+              <button type="button" data-line="2.29"></button>
+            </div>
+          </div>
+
+          <!-- 4. Justification Dropdown (`Default` / `Left` / `Justify` — Video 01:19–01:23) -->
+          <div class="gpb-align-dropdown-wrap">
+            <button type="button" id="gpb-align-dropdown-trigger" class="gpb-align-trigger">
+              <span class="gpb-align-trigger-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <line x1="3" y1="10" x2="17" y2="10"></line>
+                  <line x1="3" y1="14" x2="21" y2="14"></line>
+                  <line x1="3" y1="18" x2="15" y2="18"></line>
+                </svg>
+                <span id="gpb-align-current-label">Default</span>
+              </span>
+              <span class="gpb-caret">▾</span>
+            </button>
+            <div id="gpb-align-dropdown-menu" class="gpb-align-menu" hidden>
+              <button type="button" class="gpb-align-option active" data-text-align="justify" data-align-label="Default">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="16" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <span>Default</span>
+              </button>
+              <button type="button" class="gpb-align-option" data-text-align="left" data-align-label="Left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="14" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+                <span>Left</span>
+              </button>
+              <button type="button" class="gpb-align-option" data-text-align="justify" data-align-label="Justify">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <span>Justify</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 5. Reading Language & Real-time Translation -->
+          <div class="gpb-lang-control-row">
+            <div class="gpb-control-row-label">Language:</div>
+            <select id="gpb-aa-language-select" class="gpb-lang-select-input" aria-label="Reading Language">
+              <option value="en">English (Default Original)</option>
+              <option value="es">Spanish (Español)</option>
+              <option value="fr">French (Français)</option>
+              <option value="de">German (Deutsch)</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+              <option value="zh-CN">Chinese (简体中文)</option>
+              <option value="ja">Japanese (日本語)</option>
+              <option value="ar">Arabic (العربية)</option>
+              <option value="ru">Russian (Русский)</option>
+              <option value="pt">Portuguese (Português)</option>
+              <option value="it">Italian (Italiano)</option>
+              <option value="nl">Dutch (Nederlands)</option>
+              <option value="ko">Korean (한국어)</option>
+              <option value="tr">Turkish (Türkçe)</option>
+              <option value="pl">Polish (Polski)</option>
+              <option value="sv">Swedish (Svenska)</option>
+              <option value="bn">Bengali (বাংলা)</option>
+              <option value="mr">Marathi (मराठी)</option>
+              <option value="ta">Tamil (தமிழ்)</option>
+              <option value="te">Telugu (తెలుగు)</option>
+              <option value="gu">Gujarati (ગુજરાતી)</option>
+              <option value="ur">Urdu (اردو)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ====================================================
+             TAB 1B: `Zoom` TAB (Shown in `Original pages` mode — Video 00:25–00:28)
+             ==================================================== -->
+        <div id="gpb-aa-pane-zoom" class="gpb-aa-pane" hidden>
+          <label class="gpb-switch-row">
+            <span>Remember zoom</span>
+            <input type="checkbox" id="gpb-remember-zoom-toggle" class="gpb-switch-input">
+            <span class="gpb-switch-slider"></span>
+          </label>
+          <label class="gpb-switch-row">
+            <span>Tap to scroll</span>
+            <input type="checkbox" id="gpb-tap-scroll-toggle" class="gpb-switch-input">
+            <span class="gpb-switch-slider"></span>
+          </label>
+        </div>
+
+        <!-- Shared Bottom Control in Primary Tab (`Text` & `Zoom`): `Page layout` (Video 00:25 & 00:58) -->
+        <div id="gpb-aa-page-layout-section" class="gpb-page-layout-block">
+          <span class="gpb-section-title">Page layout</span>
+          <div class="gpb-layout-segmented">
+            <button type="button" class="gpb-layout-seg-btn" data-spread-mode="auto">
+              <span class="gpb-seg-check">✓</span>
+              <span>Auto</span>
+            </button>
+            <button type="button" class="gpb-layout-seg-btn active" data-spread-mode="double">
+              <span class="gpb-seg-check">✓</span>
+              <span>2 pages</span>
+            </button>
+            <button type="button" class="gpb-layout-seg-btn" data-spread-mode="single">
+              <span class="gpb-seg-check">✓</span>
+              <span>1 page</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ====================================================
+             TAB 2: `Lighting` TAB (Video 00:17–00:20 & 01:25–01:28, 01:35)
+             ==================================================== -->
+        <div id="gpb-aa-pane-lighting" class="gpb-aa-pane" hidden>
+          <span class="gpb-section-title">Reading brightness</span>
+          <div class="gpb-brightness-pill-wrap">
+            <span class="gpb-brightness-sun">☀</span>
+            <input type="range" id="lighting-brightness-range" class="gpb-brightness-pill-slider" min="60" max="115" value="100" aria-label="Reading brightness">
+            <strong id="lighting-brightness-val" hidden>100%</strong>
+          </div>
+
+          <div class="gpb-viewing-theme-header-row" style="margin-top:14px;">
+            <span class="gpb-section-title">Viewing theme</span>
+            <span id="gpb-active-theme-label" class="gpb-active-theme-pill">White</span>
+          </div>
+          <div class="gpb-viewing-theme-grid">
+            <!-- Row 1: Core Reader Trio -->
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-white" data-paper-stock="day" title="White">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">White</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-sepia" data-paper-stock="sepia" title="Vintage Sepia">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Vintage Sepia</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-dark active" data-paper-stock="night" title="Dark">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Dark</span>
+            </button>
+
+            <!-- Row 2: Website Signature Themes (Eye-Care Sage, Warm Maple Wood, Crisp Day Paper) -->
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-eyecare" data-paper-stock="eyecare" title="Eye-Care Sage">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Eye-Care Sage</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-wooden" data-paper-stock="wooden" title="Warm Maple Wood">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Maple Wood</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-light" data-paper-stock="light" title="Crisp Day Paper">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Crisp Day</span>
+            </button>
+
+            <!-- Row 3: Website Tactile Woods & Folios (Blush Rosewood, Zen Bamboo, Saddle Chamois) -->
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-rosewood" data-paper-stock="rosewood" title="Blush Rosewood">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Rosewood</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-bamboo" data-paper-stock="bamboo" title="Zen Bamboo">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Zen Bamboo</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-leather" data-paper-stock="leather" title="Saddle Chamois">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Saddle Chamois</span>
+            </button>
+
+            <!-- Row 4: Website Literary & E-Ink (Ancient Vellum, Belgian Linen, Matte E-Ink) -->
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-parchment" data-paper-stock="parchment" title="Ancient Vellum">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Ancient Vellum</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-linen" data-paper-stock="linen" title="Belgian Linen">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Belgian Linen</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-eink" data-paper-stock="eink" title="Matte E-Ink">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Matte E-Ink</span>
+            </button>
+
+            <!-- Row 5: Website Botanical & Warm Glow (Kyoto Matcha, Honey Candlelight, Nordic Fjord) -->
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-matcha" data-paper-stock="matcha" title="Kyoto Matcha">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Kyoto Matcha</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-candlelight" data-paper-stock="candlelight" title="Honey Candlelight">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Candlelight</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-nordic" data-paper-stock="nordic" title="Nordic Fjord">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Nordic Fjord</span>
+            </button>
+
+            <!-- Row 6: Website Velvet, Marble & Sandstone (Soft Velvet Rose, Florentine Marble, Sahara Sandstone) -->
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-velvet" data-paper-stock="velvet" title="Soft Velvet Rose">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Velvet Rose</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-marble" data-paper-stock="marble" title="Florentine Marble">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Marble</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-sandstone" data-paper-stock="sandstone" title="Sahara Sandstone">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Sandstone</span>
+            </button>
+
+            <!-- Row 7: Website Dusk, Woodland & Cafe (Provençal Dusk, Mint Woodland, Creamy Oat Latte) -->
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-lavender" data-paper-stock="lavender" title="Provençal Dusk">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Provençal Dusk</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-forest" data-paper-stock="forest" title="Mint Woodland">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Mint Woodland</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-espresso" data-paper-stock="espresso" title="Creamy Oat Latte">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Oat Latte</span>
+            </button>
+
+            <!-- Row 8: Website Apricot, Blueprint & Starlight (Sunlit Apricot, Architect Sky Grid, Morning Starlight) -->
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-copper" data-paper-stock="copper" title="Sunlit Apricot">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Sunlit Apricot</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-blueprint" data-paper-stock="blueprint" title="Architect Sky Grid">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Sky Grid</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-starlight" data-paper-stock="starlight" title="Morning Starlight">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Starlight</span>
+            </button>
+
+            <!-- Row 9: Website Studio & Ivory (Crystal Studio, Soft Pearl Slate, Warm Ivory) -->
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-cyber" data-paper-stock="cyber" title="Crystal Studio">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Crystal Studio</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-pearl" data-paper-stock="pearl" title="Soft Pearl Slate">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Pearl Slate</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-ivory" data-paper-stock="ivory" title="Warm Ivory">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Warm Ivory</span>
+            </button>
+
+            <!-- Row 10: Artisan & Botanical Editions (Buttercream, Pistachio, Chamomile) -->
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-butter" data-paper-stock="butter" title="Buttercream">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Buttercream</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-pistachio" data-paper-stock="pistachio" title="Pistachio">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Pistachio</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-chamomile" data-paper-stock="chamomile" title="Chamomile">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Chamomile</span>
+            </button>
+
+            <!-- Row 11: Soft Daylight Pastels (Cloud Blue, Peach Silk, Blush Rose) -->
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-cloud" data-paper-stock="cloud" title="Cloud Blue">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Cloud Blue</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-peach" data-paper-stock="peach" title="Peach Silk">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Peach Silk</span>
+            </button>
+            <button type="button" class="paper-stock-btn gpb-rect-theme-btn gpb-rect-rose" data-paper-stock="rose" title="Blush Rose">
+              <span class="gpb-theme-check">✓</span>
+              <span class="gpb-theme-name">Blush Rose</span>
+            </button>
+          </div>
+
+          <div class="gpb-switch-row" style="margin-top:14px;">
+            <span>Reading Night Light</span>
+            <button type="button" id="night-light-toggle-btn" class="gpb-toggle-pill-switch" role="switch" aria-checked="false" aria-label="Reading Night Light">
+              <span class="gpb-toggle-thumb"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hidden Helper for Global Catalog Sync -->
+        <div hidden>
+          <button type="button" id="settings-fullscreen-btn"></button>
+          <div id="reader-theme-grid"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Google Play Books Floating Text Selection Popover -->
+    <div id="selection-toolbar" class="selection-toolbar gpb-selection-bubble" style="display: none;">
+      <div class="hl-swatches gpb-hl-swatches">
+        <button class="hl-btn hl-gold gpb-hl-yellow" data-hl-color="gold" data-base-title="Fluorescent Yellow" title="Fluorescent Yellow" type="button" aria-label="Fluorescent Yellow">
+          <span class="hl-cross-icon" aria-hidden="true">✕</span>
+        </button>
+        <button class="hl-btn hl-rose gpb-hl-red" data-hl-color="rose" data-base-title="Coral Pink" title="Coral Pink" type="button" aria-label="Coral Pink">
+          <span class="hl-cross-icon" aria-hidden="true">✕</span>
+        </button>
+        <button class="hl-btn hl-cyan gpb-hl-blue" data-hl-color="cyan" data-base-title="Sky Blue" title="Sky Blue" type="button" aria-label="Sky Blue">
+          <span class="hl-cross-icon" aria-hidden="true">✕</span>
+        </button>
+        <button class="hl-btn hl-sage gpb-hl-green" data-hl-color="sage" data-base-title="Mint Green" title="Mint Green" type="button" aria-label="Mint Green">
+          <span class="hl-cross-icon" aria-hidden="true">✕</span>
+        </button>
+      </div>
+      <div class="sel-divider"></div>
+      <button id="share-quote-btn" class="sel-action-btn" type="button" title="Create Aesthetic Quote Card">Quote Card</button>
+      <button id="add-note-btn" class="sel-action-btn" type="button" title="Add Note">Note</button>
+      <button id="copy-sel-btn" class="sel-action-btn" type="button" title="Copy Text">Copy</button>
+      <button id="speak-sel-btn" class="sel-action-btn" type="button" title="Read Aloud">Speak</button>
+    </div>
+
+    <!-- ====================================================
+         THE GOOGLE PLAY BOOKS VIEWPORT, CAROUSEL & 3D CYLINDRICAL PAGE STAGE
+         ==================================================== -->
+    <div id="reader-scroll-area" class="lirea-book-viewport gpb-book-viewport">
+
+      <!-- Left Neighbor Spread Preview (Visible on Left when HUD is Active — Video 00:16, 00:33, 00:51, 01:16, 01:30, 01:47) -->
+      <div id="gpb-prev-spread-preview" class="gpb-neighbor-spread gpb-neighbor-prev" aria-hidden="true"></div>
+
+      <!-- Center Active Book Spread -->
+      <div id="reader-book-spread" class="lirea-book-stage gpb-book-stage" data-paper-stock="night" data-spread-layout="double">
+
+        <div id="lirea-stack-left" class="lirea-paper-stack lirea-stack-left" aria-hidden="true"></div>
+        <div id="lirea-stack-right" class="lirea-paper-stack lirea-stack-right" aria-hidden="true"></div>
+
+        <!-- Bookmark Silk Ribbon -->
+        <div id="page-bookmark-ribbon" class="lirea-bookmark-ribbon gpb-bookmark-ribbon" title="Bookmarked Page" hidden></div>
+
+        <!-- UNDERLAY DESTINATION SPREAD (Revealed underneath in real time during 3D Page Turn — Video 00:10–00:15, 00:42–00:46, 01:08–01:13, 01:38–01:40) -->
+        <article id="gpb-underlay-spread" class="lirea-book-sheets gpb-book-sheets gpb-underlay-sheets" aria-hidden="true">
+          <section id="gpb-underlay-page-left" class="lirea-page lirea-page-left">
+            <header class="lirea-page-header">
+              <span id="underlay-left-header-title" class="lirea-running-head"></span>
+            </header>
+            <div id="gpb-underlay-left-body" class="lirea-page-body"></div>
+            <footer class="lirea-page-footer">
+              <span id="underlay-left-page-number" class="lirea-folio-num"></span>
+            </footer>
+          </section>
+          <div class="lirea-book-spine" aria-hidden="true">
+            <div class="lirea-spine-crease"></div>
+          </div>
+          <section id="gpb-underlay-page-right" class="lirea-page lirea-page-right">
+            <header class="lirea-page-header">
+              <span id="underlay-right-header-title" class="lirea-running-head"></span>
+            </header>
+            <div id="gpb-underlay-right-body" class="lirea-page-body"></div>
+            <footer class="lirea-page-footer right">
+              <span id="underlay-right-page-number" class="lirea-folio-num"></span>
+            </footer>
+          </section>
+        </article>
+
+        <!-- Active Book Spread Surface (Verso Left Page + Divider + Recto Right Page) -->
+        <article id="reader-content" class="lirea-book-sheets gpb-book-sheets">
+          <!-- LEFT PAGE (Verso) -->
+          <section id="reader-page-left" class="lirea-page lirea-page-left" aria-label="Left Page">
+            <header class="lirea-page-header">
+              <span id="left-page-header-title" class="lirea-running-head"></span>
+            </header>
+            <div id="reader-page-left-body" class="lirea-page-body"></div>
+            <footer class="lirea-page-footer">
+              <span id="left-page-number" class="lirea-folio-num">1 page left in chapter</span>
+            </footer>
+          </section>
+
+          <!-- CENTER VERTICAL HAIRLINE DIVIDER (Flowing Text 2-Page Spread — Video 00:47–00:50, 01:37) -->
+          <div id="reader-center-spine" class="lirea-book-spine" aria-hidden="true">
+            <div class="lirea-spine-crease"></div>
+          </div>
+
+          <!-- RIGHT PAGE (Recto) -->
+          <section id="reader-page-right" class="lirea-page lirea-page-right" aria-label="Right Page">
+            <header class="lirea-page-header">
+              <span id="right-page-header-title" class="lirea-running-head"></span>
+            </header>
+            <div id="reader-page-right-body" class="lirea-page-body"></div>
+            <footer class="lirea-page-footer right">
+              <span id="right-page-number" class="lirea-folio-num">1%</span>
+            </footer>
+          </section>
+        </article>
+
+        <!-- 3D Cylindrical Page-Curl Physics Engine Overlay (Video 00:42–00:46, 01:08–01:13, 01:38–01:40) -->
+        <div id="lirea-curl-engine" class="lirea-curl-engine" aria-hidden="true">
+          <div id="lirea-curl-shadow" class="lirea-curl-shadow"></div>
+          <div id="lirea-peeling-leaf" class="lirea-peeling-leaf">
+            <div id="lirea-leaf-content-viewport" class="gpb-cylinder-viewport">
+              <div id="lirea-leaf-content-clone" class="gpb-cylinder-clone"></div>
+            </div>
+            <div id="lirea-leaf-cylinder-shader" class="gpb-cylinder-shader"></div>
+          </div>
+        </div>
+
+        <!-- Edge Touch & Drag Zones -->
+        <div id="page-curl-prev" class="lirea-edge-zone lirea-edge-prev" role="button" tabindex="0" aria-label="Previous Page" title="Previous page">
+          <span class="lirea-corner-hint left"></span>
+        </div>
+        <div id="page-curl-next" class="lirea-edge-zone lirea-edge-next" role="button" tabindex="0" aria-label="Next Page" title="Next page">
+          <span class="lirea-corner-hint right"></span>
+        </div>
+
+      </div>
+
+      <!-- Right Neighbor Spread Preview (Visible on Right when HUD is Active — Video 00:03, 00:16, 00:33, 00:51, 01:16, 01:30, 01:47) -->
+      <div id="gpb-next-spread-preview" class="gpb-neighbor-spread gpb-neighbor-next" aria-hidden="true"></div>
+
+      <!-- "X pages left in chapter" Label Below Center Spread Card in HUD Mode (Video 00:03, 00:16, 00:33, 00:51, 01:16, 01:30) -->
+      <div id="gpb-hud-chapter-pages-left" class="gpb-hud-chapter-caption">1 page left in chapter</div>
+    </div>
+
+    <!-- Bottom Toast Notification ("Night Light begins this evening." — Video 01:27–01:29) -->
+    <div id="gpb-toast-banner" class="gpb-toast-banner" hidden>Night Light begins this evening.</div>
+
+    <!-- ====================================================
+         GOOGLE PLAY BOOKS BOTTOM SCRUBBER BAR (Video 00:03, 00:16, 01:49–02:01)
+         Left: TOC Icon (`☰`) • Center: Scrubber + Rectangular Return Marker • Right: `15 / 180`
+         ==================================================== -->
+    <footer id="reader-bottom-dock" class="lirea-bottombar gpb-bottombar">
+      <!-- Left: Chapters / Bookmarks / Notes Button (Video 01:49) -->
+      <button id="bottom-toc-btn" class="lirea-nav-arrow gpb-nav-btn gpb-toc-dock-btn" type="button" title="Chapters, Bookmarks &amp; Notes" aria-label="Chapters, Bookmarks &amp; Notes">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="8" y1="6" x2="21" y2="6"></line>
+          <line x1="8" y1="12" x2="21" y2="12"></line>
+          <line x1="8" y1="18" x2="21" y2="18"></line>
+          <circle cx="4" cy="6" r="1" fill="currentColor"></circle>
+          <circle cx="4" cy="12" r="1" fill="currentColor"></circle>
+          <circle cx="4" cy="18" r="1" fill="currentColor"></circle>
+        </svg>
+      </button>
+
+      <!-- Hidden Prev/Next buttons for keyboard/JS compatibility -->
+      <button id="prev-page-btn" type="button" hidden></button>
+      <button id="next-page-btn" type="button" hidden></button>
+
+      <div class="lirea-scrubber-cluster gpb-scrubber-cluster">
+        <div class="lirea-scrubber-track-wrap gpb-scrubber-track-wrap">
+          <!-- Rectangular Return Page Marker on Track (Video 01:50 & 01:59–02:01) -->
+          <button id="scrubber-return-chip" class="gpb-scrubber-page-marker" type="button" title="Jump back to reading position" hidden>
+            <span class="gpb-marker-rect"></span>
+            <span class="gpb-marker-dot"></span>
+          </button>
+          <input type="range" id="page-scrubber-input" class="lirea-page-scrubber gpb-scrubber-slider" min="1" max="180" value="1" aria-label="Jump to Page">
+          <div class="lirea-progress-hairline gpb-scrubber-rail">
+            <div id="reader-progress-fill" class="lirea-progress-fill gpb-scrubber-fill" style="width: 1%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: `1 / 180` Page Counter (Video 00:03, 00:16, 00:33, 01:16, 01:49) -->
+      <div class="gpb-scrubber-right-meta">
+        <span id="reader-progress-text" class="lirea-progress-label gpb-progress-fraction">1 / 180</span>
+        <span id="reader-Bookmark-pill" class="lirea-bm-indicator" hidden>★</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ========================================================
+       PAID BOOK PURCHASE & OWNERSHIP VERIFICATION MODAL
+       Identifies Buyer via Google Account & Unlocks eBook Forever
+       ======================================================== -->
+  <div id="purchase-book-modal" class="purchase-modal" aria-hidden="true">
+    <div class="purchase-card">
+      <button type="button" id="close-purchase-modal-btn" class="icon-btn purchase-close-btn" aria-label="Close">✕</button>
+      <div class="purchase-book-preview">
+        <div id="purchase-book-cover" class="purchase-cover"></div>
+        <div class="purchase-book-meta">
+          <span id="purchase-book-cat" class="tier-pill tier-pill-paid">PAID EDITION</span>
+          <h3 id="purchase-book-title" class="purchase-title">Book Title</h3>
+          <p id="purchase-book-author" class="purchase-author">Author Name</p>
+          <div id="purchase-book-price" class="purchase-price">$14.99</div>
+        </div>
+      </div>
+
+      <div id="purchase-identity-box" class="purchase-identity-box">
+        <!-- Populated dynamically with signed-in Google account or prompt to sign in -->
+      </div>
+
+      <div class="purchase-actions">
+        <button type="button" id="confirm-purchase-btn" class="google-continue-btn">
+          <span>Unlock &amp; Add to My Google Library</span>
+        </button>
+        <button type="button" id="cancel-purchase-btn" class="google-guest-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       AESTHETIC QUOTE CARD STUDIO MODAL
+       Generates Instagram / Pinterest-worthy downloadable quote cards
+       ======================================================== -->
+  <div id="quote-studio-modal" class="quote-studio-modal" aria-hidden="true" style="display: none;">
+    <div class="quote-studio-backdrop"></div>
+    <div class="quote-studio-card">
+      <div class="quote-studio-header">
+        <div class="quote-studio-title-wrap">
+          <span class="quote-studio-kicker">Liréa Visual Press</span>
+          <h3>Aesthetic Quote Studio</h3>
+        </div>
+        <button type="button" id="close-quote-studio-btn" class="icon-btn quote-studio-close-btn" aria-label="Close Quote Studio">✕</button>
+      </div>
+
+      <!-- Live Canvas & Preview Card -->
+      <div class="quote-card-preview-area">
+        <div id="quote-canvas-card" class="quote-card-artistic theme-gradient-aurora">
+          <div class="quote-card-watermark-seal">
+            <img src="logo-seal.png?v=3" alt="Liréa" class="quote-card-seal-icon">
+          </div>
+          <div class="quote-card-quotation-mark">“</div>
+          <blockquote id="quote-card-text" class="quote-card-blockquote">
+            Focus is not a moral virtue; it is an energetic state governed by hard bio-energetic limits.
+          </blockquote>
+          <div class="quote-card-footer">
+            <div class="quote-card-author-block">
+              <cite id="quote-card-author" class="quote-card-author">Dr. Sahar Yousef</cite>
+              <span id="quote-card-book" class="quote-card-book">The Attention Advantage</span>
+            </div>
+            <div class="quote-card-brand-badge">Liréa Sanctuary</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Styling Studio Controls -->
+      <div class="quote-studio-controls">
+        <div class="quote-control-row">
+          <label class="quote-control-label">Aesthetic Palette:</label>
+          <div class="quote-palette-swatches">
+            <button type="button" class="quote-palette-btn active" data-quote-theme="theme-gradient-aurora" title="Nordic Aurora"></button>
+            <button type="button" class="quote-palette-btn" data-quote-theme="theme-gradient-sunset" title="Velvet Sunset"></button>
+            <button type="button" class="quote-palette-btn" data-quote-theme="theme-gradient-editorial" title="Oxford Navy & Gold"></button>
+            <button type="button" class="quote-palette-btn" data-quote-theme="theme-gradient-matcha" title="Kyoto Matcha"></button>
+            <button type="button" class="quote-palette-btn" data-quote-theme="theme-gradient-minimal" title="Matte Editorial Noir"></button>
+            <button type="button" class="quote-palette-btn" data-quote-theme="theme-gradient-parchment" title="Ancient Vellum"></button>
+          </div>
+        </div>
+        <div class="quote-control-row">
+          <label class="quote-control-label">Aspect Ratio:</label>
+          <div class="quote-aspect-btns">
+            <button type="button" class="quote-aspect-btn active" data-aspect="story">9:16 Story</button>
+            <button type="button" class="quote-aspect-btn" data-aspect="square">1:1 Square</button>
+            <button type="button" class="quote-aspect-btn" data-aspect="portrait">4:5 Post</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-studio-actions">
+        <button type="button" id="copy-quote-image-btn" class="google-continue-btn quote-action-btn">
+          <span>Copy Image to Clipboard</span>
+        </button>
+        <button type="button" id="download-quote-image-btn" class="google-guest-btn quote-action-btn">
+          <span>Download PNG</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       AMBIENT IMMERSION & SOUNDSCAPES POPOVER
+       Gentle Rain, Crackling Fireplace, Coffee Shop, Old Library
+       ======================================================== -->
+  <aside id="ambient-soundscape-panel" class="ambient-popover-card" aria-label="Ambient Soundscapes" style="display: none;">
+    <div class="ambient-card-header">
+      <div class="ambient-title-group">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+        </svg>
+        <h4>Ambient Soundscapes</h4>
+      </div>
+      <button type="button" id="close-ambient-panel-btn" class="gpb-close-btn" aria-label="Close Soundscapes">✕</button>
+    </div>
+    <div class="ambient-tracks-grid">
+      <button type="button" class="ambient-track-btn" data-soundscape="rain">
+        <span class="ambient-track-icon">🌧️</span>
+        <div class="ambient-track-info">
+          <strong class="ambient-track-title">Gentle Rain</strong>
+          <span class="ambient-track-desc">Raindrops on autumn leaves</span>
+        </div>
+        <span class="ambient-play-indicator">▶</span>
+      </button>
+      <button type="button" class="ambient-track-btn" data-soundscape="fire">
+        <span class="ambient-track-icon">🔥</span>
+        <div class="ambient-track-info">
+          <strong class="ambient-track-title">Crackling Fireplace</strong>
+          <span class="ambient-track-desc">Warm cedar hearth glow</span>
+        </div>
+        <span class="ambient-play-indicator">▶</span>
+      </button>
+      <button type="button" class="ambient-track-btn" data-soundscape="coffee">
+        <span class="ambient-track-icon">☕</span>
+        <div class="ambient-track-info">
+          <strong class="ambient-track-title">Quiet Coffee Shop</strong>
+          <span class="ambient-track-desc">Gentle hum & distant porcelain</span>
+        </div>
+        <span class="ambient-play-indicator">▶</span>
+      </button>
+      <button type="button" class="ambient-track-btn" data-soundscape="library">
+        <span class="ambient-track-icon">📚</span>
+        <div class="ambient-track-info">
+          <strong class="ambient-track-title">Old Library</strong>
+          <span class="ambient-track-desc">Muffled oak halls & rustling paper</span>
+        </div>
+        <span class="ambient-play-indicator">▶</span>
+      </button>
+    </div>
+    <div class="ambient-volume-slider-row">
+      <span class="ambient-vol-icon">🔉</span>
+      <input type="range" id="ambient-volume-slider" class="gpb-brightness-pill-slider" min="0" max="100" value="45" aria-label="Ambient volume">
+      <button type="button" id="ambient-mute-btn" class="ambient-stop-pill">Stop All</button>
+    </div>
+  </aside>
+
+  <!-- ========================================================
+       AI "CATCH ME UP" FLOATING PILL
+       Offers instant 2-sentence context recap upon returning
+       ======================================================== -->
+  <div id="catch-me-up-pill" class="catch-me-up-pill" style="display: none;">
+    <div class="catch-pill-header">
+      <span class="catch-pill-sparkle">✨</span>
+      <span class="catch-pill-tag">Catch Me Up</span>
+      <button type="button" id="dismiss-catch-up-btn" class="catch-pill-dismiss" aria-label="Dismiss">✕</button>
+    </div>
+    <p id="catch-me-up-text" class="catch-pill-body">
+      You are exploring Dr. Sahar Yousef's Central Executive Network principles. Last session, you uncovered how metabolic leakage depletes your prefrontal reserves before morning deep work starts.
+    </p>
+  </div>
+
+  <!-- ========================================================
+       INSTANT CHARACTER & TERMINOLOGY INSPECTOR POPUP
+       Explains complex terms & historical/novel characters
+       ======================================================== -->
+  <div id="term-inspector-popover" class="term-inspector-card" style="display: none;">
+    <div class="term-inspector-header">
+      <div class="term-badge-wrap">
+        <span id="term-inspector-type" class="term-type-badge">Cognitive Neuroscience</span>
+        <h4 id="term-inspector-title">Central Executive Network</h4>
+      </div>
+      <button type="button" id="close-term-inspector-btn" class="gpb-close-btn" aria-label="Close Inspector">✕</button>
+    </div>
+    <div id="term-inspector-body" class="term-inspector-body">
+      The frontoparietal neural circuit responsible for high-order goal-directed cognitive tasks, working memory, and focused problem solving.
+    </div>
+    <div id="term-inspector-context" class="term-inspector-context">
+      First introduced in Chapter I as the physiological counterpart to the Default Mode Network.
+    </div>
+  </div>
+
+  <!-- PWA Offline Install Banner for Android / iPad / Desktop -->
+  <div id="pwa-install-banner" class="pwa-install-banner" style="display: none;">
+    <div class="pwa-banner-content">
+      <img src="logo-seal.png?v=3" alt="Liréa" class="pwa-banner-logo">
+      <div class="pwa-banner-text">
+        <strong>Install Liréa App</strong>
+        <span>Full-screen offline sanctuary with zero browser bars</span>
+      </div>
+    </div>
+    <div class="pwa-banner-actions">
+      <button type="button" id="pwa-install-btn" class="pwa-btn pwa-btn-install">Install</button>
+      <button type="button" id="pwa-dismiss-btn" class="pwa-btn pwa-btn-dismiss">Later</button>
+    </div>
+  </div>
+
+  <!-- PDF Text Extraction Engine, On-Demand 310-Book Catalog, Real Cover Registry & Cover Discovery Studio -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="books/trending_100_catalog.js?v=se46"></script>
+  <script src="covers/cover_registry.js?v=se46"></script>
+  <script src="app.js?v=v101_ambient"></script>
+  <script src="cover_engine.js?v=se46"></script>
+
+</body>
+</html>
