@@ -2158,6 +2158,228 @@ body {
 }
 
 /* ========================================================
+   ON-DEMAND BOOK DOWNLOAD MODAL (DECOUPLED STORAGE VAULT)
+   ======================================================== */
+.book-download-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(10, 6, 4, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.book-download-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.book-download-card {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(160deg, #1f1612 0%, #140d0a 100%);
+  border: 1px solid rgba(224, 146, 81, 0.28);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: dlModalSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dlModalSlideUp {
+  from { transform: translateY(14px) scale(0.97); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.book-dl-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #d8c8b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.book-dl-close-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.book-dl-preview {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.book-dl-cover {
+  width: 72px;
+  height: 108px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.book-dl-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.book-dl-title {
+  font-family: var(--font-display, "Cinzel", Georgia, serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f7eee2;
+  margin: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-dl-author {
+  font-size: 0.82rem;
+  color: #bfa993;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-dl-size-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: #e09251;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.book-dl-info-box {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.book-dl-bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: #cfbeae;
+  line-height: 1.35;
+}
+
+.book-dl-bullet strong {
+  color: #f4e8dc;
+}
+
+.book-dl-bullet svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.book-dl-progress-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.book-dl-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.book-dl-progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d36b28 0%, #e09251 100%);
+  transition: width 0.2s ease;
+}
+
+.book-dl-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #a89481;
+}
+
+.book-dl-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.lirea-dl-primary-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #d36b28 0%, #b85012 100%);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(211, 107, 40, 0.35);
+  transition: all 0.16s ease;
+}
+
+.lirea-dl-primary-btn:hover {
+  background: linear-gradient(135deg, #e07733 0%, #c45718 100%);
+  transform: translateY(-1px);
+}
+
+.lirea-dl-secondary-btn {
+  padding: 11px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #bba793;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lirea-dl-secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* ========================================================
    PHYSICAL BOOK VIEWPORT & RESPONSIVE SCALING STAGE
    (ZERO INTERNAL OR VIEWPORT SCROLLING — 100% FITTED PAGES)
    ======================================================== */

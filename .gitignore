@@ -11,6 +11,8 @@ agentic-awesome-skills/
 scratch/
 test_*.html
 *.pdf
+books/full_catalog_bundle.js
+*.bundle.js
 
 # Large video assets
 videos/laptop/intro-desktop.mp4

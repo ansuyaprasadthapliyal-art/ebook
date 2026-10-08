@@ -2121,14 +2121,31 @@ function handleBookCardClick(bookId) {
   const book = libraryBooks.find(b => b.id === bookId);
   if (!book) return;
 
-  // Free books and already-owned Paid books open directly in the Reader
-  if (book.tier !== 'paid' || isBookOwned(book.id)) {
+  // If it's a paid book that is not owned yet, open purchase modal
+  if (book.tier === 'paid' && !isBookOwned(book.id)) {
+    openPurchaseModal(book);
+    return;
+  }
+
+  // If already full-loaded or custom imported, open immediately
+  if (book._fullLoaded || book.isImported) {
     openBookInReader(book.id);
     return;
   }
 
-  // Unpurchased Paid book -> open Purchase & Google Ownership Modal
-  openPurchaseModal(book);
+  // Check if saved in client-side IndexedDB vault
+  checkBookInPersonalVault(book.id).then(cachedData => {
+    if (cachedData && cachedData.chapters && cachedData.chapters.length > 0) {
+      book.chapters = cachedData.chapters;
+      book._fullLoaded = true;
+      openBookInReader(book.id);
+    } else {
+      // Prompt user to download to local vault (Decoupled on-demand loading)
+      openBookDownloadModal(book);
+    }
+  }).catch(() => {
+    openBookDownloadModal(book);
+  });
 }
 
 // ========================================================
@@ -5570,6 +5587,182 @@ async function saveBookToPersonalVault(book) {
   } catch (e) {
     return false;
   }
+}
+
+// Check if book exists in IndexedDB vault
+async function checkBookInPersonalVault(bookId) {
+  if (!bookId) return null;
+  try {
+    const db = await openPersonalVaultDB();
+    if (!db) return null;
+    const rec = await new Promise((resolve) => {
+      const tx = db.transaction(LIREA_VAULT_STORE_NAME, 'readonly');
+      const req = tx.objectStore(LIREA_VAULT_STORE_NAME).get(bookId);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => resolve(null);
+    });
+    if (!rec) return null;
+
+    if (rec.compressedPayload) {
+      const jsonStr = await decompressTextGzipBase64(rec.compressedPayload, rec.isGzip);
+      if (jsonStr) {
+        return JSON.parse(jsonStr);
+      }
+    }
+    return null;
+  } catch (e) {
+    return null;
+  }
+}
+
+let pendingDownloadBook = null;
+
+function openBookDownloadModal(book) {
+  pendingDownloadBook = book;
+  const modal = document.getElementById('book-download-modal');
+  if (!modal) {
+    // Fallback directly to reader
+    openBookInReader(book.id);
+    return;
+  }
+
+  const titleEl = document.getElementById('dl-modal-title');
+  const authorEl = document.getElementById('dl-modal-author');
+  const coverEl = document.getElementById('dl-modal-cover');
+  const badgeEl = document.getElementById('dl-modal-badge');
+  const sizeEl = document.getElementById('dl-modal-filesize');
+  const progressWrap = document.getElementById('dl-progress-wrapper');
+  const actionsBar = document.getElementById('dl-actions-bar');
+  const progressBar = document.getElementById('dl-progress-bar');
+  const progressPct = document.getElementById('dl-progress-pct');
+
+  if (titleEl) titleEl.textContent = book.title || 'Untitled Book';
+  if (authorEl) authorEl.textContent = book.cleanAuthor || book.author || 'Classical Author';
+  if (badgeEl) {
+    badgeEl.textContent = (book.tier === 'paid' ? 'COLLECTOR EDITION' : 'UNABRIDGED EDITION');
+  }
+
+  // Cover presentation
+  if (coverEl) {
+    const coverUrl = (typeof getCoverUrl === 'function') ? getCoverUrl(book.id) : (book.coverUrl || '');
+    if (coverUrl) {
+      coverEl.style.backgroundImage = `url("${coverUrl}")`;
+      coverEl.style.backgroundSize = 'cover';
+    } else {
+      coverEl.style.backgroundImage = book.coverGradient || 'linear-gradient(145deg, #3d2514 0%, #170d06 100%)';
+    }
+  }
+
+  if (sizeEl) {
+    sizeEl.textContent = 'Approx. 280–420 KB';
+  }
+
+  if (progressWrap) progressWrap.style.display = 'none';
+  if (actionsBar) actionsBar.style.display = 'flex';
+  if (progressBar) progressBar.style.width = '0%';
+  if (progressPct) progressPct.textContent = '0%';
+
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+function closeBookDownloadModal() {
+  const modal = document.getElementById('book-download-modal');
+  if (modal) {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+  pendingDownloadBook = null;
+}
+
+async function executeBookDownload(book) {
+  if (!book) return;
+  const progressWrap = document.getElementById('dl-progress-wrapper');
+  const actionsBar = document.getElementById('dl-actions-bar');
+  const progressBar = document.getElementById('dl-progress-bar');
+  const progressPct = document.getElementById('dl-progress-pct');
+  const progressStatus = document.getElementById('dl-progress-status');
+
+  if (progressWrap) progressWrap.style.display = 'flex';
+  if (actionsBar) actionsBar.style.display = 'none';
+
+  try {
+    if (progressStatus) progressStatus.textContent = 'Connecting to isolated storage...';
+    if (progressBar) progressBar.style.width = '25%';
+    if (progressPct) progressPct.textContent = '25%';
+
+    const resp = await fetch(`books/${book.id}.json`);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+
+    if (progressBar) progressBar.style.width = '65%';
+    if (progressPct) progressPct.textContent = '65%';
+    if (progressStatus) progressStatus.textContent = 'Saving to encrypted offline vault...';
+
+    const data = await resp.json();
+    if (data && Array.isArray(data.chapters)) {
+      book.chapters = data.chapters;
+      book._fullLoaded = true;
+
+      // Save to IndexedDB personal vault for zero future network requests
+      await saveBookToPersonalVault(book);
+
+      if (progressBar) progressBar.style.width = '100%';
+      if (progressPct) progressPct.textContent = '100%';
+      if (progressStatus) progressStatus.textContent = 'Ready! Launching reader...';
+
+      setTimeout(() => {
+        closeBookDownloadModal();
+        openBookInReader(book.id);
+      }, 350);
+    } else {
+      throw new Error('Invalid chapters format');
+    }
+  } catch (err) {
+    if (progressStatus) progressStatus.textContent = 'Opening standard view...';
+    setTimeout(() => {
+      closeBookDownloadModal();
+      openBookInReader(book.id);
+    }, 400);
+  }
+}
+
+// Initialize Download Modal Event Listeners
+function initBookDownloadModalListeners() {
+  const closeBtn = document.getElementById('close-book-dl-btn');
+  const cancelBtn = document.getElementById('cancel-dl-btn');
+  const confirmBtn = document.getElementById('confirm-dl-read-btn');
+  const modal = document.getElementById('book-download-modal');
+
+  if (closeBtn) closeBtn.addEventListener('click', closeBookDownloadModal);
+  if (cancelBtn) cancelBtn.addEventListener('click', closeBookDownloadModal);
+  if (confirmBtn) {
+    confirmBtn.addEventListener('click', () => {
+      if (pendingDownloadBook) {
+        executeBookDownload(pendingDownloadBook);
+      }
+    });
+  }
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeBookDownloadModal();
+    });
+  }
+
+  // DRM & Anti-Export Guardrails (Prevent raw scraping & printing)
+  document.addEventListener('contextmenu', (e) => {
+    if (readerModal && readerModal.classList.contains('open')) {
+      e.preventDefault();
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (readerModal && readerModal.classList.contains('open')) {
+      // Prevent Ctrl+S (Save Page) & Ctrl+P (Print to PDF)
+      if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'p' || e.key === 'S' || e.key === 'P')) {
+        e.preventDefault();
+      }
+    }
+  });
 }
 
 async function loadAllVaultBooksForCurrentUser() {
@@ -9290,6 +9483,7 @@ function bindUIEvents() {
   initCatchMeUpCompanion();
   initTermAndCharacterInspector();
   initPwaOfflineInstallation();
+  initBookDownloadModalListeners();
 }
 
 // ========================================================

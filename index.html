@@ -613,6 +613,78 @@
   </div>
 
   <!-- ========================================================
+       ON-DEMAND BOOK DOWNLOAD TO OFFLINE VAULT MODAL (DECOUPLED STORAGE)
+       Zero Website Server Load • Personal IndexedDB Vault • Anti-Export DRM
+       ======================================================== -->
+  <div id="book-download-modal" class="book-download-modal" aria-hidden="true" role="dialog" aria-labelledby="dl-modal-title">
+    <div class="book-download-card">
+      <button type="button" id="close-book-dl-btn" class="icon-btn book-dl-close-btn" aria-label="Close">✕</button>
+      
+      <div class="book-dl-preview">
+        <div id="dl-modal-cover" class="book-dl-cover"></div>
+        <div class="book-dl-meta">
+          <span id="dl-modal-badge" class="tier-pill tier-pill-free">OFFLINE VAULT</span>
+          <h3 id="dl-modal-title" class="book-dl-title">Book Title</h3>
+          <p id="dl-modal-author" class="book-dl-author">Author Name</p>
+          <div class="book-dl-size-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span id="dl-modal-filesize">Approx. 350 KB</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-dl-info-box">
+        <div class="book-dl-bullet">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e09251" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span><strong>Fast On-Demand:</strong> Website stays ultra-fast; book downloads only when requested.</span>
+        </div>
+        <div class="book-dl-bullet">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e09251" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span><strong>Private Offline Vault:</strong> Stored directly on your browser for instant offline reading.</span>
+        </div>
+        <div class="book-dl-bullet">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e09251" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span><strong>Anti-Export Canvas:</strong> Direct in-memory rendering protects publication integrity.</span>
+        </div>
+      </div>
+
+      <!-- Live Progress Bar during active download -->
+      <div id="dl-progress-wrapper" class="book-dl-progress-wrapper" style="display: none;">
+        <div class="book-dl-progress-track">
+          <div id="dl-progress-bar" class="book-dl-progress-bar" style="width: 0%;"></div>
+        </div>
+        <div class="book-dl-progress-labels">
+          <span id="dl-progress-status">Downloading book chunks...</span>
+          <span id="dl-progress-pct">0%</span>
+        </div>
+      </div>
+
+      <div class="book-dl-actions" id="dl-actions-bar">
+        <button type="button" id="confirm-dl-read-btn" class="lirea-dl-primary-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download to Vault &amp; Read</span>
+        </button>
+        <button type="button" id="cancel-dl-btn" class="lirea-dl-secondary-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
        BOOK READER LOADING MODAL (NO PUBLISHING — DIRECT READING)
        ======================================================== -->
   <div id="pdf-processor-modal" class="pdf-processor-modal" aria-hidden="true" role="dialog" aria-labelledby="pdf-proc-title">
