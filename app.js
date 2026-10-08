@@ -4828,7 +4828,6 @@ async function openBookInReader(bookId, targetPageNum = null) {
     }
   });
 
-  ensureFullBookLoaded(book);
   renderBookshelf();
 }
 
@@ -5573,6 +5572,7 @@ async function saveBookToPersonalVault(book) {
       compressionSavedPct: book.compressionSavedPct,
       vaultBadgeText: book.vaultBadgeText,
       compressionTooltip: book.compressionTooltip,
+      rawChapters: book.chapters || [],
       compressedPayload: gz.compressed,
       isGzip: gz.isGzip
     };
@@ -5589,9 +5589,14 @@ async function saveBookToPersonalVault(book) {
   }
 }
 
-// Check if book exists in IndexedDB vault
+const MEMORY_BOOK_CACHE = new Map();
+
+// Check if book exists in memory or IndexedDB vault
 async function checkBookInPersonalVault(bookId) {
   if (!bookId) return null;
+  if (MEMORY_BOOK_CACHE.has(bookId)) {
+    return MEMORY_BOOK_CACHE.get(bookId);
+  }
   try {
     const db = await openPersonalVaultDB();
     if (!db) return null;
@@ -5603,10 +5608,18 @@ async function checkBookInPersonalVault(bookId) {
     });
     if (!rec) return null;
 
+    if (rec.rawChapters && Array.isArray(rec.rawChapters)) {
+      const res = { chapters: rec.rawChapters };
+      MEMORY_BOOK_CACHE.set(bookId, res);
+      return res;
+    }
+
     if (rec.compressedPayload) {
       const jsonStr = await decompressTextGzipBase64(rec.compressedPayload, rec.isGzip);
       if (jsonStr) {
-        return JSON.parse(jsonStr);
+        const res = JSON.parse(jsonStr);
+        MEMORY_BOOK_CACHE.set(bookId, res);
+        return res;
       }
     }
     return null;
@@ -5703,26 +5716,18 @@ async function executeBookDownload(book) {
       book.chapters = data.chapters;
       book._fullLoaded = true;
 
-      // Save to IndexedDB personal vault for zero future network requests
-      await saveBookToPersonalVault(book);
+      // Close modal and open book immediately with zero artificial delay
+      closeBookDownloadModal();
+      openBookInReader(book.id);
 
-      if (progressBar) progressBar.style.width = '100%';
-      if (progressPct) progressPct.textContent = '100%';
-      if (progressStatus) progressStatus.textContent = 'Ready! Launching reader...';
-
-      setTimeout(() => {
-        closeBookDownloadModal();
-        openBookInReader(book.id);
-      }, 350);
+      // Save to IndexedDB personal vault in background for subsequent offline reads
+      saveBookToPersonalVault(book).catch(() => {});
     } else {
       throw new Error('Invalid chapters format');
     }
   } catch (err) {
-    if (progressStatus) progressStatus.textContent = 'Opening standard view...';
-    setTimeout(() => {
-      closeBookDownloadModal();
-      openBookInReader(book.id);
-    }, 400);
+    closeBookDownloadModal();
+    openBookInReader(book.id);
   }
 }
 
