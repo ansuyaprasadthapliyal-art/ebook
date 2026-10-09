@@ -8163,7 +8163,7 @@ body {
 .intro-video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
 }
 
 /* App Shell Base (320px) */
