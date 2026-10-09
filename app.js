@@ -219,7 +219,7 @@ function initVideoPlayer() {
     loadAndPlayVideo(selectedVideo);
   }
 
-  // Video runs fully to natural completion without skip buttons or interruption
+  // Video runs fully to natural completion; clicking or tapping anywhere also immediately enters the library
   introVideo.addEventListener('ended', () => finishIntro(false));
   introVideo.addEventListener('error', () => finishIntro(true));
   introVideo.addEventListener('timeupdate', () => {
@@ -228,12 +228,17 @@ function initVideoPlayer() {
     }
   });
 
-  // Long safety fallback watchdog (15s) in case video decoding fails or media cannot load
+  if (introContainer) {
+    introContainer.addEventListener('click', () => finishIntro(false));
+    introContainer.style.cursor = 'pointer';
+  }
+
+  // Safety fallback watchdog (4s) so user is never blocked if media fails or buffers
   setTimeout(() => {
     if (isIntroActive) {
       finishIntro(false);
     }
-  }, 15000);
+  }, 4000);
 }
 
 function finishIntro(instant = false) {
@@ -1261,7 +1266,7 @@ sanitizeAccountsDbOnLoad();
 let purchasedBookIds = loadUserPurchasedBooks();
 let pendingPurchaseBookId = null;
 
-let activeNavMode = (typeof window !== 'undefined' && window.innerWidth <= 920) ? 'free' : 'home'; // 'home' | 'recent' | 'paid' | 'free'
+let activeNavMode = 'free'; // Default to 'free' so library is open and populated immediately on all devices
 let activeCategoryFilter = 'all';
 let searchQuery = '';
 let currentBook = null;
@@ -2501,21 +2506,20 @@ function renderBookshelf() {
     freeBadge.textContent = `${freeBooks.length} ${freeBooks.length === 1 ? 'Book' : 'Books'}`;
   }
 
-  // HOME SECTION: intentionally empty; Paid Book and Free Book are the catalog entry points.
-  const isHomeEmpty = activeNavMode === 'home';
+  // Section visibility: Home displays the featured collection, and each tab opens its dedicated section
+  const isHome = activeNavMode === 'home';
 
   if (homeEmptySection) {
-    homeEmptySection.style.display = isHomeEmpty ? 'block' : 'none';
-    if (isHomeEmpty) homeEmptySection.replaceChildren();
+    homeEmptySection.style.display = 'none';
   }
   if (continueBanner) {
-    continueBanner.style.display = (activeNavMode === 'recent') ? 'flex' : 'none';
+    continueBanner.style.display = (activeNavMode === 'recent' || isHome) ? 'flex' : 'none';
   }
   if (mobileCategories) {
-    mobileCategories.style.display = isHomeEmpty ? 'none' : 'flex';
+    mobileCategories.style.display = 'flex';
   }
   if (libraryMasterHeader) {
-    libraryMasterHeader.style.display = isHomeEmpty ? 'none' : 'flex';
+    libraryMasterHeader.style.display = 'flex';
   }
   if (recentSection) {
     recentSection.style.display = (activeNavMode === 'recent') ? 'block' : 'none';
@@ -2524,7 +2528,7 @@ function renderBookshelf() {
     paidSection.style.display = (activeNavMode === 'paid') ? 'block' : 'none';
   }
   if (freeSection) {
-    freeSection.style.display = (activeNavMode === 'free') ? 'block' : 'none';
+    freeSection.style.display = (activeNavMode === 'free' || isHome) ? 'block' : 'none';
   }
 
   if (recentGrid) {
