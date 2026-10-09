@@ -8577,10 +8577,15 @@ body.nav-drawer-open .nav-drawer-backdrop {
   box-sizing: border-box !important;
 }
 
+.reader-modal .lirea-page-body,
+.reader-book-spread .lirea-page-body,
+.lirea-page .lirea-page-body,
 .lirea-page-body {
-  max-width: clamp(45ch, 92%, 72ch) !important;
+  max-width: 100% !important;
+  width: 100% !important;
   margin-left: auto !important;
   margin-right: auto !important;
+  box-sizing: border-box !important;
   font-size: var(--page-font-size, var(--reader-size, clamp(16px, 4vw, 18px))) !important;
   line-height: var(--page-line-height, var(--reader-line, 1.62)) !important;
 }
@@ -8842,8 +8847,8 @@ body.nav-drawer-open .nav-drawer-backdrop {
     padding: 24px 36px 48px 36px;
   }
 
-  /* Reading text line length: 65-75 characters */
-  .lirea-page-body {
+  /* Reading text line length: 65-75 characters for standalone text, never reader pages */
+  .article-container .lirea-page-body {
     max-width: 72ch !important;
   }
 }
@@ -11146,6 +11151,7 @@ body {
 .module-body p {
   text-indent: 0 !important;
   margin-bottom: 0.5rem;
+  white-space: pre-line !important;
 }
 .module-ol {
   margin: 0.35rem 0 0.6rem 0;
@@ -11169,6 +11175,9 @@ body {
   border-radius: 4px;
   background: #f8fafc;
   box-sizing: border-box;
+}
+.schematic-body {
+  white-space: pre-line !important;
 }
 .schematic-tag {
   font-family: 'Space Grotesk', -apple-system, sans-serif;

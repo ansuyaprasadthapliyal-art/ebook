@@ -2116,7 +2116,8 @@ function handleBookCardClick(bookId) {
 
   // Check if saved in client-side IndexedDB vault
   checkBookInPersonalVault(book.id).then(cachedData => {
-    if (cachedData && cachedData.chapters && cachedData.chapters.length > 0) {
+    const isMasterValid = book.id !== 'book-focus-architecture' || (cachedData && cachedData.chapters && cachedData.chapters.length >= 16);
+    if (cachedData && cachedData.chapters && cachedData.chapters.length > 0 && isMasterValid) {
       book.chapters = cachedData.chapters;
       book._fullLoaded = true;
       openBookInReader(book.id);
@@ -4055,7 +4056,14 @@ function paginateStreamByMeasurement(ctx) {
         const words = item.text.split(' ');
         const hb = p.offsetTop;
         const avail = limit - hb;
-        if (words.length < 2 || (pageBlocks.length > 0 && avail < lineHeightPx * 2 * 0.98)) {
+
+        // If paragraph is short (< 35 words) or there is less than 2 full lines of room, push entire paragraph to next page
+        if (pageBlocks.length > 0 && (words.length < 35 || avail < lineHeightPx * 2.2)) {
+          m.removeChild(p);
+          break;
+        }
+
+        if (words.length < 2 || (pageBlocks.length > 0 && avail < lineHeightPx * 2.0)) {
           if (pageBlocks.length > 0) {
             m.removeChild(p);
             break;
@@ -4101,6 +4109,39 @@ function paginateStreamByMeasurement(ctx) {
           if (fitsK(mid)) lo = mid; else hi = mid;
         }
         k = Math.max(1, lo);
+
+        // Widow & Orphan Protection:
+        // 1. If first part is too short (< 14 words, ~2 lines), push whole paragraph to next page
+        if (k < 14 && pageBlocks.length > 0) {
+          m.removeChild(p);
+          break;
+        }
+
+        // 2. If remaining second part would be an isolated widow (< 14 words, ~2 lines), push whole paragraph to next page
+        if (words.length - k < 14 && pageBlocks.length > 0) {
+          m.removeChild(p);
+          break;
+        }
+
+        // 3. Prefer natural sentence boundary within the last 12 words of k
+        const minSentK = Math.max(14, k - 12);
+        let sentBreakK = -1;
+        for (let si = k; si >= minSentK; si--) {
+          const w = words[si - 1];
+          if (/[.?!]["'”’)]*$/.test(w)) {
+            sentBreakK = si;
+            break;
+          }
+        }
+        if (sentBreakK > 0) {
+          k = sentBreakK;
+        } else {
+          // 4. Never end the page on a dangling single/double letter word (e.g. 'A', 'I', 'to', 'in')
+          while (k > 14 && /^[a-zA-Z]{1,2}[.,;:!?"'”’)]*$/.test(words[k - 1])) {
+            k--;
+          }
+        }
+
         const rawFirst = words.slice(0, k).join(' ');
         const firstHtml = balance(rawFirst);
         p.innerHTML = esc(firstHtml);
@@ -4211,14 +4252,15 @@ async function ensurePdfDocLoaded(book) {
 }
 
 async function ensureFullBookLoaded(book, desiredPage = null) {
-  if (!book || book._fullLoaded || !/^book-/.test(book.id)) return;
+  if (!book || !/^book-/.test(book.id)) return;
+  if (book._fullLoaded && (book.id !== 'book-focus-architecture' || (book.chapters && book.chapters.length >= 16))) return;
   try {
     let data = null;
     const fullBundle = window.LIREA_FULL_BOOK_TEXTS || window.FULL_CATALOG_BUNDLE || window.FULL_BOOK_CHAPTERS;
-    if (fullBundle && fullBundle[book.id] && Array.isArray(fullBundle[book.id].chapters)) {
+    if (fullBundle && fullBundle[book.id] && Array.isArray(fullBundle[book.id].chapters) && (book.id !== 'book-focus-architecture' || fullBundle[book.id].chapters.length >= 16)) {
       data = fullBundle[book.id];
     } else {
-      const resp = await fetch(`books/${book.id}.json`);
+      const resp = await fetch(`books/${book.id}.json?v=v104_flawless`);
       if (resp.ok) {
         data = await resp.json();
       }
@@ -4747,7 +4789,7 @@ function fitPage(pageObj, sheetEl, headerEl, bodyEl, footerEl, book) {
     return;
   }
 
-  if ((isOriginalMode || pageObj.hasComplexLayout) && book && book._pdfDoc && !pageObj.canvasDataUrl) {
+  if (isOriginalMode && book && book._pdfDoc && !pageObj.canvasDataUrl) {
     renderHighResPdfPageFallback(pageObj, book, bodyEl);
     return;
   }
@@ -4756,18 +4798,14 @@ function fitPage(pageObj, sheetEl, headerEl, bodyEl, footerEl, book) {
   if (availH <= 60) return;
 
   // Gently adjust vertical padding & paragraph gap if needed, without distorting font size or line height
-  if (bodyEl.scrollHeight > availH + 2) {
-    const tighterGapEm = Math.max(0.24, typo.paraGapEm * 0.65);
+  if (bodyEl.scrollHeight > availH + 1) {
+    const tighterGapEm = Math.max(0.20, typo.paraGapEm * 0.60);
     sheetEl.style.setProperty('--page-para-gap', `${tighterGapEm.toFixed(2)}em`);
     const excessPx = (bodyEl.scrollHeight - availH) + 2;
-    const trimTop = Math.min(typo.padTop - 10, Math.ceil(excessPx * 0.55));
-    const trimBottom = Math.min(typo.padBottom - 8, Math.ceil(excessPx * 0.45));
-    sheetEl.style.setProperty('--page-pad-top', `${Math.max(10, typo.padTop - trimTop)}px`);
-    sheetEl.style.setProperty('--page-pad-bottom', `${Math.max(8, typo.padBottom - trimBottom)}px`);
-  }
-
-  if (bodyEl.scrollHeight > bodyEl.clientHeight + 4 && book && book._pdfDoc && !pageObj.canvasDataUrl) {
-    renderHighResPdfPageFallback(pageObj, book, bodyEl);
+    const trimTop = Math.min(typo.padTop - 8, Math.ceil(excessPx * 0.55));
+    const trimBottom = Math.min(typo.padBottom - 6, Math.ceil(excessPx * 0.45));
+    sheetEl.style.setProperty('--page-pad-top', `${Math.max(8, typo.padTop - trimTop)}px`);
+    sheetEl.style.setProperty('--page-pad-bottom', `${Math.max(6, typo.padBottom - trimBottom)}px`);
   }
 }
 
@@ -5907,7 +5945,7 @@ async function executeBookDownload(book) {
     if (progressBar) progressBar.style.width = '25%';
     if (progressPct) progressPct.textContent = '25%';
 
-    const resp = await fetch(`books/${book.id}.json`);
+    const resp = await fetch(`books/${book.id}.json?v=v104_flawless`);
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
 
     if (progressBar) progressBar.style.width = '65%';
