@@ -28,15 +28,32 @@
   <link rel="icon" type="image/png" sizes="512x512" href="icon-seal-512.png">
   <link rel="apple-touch-icon" href="icon-seal-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-seal-192.png">
-  <link rel="stylesheet" href="style.css?v=v105_fixed_pages">
+  <link rel="stylesheet" href="style.css?v=v106_release_now">
   <script>
     if ('serviceWorker' in navigator && typeof caches !== 'undefined') {
       caches.keys().then(function(keys) {
         keys.forEach(function(k) {
-          if (k !== 'lirea-cache-v104') caches.delete(k);
+          if (k !== 'lirea-cache-v106') caches.delete(k);
         });
       });
     }
+    try {
+      var req = indexedDB.open('LireaPersonalVault', 1);
+      req.onsuccess = function(e) {
+        var db = e.target.result;
+        if (db && db.objectStoreNames.contains('vault_books')) {
+          var tx = db.transaction(['vault_books'], 'readwrite');
+          var st = tx.objectStore('vault_books');
+          var g = st.get('book-focus-architecture');
+          g.onsuccess = function() {
+            var b = g.result;
+            if (b && b.chapters && (!b.chapters[13] || !b.chapters[13].paragraphs || b.chapters[13].paragraphs.length < 40)) {
+              st.delete('book-focus-architecture');
+            }
+          };
+        }
+      };
+    } catch(e) {}
   </script>
 </head>
 <body>
@@ -1686,7 +1703,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="books/trending_100_catalog.js?v=se46"></script>
   <script src="covers/cover_registry.js?v=se46"></script>
-  <script src="app.js?v=v105_fixed_pages"></script>
+  <script src="app.js?v=v106_release_now"></script>
   <script src="cover_engine.js?v=se46"></script>
 
 </body>

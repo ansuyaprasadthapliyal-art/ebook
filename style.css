@@ -11195,8 +11195,9 @@ body {
   color: #0f172a;
 }
 .schematic-card {
-  margin: 0.8rem 0;
-  padding: 1rem 1.25rem;
+  margin: 0.5rem auto !important;
+  max-width: 96% !important;
+  padding: 0.75rem 1rem !important;
   border: 1.5px solid #cbd5e1;
   border-top: 3px solid #8c6639;
   border-radius: 4px;
@@ -11206,28 +11207,28 @@ body {
 .schematic-body {
   white-space: pre-line !important;
   font-family: inherit;
-  font-size: 0.88em;
-  line-height: 1.55;
+  font-size: 0.78rem !important;
+  line-height: 1.42 !important;
   color: var(--book-ink, var(--paper-ink, #1e293b));
 }
 .schematic-tag {
   font-family: 'Space Grotesk', -apple-system, sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.68rem !important;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #8c6639;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.25rem !important;
   text-align: center;
 }
 .schematic-title {
   font-family: 'Cinzel', serif;
-  font-size: 1.05rem;
+  font-size: 0.95rem !important;
   font-weight: 700;
   color: var(--book-ink, #0f172a);
   text-align: center;
   text-transform: uppercase;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem !important;
 }
 .schematic-desc {
   font-family: 'Literata', Georgia, serif;

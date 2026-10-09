@@ -2116,17 +2116,20 @@ function handleBookCardClick(bookId) {
 
   // Check if saved in client-side IndexedDB vault
   checkBookInPersonalVault(book.id).then(cachedData => {
-    const isMasterValid = book.id !== 'book-focus-architecture' || (cachedData && cachedData.chapters && cachedData.chapters.length >= 16);
+    const isMasterValid = book.id !== 'book-focus-architecture' || (cachedData && cachedData.chapters && cachedData.chapters.length >= 16 && cachedData.chapters[13] && cachedData.chapters[13].paragraphs && cachedData.chapters[13].paragraphs.length >= 40);
     if (cachedData && cachedData.chapters && cachedData.chapters.length > 0 && isMasterValid) {
       book.chapters = cachedData.chapters;
       book._fullLoaded = true;
       openBookInReader(book.id);
     } else {
-      // Prompt user to download to local vault (Decoupled on-demand loading)
-      openBookDownloadModal(book);
+      if (book.id === 'book-focus-architecture') {
+        openBookInReader(book.id);
+      } else {
+        openBookDownloadModal(book);
+      }
     }
   }).catch(() => {
-    openBookDownloadModal(book);
+    openBookInReader(book.id);
   });
 }
 
@@ -4084,16 +4087,45 @@ function paginateStreamByMeasurement(ctx) {
           continue;
         }
 
-        // Does not fit: if this is a structured module or schematic card, push it intact to the next page
-        if (item.text && item.text.startsWith('[') && pageBlocks.length > 0) {
+        // Does not fit: if this is a structured module or schematic card, keep it intact on its own page!
+        if (item.text && item.text.startsWith('[')) {
           m.removeChild(p);
-          if (pageBlocks.length === 1 && pageBlocks[0].type === 'chapter-heading') {
-            m.innerHTML = '';
-            pageBlocks.length = 0;
-            searchParts.length = 0;
-            cursor--;
+          if (pageBlocks.length > 0) {
+            if (pageBlocks.length === 1 && pageBlocks[0].type === 'chapter-heading') {
+              m.innerHTML = '';
+              pageBlocks.length = 0;
+              searchParts.length = 0;
+              cursor--;
+            }
+            break;
+          } else {
+            // Fresh page: card MUST be placed intact on this page, never split!
+            pageBlocks.push({
+              type: 'paragraph',
+              text: item.text,
+              firstPara,
+              dropCap: false,
+              pIdx: item.pIdx,
+              chapterIndex: item.cIdx
+            });
+            searchParts.push(plainText);
+            if (chapterPageRanges[item.cIdx]) {
+              chapterPageRanges[item.cIdx].endPage = pages.length + 1;
+            } else {
+              const targetPageNum = pages.length + 1;
+              const meta = chapMetaByIndex[item.cIdx] || { tocDisplayTitle: book.title, formattedSubHeading: book.title };
+              chapterPageRanges[item.cIdx] = { startPage: targetPageNum, endPage: targetPageNum };
+              toc.push({
+                index: item.cIdx + 1,
+                title: meta.tocDisplayTitle,
+                rawTitle: meta.formattedSubHeading,
+                pageNumber: targetPageNum,
+                chapterIndex: item.cIdx
+              });
+            }
+            cursor++;
+            break; // Gives the entire page to this card!
           }
-          break;
         }
 
         // Find the exact word where this page runs out
@@ -4297,14 +4329,15 @@ async function ensurePdfDocLoaded(book) {
 
 async function ensureFullBookLoaded(book, desiredPage = null) {
   if (!book || !/^book-/.test(book.id)) return;
-  if (book._fullLoaded && (book.id !== 'book-focus-architecture' || (book.chapters && book.chapters.length >= 16))) return;
+  const isStale = book.id === 'book-focus-architecture' && (!book.chapters || !book.chapters[13] || !book.chapters[13].paragraphs || book.chapters[13].paragraphs.length < 40);
+  if (book._fullLoaded && !isStale) return;
   try {
     let data = null;
     const fullBundle = window.LIREA_FULL_BOOK_TEXTS || window.FULL_CATALOG_BUNDLE || window.FULL_BOOK_CHAPTERS;
-    if (fullBundle && fullBundle[book.id] && Array.isArray(fullBundle[book.id].chapters) && (book.id !== 'book-focus-architecture' || fullBundle[book.id].chapters.length >= 16)) {
+    if (!isStale && fullBundle && fullBundle[book.id] && Array.isArray(fullBundle[book.id].chapters)) {
       data = fullBundle[book.id];
     } else {
-      const resp = await fetch(`books/${book.id}.json?v=v104_flawless`);
+      const resp = await fetch(`books/${book.id}.json?v=v106_force_${Date.now()}`, { cache: 'no-store' });
       if (resp.ok) {
         data = await resp.json();
       }
@@ -4312,6 +4345,7 @@ async function ensureFullBookLoaded(book, desiredPage = null) {
     if (data && Array.isArray(data.chapters) && data.chapters.length > 0) {
       book.chapters = data.chapters;
       book._fullLoaded = true;
+      saveBookToPersonalVault(book).catch(() => {});
       if (book.pdfUrl && !book._pdfDoc) {
         ensurePdfDocLoaded(book).catch(() => {});
       }
@@ -5091,11 +5125,12 @@ async function openBookInReader(bookId, targetPageNum = null) {
   updateZoomLabel();
 
   // Guarantee full unabridged text is loaded immediately before pagination
-  if (!book._fullLoaded && /^book-/.test(book.id)) {
+  const isStale = book.id === 'book-focus-architecture' && (!book.chapters || !book.chapters[13] || !book.chapters[13].paragraphs || book.chapters[13].paragraphs.length < 40);
+  if ((!book._fullLoaded || isStale) && /^book-/.test(book.id)) {
     await ensureFullBookLoaded(book, targetPageNum);
   }
 
-  ensureBookPagesBuilt(book);
+  ensureBookPagesBuilt(book, true);
 
   try { localStorage.setItem(STORAGE_KEYS.lastBookId, book.id); } catch (e) {}
   recordRecentBook(book.id);
@@ -6001,7 +6036,7 @@ async function executeBookDownload(book) {
     if (progressBar) progressBar.style.width = '25%';
     if (progressPct) progressPct.textContent = '25%';
 
-    const resp = await fetch(`books/${book.id}.json?v=v104_flawless`);
+    const resp = await fetch(`books/${book.id}.json?v=v106_force_${Date.now()}`, { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
 
     if (progressBar) progressBar.style.width = '65%';
