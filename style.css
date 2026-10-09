@@ -572,6 +572,81 @@ body {
   pointer-events: none !important;
 }
 
+.intro-unmute-badge {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 9999px;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(174, 119, 32, 0.35);
+  cursor: pointer;
+  z-index: 2005;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: pulseAudioBadge 2.2s infinite ease-in-out;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+@keyframes pulseAudioBadge {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), 0 0 16px rgba(174, 119, 32, 0.25);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), 0 0 28px rgba(174, 119, 32, 0.6);
+  }
+}
+
+.intro-unmute-badge.active-sound {
+  background: rgba(16, 110, 80, 0.92);
+  border-color: rgba(52, 211, 153, 0.5);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(52, 211, 153, 0.4);
+  animation: none;
+}
+
+.intro-skip-corner-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2010;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.2s ease;
+}
+
+.intro-skip-corner-btn:hover {
+  background: rgba(15, 23, 42, 0.95);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-1px);
+}
+
 
 
 /* ========================================================

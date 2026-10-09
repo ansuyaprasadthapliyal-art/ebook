@@ -133,19 +133,34 @@ function removeAudioUnlockListeners() {
 
 function attachAudioUnlockOnFirstInteraction() {
   removeAudioUnlockListeners();
-  unlockAudioHandler = () => {
+  const unmuteBadge = document.getElementById('intro-unmute-badge');
+  if (unmuteBadge && introVideo && introVideo.muted) {
+    unmuteBadge.style.display = 'flex';
+  }
+  unlockAudioHandler = (e) => {
+    const skipBtn = document.getElementById('intro-skip-corner-btn');
+    if (e && e.target && skipBtn && (e.target === skipBtn || skipBtn.contains(e.target))) {
+      return;
+    }
     removeAudioUnlockListeners();
-    if (!introVideo || !isIntroActive || !introVideo.muted) {
+    if (!introVideo || !isIntroActive) {
       return;
     }
     introVideo.defaultMuted = false;
     introVideo.muted = false;
     introVideo.volume = 1.0;
+    if (unmuteBadge) {
+      unmuteBadge.classList.add('active-sound');
+      unmuteBadge.innerHTML = '<span class="unmute-icon">🔊</span><span class="unmute-text">Sound Active</span>';
+      setTimeout(() => {
+        unmuteBadge.style.opacity = '0';
+        setTimeout(() => { unmuteBadge.style.display = 'none'; }, 400);
+      }, 1500);
+    }
     const p = introVideo.play();
     if (p !== undefined) {
       p.catch(() => {
         introVideo.muted = true;
-        introVideo.play().catch(() => finishIntro(true));
       });
     }
   };
@@ -219,7 +234,7 @@ function initVideoPlayer() {
     loadAndPlayVideo(selectedVideo);
   }
 
-  // Video runs fully to natural completion; clicking or tapping anywhere also immediately enters the library
+  // Video runs fully to natural completion
   introVideo.addEventListener('ended', () => finishIntro(false));
   introVideo.addEventListener('error', () => finishIntro(true));
   introVideo.addEventListener('timeupdate', () => {
@@ -228,17 +243,20 @@ function initVideoPlayer() {
     }
   });
 
-  if (introContainer) {
-    introContainer.addEventListener('click', () => finishIntro(false));
-    introContainer.style.cursor = 'pointer';
+  const skipBtn = document.getElementById('intro-skip-corner-btn');
+  if (skipBtn) {
+    skipBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      finishIntro(false);
+    });
   }
 
-  // Safety fallback watchdog (20s) — only fires if video fails to load or play at all
+  // Safety fallback watchdog (25s) — only fires if video genuinely fails to play
   setTimeout(() => {
-    if (isIntroActive) {
+    if (isIntroActive && (!introVideo.currentTime || introVideo.paused)) {
       finishIntro(false);
     }
-  }, 20000);
+  }, 25000);
 }
 
 function finishIntro(instant = false) {
@@ -2625,9 +2643,7 @@ function renderBookshelf() {
 
   bindBookCardsAndVaultDeleteButtons(document);
 
-  if (!isHomeEmpty) {
-    renderContinueBanner();
-  }
+  renderContinueBanner();
 }
 
 function bindBookCardsAndVaultDeleteButtons(rootEl = document) {

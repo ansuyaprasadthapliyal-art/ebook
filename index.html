@@ -28,12 +28,12 @@
   <link rel="icon" type="image/png" sizes="512x512" href="icon-seal-512.png">
   <link rel="apple-touch-icon" href="icon-seal-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-seal-192.png">
-  <link rel="stylesheet" href="style.css?v=v109_video_paths_ok">
+  <link rel="stylesheet" href="style.css?v=v110_permanent_audio_fix">
   <script>
     if ('serviceWorker' in navigator && typeof caches !== 'undefined') {
       caches.keys().then(function(keys) {
         keys.forEach(function(k) {
-          if (k !== 'lirea-cache-v109') caches.delete(k);
+          if (k !== 'lirea-cache-v110') caches.delete(k);
         });
       });
     }
@@ -57,11 +57,20 @@
       preload="metadata">
       Your browser does not support HTML5 video.
     </video>
+    <div id="intro-unmute-badge" class="intro-unmute-badge" style="display: none;">
+      <span class="unmute-icon">🔊</span>
+      <span class="unmute-text">Tap anywhere for sound</span>
+    </div>
+    <button type="button" id="intro-skip-corner-btn" class="intro-skip-corner-btn" aria-label="Enter Sanctuary">
+      <span>Enter Sanctuary &rarr;</span>
+    </button>
   </div>
   <script>
     (function () {
       var v = document.getElementById('intro-video');
       var container = document.getElementById('intro-container');
+      var unmuteBadge = document.getElementById('intro-unmute-badge');
+      var skipBtn = document.getElementById('intro-skip-corner-btn');
       if (!v) return;
 
       var w = window.innerWidth || 1024;
@@ -112,32 +121,60 @@
         }
       }
 
-      // Video runs fully to natural completion; clicking or tapping anywhere also immediately enters
+      // Video runs fully to natural completion
       v.addEventListener('ended', triggerEnter);
       v.addEventListener('error', function() { triggerEnter(); });
-      if (container) {
-        container.addEventListener('click', function() { triggerEnter(); });
-        container.style.cursor = 'pointer';
+
+      // Explicit skip button if the user wants to enter immediately
+      if (skipBtn) {
+        skipBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          triggerEnter();
+        });
       }
 
-      // Safety watchdog: only triggers if video fails to load completely (20s fallback)
+      function enableAudioNow() {
+        v.muted = false;
+        v.volume = 1.0;
+        if (unmuteBadge) {
+          unmuteBadge.classList.add('active-sound');
+          unmuteBadge.innerHTML = '<span class="unmute-icon">🔊</span><span class="unmute-text">Sound Active</span>';
+          setTimeout(function() {
+            unmuteBadge.style.opacity = '0';
+            setTimeout(function() { unmuteBadge.style.display = 'none'; }, 400);
+          }, 1500);
+        }
+      }
+
+      // Tapping/clicking anywhere unmutes the audio without interrupting the video
+      if (container) {
+        container.addEventListener('click', function(e) {
+          if (e.target === skipBtn || (skipBtn && skipBtn.contains(e.target))) return;
+          if (v.muted) {
+            enableAudioNow();
+          }
+        });
+      }
+
+      // Safety watchdog: only triggers if video genuinely fails to play (25s fallback)
       setTimeout(function() {
         var c = document.getElementById('intro-container');
-        if (c && c.style.display !== 'none') {
+        if (c && c.style.display !== 'none' && (!v.currentTime || v.paused)) {
           triggerEnter();
         }
-      }, 20000);
+      }, 25000);
 
-      // Play with sound immediately
+      // Attempt immediate unmuted playback
       var p = v.play();
       if (p && typeof p.catch === 'function') {
         p.catch(function () {
-          // If browser policy temporarily blocks unmuted autoplay, start muted and seamlessly unlock audio on first interaction
+          // If browser policy blocks unmuted autoplay, start muted and prompt for 1-tap sound
           v.muted = true;
+          if (unmuteBadge) unmuteBadge.style.display = 'flex';
           v.play().then(function() {
-            var unlock = function() {
-              v.muted = false;
-              v.volume = 1.0;
+            var unlock = function(e) {
+              if (e && e.target && skipBtn && (e.target === skipBtn || skipBtn.contains(e.target))) return;
+              enableAudioNow();
               ['click', 'touchstart', 'keydown'].forEach(function(ev) {
                 window.removeEventListener(ev, unlock, true);
               });
@@ -1690,7 +1727,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="books/trending_100_catalog.js?v=se46"></script>
   <script src="covers/cover_registry.js?v=se46"></script>
-  <script src="app.js?v=v109_video_paths_ok"></script>
+  <script src="app.js?v=v110_permanent_audio_fix"></script>
   <script src="cover_engine.js?v=se46"></script>
 
 </body>
