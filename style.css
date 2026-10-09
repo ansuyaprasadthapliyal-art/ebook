@@ -10015,8 +10015,35 @@ body.nav-drawer-open .nav-drawer-backdrop {
 .reader-modal[data-paper-stock="blueprint"] .lirea-chapter-banner h1,
 .reader-modal[data-paper-stock="starlight"] .lirea-chapter-banner h1,
 .reader-modal[data-paper-stock="cyber"] .lirea-chapter-banner h1,
-.reader-modal[data-paper-stock="velvet"] .lirea-chapter-banner h1 {
-  color: var(--book-ink) !important;
+.reader-modal[data-theme="night"] .schematic-card,
+.reader-modal[data-theme="dark"] .schematic-card,
+.reader-modal[data-theme="blueprint"] .schematic-card,
+.reader-modal[data-theme="starlight"] .schematic-card,
+.reader-modal[data-theme="cyber"] .schematic-card,
+.reader-modal[data-theme="velvet"] .schematic-card,
+.reader-modal[data-paper-stock="night"] .schematic-card,
+.reader-modal[data-paper-stock="dark"] .schematic-card,
+.reader-modal[data-paper-stock="blueprint"] .schematic-card,
+.reader-modal[data-paper-stock="starlight"] .schematic-card,
+.reader-modal[data-paper-stock="cyber"] .schematic-card,
+.reader-modal[data-paper-stock="velvet"] .schematic-card {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  border-top-color: #c9a96e !important;
+}
+.reader-modal[data-theme="night"] .schematic-title,
+.reader-modal[data-theme="dark"] .schematic-title,
+.reader-modal[data-theme="blueprint"] .schematic-title,
+.reader-modal[data-theme="starlight"] .schematic-title,
+.reader-modal[data-theme="cyber"] .schematic-title,
+.reader-modal[data-theme="velvet"] .schematic-title,
+.reader-modal[data-paper-stock="night"] .schematic-title,
+.reader-modal[data-paper-stock="dark"] .schematic-title,
+.reader-modal[data-paper-stock="blueprint"] .schematic-title,
+.reader-modal[data-paper-stock="starlight"] .schematic-title,
+.reader-modal[data-paper-stock="cyber"] .schematic-title,
+.reader-modal[data-paper-stock="velvet"] .schematic-title {
+  color: var(--book-ink, #f1f5f9) !important;
 }
 
 
@@ -11168,16 +11195,20 @@ body {
   color: #0f172a;
 }
 .schematic-card {
-  margin: 1.25rem 0;
+  margin: 0.8rem 0;
   padding: 1rem 1.25rem;
   border: 1.5px solid #cbd5e1;
   border-top: 3px solid #8c6639;
   border-radius: 4px;
-  background: #f8fafc;
+  background: rgba(140, 102, 57, 0.04);
   box-sizing: border-box;
 }
 .schematic-body {
   white-space: pre-line !important;
+  font-family: inherit;
+  font-size: 0.88em;
+  line-height: 1.55;
+  color: var(--book-ink, var(--paper-ink, #1e293b));
 }
 .schematic-tag {
   font-family: 'Space Grotesk', -apple-system, sans-serif;
@@ -11193,7 +11224,7 @@ body {
   font-family: 'Cinzel', serif;
   font-size: 1.05rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--book-ink, #0f172a);
   text-align: center;
   text-transform: uppercase;
   margin-bottom: 0.5rem;

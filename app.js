@@ -3592,9 +3592,10 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
       validParas.push({ text: `${chap.title || `Chapter ${cIdx + 1}`}`, origIdx: 0 });
     }
 
-    const formattedSubHeading = deriveDescriptiveChapterTitle(rawChapTitle, validParas, cIdx, book.title);
-    const cleanSubHeading = formattedSubHeading;
-    const tocDisplayTitle = `${cIdx + 1}. ${formattedSubHeading}`;
+    const isBackOrFrontMatter = /^(?:a note|introduction|epilogue|final benediction|benediction|official master register|certificate|your attention advantage|closing reflection|references|selected bibliography|about dr|curator note|colophon|end of book|preface|foreword|afterword|appendix)/i.test(rawChapTitle) || /^(?:a note|introduction|epilogue|final benediction|benediction|official master register|certificate|your attention advantage|closing reflection|references|selected bibliography|about dr|curator note|colophon|end of book|preface|foreword|afterword|appendix)/i.test(formattedSubHeading);
+
+    const isStandAloneCard = validParas.length === 1 && /\[(?:OFFICIAL MASTER REGISTER|CERTIFICATE)/i.test(validParas[0]?.text || '');
+    const tocDisplayTitle = isBackOrFrontMatter ? formattedSubHeading : `${cIdx + 1}. ${formattedSubHeading}`;
 
     const titleWrapLines = Math.max(1, Math.ceil((formattedSubHeading.length * 1.12) / charsPerLine));
     const bannerHeightPx = (2.15 + titleWrapLines * 1.32) * typo.fontSizePx;
@@ -3608,13 +3609,21 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
       bannerLinesCost
     };
 
-    streamItems.push({
-      kind: 'heading',
-      cIdx,
-      chapterNum: String(cIdx + 1),
-      text: formattedSubHeading.toUpperCase(),
-      linesCost: bannerLinesCost
-    });
+    if (!isStandAloneCard) {
+      let chapNumberStr = '';
+      if (!isBackOrFrontMatter) {
+        const mRom = rawChapTitle.match(/Chapter\s+([IVXLCDM\d]+)/i);
+        chapNumberStr = mRom ? mRom[1] : String(cIdx + 1);
+      }
+      streamItems.push({
+        kind: 'heading',
+        cIdx,
+        chapterNum: chapNumberStr,
+        isBackmatter: isBackOrFrontMatter,
+        text: formattedSubHeading.toUpperCase(),
+        linesCost: bannerLinesCost
+      });
+    }
 
     let seenFirstTextPara = false;
     validParas.forEach((pObj) => {
@@ -3631,12 +3640,13 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
       }
       const isFirst = !seenFirstTextPara;
       seenFirstTextPara = true;
+      const skipDropCap = isBackOrFrontMatter || (pObj.text && (pObj.text.startsWith('[') || pObj.text.startsWith('<strong') || pObj.text.startsWith('❦')));
       streamItems.push({
         kind: 'paragraph',
         cIdx,
         text: pObj.text,
-        isChapterFirstPara: isFirst,
-        noIndent: isFirst,
+        isChapterFirstPara: isFirst && !skipDropCap,
+        noIndent: isFirst || isBackOrFrontMatter || (pObj.text && (pObj.text.startsWith('<strong') || pObj.text.startsWith('❦'))),
         pIdx: pObj.origIdx
       });
     });
@@ -3743,9 +3753,19 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
           chapterIndex: item.cIdx
         });
         searchParts.push(plainText);
-        lineSum += totalCost;
         if (chapterPageRanges[item.cIdx]) {
           chapterPageRanges[item.cIdx].endPage = pages.length + 1;
+        } else {
+          const targetPageNum = pages.length + 1;
+          const meta = chapMetaByIndex[item.cIdx] || { tocDisplayTitle: book.title, formattedSubHeading: book.title };
+          chapterPageRanges[item.cIdx] = { startPage: targetPageNum, endPage: targetPageNum };
+          toc.push({
+            index: item.cIdx + 1,
+            title: meta.tocDisplayTitle,
+            rawTitle: meta.formattedSubHeading,
+            pageNumber: targetPageNum,
+            chapterIndex: item.cIdx
+          });
         }
         cursor++;
       } else {
@@ -3886,22 +3906,27 @@ function paginateStreamByMeasurement(ctx) {
     const limit = typo.bodyHeightPx - 2;
     const maxLinesEst = typo.bodyHeightPx / lineHeightPx;
     const paraGapLines = (typo.paraGapEm * typo.fontSizePx) / lineHeightPx;
-    const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/<(?!\/?em>)/g, '&lt;');
+    const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/<(?!\/?(?:em|strong|b)>)/gi, '&lt;');
     const balance = (h) => {
       const o = (h.match(/<em>/gi) || []).length;
       const c = (h.match(/<\/em>/gi) || []).length;
       return o > c ? h + '</em>' : h;
     };
-    const plainOf = (t) => String(t).replace(/<\/?em>/gi, '');
+    const plainOf = (t) => String(t).replace(/<\/?(?:em|strong|b)>/gi, '');
     const figMaxPx = Math.min(8.2 * lineHeightPx, typo.sheetH * 0.34);
     const height = () => m.offsetHeight;
 
     const makeHeading = (item) => {
       const d = document.createElement('div');
       d.className = 'lirea-chapter-banner';
-      const raw = item.chapterNum || '1';
-      const chapNum = /^(?:chapter|part|scene|act|stave|book)\b/i.test(raw) ? raw : `Chapter ${raw}`;
-      d.innerHTML = `<span class="gpb-chapter-num">${esc(chapNum)}</span><h1>${esc(item.text)}</h1>`;
+      const raw = item.chapterNum || '';
+      const isBackmatter = item.isBackmatter || !raw || /^(?:a note|introduction|epilogue|final benediction|benediction|official master register|certificate|your attention advantage|closing reflection|references|selected bibliography|about dr|curator note|colophon|end of book|preface|foreword|afterword|appendix)/i.test(item.text);
+      if (isBackmatter) {
+        d.innerHTML = `<h1>${esc(item.text)}</h1>`;
+      } else {
+        const chapNum = /^(?:chapter|part|scene|act|stave|book)\b/i.test(raw) ? raw : `Chapter ${raw}`;
+        d.innerHTML = `<span class="gpb-chapter-num">${esc(chapNum)}</span><h1>${esc(item.text)}</h1>`;
+      }
       return d;
     };
     const makeParagraph = (text, cls) => {
@@ -3912,7 +3937,7 @@ function paginateStreamByMeasurement(ctx) {
           const title = (mSpecial[2] || '').trim();
           const rest = mSpecial[3].trim();
           const container = document.createElement('div');
-          if (tag.includes('ILLUSTRATION') || tag.includes('SCHEMATIC') || tag.includes('BLUEPRINT')) {
+          if (tag.includes('ILLUSTRATION') || tag.includes('SCHEMATIC') || tag.includes('BLUEPRINT') || tag.includes('REGISTER') || tag.includes('CERTIFICATE')) {
             container.className = 'schematic-card';
             container.innerHTML = `
               <div class="schematic-tag">${esc(tag)}</div>
@@ -4041,7 +4066,20 @@ function paginateStreamByMeasurement(ctx) {
           });
           searchParts.push(plainText);
           estLines += estCost;
-          if (chapterPageRanges[item.cIdx]) chapterPageRanges[item.cIdx].endPage = pages.length + 1;
+          if (chapterPageRanges[item.cIdx]) {
+            chapterPageRanges[item.cIdx].endPage = pages.length + 1;
+          } else {
+            const targetPageNum = pages.length + 1;
+            const meta = chapMetaByIndex[item.cIdx] || { tocDisplayTitle: book.title, formattedSubHeading: book.title };
+            chapterPageRanges[item.cIdx] = { startPage: targetPageNum, endPage: targetPageNum };
+            toc.push({
+              index: item.cIdx + 1,
+              title: meta.tocDisplayTitle,
+              rawTitle: meta.formattedSubHeading,
+              pageNumber: targetPageNum,
+              chapterIndex: item.cIdx
+            });
+          }
           cursor++;
           continue;
         }
@@ -4049,6 +4087,12 @@ function paginateStreamByMeasurement(ctx) {
         // Does not fit: if this is a structured module or schematic card, push it intact to the next page
         if (item.text && item.text.startsWith('[') && pageBlocks.length > 0) {
           m.removeChild(p);
+          if (pageBlocks.length === 1 && pageBlocks[0].type === 'chapter-heading') {
+            m.innerHTML = '';
+            pageBlocks.length = 0;
+            searchParts.length = 0;
+            cursor--;
+          }
           break;
         }
 
@@ -4395,7 +4439,11 @@ function applyTextHighlightsAndSearch(rawText, chapterIndex, pIdx) {
     .replace(/(?<![a-zA-Z0-9])_|_(?![a-zA-Z0-9])/g, '');
   let safeHtml = escapeHTML(normalized)
     .replace(/&lt;em&gt;/gi, '<em>')
-    .replace(/&lt;\/em&gt;/gi, '</em>');
+    .replace(/&lt;\/em&gt;/gi, '</em>')
+    .replace(/&lt;strong&gt;/gi, '<strong>')
+    .replace(/&lt;\/strong&gt;/gi, '</strong>')
+    .replace(/&lt;b&gt;/gi, '<b>')
+    .replace(/&lt;\/b&gt;/gi, '</b>');
 
   if (currentBook) {
     const bookHighlights = highlightsAndNotes.filter(
@@ -4654,7 +4702,15 @@ function getRenderedPageContentHTML(book, pageNumber) {
       const combinedStyle = `${alignStyle}${colorStyle}${fontStyle}${weightStyle}${italicStyle}`;
 
       if (blk.type === 'chapter-heading') {
-        const rawNum = blk.chapterNum || String((pageObj.chapterIndex || 0) + 1);
+        const rawNum = blk.chapterNum || '';
+        const isBackmatter = blk.isBackmatter || !rawNum || /^(?:a note|introduction|epilogue|final benediction|benediction|official master register|certificate|your attention advantage|closing reflection|references|selected bibliography|about dr|curator note|colophon|end of book|preface|foreword|afterword|appendix)/i.test(blk.text);
+        if (isBackmatter) {
+          return `
+            <div class="lirea-chapter-banner" style="${alignStyle}">
+              <h1>${applyTextHighlightsAndSearch(blk.text, pageObj.chapterIndex, idx)}</h1>
+            </div>
+          `;
+        }
         const chapNum = /^(?:chapter|part|scene|act|stave|book)\b/i.test(rawNum) ? rawNum : `Chapter ${rawNum}`;
         return `
           <div class="lirea-chapter-banner" style="${alignStyle}">
@@ -4684,7 +4740,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
           const title = (m[2] || '').trim();
           const rest = m[3].trim();
 
-          if (tag.includes('ILLUSTRATION') || tag.includes('SCHEMATIC') || tag.includes('BLUEPRINT')) {
+          if (tag.includes('ILLUSTRATION') || tag.includes('SCHEMATIC') || tag.includes('BLUEPRINT') || tag.includes('REGISTER') || tag.includes('CERTIFICATE')) {
             return `
               <div class="schematic-card" data-p-idx="${blk.pIdx !== undefined ? blk.pIdx : idx}">
                 <div class="schematic-tag">${escapeHTML(tag)}</div>
