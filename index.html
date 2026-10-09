@@ -28,12 +28,12 @@
   <link rel="icon" type="image/png" sizes="512x512" href="icon-seal-512.png">
   <link rel="apple-touch-icon" href="icon-seal-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-seal-192.png">
-  <link rel="stylesheet" href="style.css?v=v107_open_all">
+  <link rel="stylesheet" href="style.css?v=v108_video_fix">
   <script>
     if ('serviceWorker' in navigator && typeof caches !== 'undefined') {
       caches.keys().then(function(keys) {
         keys.forEach(function(k) {
-          if (k !== 'lirea-cache-v107') caches.delete(k);
+          if (k !== 'lirea-cache-v108') caches.delete(k);
         });
       });
     }
@@ -70,19 +70,19 @@
       var isMobile = (w < 680 || shortSide <= 540) && !(/iPad|Tablet/i.test(navigator.userAgent || ''));
       var pool = isMobile
         ? [
-            'videos/mobile/scene-1-sparks.mp4?v=2',
-            'videos/mobile/scene-2-petals.mp4?v=2',
-            'videos/mobile/scene-3-ink.mp4?v=2',
-            'videos/mobile/scene-4-clock.mp4?v=2',
-            'videos/mobile/scene-5-wax.mp4?v=2',
-            'videos/mobile/scene-6-curtains.mp4?v=2'
+            'videos/tablet/scene-1-sparks.mp4?v=2',
+            'videos/tablet/scene-2-petals.mp4?v=2',
+            'videos/tablet/scene-3-ink.mp4?v=2',
+            'videos/tablet/scene-4-clock.mp4?v=2',
+            'videos/tablet/scene-5-wax.mp4?v=2',
+            'videos/tablet/scene-6-curtains.mp4?v=2'
           ]
         : [
-            'videos/laptop/scene-1-lotus.mp4?v=2',
-            'videos/laptop/scene-2-gold-dust.mp4?v=2',
-            'videos/laptop/scene-3-silk.mp4?v=2',
-            'videos/laptop/scene-4-light.mp4?v=2',
-            'videos/laptop/scene-5-wax-reveal.mp4?v=2'
+            'videos/tablet/scene-1-lotus.mp4?v=2',
+            'videos/tablet/scene-2-gold-dust.mp4?v=2',
+            'videos/tablet/scene-3-silk.mp4?v=2',
+            'videos/tablet/scene-4-light.mp4?v=2',
+            'videos/tablet/scene-5-wax-reveal.mp4?v=2'
           ];
       var lastKey = isMobile ? 'ebook_mobile_last_video_v2' : 'ebook_widescreen_last_video_v2';
       var lastVid = null;
@@ -120,13 +120,13 @@
         container.style.cursor = 'pointer';
       }
 
-      // Safety watchdog: only triggers if video fails to load completely (4s fallback)
+      // Safety watchdog: only triggers if video fails to load completely (20s fallback)
       setTimeout(function() {
         var c = document.getElementById('intro-container');
         if (c && c.style.display !== 'none') {
           triggerEnter();
         }
-      }, 4000);
+      }, 20000);
 
       // Play with sound immediately
       var p = v.play();
@@ -1690,7 +1690,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="books/trending_100_catalog.js?v=se46"></script>
   <script src="covers/cover_registry.js?v=se46"></script>
-  <script src="app.js?v=v107_open_all"></script>
+  <script src="app.js?v=v108_video_fix"></script>
   <script src="cover_engine.js?v=se46"></script>
 
 </body>

@@ -1,10 +1,10 @@
 // Liréa Service Worker — Offline PWA & Asset Cache (Network-First for fresh updates, Offline-Fallback for reliability)
-const CACHE_NAME = 'lirea-cache-v107';
+const CACHE_NAME = 'lirea-cache-v108';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
-  './style.css?v=v107_open_all',
-  './app.js?v=v107_open_all',
+  './style.css?v=v108_video_fix',
+  './app.js?v=v108_video_fix',
   './favicon.ico',
   './icon-seal-32.png',
   './icon-seal-192.png',

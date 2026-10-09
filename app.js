@@ -40,29 +40,29 @@ window.addEventListener('resize', () => {
 // 2. OPENING VIDEO CONTROLLER (16:9 LAPTOP/TABLET & 9:16 MOBILE)
 // ========================================================
 const LANDSCAPE_POOL = [
-  'videos/laptop/scene-1-lotus.mp4?v=2',      // 1. Red Lotus Blooms Into Logo (68% Logo + Seamless Blend)
-  'videos/laptop/scene-2-gold-dust.mp4?v=2',  // 2. Gold Dust Forming Red Wax
-  'videos/laptop/scene-3-silk.mp4?v=2',       // 3. Silk Forms Red Wax Seal
-  'videos/laptop/scene-4-light.mp4?v=2',      // 4. Light Splitting Into Wax Seal
-  'videos/laptop/scene-5-wax-reveal.mp4?v=2'  // 5. Wax Seal Brand Reveal
+  'videos/tablet/scene-1-lotus.mp4?v=2',      // 1. Red Lotus Blooms Into Logo (68% Logo + Seamless Blend)
+  'videos/tablet/scene-2-gold-dust.mp4?v=2',  // 2. Gold Dust Forming Red Wax
+  'videos/tablet/scene-3-silk.mp4?v=2',       // 3. Silk Forms Red Wax Seal
+  'videos/tablet/scene-4-light.mp4?v=2',      // 4. Light Splitting Into Wax Seal
+  'videos/tablet/scene-5-wax-reveal.mp4?v=2'  // 5. Wax Seal Brand Reveal
 ];
 
 const VIDEO_CONFIG = {
   mobile: {
-    primaryFirstVisit: 'videos/mobile/scene-1-sparks.mp4?v=2',
+    primaryFirstVisit: 'videos/tablet/scene-1-sparks.mp4?v=2',
     pool: [
-      'videos/mobile/scene-1-sparks.mp4?v=2',
-      'videos/mobile/scene-2-petals.mp4?v=2',
-      'videos/mobile/scene-3-ink.mp4?v=2',
-      'videos/mobile/scene-4-clock.mp4?v=2',
-      'videos/mobile/scene-5-wax.mp4?v=2',
-      'videos/mobile/scene-6-curtains.mp4?v=2'
+      'videos/tablet/scene-1-sparks.mp4?v=2',
+      'videos/tablet/scene-2-petals.mp4?v=2',
+      'videos/tablet/scene-3-ink.mp4?v=2',
+      'videos/tablet/scene-4-clock.mp4?v=2',
+      'videos/tablet/scene-5-wax.mp4?v=2',
+      'videos/tablet/scene-6-curtains.mp4?v=2'
     ],
     visitedKey: 'ebook_mobile_visited_v2',
     lastVideoKey: 'ebook_mobile_last_video_v2'
   },
   laptop: {
-    primaryFirstVisit: 'videos/laptop/scene-1-lotus.mp4?v=2',
+    primaryFirstVisit: 'videos/tablet/scene-1-lotus.mp4?v=2',
     pool: LANDSCAPE_POOL,
     visitedKey: 'ebook_widescreen_visited_v2',
     lastVideoKey: 'ebook_widescreen_last_video_v2'
@@ -233,12 +233,12 @@ function initVideoPlayer() {
     introContainer.style.cursor = 'pointer';
   }
 
-  // Safety fallback watchdog (4s) so user is never blocked if media fails or buffers
+  // Safety fallback watchdog (20s) — only fires if video fails to load or play at all
   setTimeout(() => {
     if (isIntroActive) {
       finishIntro(false);
     }
-  }, 4000);
+  }, 20000);
 }
 
 function finishIntro(instant = false) {
