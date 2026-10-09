@@ -7054,10 +7054,18 @@ function renderCategoryCatalogGrids() {
         ${escapeHTML(c.rank.startsWith('#') ? `${c.rank} ${c.name}` : c.name)}
       </button>
     `).join('');
+
+    // Enable Smooth Mouse Drag-to-Scroll on Desktop/Laptop without scrollbar
+    setupMouseDragScroll(mobileCatRow);
   }
 
   document.querySelectorAll('[data-category]').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      // If the user was dragging/scrolling, don't trigger the category click
+      if (btn.dataset.wasDragging === 'true') {
+        btn.dataset.wasDragging = 'false';
+        return;
+      }
       const catId = btn.getAttribute('data-category');
       applyCategoryFilter(catId, true);
       const categoryVaultSection = document.getElementById('categories-vault-section');
@@ -7071,6 +7079,58 @@ function renderCategoryCatalogGrids() {
       }
     });
   });
+}
+
+function setupMouseDragScroll(el) {
+  if (!el || el._hasDragScrollAttached) return;
+  el._hasDragScrollAttached = true;
+
+  let isDown = false;
+  let startX = 0;
+  let scrollLeft = 0;
+  let moved = false;
+
+  el.addEventListener('mousedown', (e) => {
+    // Only respond to main/left mouse button
+    if (e.button !== 0) return;
+    isDown = true;
+    moved = false;
+    startX = e.pageX - el.offsetLeft;
+    scrollLeft = el.scrollLeft;
+    el.style.scrollBehavior = 'auto';
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!isDown) return;
+    isDown = false;
+    el.style.scrollBehavior = 'smooth';
+    if (moved) {
+      // Mark chips as dragging so the release doesn't accidentally trigger a click
+      el.querySelectorAll('.m-chip').forEach(chip => {
+        chip.dataset.wasDragging = 'true';
+        setTimeout(() => { chip.dataset.wasDragging = 'false'; }, 80);
+      });
+    }
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    const x = e.pageX - el.offsetLeft;
+    const walk = (x - startX) * 1.6; // Scroll multiplier for effortless feel
+    if (Math.abs(walk) > 4) {
+      moved = true;
+      e.preventDefault();
+      el.scrollLeft = scrollLeft - walk;
+    }
+  });
+
+  // Also support vertical wheel converting into horizontal scroll
+  el.addEventListener('wheel', (e) => {
+    if (e.deltaY !== 0 && Math.abs(e.deltaX) < Math.abs(e.deltaY)) {
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+    }
+  }, { passive: false });
 }
 
 function applyCategoryFilter(categoryId, userSelected = false) {
