@@ -219,42 +219,21 @@ function initVideoPlayer() {
     loadAndPlayVideo(selectedVideo);
   }
 
-  const skipIntroBtn = document.getElementById('skip-intro-btn');
-  if (skipIntroBtn) {
-    skipIntroBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      finishIntro(false);
-    });
-  }
-
-  if (introContainer) {
-    introContainer.addEventListener('click', () => {
-      finishIntro(false);
-    });
-  }
-
-  window.addEventListener('keydown', (e) => {
-    if (isIntroActive && (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter')) {
-      e.preventDefault();
+  // Video runs fully to natural completion without skip buttons or interruption
+  introVideo.addEventListener('ended', () => finishIntro(false));
+  introVideo.addEventListener('error', () => finishIntro(true));
+  introVideo.addEventListener('timeupdate', () => {
+    if (introVideo.duration && introVideo.currentTime >= (introVideo.duration - 0.12)) {
       finishIntro(false);
     }
   });
 
-  // Watchdog: ensures user is never stuck on intro screen
+  // Long safety fallback watchdog (15s) in case video decoding fails or media cannot load
   setTimeout(() => {
     if (isIntroActive) {
       finishIntro(false);
     }
-  }, 2500);
-
-  introVideo.addEventListener('ended', () => finishIntro(false));
-  introVideo.addEventListener('error', () => finishIntro(true));
-  introVideo.addEventListener('stalled', () => finishIntro(false));
-  introVideo.addEventListener('timeupdate', () => {
-    if (introVideo.duration && introVideo.currentTime >= (introVideo.duration - 0.15)) {
-      finishIntro(false);
-    }
-  });
+  }, 15000);
 }
 
 function finishIntro(instant = false) {
@@ -271,6 +250,7 @@ function finishIntro(instant = false) {
 
   if (introContainer) introContainer.classList.add('fade-out');
   if (mainSite) mainSite.classList.add('active');
+  playSanctuaryRevealSound();
   maybeShowGoogleAuthAfterIntro();
 
   setTimeout(() => {
@@ -1000,13 +980,13 @@ function buildCompleteLibraryCatalog() {
   catalog.push({
     id: 'book-focus-architecture',
     title: 'The Attention Advantage: Reclaim Your Focus • Master Your Mind • Build a Better You',
-    author: 'Dr. Sahar Yousef',
+    author: 'Shivam Thapliyal (Inspired by Dr. Sahar Yousef)',
     format: 'Interactive Master Edition',
     category: 'Psychology',
     rankBadge: '★ PREMIER EDITION',
     tier: 'free',
     price: 'FREE',
-    customCoverUrl: 'covers/book-focus-architecture.jpg?v=3',
+    customCoverUrl: 'covers/book-focus-architecture.jpg?v=5',
     coverGradient: 'linear-gradient(135deg, #09203f 0%, #1e3c72 50%, #2a5298 100%)',
     chapters: (fullBundle['book-focus-architecture'] && Array.isArray(fullBundle['book-focus-architecture'].chapters))
       ? fullBundle['book-focus-architecture'].chapters
@@ -2048,7 +2028,7 @@ function renderGoogleAuthUI() {
     avatarEl.style.color = 'var(--gold-main)';
     avatarEl.style.fontWeight = '700';
   }
-  if (kickerEl) kickerEl.textContent = 'Library';
+  if (kickerEl) kickerEl.textContent = 'Liréa';
   if (nameEl) nameEl.textContent = 'Reader';
   if (sidebarStatus) sidebarStatus.textContent = 'Private Sanctuary';
 
@@ -2791,9 +2771,9 @@ readerSettings = {
   theme: 'eyecare',
   paperStock: 'day',
   viewMode: 'flowing', // 'flowing' | 'original'
-  spreadMode: 'double', // 'auto' | 'double' | 'single'
+  spreadMode: 'single', // default to broad single-page mode
   font: 'serif', // 'Original' font option in Aa panel
-  size: DEFAULT_SIZE_DOUBLE_PX, // 100% default for 2 pages (PC / Mac / Linux / Tablet)
+  size: DEFAULT_SIZE_SINGLE_PX, // broad comfortable single-page font
   sizeDouble: DEFAULT_SIZE_DOUBLE_PX, // 100% default for 2 pages
   sizeSingle: DEFAULT_SIZE_SINGLE_PX, // 156% default for 1 page
   line: DEFAULT_LINE_SPACING, // 2.29 = 139% in Google Play Books
@@ -2812,16 +2792,16 @@ readerSettings = {
   ...readerSettings
 };
 
-if (!readerSettings._layoutDefaultsV8) {
+if (!readerSettings._layoutDefaultsV10) {
   readerSettings.font = 'serif';
   readerSettings.sizeDouble = DEFAULT_SIZE_DOUBLE_PX;
   readerSettings.sizeSingle = DEFAULT_SIZE_SINGLE_PX;
-  readerSettings.size = DEFAULT_SIZE_DOUBLE_PX;
+  readerSettings.size = DEFAULT_SIZE_SINGLE_PX;
   readerSettings.line = DEFAULT_LINE_SPACING;
   readerSettings.textAlign = 'justify';
   readerSettings.alignLabel = 'Default';
-  readerSettings.spreadMode = 'double';
-  readerSettings._layoutDefaultsV8 = true;
+  readerSettings.spreadMode = 'single';
+  readerSettings._layoutDefaultsV10 = true;
 }
 
 let gpbToastTimer = null;
@@ -2960,6 +2940,39 @@ function playPaperTurnSound(durationSec = 0.22) {
     bandpass.connect(gainNode);
     gainNode.connect(audioCtx.destination);
     noiseSource.start();
+  } catch (e) {}
+}
+
+function playSanctuaryRevealSound() {
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    if (!audioCtx) audioCtx = new AudioContextClass();
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+
+    const now = audioCtx.currentTime;
+    // Harmonic warm sanctuary bell/chime (A major chord: 220Hz, 440Hz, 554.37Hz, 659.25Hz)
+    const freqs = [220, 440, 554.37, 659.25];
+    freqs.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = idx === 0 ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+
+      const peakGain = 0.08 / (idx + 1);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peakGain, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 2.5);
+    });
   } catch (e) {}
 }
 
@@ -3360,9 +3373,20 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
     searchText: `Liréa Official Digital Edition ${book.title} ${book.author}`
   });
 
-  // Page 5 (Left of Spread 3): Dedication Page
+  if (book.id === 'book-focus-architecture') {
+    pages.push({
+      pageNumber: pages.length + 1,
+      type: 'disclaimer-page',
+      chapterIndex: -1,
+      chapterTitle: 'Health Disclaimer',
+      runningHeader: '',
+      searchText: `Health & Medical Disclaimer Physiological Protocols Dr. Sahar Yousef`
+    });
+  }
+
+  // Dedication Page
   pages.push({
-    pageNumber: 5,
+    pageNumber: pages.length + 1,
     type: 'dedication-page',
     chapterIndex: -1,
     chapterTitle: 'Dedication',
@@ -3370,9 +3394,9 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
     searchText: `Dedication ${book.title} ${book.author}`
   });
 
-  // Page 6 (Right of Spread 3): Interactive Clickable CONTENTS Page
+  // Interactive Clickable CONTENTS Page
   pages.push({
-    pageNumber: 6,
+    pageNumber: pages.length + 1,
     type: 'inline-toc',
     chapterIndex: -1,
     chapterTitle: 'Contents',
@@ -4356,41 +4380,108 @@ function getRenderedPageContentHTML(book, pageNumber) {
       `;
     }
   } else if (pageObj.type === 'title-page') {
-    const cleanTitle = String(book.title || 'Untitled').replace(/\([^)]*\)/g, '').trim();
-    html = `
-      <div class="gpb-frontmatter-page">
-        <div class="gpb-fm-brand-seal">
-          <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo">
-          <span class="gpb-fm-brand-name">Liréa Sanctuary</span>
+    if (book.id === 'book-focus-architecture') {
+      html = `
+        <div class="gpb-frontmatter-page">
+          <div class="gpb-fm-brand-seal">
+            <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo">
+            <span class="gpb-fm-brand-name">Liréa Sanctuary</span>
+          </div>
+          <div style="margin:auto 0; padding: 1rem 0;">
+            <p style="font-family:'Space Grotesk',sans-serif; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:#8c6639; margin-bottom:0.8rem; font-weight:700;">A Comprehensive Treatise on Deep Focus &amp; Energy</p>
+            <h1 class="gpb-fm-title" style="font-size:2.2rem; line-height:1.2; margin-bottom:0.75rem;">The Attention Advantage</h1>
+            <p class="gpb-fm-subtitle" style="font-style:italic; font-size:1.05rem; color:#555; margin-bottom:1.5rem;">Reclaim Your Focus • Master Your Mind • Build a Better You</p>
+            <div style="width:40px; height:2px; background:#8c6639; margin:1.25rem auto;"></div>
+            <p class="gpb-fm-author" style="font-size:1.35rem; font-weight:700; margin-bottom:0.5rem;">Shivam Thapliyal</p>
+            <p style="font-size:0.92rem; color:#666; line-height:1.6; margin-top:0.4rem;">
+              Inspired by the Research &amp; Seminars of <strong>Dr. Sahar Yousef</strong><br>
+              <span style="font-size:0.82rem; color:#888;">Faculty, UC Berkeley Haas School of Business • Cognitive Science Series</span>
+            </p>
+          </div>
+          <div class="gpb-fm-publisher">LIRÉA — FIRST MASTER ARCHIVAL EDITION · 2026</div>
         </div>
-        <div style="margin:auto 0;">
-          <h1 class="gpb-fm-title">${escapeHTML(cleanTitle)}</h1>
-          <p class="gpb-fm-subtitle">${escapeHTML(book.category || 'Complete Unabridged Edition')}</p>
-          <p class="gpb-fm-author">${escapeHTML(book.author)}</p>
+      `;
+    } else {
+      const cleanTitle = String(book.title || 'Untitled').replace(/\([^)]*\)/g, '').trim();
+      html = `
+        <div class="gpb-frontmatter-page">
+          <div class="gpb-fm-brand-seal">
+            <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo">
+            <span class="gpb-fm-brand-name">Liréa Sanctuary</span>
+          </div>
+          <div style="margin:auto 0;">
+            <h1 class="gpb-fm-title">${escapeHTML(cleanTitle)}</h1>
+            <p class="gpb-fm-subtitle">${escapeHTML(book.category || 'Complete Unabridged Edition')}</p>
+            <p class="gpb-fm-author">${escapeHTML(book.author)}</p>
+          </div>
+          <div class="gpb-fm-publisher">LIRÉA OFFICIAL DIGITAL EDITION</div>
         </div>
-        <div class="gpb-fm-publisher">LIRÉA OFFICIAL DIGITAL EDITION</div>
-      </div>
-    `;
+      `;
+    }
   } else if (pageObj.type === 'copyright-page') {
-    const cleanTitle = String(book.title || 'Untitled').replace(/\([^)]*\)/g, '').trim();
-    html = `
-      <div class="gpb-fm-copyright-wrap">
-        <div class="gpb-fm-seal-badge">
-          <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg">
-          <div class="gpb-fm-seal-title">Liréa Digital Sanctuary</div>
+    if (book.id === 'book-focus-architecture') {
+      html = `
+        <div class="gpb-fm-copyright-wrap">
+          <div class="gpb-fm-seal-badge">
+            <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg">
+            <div class="gpb-fm-seal-title">Liréa Publishing Group</div>
+          </div>
+          <p><strong>The Attention Advantage</strong><br>By Shivam Thapliyal<br><em>Inspired by the research and teaching of Dr. Sahar Yousef</em></p>
+          <p>Liréa — First Master Archival Edition · October 2026<br>Published and typeset by Liréa Publishing Group</p>
+          <p>Copyright © 2026 Shivam Thapliyal. Inspired by Dr. Sahar Yousef.<br>All rights reserved. No part of this publication may be reproduced, stored in a retrieval system, or transmitted in any form without prior permission of the publisher.</p>
+          <p>Prepared exclusively for readers of the Liréa Digital Library • Unabridged Archival Text</p>
         </div>
-        <p><strong>${escapeHTML(cleanTitle)}</strong><br>By ${escapeHTML(book.author)}</p>
-        <p>Welcome to <strong>Liréa</strong> — your calm, distraction-free sanctuary for timeless books. Every volume in our library is carefully restored and typeset directly for Liréa so you can enjoy the author’s authentic work from the very first page.</p>
-        <p>Prepared exclusively for readers of the Liréa Digital Library • Unabridged Archival Text</p>
+      `;
+    } else {
+      const cleanTitle = String(book.title || 'Untitled').replace(/\([^)]*\)/g, '').trim();
+      html = `
+        <div class="gpb-fm-copyright-wrap">
+          <div class="gpb-fm-seal-badge">
+            <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg">
+            <div class="gpb-fm-seal-title">Liréa Digital Sanctuary</div>
+          </div>
+          <p><strong>${escapeHTML(cleanTitle)}</strong><br>By ${escapeHTML(book.author)}</p>
+          <p>Welcome to <strong>Liréa</strong> — your calm, distraction-free sanctuary for timeless books. Every volume in our library is carefully restored and typeset directly for Liréa so you can enjoy the author’s authentic work from the very first page.</p>
+          <p>Prepared exclusively for readers of the Liréa Digital Library • Unabridged Archival Text</p>
+        </div>
+      `;
+    }
+  } else if (pageObj.type === 'disclaimer-page') {
+    html = `
+      <div class="gpb-fm-copyright-wrap" style="padding: 2.2rem 1.4rem; font-size: 0.9rem; line-height: 1.7; color: #444;">
+        <div style="text-align:center; margin-bottom:1.5rem;">
+          <img src="logo-seal.png?v=3" alt="Liréa Seal" class="gpb-fm-logo-sm" style="margin-bottom:0.5rem;">
+          <h2 style="font-family:'Cinzel', serif; font-size:1.25rem; color:#0f172a; margin:0 0 0.5rem 0; letter-spacing:0.06em; font-weight:700;">HEALTH &amp; MEDICAL DISCLAIMER</h2>
+          <div style="width:50px; height:2px; background:#8c6639; margin:0.4rem auto 0.8rem auto;"></div>
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:#8c6639; font-weight:700;">IMPORTANT NOTICE CONCERNING PHYSIOLOGICAL PROTOCOLS</div>
+        </div>
+        <p style="margin-bottom:0.9rem;">The protocols, chronobiological schedules, nutritional guidelines, and physiological methods described throughout this volume—including time-restricted feeding, cold-water mammalian dive stimulation, photic exposure, dopamine resensitization periods, and extended cognitive sprints—are presented strictly for educational, informational, and self-optimization purposes.</p>
+        <p style="margin-bottom:0.9rem;">They do not constitute medical, psychiatric, physiological, or clinical therapeutic advice, nor should they be utilized to diagnose, treat, prevent, or cure any medical or mental health condition.</p>
+        <p style="margin-bottom:0.9rem;">Always consult a qualified, licensed physician, cardiologist, endocrinologist, or healthcare provider before undertaking fasting protocols, cold-water exposure, thermal interventions, or substantial lifestyle adjustments—particularly if you have pre-existing cardiovascular conditions, metabolic disorders, autonomic arrhythmias, endocrine imbalances, epilepsy, or severe anxiety.</p>
+        <p style="margin-bottom:0.9rem; font-size:0.84rem; color:#666; border-top:1px solid #e2e8f0; padding-top:0.8rem;">The author, contributors, and publisher expressly disclaim any liability, loss, or damage, personal or otherwise, incurred directly or indirectly as a consequence of the implementation or use of any information contained within this book.</p>
       </div>
     `;
   } else if (pageObj.type === 'dedication-page') {
-    html = `
-      <div class="gpb-fm-dedication">
-        <img src="logo-seal.png?v=3" alt="Liréa Emblem" class="gpb-fm-logo-sm">
-        <p>Curated by Liréa for readers everywhere who seek wisdom, imagination, and the enduring art of the written word.</p>
-      </div>
-    `;
+    if (book.id === 'book-focus-architecture') {
+      html = `
+        <div class="gpb-fm-dedication" style="padding: 3rem 1.5rem; text-align: center;">
+          <img src="logo-seal.png?v=3" alt="Liréa Emblem" class="gpb-fm-logo-sm" style="margin-bottom: 1.5rem;">
+          <p style="font-size: 1.05rem; line-height: 1.8; color: #333; margin-bottom: 1.5rem; font-style: italic;">
+            Curated by Liréa for readers everywhere who seek wisdom, imagination, and the enduring art of the written word.
+          </p>
+          <p style="font-size: 0.95rem; line-height: 1.7; color: #64748b; font-style: italic;">
+            Dedicated to every thinker, creator, and scholar building monumental work in a world of endless noise.
+          </p>
+        </div>
+      `;
+    } else {
+      html = `
+        <div class="gpb-fm-dedication">
+          <img src="logo-seal.png?v=3" alt="Liréa Emblem" class="gpb-fm-logo-sm">
+          <p>Curated by Liréa for readers everywhere who seek wisdom, imagination, and the enduring art of the written word.</p>
+        </div>
+      `;
+    }
   } else if (pageObj.type === 'inline-toc') {
     const tocItems = Array.isArray(book.toc) ? book.toc : [];
     const linksHtml = tocItems.map(item => `
@@ -4408,19 +4499,38 @@ function getRenderedPageContentHTML(book, pageNumber) {
     `;
   } else if (pageObj.type === 'colophon') {
     const cleanTitle = String(book.title || 'Untitled').replace(/\([^)]*\)/g, '').trim();
-    html = `
-      <div class="lirea-final-colophon">
-        <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg" style="margin-bottom:0.75rem;">
-        <div class="lirea-finis-mark">❦ LIRÉA EDITION • FINIS ❦</div>
-        <h2 class="lirea-colophon-title">End of Book</h2>
-        <p class="lirea-colophon-sub">
-          You have completed <strong>${escapeHTML(cleanTitle)}</strong> by ${escapeHTML(book.author)} on <strong>Liréa Digital Sanctuary</strong>.
-        </p>
-        <button class="lirea-colophon-Restart-btn" type="button" data-restart-book="true">
-          Return to Cover (Page 1)
-        </button>
-      </div>
-    `;
+    if (book.id === 'book-focus-architecture') {
+      html = `
+        <div class="lirea-final-colophon">
+          <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg" style="margin-bottom:0.75rem;">
+          <div class="lirea-finis-mark">❦ LIRÉA MASTER EDITION • FINIS ❦</div>
+          <h2 class="lirea-colophon-title">End of Book</h2>
+          <p class="lirea-colophon-sub">
+            You have completed <strong>The Attention Advantage</strong> by <strong>Shivam Thapliyal</strong> (inspired by the research and seminars of Dr. Sahar Yousef) on <strong>Liréa Digital Sanctuary</strong>.
+          </p>
+          <div style="font-size:0.85rem; color:#888; font-style:italic; margin: 1rem 0;">
+            Typeset in Literata &amp; Cinzel · Master Archival Release · October 2026
+          </div>
+          <button class="lirea-colophon-Restart-btn" type="button" data-restart-book="true">
+            Return to Cover (Page 1)
+          </button>
+        </div>
+      `;
+    } else {
+      html = `
+        <div class="lirea-final-colophon">
+          <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg" style="margin-bottom:0.75rem;">
+          <div class="lirea-finis-mark">❦ LIRÉA EDITION • FINIS ❦</div>
+          <h2 class="lirea-colophon-title">End of Book</h2>
+          <p class="lirea-colophon-sub">
+            You have completed <strong>${escapeHTML(cleanTitle)}</strong> by ${escapeHTML(book.author)} on <strong>Liréa Digital Sanctuary</strong>.
+          </p>
+          <button class="lirea-colophon-Restart-btn" type="button" data-restart-book="true">
+            Return to Cover (Page 1)
+          </button>
+        </div>
+      `;
+    }
   } else if (pageObj.type === 'scanned' && pageObj.canvasDataUrl) {
     const ocrSpansHtml = (pageObj.ocrSpans || []).map(sp => {
       const content = applyTextHighlightsAndSearch(sp.text, pageObj.chapterIndex, 0);
@@ -4465,6 +4575,37 @@ function getRenderedPageContentHTML(book, pageNumber) {
             ${blk.caption ? `<figcaption class="lirea-figure-caption">${escapeHTML(blk.caption)}</figcaption>` : ''}
           </figure>
         `;
+      }
+      if (book.id === 'book-focus-architecture' && blk.text && blk.text.startsWith('[')) {
+        const m = blk.text.match(/^\[([^\]:]+)(?::\s*([^\]]+))?\]\s*(.*)$/s);
+        if (m) {
+          const tag = m[1].trim();
+          const title = (m[2] || '').trim();
+          const rest = m[3].trim();
+
+          if (tag.includes('ILLUSTRATION') || tag.includes('SCHEMATIC') || tag.includes('BLUEPRINT')) {
+            return `
+              <div class="schematic-card" data-p-idx="${blk.pIdx !== undefined ? blk.pIdx : idx}">
+                <div class="schematic-tag">${escapeHTML(tag)}</div>
+                ${title ? `<div class="schematic-title">${escapeHTML(title)}</div>` : ''}
+                <div class="schematic-body">${applyTextHighlightsAndSearch(rest, pageObj.chapterIndex, idx)}</div>
+              </div>
+            `;
+          } else {
+            return `
+              <div class="book-module" data-p-idx="${blk.pIdx !== undefined ? blk.pIdx : idx}">
+                <div class="module-header">
+                  <span class="module-tag">${escapeHTML(tag)}</span>
+                  ${title ? `<h3 class="module-title">${escapeHTML(title)}</h3>` : ''}
+                  <div class="module-rule"></div>
+                </div>
+                <div class="module-body">
+                  <p style="${combinedStyle}">${applyTextHighlightsAndSearch(rest, pageObj.chapterIndex, idx)}</p>
+                </div>
+              </div>
+            `;
+          }
+        }
       }
       const classes = [];
       if (blk.firstPara) classes.push('lirea-first-para');
@@ -7767,20 +7908,73 @@ function bindUIEvents() {
     }
   });
 
+  // Mobile Navigation Drawer Toggle & Close
+  function openNavDrawer() {
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('nav-drawer-backdrop');
+    const toggleBtn = document.getElementById('nav-drawer-toggle-btn');
+    if (sidebar) sidebar.classList.add('drawer-open');
+    if (backdrop) backdrop.classList.add('active');
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('nav-drawer-open');
+  }
+
+  function closeNavDrawer() {
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('nav-drawer-backdrop');
+    const toggleBtn = document.getElementById('nav-drawer-toggle-btn');
+    if (sidebar) sidebar.classList.remove('drawer-open');
+    if (backdrop) backdrop.classList.remove('active');
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('nav-drawer-open');
+  }
+
+  const navDrawerToggleBtn = document.getElementById('nav-drawer-toggle-btn');
+  const navDrawerCloseBtn = document.getElementById('nav-drawer-close-btn');
+  const navDrawerBackdrop = document.getElementById('nav-drawer-backdrop');
+
+  if (navDrawerToggleBtn) {
+    navDrawerToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const sidebar = document.getElementById('app-sidebar');
+      if (sidebar && sidebar.classList.contains('drawer-open')) {
+        closeNavDrawer();
+      } else {
+        openNavDrawer();
+      }
+    });
+  }
+
+  if (navDrawerCloseBtn) {
+    navDrawerCloseBtn.addEventListener('click', closeNavDrawer);
+  }
+
+  if (navDrawerBackdrop) {
+    navDrawerBackdrop.addEventListener('click', closeNavDrawer);
+  }
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) {
+      closeNavDrawer();
+    }
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeThemeVault();
       closeCategoryVault();
+      closeNavDrawer();
     }
   });
 
-  // Sidebar / Bottom Navigation Sections
+  // Sidebar / Drawer Navigation Sections
   document.querySelectorAll('.nav-item[data-nav-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
       activeNavMode = btn.getAttribute('data-nav-mode') || 'home';
       document.querySelectorAll('.nav-item[data-nav-mode]').forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-nav-mode') === activeNavMode);
       });
+      closeNavDrawer();
       renderBookshelf();
       if (window.innerWidth <= 920) {
         window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -28,7 +28,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="icon-seal-512.png">
   <link rel="apple-touch-icon" href="icon-seal-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-seal-192.png">
-  <link rel="stylesheet" href="style.css?v=v101_ambient">
+  <link rel="stylesheet" href="style.css?v=v102_ambient">
   <script>
     if ('serviceWorker' in navigator && typeof caches !== 'undefined') {
       caches.keys().then(function(keys) {
@@ -45,7 +45,7 @@
        INTRO VIDEO (Responsive 16:9 Laptop/Tablet & 9:16 Mobile)
        Starts immediately with sound at 0ms before book bundle loads
        ======================================================== -->
-  <div id="intro-container" class="intro-container" title="Click or tap to enter sanctuary">
+  <div id="intro-container" class="intro-container">
     <video 
       id="intro-video" 
       class="intro-video" 
@@ -57,10 +57,6 @@
       preload="metadata">
       Your browser does not support HTML5 video.
     </video>
-    <button type="button" id="skip-intro-btn" class="skip-intro-btn" aria-label="Enter Sanctuary">
-      <span>Enter Sanctuary</span>
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
-    </button>
   </div>
   <script>
     (function () {
@@ -108,6 +104,7 @@
           if (container) container.classList.add('fade-out');
           var main = document.getElementById('main-site');
           if (main) main.classList.add('active');
+          if (window.playSanctuaryRevealSound) window.playSanctuaryRevealSound();
           setTimeout(function() {
             if (container) container.style.display = 'none';
             try { v.pause(); } catch (e) {}
@@ -115,36 +112,36 @@
         }
       }
 
-      var skipBtn = document.getElementById('skip-intro-btn');
-      if (skipBtn) {
-        skipBtn.addEventListener('click', function(e) {
-          e.stopPropagation();
-          triggerEnter();
-        });
-      }
-
-      if (container) {
-        container.addEventListener('click', function() {
-          triggerEnter();
-        });
-      }
-
+      // Video runs fully to natural completion without skip buttons or touches
       v.addEventListener('ended', triggerEnter);
       v.addEventListener('error', function() { triggerEnter(); });
 
-      // Immediate 2.5s auto-transition watchdog so the screen never feels stuck
+      // Safety watchdog: only triggers if video fails to load completely (15s fallback)
       setTimeout(function() {
         var c = document.getElementById('intro-container');
         if (c && c.style.display !== 'none') {
           triggerEnter();
         }
-      }, 2500);
+      }, 15000);
 
+      // Play with sound immediately
       var p = v.play();
       if (p && typeof p.catch === 'function') {
         p.catch(function () {
+          // If browser policy temporarily blocks unmuted autoplay, start muted and seamlessly unlock audio on first interaction
           v.muted = true;
-          v.play().catch(function () {
+          v.play().then(function() {
+            var unlock = function() {
+              v.muted = false;
+              v.volume = 1.0;
+              ['click', 'touchstart', 'keydown'].forEach(function(ev) {
+                window.removeEventListener(ev, unlock, true);
+              });
+            };
+            ['click', 'touchstart', 'keydown'].forEach(function(ev) {
+              window.addEventListener(ev, unlock, { capture: true, once: true });
+            });
+          }).catch(function () {
             triggerEnter();
           });
         });
@@ -339,11 +336,17 @@
        ======================================================== -->
   <div id="main-site" class="app-shell">
 
-    <!-- Left Navigation Sidebar (Bottom Nav on Mobile) -->
-    <aside class="app-sidebar">
-      <div class="sidebar-brand">
-        <img src="logo-seal.png?v=3" alt="Liréa Logo" class="wax-logo-img">
-        <span class="brand-title">Liréa</span>
+    <!-- Mobile Navigation Drawer Backdrop -->
+    <div id="nav-drawer-backdrop" class="nav-drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar (Collapsible Drawer on Mobile & Tablet) -->
+    <aside class="app-sidebar" id="app-sidebar" aria-label="Library Navigation Drawer">
+      <div class="sidebar-header-row">
+        <div class="sidebar-brand">
+          <img src="logo-seal.png?v=3" alt="Liréa Logo" class="wax-logo-img">
+          <span class="brand-title">Liréa</span>
+        </div>
+        <button type="button" id="nav-drawer-close-btn" class="nav-drawer-close-btn" aria-label="Close Navigation Menu">✕</button>
       </div>
 
       <nav class="sidebar-nav" aria-label="Main Navigation">
@@ -395,11 +398,20 @@
     <!-- Main Workspace Area -->
     <main class="app-main">
 
-      <!-- Top Bar: Top-Left Logo (Mobile/Tablet), Search, Category Selector, Theme & Effects Selector & Google Profile -->
+      <!-- Top Bar: Top-Left Hamburger & Logo (Mobile/Tablet), Full-Width Search, Category Selector, Theme & Effects Selector & Google Profile -->
       <header class="topbar">
-        <div class="topbar-left-brand">
-          <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="wax-logo-img">
-          <span class="topbar-brand-name">Liréa</span>
+        <div class="topbar-brand-group">
+          <button id="nav-drawer-toggle-btn" class="nav-drawer-toggle-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false" title="Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="topbar-left-brand">
+            <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="wax-logo-img">
+            <span class="topbar-brand-name">Liréa</span>
+          </div>
         </div>
 
         <div class="search-box">
@@ -411,21 +423,7 @@
         </div>
 
         <div class="topbar-actions">
-          <!-- Option 1: Toggle Hidden Top 30 Categories Section -->
-          <div class="theme-picker-wrap">
-            <button id="category-drawer-toggle-btn" class="theme-select-btn" type="button" aria-expanded="false" title="Choose from Top 30 Categories">
-              <span id="active-category-swatch" class="theme-btn-swatch category-btn-swatch">ALL</span>
-              <span class="theme-btn-text">
-                <span class="theme-btn-kicker">Categories</span>
-                <span id="active-category-name" class="theme-btn-current">All Books</span>
-              </span>
-              <svg class="theme-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m6 9 6 6 6-6"></path>
-              </svg>
-            </button>
-          </div>
-
-          <!-- Option 2: Toggle Hidden Themes & Effects Section -->
+          <!-- Option 1: Toggle Reading Theme & Surface Effect -->
           <div class="theme-picker-wrap">
             <button id="theme-drawer-toggle-btn" class="theme-select-btn" type="button" aria-expanded="false" title="Choose Reading Theme & Surface Effect (Wooden, Eye-Care Sage & 20+ Effects)">
               <span id="active-theme-swatch" class="theme-btn-swatch"></span>
@@ -439,23 +437,12 @@
             </button>
           </div>
 
-          <!-- Option 2.5: Ambient Soundscapes Quick Toggle -->
-          <div class="theme-picker-wrap">
-            <button id="main-ambient-toggle-btn" class="theme-select-btn ambient-audio-toggle-btn" type="button" title="Ambient Soundscapes (Rain, Fireplace, Cafe, Library)">
-              <span class="theme-btn-swatch" style="background:linear-gradient(135deg, #10b981, #047857); display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px;">🎧</span>
-              <span class="theme-btn-text">
-                <span class="theme-btn-kicker">Immersion</span>
-                <span class="theme-btn-current">Soundscapes</span>
-              </span>
-            </button>
-          </div>
-
-          <!-- Option 3: Reader Sanctuary Profile Pill -->
+          <!-- Option 2: Liréa Reader Profile Pill -->
           <div class="google-account-wrap">
-            <button id="google-topbar-btn" class="google-topbar-btn" type="button" title="Reader Sanctuary Profile">
+            <button id="google-topbar-btn" class="google-topbar-btn" type="button" title="Liréa Reader Profile">
               <span id="google-user-avatar" class="google-user-avatar" style="background:var(--burgundy-dark); color:var(--gold-main); font-weight:700;">L</span>
               <span class="theme-btn-text">
-                <span id="google-user-kicker" class="theme-btn-kicker">Library</span>
+                <span id="google-user-kicker" class="theme-btn-kicker">Lir&eacute;a</span>
                 <span id="google-user-name" class="theme-btn-current">Reader</span>
               </span>
             </button>
@@ -1719,7 +1706,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="books/trending_100_catalog.js?v=se46"></script>
   <script src="covers/cover_registry.js?v=se46"></script>
-  <script src="app.js?v=v101_ambient"></script>
+  <script src="app.js?v=v102_ambient"></script>
   <script src="cover_engine.js?v=se46"></script>
 
 </body>
