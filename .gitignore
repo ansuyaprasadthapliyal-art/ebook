@@ -9,8 +9,8 @@ agentic-awesome-skills/
 
 # Temporary scratch and test files
 scratch/
-test_*.html
 *.pdf
+!The_Attention_Advantage_Dr_Sahar_Yousef.pdf
 books/full_catalog_bundle.js
 *.bundle.js
 
@@ -24,3 +24,12 @@ Thumbs.db
 *.log
 __pycache__/
 *.pyc
+accounts_db.json
+users-db.json
+pg*.txt
+*.ps1
+build_perfect_json.js
+StaticServer.cs
+.vscode/
+cover.jpg
+three.min.js

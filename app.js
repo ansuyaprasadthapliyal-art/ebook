@@ -988,6 +988,7 @@ function buildCompleteLibraryCatalog() {
     price: 'FREE',
     customCoverUrl: 'covers/book-focus-architecture.jpg?v=5',
     coverGradient: 'linear-gradient(135deg, #09203f 0%, #1e3c72 50%, #2a5298 100%)',
+    pdfUrl: 'The_Attention_Advantage_Dr_Sahar_Yousef.pdf',
     chapters: (fullBundle['book-focus-architecture'] && Array.isArray(fullBundle['book-focus-architecture'].chapters))
       ? fullBundle['book-focus-architecture'].chapters
       : [],
@@ -3640,6 +3641,7 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
     });
   });
 
+  const frontMatterCount = pages.length;
   let measuredOk = false;
   try {
     measuredOk = paginateStreamByMeasurement({ streamItems, chapMetaByIndex, pages, toc, chapterPageRanges, typo });
@@ -3649,7 +3651,7 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
   }
   if (!measuredOk) {
     // Roll back anything a partial measured run may have added
-    pages.length = 6;
+    pages.length = frontMatterCount;
     toc.length = 0;
     Object.keys(chapterPageRanges).forEach(k => delete chapterPageRanges[k]);
   }
@@ -3902,6 +3904,36 @@ function paginateStreamByMeasurement(ctx) {
       return d;
     };
     const makeParagraph = (text, cls) => {
+      if (text && typeof text === 'string' && text.startsWith('[')) {
+        const mSpecial = text.match(/^\[([^\]:]+)(?::\s*([^\]]+))?\]\s*(.*)$/s);
+        if (mSpecial) {
+          const tag = mSpecial[1].trim();
+          const title = (mSpecial[2] || '').trim();
+          const rest = mSpecial[3].trim();
+          const container = document.createElement('div');
+          if (tag.includes('ILLUSTRATION') || tag.includes('SCHEMATIC') || tag.includes('BLUEPRINT')) {
+            container.className = 'schematic-card';
+            container.innerHTML = `
+              <div class="schematic-tag">${esc(tag)}</div>
+              ${title ? `<div class="schematic-title">${esc(title)}</div>` : ''}
+              <div class="schematic-body">${esc(rest)}</div>
+            `;
+          } else {
+            container.className = 'book-module';
+            container.innerHTML = `
+              <div class="module-header">
+                <span class="module-tag">${esc(tag)}</span>
+                ${title ? `<h3 class="module-title">${esc(title)}</h3>` : ''}
+                <div class="module-rule"></div>
+              </div>
+              <div class="module-body">
+                <p class="${cls}">${esc(rest)}</p>
+              </div>
+            `;
+          }
+          return container;
+        }
+      }
       const p = document.createElement('p');
       p.className = cls;
       p.innerHTML = esc(text);
@@ -4013,7 +4045,13 @@ function paginateStreamByMeasurement(ctx) {
           continue;
         }
 
-        // Does not fit: find the exact word where this page runs out
+        // Does not fit: if this is a structured module or schematic card, push it intact to the next page
+        if (item.text && item.text.startsWith('[') && pageBlocks.length > 0) {
+          m.removeChild(p);
+          break;
+        }
+
+        // Find the exact word where this page runs out
         const words = item.text.split(' ');
         const hb = p.offsetTop;
         const avail = limit - hb;
@@ -4154,6 +4192,24 @@ function getChapterTitleForPage(book, pageNumber) {
   return pageObj ? (pageObj.chapterTitle || book.title) : book.title;
 }
 
+async function ensurePdfDocLoaded(book) {
+  if (!book || book._pdfDoc || !book.pdfUrl) return;
+  if (typeof window === 'undefined' || !window.pdfjsLib) return;
+  try {
+    if (!window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+    const resp = await fetch(book.pdfUrl);
+    if (!resp.ok) return;
+    const arrayBuf = await resp.arrayBuffer();
+    const loadingTask = window.pdfjsLib.getDocument({ data: arrayBuf });
+    book._pdfDoc = await loadingTask.promise;
+  } catch (e) {
+    console.warn('PDF load warning:', e);
+  }
+}
+
 async function ensureFullBookLoaded(book, desiredPage = null) {
   if (!book || book._fullLoaded || !/^book-/.test(book.id)) return;
   try {
@@ -4170,6 +4226,9 @@ async function ensureFullBookLoaded(book, desiredPage = null) {
     if (data && Array.isArray(data.chapters) && data.chapters.length > 0) {
       book.chapters = data.chapters;
       book._fullLoaded = true;
+      if (book.pdfUrl && !book._pdfDoc) {
+        ensurePdfDocLoaded(book).catch(() => {});
+      }
       ensureBookPagesBuilt(book, true);
       if (currentBook && currentBook.id === book.id) {
         virtualPageHtmlCache.clear();
@@ -4927,6 +4986,9 @@ async function openBookInReader(bookId, targetPageNum = null) {
 
   stopTextToSpeech();
   currentBook = book;
+  if (book.pdfUrl && !book._pdfDoc) {
+    ensurePdfDocLoaded(book).catch(() => {});
+  }
   if (!readerSettings.rememberZoom) {
     currentZoomScale = 1.0;
   }
