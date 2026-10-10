@@ -33,3 +33,18 @@ StaticServer.cs
 .vscode/
 cover.jpg
 three.min.js
+
+# Environment & Secrets (SECURITY)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service_role*
+
+# Supabase CLI
+supabase/.temp/
+supabase/.branches/
+
+# Dependencies
+node_modules/

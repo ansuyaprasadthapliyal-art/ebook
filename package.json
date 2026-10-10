@@ -1,0 +1,12 @@
+{
+  "name": "lirea-books",
+  "version": "1.0.0",
+  "description": "Liréa Books — Digital Sanctuary & Interactive Ebook Reader",
+  "private": true,
+  "scripts": {
+    "supabase": "supabase"
+  },
+  "devDependencies": {
+    "supabase": "^2.120.0"
+  }
+}
