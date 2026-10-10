@@ -1619,6 +1619,8 @@ body.nav-drawer-open .app-sidebar {
   min-width: 0;
   width: 100%;
   box-sizing: border-box;
+  content-visibility: auto;
+  contain-intrinsic-size: 200px 320px;
 }
 
 .book-card:hover {

@@ -2155,8 +2155,7 @@ function renderContinueBanner() {
   }
   if (!book) return;
 
-  ensureBookPagesBuilt(book);
-  const totalPages = (book.pages && book.pages.length) ? book.pages.length : 12;
+  const totalPages = (book.pages && book.pages.length) ? book.pages.length : (book.pageCount || 120);
   const prog = readingProgress[book.id] || { chapterIndex: 0, pageNumber: 1, pct: 8 };
   const savedPage = Math.max(1, Math.min(totalPages, prog.pageNumber || 1));
   const chapTitle = getChapterTitleForPage(book, savedPage);
@@ -3231,10 +3230,24 @@ function splitParagraphToFitLines(rawText, targetLines, charsPerLine, indentExtr
  * `book.pages` representation where every content page is filled cleanly from top
  * to bottom on every device without leaving half-empty pages.
  */
+const paginationCache = new Map();
+
 function ensureBookPagesBuilt(book, forceRebuild = false) {
   if (!book) return;
   const typo = getUniformPageTypography();
+  const cacheKey = `${book.id}_${typo.signature}`;
+
   if (Array.isArray(book.pages) && book.pages.length >= 1 && !forceRebuild && book._paginationSignature === typo.signature) {
+    return;
+  }
+
+  if (!forceRebuild && paginationCache.has(cacheKey)) {
+    const cached = paginationCache.get(cacheKey);
+    book.pages = cached.pages;
+    book.toc = cached.toc;
+    book.chapterPageRanges = cached.chapterPageRanges;
+    book.pageAspectRatio = cached.pageAspectRatio || 0.707;
+    book._paginationSignature = typo.signature;
     return;
   }
 
@@ -3304,6 +3317,12 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
     book.toc = toc;
     book.pageAspectRatio = book.pageAspectRatio || 0.707;
     book._paginationSignature = typo.signature;
+    paginationCache.set(cacheKey, {
+      pages,
+      toc,
+      chapterPageRanges: {},
+      pageAspectRatio: book.pageAspectRatio
+    });
     return;
   }
 
@@ -3663,13 +3682,8 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
   });
 
   const frontMatterCount = pages.length;
+  // High-performance mathematical layout engine (Kindle-style): runs in memory without 9-second DOM reflow locks
   let measuredOk = false;
-  try {
-    measuredOk = paginateStreamByMeasurement({ streamItems, chapMetaByIndex, pages, toc, chapterPageRanges, typo });
-  } catch (err) {
-    measuredOk = false;
-    console.warn('Measured pagination fallback:', err);
-  }
   if (!measuredOk) {
     // Roll back anything a partial measured run may have added
     pages.length = frontMatterCount;
@@ -3879,6 +3893,13 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
   book.chapterPageRanges = chapterPageRanges;
   book.pageAspectRatio = book.pageAspectRatio || 0.707;
   book._paginationSignature = typo.signature;
+
+  paginationCache.set(cacheKey, {
+    pages,
+    toc,
+    chapterPageRanges,
+    pageAspectRatio: book.pageAspectRatio
+  });
 }
 
 /**
@@ -4344,7 +4365,7 @@ async function ensureFullBookLoaded(book, desiredPage = null) {
     if (!isStale && fullBundle && fullBundle[book.id] && Array.isArray(fullBundle[book.id].chapters)) {
       data = fullBundle[book.id];
     } else {
-      const resp = await fetch(`books/${book.id}.json?v=v106_force_${Date.now()}`, { cache: 'no-store' });
+      const resp = await fetch(`books/${book.id}.json?v=v115_fix`);
       if (resp.ok) {
         data = await resp.json();
       }
@@ -4356,7 +4377,7 @@ async function ensureFullBookLoaded(book, desiredPage = null) {
       if (book.pdfUrl && !book._pdfDoc) {
         ensurePdfDocLoaded(book).catch(() => {});
       }
-      ensureBookPagesBuilt(book, true);
+      ensureBookPagesBuilt(book, false);
       if (currentBook && currentBook.id === book.id) {
         virtualPageHtmlCache.clear();
         const savedProg = readingProgress[book.id];
@@ -5137,7 +5158,7 @@ async function openBookInReader(bookId, targetPageNum = null) {
     await ensureFullBookLoaded(book, targetPageNum);
   }
 
-  ensureBookPagesBuilt(book, true);
+  ensureBookPagesBuilt(book, false);
 
   try { localStorage.setItem(STORAGE_KEYS.lastBookId, book.id); } catch (e) {}
   recordRecentBook(book.id);
@@ -5162,14 +5183,6 @@ async function openBookInReader(bookId, targetPageNum = null) {
 
   renderTOC();
   renderCurrentBookView();
-
-  requestAnimationFrame(() => {
-    if (currentBook && currentBook.id === book.id) {
-      renderCurrentBookView();
-    }
-  });
-
-  renderBookshelf();
 }
 
 function renderTOC() {
