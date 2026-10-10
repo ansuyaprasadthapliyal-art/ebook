@@ -5153,6 +5153,8 @@ async function openBookInReader(bookId, targetPageNum = null) {
 
   closeAllReaderPanels();
 
+  document.documentElement.classList.add('reader-active');
+  document.body.classList.add('reader-active');
   if (readerModal) {
     readerModal.classList.add('open', 'hud-hidden');
     readerModal.setAttribute('aria-hidden', 'false');
@@ -9037,6 +9039,8 @@ function bindUIEvents() {
     preScrubPageNumber = null;
     const returnChip = document.getElementById('scrubber-return-chip');
     if (returnChip) returnChip.setAttribute('hidden', '');
+    document.documentElement.classList.remove('reader-active');
+    document.body.classList.remove('reader-active');
     if (readerModal) {
       readerModal.classList.remove('open', 'hud-hidden');
       readerModal.setAttribute('aria-hidden', 'true');
