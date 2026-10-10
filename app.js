@@ -2131,29 +2131,8 @@ function handleBookCardClick(bookId) {
     return;
   }
 
-  // If already full-loaded or custom imported, open immediately
-  if (book._fullLoaded || book.isImported) {
-    openBookInReader(book.id);
-    return;
-  }
-
-  // Check if saved in client-side IndexedDB vault
-  checkBookInPersonalVault(book.id).then(cachedData => {
-    const isMasterValid = book.id !== 'book-focus-architecture' || (cachedData && cachedData.chapters && cachedData.chapters.length >= 16 && cachedData.chapters[13] && cachedData.chapters[13].paragraphs && cachedData.chapters[13].paragraphs.length >= 40);
-    if (cachedData && cachedData.chapters && cachedData.chapters.length > 0 && isMasterValid) {
-      book.chapters = cachedData.chapters;
-      book._fullLoaded = true;
-      openBookInReader(book.id);
-    } else {
-      if (book.id === 'book-focus-architecture') {
-        openBookInReader(book.id);
-      } else {
-        openBookDownloadModal(book);
-      }
-    }
-  }).catch(() => {
-    openBookInReader(book.id);
-  });
+  // Open directly in Liréa reader
+  openBookInReader(book.id);
 }
 
 // ========================================================
@@ -2646,14 +2625,19 @@ function renderBookshelf() {
   renderContinueBanner();
 }
 
+let hasGlobalBookCardDelegation = false;
 function bindBookCardsAndVaultDeleteButtons(rootEl = document) {
-  rootEl.querySelectorAll('#recent-books-grid .book-card, #paid-books-grid .book-card, #free-books-grid .book-card, #home-featured-paid-grid .book-card, #home-featured-free-grid .book-card').forEach(card => {
-    if (card._cardBound) return;
-    card._cardBound = true;
-    card.addEventListener('click', () => {
-      handleBookCardClick(card.getAttribute('data-book-id'));
+  if (!hasGlobalBookCardDelegation) {
+    hasGlobalBookCardDelegation = true;
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('.book-card');
+      if (card && card.hasAttribute('data-book-id')) {
+        if (e.target.closest('.lirea-delete-imported-btn')) return;
+        const bookId = card.getAttribute('data-book-id');
+        handleBookCardClick(bookId);
+      }
     });
-  });
+  }
 }
 
 function renderPersonalVaultHomeSection(container, vaultStats, q = '') {
@@ -3614,6 +3598,9 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
     if (validParas.length === 0) {
       validParas.push({ text: `${chap.title || `Chapter ${cIdx + 1}`}`, origIdx: 0 });
     }
+
+    const formattedSubHeading = deriveDescriptiveChapterTitle(rawChapTitle, validParas, cIdx, book.title);
+    const cleanSubHeading = formattedSubHeading;
 
     const isBackOrFrontMatter = /^(?:a note|introduction|epilogue|final benediction|benediction|official master register|certificate|your attention advantage|closing reflection|references|selected bibliography|about dr|curator note|colophon|end of book|preface|foreword|afterword|appendix)/i.test(rawChapTitle) || /^(?:a note|introduction|epilogue|final benediction|benediction|official master register|certificate|your attention advantage|closing reflection|references|selected bibliography|about dr|curator note|colophon|end of book|preface|foreword|afterword|appendix)/i.test(formattedSubHeading);
 
