@@ -166,6 +166,24 @@ export class ModularReaderEngine {
     this.currentBook = book;
     if (bridge) bridge.setCurrentBook(book);
 
+    // Ensure unabridged chapters are loaded before pagination
+    if ((!book._fullLoaded) && /^book-/.test(book.id)) {
+      if (bridge && typeof bridge.ensureFullBookLoaded === 'function') {
+        await bridge.ensureFullBookLoaded(book, targetLocation);
+      } else {
+        try {
+          const resp = await fetch(`books/${book.id}.json`);
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data && Array.isArray(data.chapters)) {
+              book.chapters = data.chapters;
+              book._fullLoaded = true;
+            }
+          }
+        } catch (e) {}
+      }
+    }
+
     const settings = bridge ? bridge.getReaderSettings() : {};
     applyReaderSettingsToDOM(settings, readerModal);
 
@@ -354,6 +372,13 @@ export class ModularReaderEngine {
     if (animMode === 'none') return;
 
     if (animMode === 'curl' && this.layoutState?.isTwoPage) {
+      if (typeof bridge?.applyPageCurlGeometry === 'function') {
+        bridge.applyPageCurlGeometry(direction, 0.45);
+        setTimeout(() => {
+          if (typeof bridge?.clearPageCurlStyles === 'function') bridge.clearPageCurlStyles();
+        }, 220);
+        return;
+      }
       if (typeof window.turnPageWithCurlEffect === 'function') {
         window.turnPageWithCurlEffect(direction);
         return;

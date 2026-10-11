@@ -10755,6 +10755,9 @@ window.__lireaReaderBridge = {
   openQuoteStudioWithText: (txt) => openQuoteStudioWithText(txt),
   updateBookmarkState: () => updateBookmarkState(),
   showGpbToast: (msg) => showGpbToast(msg),
+  ensureFullBookLoaded: (b, p) => ensureFullBookLoaded(b, p),
+  applyPageCurlGeometry: (dir, prog) => applyPageCurlGeometry(dir, prog),
+  clearPageCurlStyles: () => clearPageCurlStyles(),
   bindHighlightMarks: (el) => {
     if (!el) return;
     el.querySelectorAll('mark.user-highlight').forEach(markEl => {
