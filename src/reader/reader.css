@@ -270,3 +270,13 @@
     animation: none !important;
   }
 }
+
+/* 8. Display Options Aa Panel: Hide Scroll segmented button unless new reader engine is active */
+.gpb-layout-seg-btn[data-spread-mode="scroll"] {
+  display: none !important;
+}
+
+#reader-modal.new-reader-engine .gpb-layout-seg-btn[data-spread-mode="scroll"] {
+  display: inline-flex !important;
+}
+
