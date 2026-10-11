@@ -5144,6 +5144,11 @@ async function openBookInReader(bookId, targetPageNum = null) {
   const book = libraryBooks.find(b => b.id === bookId);
   if (!book) return;
 
+  // Rollout flag (?reader=new or localStorage 'lirea_reader_engine' === 'new')
+  if (typeof window.__lireaNewReaderOpenBook === 'function' && window.__lireaIsNewReaderEnabled?.()) {
+    return window.__lireaNewReaderOpenBook(bookId, targetPageNum);
+  }
+
   stopTextToSpeech();
   currentBook = book;
   if (book.pdfUrl && !book._pdfDoc) {
