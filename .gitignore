@@ -38,6 +38,7 @@ three.min.js
 .env
 .env.*
 !.env.example
+!.env.test.example
 *.pem
 *.key
 service_role*
