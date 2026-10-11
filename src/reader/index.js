@@ -143,6 +143,7 @@ export class ModularReaderEngine {
     readerModal.classList.add('new-reader-engine');
     readerModal.classList.add('open');
     readerModal.setAttribute('data-engine', 'new');
+    readerModal.setAttribute('aria-hidden', 'false');
     this.isActive = true;
     this.hudVisible = true;
     readerModal.classList.remove('hud-hidden');
@@ -506,6 +507,10 @@ export class ModularReaderEngine {
       if (bridge && typeof bridge.bindHighlightMarks === 'function') {
         if (rightBody) bridge.bindHighlightMarks(rightBody);
         if (leftBody) bridge.bindHighlightMarks(leftBody);
+      }
+
+      if (typeof window.translateVisibleReaderPage === 'function') {
+        window.readerTranslationPromise = window.translateVisibleReaderPage();
       }
     }
   }

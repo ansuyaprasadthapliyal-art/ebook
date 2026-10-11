@@ -8652,21 +8652,27 @@ function bindUIEvents() {
     if (pageTranslationCache.has(cacheKey)) {
       return pageTranslationCache.get(cacheKey);
     }
-    try {
-      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(cleanTrimmed)}`;
-      const resp = await fetch(url);
-      if (resp.ok) {
-        const data = await resp.json();
-        if (Array.isArray(data) && Array.isArray(data[0])) {
-          const translated = data[0].map(item => item[0]).join('');
-          if (translated) {
-            pageTranslationCache.set(cacheKey, translated);
-            return translated;
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(cleanTrimmed)}`;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const resp = await fetch(url);
+        if (resp.ok) {
+          const data = await resp.json();
+          if (Array.isArray(data) && Array.isArray(data[0])) {
+            const translated = data[0].map(item => item[0]).join('');
+            if (translated) {
+              pageTranslationCache.set(cacheKey, translated);
+              return translated;
+            }
           }
         }
+      } catch (err) {
+        if (attempt === 0) {
+          await new Promise(r => setTimeout(r, 300));
+          continue;
+        }
+        console.warn('Translate fetch notice:', err);
       }
-    } catch (err) {
-      console.warn('Translate fetch notice:', err);
     }
     return text;
   }
@@ -8674,12 +8680,14 @@ function bindUIEvents() {
   const originalTextByNode = new WeakMap();
 
   async function translateSheetElement(bodyEl, targetLang) {
-    if (!bodyEl || targetLang === 'en') return;
+    if (!bodyEl || !targetLang || targetLang === 'en') return 0;
+    const langAtStart = currentReadingLanguage;
     const textNodes = [];
     const walker = document.createTreeWalker(bodyEl, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         const parent = node.parentElement;
-        const excluded = parent && parent.closest('script, style, button, [aria-hidden="true"]');
+        const excludedEl = parent && parent.closest('script, style, button, [aria-hidden="true"]');
+        const excluded = Boolean(excludedEl && bodyEl.contains(excludedEl));
         return node.nodeValue && node.nodeValue.trim() && !excluded
           ? NodeFilter.FILTER_ACCEPT
           : NodeFilter.FILTER_REJECT;
@@ -8690,22 +8698,26 @@ function bindUIEvents() {
       textNodes.push(textNode);
     }
     let translatedCount = 0;
-    await Promise.all(textNodes.map(async node => {
-      if (!node.parentElement) return;
-      if (!originalTextByNode.has(node)) originalTextByNode.set(node, node.nodeValue);
-      const original = originalTextByNode.get(node);
-      const translated = await translateTextWithGoogle(original, targetLang);
-      if (translated && currentReadingLanguage === targetLang && node.parentElement) {
-        node.nodeValue = translated;
-        if (translated !== original) translatedCount += 1;
-      }
-    }));
+    const CONCURRENCY = 5;
+    for (let i = 0; i < textNodes.length; i += CONCURRENCY) {
+      const batch = textNodes.slice(i, i + CONCURRENCY);
+      await Promise.all(batch.map(async node => {
+        if (!node.parentElement) return;
+        if (!originalTextByNode.has(node)) originalTextByNode.set(node, node.nodeValue);
+        const original = originalTextByNode.get(node);
+        const translated = await translateTextWithGoogle(original, targetLang);
+        if (translated && currentReadingLanguage === langAtStart && node.parentElement) {
+          node.nodeValue = translated;
+          if (translated !== original) translatedCount += 1;
+        }
+      }));
+    }
     return translatedCount;
   }
   window.translateSheetElement = translateSheetElement;
 
   window.translateVisibleReaderPage = async function translateVisibleReaderPage() {
-    if (currentReadingLanguage === 'en') return;
+    if (currentReadingLanguage === 'en') return [0, 0];
     const leftBody = document.getElementById('reader-page-left-body');
     const rightBody = document.getElementById('reader-page-right-body');
     return Promise.all([
@@ -8714,44 +8726,64 @@ function bindUIEvents() {
     ]);
   };
 
+  function rerenderActiveSpreadForLanguage() {
+    virtualPageHtmlCache.clear();
+    if (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive) {
+      if (typeof window.__lireaNewReader.renderCurrentSpread === 'function') {
+        window.__lireaNewReader.renderCurrentSpread();
+        return;
+      }
+    }
+    renderCurrentBookView();
+  }
+
   async function setReadingLanguage(targetLang) {
     currentReadingLanguage = targetLang || 'en';
 
-    // Sync dropdowns in both the Topbar Translate popover and Aa Display Options
     const sel1 = document.getElementById('lirea-language-select');
-    const sel2 = document.getElementById('gpb-aa-language-select');
     if (sel1) sel1.value = currentReadingLanguage;
-    if (sel2) sel2.value = currentReadingLanguage;
 
     if (currentReadingLanguage === 'en') {
-      virtualPageHtmlCache.clear();
-      renderCurrentBookView();
+      rerenderActiveSpreadForLanguage();
       showGpbToast('Original English restored.');
       return;
     }
 
     const langName = SUPPORTED_LANG_NAMES[currentReadingLanguage] || currentReadingLanguage;
-    showGpbToast(`Translating book to ${langName}...`);
-    virtualPageHtmlCache.clear();
-    renderCurrentBookView();
+    showGpbToast(`Translating page to ${langName}...`);
+    rerenderActiveSpreadForLanguage();
     const counts = await (window.readerTranslationPromise || window.translateVisibleReaderPage());
     const translatedCount = Array.isArray(counts) ? counts.reduce((sum, value) => sum + (Number(value) || 0), 0) : 0;
     showGpbToast(translatedCount > 0
-      ? `Book translated to ${langName}.`
+      ? `Page translated to ${langName}.`
       : 'Translation service did not return translated text. Please try again.');
   }
+  window.setReadingLanguage = setReadingLanguage;
 
-  // Google Translate Controls
+  // Single Translation Entry Point (#reader-translate-btn -> #lirea-translate-popover)
+  // Can be disabled via ?translate=0 or localStorage.getItem('lirea_enable_translation') === 'false'
   const translateToggleBtn = document.getElementById('reader-translate-btn');
   const translatePopover = document.getElementById('lirea-translate-popover');
   const closeTranslateBtn = document.getElementById('close-translate-btn');
-  const menuTranslateItem = document.getElementById('gpb-menu-translate');
   const resetLanguageBtn = document.getElementById('reset-language-btn');
   const lireaLangSelect = document.getElementById('lirea-language-select');
-  const gpbAaLangSelect = document.getElementById('gpb-aa-language-select');
+
+  const isTranslationDisabledByFlag = (() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('translate') === '0' || params.get('translate') === 'off') return true;
+      if (localStorage.getItem('lirea_enable_translation') === 'false') return true;
+    } catch (e) {}
+    return false;
+  })();
+
+  if (isTranslationDisabledByFlag && translateToggleBtn) {
+    translateToggleBtn.setAttribute('hidden', '');
+    translateToggleBtn.style.setProperty('display', 'none', 'important');
+  }
 
   function openTranslatePopover() {
-    if (!translatePopover) return;
+    if (!translatePopover || isTranslationDisabledByFlag) return;
     const willOpen = translatePopover.hasAttribute('hidden');
     closeAllReaderPanels();
     if (willOpen) {
@@ -8778,22 +8810,8 @@ function bindUIEvents() {
     });
   }
 
-  if (menuTranslateItem) {
-    menuTranslateItem.addEventListener('click', () => {
-      openTranslatePopover();
-    });
-  }
-
   if (lireaLangSelect) {
     lireaLangSelect.addEventListener('change', async (e) => {
-      await setReadingLanguage(e.target.value);
-      closeAllReaderPanels();
-      showReaderHud(3400);
-    });
-  }
-
-  if (gpbAaLangSelect) {
-    gpbAaLangSelect.addEventListener('change', async (e) => {
       await setReadingLanguage(e.target.value);
       closeAllReaderPanels();
       showReaderHud(3400);

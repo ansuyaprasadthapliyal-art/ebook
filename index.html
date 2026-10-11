@@ -837,7 +837,6 @@
          ======================================================== -->
     <div id="gpb-more-menu" class="gpb-more-menu" hidden>
       <button type="button" id="gpb-switch-viewmode-item" class="gpb-more-item">Original pages</button>
-      <button type="button" id="gpb-menu-translate" class="gpb-more-item">Translate book</button>
       <button type="button" id="gpb-menu-about-book" class="gpb-more-item">About this book</button>
       <button type="button" id="gpb-menu-next-series" class="gpb-more-item">Next in series</button>
       <button type="button" id="gpb-menu-share" class="gpb-more-item">Share</button>
@@ -847,8 +846,8 @@
     </div>
 
     <!-- ========================================================
-         GOOGLE TRANSLATE READER POPOVER
-         Translates book in real-time into any language
+         GOOGLE TRANSLATE READER POPOVER (Single Entry Point)
+         Translates visible reader pages into the selected language
          ======================================================== -->
     <div id="lirea-translate-popover" class="lirea-translate-popover" hidden>
       <div class="lirea-translate-header">
@@ -856,11 +855,11 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path>
           </svg>
-          <span>Select Reading Language</span>
+          <span>Translate Page</span>
         </div>
         <button id="close-translate-btn" class="lirea-panel-close gpb-close-btn" type="button" aria-label="Close Translate">✕</button>
       </div>
-      <div class="lirea-translate-desc">Translate this book into any language in real-time. Default is original English.</div>
+      <div class="lirea-translate-desc">Translate visible pages as you read. Default is original English.</div>
       
       <div class="lirea-translate-field">
         <label for="lirea-language-select" class="lirea-translate-label">Language:</label>
@@ -1074,35 +1073,6 @@
                 <span>Justify</span>
               </button>
             </div>
-          </div>
-
-          <!-- 5. Reading Language & Real-time Translation -->
-          <div class="gpb-lang-control-row">
-            <div class="gpb-control-row-label">Language:</div>
-            <select id="gpb-aa-language-select" class="gpb-lang-select-input" aria-label="Reading Language">
-              <option value="en">English (Default Original)</option>
-              <option value="es">Spanish (Español)</option>
-              <option value="fr">French (Français)</option>
-              <option value="de">German (Deutsch)</option>
-              <option value="hi">Hindi (हिन्दी)</option>
-              <option value="zh-CN">Chinese (简体中文)</option>
-              <option value="ja">Japanese (日本語)</option>
-              <option value="ar">Arabic (العربية)</option>
-              <option value="ru">Russian (Русский)</option>
-              <option value="pt">Portuguese (Português)</option>
-              <option value="it">Italian (Italiano)</option>
-              <option value="nl">Dutch (Nederlands)</option>
-              <option value="ko">Korean (한국어)</option>
-              <option value="tr">Turkish (Türkçe)</option>
-              <option value="pl">Polish (Polski)</option>
-              <option value="sv">Swedish (Svenska)</option>
-              <option value="bn">Bengali (বাংলা)</option>
-              <option value="mr">Marathi (मराठी)</option>
-              <option value="ta">Tamil (தமிழ்)</option>
-              <option value="te">Telugu (తెలుగు)</option>
-              <option value="gu">Gujarati (ગુજરાતી)</option>
-              <option value="ur">Urdu (اردو)</option>
-            </select>
           </div>
         </div>
 
