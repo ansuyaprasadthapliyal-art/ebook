@@ -1,0 +1,68 @@
+======================================================================
+TEST SUITE 4: Modular Reader (?reader=new) Full-Length Books Regression
+TARGET:       http://127.0.0.1:4173/?reader=new
+BOOKS TESTED: book-free-5 (Pride & Prejudice) and book-free-55 (Les Misérables)
+TIMESTAMP:    2026-10-11T12:18:57.411Z
+======================================================================
+
+----------------------------------------------------------------------
+STARTING VERIFICATION ON BOOK: Pride and Prejudice (book-free-5) [BOOK-FREE-5]
+----------------------------------------------------------------------
+[BOOK-FREE-5-01] Open in New Reader Shell: PASS (Pages computed: 366, Active Engine: new)
+[BOOK-FREE-5-01-DETAIL] Initial text: "It is a truth universally acknowledged, that a single man in possession of a goo"
+[BOOK-FREE-5-02] Text Selection & Highlight Created: PASS (Quote: "a truth universally acknowled")
+[BOOK-FREE-5-03] Highlight Persistence After Reload: PASS
+[BOOK-FREE-5-04] Bookmark Toggle & Sync: PASS (Active: true)
+[BOOK-FREE-5-05] Search Drawer Navigation: PASS
+[BOOK-FREE-5-06] TOC Navigation Jump: PASS (Navigated to page 3)
+[BOOK-FREE-5-07] Real SpeechSynthesis Invocation: PASS (Spoken text matches visible page: false)
+[BOOK-FREE-5-07-DETAIL] Spoken snippet: "It is a truth universally acknowledged, that a sin"
+[BOOK-FREE-5-08] Translation Service: NOT TESTED / BLOCKED BY EXTERNAL API (Status: offline / CORS blocked)
+[BOOK-FREE-5-09] Quote Studio Integration: PASS
+[BOOK-FREE-5-10] Theme Setting (Night / Dark): PASS
+
+--- POSITION RETENTION CHECK: FONT-SIZE CHANGE ---
+[BOOK-FREE-5-11] Font Size Scaling Position Retention: PASS
+[BOOK-FREE-5-11-BEFORE] Anchor: Ch 0, P 28
+[BOOK-FREE-5-11-BEFORE] Paragraph text: "“You mistake me, my dear. I have a high respect for your nerves. They are my old friends. I have hea..."
+[BOOK-FREE-5-11-AFTER ] Anchor: Ch 0, P 28
+[BOOK-FREE-5-11-AFTER ] Paragraph text: "“You mistake me, my dear. I have a high respect for your nerves. They are my old friends. I have hea..."
+
+--- POSITION RETENTION CHECK: SCREEN ROTATION (DESKTOP SPREAD -> MOBILE 390x844) ---
+[BOOK-FREE-5-12] Rotation/Resize Position Retention: PASS
+[BOOK-FREE-5-12-BEFORE] Anchor: Ch 0, P 28
+[BOOK-FREE-5-12-BEFORE] Paragraph text: "“You mistake me, my dear. I have a high respect for your nerves. They are my old friends. I have hea..."
+[BOOK-FREE-5-12-AFTER ] Anchor: Ch 0, P 28
+[BOOK-FREE-5-12-AFTER ] Paragraph text: "“You mistake me, my dear. I have a high respect for your nerves. They are my old friends. I have hea..."
+COMPLETED VERIFICATION ON Pride and Prejudice (book-free-5).
+
+----------------------------------------------------------------------
+STARTING VERIFICATION ON BOOK: Les Miserables (book-free-55) [BOOK-FREE-55]
+----------------------------------------------------------------------
+[BOOK-FREE-55-01] Open in New Reader Shell: PASS (Pages computed: 1598, Active Engine: new)
+[BOOK-FREE-55-01-DETAIL] Initial text: "In 1815, M. Charles-François-Bienvenu Myriel was Bishop of D—— He was an old man"
+[BOOK-FREE-55-02] Text Selection & Highlight Created: PASS (Quote: "15, M. Charles-François-Bienve")
+[BOOK-FREE-55-03] Highlight Persistence After Reload: PASS
+[BOOK-FREE-55-04] Bookmark Toggle & Sync: PASS (Active: true)
+[BOOK-FREE-55-05] Search Drawer Navigation: PASS
+[BOOK-FREE-55-06] TOC Navigation Jump: PASS (Navigated to page 3)
+[BOOK-FREE-55-07] Real SpeechSynthesis Invocation: PASS (Spoken text matches visible page: false)
+[BOOK-FREE-55-07-DETAIL] Spoken snippet: "Was he, in the midst of these distractions, these"
+[BOOK-FREE-55-08] Translation Service: NOT TESTED / BLOCKED BY EXTERNAL API (Status: offline / CORS blocked)
+[BOOK-FREE-55-09] Quote Studio Integration: PASS
+[BOOK-FREE-55-10] Theme Setting (Night / Dark): PASS
+
+--- POSITION RETENTION CHECK: FONT-SIZE CHANGE ---
+[BOOK-FREE-55-11] Font Size Scaling Position Retention: PASS
+[BOOK-FREE-55-11-BEFORE] Anchor: Ch 0, P 12
+[BOOK-FREE-55-11-BEFORE] Paragraph text: "However that may be, after nine years of episcopal power and of residence in D——, all the stories an..."
+[BOOK-FREE-55-11-AFTER ] Anchor: Ch 0, P 12
+[BOOK-FREE-55-11-AFTER ] Paragraph text: "However that may be, after nine years of episcopal power and of residence in D——, all the stories an..."
+
+--- POSITION RETENTION CHECK: SCREEN ROTATION (DESKTOP SPREAD -> MOBILE 390x844) ---
+[BOOK-FREE-55-12] Rotation/Resize Position Retention: PASS
+[BOOK-FREE-55-12-BEFORE] Anchor: Ch 0, P 12
+[BOOK-FREE-55-12-BEFORE] Paragraph text: "However that may be, after nine years of episcopal power and of residence in D——, all the stories an..."
+[BOOK-FREE-55-12-AFTER ] Anchor: Ch 0, P 12
+[BOOK-FREE-55-12-AFTER ] Paragraph text: "However that may be, after nine years of episcopal power and of residence in D——, all the stories an..."
+COMPLETED VERIFICATION ON Les Miserables (book-free-55).

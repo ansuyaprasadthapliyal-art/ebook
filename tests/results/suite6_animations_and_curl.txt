@@ -1,0 +1,25 @@
+======================================================================
+TEST SUITE 6: Animations (Slide, Reduced Motion, 3D Cylindrical Curl)
+TARGET:       http://127.0.0.1:4173/?reader=new
+BOOK TESTED:  book-free-5 (Pride & Prejudice, 366 pages)
+TIMESTAMP:    2026-10-11T12:22:59.624Z
+======================================================================
+
+--- PART A: FAST SLIDE ANIMATION SEQUENCE ---
+[SLIDE-01] Immediate Class Applied: PASS
+[SLIDE-02] Mid-Turn Animation Class Active & Observed: PASS
+[SLIDE-03] Class Cleared at 200ms: PASS
+[SLIDE-04] Page Turned Forward: PASS (Current Page: 3)
+
+--- PART B: PREFERS-REDUCED-MOTION BYPASS ---
+[REDUCED-01] MediaQuery prefers-reduced-motion: PASS
+[REDUCED-02] Transition / Animation Bypassed: PASS
+
+--- PART C: 3D CYLINDRICAL CURL ON TWO-PAGE SPREAD ---
+[CURL-01] Curl Frame 1 (Progress 0.25): PASS (Shadow opacity: 1, left: 79.09%)
+[CURL-02] Curl Frame 2 (Progress 0.65): PASS (Shadow opacity: 1, left: 39.83%)
+[CURL-03] Curl Frame 3 (Settled & Cleared): PASS
+
+--- PART D: 3D CURL ON PHONE WIDTH (CONFIRM OFF) ---
+[CURL-PHONE-01] Phone Viewport Single-Page Layout: PASS (isTwoPage: false)
+[CURL-PHONE-02] 3D Cylindrical Curl Disabled on Phone: PASS (Curl shadow inactive: true)
