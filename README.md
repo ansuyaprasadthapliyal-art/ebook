@@ -112,3 +112,7 @@ The following architectural and runtime issues were identified during the Phase 
 5. **Hardcoded Fallback Chapters for Catalog Entries**:
    - *Issue*: Category books fall back to truncated 1-chapter samples if remote bundles are offline.
    - *Resolution Plan (Phase 1)*: Stream full chapter texts from Supabase storage / database tables.
+
+6. **Paid Book JSON Files Publicly Downloadable (`public/books/`)**:
+   - *Issue*: Paid book JSON payloads (e.g. `book-paid-1.json` through `book-paid-55.json`) reside in `public/books/` and are copied directly into `dist/books/`, making the full text of paid collector books publicly downloadable over HTTP (`https://lireabooks.me/books/book-paid-*.json`) by anyone without authentication or purchase validation.
+   - *Resolution Plan (Phase 1)*: Relocate paid book contents out of the public static folder into authenticated Supabase Storage buckets or protected database tables with strict RLS policies, only accessible via signed URLs or an Edge Function after verifying payment records in `public.payments`.

@@ -2528,14 +2528,16 @@ function renderBookshelf() {
     freeSection.style.display = (activeNavMode === 'free' || isHome) ? 'block' : 'none';
   }
 
+  const cardRenderer = (typeof window.createBookCardHTML === 'function') ? window.createBookCardHTML : createBookCardHTML;
+
   if (recentGrid) {
     recentGrid.innerHTML = recentBooks.length > 0
-      ? recentBooks.map(createBookCardHTML).join('')
+      ? recentBooks.map(cardRenderer).join('')
       : `<div class="empty-state">No recent books found in this category.</div>`;
   }
 
   paidGrid.innerHTML = paidBooks.length > 0
-    ? paidBooks.map(createBookCardHTML).join('')
+    ? paidBooks.map(cardRenderer).join('')
     : `<div class="empty-state">No matching paid collector editions found in this category.</div>`;
 
   // FREE BOOKS SECTION: Category-wise Horizontal Shelves when viewing All Categories (or Full Category Grid when View All is clicked)
@@ -2576,7 +2578,7 @@ function renderBookshelf() {
             </button>
 
             <div class="lirea-cat-horizontal-track">
-              ${catBooks.map(createBookCardHTML).join('')}
+              ${catBooks.map(cardRenderer).join('')}
             </div>
 
             <button type="button" class="lirea-cat-circle-arrow is-right" aria-label="Explore more ${escapeHTML(cat.name)} books">
@@ -2615,7 +2617,7 @@ function renderBookshelf() {
       : '';
 
     freeGrid.innerHTML = freeBooks.length > 0
-      ? singleCatBanner + freeBooks.map(createBookCardHTML).join('')
+      ? singleCatBanner + freeBooks.map(cardRenderer).join('')
       : `<div class="empty-state">No matching free books found in this category.</div>`;
     bindCategoryShelfInteractions(freeGrid);
   }
@@ -2654,6 +2656,7 @@ function renderPersonalVaultHomeSection(container, vaultStats, q = '') {
     );
   };
 
+  const cardRenderer = (typeof window.createBookCardHTML === 'function') ? window.createBookCardHTML : createBookCardHTML;
   const featuredPaid = allPaid.filter(matchFn).slice(0, 6);
   const featuredFree = allFree.filter(matchFn).slice(0, 6);
 
@@ -2705,7 +2708,7 @@ function renderPersonalVaultHomeSection(container, vaultStats, q = '') {
           <span class="shelf-tier-count">${allPaid.length} Paid Books</span>
         </div>
         <div id="home-featured-paid-grid" class="bookshelf-grid">
-          ${featuredPaid.map(createBookCardHTML).join('')}
+          ${featuredPaid.map(cardRenderer).join('')}
         </div>
       </div>
 
@@ -2719,7 +2722,7 @@ function renderPersonalVaultHomeSection(container, vaultStats, q = '') {
           <span class="shelf-tier-count">${allFree.length} Free Books</span>
         </div>
         <div id="home-featured-free-grid" class="bookshelf-grid">
-          ${featuredFree.map(createBookCardHTML).join('')}
+          ${featuredFree.map(cardRenderer).join('')}
         </div>
       </div>
     </div>
@@ -10554,7 +10557,7 @@ let deferredPwaPrompt = null;
 function initPwaOfflineInstallation() {
   // Register Service Worker
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
   }
 
   const banner = document.getElementById('pwa-install-banner');
@@ -10650,4 +10653,41 @@ window.addEventListener('DOMContentLoaded', () => {
     console.warn('URL auto-open check:', err);
   }
 });
+
+// ========================================================
+// GLOBAL WINDOW BRIDGE (ES MODULE INTEROPERABILITY)
+// Attaches functions, state, and event hooks to window
+// so classic scripts (cover_engine.js, trending_100_catalog.js,
+// cover_registry.js) and inline handlers in index.html run smoothly.
+// ========================================================
+window.escapeHTML = escapeHTML;
+window.renderBookshelf = renderBookshelf;
+window.createBookCardHTML = createBookCardHTML;
+window.openPurchaseModal = openPurchaseModal;
+window.getRenderedPageContentHTML = getRenderedPageContentHTML;
+window.handleFileImport = handleFileImport;
+window.isBookOwned = isBookOwned;
+window.playSanctuaryRevealSound = playSanctuaryRevealSound;
+window.openBookInReader = openBookInReader;
+window.finishIntro = finishIntro;
+window.dismissGoogleAuthGate = dismissGoogleAuthGate;
+window.renderCleanAuthenticCoverHTML = renderCleanAuthenticCoverHTML;
+window.translateVisibleReaderPage = translateVisibleReaderPage;
+window.translateSheetElement = translateSheetElement;
+
+// Bridge live mutable arrays and objects used by classic scripts
+Object.defineProperty(window, 'libraryBooks', {
+  get() { return libraryBooks; },
+  set(val) { libraryBooks = val; },
+  configurable: true,
+  enumerable: true
+});
+
+Object.defineProperty(window, 'readingProgress', {
+  get() { return readingProgress; },
+  set(val) { readingProgress = val; },
+  configurable: true,
+  enumerable: true
+});
+
 

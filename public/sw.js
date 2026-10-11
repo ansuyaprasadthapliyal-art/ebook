@@ -41,6 +41,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Bypass video files and range streaming requests from service worker caching
+  if (url.pathname.endsWith('.mp4') || url.pathname.endsWith('.webm') || url.pathname.startsWith('/videos/')) {
+    return;
+  }
+
   // Navigation requests (HTML pages): Network-first with offline fallback to /index.html
   if (event.request.mode === 'navigate') {
     event.respondWith(
