@@ -232,6 +232,37 @@
   touch-action: manipulation;
 }
 
+/* 7. Fast Slide & Fade Page Turn Animations */
+.spread-animating-next {
+  animation: lireaSlideNext 150ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards !important;
+}
+
+.spread-animating-prev {
+  animation: lireaSlidePrev 150ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards !important;
+}
+
+@keyframes lireaSlideNext {
+  0% {
+    transform: translateX(16px);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes lireaSlidePrev {
+  0% {
+    transform: translateX(-16px);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   #reader-modal.new-reader-engine * {

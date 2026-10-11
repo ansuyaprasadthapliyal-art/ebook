@@ -346,6 +346,32 @@ export class ModularReaderEngine {
     this.updateProgressMetrics();
   }
 
+  triggerTurnAnimation(direction = 'next') {
+    const bridge = this.getBridge();
+    const settings = bridge ? bridge.getReaderSettings() : {};
+    const animMode = getEffectiveAnimationMode(settings, this.layoutState?.isTwoPage);
+
+    if (animMode === 'none') return;
+
+    if (animMode === 'curl' && this.layoutState?.isTwoPage) {
+      if (typeof window.turnPageWithCurlEffect === 'function') {
+        window.turnPageWithCurlEffect(direction);
+        return;
+      }
+    }
+
+    // Default fast slide animation
+    const spread = document.getElementById('reader-book-spread');
+    if (spread) {
+      spread.classList.remove('spread-animating-next', 'spread-animating-prev');
+      void spread.offsetWidth;
+      spread.classList.add(direction === 'next' ? 'spread-animating-next' : 'spread-animating-prev');
+      setTimeout(() => {
+        spread.classList.remove('spread-animating-next', 'spread-animating-prev');
+      }, 160);
+    }
+  }
+
   turnNext() {
     const book = this.currentBook;
     if (!book || !this.computedPages.length) return;
@@ -356,6 +382,8 @@ export class ModularReaderEngine {
     } else {
       return; // End of book reached
     }
+
+    this.triggerTurnAnimation('next');
 
     const curPage = this.computedPages[this.currentPageIndex];
     if (curPage) {
@@ -395,6 +423,8 @@ export class ModularReaderEngine {
     } else {
       this.currentPageIndex = 0;
     }
+
+    this.triggerTurnAnimation('prev');
 
     const curPage = this.computedPages[this.currentPageIndex];
     if (curPage) {
