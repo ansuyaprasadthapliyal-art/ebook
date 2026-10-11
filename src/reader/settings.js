@@ -5,19 +5,31 @@
 
 import { CORE_THEMES, normalizeReaderTheme } from './types.js';
 
-export function getEffectiveAnimationMode(preferredAnimation, isTwoPage) {
+export function getEffectiveAnimationMode(preferredAnimationOrSettings, isTwoPage) {
   // If user prefers reduced motion, always return 'none'
   if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     return 'none';
   }
 
+  let mode = typeof preferredAnimationOrSettings === 'object'
+    ? (preferredAnimationOrSettings?.animationMode || 'slide')
+    : (preferredAnimationOrSettings || 'slide');
+
+  if (typeof preferredAnimationOrSettings === 'object' && preferredAnimationOrSettings?.physics === 'off') {
+    return 'none';
+  }
+
   // 3D Page curl is strictly desktop/tablet spread only (off by default on phones)
-  if (preferredAnimation === 'curl' && isTwoPage) {
+  if ((mode === 'curl' || (typeof preferredAnimationOrSettings === 'object' && preferredAnimationOrSettings?.physics === 'on' && mode === 'curl')) && isTwoPage) {
     return 'curl';
   }
 
+  if (!isTwoPage && mode === 'curl') {
+    return 'slide';
+  }
+
   // Default is fast slide/fade
-  return 'slide';
+  return mode;
 }
 
 export function applyReaderSettingsToDOM(settings, modalEl) {
