@@ -177,11 +177,21 @@
   box-sizing: border-box !important;
   overflow: hidden !important;
   position: relative !important;
-  background-color: var(--reader-bg, #f8f1e3) !important;
-  color: var(--reader-text, #382a1d) !important;
+  background-color: var(--reader-bg, var(--book-paper, #f8f1e3)) !important;
+  background-image: none !important;
+  color: var(--reader-text, var(--book-ink, #382a1d)) !important;
   padding: 20px 28px !important;
   display: flex !important;
   flex-direction: column !important;
+}
+
+#reader-modal.new-reader-engine .lirea-page-body,
+#reader-modal.new-reader-engine .lirea-page-body p,
+#reader-modal.new-reader-engine .lirea-page-body h1,
+#reader-modal.new-reader-engine .lirea-page-body h2,
+#reader-modal.new-reader-engine .lirea-page-body h3,
+#reader-modal.new-reader-engine .lirea-page-body h4 {
+  color: var(--reader-text, var(--book-ink, #382a1d)) !important;
 }
 
 #reader-modal.new-reader-engine .lirea-page-body {

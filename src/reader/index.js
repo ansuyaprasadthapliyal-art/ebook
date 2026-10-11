@@ -68,23 +68,16 @@ export class ModularReaderEngine {
   }
 
   applyThemeVariables(themeId) {
-    const themeKey = normalizeReaderTheme(themeId);
-    const theme = CORE_THEMES[themeKey] || CORE_THEMES.sepia;
+    const rawTheme = String(themeId || 'sepia').toLowerCase().trim();
     const modal = document.getElementById('reader-modal');
     if (!modal) return;
 
-    modal.style.setProperty('--reader-bg', theme.bg);
-    modal.style.setProperty('--reader-text', theme.text);
-    modal.style.setProperty('--reader-muted', theme.muted);
-    modal.style.setProperty('--reader-link', theme.link);
-    modal.style.setProperty('--reader-border', theme.border);
-    modal.dataset.paperStock = themeKey;
-
     const bridge = this.getBridge();
+    const s = (bridge && bridge.getReaderSettings()) ? { ...bridge.getReaderSettings() } : {};
+    s.paperStock = rawTheme;
+    s.theme = rawTheme;
+    applyReaderSettingsToDOM(s, modal);
     if (bridge) {
-      const s = bridge.getReaderSettings() || {};
-      s.paperStock = themeKey;
-      s.theme = themeKey;
       bridge.setReaderSettings(s);
     }
   }

@@ -7441,47 +7441,55 @@ function applyCategoryFilter(categoryId, userSelected = false) {
 }
 
 const READER_THEME_PALETTES = {
-  eyecare:     { paper: '#d9e7da', ink: '#112516', secondary: '#2b4c34', muted: '#496950', accent: '#1b6d3e' },
-  sage:        { paper: '#d9e7da', ink: '#112516', secondary: '#2b4c34', muted: '#496950', accent: '#1b6d3e' },
-  wooden:      { paper: '#f0dec8', ink: '#2d1709', secondary: '#56331b', muted: '#785338', accent: '#a63a17' },
-  wood:        { paper: '#f0dec8', ink: '#2d1709', secondary: '#56331b', muted: '#785338', accent: '#a63a17' },
-  sepia:       { paper: '#ebddbe', ink: '#291c0e', secondary: '#4d3822', muted: '#73573a', accent: '#8c2d19' },
-  creme:       { paper: '#ebddbe', ink: '#291c0e', secondary: '#4d3822', muted: '#73573a', accent: '#8c2d19' },
-  light:       { paper: '#ffffff', ink: '#16171a', secondary: '#424652', muted: '#646a78', accent: '#b3261e' },
-  day:         { paper: '#ffffff', ink: '#16171a', secondary: '#424652', muted: '#646a78', accent: '#b3261e' },
-  dark:        { paper: '#0f1217', ink: '#e3e7f0', secondary: '#b5bed0', muted: '#828c9e', accent: '#6ea8fe' },
-  night:       { paper: '#0f1217', ink: '#e3e7f0', secondary: '#b5bed0', muted: '#828c9e', accent: '#6ea8fe' },
-  rosewood:    { paper: '#f5dbe1', ink: '#35101a', secondary: '#5e2535', muted: '#7d4452', accent: '#a82442' },
-  rose:        { paper: '#f5dbe1', ink: '#35101a', secondary: '#5e2535', muted: '#7d4452', accent: '#a82442' },
-  bamboo:      { paper: '#e8dcbc', ink: '#221c10', secondary: '#483d28', muted: '#6e6145', accent: '#6b7029' },
-  parchment:   { paper: '#e4cba0', ink: '#2b1708', secondary: '#52341b', muted: '#755233', accent: '#8c3116' },
-  leather:     { paper: '#e2c5a2', ink: '#2d1608', secondary: '#54331b', muted: '#754e33', accent: '#993d18' },
-  linen:       { paper: '#eae2d0', ink: '#1c1f1e', secondary: '#404543', muted: '#666e69', accent: '#9c3328' },
-  lin:         { paper: '#eae2d0', ink: '#1c1f1e', secondary: '#404543', muted: '#666e69', accent: '#9c3328' },
-  eink:        { paper: '#edf0ea', ink: '#050505', secondary: '#262926', muted: '#545754', accent: '#111111' },
-  matcha:      { paper: '#d8e7c3', ink: '#18270f', secondary: '#334d26', muted: '#4e6b3f', accent: '#3e7025' },
-  candlelight: { paper: '#fae2a3', ink: '#331a04', secondary: '#5c3312', muted: '#7d4d23', accent: '#b5540b' },
-  amber:       { paper: '#fae2a3', ink: '#331a04', secondary: '#5c3312', muted: '#7d4d23', accent: '#b5540b' },
-  nordic:      { paper: '#d3e3f2', ink: '#0b1f33', secondary: '#214366', muted: '#3d6082', accent: '#1967d2' },
-  velvet:      { paper: '#1c0e17', ink: '#f9e2ed', secondary: '#d6acc2', muted: '#ab7f96', accent: '#e55383' },
-  marble:      { paper: '#eceef5', ink: '#141821', secondary: '#333d4f', muted: '#576478', accent: '#4a5568' },
-  sandstone:   { paper: '#ebd1ae', ink: '#331908', secondary: '#59351d', muted: '#7a5135', accent: '#b8471b' },
-  lavender:    { paper: '#e1d4f7', ink: '#20103d', secondary: '#42296e', muted: '#624b82', accent: '#7230b8' },
-  forest:      { paper: '#cde5d4', ink: '#0c2615', secondary: '#224d30', muted: '#3d694b', accent: '#1e7e43' },
-  mint:        { paper: '#cde5d4', ink: '#0c2615', secondary: '#224d30', muted: '#3d694b', accent: '#1e7e43' },
-  espresso:    { paper: '#eed7c0', ink: '#2b160b', secondary: '#4f3120', muted: '#73503d', accent: '#783818' },
-  copper:      { paper: '#f3d4c0', ink: '#331406', secondary: '#572917', muted: '#7d4934', accent: '#b84118' },
-  blueprint:   { paper: '#0a2442', ink: '#e0f0fe', secondary: '#add2f7', muted: '#79a6d2', accent: '#64b5f6' },
-  starlight:   { paper: '#0b1028', ink: '#e0e7fc', secondary: '#b0c1f5', muted: '#7d8ec7', accent: '#829fff' },
-  cyber:       { paper: '#0d1117', ink: '#00f0ff', secondary: '#8ef5fc', muted: '#4e8c9c', accent: '#00e5ff' },
-  pearl:       { paper: '#e1e9f2', ink: '#111c2b', secondary: '#2f435c', muted: '#51657d', accent: '#1a73e8' },
-  ivory:       { paper: '#fcf2d9', ink: '#251c10', secondary: '#4a3c28', muted: '#6e5c46', accent: '#8a4f1d' },
-  butter:      { paper: '#faefc4', ink: '#281d08', secondary: '#4d3c1c', muted: '#735d33', accent: '#9e6b12' },
-  pistachio:   { paper: '#d6e6c8', ink: '#13230e', secondary: '#2f4724', muted: '#49633e', accent: '#3b7a22' },
-  chamomile:   { paper: '#f8ecc5', ink: '#261d09', secondary: '#4a3b1d', muted: '#705b35', accent: '#8c6214' },
-  cloud:       { paper: '#dbe8f5', ink: '#0e1e30', secondary: '#244161', muted: '#446080', accent: '#1b65c2' },
-  peach:       { paper: '#fae0cf', ink: '#2f1408', secondary: '#522b1c', muted: '#784835', accent: '#b84d28' }
+  eyecare:     { paper: '#d9e7da', ink: '#112516', secondary: '#2b4c34', muted: '#3b5842', accent: '#1b6d3e' },
+  sage:        { paper: '#d9e7da', ink: '#112516', secondary: '#2b4c34', muted: '#3b5842', accent: '#1b6d3e' },
+  wooden:      { paper: '#f0dec8', ink: '#2d1709', secondary: '#56331b', muted: '#694127', accent: '#993414' },
+  wood:        { paper: '#f0dec8', ink: '#2d1709', secondary: '#56331b', muted: '#694127', accent: '#993414' },
+  sepia:       { paper: '#f8f1e3', ink: '#382a1d', secondary: '#523e2b', muted: '#6e5a47', accent: '#7a3b1e' },
+  creme:       { paper: '#f8f1e3', ink: '#382a1d', secondary: '#523e2b', muted: '#6e5a47', accent: '#7a3b1e' },
+  light:       { paper: '#ffffff', ink: '#16171a', secondary: '#424652', muted: '#595e6b', accent: '#b3261e' },
+  day:         { paper: '#ffffff', ink: '#16171a', secondary: '#424652', muted: '#595e6b', accent: '#b3261e' },
+  dark:        { paper: '#16171a', ink: '#e4e5e9', secondary: '#b5bed0', muted: '#9498a4', accent: '#7aa2f7' },
+  night:       { paper: '#09090b', ink: '#c8c9ce', secondary: '#a4a8b3', muted: '#858892', accent: '#89b4fa' },
+  slate:       { paper: '#1e242b', ink: '#dce2ea', secondary: '#b4c0ce', muted: '#939fae', accent: '#7dcfff' },
+  rosewood:    { paper: '#f5dbe1', ink: '#35101a', secondary: '#5e2535', muted: '#6e3241', accent: '#9e1f3c' },
+  rose:        { paper: '#f5dbe1', ink: '#35101a', secondary: '#5e2535', muted: '#6e3241', accent: '#9e1f3c' },
+  bamboo:      { paper: '#e8dcbc', ink: '#221c10', secondary: '#483d28', muted: '#5c4f35', accent: '#54591d' },
+  parchment:   { paper: '#e4cba0', ink: '#2b1708', secondary: '#52341b', muted: '#634124', accent: '#802b12' },
+  leather:     { paper: '#e2c5a2', ink: '#2d1608', secondary: '#54331b', muted: '#633e24', accent: '#853110' },
+  linen:       { paper: '#eae2d0', ink: '#1c1f1e', secondary: '#404543', muted: '#525955', accent: '#942e23' },
+  lin:         { paper: '#eae2d0', ink: '#1c1f1e', secondary: '#404543', muted: '#525955', accent: '#942e23' },
+  eink:        { paper: '#edf0ea', ink: '#050505', secondary: '#262926', muted: '#4c4f4c', accent: '#111111' },
+  matcha:      { paper: '#d8e7c3', ink: '#18270f', secondary: '#334d26', muted: '#3f5931', accent: '#335e1d' },
+  candlelight: { paper: '#fae2a3', ink: '#331a04', secondary: '#5c3312', muted: '#69401b', accent: '#8a3d05' },
+  amber:       { paper: '#fae2a3', ink: '#331a04', secondary: '#5c3312', muted: '#69401b', accent: '#8a3d05' },
+  nordic:      { paper: '#d3e3f2', ink: '#0b1f33', secondary: '#214366', muted: '#335373', accent: '#1452ad' },
+  velvet:      { paper: '#1c0e17', ink: '#f9e2ed', secondary: '#d6acc2', muted: '#b88ca3', accent: '#f06a96' },
+  marble:      { paper: '#eceef5', ink: '#141821', secondary: '#333d4f', muted: '#4d596b', accent: '#3e4859' },
+  sandstone:   { paper: '#ebd1ae', ink: '#331908', secondary: '#59351d', muted: '#664026', accent: '#8c3310' },
+  lavender:    { paper: '#e1d4f7', ink: '#20103d', secondary: '#42296e', muted: '#523b70', accent: '#6226a1' },
+  forest:      { paper: '#cde5d4', ink: '#0c2615', secondary: '#224d30', muted: '#31593e', accent: '#186636' },
+  mint:        { paper: '#cde5d4', ink: '#0c2615', secondary: '#224d30', muted: '#31593e', accent: '#186636' },
+  espresso:    { paper: '#eed7c0', ink: '#2b160b', secondary: '#4f3120', muted: '#63412e', accent: '#783818' },
+  copper:      { paper: '#f3d4c0', ink: '#331406', secondary: '#572917', muted: '#693925', accent: '#8f300f' },
+  blueprint:   { paper: '#0a2442', ink: '#e0f0fe', secondary: '#add2f7', muted: '#85b2de', accent: '#73bdff' },
+  starlight:   { paper: '#0b1028', ink: '#e0e7fc', secondary: '#b0c1f5', muted: '#8899d1', accent: '#8ca6ff' },
+  cyber:       { paper: '#0d1117', ink: '#00f0ff', secondary: '#8ef5fc', muted: '#5ea3b5', accent: '#00e5ff' },
+  pearl:       { paper: '#e1e9f2', ink: '#111c2b', secondary: '#2f435c', muted: '#45586e', accent: '#145dbf' },
+  ivory:       { paper: '#fcf2d9', ink: '#251c10', secondary: '#4a3c28', muted: '#61503b', accent: '#854b1a' },
+  butter:      { paper: '#faefc4', ink: '#281d08', secondary: '#4d3c1c', muted: '#614d28', accent: '#7d530b' },
+  pistachio:   { paper: '#d6e6c8', ink: '#13230e', secondary: '#2f4724', muted: '#3d5432', accent: '#2f631a' },
+  chamomile:   { paper: '#f8ecc5', ink: '#261d09', secondary: '#4a3b1d', muted: '#5e4b29', accent: '#7a540e' },
+  cloud:       { paper: '#dbe8f5', ink: '#0e1e30', secondary: '#244161', muted: '#3b5573', accent: '#1554a6' },
+  peach:       { paper: '#fae0cf', ink: '#2f1408', secondary: '#522b1c', muted: '#693c2a', accent: '#943a1b' },
+  ocean:       { paper: '#d6e9f2', ink: '#0c2330', secondary: '#1c4459', muted: '#34586b', accent: '#125982' },
+  berry:       { paper: '#f2dae6', ink: '#300f22', secondary: '#54213e', muted: '#693452', accent: '#8f1b5b' },
+  oatmeal:     { paper: '#ebe3d5', ink: '#241f18', secondary: '#453c30', muted: '#594f42', accent: '#7a451d' },
+  charcoal:    { paper: '#181a1c', ink: '#e2e6eb', secondary: '#b8c0cc', muted: '#8f98a6', accent: '#6ea8fe' }
 };
+if (typeof window !== 'undefined') {
+  window.__lireaReaderPalettes = READER_THEME_PALETTES;
+}
 
 function applyReaderSettings() {
   const activeTheme = readerSettings.theme || readerSettings.paperStock || 'eyecare';
@@ -7490,15 +7498,6 @@ function applyReaderSettings() {
 
   const pal = READER_THEME_PALETTES[activeTheme] || READER_THEME_PALETTES.eyecare;
 
-  document.documentElement.style.setProperty('--book-paper', pal.paper);
-  document.documentElement.style.setProperty('--book-paper-verso', pal.paper);
-  document.documentElement.style.setProperty('--book-ink', pal.ink);
-  document.documentElement.style.setProperty('--book-ink-secondary', pal.secondary);
-  document.documentElement.style.setProperty('--book-ink-muted', pal.muted);
-  document.documentElement.style.setProperty('--paper-bg', pal.paper);
-  document.documentElement.style.setProperty('--paper-ink', pal.ink);
-  document.documentElement.style.setProperty('--paper-accent', pal.accent);
-
   // Apply Google Play Books Theme & View Mode (Flowing text / Original pages)
   const viewMode = readerSettings.viewMode || 'flowing';
   const textAlign = readerSettings.textAlign || 'justify';
@@ -7506,6 +7505,22 @@ function applyReaderSettings() {
   const nightLight = readerSettings.nightLight || 'off';
   const aaActiveTab = readerSettings.aaActiveTab || 'primary';
   const spreadStage = document.getElementById('reader-book-spread');
+
+  const setIsolatedReaderVars = (el) => {
+    if (!el) return;
+    el.style.setProperty('--book-paper', pal.paper);
+    el.style.setProperty('--book-paper-verso', pal.paper);
+    el.style.setProperty('--book-ink', pal.ink);
+    el.style.setProperty('--book-ink-secondary', pal.secondary);
+    el.style.setProperty('--book-ink-muted', pal.muted);
+    el.style.setProperty('--paper-bg', pal.paper);
+    el.style.setProperty('--paper-ink', pal.ink);
+    el.style.setProperty('--paper-accent', pal.accent);
+    el.style.setProperty('--reader-bg', pal.paper);
+    el.style.setProperty('--reader-text', pal.ink);
+    el.style.setProperty('--reader-muted', pal.muted);
+    el.style.setProperty('--reader-link', pal.accent);
+  };
 
   if (readerModal) {
     readerModal.setAttribute('data-theme', activeTheme);
@@ -7519,27 +7534,13 @@ function applyReaderSettings() {
     const effectiveNightLight = (nightLight === 'on') || (readerSettings.circadianNightLight !== 'off' && isEveningTime);
     readerModal.classList.toggle('night-light-on', effectiveNightLight);
     readerModal.setAttribute('data-night-light', effectiveNightLight ? 'on' : 'off');
-    readerModal.style.setProperty('--book-paper', pal.paper);
-    readerModal.style.setProperty('--book-paper-verso', pal.paper);
-    readerModal.style.setProperty('--book-ink', pal.ink);
-    readerModal.style.setProperty('--book-ink-secondary', pal.secondary);
-    readerModal.style.setProperty('--book-ink-muted', pal.muted);
-    readerModal.style.setProperty('--paper-bg', pal.paper);
-    readerModal.style.setProperty('--paper-ink', pal.ink);
-    readerModal.style.setProperty('--paper-accent', pal.accent);
+    setIsolatedReaderVars(readerModal);
   }
   if (spreadStage) {
     spreadStage.setAttribute('data-theme', activeTheme);
     spreadStage.setAttribute('data-paper-stock', activeTheme);
     spreadStage.setAttribute('data-view-mode', viewMode);
-    spreadStage.style.setProperty('--book-paper', pal.paper);
-    spreadStage.style.setProperty('--book-paper-verso', pal.paper);
-    spreadStage.style.setProperty('--book-ink', pal.ink);
-    spreadStage.style.setProperty('--book-ink-secondary', pal.secondary);
-    spreadStage.style.setProperty('--book-ink-muted', pal.muted);
-    spreadStage.style.setProperty('--paper-bg', pal.paper);
-    spreadStage.style.setProperty('--paper-ink', pal.ink);
-    spreadStage.style.setProperty('--paper-accent', pal.accent);
+    setIsolatedReaderVars(spreadStage);
   }
 
   const leftSheet = document.getElementById('reader-page-left');
@@ -7547,24 +7548,14 @@ function applyReaderSettings() {
   if (leftSheet) {
     leftSheet.setAttribute('data-theme', activeTheme);
     leftSheet.setAttribute('data-paper-stock', activeTheme);
-    leftSheet.style.setProperty('--book-paper', pal.paper);
-    leftSheet.style.setProperty('--book-ink', pal.ink);
-    leftSheet.style.setProperty('--book-ink-secondary', pal.secondary);
-    leftSheet.style.setProperty('--book-ink-muted', pal.muted);
-    leftSheet.style.setProperty('--paper-bg', pal.paper);
-    leftSheet.style.setProperty('--paper-ink', pal.ink);
+    setIsolatedReaderVars(leftSheet);
     leftSheet.style.backgroundColor = pal.paper;
     leftSheet.style.color = pal.ink;
   }
   if (rightSheet) {
     rightSheet.setAttribute('data-theme', activeTheme);
     rightSheet.setAttribute('data-paper-stock', activeTheme);
-    rightSheet.style.setProperty('--book-paper', pal.paper);
-    rightSheet.style.setProperty('--book-ink', pal.ink);
-    rightSheet.style.setProperty('--book-ink-secondary', pal.secondary);
-    rightSheet.style.setProperty('--book-ink-muted', pal.muted);
-    rightSheet.style.setProperty('--paper-bg', pal.paper);
-    rightSheet.style.setProperty('--paper-ink', pal.ink);
+    setIsolatedReaderVars(rightSheet);
     rightSheet.style.backgroundColor = pal.paper;
     rightSheet.style.color = pal.ink;
   }
@@ -7576,7 +7567,7 @@ function applyReaderSettings() {
   document.querySelectorAll('[data-website-theme]').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-website-theme') === websiteTheme);
   });
-  document.querySelectorAll('[data-paper-stock]').forEach(btn => {
+  document.querySelectorAll('.paper-stock-btn[data-paper-stock]').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-paper-stock') === activeTheme);
   });
 
@@ -7696,7 +7687,7 @@ function applyReaderSettings() {
     nightLightBtn.setAttribute('aria-checked', nightLight === 'on' ? 'true' : 'false');
   }
 
-  document.querySelectorAll('[data-paper-stock]').forEach(btn => {
+  document.querySelectorAll('.paper-stock-btn[data-paper-stock]').forEach(btn => {
     const isActStock = btn.getAttribute('data-paper-stock') === activeTheme;
     btn.classList.toggle('active', isActStock);
     if (isActStock) {
@@ -7706,7 +7697,7 @@ function applyReaderSettings() {
       }
     }
   });
-  document.querySelectorAll('[data-view-mode]').forEach(btn => {
+  document.querySelectorAll('button[data-view-mode]').forEach(btn => {
     const isAct = btn.getAttribute('data-view-mode') === viewMode;
     btn.classList.toggle('active', isAct);
     btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
@@ -7762,6 +7753,9 @@ function applyReaderSettings() {
   }
 
   saveJSON(STORAGE_KEYS.settings, readerSettings);
+}
+if (typeof window !== 'undefined') {
+  window.applyReaderSettings = applyReaderSettings;
 }
 
 function applyWebsiteTheme() {
@@ -8908,7 +8902,7 @@ function bindUIEvents() {
   }
 
   // Google Play Books Display Options (`Aa`) Panel Controls
-  document.querySelectorAll('[data-view-mode]').forEach(btn => {
+  document.querySelectorAll('button[data-view-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
       const nextMode = btn.getAttribute('data-view-mode') || 'flowing';
       if (nextMode !== readerSettings.viewMode) {
@@ -8947,7 +8941,7 @@ function bindUIEvents() {
     });
   }
 
-  document.querySelectorAll('[data-paper-stock]').forEach(btn => {
+  document.querySelectorAll('.paper-stock-btn[data-paper-stock]').forEach(btn => {
     btn.addEventListener('click', () => {
       const nextStock = btn.getAttribute('data-paper-stock');
       readerSettings.paperStock = nextStock;
