@@ -52,3 +52,44 @@ export function saveReadingProgress(bookId, pageNumber) {
   };
   saveJSON(STORAGE_KEYS.progress, state.readingProgress);
 }
+
+export async function openBookInReader(bookId, targetPageNum = null) {
+  const book = state.libraryBooks.find(b => b.id === bookId);
+  if (!book) return;
+
+  stopTextToSpeech();
+  state.currentBook = book;
+  state.virtualPageHtmlCache = virtualPageHtmlCache;
+  virtualPageHtmlCache.clear();
+  updateZoomLabel();
+
+  recordRecentBook(book.id);
+
+  const savedProg = state.readingProgress[book.id];
+  if (targetPageNum !== null) {
+    currentPageNumber = targetPageNum;
+  } else if (savedProg && savedProg.pageNumber) {
+    currentPageNumber = savedProg.pageNumber;
+  } else {
+    currentPageNumber = 1;
+  }
+
+  document.documentElement.classList.add('reader-active');
+  document.body.classList.add('reader-active');
+  const readerModal = document.getElementById('reader-modal');
+  if (readerModal) {
+    readerModal.classList.add('open', 'hud-hidden');
+    readerModal.setAttribute('aria-hidden', 'false');
+  }
+}
+
+export function closeBookReader() {
+  stopTextToSpeech();
+  document.documentElement.classList.remove('reader-active');
+  document.body.classList.remove('reader-active');
+  const readerModal = document.getElementById('reader-modal');
+  if (readerModal) {
+    readerModal.classList.remove('open', 'hud-hidden');
+    readerModal.setAttribute('aria-hidden', 'true');
+  }
+}

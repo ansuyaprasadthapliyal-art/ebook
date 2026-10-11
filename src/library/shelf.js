@@ -256,3 +256,108 @@ export function renderContinueBanner(onBookClick) {
     btn.addEventListener('click', () => onBookClick(book.id));
   }
 }
+
+export function renderBookshelf(onBookClick) {
+  const homeEmptySection = document.getElementById('home-empty-section');
+  const continueBanner = document.getElementById('continue-reading-card');
+  const mobileCategories = document.getElementById('mobile-categories');
+  const libraryMasterHeader = document.getElementById('library-master-header') || document.querySelector('#view-library .section-header');
+  const recentSection = document.getElementById('recent-books-section');
+  const paidSection = document.getElementById('paid-books-section');
+  const freeSection = document.getElementById('free-books-section');
+  const recentGrid = document.getElementById('recent-books-grid');
+  const paidGrid = document.getElementById('paid-books-grid');
+  const freeGrid = document.getElementById('free-books-grid');
+  const recentBadge = document.getElementById('recent-count-badge');
+  const paidBadge = document.getElementById('paid-count-badge');
+  const freeBadge = document.getElementById('free-count-badge');
+  const countLabel = document.getElementById('shelf-count-label');
+  const shelfHeading = document.getElementById('shelf-heading');
+  if (!paidGrid || !freeGrid) return;
+
+  const activeCatObj = TOP_30_CATEGORIES_CATALOG.find(c => c.id === state.activeCategoryFilter) || TOP_30_CATEGORIES_CATALOG[0];
+  const modeTitleMap = {
+    home: 'Home',
+    recent: 'Recent',
+    paid: 'Paid Book',
+    free: 'Free Book'
+  };
+  const modeTitle = modeTitleMap[state.activeNavMode] || 'Home';
+  const catSuffix = state.activeCategoryFilter === 'all'
+    ? 'All Categories'
+    : `${activeCatObj.rank} ${activeCatObj.name}`;
+
+  if (shelfHeading) {
+    shelfHeading.textContent = `${modeTitle} · ${catSuffix}`;
+  }
+
+  const q = state.searchQuery.trim().toLowerCase();
+  const allFreePool = state.libraryBooks.filter(b => b.tier !== 'paid');
+  const allPaidPool = state.libraryBooks.filter(b => b.tier === 'paid');
+  const categoryScopedFreeIds = state.activeCategoryFilter === 'all'
+    ? null
+    : new Set(getBooksForCategory(state.activeCategoryFilter, allFreePool, 8).map(b => b.id));
+  const categoryScopedPaidIds = state.activeCategoryFilter === 'all'
+    ? null
+    : new Set(getBooksForCategory(state.activeCategoryFilter, allPaidPool, 2).map(b => b.id));
+
+  const filtered = state.libraryBooks.filter(b => {
+    const matchesCat =
+      state.activeCategoryFilter === 'all' ||
+      b.category === state.activeCategoryFilter ||
+      (categoryScopedFreeIds && categoryScopedFreeIds.has(b.id)) ||
+      (categoryScopedPaidIds && categoryScopedPaidIds.has(b.id));
+
+    const matchesQuery = !q ||
+      b.title.toLowerCase().includes(q) ||
+      b.author.toLowerCase().includes(q) ||
+      b.format.toLowerCase().includes(q) ||
+      b.category.toLowerCase().includes(q) ||
+      (b.rankBadge && b.rankBadge.toLowerCase().includes(q)) ||
+      (b.tier && b.tier.toLowerCase().includes(q));
+    return matchesCat && matchesQuery;
+  });
+
+  const paidBooks = state.activeCategoryFilter !== 'all' && !q
+    ? getBooksForCategory(state.activeCategoryFilter, allPaidPool, 2)
+    : filtered.filter(b => b.tier === 'paid');
+  const freeBooks = state.activeCategoryFilter !== 'all' && !q
+    ? getBooksForCategory(state.activeCategoryFilter, allFreePool, 8)
+    : filtered.filter(b => b.tier !== 'paid');
+
+  let recentBooks = state.recentBookIds
+    .map(id => filtered.find(b => b.id === id))
+    .filter(Boolean);
+  if (recentBooks.length === 0 && filtered.length > 0) {
+    recentBooks = filtered.slice(0, 6);
+  }
+
+  if (recentBadge) recentBadge.textContent = `${recentBooks.length} ${recentBooks.length === 1 ? 'Book' : 'Books'}`;
+  if (paidBadge) paidBadge.textContent = `${paidBooks.length} ${paidBooks.length === 1 ? 'Book' : 'Books'}`;
+  if (freeBadge) freeBadge.textContent = `${freeBooks.length} ${freeBooks.length === 1 ? 'Book' : 'Books'}`;
+
+  const isHome = state.activeNavMode === 'home';
+  if (homeEmptySection) homeEmptySection.style.display = 'none';
+  if (continueBanner) continueBanner.style.display = (state.activeNavMode === 'recent' || isHome) ? 'flex' : 'none';
+  if (mobileCategories) mobileCategories.style.display = 'flex';
+  if (libraryMasterHeader) libraryMasterHeader.style.display = 'flex';
+  if (recentSection) recentSection.style.display = (state.activeNavMode === 'recent') ? 'block' : 'none';
+  if (paidSection) paidSection.style.display = (state.activeNavMode === 'paid') ? 'block' : 'none';
+  if (freeSection) freeSection.style.display = (state.activeNavMode === 'free' || isHome) ? 'block' : 'none';
+
+  if (recentGrid) {
+    recentGrid.innerHTML = recentBooks.length > 0
+      ? recentBooks.map(createBookCardHTML).join('')
+      : `<div class="empty-state">No recent books found in this category.</div>`;
+  }
+
+  paidGrid.innerHTML = paidBooks.length > 0
+    ? paidBooks.map(createBookCardHTML).join('')
+    : `<div class="empty-state">No matching paid collector editions found in this category.</div>`;
+
+  freeGrid.innerHTML = freeBooks.length > 0
+    ? freeBooks.map(createBookCardHTML).join('')
+    : `<div class="empty-state">No matching free books found in this category.</div>`;
+
+  renderContinueBanner(onBookClick);
+}
