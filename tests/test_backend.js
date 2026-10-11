@@ -33,7 +33,7 @@ const USER_B_PASSWORD = envTest.TEST_USER_B_PASSWORD;
 const ADMIN_EMAIL = envTest.TEST_ADMIN_EMAIL;
 const ADMIN_PASSWORD = envTest.TEST_ADMIN_PASSWORD;
 
-const TEST_BOOK_ID = 'think-and-grow-rich';
+const TEST_BOOK_ID = 'test-book-delete-me';
 
 console.log('========================================================');
 console.log('   Liréa Books — Supabase Backend Verification Suite     ');
@@ -163,7 +163,7 @@ async function runTests() {
       console.log('[!] NOTE: Test book is not present in the books table.');
       console.log('To run payment & heartbeat tests, please add a book in the Table Editor:');
       console.log('  Table: books');
-      console.log('  - id: think-and-grow-rich');
+      console.log('  - id: test-book-delete-me');
       console.log('  - title: Think and Grow Rich');
       console.log('  - author: Napoleon Hill');
       console.log('  - category: Self-Help');
