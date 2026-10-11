@@ -1,0 +1,262 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office'
+      xmlns:w='urn:schemas-microsoft-com:office:word'
+      xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>Liréa Books (lireabooks.me) — Complete System &amp; Architecture Documentation</title>
+<!--[if gte mso 9]>
+<xml>
+  <w:WordDocument>
+    <w:View>Print</w:View>
+    <w:Zoom>100</w:Zoom>
+    <w:DoNotOptimizeForBrowser/>
+  </w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page {
+    size: 8.5in 11in;
+    margin: 1in;
+  }
+  body {
+    font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1e293b;
+  }
+  h1 {
+    font-size: 22pt;
+    color: #0f172a;
+    border-bottom: 2px solid #6366f1;
+    padding-bottom: 6pt;
+    margin-top: 0;
+  }
+  h2 {
+    font-size: 15pt;
+    color: #1e1b4b;
+    margin-top: 18pt;
+    margin-bottom: 6pt;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 3pt;
+  }
+  h3 {
+    font-size: 12.5pt;
+    color: #312e81;
+    margin-top: 12pt;
+    margin-bottom: 4pt;
+  }
+  p, li {
+    font-size: 11pt;
+    margin-bottom: 6pt;
+  }
+  code, pre {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 9.5pt;
+    background-color: #f1f5f9;
+    padding: 2pt 4pt;
+    border-radius: 3pt;
+  }
+  pre {
+    display: block;
+    padding: 8pt;
+    border: 1px solid #e2e8f0;
+    white-space: pre-wrap;
+    margin: 8pt 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10pt 0;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 6pt 8pt;
+    text-align: left;
+    vertical-align: top;
+    font-size: 10pt;
+  }
+  th {
+    background-color: #eef2ff;
+    color: #1e1b4b;
+    font-weight: bold;
+  }
+  .meta-box {
+    background-color: #f8fafc;
+    border-left: 4px solid #6366f1;
+    padding: 10pt 12pt;
+    margin-bottom: 16pt;
+  }
+</style>
+</head>
+<body>
+
+<h1>Liréa Books (lireabooks.me) — How the Website Works</h1>
+
+<div class="meta-box">
+  <p><strong>Project:</strong> Liréa Books Digital Library, Storefront &amp; Dual-Engine E-Book Reader<br>
+  <strong>Live Domain:</strong> <code>https://lireabooks.me</code><br>
+  <strong>Build Stack:</strong> Vite + ES Modules (<code>src/main.js</code>, <code>src/reader/*</code>, <code>src/tracking/*</code>) + Legacy Runtime Engine (<code>app.js</code>, <code>cover_engine.js</code>, <code>books/trending_100_catalog.js</code>)</p>
+</div>
+
+<h2>1. High-Level Architecture &amp; Boot Pipeline</h2>
+<p>Liréa Books is a client-rendered digital library, bookstore, personal document vault, and e-book reader. It is built with <strong>Vite</strong> and combines modern ES modules with a rich storefront and dual reading engines.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Subsystem / Layer</th>
+      <th>Files</th>
+      <th>How It Works</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>HTML Shell &amp; Modals</strong></td>
+      <td><code>index.html</code></td>
+      <td>Defines the intro video container (<code>#intro-screen</code>), top navigation bar (<code>#main-header</code>), sidebar navigation (<code>Home</code>, <code>Recent</code>, <code>Paid Book</code>, <code>Free Book</code>), storefront shelves, the full-screen book reader modal (<code>#reader-modal</code>), drawers (TOC, Bookmarks, Notes, Search), Quote Studio (<code>#quote-studio-modal</code>), and Purchase/Download modals.</td>
+    </tr>
+    <tr>
+      <td><strong>Module Bootstrapper</strong></td>
+      <td><code>src/main.js</code>, <code>vite.config.js</code></td>
+      <td>Initializes the telemetry bus (<code>window.__lireaTracking</code>) and the modular reader bridge (<code>window.__lireaReaderBridge</code>), then sequentially loads <code>covers/cover_registry.js</code>, <code>cover_engine.js</code>, <code>books/trending_100_catalog.js</code>, and <code>app.js</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Core Application &amp; Legacy Reader</strong></td>
+      <td><code>app.js</code></td>
+      <td>Manages global state (<code>state</code>), intro video lifecycle, 24 website themes, 311+ catalog rendering, category filtering, Personal Vault file import (PDF, EPUB, TXT) into IndexedDB, legacy DOM pagination, Read Aloud TTS, Quote Studio, and translation.</td>
+    </tr>
+    <tr>
+      <td><strong>Modular Reader Engine (<code>?reader=new</code>)</strong></td>
+      <td><code>src/reader/index.js</code>, <code>pagination.js</code>, <code>layout.js</code>, <code>anchors.js</code>, <code>gestures.js</code>, <code>themes.js</code>, <code>reader.css</code></td>
+      <td>Provides non-blocking cooperative pagination with an LRU cache, paragraph + character offset anchoring across font-size and rotation changes, 1-page / 2-page spread / continuous vertical scroll layouts, and unified touch/mouse/keyboard navigation.</td>
+    </tr>
+    <tr>
+      <td><strong>Catalog &amp; Book Payloads</strong></td>
+      <td><code>books/trending_100_catalog.js</code>, <code>public/books/book-*.json</code></td>
+      <td>Contains metadata for 311+ books and 30 ranked categories (<code>TOP_30_CATEGORIES_CATALOG</code>). Full book text is fetched on demand from <code>/books/book-&lt;id&gt;.json</code> when opened.</td>
+    </tr>
+    <tr>
+      <td><strong>Cover Rendering Engine</strong></td>
+      <td><code>cover_engine.js</code>, <code>covers/cover_registry.js</code></td>
+      <td>Renders authentic book cover artwork with lazy loading and automatic procedural SVG/typographic fallback covers when an external image is unavailable.</td>
+    </tr>
+    <tr>
+      <td><strong>Styling &amp; Theme Isolation</strong></td>
+      <td><code>style.css</code>, <code>src/reader/reader.css</code></td>
+      <td>Implements 24 storefront website themes and 36 reader paper stocks, with a strict CSS variable firewall on <code>#reader-modal</code> so storefront colors never leak into the book reader.</td>
+    </tr>
+    <tr>
+      <td><strong>Telemetry &amp; Offline PWA</strong></td>
+      <td><code>src/tracking/index.js</code>, <code>sw.js</code>, <code>manifest.json</code></td>
+      <td>Emits structured reading events (<code>reader:page_view</code>, <code>reader:page_turn</code>) and caches assets via a Service Worker for offline capability.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>2. Intro Experience (<code>#intro-screen</code>)</h2>
+<p>When the site loads, <code>initIntro()</code> in <code>app.js</code> manages the opening video (<code>intro.mp4</code>):</p>
+<ol>
+  <li><strong>No Blocking Gate:</strong> There is no blocking "Tap anywhere to enter" overlay.</li>
+  <li><strong>Unmuted-First Autoplay with Muted Fallback:</strong> The player first attempts <code>introVideo.muted = false; await introVideo.play()</code>. If the browser's autoplay policy blocks unmuted playback on a fresh visit, it immediately falls back to <code>introVideo.muted = true; introVideo.play()</code> and displays a small unobtrusive speaker toggle button (<code>#intro-speaker-toggle-btn</code>) in the bottom corner so the user can unmute with one click.</li>
+  <li><strong>Skip &amp; Auto-Transition to Home:</strong> Clicking <strong>Skip</strong> (<code>#skip-intro-btn</code>) or reaching the end of the video triggers <code>finishIntro()</code>, which fades out the intro screen and lands directly on the <strong>Home</strong> tab.</li>
+</ol>
+
+<h2>3. Storefront, Sidebar Navigation &amp; Website Themes</h2>
+<h3>3.1 Sidebar Tabs</h3>
+<ul>
+  <li><strong>Home:</strong> Displays the featured hero carousel, "Continue Reading" progress cards, 30 ranked genre categories, and curated collections.</li>
+  <li><strong>Recent:</strong> Shows books recently opened by the user alongside any personal PDF, EPUB, or TXT files imported into the Personal Vault.</li>
+  <li><strong>Paid Book:</strong> Displays premium catalog titles priced in INR (<code>₹</code>) with category filtering, search, and sort controls.</li>
+  <li><strong>Free Book:</strong> Lists all free and public-domain full-length books that open directly in the reader without a purchase prompt.</li>
+</ul>
+
+<h3>3.2 Storefront Search &amp; Filtering</h3>
+<p>Typing in <code>#global-search-input</code> filters the 311+ catalog in real time across book titles, authors, categories, and tags, updating the active grid immediately.</p>
+
+<h3>3.3 Website Theme Engine (24 Storefront Themes)</h3>
+<p>Users can customize the storefront appearance across 24 themes (including <em>Daylight</em>, <em>Obsidian</em>, <em>Sakura</em>, <em>Cyberpunk</em>, <em>Rosewood</em>, <em>Eyecare</em>, <em>Velvet</em>, <em>Nordic</em>, <em>Dracula</em>, and more). Selecting a theme sets <code>data-website-theme</code> on <code>&lt;html&gt;</code> and persists the choice in <code>localStorage</code>.</p>
+
+<h2>4. Dual Reader Engines: Legacy vs. Modular (<code>?reader=new</code>)</h2>
+<h3>4.1 How the Engine Switch Works</h3>
+<p>In <code>src/reader/index.js</code>, <code>shouldUseNewReader()</code> checks:</p>
+<ul>
+  <li>If the URL has <code>?reader=new</code> (or <code>localStorage.getItem('lirea_reader_engine') === 'new'</code>), the <strong>Modular Reader Engine</strong> activates.</li>
+  <li>If there is no flag or <code>?reader=old</code>, the <strong>Legacy Reader Engine</strong> in <code>app.js</code> runs unchanged. The Scroll layout button (<code>#layout-scroll-btn</code>) is automatically hidden when the new reader is off.</li>
+</ul>
+
+<h3>4.2 Legacy Reader Pagination (<code>app.js</code>)</h3>
+<p>When a book opens in legacy mode, <code>loadFullBookData(bookId)</code> fetches <code>/books/${bookId}.json</code>, and <code>ensureBookPagesBuilt(book)</code> paginates the chapters using DOM height measurement against an offscreen probe matching <code>#page-left-content</code>. Pages are rendered into <code>#page-left</code> and <code>#page-right</code>.</p>
+
+<h3>4.3 Modular Reader Pagination &amp; LRU Cache (<code>src/reader/pagination.js</code>)</h3>
+<ol>
+  <li><strong>Chapter Normalization:</strong> <code>normalizeBookChapters(book)</code> converts the book's chapters or flat pages into structured paragraph streams (<code>{ index, text, html, isHeading, charLength }</code>).</li>
+  <li><strong>Non-Blocking Time-Sliced Pagination:</strong> <code>paginateChaptersAsync()</code> slices chapters into pages in cooperative 12 ms time budgets (<code>yieldToMain()</code>), preventing UI freezes even on 366-page books or 500-page PDFs.</li>
+  <li><strong>Sentence/Word Boundary Splitting:</strong> Long paragraphs that overflow the bottom of a page are cleanly split across page boundaries while tracking exact character offsets (<code>startCharOffset</code>, <code>endCharOffset</code>).</li>
+  <li><strong>LRU Cache:</strong> Computed page arrays are cached in an in-memory LRU cache keyed by book ID, viewport size, font family, font size, line height, margins, and layout mode.</li>
+</ol>
+
+<h3>4.4 Paragraph &amp; Character Anchor Retention (<code>src/reader/anchors.js</code>)</h3>
+<p>Whenever a user changes font size, line spacing, margins, layout mode, or rotates their device:</p>
+<ol>
+  <li><code>captureAnchorFromPage(currentPage)</code> records <code>{ chapterIndex, paragraphIndex, charOffset }</code> from the first visible text slice.</li>
+  <li>After the book reflows to its new page count, <code>resolvePageIndexForAnchor(newPages, anchor)</code> locates the new page containing that exact chapter, paragraph, and character offset so the reader never loses their place.</li>
+</ol>
+
+<h3>4.5 Layout Modes (<code>src/reader/layout.js</code>)</h3>
+<ul>
+  <li><strong>Single Page (<code>1p</code>):</strong> Displays one centered page sheet at a time (automatically used on mobile screens <code>&lt; 900px</code>).</li>
+  <li><strong>Two-Page Spread (<code>2p</code>):</strong> Displays left and right pages side-by-side on desktop viewports (<code>&gt;= 900px</code>) with a central spine shadow.</li>
+  <li><strong>Continuous Scroll (<code>scroll</code>):</strong> Available in <code>?reader=new</code>; renders chapters in a vertical scroll view while keeping the bottom progress slider and chapter label synchronized.</li>
+</ul>
+
+<h2>5. Reader Theme Isolation Firewall (36 Paper Stocks)</h2>
+<p>The reader supports <strong>36 paper stock themes</strong> (such as <em>Light</em>, <em>Sepia</em>, <em>Dark</em>, <em>Night</em>, <em>Eyecare</em>, <em>Velvet</em>, <em>Blueprint</em>, <em>Parchment</em>, <em>Bamboo</em>, <em>Obsidian Ink</em>, <em>AMOLED</em>, etc.) defined in <code>PAPER_STOCK_PALETTES</code> inside <code>app.js</code>.</p>
+<ul>
+  <li>When a reader theme is selected, <code>applyPaperStockPalette(themeKey)</code> computes isolated CSS variables (<code>--reader-bg</code>, <code>--reader-text</code>, <code>--reader-chrome-bg</code>, <code>--reader-chrome-text</code>, <code>--reader-chrome-border</code>, <code>--reader-accent</code>, etc.) directly on <code>#reader-modal</code>.</li>
+  <li>Inside <code>#reader-modal</code>, all global website variables (<code>--bg-main</code>, <code>--text-main</code>, <code>--primary</code>) are overridden to point exclusively to <code>--reader-*</code> variables.</li>
+  <li>Every reader surface (page sheets, top/bottom bars, <code>Aa</code> panel, TOC/Bookmarks/Notes drawer, Search drawer, selection toolbar, translation popover, and Quote Studio) is 100% isolated from the 24 website themes and verified to meet <strong>WCAG AA contrast (&gt;= 4.5:1)</strong>.</li>
+</ul>
+
+<h2>6. Page-Turn Animations, 3D Curl &amp; Paper Audio</h2>
+<ul>
+  <li><strong>Fast Slide Transition:</strong> Page turns use a 180 ms hardware-accelerated slide/fade transition that never blocks rapid tapping.</li>
+  <li><strong>Reduced Motion Support:</strong> If the user's OS has <code>prefers-reduced-motion: reduce</code> enabled, page turns automatically switch to <code>0ms</code> instant cuts.</li>
+  <li><strong>Interactive 3D Page Curl:</strong> On desktop two-page spreads (<code>&gt;= 900px</code>), pointer dragging near the outer page edge activates <code>applyPageCurlGeometry()</code>, rendering a 3D cylindrical curl with crease lighting and cast shadow. It is automatically disabled on phone widths.</li>
+  <li><strong>Synthesized Paper-Turn Sound:</strong> <code>playPaperTurnSound()</code> uses the browser's Web Audio API to synthesize a crisp paper rustle on page turns without external audio files.</li>
+</ul>
+
+<h2>7. Gestures, Touch &amp; Keyboard Controls</h2>
+<ul>
+  <li><strong>Tap Zones:</strong> Tapping the left 20% of the viewport turns to the previous page; tapping the right 20% turns to the next page; tapping the center 60% toggles the top and bottom chrome bars (Zen Mode).</li>
+  <li><strong>Touch Swipe:</strong> Swiping left or right on touch devices turns the page.</li>
+  <li><strong>Active Text Selection Protection:</strong> Whenever text is currently selected on the page, tap-zone turns and swipe turns are suppressed so the user can highlight, copy, or open Quote Studio without accidentally flipping the page.</li>
+  <li><strong>Keyboard Navigation:</strong> <code>ArrowRight</code>, <code>PageDown</code>, and <code>Space</code> advance to the next page; <code>ArrowLeft</code> and <code>PageUp</code> return to the previous page; <code>Escape</code> closes open drawers or exits the reader.</li>
+</ul>
+
+<h2>8. Reader Tools: Search, TOC, Highlights, Quote Studio, TTS &amp; Translation</h2>
+<ul>
+  <li><strong>In-Book Search (<code>#reader-search-drawer</code>):</strong> Searches all pages of the open book, shows matching text snippets with page numbers, and jumps directly to the clicked match.</li>
+  <li><strong>Table of Contents, Bookmarks &amp; Notes (<code>#reader-fullscreen-drawer</code>):</strong> Full-screen drawer listing all chapters with target page numbers, saved page bookmarks, and color-coded highlights/notes.</li>
+  <li><strong>Text Selection &amp; Highlights (<code>#selection-toolbar</code>):</strong> Selecting text reveals a floating toolbar to highlight in 4 colors (Yellow, Green, Blue, Pink), attach a note, copy text, or open Quote Studio.</li>
+  <li><strong>Quote Studio (<code>#quote-studio-modal</code>):</strong> Renders the selected passage, book title, and author onto an HTML5 <code>&lt;canvas&gt;</code> with customizable visual templates and one-click PNG export.</li>
+  <li><strong>Read Aloud / Text-to-Speech (<code>#tts-toggle-btn</code>):</strong> Uses <code>window.speechSynthesis</code> to read the exact visible text of the current page (in both legacy and <code>?reader=new</code> modes) and automatically turns to the next page when finished.</li>
+  <li><strong>Single-Entry-Point Translation (<code>#reader-translate-btn</code>):</strong> Opens <code>#lirea-translate-popover</code> to translate either the currently selected passage or the visible page into 10 languages, with a one-click "Restore Original" reset. Can be hidden via <code>?translate=0</code>.</li>
+</ul>
+
+<h2>9. Personal Vault: PDF, EPUB &amp; TXT Import + IndexedDB</h2>
+<p>Clicking <strong>Import Book</strong> (<code>#upload-book-btn</code>) or dragging a file onto the window invokes <code>handleFileImport()</code>:</p>
+<ul>
+  <li><strong>PDF Files:</strong> Parsed client-side with Mozilla <code>pdf.js</code> (with <code>Tesseract.js</code> OCR fallback for scanned pages), extracting structured paragraphs and a cover thumbnail from page 1.</li>
+  <li><strong>EPUB Files:</strong> Unpacked in memory via ZIP central directory parsing and <code>DecompressionStream('deflate-raw')</code>, reading the OPF spine and XHTML chapter files in order.</li>
+  <li><strong>TXT / Markdown Files:</strong> Read via <code>FileReader</code> and segmented into chapters and pages.</li>
+  <li><strong>IndexedDB Storage (<code>lirea_personal_vault_v1</code>):</strong> Imported books are stored in IndexedDB so large 500-page documents persist offline across sessions without hitting <code>localStorage</code> size quotas.</li>
+</ul>
+
+<h2>10. Telemetry Bus &amp; Supabase Backend</h2>
+<ul>
+  <li><strong>Telemetry (<code>src/tracking/index.js</code>):</strong> Exposes <code>window.__lireaTracking</code> and emits <code>reader:page_view</code> (<code>bookId</code>, <code>chapterIndex</code>, <code>pageIndex</code>, <code>totalPages</code>, <code>percentage</code>, <code>layoutMode</code>, <code>timestamp</code>) and <code>reader:page_turn</code> (<code>bookId</code>, <code>direction</code>, <code>fromPage</code>, <code>toPage</code>, <code>totalPages</code>, <code>trigger</code>, <code>timestamp</code>).</li>
+  <li><strong>Supabase Schema (<code>supabase/migrations/20260409000000_phase0_foundation.sql</code>):</strong> Defines PostgreSQL tables for <code>profiles</code>, <code>books</code>, <code>reading_progress</code>, <code>bookmarks</code>, and <code>highlights</code> protected by Row-Level Security (RLS).</li>
+</ul>
+
+</body>
+</html>
