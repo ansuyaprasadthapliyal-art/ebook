@@ -8,6 +8,8 @@ import { computeResponsiveLayout, applyLayoutToDOM } from './layout.js';
 import { loadReadingPosition, saveReadingPosition } from './anchors.js';
 import { estimateReadingTimeLeft, updateReaderProgressUI } from './progress.js';
 import { ReaderGestureController } from './gestures.js';
+import { getOrComputePagination } from './pagination.js';
+import { applyReaderSettingsToDOM, getEffectiveAnimationMode } from './settings.js';
 import { readerTracking, countWords } from '../tracking/index.js';
 
 export function isNewReaderEnabled() {
@@ -29,6 +31,8 @@ export class ModularReaderEngine {
     this.layoutState = null;
     this.gestureController = null;
     this.hudVisible = true;
+    this.computedPages = [];
+    this.currentPageIndex = 0;
   }
 
   init() {
@@ -65,9 +69,17 @@ export class ModularReaderEngine {
     modal.style.setProperty('--reader-link', theme.link);
     modal.style.setProperty('--reader-border', theme.border);
     modal.dataset.paperStock = themeKey;
+
+    const bridge = this.getBridge();
+    if (bridge) {
+      const s = bridge.getReaderSettings() || {};
+      s.paperStock = themeKey;
+      s.theme = themeKey;
+      bridge.setReaderSettings(s);
+    }
   }
 
-  updateLayout() {
+  async updateLayout() {
     const readerModal = document.getElementById('reader-modal');
     const scrollArea = document.getElementById('reader-scroll-area');
     const spreadStage = document.getElementById('reader-book-spread');
@@ -83,6 +95,20 @@ export class ModularReaderEngine {
     this.layoutState = computeResponsiveLayout(width, height, isScrollMode);
     applyLayoutToDOM({ readerModal, spreadStage, scrollArea }, this.layoutState);
 
+    // Recompute pagination for new container dimensions
+    if (this.currentBook) {
+      this.computedPages = await getOrComputePagination(
+        this.currentBook,
+        settings,
+        width,
+        height,
+        this.layoutState.isTwoPage
+      );
+      this.syncCurrentPageIndexFromAnchor();
+      this.renderCurrentSpread();
+      this.updateProgressMetrics();
+    }
+
     return this.layoutState;
   }
 
@@ -93,12 +119,24 @@ export class ModularReaderEngine {
     modal.classList.toggle('hud-hidden', !this.hudVisible);
   }
 
+  syncCurrentPageIndexFromAnchor() {
+    if (!this.computedPages || this.computedPages.length === 0 || !this.currentAnchor) {
+      this.currentPageIndex = 0;
+      return;
+    }
+    const { chapterIndex, paragraphIndex } = this.currentAnchor;
+    const foundIdx = this.computedPages.findIndex(
+      p => p.chapterIndex === chapterIndex && p.firstParagraphIndex <= paragraphIndex &&
+           (p.firstParagraphIndex + (p.paragraphs?.length || 1)) > paragraphIndex
+    );
+    this.currentPageIndex = foundIdx !== -1 ? foundIdx : 0;
+  }
+
   async openBook(bookId, targetLocation = null) {
     const bridge = this.getBridge();
     const readerModal = document.getElementById('reader-modal');
     if (!readerModal) return false;
 
-    // Activate new reader engine class on existing reader container
     readerModal.classList.add('new-reader-engine');
     readerModal.classList.add('open');
     readerModal.setAttribute('data-engine', 'new');
@@ -106,7 +144,6 @@ export class ModularReaderEngine {
     this.hudVisible = true;
     readerModal.classList.remove('hud-hidden');
 
-    // Retrieve book object from bridge or catalog
     const allBooks = window.libraryBooks || [];
     let book = allBooks.find(b => b.id === bookId);
     if (!book && bridge) book = bridge.getCurrentBook();
@@ -119,36 +156,41 @@ export class ModularReaderEngine {
     this.currentBook = book;
     if (bridge) bridge.setCurrentBook(book);
 
-    // Apply active theme
     const settings = bridge ? bridge.getReaderSettings() : {};
-    this.applyThemeVariables(settings.paperStock || settings.theme || 'sepia');
+    applyReaderSettingsToDOM(settings, readerModal);
 
-    // Load canonical anchor (or migrate from legacy page number)
     const anchor = loadReadingPosition(bookId, book);
     this.currentAnchor = anchor;
     if (typeof targetLocation === 'number' && targetLocation > 0) {
       anchor.pageNumber = targetLocation;
     }
 
-    // Attach gestures controller
     this.gestureController.attach(readerModal);
 
-    // Update responsive layout
-    this.updateLayout();
+    // Initial Layout & Cooperative Pagination
+    const scrollArea = document.getElementById('reader-scroll-area');
+    const width = scrollArea?.clientWidth || window.innerWidth;
+    const height = scrollArea?.clientHeight || window.innerHeight;
+    const isScrollMode = settings && settings.layoutMode === 'scroll';
+    this.layoutState = computeResponsiveLayout(width, height, isScrollMode);
+    applyLayoutToDOM({ readerModal, spreadStage: document.getElementById('reader-book-spread'), scrollArea }, this.layoutState);
 
-    // Set titles
+    this.computedPages = await getOrComputePagination(
+      book,
+      settings,
+      width,
+      height,
+      this.layoutState.isTwoPage
+    );
+    this.syncCurrentPageIndexFromAnchor();
+
     const titleEl = document.getElementById('reader-book-title');
     if (titleEl) titleEl.textContent = book.title || 'Untitled';
 
     this.updateChapterTitle();
-
-    // Populate page content into existing containers
     this.renderCurrentSpread();
-
-    // Update progress bar & time-left estimation
     this.updateProgressMetrics();
 
-    // Emit tracking event
     const visibleText = document.getElementById('reader-page-right-body')?.textContent || '';
     readerTracking.emit('reader:page_view', {
       bookId,
@@ -187,10 +229,11 @@ export class ModularReaderEngine {
       totalParasInChap
     );
 
-    const totalPages = (book.pages && book.pages.length) ? book.pages.length : (book.pageCount || 100);
-    const currentPageNum = anchor.pageNumber || 1;
+    const totalPages = Math.max(1, this.computedPages.length || (book.pages ? book.pages.length : (book.pageCount || 100)));
+    const currentPageNum = this.currentPageIndex + 1;
     const pct = Math.max(1, Math.min(100, Math.round((currentPageNum / totalPages) * 100)));
     anchor.pct = pct;
+    anchor.pageNumber = currentPageNum;
 
     updateReaderProgressUI(
       {
@@ -206,27 +249,26 @@ export class ModularReaderEngine {
       }
     );
 
-    // Save updated anchor to v2 store
     saveReadingPosition(book.id, anchor);
   }
 
   turnNext() {
     const book = this.currentBook;
-    const anchor = this.currentAnchor;
-    if (!book || !anchor) return;
+    if (!book || !this.computedPages.length) return;
 
     const step = (this.layoutState && this.layoutState.isTwoPage) ? 2 : 1;
-    const chap = (book.chapters && book.chapters[anchor.chapterIndex]) ? book.chapters[anchor.chapterIndex] : null;
-    const totalParas = (chap && Array.isArray(chap.paragraphs)) ? chap.paragraphs.length : 0;
-
-    if (anchor.paragraphIndex + step < totalParas) {
-      anchor.paragraphIndex += step;
-    } else if (anchor.chapterIndex + 1 < (book.chapters ? book.chapters.length : 0)) {
-      anchor.chapterIndex += 1;
-      anchor.paragraphIndex = 0;
+    if (this.currentPageIndex + step < this.computedPages.length) {
+      this.currentPageIndex += step;
+    } else {
+      return; // End of book reached
     }
 
-    anchor.pageNumber = (anchor.pageNumber || 1) + step;
+    const curPage = this.computedPages[this.currentPageIndex];
+    if (curPage) {
+      this.currentAnchor.chapterIndex = curPage.chapterIndex;
+      this.currentAnchor.paragraphIndex = curPage.firstParagraphIndex;
+      this.currentAnchor.pageNumber = curPage.pageNumber;
+    }
 
     this.updateChapterTitle();
     this.renderCurrentSpread();
@@ -235,8 +277,8 @@ export class ModularReaderEngine {
     const visibleText = document.getElementById('reader-page-right-body')?.textContent || '';
     readerTracking.emit('reader:page_turn', {
       bookId: book.id,
-      chapterIndex: anchor.chapterIndex,
-      offset: { paragraphIndex: anchor.paragraphIndex, charOffset: anchor.charOffset },
+      chapterIndex: this.currentAnchor.chapterIndex,
+      offset: { paragraphIndex: this.currentAnchor.paragraphIndex, charOffset: 0 },
       wordsVisible: countWords(visibleText),
       timestamp: Date.now()
     });
@@ -244,21 +286,21 @@ export class ModularReaderEngine {
 
   turnPrev() {
     const book = this.currentBook;
-    const anchor = this.currentAnchor;
-    if (!book || !anchor) return;
+    if (!book || !this.computedPages.length) return;
 
     const step = (this.layoutState && this.layoutState.isTwoPage) ? 2 : 1;
-
-    if (anchor.paragraphIndex - step >= 0) {
-      anchor.paragraphIndex -= step;
-    } else if (anchor.chapterIndex > 0) {
-      anchor.chapterIndex -= 1;
-      const prevChap = book.chapters[anchor.chapterIndex];
-      const prevParas = (prevChap && Array.isArray(prevChap.paragraphs)) ? prevChap.paragraphs.length : 1;
-      anchor.paragraphIndex = Math.max(0, prevParas - 1);
+    if (this.currentPageIndex - step >= 0) {
+      this.currentPageIndex -= step;
+    } else {
+      this.currentPageIndex = 0;
     }
 
-    anchor.pageNumber = Math.max(1, (anchor.pageNumber || 1) - step);
+    const curPage = this.computedPages[this.currentPageIndex];
+    if (curPage) {
+      this.currentAnchor.chapterIndex = curPage.chapterIndex;
+      this.currentAnchor.paragraphIndex = curPage.firstParagraphIndex;
+      this.currentAnchor.pageNumber = curPage.pageNumber;
+    }
 
     this.updateChapterTitle();
     this.renderCurrentSpread();
@@ -267,8 +309,8 @@ export class ModularReaderEngine {
     const visibleText = document.getElementById('reader-page-right-body')?.textContent || '';
     readerTracking.emit('reader:page_turn', {
       bookId: book.id,
-      chapterIndex: anchor.chapterIndex,
-      offset: { paragraphIndex: anchor.paragraphIndex, charOffset: anchor.charOffset },
+      chapterIndex: this.currentAnchor.chapterIndex,
+      offset: { paragraphIndex: this.currentAnchor.paragraphIndex, charOffset: 0 },
       wordsVisible: countWords(visibleText),
       timestamp: Date.now()
     });
@@ -282,33 +324,24 @@ export class ModularReaderEngine {
     const rightBody = document.getElementById('reader-page-right-body');
     const bridge = this.getBridge();
 
-    const chapIdx = this.currentAnchor ? this.currentAnchor.chapterIndex : 0;
-    const paraIdx = this.currentAnchor ? this.currentAnchor.paragraphIndex : 0;
-    const chap = (book.chapters && book.chapters[chapIdx]) ? book.chapters[chapIdx] : null;
+    if (this.computedPages.length > 0) {
+      const rightPage = this.computedPages[this.currentPageIndex] || this.computedPages[0];
+      const leftPage = (this.layoutState && this.layoutState.isTwoPage && this.currentPageIndex > 0)
+        ? this.computedPages[this.currentPageIndex - 1]
+        : null;
 
-    if (chap && Array.isArray(chap.paragraphs)) {
-      const pText = chap.paragraphs[paraIdx] || chap.paragraphs[0] || '';
-      let html = `<p>${pText}</p>`;
-      if (bridge && typeof bridge.applyTextHighlightsAndSearch === 'function') {
-        html = bridge.applyTextHighlightsAndSearch(html, chapIdx, paraIdx);
-      }
-      if (rightBody) rightBody.innerHTML = html;
-      if (leftBody && this.layoutState && this.layoutState.isTwoPage) {
-        const prevPText = paraIdx > 0 ? chap.paragraphs[paraIdx - 1] : '';
-        let leftHtml = prevPText ? `<p>${prevPText}</p>` : `<p class="chapter-start-heading">${chap.title || ''}</p>`;
+      const formatPageHtml = (page) => {
+        if (!page) return '';
+        const bodyContent = (page.paragraphs || []).map(p => `<p>${p.text || ''}</p>`).join('');
+        let html = bodyContent;
         if (bridge && typeof bridge.applyTextHighlightsAndSearch === 'function') {
-          leftHtml = bridge.applyTextHighlightsAndSearch(leftHtml, chapIdx, Math.max(0, paraIdx - 1));
+          html = bridge.applyTextHighlightsAndSearch(html, page.chapterIndex, page.firstParagraphIndex);
         }
-        leftBody.innerHTML = leftHtml;
-      }
-    } else if (bridge && typeof bridge.getCurrentPageNumber === 'function') {
-      const pNum = (this.currentAnchor && this.currentAnchor.pageNumber) || 1;
-      if (typeof window.getRenderedPageContentHTML === 'function') {
-        if (rightBody) rightBody.innerHTML = window.getRenderedPageContentHTML(book, pNum);
-        if (leftBody && this.layoutState && this.layoutState.isTwoPage && pNum > 1) {
-          leftBody.innerHTML = window.getRenderedPageContentHTML(book, pNum - 1);
-        }
-      }
+        return html;
+      };
+
+      if (rightBody) rightBody.innerHTML = formatPageHtml(rightPage);
+      if (leftBody) leftBody.innerHTML = formatPageHtml(leftPage);
     }
   }
 
