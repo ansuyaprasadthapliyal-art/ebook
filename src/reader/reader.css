@@ -202,6 +202,31 @@
   font-family: var(--reader-font, 'Literata', Georgia, serif) !important;
   font-size: var(--reader-font-size, 18px) !important;
   text-align: var(--reader-align, justify) !important;
+  text-justify: inter-word !important;
+  -webkit-hyphens: auto !important;
+  hyphens: auto !important;
+  hyphenate-limit-chars: 6 3 3 !important;
+  hanging-punctuation: first last !important;
+  orphans: 2 !important;
+  widows: 2 !important;
+  font-kerning: normal !important;
+  font-variant-ligatures: common-ligatures contextual !important;
+  text-rendering: optimizeLegibility !important;
+}
+
+#reader-modal .lirea-page-body p,
+#reader-modal.new-reader-engine .lirea-page-body p,
+#lirea-new-reader-stage p {
+  text-align: var(--reader-align, justify) !important;
+  text-justify: inter-word !important;
+  -webkit-hyphens: auto !important;
+  hyphens: auto !important;
+  hyphenate-limit-chars: 6 3 3 !important;
+  hanging-punctuation: first last !important;
+  orphans: 2 !important;
+  widows: 2 !important;
+  font-kerning: normal !important;
+  font-variant-ligatures: common-ligatures contextual !important;
 }
 
 /* Prevent horizontal overflow strictly at any viewport */

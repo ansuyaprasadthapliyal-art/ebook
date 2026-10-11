@@ -1,8 +1,13 @@
 // ========================================================
-// Liréa Service Worker (v4) — Vite Hashed Assets & Fresh Delivery
+// Liréa Service Worker (v5) — Vite Hashed Assets, Whispersync Background Sync & Web Share Target
 // ========================================================
 
-const CACHE_NAME = 'lirea-sanctuary-v4';
+const CACHE_NAME = 'lirea-sanctuary-v5';
+const WHISPERSYNC_DB = 'lirea_whispersync_db';
+const WHISPERSYNC_STORE = 'lirea_sync_queue';
+const WHISPERSYNC_TAG = 'lirea-whispersync-queue';
+const SHARE_IMPORT_DB = 'lirea_shared_imports_db';
+const SHARE_IMPORT_STORE = 'shared_files';
 
 const PRECACHE_URLS = [
   '/',
@@ -11,6 +16,112 @@ const PRECACHE_URLS = [
   '/favicon.ico',
   '/logo-seal.png'
 ];
+
+function openIndexedDB(name, storeName) {
+  return new Promise((resolve) => {
+    try {
+      const req = indexedDB.open(name, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(storeName)) {
+          db.createObjectStore(storeName, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch (e) {
+      resolve(null);
+    }
+  });
+}
+
+async function drainWhispersyncQueueInSW() {
+  const db = await openIndexedDB(WHISPERSYNC_DB, WHISPERSYNC_STORE);
+  let drainedCount = 0;
+
+  if (db) {
+    const items = await new Promise((resolve) => {
+      try {
+        const tx = db.transaction(WHISPERSYNC_STORE, 'readonly');
+        const req = tx.objectStore(WHISPERSYNC_STORE).getAll();
+        req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+        req.onerror = () => resolve([]);
+      } catch (e) {
+        resolve([]);
+      }
+    });
+
+    const pending = items.filter((i) => i && i.status === 'pending');
+    drainedCount = pending.length;
+
+    if (pending.length > 0) {
+      const syncedAtUtc = Date.now();
+      await new Promise((resolve) => {
+        try {
+          const tx = db.transaction(WHISPERSYNC_STORE, 'readwrite');
+          const store = tx.objectStore(WHISPERSYNC_STORE);
+          for (const item of pending) {
+            store.put({
+              ...item,
+              status: 'synced',
+              syncedAtUtc
+            });
+          }
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) {
+          resolve(false);
+        }
+      });
+    }
+  }
+
+  // Notify any open client windows to reconcile LWW / CRDT state
+  const clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  for (const client of clientList) {
+    client.postMessage({
+      type: 'LIREA_WHISPERSYNC_TRIGGER_DRAIN',
+      drainedCount,
+      timestampUtc: Date.now()
+    });
+  }
+}
+
+async function handleWebShareTargetPost(request) {
+  try {
+    const formData = await request.formData();
+    const files = formData.getAll('book');
+    if (files && files.length > 0) {
+      const db = await openIndexedDB(SHARE_IMPORT_DB, SHARE_IMPORT_STORE);
+      if (db) {
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(SHARE_IMPORT_STORE, 'readwrite');
+            const store = tx.objectStore(SHARE_IMPORT_STORE);
+            files.forEach((file, idx) => {
+              if (file && file.name) {
+                store.put({
+                  id: `shared_${Date.now()}_${idx}`,
+                  file,
+                  name: file.name,
+                  type: file.type || '',
+                  timestampUtc: Date.now()
+                });
+              }
+            });
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (e) {
+            resolve(false);
+          }
+        });
+      }
+    }
+  } catch (e) {
+    // Graceful fallback if multipart body parsing fails
+  }
+  return Response.redirect('/?shared_import=1', 303);
+}
 
 // 1. Install: Precache shell & immediately take over
 self.addEventListener('install', (event) => {
@@ -32,12 +143,30 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// 3. Fetch: Handle navigation, hashed assets, and static files
+// 3. Background Sync: Drain Whispersync offline queue when connectivity returns
+self.addEventListener('sync', (event) => {
+  if (event.tag === WHISPERSYNC_TAG) {
+    event.waitUntil(drainWhispersyncQueueInSW());
+  }
+});
+
+// 4. Fetch: Handle Web Share Target POST /import, navigation, hashed assets, and static files
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
+  // Web Share Target API: intercept POST /import from mobile OS share sheet
+  if (event.request.method === 'POST' && url.origin === self.location.origin && url.pathname === '/import') {
+    event.respondWith(handleWebShareTargetPost(event.request));
+    return;
+  }
+
   // Bypass non-GET requests or external API calls (e.g. Supabase, Google)
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) {
+    return;
+  }
+
+  // Bypass video files and range streaming requests from service worker caching
+  if (url.pathname.endsWith('.mp4') || url.pathname.endsWith('.webm') || url.pathname.startsWith('/videos/')) {
     return;
   }
 

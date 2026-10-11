@@ -5076,12 +5076,21 @@ function renderCurrentBookView() {
   };
   saveJSON(STORAGE_KEYS.progress, readingProgress);
 
-  // Update Bottom Bar & Scrubber (Exact Google Play Books fraction: `15 / 180`)
+  // Update Bottom Bar & Scrubber (Exact Google Play Books fraction: `15 / 180` + Dynamic WPM Time Left in Chapter)
   const progText = document.getElementById('reader-progress-text');
   const progFill = document.getElementById('reader-progress-fill');
   const scrubber = document.getElementById('page-scrubber-input');
+  const timeLeftPill = document.getElementById('reader-time-left-pill');
   if (progText) {
     progText.textContent = `${leftPageNum} / ${totalPages}`;
+  }
+  if (timeLeftPill && typeof window.__lireaEstimateReadingTimeLeft === 'function') {
+    const chapObj = currentBook.chapters && currentBook.chapters[currentChapterIndex];
+    const totalParas = chapObj && Array.isArray(chapObj.paragraphs) ? chapObj.paragraphs.length : 10;
+    const est = window.__lireaEstimateReadingTimeLeft(currentBook, currentChapterIndex, 0, totalParas);
+    if (est && est.chapterTimeText) {
+      timeLeftPill.textContent = est.chapterTimeText;
+    }
   }
   if (progFill) progFill.style.width = `${pct}%`;
   if (scrubber) {
@@ -5957,6 +5966,12 @@ async function saveBookToPersonalVault(book) {
       tx.oncomplete = () => resolve(true);
       tx.onerror = () => resolve(false);
     });
+    if (typeof window.__lireaLibrarySearch?.indexBooks === 'function') {
+      window.__lireaLibrarySearch.indexBooks([book]);
+    }
+    if (typeof window.__lireaXRay?.getOrBuildEntityIndex === 'function') {
+      window.__lireaXRay.getOrBuildEntityIndex(book);
+    }
     return true;
   } catch (e) {
     return false;

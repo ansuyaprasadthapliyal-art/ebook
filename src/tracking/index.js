@@ -1,8 +1,15 @@
 /**
- * Reading telemetry & analytics tracking event emitter for Liréa Books.
- * In Phase 1, this acts as a pure in-memory event bus.
- * Zero network requests or Supabase calls are made.
+ * Reading telemetry, dynamic WPM calculation & analytics tracking event emitter for Liréa Books.
+ * - Counts words on current page (`reader:page_view`) and measures reading duration until `reader:page_turn`
+ * - Maintains a 5-page rolling average WPM in `localStorage` (`lirea_rolling_wpm_v1` / `lirea_wpm_samples_v1`)
  */
+
+const WPM_SAMPLES_KEY = 'lirea_wpm_samples_v1';
+const ROLLING_WPM_KEY = 'lirea_rolling_wpm_v1';
+const DEFAULT_WPM = 230;
+const MIN_VALID_WPM = 60;
+const MAX_VALID_WPM = 750;
+const MAX_ROLLING_SAMPLES = 5;
 
 export function countWords(text) {
   if (!text || typeof text !== 'string') return 0;
@@ -15,6 +22,71 @@ export class ReaderTrackingEmitter {
     this.listeners = new Map();
     this.history = [];
     this.maxHistory = 100;
+    this.activePageTimer = null;
+    this.wpmSamples = this._loadStoredSamples();
+  }
+
+  _loadStoredSamples() {
+    if (typeof window === 'undefined') return [];
+    try {
+      const raw = localStorage.getItem(WPM_SAMPLES_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return parsed.filter(n => typeof n === 'number' && n >= MIN_VALID_WPM && n <= MAX_VALID_WPM).slice(-MAX_ROLLING_SAMPLES);
+        }
+      }
+    } catch (e) {}
+    return [];
+  }
+
+  _persistWpmSamples() {
+    if (typeof window === 'undefined') return;
+    try {
+      localStorage.setItem(WPM_SAMPLES_KEY, JSON.stringify(this.wpmSamples));
+      localStorage.setItem(ROLLING_WPM_KEY, String(this.getRollingWpm()));
+    } catch (e) {}
+  }
+
+  /**
+   * Records a single page reading sample (words read over durationMs) and updates the 5-page rolling WPM.
+   */
+  recordPageWpmSample(wordsOnPage, durationMs) {
+    const words = Number(wordsOnPage) || 0;
+    const ms = Number(durationMs) || 0;
+    if (words < 5 || ms < 500) return this.getRollingWpm();
+
+    const minutes = ms / 60000;
+    const rawWpm = Math.round(words / minutes);
+    const clampedWpm = Math.max(MIN_VALID_WPM, Math.min(MAX_VALID_WPM, rawWpm));
+
+    this.wpmSamples.push(clampedWpm);
+    if (this.wpmSamples.length > MAX_ROLLING_SAMPLES) {
+      this.wpmSamples.shift();
+    }
+    this._persistWpmSamples();
+    return this.getRollingWpm();
+  }
+
+  /**
+   * Returns the rolling average WPM across the last 5 pages (or DEFAULT_WPM = 230 if no samples yet).
+   */
+  getRollingWpm() {
+    if (!this.wpmSamples || this.wpmSamples.length === 0) {
+      if (typeof window !== 'undefined') {
+        try {
+          const saved = Number(localStorage.getItem(ROLLING_WPM_KEY));
+          if (saved >= MIN_VALID_WPM && saved <= MAX_VALID_WPM) return Math.round(saved);
+        } catch (e) {}
+      }
+      return DEFAULT_WPM;
+    }
+    const sum = this.wpmSamples.reduce((acc, v) => acc + v, 0);
+    return Math.round(sum / this.wpmSamples.length);
+  }
+
+  getWpmSamples() {
+    return [...this.wpmSamples];
   }
 
   /**
@@ -37,16 +109,38 @@ export class ReaderTrackingEmitter {
 
   /**
    * Emit a reader telemetry event with standard anchor & word count payload.
-   * @param {string} event
-   * @param {Object} payload
-   * @param {string} payload.bookId
-   * @param {number} payload.chapterIndex
-   * @param {{ paragraphIndex: number, charOffset: number }} payload.offset
-   * @param {number} [payload.wordsVisible]
-   * @param {number} [payload.timestamp]
-   * @param {Object} [payload.metadata]
+   * Automatically tracks page reading duration between `reader:page_view` and `reader:page_turn`.
    */
   emit(event, payload = {}) {
+    const now = payload.timestamp || Date.now();
+    const wordsVisible = typeof payload.wordsVisible === 'number'
+      ? payload.wordsVisible
+      : (countWords(payload.visibleText) || 0);
+
+    // WPM Timer State Machine:
+    // Start timer on `reader:page_view`; stop & compute WPM on `reader:page_turn` (and restart for the new page)
+    if (event === 'reader:page_view') {
+      this.activePageTimer = {
+        bookId: payload.bookId || 'unknown',
+        startedAt: now,
+        wordsOnPage: Math.max(20, wordsVisible || 180)
+      };
+    } else if (event === 'reader:page_turn') {
+      if (this.activePageTimer && (!payload.bookId || this.activePageTimer.bookId === payload.bookId)) {
+        const elapsedMs = now - this.activePageTimer.startedAt;
+        // Filter out accidental sub-second double taps (< 800ms) and walk-away idle sessions (> 15 mins)
+        if (elapsedMs >= 800 && elapsedMs <= 900000) {
+          this.recordPageWpmSample(this.activePageTimer.wordsOnPage, elapsedMs);
+        }
+      }
+      // Restart timer for the newly turned-to page
+      this.activePageTimer = {
+        bookId: payload.bookId || 'unknown',
+        startedAt: now,
+        wordsOnPage: Math.max(20, wordsVisible || 180)
+      };
+    }
+
     const eventData = {
       event,
       bookId: payload.bookId || 'unknown',
@@ -55,8 +149,9 @@ export class ReaderTrackingEmitter {
         paragraphIndex: (payload.offset && typeof payload.offset.paragraphIndex === 'number') ? payload.offset.paragraphIndex : 0,
         charOffset: (payload.offset && typeof payload.offset.charOffset === 'number') ? payload.offset.charOffset : 0
       },
-      wordsVisible: typeof payload.wordsVisible === 'number' ? payload.wordsVisible : (countWords(payload.visibleText) || 0),
-      timestamp: payload.timestamp || Date.now(),
+      wordsVisible,
+      rollingWpm: this.getRollingWpm(),
+      timestamp: now,
       metadata: payload.metadata || {}
     };
 

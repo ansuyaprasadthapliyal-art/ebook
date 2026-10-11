@@ -1,0 +1,12 @@
+=== PHASE 2 KINDLE / PLAY BOOKS ECOSYSTEM UPGRADES VERIFICATION ===
+Target: http://localhost:4173/?reader=new
+Timestamp: 2026-10-11T18:40:34.864Z
+
+[PASS] 1. Whispersync Offline Queue + LWW & CRDT Conflict Resolution — {"ok":true,"pendingCount":1,"lwwWinnerPage":28,"lwwResolution":"remote_wins_lww","crdtMergedCount":2,"crdtTombstones":1,"drainedCount":1}
+[PASS] 2. Bookerly Typography (justify, hyphens: auto) & Mathematical Widow/Orphan Control — {"ok":true,"htmlLang":"en","textAlign":"justify","hyphens":"auto","widowSplit":{"action":"split","currentLines":3,"nextLines":2,"balanced":true},"orphanDeferAction":"defer_to_next_page"}
+[PASS] 3. Kindle Native PWA File Handling API & Web Share Target (/import + sw.js) — {"ok":true,"hasFileHandlers":true,"hasShareTarget":true,"swHasSyncAndShare":true,"clientIntegrationLoaded":true}
+[PASS] 4. X-Ray Local Named Entity Recognition & First-Mention Inspector — {"ok":true,"indexedEntitiesCount":461,"entityName":"Mr. Bennet","mentionCount":87,"firstMentionChapter":"Chapter I.","snippetPreview":"““My dear Mr. Bennet,” said his lady to him one day, “have you heard that Nether"}
+[PASS] 5. Predictive Reading Analytics (5-Page Rolling WPM & "#reader-time-left-pill") — {"ok":true,"rollingWpm":300,"storedWpm":300,"samplesCount":5,"bottomPillText":"2 mins left in chapter","hudCaptionText":"2 mins left in chapter • 6 hr 47 mins left in book"}
+[PASS] 6. Global Full-Text Search Across Library (Web Worker + IndexedDB Inverted Index) — {"ok":true,"indexedVocabularySize":7550,"hitCount":5,"sampleHit":{"bookId":"book-focus-architecture","chapterIndex":0,"title":"The Attention Advantage: Reclaim Your Focus • Master Your Mind • Build a Better You"}}
+
+OVERALL PHASE 2 VERIFICATION: 6/6 PASS

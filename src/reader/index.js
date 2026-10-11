@@ -206,6 +206,14 @@ export class ModularReaderEngine {
     );
     this.syncCurrentPageIndexFromAnchor();
 
+    // Index full book for Global Library Search and X-Ray NER
+    if (typeof window.__lireaLibrarySearch?.indexBooks === 'function') {
+      window.__lireaLibrarySearch.indexBooks([book]);
+    }
+    if (typeof window.__lireaXRay?.getOrBuildEntityIndex === 'function') {
+      window.__lireaXRay.getOrBuildEntityIndex(book);
+    }
+
     const titleEl = document.getElementById('reader-book-title');
     if (titleEl) titleEl.textContent = book.title || 'Untitled';
 
@@ -261,12 +269,14 @@ export class ModularReaderEngine {
       {
         scrubberFill: document.getElementById('reader-progress-fill'),
         progressLabel: document.getElementById('reader-progress-text'),
-        chapterPagesLeftLabel: document.getElementById('gpb-hud-chapter-pages-left')
+        chapterPagesLeftLabel: document.getElementById('gpb-hud-chapter-pages-left'),
+        bottomTimeLeftLabel: document.getElementById('reader-time-left-pill')
       },
       {
         pct,
         pageNumber: currentPageNum,
         totalPages,
+        chapterTimeText: timeMetrics.chapterTimeText,
         fullCaption: timeMetrics.fullCaption
       }
     );
