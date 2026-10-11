@@ -1,0 +1,15 @@
+=== TASK 3: AMBIENT SOUNDSCAPES REMOVAL & PAPER-TURN SOUND PRESERVATION ===
+[PASS] Ambient Soundscapes UI Removed (#ambient-audio-toggle-btn, #ambient-soundscape-panel, .ambient-track-btn) — btn=false, panel=false, tracks=0
+[PASS] Ambient Soundscapes JS & Storage Keys Removed — globals=["undefined","undefined","undefined"], storageKeys=0
+[PASS] Paper-Turn Sound Preserved (readerSettings.sound="on" & playPaperTurnSound WebAudio synthesis) — readerSettings.sound="on", bufferSourcesCreatedOnPageTurn=1
+
+=== TASK 4: TRANSLATION ENTRY-POINT CONSOLIDATION, REAL-BROWSER TRANSLATION & FLAG GATE ===
+[INFO] [LIVE-SITE (https://lireabooks.me)] Live site entry points before consolidation: topbarBtn=true, 3dotsItem=true, aaSelect=true
+[PASS] [LIVE-SITE (https://lireabooks.me)] Real Browser Translation (EN -> ES -> Restore EN) [REAL POINTER] — http200Count=29, before="“Mr. Bennet, how can you abuse your own chil..." -> es=""Señor Bennet, ¿cómo puede abusar de sus pro..." -> restored=true
+[PASS] [LOCAL-LEGACY (?reader=old)] Single Translation Entry Point Consolidated — topbarBtn=true, popover=true, 3dotsItem=false, aaSelect=false
+[PASS] [LOCAL-LEGACY (?reader=old)] Real Browser Translation (EN -> ES -> Restore EN) [REAL POINTER] — http200Count=29, before="“Mr. Bennet, how can you abuse your own chil..." -> es=""Señor Bennet, ¿cómo puede abusar de sus pro..." -> restored=true
+[PASS] [LOCAL-NEW-READER (?reader=new)] Single Translation Entry Point Consolidated — topbarBtn=true, popover=true, 3dotsItem=false, aaSelect=false
+[PASS] [LOCAL-NEW-READER (?reader=new)] Real Browser Translation (EN -> ES -> Restore EN) [REAL POINTER] — http200Count=11, before="It is a truth universally acknowledged, that..." -> es="Es una verdad universalmente reconocida que ..." -> restored=true
+[PASS] [FLAG] ?translate=0 Hides Translation Entry Point Cleanly — hidden=true, display=none
+
+=== SUMMARY: ALL CHECKS PASSED ===

@@ -2,7 +2,7 @@
 TEST SUITE 4: Modular Reader (?reader=new) Full-Length Books Regression
 TARGET:       http://127.0.0.1:4173/?reader=new
 BOOKS TESTED: book-free-5 (Pride & Prejudice) and book-free-55 (Les Misérables)
-TIMESTAMP:    2026-10-11T14:19:35.704Z
+TIMESTAMP:    2026-10-11T17:09:49.051Z
 ======================================================================
 
 ----------------------------------------------------------------------
@@ -15,13 +15,13 @@ STARTING VERIFICATION ON BOOK: Pride and Prejudice (book-free-5) [BOOK-FREE-5]
 [BOOK-FREE-5-04] Bookmark Toggle & Sync: PASS (Active: true) [SCRIPT]
 [BOOK-FREE-5-05-DRAWER] Search Drawer: opens (Drawer .open class active: true) [REAL POINTER]
 [BOOK-FREE-5-05-SEARCH] In-Book Search Query & Jump: PASS (Queried "Darcy", found 69 hits, jumped to Page 10, visible sheet contains match [matches highlighted: 77]) [REAL POINTER]
-[BOOK-FREE-5-06] TOC Navigation Jump: PASS (Chapter 1 -> Page 1, Chapter 2 -> Page 2; distinct target pages confirmed) [REAL POINTER]
+[BOOK-FREE-5-06] TOC Navigation Jump: PASS (Chapter 1 -> Page 1, Chapter 2 -> Page 3; distinct target pages confirmed) [REAL POINTER]
 [BOOK-FREE-5-07-GESTURES] Real Pointer Edge Taps: PASS (Turn Next: true, Turn Prev: true) [REAL POINTER]
 [BOOK-FREE-5-07-HUD] Center Tap Toggles HUD: PASS (Toggled: true, Restored: true) [REAL POINTER]
 [BOOK-FREE-5-08-TTS] Read Aloud (TTS) Invocation: PASS (Spoken utterance strictly matches visible page text) [SCRIPT]
 [BOOK-FREE-5-08-DETAIL] Spoken utterance: "“I see no occasion for that. You and the girls may go—or you may send ..."
 [BOOK-FREE-5-08-STOP] Read Aloud Stop / Pause Check: PASS (Speech canceled, button returned to idle) [SCRIPT]
-[BOOK-FREE-5-09] Translation Service: NOT TESTED / BLOCKED BY EXTERNAL API (DOM text unchanged (Google Translate API unreachable from local test runner)) [SCRIPT]
+[BOOK-FREE-5-09] Translation Service: PASS (Page text translated) [SCRIPT]
 [BOOK-FREE-5-10-QUOTE] Quote Studio Population: PASS (Passage "“In such cases, a woman has not often much beauty ..." loaded into #quote-card-text) [REAL POINTER]
 [BOOK-FREE-5-11] Theme Setting (Night / Dark): PASS (Theme updated and applied) [SCRIPT]
 
@@ -62,15 +62,15 @@ STARTING VERIFICATION ON BOOK: Les Miserables (book-free-55) [BOOK-FREE-55]
 [BOOK-FREE-55-08-TTS] Read Aloud (TTS) Invocation: PASS (Spoken utterance strictly matches visible page text) [SCRIPT]
 [BOOK-FREE-55-08-DETAIL] Spoken utterance: "Was he, in the midst of these distractions, these affections which abs..."
 [BOOK-FREE-55-08-STOP] Read Aloud Stop / Pause Check: PASS (Speech canceled, button returned to idle) [SCRIPT]
-[BOOK-FREE-55-09] Translation Service: NOT TESTED / BLOCKED BY EXTERNAL API (DOM text unchanged (Google Translate API unreachable from local test runner)) [SCRIPT]
+[BOOK-FREE-55-09] Translation Service: PASS (Page text translated) [SCRIPT]
 [BOOK-FREE-55-10-QUOTE] Quote Studio Population: PASS (Passage "About the epoch of the coronation, some petty affa..." loaded into #quote-card-text) [REAL POINTER]
 [BOOK-FREE-55-11] Theme Setting (Night / Dark): PASS (Theme updated and applied) [SCRIPT]
 
 --- POSITION RETENTION CHECK: FONT-SIZE CHANGE ---
 [BOOK-FREE-55-12] Font Size Scaling Position Retention: PASS [SCRIPT]
-[BOOK-FREE-55-12-PAGES] Page count before font scale (100%): 1598 pages | Page count after font scale (140%): 5843 pages
+[BOOK-FREE-55-12-PAGES] Page count before font scale (100%): 1402 pages | Page count after font scale (140%): 5843 pages
 [BOOK-FREE-55-12-BEFORE] Anchor: Ch 0, P 12
-[BOOK-FREE-55-12-BEFORE] Paragraph text: "However that may be, after nine years of episcopal power and of residence in D——, all the stories an..."
+[BOOK-FREE-55-12-BEFORE] Paragraph text: "In 1804, M. Myriel was the Curé of B—— [Brignolles]. He was already advanced in years, and lived in ..."
 [BOOK-FREE-55-12-AFTER ] Anchor: Ch 0, P 12
 [BOOK-FREE-55-12-AFTER ] Paragraph text: "However that may be, after nine years of episcopal power and of residence in D——, all the stories an..."
 

@@ -2,7 +2,7 @@
 TEST SUITE 5: Vault Upload Benchmarks & Live Production Comparison
 TARGET:       http://127.0.0.1:4173/?reader=new vs https://lireabooks.me
 CPU THROTTLE: 4x Slowdown Emulated via Chrome DevTools Protocol
-TIMESTAMP:    2026-10-11T14:21:59.771Z
+TIMESTAMP:    2026-10-11T17:12:03.231Z
 ======================================================================
 
 --- PART A: LIVE PRODUCTION VAULT INSPECTION (https://lireabooks.me) ---
@@ -14,17 +14,17 @@ TIMESTAMP:    2026-10-11T14:21:59.771Z
 [CDP] 4x CPU Throttling Rate applied successfully.
 [PDF-FILE] File: test_dense_5mb.pdf, Size: 5.16 MB (5410516 bytes), Pages: 600 dense clinical pages
 [PDF-01] Extraction Modal Opened: PASS
-[PDF-02] PDF Processing / Text Extraction Time (4x Throttle): 11601.8 ms
-[PDF-03] Extraction Finish to First Page Painted in New Reader: 597.6 ms
-[PDF-04] Total End-to-End File Selection to First Paint (4x Throttle): 12536.9 ms
-[PDF-05] JS Heap Memory Consumption: 22.86 MB used / 38.25 MB total allocated
+[PDF-02] PDF Processing / Text Extraction Time (4x Throttle): 12047.7 ms
+[PDF-03] Extraction Finish to First Page Painted in New Reader: 471.3 ms
+[PDF-04] Total End-to-End File Selection to First Paint (4x Throttle): 13289.3 ms
+[PDF-05] JS Heap Memory Consumption: 27.91 MB used / 38.42 MB total allocated
 [PDF-06] First Page Rendered Content: PASS ("Loaded 600 pages.")
-[EXPLANATION-12.7MS] The previous 12.7 ms figure occurred because readerOpenTime was captured after awaiting reader-modal.open and an artificial timeout, thereby measuring only 2 idle requestAnimationFrame cycles. The true elapsed interval from extraction finished to first page painted in the new reader is 597.6 ms.
+[EXPLANATION-12.7MS] The previous 12.7 ms figure occurred because readerOpenTime was captured after awaiting reader-modal.open and an artificial timeout, thereby measuring only 2 idle requestAnimationFrame cycles. The true elapsed interval from extraction finished to first page painted in the new reader is 471.3 ms.
 
 --- PART C: REAL EPUB BENCHMARK (4x CPU THROTTLE) ---
 [EPUB-FILE] File: sample_test.epub, Size: 1.3 KB
-[EPUB-01] EPUB Processing / Extraction Time (4x Throttle): 2201.5 ms
-[EPUB-02] Extraction Finish to First Page Painted in New Reader: 1156.0 ms
-[EPUB-03] Total End-to-End File Selection to First Paint (4x Throttle): 3639.5 ms
-[EPUB-04] JS Heap Memory Consumption: 8.68 MB used / 15.75 MB total allocated
+[EPUB-01] EPUB Processing / Extraction Time (4x Throttle): 1454.2 ms
+[EPUB-02] Extraction Finish to First Page Painted in New Reader: 487.7 ms
+[EPUB-03] Total End-to-End File Selection to First Paint (4x Throttle): 2429.9 ms
+[EPUB-04] JS Heap Memory Consumption: 8.42 MB used / 16.74 MB total allocated
 [EPUB-05] First Page Rendered Content: PASS ("The human brain requires deliberate recovery to perform deep cognitive work.Atte")

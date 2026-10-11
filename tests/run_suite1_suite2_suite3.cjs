@@ -258,12 +258,14 @@ async function runLegacySuite(baseUrl, flagLabel, outputFile) {
 
     // 13. Translation Feature Check (Strict DOM Verification)
     const translateRes = await page.evaluate(async () => {
-      const rightBody = document.getElementById('reader-page-right-body');
-      const before = rightBody?.textContent || '';
-      if (typeof window.translateSheetElement === 'function') {
+      const rBody = document.getElementById('reader-page-right-body');
+      const lBody = document.getElementById('reader-page-left-body');
+      const targetBody = (rBody && rBody.textContent.trim().length > 10) ? rBody : lBody;
+      const before = targetBody?.textContent || '';
+      if (typeof window.translateSheetElement === 'function' && targetBody) {
         try {
-          await window.translateSheetElement(rightBody, 'es');
-          const after = rightBody?.textContent || '';
+          await window.translateSheetElement(targetBody, 'es');
+          const after = targetBody?.textContent || '';
           return { changed: before !== after && after.length > 0 };
         } catch (e) {
           return { changed: false };
