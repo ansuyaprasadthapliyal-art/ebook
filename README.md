@@ -116,3 +116,8 @@ The following architectural and runtime issues were identified during the Phase 
 6. **Paid Book JSON Files Publicly Downloadable (`public/books/`)**:
    - *Issue*: Paid book JSON payloads (e.g. `book-paid-1.json` through `book-paid-55.json`) reside in `public/books/` and are copied directly into `dist/books/`, making the full text of paid collector books publicly downloadable over HTTP (`https://lireabooks.me/books/book-paid-*.json`) by anyone without authentication or purchase validation.
    - *Resolution Plan (Phase 1)*: Relocate paid book contents out of the public static folder into authenticated Supabase Storage buckets or protected database tables with strict RLS policies, only accessible via signed URLs or an Edge Function after verifying payment records in `public.payments`.
+
+7. **Quote-Based Highlight Matching Across Dynamic Page Boundaries**:
+   - *Issue*: Highlights and notes are matched against page HTML by literal substring replacement of quote text (`quote: cleanQ`). When dynamic responsive reflow or font size scaling places a sentence or paragraph break across two distinct rendered pages, a highlight that spans that page boundary may not match on either individual page sheet, and identical/duplicate text phrases within the same page will mark multiple times.
+   - *Resolution Plan (Phase 2)*: Implement Range / Node offset anchoring tied to persistent DOM element identifiers or paragraph index + character offset ranges rather than pure raw substring searching.
+
