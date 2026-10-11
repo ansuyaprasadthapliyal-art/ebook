@@ -10687,4 +10687,40 @@ Object.defineProperty(window, 'readingProgress', {
   enumerable: true
 });
 
+// Phase 1 Additive Bridge: Exposes getters, setters, and legacy feature hooks
+// for the new modular reader shell without altering any existing app.js logic.
+window.__lireaReaderBridge = {
+  getCurrentBook: () => currentBook,
+  setCurrentBook: (b) => { currentBook = b; },
+  getCurrentPageNumber: () => currentPageNumber,
+  setCurrentPageNumber: (p) => { currentPageNumber = p; },
+  getCurrentChapterIndex: () => currentChapterIndex,
+  setCurrentChapterIndex: (c) => { currentChapterIndex = c; },
+  getReaderSettings: () => readerSettings,
+  setReaderSettings: (s) => { readerSettings = s; },
+  getReadingProgress: () => readingProgress,
+  saveReadingProgress: (prog) => {
+    readingProgress = prog;
+    saveJSON(STORAGE_KEYS.readingProgress, readingProgress);
+  },
+  getBookmarks: () => bookmarks,
+  saveBookmarks: (bm) => {
+    bookmarks = bm;
+    saveJSON(STORAGE_KEYS.bookmarks, bookmarks);
+  },
+  getHighlights: () => highlightsAndNotes,
+  saveHighlights: (hn) => {
+    highlightsAndNotes = hn;
+    saveJSON(STORAGE_KEYS.notes, highlightsAndNotes);
+  },
+  applyTextHighlightsAndSearch: (html, chapIdx, pIdx) => applyTextHighlightsAndSearch(html, chapIdx, pIdx),
+  showSelectionToolbarAtRect: (rect) => showSelectionToolbarAtRect(rect),
+  renderTOC: () => renderTOC(),
+  toggleTextToSpeech: () => toggleTextToSpeech(),
+  translateVisibleReaderPage: () => (typeof window.translateVisibleReaderPage === 'function' ? window.translateVisibleReaderPage() : Promise.resolve()),
+  openQuoteStudioWithText: (txt) => openQuoteStudioWithText(txt),
+  updateBookmarkState: () => updateBookmarkState(),
+  showGpbToast: (msg) => showGpbToast(msg)
+};
+
 
