@@ -121,3 +121,8 @@ The following architectural and runtime issues were identified during the Phase 
    - *Issue*: Highlights and notes are matched against page HTML by literal substring replacement of quote text (`quote: cleanQ`). When dynamic responsive reflow or font size scaling places a sentence or paragraph break across two distinct rendered pages, a highlight that spans that page boundary may not match on either individual page sheet, and identical/duplicate text phrases within the same page will mark multiple times.
    - *Resolution Plan (Phase 2)*: Implement Range / Node offset anchoring tied to persistent DOM element identifiers or paragraph index + character offset ranges rather than pure raw substring searching.
 
+8. **No Visible File Upload Button on Mobile Viewports (390x844)**:
+   - *Issue*: On the live production site (`https://lireabooks.me`), there is no visible file input, upload button, or import menu in either the topbar or sidebar drawer. The only import path is desktop window drag-and-drop (`window.addEventListener('drop')`). Consequently, users on mobile devices (e.g. 390x844 viewport) where desktop drag-and-drop does not exist have no way to upload personal PDF or EPUB files into the vault.
+   - *Resolution Plan (Phase 2)*: Surface an explicit, accessible "Import Book" button inside the personal vault section and mobile drawer that programmatically triggers `#file-import-input` across all screen sizes.
+
+

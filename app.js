@@ -5616,7 +5616,18 @@ function toggleTextToSpeech() {
         speakNext();
       } else {
         // Automatically turn to next page if listening continues!
-        if (canNavigateToPage(currentPageNumber + 1)) {
+        if (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive) {
+          const nr = window.__lireaNewReader;
+          const step = (nr.layoutState && nr.layoutState.isTwoPage) ? 2 : 1;
+          if (nr.currentPageIndex + step < nr.computedPages.length) {
+            nr.turnNext();
+            setTimeout(() => {
+              if (isSpeaking) toggleTextToSpeech();
+            }, 350);
+          } else {
+            stopTextToSpeech();
+          }
+        } else if (canNavigateToPage(currentPageNumber + 1)) {
           navigateToPage(currentPageNumber + 1, 'next');
           setTimeout(() => {
             if (isSpeaking) toggleTextToSpeech();
@@ -10751,6 +10762,7 @@ window.__lireaReaderBridge = {
   showSelectionToolbarAtRect: (rect) => showSelectionToolbarAtRect(rect),
   renderTOC: () => renderTOC(),
   toggleTextToSpeech: () => toggleTextToSpeech(),
+  stopTextToSpeech: () => stopTextToSpeech(),
   translateVisibleReaderPage: () => (typeof window.translateVisibleReaderPage === 'function' ? window.translateVisibleReaderPage() : Promise.resolve()),
   openQuoteStudioWithText: (txt) => openQuoteStudioWithText(txt),
   updateBookmarkState: () => updateBookmarkState(),
