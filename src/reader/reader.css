@@ -22,7 +22,7 @@
   box-sizing: border-box !important;
   background-color: var(--reader-bg, #f8f1e3) !important;
   color: var(--reader-text, #382a1d) !important;
-  z-index: 9999 !important;
+  z-index: 1600 !important;
 }
 
 /* 2. Topbar & Bottombar Non-Overlapping Flow */

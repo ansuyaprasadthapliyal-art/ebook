@@ -1,10 +1,10 @@
 ======================================================================
 TEST SUITE: Legacy Safety & Feature Regression (Local Preview ?reader=old)
 TARGET URL: http://127.0.0.1:4173/?reader=old
-TIMESTAMP:  2026-10-11T12:44:43.450Z
+TIMESTAMP:  2026-10-11T13:42:42.768Z
 ======================================================================
 
-[POINT-01] Page Load: PASS (HTTP 200, 4138ms)
+[POINT-01] Page Load: PASS (HTTP 200, 4668ms)
 [POINT-02] Intro Dismissal to Bookshelf: PASS
 [POINT-03] Book Covers Rendered on Shelf: PASS (748 book covers found)
 [POINT-04] Navigation Drawer Elements: PASS (home [Home 0], recent [Recent 8], paid [Paid Book 50], free [Free Book 261])
@@ -16,7 +16,8 @@ TIMESTAMP:  2026-10-11T12:44:43.450Z
 [REGRESSION-02] Table of Contents Drawer: opens (12 TOC items rendered, .open class active)
 [REGRESSION-02-JUMP] TOC Chapter Jump Distinct Pages: PASS (Chapter 1 -> Page 1, Chapter 2 -> Page 3)
 [REGRESSION-03] In-Book Search Drawer: opens (.open class active: true)
-[REGRESSION-04] Text-to-Speech (TTS) Toggle: PASS
+[REGRESSION-04] Text-to-Speech (TTS) Read Aloud: PASS (Spoken utterance "How to Analyze People on Sight..." strictly matches visible page text)
+[REGRESSION-04-STOP] TTS Stop & Cancel Check: PASS (Speech canceled, toggle button deactivated)
 [REGRESSION-05] Reader Multilingual Translation: NOT TESTED / BLOCKED BY EXTERNAL API (DOM text unchanged; Google Translate API unreachable from local runner)
 [REGRESSION-06] Quote Studio Integration: PASS
 [REGRESSION-07] Theme Change (Dark / Night Paper Stock): PASS

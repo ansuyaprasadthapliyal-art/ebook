@@ -71,6 +71,12 @@ export class ReaderGestureController {
       if (!this.isSwiping || e.changedTouches.length !== 1) return;
       this.isSwiping = false;
 
+      // Safeguard: Do not turn page if user has active text selection
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) {
+        return;
+      }
+
       const deltaX = e.changedTouches[0].clientX - this.touchStartX;
       const deltaY = e.changedTouches[0].clientY - this.touchStartY;
       const elapsed = Date.now() - this.touchStartTime;

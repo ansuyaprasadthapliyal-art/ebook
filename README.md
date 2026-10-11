@@ -125,4 +125,59 @@ The following architectural and runtime issues were identified during the Phase 
    - *Issue*: On the live production site (`https://lireabooks.me`), there is no visible file input, upload button, or import menu in either the topbar or sidebar drawer. The only import path is desktop window drag-and-drop (`window.addEventListener('drop')`). Consequently, users on mobile devices (e.g. 390x844 viewport) where desktop drag-and-drop does not exist have no way to upload personal PDF or EPUB files into the vault.
    - *Resolution Plan (Phase 2)*: Surface an explicit, accessible "Import Book" button inside the personal vault section and mobile drawer that programmatically triggers `#file-import-input` across all screen sizes.
 
+---
+
+## 7. Reading Telemetry & Analytics Event Schema (Phase 1)
+
+In Phase 1, telemetry is managed by `ReaderTrackingEmitter` (`src/tracking/index.js`), mounted globally on `window.__lireaTracking`. All telemetry acts as a pure in-memory event bus with zero network requests or third-party tracking calls.
+
+### Emitted Events and Payloads
+
+#### 1. `reader:page_view`
+Emitted when a book is initially opened (`openBook`) or when an explicit chapter/page jump occurs (`goToPage`).
+
+```typescript
+{
+  event: "reader:page_view",
+  bookId: string,                  // Active book ID (e.g. "book-free-1", "book-free-5")
+  chapterIndex: number,            // 0-indexed active chapter number
+  offset: {
+    paragraphIndex: number,        // 0-indexed paragraph anchor in current chapter
+    charOffset: number             // Character offset within paragraph (0 if paragraph start)
+  },
+  wordsVisible: number,            // Word count of visible spread content via [\p{L}\p{N}]+
+  timestamp: number,               // Unix epoch milliseconds (Date.now())
+  metadata: Record<string, any>    // Extension metadata map (default: {})
+}
+```
+
+#### 2. `reader:page_turn`
+Emitted on each next or previous page turn navigation (`turnNext`, `turnPrev`).
+
+```typescript
+{
+  event: "reader:page_turn",
+  bookId: string,                  // Active book ID
+  chapterIndex: number,            // 0-indexed chapter number of new current anchor
+  offset: {
+    paragraphIndex: number,        // 0-indexed paragraph anchor of first visible paragraph
+    charOffset: number             // Character offset within paragraph (default: 0)
+  },
+  wordsVisible: number,            // Word count of visible spread content on new sheet
+  timestamp: number,               // Unix epoch milliseconds (Date.now())
+  metadata: Record<string, any>    // Extension metadata map (default: {})
+}
+```
+
+### Telemetry Normalization Rules
+Every emitted event is normalized by `ReaderTrackingEmitter.prototype.emit(event, payload)`:
+- `event`: Required event name string (`reader:page_view`, `reader:page_turn`).
+- `bookId`: Fallback to `'unknown'` if undefined.
+- `chapterIndex`: Strictly cast to a number, fallback `0`.
+- `offset`: Object guaranteed to have numeric `paragraphIndex` and `charOffset`.
+- `wordsVisible`: Calculated using `countWords(text)` with Unicode property character matching `[\p{L}\p{N}]+`.
+- `timestamp`: Defaults to `Date.now()`.
+- `metadata`: Guaranteed to be an object (`payload.metadata || {}`).
+- An in-memory ring buffer of the last 100 events is retained (`this.history`) accessible via `getRecentEvents(limit)`.
+
 

@@ -2,7 +2,7 @@
 TEST SUITE 6: Animations (Slide, Reduced Motion, 3D Cylindrical Curl)
 TARGET:       http://127.0.0.1:4173/?reader=new
 BOOK TESTED:  book-free-5 (Pride & Prejudice, 366 pages)
-TIMESTAMP:    2026-10-11T13:07:35.450Z
+TIMESTAMP:    2026-10-11T14:23:26.260Z
 ======================================================================
 
 --- PART A: FAST SLIDE ANIMATION SEQUENCE ---

@@ -124,7 +124,7 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
     });
     log(`[${label}-04] Bookmark Toggle & Sync: ${bmRes.clicked ? 'PASS' : 'FAIL'} (Active: ${bmRes.active}) [SCRIPT]`);
 
-    // 5. In-Book Search Drawer Navigation
+    // 5. In-Book Search Drawer Query, Result Click & Page Match Verification
     const searchBtn = page.locator('#search-toggle-btn');
     await searchBtn.click(); // [REAL POINTER]
     await page.waitForTimeout(300);
@@ -132,12 +132,34 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
       const drawer = document.getElementById('search-drawer');
       return drawer && drawer.classList.contains('open');
     });
-    log(`[${label}-05] Search Drawer Navigation: opens (Drawer .open class active: ${searchOpen}) [REAL POINTER]`);
-    await page.evaluate(() => {
-      const closeBtn = document.getElementById('close-search-btn');
-      if (closeBtn) closeBtn.click();
-    });
-    await page.waitForTimeout(200);
+    log(`[${label}-05-DRAWER] Search Drawer: opens (Drawer .open class active: ${searchOpen}) [REAL POINTER]`);
+
+    const queryTerm = bookId === 'book-free-5' ? 'Darcy' : 'Myriel';
+    const searchInput = page.locator('#book-search-input');
+    await searchInput.fill(queryTerm); // [REAL POINTER]
+    await page.waitForTimeout(600);
+
+    const hitCount = await page.locator('#book-search-results button.lirea-search-hit').count();
+    const firstHit = page.locator('#book-search-results button.lirea-search-hit').first();
+    await firstHit.click(); // [REAL POINTER]
+    await page.waitForTimeout(600);
+
+    const searchMatchRes = await page.evaluate((term) => {
+      const nr = window.__lireaNewReader;
+      const left = document.getElementById('reader-page-left-body')?.textContent || '';
+      const right = document.getElementById('reader-page-right-body')?.textContent || '';
+      const combined = (left + ' ' + right).toLowerCase();
+      const markMatches = Array.from(document.querySelectorAll('mark.lirea-search-match')).map(m => m.textContent);
+      return {
+        curPageIndex: (nr?.currentPageIndex || 0) + 1,
+        containsQuery: combined.includes(term.toLowerCase()),
+        markCount: markMatches.length
+      };
+    }, queryTerm);
+
+    const searchPassed = hitCount > 0 && searchMatchRes.containsQuery;
+    log(`[${label}-05-SEARCH] In-Book Search Query & Jump: ${searchPassed ? 'PASS' : 'FAIL'} (Queried "${queryTerm}", found ${hitCount} hits, jumped to Page ${searchMatchRes.curPageIndex}, visible sheet contains match [matches highlighted: ${searchMatchRes.markCount}]) [REAL POINTER]`);
+    await page.waitForTimeout(300);
 
     // 6. Table of Contents Chapter Jump with Distinct Target Pages
     const tocBtn = page.locator('#toc-toggle-btn');
@@ -274,11 +296,44 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
       log(`[${label}-09] Translation Service: NOT TESTED / BLOCKED BY EXTERNAL API (${transRes.reason}) [SCRIPT]`);
     }
 
-    // 10. Quote Studio Integration Check
+    // 10. Quote Studio Integration - Real Selection & Card Population
+    const selQuoteText = await page.evaluate(() => {
+      const ps = document.querySelectorAll('#reader-page-right-body p, #reader-page-left-body p');
+      const p = ps[2] || ps[1] || ps[0];
+      if (!p) return '';
+      const range = document.createRange();
+      range.selectNodeContents(p);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.dispatchEvent(new Event('selectionchange'));
+      return sel.toString().trim();
+    });
+    await page.waitForTimeout(300);
+
     const qsBtn = page.locator('#share-quote-btn');
-    const qsModal = page.locator('#quote-studio-modal');
-    const qsOk = (await qsBtn.count() > 0) || (await qsModal.count() > 0);
-    log(`[${label}-10] Quote Studio Integration: ${qsOk ? 'PASS' : 'FAIL'} (Control & modal registered) [SCRIPT]`);
+    await qsBtn.click({ timeout: 5000 }); // [REAL POINTER]
+    await page.waitForTimeout(400);
+
+    const qsCardState = await page.evaluate(() => {
+      const modal = document.getElementById('quote-studio-modal');
+      const cardText = (document.getElementById('quote-card-text')?.textContent || '').trim().replace(/\s+/g, ' ');
+      const isVisible = modal && window.getComputedStyle(modal).display !== 'none';
+      return { isVisible, cardText };
+    });
+
+    const cleanExpected = selQuoteText.trim().replace(/\s+/g, ' ');
+    const qsPassageMatch = qsCardState.isVisible && qsCardState.cardText.length > 0 &&
+      (cleanExpected.includes(qsCardState.cardText.slice(0, 30)) || qsCardState.cardText.includes(cleanExpected.slice(0, 30)));
+
+    log(`[${label}-10-QUOTE] Quote Studio Population: ${qsPassageMatch ? 'PASS' : 'FAIL'} (Passage "${qsCardState.cardText.slice(0, 50)}..." loaded into #quote-card-text) [REAL POINTER]`);
+
+    // Close Quote Studio Modal
+    const closeQsBtn = page.locator('#close-quote-studio-btn');
+    if (await closeQsBtn.count() > 0) {
+      await closeQsBtn.click(); // [REAL POINTER]
+      await page.waitForTimeout(200);
+    }
 
     // 11. Theme Switching (Dark / Night Paper Stock)
     const isDark = await page.evaluate(async () => {
@@ -361,6 +416,109 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
     log(`[${label}-13-AFTER ] Anchor: Ch ${rotationAfter.anchorAfter.chapterIndex}, P ${rotationAfter.anchorAfter.paragraphIndex}`);
     log(`[${label}-13-AFTER ] Paragraph text: "${rotationAfter.textAfter}..."`);
     await snap(page, `${label}-13-rotation-retention`);
+
+    // 14. MOBILE TOUCH GESTURES (390x844 with hasTouch: true & CDP Touch Events)
+    log(`\n--- MOBILE TOUCH GESTURES (390x844 VIEWPORT, hasTouch: true) ---`);
+    const mobileCtx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true
+    });
+    const mobilePage = await mobileCtx.newPage();
+    const cdp = await mobileCtx.newCDPSession(mobilePage);
+
+    await mobilePage.goto('http://127.0.0.1:4173/?reader=new', { waitUntil: 'networkidle' });
+    await mobilePage.evaluate(() => {
+      if (window.finishIntro) window.finishIntro(true);
+      const intro = document.getElementById('intro-container');
+      if (intro) intro.style.display = 'none';
+      const main = document.getElementById('main-site');
+      if (main) main.classList.add('active');
+    });
+    await mobilePage.evaluate(async (id) => { await window.openBookInReader(id); }, bookId);
+    await mobilePage.waitForFunction(() => (window.__lireaNewReader?.computedPages?.length || 0) > 0);
+    await mobilePage.waitForTimeout(400);
+
+    const pInit = await mobilePage.evaluate(() => window.__lireaNewReader.currentPageIndex);
+
+    // Swipe Left: (x: 320 -> x: 50) -> Advances to next page
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: 320, y: 400 }]
+    });
+    await new Promise(r => setTimeout(r, 60));
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x: 180, y: 400 }]
+    });
+    await new Promise(r => setTimeout(r, 60));
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchEnd',
+      touchPoints: [{ x: 50, y: 400 }]
+    });
+    await mobilePage.waitForTimeout(700);
+    const pAfterSwipeLeft = await mobilePage.evaluate(() => window.__lireaNewReader.currentPageIndex);
+    const swipeLeftOk = pAfterSwipeLeft > pInit;
+    log(`[${label}-14-SWIPE-LEFT] Touch Swipe Left (Next Page): ${swipeLeftOk ? 'PASS' : 'FAIL'} (Page: ${pInit} -> ${pAfterSwipeLeft}) [REAL TOUCH]`);
+
+    // Swipe Right: (x: 50 -> x: 320) -> Returns to previous page
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: 50, y: 400 }]
+    });
+    await new Promise(r => setTimeout(r, 60));
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x: 180, y: 400 }]
+    });
+    await new Promise(r => setTimeout(r, 60));
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchEnd',
+      touchPoints: [{ x: 320, y: 400 }]
+    });
+    await mobilePage.waitForTimeout(700);
+    const pAfterSwipeRight = await mobilePage.evaluate(() => window.__lireaNewReader.currentPageIndex);
+    const swipeRightOk = pAfterSwipeRight < pAfterSwipeLeft;
+    log(`[${label}-14-SWIPE-RIGHT] Touch Swipe Right (Prev Page): ${swipeRightOk ? 'PASS' : 'FAIL'} (Page: ${pAfterSwipeLeft} -> ${pAfterSwipeRight}) [REAL TOUCH]`);
+
+    // Select text on mobile sheet, then attempt swipe -> Page turn must be blocked
+    await mobilePage.evaluate(() => {
+      const p = document.querySelector('.lirea-page-body p');
+      if (p) {
+        const range = document.createRange();
+        range.selectNodeContents(p);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.dispatchEvent(new Event('selectionchange'));
+      }
+    });
+    await mobilePage.waitForTimeout(200);
+    const hasActiveMobileSel = await mobilePage.evaluate(() => !window.getSelection().isCollapsed);
+    const pBeforeBlockedSwipe = await mobilePage.evaluate(() => window.__lireaNewReader.currentPageIndex);
+
+    // Attempt swipe left while text is selected
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: 320, y: 400 }]
+    });
+    await new Promise(r => setTimeout(r, 60));
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x: 180, y: 400 }]
+    });
+    await new Promise(r => setTimeout(r, 60));
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchEnd',
+      touchPoints: [{ x: 50, y: 400 }]
+    });
+    await mobilePage.waitForTimeout(700);
+    const pAfterBlockedSwipe = await mobilePage.evaluate(() => window.__lireaNewReader.currentPageIndex);
+    const swipeBlockedOk = hasActiveMobileSel && (pBeforeBlockedSwipe === pAfterBlockedSwipe);
+    log(`[${label}-14-SWIPE-BLOCKED] Selection Swipe-Block Safeguard: ${swipeBlockedOk ? 'PASS' : 'FAIL'} (Active selection=${hasActiveMobileSel}; Page remained at ${pAfterBlockedSwipe}, page turn prevented) [REAL TOUCH]`);
+
+    await mobilePage.close();
+    await mobileCtx.close();
 
     await page.close();
     log(`COMPLETED VERIFICATION ON ${bookTitle} (${bookId}).\n`);

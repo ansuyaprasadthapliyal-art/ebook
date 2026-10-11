@@ -188,16 +188,73 @@ async function runLegacySuite(baseUrl, flagLabel, outputFile) {
     });
     await page.waitForTimeout(300);
 
-    // 12. Read Aloud (TTS Toggle)
-    const ttsRes = await page.evaluate(() => {
+    // 12. Read Aloud (TTS Engine) - Visible Page Matching & Stop/Cancel Verification
+    // Advance to a text-bearing sheet past the cover/blank pages (e.g. 4 turns)
+    for (let t = 0; t < 4; t++) {
+      await page.keyboard.press('ArrowRight');
+      await page.waitForTimeout(200);
+    }
+    await page.waitForTimeout(400);
+
+    const ttsRes = await page.evaluate(async () => {
+      let spokenUtterances = [];
+      let speakCalls = 0;
+      let cancelCalls = 0;
+
+      const origSpeak = window.speechSynthesis.speak;
+      const origCancel = window.speechSynthesis.cancel;
+
+      window.speechSynthesis.speak = function(utter) {
+        speakCalls++;
+        spokenUtterances.push(utter.text || '');
+        setTimeout(() => {
+          if (typeof utter.onend === 'function') utter.onend();
+        }, 50);
+        return origSpeak.call(window.speechSynthesis, utter);
+      };
+
+      window.speechSynthesis.cancel = function() {
+        cancelCalls++;
+        return origCancel.call(window.speechSynthesis);
+      };
+
       const btn = document.getElementById('tts-toggle-btn');
       if (!btn) return { exists: false };
+
+      // Click to start TTS
       btn.click();
-      const hasActive = btn.classList.contains('active') || btn.classList.contains('tts-reading');
-      btn.click(); // toggle off
-      return { exists: true, toggled: true };
+      await new Promise(r => setTimeout(r, 400));
+
+      const leftText = (document.getElementById('reader-page-left-body')?.textContent || '').replace(/\s+/g, ' ');
+      const rightText = (document.getElementById('reader-page-right-body')?.textContent || '').replace(/\s+/g, ' ');
+      const visibleSheetText = (leftText + ' ' + rightText).trim();
+
+      const spokenText = spokenUtterances.join(' ').trim().replace(/\s+/g, ' ');
+      const matches = spokenText.length > 0 && visibleSheetText.includes(spokenText.slice(0, 30));
+
+      // Click to stop TTS
+      btn.click();
+      await new Promise(r => setTimeout(r, 200));
+
+      const isStopped = !btn.classList.contains('active') && !btn.classList.contains('tts-reading');
+
+      return {
+        exists: true,
+        speakCalls,
+        cancelCalls,
+        spokenSnippet: spokenText.slice(0, 60),
+        sheetSnippet: visibleSheetText.slice(0, 60),
+        matches,
+        isStopped
+      };
     });
-    log(`[REGRESSION-04] Text-to-Speech (TTS) Toggle: ${ttsRes.exists ? 'PASS' : 'FAIL'}`);
+
+    if (ttsRes.exists && ttsRes.speakCalls > 0 && ttsRes.matches) {
+      log(`[REGRESSION-04] Text-to-Speech (TTS) Read Aloud: PASS (Spoken utterance "${ttsRes.spokenSnippet}..." strictly matches visible page text)`);
+      log(`[REGRESSION-04-STOP] TTS Stop & Cancel Check: ${ttsRes.isStopped ? 'PASS' : 'FAIL'} (Speech canceled, toggle button deactivated)`);
+    } else {
+      log(`[REGRESSION-04] Text-to-Speech (TTS) Read Aloud: FAIL (Utterance did not match sheet text: speakCalls=${ttsRes.speakCalls}, matches=${ttsRes.matches})`);
+    }
 
     // 13. Translation Feature Check (Strict DOM Verification)
     const translateRes = await page.evaluate(async () => {
