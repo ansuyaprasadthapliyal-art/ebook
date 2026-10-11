@@ -4471,6 +4471,12 @@ function showSelectionToolbarAtRect(rect) {
 }
 
 function refreshVisibleSpreadHighlights() {
+  if (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive) {
+    if (typeof window.__lireaNewReader.renderCurrentSpread === 'function') {
+      window.__lireaNewReader.renderCurrentSpread();
+    }
+    return;
+  }
   if (!currentBook) return;
   virtualPageHtmlCache.clear();
   preparedTurnDirection = null;
@@ -5033,6 +5039,12 @@ function updateCarouselNeighborPreviews() {
 }
 
 function renderCurrentBookView() {
+  if (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive) {
+    if (typeof window.__lireaNewReader.onSettingsUpdated === 'function') {
+      window.__lireaNewReader.onSettingsUpdated();
+    }
+    return;
+  }
   if (!currentBook || !readerContent) return;
   stopTextToSpeech();
   ensureBookPagesBuilt(currentBook);
@@ -5381,10 +5393,14 @@ function updateBookmarkState() {
   const pill = document.getElementById('reader-Bookmark-pill');
   if (!currentBook) return;
 
+  const curP = (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive)
+    ? (window.__lireaNewReader.currentPageIndex + 1)
+    : currentPageNumber;
+
   const step = getPageStep();
   const isBookmarked = bookmarks.some(
     b => b.bookId === currentBook.id &&
-         (b.pageNumber === currentPageNumber || (step === 2 && b.pageNumber === currentPageNumber + 1))
+         (b.pageNumber === curP || (step === 2 && b.pageNumber === curP + 1))
   );
 
   if (btn) btn.classList.toggle('active', isBookmarked);
@@ -5407,8 +5423,12 @@ function updateBookmarkState() {
 
 function toggleCurrentPageBookmark() {
   if (!currentBook) return;
+  const targetPage = (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive)
+    ? (window.__lireaNewReader.currentPageIndex + 1)
+    : currentPageNumber;
+
   const existingIdx = bookmarks.findIndex(
-    b => b.bookId === currentBook.id && b.pageNumber === currentPageNumber
+    b => b.bookId === currentBook.id && b.pageNumber === targetPage
   );
   if (existingIdx !== -1) {
     bookmarks.splice(existingIdx, 1);
@@ -5417,8 +5437,13 @@ function toggleCurrentPageBookmark() {
       id: `bm-${Date.now()}`,
       bookId: currentBook.id,
       bookTitle: currentBook.title,
-      pageNumber: currentPageNumber,
-      chapterIndex: currentChapterIndex,
+      pageNumber: targetPage,
+      chapterIndex: (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.currentAnchor)
+        ? window.__lireaNewReader.currentAnchor.chapterIndex
+        : currentChapterIndex,
+      paragraphIndex: (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.currentAnchor)
+        ? window.__lireaNewReader.currentAnchor.paragraphIndex
+        : 0,
       createdAt: new Date().toISOString()
     });
   }
@@ -8039,6 +8064,9 @@ function clearPageCurlStyles() {
  * or Dual-Spread Horizontal Carousel Slide (Original pages).
  */
 function navigateToPage(targetPageNum, direction = 'next') {
+  if (typeof window.__lireaNewReaderNavigate === 'function' && window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive) {
+    return window.__lireaNewReaderNavigate(targetPageNum, direction);
+  }
   if (!currentBook || isAnimatingPageTurn) return;
   const totalPages = currentBook.pages.length;
   const clampedTarget = Math.max(1, Math.min(totalPages, targetPageNum));
@@ -10725,7 +10753,28 @@ window.__lireaReaderBridge = {
   translateVisibleReaderPage: () => (typeof window.translateVisibleReaderPage === 'function' ? window.translateVisibleReaderPage() : Promise.resolve()),
   openQuoteStudioWithText: (txt) => openQuoteStudioWithText(txt),
   updateBookmarkState: () => updateBookmarkState(),
-  showGpbToast: (msg) => showGpbToast(msg)
+  showGpbToast: (msg) => showGpbToast(msg),
+  bindHighlightMarks: (el) => {
+    if (!el) return;
+    el.querySelectorAll('mark.user-highlight').forEach(markEl => {
+      markEl.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const hlColor = markEl.getAttribute('data-color') || 'gold';
+        const hlId = markEl.getAttribute('data-hl-id') || null;
+        const quoteText = markEl.textContent.replace(/\s+/g, ' ').trim();
+        if (!quoteText) return;
+        const sel = window.getSelection();
+        if (sel && !sel.isCollapsed) {
+          sel.removeAllRanges();
+        }
+        pendingSelectionText = quoteText;
+        pendingSelectionQuotes = [quoteText];
+        syncSelectionToolbarButtons(hlColor, hlId);
+        showSelectionToolbarAtRect(markEl.getBoundingClientRect());
+      });
+    });
+  }
 };
 
 

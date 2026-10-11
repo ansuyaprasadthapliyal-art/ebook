@@ -66,7 +66,22 @@ export function getPageTypographyBounds(containerWidth, containerHeight, isTwoPa
  * Paginates in small cooperative chunks (25 pages per slice) yielding to the event loop.
  */
 export async function paginateBookCooperative(book, bounds, onProgress = null) {
-  if (!book || !Array.isArray(book.chapters)) {
+  if (!book) return [];
+
+  // Support vault PDF/EPUB or pre-rendered books
+  if ((!Array.isArray(book.chapters) || book.chapters.length === 0) && Array.isArray(book.pages) && book.pages.length > 0) {
+    return book.pages.map((p, idx) => ({
+      pageNumber: idx + 1,
+      chapterIndex: p.chapterIndex || 0,
+      chapterTitle: p.chapterTitle || `Page ${idx + 1}`,
+      firstParagraphIndex: 0,
+      paragraphs: [{ index: 0, text: p.html ? p.html.replace(/<[^>]+>/g, ' ') : (p.text || '') }],
+      html: p.html || null,
+      wordCount: 200
+    }));
+  }
+
+  if (!Array.isArray(book.chapters)) {
     return [];
   }
 

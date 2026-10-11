@@ -16,7 +16,14 @@ export function isNewReaderEnabled() {
   if (typeof window === 'undefined') return false;
   try {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('reader') === 'new') return true;
+    if (params.get('reader') === 'old') {
+      localStorage.setItem('lirea_reader_engine', 'old');
+      return false;
+    }
+    if (params.get('reader') === 'new') {
+      localStorage.setItem('lirea_reader_engine', 'new');
+      return true;
+    }
     return localStorage.getItem('lirea_reader_engine') === 'new';
   } catch (e) {
     return false;
@@ -40,6 +47,9 @@ export class ModularReaderEngine {
 
     window.__lireaIsNewReaderEnabled = isNewReaderEnabled;
     window.__lireaNewReaderOpenBook = (bookId, targetPageNum) => this.openBook(bookId, targetPageNum);
+    window.__lireaNewReaderNavigate = (targetPageNum, direction) => this.goToPage(targetPageNum);
+    window.__lireaNewReaderGoToChapter = (chapterIndex) => this.goToChapter(chapterIndex);
+    window.__lireaNewReaderGoToAnchor = (anchor) => this.goToAnchor(anchor);
     window.__lireaNewReader = this;
 
     this.gestureController = new ReaderGestureController({
@@ -250,6 +260,90 @@ export class ModularReaderEngine {
     );
 
     saveReadingPosition(book.id, anchor);
+
+    const bridge = this.getBridge();
+    if (bridge) {
+      bridge.setCurrentPageNumber(currentPageNum);
+      bridge.setCurrentChapterIndex(anchor.chapterIndex);
+      if (typeof bridge.updateBookmarkState === 'function') bridge.updateBookmarkState();
+    }
+  }
+
+  goToPage(pageNum) {
+    if (!this.computedPages || this.computedPages.length === 0) return;
+    const clampedPage = Math.max(1, Math.min(this.computedPages.length, pageNum));
+    const targetIdx = this.computedPages.findIndex(p => p.pageNumber === clampedPage);
+    this.currentPageIndex = targetIdx !== -1 ? targetIdx : (clampedPage - 1);
+
+    const curPage = this.computedPages[this.currentPageIndex];
+    if (curPage) {
+      this.currentAnchor.chapterIndex = curPage.chapterIndex;
+      this.currentAnchor.paragraphIndex = curPage.firstParagraphIndex;
+      this.currentAnchor.pageNumber = curPage.pageNumber;
+    }
+
+    const bridge = this.getBridge();
+    if (bridge) {
+      bridge.setCurrentPageNumber(this.currentPageIndex + 1);
+      bridge.setCurrentChapterIndex(this.currentAnchor.chapterIndex);
+      if (typeof bridge.updateBookmarkState === 'function') bridge.updateBookmarkState();
+    }
+
+    this.updateChapterTitle();
+    this.renderCurrentSpread();
+    this.updateProgressMetrics();
+
+    const visibleText = document.getElementById('reader-page-right-body')?.textContent || '';
+    readerTracking.emit('reader:page_view', {
+      bookId: this.currentBook?.id,
+      chapterIndex: this.currentAnchor.chapterIndex,
+      offset: { paragraphIndex: this.currentAnchor.paragraphIndex, charOffset: 0 },
+      wordsVisible: countWords(visibleText),
+      timestamp: Date.now()
+    });
+  }
+
+  goToChapter(chapterIndex) {
+    if (!this.computedPages || this.computedPages.length === 0) return;
+    const foundIdx = this.computedPages.findIndex(p => p.chapterIndex === chapterIndex);
+    const targetPage = foundIdx !== -1 ? (foundIdx + 1) : 1;
+    this.goToPage(targetPage);
+  }
+
+  goToAnchor(anchor) {
+    if (!anchor) return;
+    this.currentAnchor = { ...anchor };
+    this.syncCurrentPageIndexFromAnchor();
+    this.renderCurrentSpread();
+    this.updateProgressMetrics();
+  }
+
+  async onSettingsUpdated() {
+    if (!this.isActive || !this.currentBook) return;
+    const readerModal = document.getElementById('reader-modal');
+    const scrollArea = document.getElementById('reader-scroll-area');
+    if (!readerModal || !scrollArea) return;
+
+    const bridge = this.getBridge();
+    const settings = bridge ? bridge.getReaderSettings() : {};
+    applyReaderSettingsToDOM(settings, readerModal);
+
+    const width = scrollArea.clientWidth || window.innerWidth;
+    const height = scrollArea.clientHeight || window.innerHeight;
+    const isScrollMode = settings && settings.layoutMode === 'scroll';
+    this.layoutState = computeResponsiveLayout(width, height, isScrollMode);
+    applyLayoutToDOM({ readerModal, spreadStage: document.getElementById('reader-book-spread'), scrollArea }, this.layoutState);
+
+    this.computedPages = await getOrComputePagination(
+      this.currentBook,
+      settings,
+      width,
+      height,
+      this.layoutState.isTwoPage
+    );
+    this.syncCurrentPageIndexFromAnchor();
+    this.renderCurrentSpread();
+    this.updateProgressMetrics();
   }
 
   turnNext() {
@@ -268,6 +362,13 @@ export class ModularReaderEngine {
       this.currentAnchor.chapterIndex = curPage.chapterIndex;
       this.currentAnchor.paragraphIndex = curPage.firstParagraphIndex;
       this.currentAnchor.pageNumber = curPage.pageNumber;
+    }
+
+    const bridge = this.getBridge();
+    if (bridge) {
+      bridge.setCurrentPageNumber(this.currentPageIndex + 1);
+      bridge.setCurrentChapterIndex(this.currentAnchor.chapterIndex);
+      if (typeof bridge.updateBookmarkState === 'function') bridge.updateBookmarkState();
     }
 
     this.updateChapterTitle();
@@ -302,6 +403,13 @@ export class ModularReaderEngine {
       this.currentAnchor.pageNumber = curPage.pageNumber;
     }
 
+    const bridge = this.getBridge();
+    if (bridge) {
+      bridge.setCurrentPageNumber(this.currentPageIndex + 1);
+      bridge.setCurrentChapterIndex(this.currentAnchor.chapterIndex);
+      if (typeof bridge.updateBookmarkState === 'function') bridge.updateBookmarkState();
+    }
+
     this.updateChapterTitle();
     this.renderCurrentSpread();
     this.updateProgressMetrics();
@@ -332,8 +440,7 @@ export class ModularReaderEngine {
 
       const formatPageHtml = (page) => {
         if (!page) return '';
-        const bodyContent = (page.paragraphs || []).map(p => `<p>${p.text || ''}</p>`).join('');
-        let html = bodyContent;
+        let html = page.html ? page.html : (page.paragraphs || []).map(p => `<p>${p.text || ''}</p>`).join('');
         if (bridge && typeof bridge.applyTextHighlightsAndSearch === 'function') {
           html = bridge.applyTextHighlightsAndSearch(html, page.chapterIndex, page.firstParagraphIndex);
         }
@@ -342,6 +449,11 @@ export class ModularReaderEngine {
 
       if (rightBody) rightBody.innerHTML = formatPageHtml(rightPage);
       if (leftBody) leftBody.innerHTML = formatPageHtml(leftPage);
+
+      if (bridge && typeof bridge.bindHighlightMarks === 'function') {
+        if (rightBody) bridge.bindHighlightMarks(rightBody);
+        if (leftBody) bridge.bindHighlightMarks(leftBody);
+      }
     }
   }
 
