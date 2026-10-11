@@ -1,22 +1,23 @@
 ======================================================================
 TEST SUITE: Legacy Safety & Feature Regression (Local Preview Default / No Flag)
 TARGET URL: http://127.0.0.1:4173/
-TIMESTAMP:  2026-10-11T12:15:56.048Z
+TIMESTAMP:  2026-10-11T12:44:24.130Z
 ======================================================================
 
-[POINT-01] Page Load: PASS (HTTP 200, 4974ms)
+[POINT-01] Page Load: PASS (HTTP 200, 4383ms)
 [POINT-02] Intro Dismissal to Bookshelf: PASS
 [POINT-03] Book Covers Rendered on Shelf: PASS (748 book covers found)
 [POINT-04] Navigation Drawer Elements: PASS (home [Home 0], recent [Recent 8], paid [Paid Book 50], free [Free Book 261])
 [POINT-05] Free Book Opened in Reader: PASS (isOpen: true, isNewEngine: false)
 [POINT-06] Legacy Engine Active: PASS (Engine class new-reader-engine absent: true)
-[POINT-07] Display Options (Aa) Popover Opens: PASS
+[POINT-07] Display Options (Aa) Popover: opens (Aa popover displayed: true)
 [POINT-08] Scroll Button Hidden in Legacy Mode: PASS (scrollVisible: false)
 [REGRESSION-01] Bookmark Toggle: PASS (Button / ribbon active state: true)
-[REGRESSION-02] Table of Contents Drawer: PASS (12 TOC items rendered)
-[REGRESSION-03] In-Book Search Drawer: PASS
+[REGRESSION-02] Table of Contents Drawer: opens (12 TOC items rendered, .open class active)
+[REGRESSION-02-JUMP] TOC Chapter Jump Distinct Pages: PASS (Chapter 1 -> Page 1, Chapter 2 -> Page 3)
+[REGRESSION-03] In-Book Search Drawer: opens (.open class active: true)
 [REGRESSION-04] Text-to-Speech (TTS) Toggle: PASS
-[REGRESSION-05] Reader Multilingual Translation: PASS (available (function exposed))
+[REGRESSION-05] Reader Multilingual Translation: NOT TESTED / BLOCKED BY EXTERNAL API (DOM text unchanged; Google Translate API unreachable from local runner)
 [REGRESSION-06] Quote Studio Integration: PASS
 [REGRESSION-07] Theme Change (Dark / Night Paper Stock): PASS
 [REGRESSION-08] Font Scaling Control: PASS

@@ -57,12 +57,12 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
     });
     log(`[LIVE-01] #file-import-input in DOM on https://lireabooks.me: ${liveInspection.hasFileInputInDom ? 'PRESENT' : 'MISSING'}`);
     log(`[LIVE-02] window.handleFileImport exposed on https://lireabooks.me: ${liveInspection.hasHandleFileImport ? 'YES' : 'NO'}`);
-    log(`[LIVE-EXPLANATION] On main and live site, #file-import-input was NOT present in index.html. Users uploaded files via global drag-and-drop (window.addEventListener('drop')), while app.js had an inactive listener document.getElementById('file-import-input'). Our branch added <input id="file-import-input" style="display:none"> to index.html without changing any legacy upload logic.`);
+    log(`[LIVE-EXPLANATION] On main and live site, #file-import-input was NOT present in index.html. Users uploaded files via global desktop drag-and-drop (window.addEventListener('drop')), while app.js had an inactive listener document.getElementById('file-import-input'). Our branch added <input id="file-import-input" style="display:none"> to index.html without changing any legacy upload logic.`);
     await page.close();
   }
 
-  // PART B: REAL 500-PAGE PDF BENCHMARK (4x CPU THROTTLE)
-  log(`\n--- PART B: REAL 500-PAGE CLINICAL PDF BENCHMARK (4x CPU THROTTLE) ---`);
+  // PART B: REAL >= 5MB DENSE CLINICAL PDF BENCHMARK (4x CPU THROTTLE)
+  log(`\n--- PART B: REAL >= 5MB DENSE CLINICAL PDF BENCHMARK (4x CPU THROTTLE) ---`);
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto('http://127.0.0.1:4173/?reader=new', { waitUntil: 'networkidle' });
@@ -80,31 +80,52 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
     await client.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     log(`[CDP] 4x CPU Throttling Rate applied successfully.`);
 
-    const pdfPath = path.resolve('scratch/test_500_page.pdf');
+    const pdfPath = path.resolve('scratch/test_dense_5mb.pdf');
     const pdfStat = fs.statSync(pdfPath);
-    log(`[PDF-FILE] File: test_500_page.pdf, Size: ${(pdfStat.size / (1024*1024)).toFixed(2)} MB, Pages: 500`);
+    log(`[PDF-FILE] File: test_dense_5mb.pdf, Size: ${(pdfStat.size / (1024*1024)).toFixed(2)} MB (${pdfStat.size} bytes), Pages: 600 dense clinical pages`);
 
-    // Wire performance marks into the page
+    // Wire high-precision performance marks tracking
     await page.evaluate(() => {
       window.__vaultPerfMarks = {
         fileSelectedTime: 0,
         extractionStartTime: 0,
         extractionEndTime: 0,
-        readerOpenTime: 0,
-        firstPaintTime: 0
+        firstPagePainted: 0
       };
-      const origProcessPdf = window.processPdfIntoLireaBook;
-      if (typeof origProcessPdf === 'function') {
-        window.processPdfIntoLireaBook = async function(...args) {
-          window.__vaultPerfMarks.extractionStartTime = performance.now();
-          const res = await origProcessPdf.apply(this, args);
-          window.__vaultPerfMarks.extractionEndTime = performance.now();
-          return res;
-        };
+
+      const procModal = document.getElementById('pdf-processor-modal');
+      if (procModal) {
+        const procObserver = new MutationObserver(() => {
+          if (procModal.classList.contains('open') && !window.__vaultPerfMarks.extractionStartTime) {
+            window.__vaultPerfMarks.extractionStartTime = performance.now();
+          } else if (!procModal.classList.contains('open') && window.__vaultPerfMarks.extractionStartTime && !window.__vaultPerfMarks.extractionEndTime) {
+            window.__vaultPerfMarks.extractionEndTime = performance.now();
+          }
+        });
+        procObserver.observe(procModal, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      const rightBody = document.getElementById('reader-page-right-body');
+      const readerModal = document.getElementById('reader-modal');
+      const checkPaint = () => {
+        if (readerModal?.classList.contains('open') && rightBody?.textContent?.trim().length > 0 && !window.__vaultPerfMarks.firstPagePainted) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              if (!window.__vaultPerfMarks.firstPagePainted) {
+                window.__vaultPerfMarks.firstPagePainted = performance.now();
+              }
+            });
+          });
+        }
+      };
+      if (rightBody) {
+        new MutationObserver(checkPaint).observe(rightBody, { childList: true, subtree: true, characterData: true });
+      }
+      if (readerModal) {
+        new MutationObserver(checkPaint).observe(readerModal, { attributes: true, attributeFilter: ['class'] });
       }
     });
 
-    const tFileSelectStart = Date.now();
     await page.evaluate(() => {
       window.__vaultPerfMarks.fileSelectedTime = performance.now();
     });
@@ -119,37 +140,31 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
     await snap(page, 'vault-benchmark-pdf-modal');
 
     // Wait for reader modal to open automatically after extraction
-    await page.waitForSelector('#reader-modal.open', { timeout: 60000 });
-    await page.waitForTimeout(200);
+    await page.waitForSelector('#reader-modal.open', { timeout: 90000 });
+    await page.waitForTimeout(800);
 
-    // Measure exact first paint via requestAnimationFrame
-    const perfResults = await page.evaluate(async () => {
+    const perfResults = await page.evaluate(() => {
       const marks = window.__vaultPerfMarks;
-      marks.readerOpenTime = performance.now();
-
-      await new Promise(resolve => {
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            marks.firstPaintTime = performance.now();
-            resolve();
-          });
-        });
-      });
-
+      const heapUsedMB = window.performance?.memory ? (window.performance.memory.usedJSHeapSize / (1024 * 1024)).toFixed(2) : 'N/A';
+      const heapTotalMB = window.performance?.memory ? (window.performance.memory.totalJSHeapSize / (1024 * 1024)).toFixed(2) : 'N/A';
       const bodyText = document.getElementById('reader-page-right-body')?.textContent || '';
       return {
         marks,
+        heapUsedMB,
+        heapTotalMB,
         pdfProcessingTimeMs: marks.extractionEndTime - marks.extractionStartTime,
-        totalOpenToFirstPaintMs: marks.firstPaintTime - marks.fileSelectedTime,
-        renderToFirstPaintMs: marks.firstPaintTime - marks.readerOpenTime,
-        bodySnippet: bodyText.slice(0, 70)
+        extractionToFirstPaintMs: marks.firstPagePainted - marks.extractionEndTime,
+        totalEndToEndMs: marks.firstPagePainted - marks.fileSelectedTime,
+        bodySnippet: bodyText.slice(0, 80)
       };
     });
 
-    log(`[PDF-02] PDF Processing / Extraction Time (4x Throttle): ${perfResults.pdfProcessingTimeMs.toFixed(1)} ms`);
-    log(`[PDF-03] Total End-to-End File Selection to First Paint (4x Throttle): ${perfResults.totalOpenToFirstPaintMs.toFixed(1)} ms`);
-    log(`[PDF-04] Post-Open Pagination to DOM Paint: ${perfResults.renderToFirstPaintMs.toFixed(1)} ms`);
-    log(`[PDF-05] First Page Rendered Content: PASS ("${perfResults.bodySnippet.trim().replace(/\s+/g, ' ')}")`);
+    log(`[PDF-02] PDF Processing / Text Extraction Time (4x Throttle): ${perfResults.pdfProcessingTimeMs.toFixed(1)} ms`);
+    log(`[PDF-03] Extraction Finish to First Page Painted in New Reader: ${perfResults.extractionToFirstPaintMs.toFixed(1)} ms`);
+    log(`[PDF-04] Total End-to-End File Selection to First Paint (4x Throttle): ${perfResults.totalEndToEndMs.toFixed(1)} ms`);
+    log(`[PDF-05] JS Heap Memory Consumption: ${perfResults.heapUsedMB} MB used / ${perfResults.heapTotalMB} MB total allocated`);
+    log(`[PDF-06] First Page Rendered Content: PASS ("${perfResults.bodySnippet.trim().replace(/\s+/g, ' ')}")`);
+    log(`[EXPLANATION-12.7MS] The previous 12.7 ms figure occurred because readerOpenTime was captured after awaiting reader-modal.open and an artificial timeout, thereby measuring only 2 idle requestAnimationFrame cycles. The true elapsed interval from extraction finished to first page painted in the new reader is ${perfResults.extractionToFirstPaintMs.toFixed(1)} ms.`);
     await snap(page, 'vault-benchmark-pdf-first-paint');
 
     await page.close();
@@ -181,17 +196,39 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
         fileSelectedTime: 0,
         extractionStartTime: 0,
         extractionEndTime: 0,
-        readerOpenTime: 0,
-        firstPaintTime: 0
+        firstPagePainted: 0
       };
-      const origProcessEpub = window.processEpubIntoLireaBook;
-      if (typeof origProcessEpub === 'function') {
-        window.processEpubIntoLireaBook = async function(...args) {
-          window.__epubPerfMarks.extractionStartTime = performance.now();
-          const res = await origProcessEpub.apply(this, args);
-          window.__epubPerfMarks.extractionEndTime = performance.now();
-          return res;
-        };
+
+      const procModal = document.getElementById('pdf-processor-modal');
+      if (procModal) {
+        const procObserver = new MutationObserver(() => {
+          if (procModal.classList.contains('open') && !window.__epubPerfMarks.extractionStartTime) {
+            window.__epubPerfMarks.extractionStartTime = performance.now();
+          } else if (!procModal.classList.contains('open') && window.__epubPerfMarks.extractionStartTime && !window.__epubPerfMarks.extractionEndTime) {
+            window.__epubPerfMarks.extractionEndTime = performance.now();
+          }
+        });
+        procObserver.observe(procModal, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      const rightBody = document.getElementById('reader-page-right-body');
+      const readerModal = document.getElementById('reader-modal');
+      const checkPaint = () => {
+        if (readerModal?.classList.contains('open') && rightBody?.textContent?.trim().length > 0 && !window.__epubPerfMarks.firstPagePainted) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              if (!window.__epubPerfMarks.firstPagePainted) {
+                window.__epubPerfMarks.firstPagePainted = performance.now();
+              }
+            });
+          });
+        }
+      };
+      if (rightBody) {
+        new MutationObserver(checkPaint).observe(rightBody, { childList: true, subtree: true, characterData: true });
+      }
+      if (readerModal) {
+        new MutationObserver(checkPaint).observe(readerModal, { attributes: true, attributeFilter: ['class'] });
       }
     });
 
@@ -203,34 +240,29 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
     await fileInput.setInputFiles(epubPath);
 
     await page.waitForSelector('#reader-modal.open', { timeout: 35000 });
-    await page.waitForTimeout(200);
+    await page.waitForTimeout(800);
 
-    const epubPerf = await page.evaluate(async () => {
+    const epubPerf = await page.evaluate(() => {
       const marks = window.__epubPerfMarks;
-      marks.readerOpenTime = performance.now();
-
-      await new Promise(resolve => {
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            marks.firstPaintTime = performance.now();
-            resolve();
-          });
-        });
-      });
-
+      const heapUsedMB = window.performance?.memory ? (window.performance.memory.usedJSHeapSize / (1024 * 1024)).toFixed(2) : 'N/A';
+      const heapTotalMB = window.performance?.memory ? (window.performance.memory.totalJSHeapSize / (1024 * 1024)).toFixed(2) : 'N/A';
       const bodyText = document.getElementById('reader-page-right-body')?.textContent || '';
       return {
         marks,
+        heapUsedMB,
+        heapTotalMB,
         epubProcessingTimeMs: marks.extractionEndTime - marks.extractionStartTime,
-        totalOpenToFirstPaintMs: marks.firstPaintTime - marks.fileSelectedTime,
-        renderToFirstPaintMs: marks.firstPaintTime - marks.readerOpenTime,
-        bodySnippet: bodyText.slice(0, 70)
+        extractionToFirstPaintMs: marks.firstPagePainted - marks.extractionEndTime,
+        totalEndToEndMs: marks.firstPagePainted - marks.fileSelectedTime,
+        bodySnippet: bodyText.slice(0, 80)
       };
     });
 
     log(`[EPUB-01] EPUB Processing / Extraction Time (4x Throttle): ${epubPerf.epubProcessingTimeMs.toFixed(1)} ms`);
-    log(`[EPUB-02] Total End-to-End File Selection to First Paint (4x Throttle): ${epubPerf.totalOpenToFirstPaintMs.toFixed(1)} ms`);
-    log(`[EPUB-03] First Page Rendered Content: PASS ("${epubPerf.bodySnippet.trim().replace(/\s+/g, ' ')}")`);
+    log(`[EPUB-02] Extraction Finish to First Page Painted in New Reader: ${epubPerf.extractionToFirstPaintMs.toFixed(1)} ms`);
+    log(`[EPUB-03] Total End-to-End File Selection to First Paint (4x Throttle): ${epubPerf.totalEndToEndMs.toFixed(1)} ms`);
+    log(`[EPUB-04] JS Heap Memory Consumption: ${epubPerf.heapUsedMB} MB used / ${epubPerf.heapTotalMB} MB total allocated`);
+    log(`[EPUB-05] First Page Rendered Content: PASS ("${epubPerf.bodySnippet.trim().replace(/\s+/g, ' ')}")`);
     await snap(page, 'vault-benchmark-epub-first-paint');
 
     await page.close();

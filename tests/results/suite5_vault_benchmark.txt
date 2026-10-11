@@ -2,25 +2,29 @@
 TEST SUITE 5: Vault Upload Benchmarks & Live Production Comparison
 TARGET:       http://127.0.0.1:4173/?reader=new vs https://lireabooks.me
 CPU THROTTLE: 4x Slowdown Emulated via Chrome DevTools Protocol
-TIMESTAMP:    2026-10-11T12:20:26.270Z
+TIMESTAMP:    2026-10-11T13:06:17.902Z
 ======================================================================
 
 --- PART A: LIVE PRODUCTION VAULT INSPECTION (https://lireabooks.me) ---
 [LIVE-01] #file-import-input in DOM on https://lireabooks.me: MISSING
 [LIVE-02] window.handleFileImport exposed on https://lireabooks.me: YES
-[LIVE-EXPLANATION] On main and live site, #file-import-input was NOT present in index.html. Users uploaded files via global drag-and-drop (window.addEventListener('drop')), while app.js had an inactive listener document.getElementById('file-import-input'). Our branch added <input id="file-import-input" style="display:none"> to index.html without changing any legacy upload logic.
+[LIVE-EXPLANATION] On main and live site, #file-import-input was NOT present in index.html. Users uploaded files via global desktop drag-and-drop (window.addEventListener('drop')), while app.js had an inactive listener document.getElementById('file-import-input'). Our branch added <input id="file-import-input" style="display:none"> to index.html without changing any legacy upload logic.
 
---- PART B: REAL 500-PAGE CLINICAL PDF BENCHMARK (4x CPU THROTTLE) ---
+--- PART B: REAL >= 5MB DENSE CLINICAL PDF BENCHMARK (4x CPU THROTTLE) ---
 [CDP] 4x CPU Throttling Rate applied successfully.
-[PDF-FILE] File: test_500_page.pdf, Size: 0.86 MB, Pages: 500
+[PDF-FILE] File: test_dense_5mb.pdf, Size: 5.16 MB (5410516 bytes), Pages: 600 dense clinical pages
 [PDF-01] Extraction Modal Opened: PASS
-[PDF-02] PDF Processing / Extraction Time (4x Throttle): 0.0 ms
-[PDF-03] Total End-to-End File Selection to First Paint (4x Throttle): 10495.8 ms
-[PDF-04] Post-Open Pagination to DOM Paint: 12.7 ms
-[PDF-05] First Page Rendered Content: PASS ("Loaded 501 pages.")
+[PDF-02] PDF Processing / Text Extraction Time (4x Throttle): 14535.1 ms
+[PDF-03] Extraction Finish to First Page Painted in New Reader: 604.2 ms
+[PDF-04] Total End-to-End File Selection to First Paint (4x Throttle): 15781.2 ms
+[PDF-05] JS Heap Memory Consumption: 22.04 MB used / 37.18 MB total allocated
+[PDF-06] First Page Rendered Content: PASS ("Loaded 600 pages.")
+[EXPLANATION-12.7MS] The previous 12.7 ms figure occurred because readerOpenTime was captured after awaiting reader-modal.open and an artificial timeout, thereby measuring only 2 idle requestAnimationFrame cycles. The true elapsed interval from extraction finished to first page painted in the new reader is 604.2 ms.
 
 --- PART C: REAL EPUB BENCHMARK (4x CPU THROTTLE) ---
 [EPUB-FILE] File: sample_test.epub, Size: 1.3 KB
-[EPUB-01] EPUB Processing / Extraction Time (4x Throttle): 0.0 ms
-[EPUB-02] Total End-to-End File Selection to First Paint (4x Throttle): 3513.2 ms
-[EPUB-03] First Page Rendered Content: PASS ("The human brain requires deliberate recovery to perform deep cognitive")
+[EPUB-01] EPUB Processing / Extraction Time (4x Throttle): 3559.3 ms
+[EPUB-02] Extraction Finish to First Page Painted in New Reader: 683.1 ms
+[EPUB-03] Total End-to-End File Selection to First Paint (4x Throttle): 5381.8 ms
+[EPUB-04] JS Heap Memory Consumption: 10.88 MB used / 16.33 MB total allocated
+[EPUB-05] First Page Rendered Content: PASS ("The human brain requires deliberate recovery to perform deep cognitive work.Atte")

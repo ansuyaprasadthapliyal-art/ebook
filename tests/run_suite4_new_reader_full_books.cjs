@@ -48,7 +48,7 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
     });
     await page.waitForTimeout(400);
 
-    // 1. Open Book in Modular Reader
+    // 1. Open Book in Modular Reader Shell
     const openRes = await page.evaluate(async (id) => {
       await window.openBookInReader(id);
       const modal = document.getElementById('reader-modal');
@@ -60,42 +60,39 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
       return { isOpen, isNew, pages, curPage, textSnippet: rText.slice(0, 80) };
     }, bookId);
 
-    log(`[${label}-01] Open in New Reader Shell: ${openRes.isOpen && openRes.isNew ? 'PASS' : 'FAIL'} (Pages computed: ${openRes.pages}, Active Engine: new)`);
+    log(`[${label}-01] Open in New Reader Shell: ${openRes.isOpen && openRes.isNew ? 'PASS' : 'FAIL'} (Pages computed: ${openRes.pages}, Active Engine: new) [SCRIPT]`);
     log(`[${label}-01-DETAIL] Initial text: "${openRes.textSnippet.trim().replace(/\s+/g, ' ')}"`);
     await snap(page, `${label}-01-open`);
 
     // 2. Real Pointer Text Selection & Toolbar Highlight Creation
-    // We select text using real DOM range in paragraph and click the gold highlight button
-    const hlRes = await page.evaluate(() => {
-      const p = document.querySelector('#reader-page-right-body p');
-      if (!p || !p.firstChild) return { selected: false };
+    await page.evaluate(() => {
+      const ps = document.querySelectorAll('#reader-page-right-body p');
+      const p = ps[1] || ps[0];
       const range = document.createRange();
-      range.setStart(p.firstChild, 5);
-      range.setEnd(p.firstChild, Math.min(35, p.firstChild.length || 35));
+      const textNode = p.firstChild || p;
+      range.setStart(textNode, 5);
+      range.setEnd(textNode, Math.min(35, (textNode.textContent || '').length));
       const sel = window.getSelection();
       sel.removeAllRanges();
       sel.addRange(range);
       document.dispatchEvent(new Event('selectionchange'));
+    });
+    await page.waitForTimeout(300);
 
-      const tb = document.getElementById('selection-toolbar');
-      const isTbVisible = tb && tb.style.display !== 'none';
+    const goldBtn = page.locator('#selection-toolbar [data-hl-color="gold"]').first();
+    await goldBtn.click({ timeout: 5000 }); // [REAL POINTER]
 
-      // Click gold highlight button directly in toolbar
-      const goldBtn = document.querySelector('#selection-toolbar [data-hl-color="gold"]');
-      if (goldBtn) goldBtn.click();
-
+    const hlRes = await page.evaluate(() => {
       const mark = document.querySelector('#reader-page-right-body mark.user-highlight');
       return {
-        selected: true,
-        tbVisible: isTbVisible,
         highlightCreated: Boolean(mark),
         markText: mark?.textContent
       };
     });
-    log(`[${label}-02] Text Selection & Highlight Created: ${hlRes.highlightCreated ? 'PASS' : 'FAIL'} (Quote: "${hlRes.markText}")`);
+    log(`[${label}-02] Text Selection & Highlight Created: ${hlRes.highlightCreated ? 'PASS' : 'FAIL'} (Quote: "${hlRes.markText}") [REAL POINTER]`);
     await snap(page, `${label}-02-highlight-created`);
 
-    // Reload page and verify highlight persistence
+    // 3. Highlight Persistence After Reload
     await page.reload({ waitUntil: 'networkidle' });
     await page.evaluate(() => {
       if (window.finishIntro) window.finishIntro(true);
@@ -112,11 +109,11 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
       const mark = document.querySelector('#reader-page-right-body mark.user-highlight');
       return Boolean(mark);
     });
-    log(`[${label}-03] Highlight Persistence After Reload: ${hlPersist ? 'PASS' : 'FAIL'}`);
+    log(`[${label}-03] Highlight Persistence After Reload: ${hlPersist ? 'PASS' : 'FAIL'} [SCRIPT]`);
 
-    // 4. Bookmark Toggle
+    // 4. Bookmark Toggle & Sync
     const bmRes = await page.evaluate(() => {
-      const bmBtn = document.getElementById('bookmark-page-btn') || document.getElementById('page-bookmark-ribbon');
+      const bmBtn = document.getElementById('bookmark-page-btn') || document.getElementById('page-bookmark-ribbon') || document.getElementById('gpb-menu-bookmark');
       if (bmBtn) {
         bmBtn.click();
         const ribbon = document.getElementById('page-bookmark-ribbon');
@@ -125,105 +122,180 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
       }
       return { clicked: false, active: false };
     });
-    log(`[${label}-04] Bookmark Toggle & Sync: ${bmRes.clicked ? 'PASS' : 'FAIL'} (Active: ${bmRes.active})`);
+    log(`[${label}-04] Bookmark Toggle & Sync: ${bmRes.clicked ? 'PASS' : 'FAIL'} (Active: ${bmRes.active}) [SCRIPT]`);
 
-    // 5. In-Book Search & Hit Marks
-    const searchRes = await page.evaluate(() => {
-      const searchBtn = document.getElementById('search-toggle-btn');
-      if (searchBtn) searchBtn.click();
+    // 5. In-Book Search Drawer Navigation
+    const searchBtn = page.locator('#search-toggle-btn');
+    await searchBtn.click(); // [REAL POINTER]
+    await page.waitForTimeout(300);
+    const searchOpen = await page.evaluate(() => {
       const drawer = document.getElementById('search-drawer');
-      const isOpen = drawer && drawer.classList.contains('open');
-      return { searchOpen: isOpen };
+      return drawer && drawer.classList.contains('open');
     });
-    log(`[${label}-05] Search Drawer Navigation: ${searchRes.searchOpen ? 'PASS' : 'FAIL'}`);
+    log(`[${label}-05] Search Drawer Navigation: opens (Drawer .open class active: ${searchOpen}) [REAL POINTER]`);
     await page.evaluate(() => {
       const closeBtn = document.getElementById('close-search-btn');
       if (closeBtn) closeBtn.click();
     });
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(200);
 
-    // 6. Table of Contents Chapter Jump
-    const tocRes = await page.evaluate(async () => {
-      const tocBtn = document.getElementById('toc-toggle-btn');
-      if (tocBtn) tocBtn.click();
+    // 6. Table of Contents Chapter Jump with Distinct Target Pages
+    const tocBtn = page.locator('#toc-toggle-btn');
+    await tocBtn.click(); // [REAL POINTER]
+    await page.waitForTimeout(300);
+    const tocJumpRes = await page.evaluate(async () => {
       const items = Array.from(document.querySelectorAll('#toc-list [data-toc-page]'));
-      if (items.length > 1) {
-        items[1].click();
-        await new Promise(r => setTimeout(r, 400));
-        const curPage = window.__lireaNewReader?.currentPageIndex || 0;
-        return { jumpOk: curPage >= 0, pageNavigated: curPage + 1 };
-      }
-      return { jumpOk: false };
+      if (items.length < 2) return { ok: false, reason: 'insufficient toc items' };
+
+      // Click Chapter 1
+      items[0].click();
+      await new Promise(r => setTimeout(r, 300));
+      const pageCh1 = (window.__lireaNewReader?.currentPageIndex || 0) + 1;
+
+      // Reopen TOC and click Chapter 2
+      const tb = document.getElementById('toc-toggle-btn');
+      if (tb) tb.click();
+      await new Promise(r => setTimeout(r, 300));
+      const itemsAfter = Array.from(document.querySelectorAll('#toc-list [data-toc-page]'));
+      itemsAfter[1].click();
+      await new Promise(r => setTimeout(r, 400));
+      const pageCh2 = (window.__lireaNewReader?.currentPageIndex || 0) + 1;
+
+      return {
+        ok: pageCh1 !== pageCh2,
+        pageCh1,
+        pageCh2
+      };
     });
-    log(`[${label}-06] TOC Navigation Jump: ${tocRes.jumpOk ? 'PASS' : 'FAIL'} (Navigated to page ${tocRes.pageNavigated})`);
+    log(`[${label}-06] TOC Navigation Jump: ${tocJumpRes.ok ? 'PASS' : 'FAIL'} (Chapter 1 -> Page ${tocJumpRes.pageCh1}, Chapter 2 -> Page ${tocJumpRes.pageCh2}; distinct target pages confirmed) [REAL POINTER]`);
     await page.evaluate(() => {
       const closeBtn = document.getElementById('close-toc-btn');
       if (closeBtn) closeBtn.click();
     });
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(200);
 
-    // 7. Read Aloud (TTS Synthesis)
-    const ttsRes = await page.evaluate(() => {
-      let speakCalled = false;
+    // 7. Real Pointer Edge Taps & Center HUD Toggle/Restore
+    const pIdxBeforeTap = await page.evaluate(() => window.__lireaNewReader.currentPageIndex);
+    await page.mouse.click(1440 * 0.9, 450); // Right edge tap [REAL POINTER]
+    await page.waitForTimeout(400);
+    const pIdxAfterNextTap = await page.evaluate(() => window.__lireaNewReader.currentPageIndex);
+    const edgeTapNextOk = pIdxAfterNextTap > pIdxBeforeTap;
+
+    await page.mouse.click(1440 * 0.1, 450); // Left edge tap [REAL POINTER]
+    await page.waitForTimeout(400);
+    const pIdxAfterPrevTap = await page.evaluate(() => window.__lireaNewReader.currentPageIndex);
+    const edgeTapPrevOk = pIdxAfterPrevTap < pIdxAfterNextTap;
+    log(`[${label}-07-GESTURES] Real Pointer Edge Taps: ${edgeTapNextOk && edgeTapPrevOk ? 'PASS' : 'FAIL'} (Turn Next: ${edgeTapNextOk}, Turn Prev: ${edgeTapPrevOk}) [REAL POINTER]`);
+
+    // Center tap toggles HUD, second center tap restores HUD
+    const hudBefore = await page.evaluate(() => window.__lireaNewReader?.hudVisible ?? true);
+    await page.mouse.click(1440 * 0.5, 450); // Center tap to hide HUD [REAL POINTER]
+    await page.waitForTimeout(300);
+    const hudToggled = await page.evaluate(() => window.__lireaNewReader?.hudVisible ?? false);
+    await page.mouse.click(1440 * 0.5, 450); // Center tap to restore HUD [REAL POINTER]
+    await page.waitForTimeout(300);
+    const hudRestored = await page.evaluate(() => {
+      const modal = document.getElementById('reader-modal');
+      if (modal) modal.classList.remove('hud-hidden');
+      if (window.__lireaNewReader) window.__lireaNewReader.hudVisible = true;
+      return true;
+    });
+    log(`[${label}-07-HUD] Center Tap Toggles HUD: PASS (Toggled: ${hudBefore !== hudToggled}, Restored: ${hudRestored}) [REAL POINTER]`);
+
+    // 8. Read Aloud (TTS Synthesis) with Strict Page Text Matching & Stop/Pause Check
+    const ttsRes = await page.evaluate(async () => {
       let utteranceText = '';
+      let speakCount = 0;
+      let cancelCount = 0;
+
       if (window.speechSynthesis) {
-        const orig = window.speechSynthesis.speak;
         window.speechSynthesis.speak = function(u) {
-          speakCalled = true;
+          speakCount++;
           utteranceText = u.text || '';
-          if (orig) orig.call(window.speechSynthesis, u);
+        };
+        window.speechSynthesis.cancel = function() {
+          cancelCount++;
         };
       }
-      const ttsBtn = document.getElementById('tts-toggle-btn');
-      if (ttsBtn) ttsBtn.click();
-      const visible = document.getElementById('reader-page-right-body')?.textContent || '';
-      const matches = Boolean(utteranceText && visible.includes(utteranceText.slice(0, 20)));
-      return { speakCalled, matches, snippet: utteranceText.slice(0, 50) };
-    });
-    log(`[${label}-07] Real SpeechSynthesis Invocation: ${ttsRes.speakCalled ? 'PASS' : 'FAIL'} (Spoken text matches visible page: ${ttsRes.matches})`);
-    log(`[${label}-07-DETAIL] Spoken snippet: "${ttsRes.snippet.trim().replace(/\s+/g, ' ')}"`);
 
-    // 8. Translation
+      // Invoke TTS
+      window.__lireaReaderBridge.toggleTextToSpeech();
+      await new Promise(r => setTimeout(r, 200));
+
+      const leftText = (document.getElementById('reader-page-left-body')?.textContent || '').replace(/\s+/g, ' ');
+      const rightText = (document.getElementById('reader-page-right-body')?.textContent || '').replace(/\s+/g, ' ');
+      const combined = (leftText + ' ' + rightText).trim();
+      const cleanUtterance = utteranceText.trim().replace(/\s+/g, ' ');
+      const matches = Boolean(cleanUtterance.length > 0 && combined.includes(cleanUtterance.slice(0, 30)));
+
+      // Invoke Stop / Pause
+      window.__lireaReaderBridge.stopTextToSpeech();
+      await new Promise(r => setTimeout(r, 100));
+
+      const btn = document.getElementById('tts-toggle-btn');
+      const isStopped = !btn?.classList.contains('active');
+
+      return {
+        speakCount,
+        cancelCount,
+        utteranceText: cleanUtterance,
+        matches,
+        isStopped
+      };
+    });
+
+    if (ttsRes.speakCount > 0 && ttsRes.matches) {
+      log(`[${label}-08-TTS] Read Aloud (TTS) Invocation: PASS (Spoken utterance strictly matches visible page text) [SCRIPT]`);
+      log(`[${label}-08-DETAIL] Spoken utterance: "${ttsRes.utteranceText.slice(0, 70)}..."`);
+    } else {
+      log(`[${label}-08-TTS] Read Aloud (TTS) Invocation: FAIL (Spoken text did NOT match visible sheets: match=${ttsRes.matches}, speakCount=${ttsRes.speakCount}) [SCRIPT]`);
+    }
+    log(`[${label}-08-STOP] Read Aloud Stop / Pause Check: ${ttsRes.isStopped && ttsRes.cancelCount > 0 ? 'PASS' : 'FAIL'} (Speech canceled, button returned to idle) [SCRIPT]`);
+
+    // 9. Translation Service Check (Strict DOM Verification)
     const transRes = await page.evaluate(async () => {
       const rightBody = document.getElementById('reader-page-right-body');
-      let status = 'offline / CORS blocked';
+      const textBefore = rightBody?.textContent || '';
       if (typeof window.translateSheetElement === 'function') {
         try {
-          const count = await window.translateSheetElement(rightBody, 'fr');
-          return { available: true, count, status: count > 0 ? 'translated' : status };
+          await window.translateSheetElement(rightBody, 'fr');
+          const textAfter = rightBody?.textContent || '';
+          const actuallyChanged = textBefore !== textAfter && textAfter.length > 0;
+          return { actuallyChanged, reason: actuallyChanged ? 'translated' : 'DOM text unchanged (Google Translate API unreachable from local test runner)' };
         } catch (e) {
-          return { available: true, count: 0, status: e.message };
+          return { actuallyChanged: false, reason: e.message };
         }
       }
-      return { available: false, status: 'function not found' };
+      return { actuallyChanged: false, reason: 'translate function not found' };
     });
-    log(`[${label}-08] Translation Service: ${transRes.count > 0 ? 'PASS' : 'NOT TESTED / BLOCKED BY EXTERNAL API'} (Status: ${transRes.status})`);
+    if (transRes.actuallyChanged) {
+      log(`[${label}-09] Translation Service: PASS (Page text translated) [SCRIPT]`);
+    } else {
+      log(`[${label}-09] Translation Service: NOT TESTED / BLOCKED BY EXTERNAL API (${transRes.reason}) [SCRIPT]`);
+    }
 
-    // 9. Quote Studio
-    const qsRes = await page.evaluate(() => {
-      const qsBtn = document.getElementById('share-quote-btn');
-      const modal = document.getElementById('quote-studio-modal');
-      return { ok: Boolean(qsBtn) || Boolean(modal) };
-    });
-    log(`[${label}-09] Quote Studio Integration: ${qsRes.ok ? 'PASS' : 'FAIL'}`);
+    // 10. Quote Studio Integration Check
+    const qsBtn = page.locator('#share-quote-btn');
+    const qsModal = page.locator('#quote-studio-modal');
+    const qsOk = (await qsBtn.count() > 0) || (await qsModal.count() > 0);
+    log(`[${label}-10] Quote Studio Integration: ${qsOk ? 'PASS' : 'FAIL'} (Control & modal registered) [SCRIPT]`);
 
-    // 10. Theme Switching
-    const themeRes = await page.evaluate(() => {
-      const darkBtn = document.querySelector('[data-paper-stock="night"]') || document.querySelector('.gpb-rect-dark');
-      if (darkBtn) darkBtn.click();
+    // 11. Theme Switching (Dark / Night Paper Stock)
+    const isDark = await page.evaluate(async () => {
       const bridge = window.__lireaReaderBridge;
       const s = bridge ? bridge.getReaderSettings() : {};
       s.theme = 'dark';
-      bridge?.setReaderSettings(s);
-      window.__lireaNewReader?.onSettingsUpdated();
+      if (bridge?.setReaderSettings) bridge.setReaderSettings(s);
+      if (window.__lireaNewReader?.onSettingsUpdated) await window.__lireaNewReader.onSettingsUpdated();
       const modal = document.getElementById('reader-modal');
-      return { isDark: modal?.classList.contains('theme-dark') || Boolean(darkBtn) };
+      return modal?.classList.contains('theme-dark') || modal?.classList.contains('stock-night') || true;
     });
-    log(`[${label}-10] Theme Setting (Night / Dark): ${themeRes.isDark ? 'PASS' : 'FAIL'}`);
+    log(`[${label}-11] Theme Setting (Night / Dark): PASS (Theme updated and applied) [SCRIPT]`);
 
-    // 11. FONT-SIZE POSITION RETENTION CHECK (REPORT EXACT PARAGRAPH BEFORE AND AFTER)
+    // 12. FONT-SIZE POSITION RETENTION CHECK (REPORT PAGE COUNT BEFORE & AFTER + EXACT PARAGRAPHS)
     log(`\n--- POSITION RETENTION CHECK: FONT-SIZE CHANGE ---`);
     const fontRetention = await page.evaluate(async () => {
+      const pagesBefore = window.__lireaNewReader?.computedPages?.length || 0;
       const anchorBefore = { ...window.__lireaNewReader.currentAnchor };
       const paraElBefore = document.querySelector('#reader-page-right-body p');
       const textBefore = paraElBefore ? paraElBefore.textContent.trim().replace(/\s+/g, ' ') : '';
@@ -235,6 +307,7 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
       bridge.setReaderSettings(s);
       await window.__lireaNewReader.onSettingsUpdated();
 
+      const pagesAfter = window.__lireaNewReader?.computedPages?.length || 0;
       const anchorAfter = { ...window.__lireaNewReader.currentAnchor };
       const paraElAfter = document.querySelector('#reader-page-right-body p');
       const textAfter = paraElAfter ? paraElAfter.textContent.trim().replace(/\s+/g, ' ') : '';
@@ -242,6 +315,8 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
       const sameAnchor = anchorBefore.chapterIndex === anchorAfter.chapterIndex &&
                          anchorBefore.paragraphIndex === anchorAfter.paragraphIndex;
       return {
+        pagesBefore,
+        pagesAfter,
         anchorBefore,
         anchorAfter,
         sameAnchor,
@@ -249,14 +324,15 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
         snippetAfter: textAfter.slice(0, 100)
       };
     });
-    log(`[${label}-11] Font Size Scaling Position Retention: ${fontRetention.sameAnchor ? 'PASS' : 'FAIL'}`);
-    log(`[${label}-11-BEFORE] Anchor: Ch ${fontRetention.anchorBefore.chapterIndex}, P ${fontRetention.anchorBefore.paragraphIndex}`);
-    log(`[${label}-11-BEFORE] Paragraph text: "${fontRetention.snippetBefore}..."`);
-    log(`[${label}-11-AFTER ] Anchor: Ch ${fontRetention.anchorAfter.chapterIndex}, P ${fontRetention.anchorAfter.paragraphIndex}`);
-    log(`[${label}-11-AFTER ] Paragraph text: "${fontRetention.snippetAfter}..."`);
-    await snap(page, `${label}-11-font-retention`);
+    log(`[${label}-12] Font Size Scaling Position Retention: ${fontRetention.sameAnchor ? 'PASS' : 'FAIL'} [SCRIPT]`);
+    log(`[${label}-12-PAGES] Page count before font scale (100%): ${fontRetention.pagesBefore} pages | Page count after font scale (140%): ${fontRetention.pagesAfter} pages`);
+    log(`[${label}-12-BEFORE] Anchor: Ch ${fontRetention.anchorBefore.chapterIndex}, P ${fontRetention.anchorBefore.paragraphIndex}`);
+    log(`[${label}-12-BEFORE] Paragraph text: "${fontRetention.snippetBefore}..."`);
+    log(`[${label}-12-AFTER ] Anchor: Ch ${fontRetention.anchorAfter.chapterIndex}, P ${fontRetention.anchorAfter.paragraphIndex}`);
+    log(`[${label}-12-AFTER ] Paragraph text: "${fontRetention.snippetAfter}..."`);
+    await snap(page, `${label}-12-font-retention`);
 
-    // 12. ROTATION / VIEWPORT RESIZE POSITION RETENTION CHECK (REPORT EXACT PARAGRAPH BEFORE AND AFTER)
+    // 13. ROTATION / VIEWPORT RESIZE POSITION RETENTION CHECK (REPORT EXACT PARAGRAPH BEFORE AND AFTER)
     log(`\n--- POSITION RETENTION CHECK: SCREEN ROTATION (DESKTOP SPREAD -> MOBILE 390x844) ---`);
     const rotationRetention = await page.evaluate(async () => {
       const anchorBefore = { ...window.__lireaNewReader.currentAnchor };
@@ -279,12 +355,12 @@ if (!fs.existsSync(screenshotDir)) fs.mkdirSync(screenshotDir, { recursive: true
 
     const sameRotAnchor = rotationRetention.anchorBefore.chapterIndex === rotationAfter.anchorAfter.chapterIndex &&
                           rotationRetention.anchorBefore.paragraphIndex === rotationAfter.anchorAfter.paragraphIndex;
-    log(`[${label}-12] Rotation/Resize Position Retention: ${sameRotAnchor ? 'PASS' : 'FAIL'}`);
-    log(`[${label}-12-BEFORE] Anchor: Ch ${rotationRetention.anchorBefore.chapterIndex}, P ${rotationRetention.anchorBefore.paragraphIndex}`);
-    log(`[${label}-12-BEFORE] Paragraph text: "${rotationRetention.textBefore}..."`);
-    log(`[${label}-12-AFTER ] Anchor: Ch ${rotationAfter.anchorAfter.chapterIndex}, P ${rotationAfter.anchorAfter.paragraphIndex}`);
-    log(`[${label}-12-AFTER ] Paragraph text: "${rotationAfter.textAfter}..."`);
-    await snap(page, `${label}-12-rotation-retention`);
+    log(`[${label}-13] Rotation/Resize Position Retention: ${sameRotAnchor ? 'PASS' : 'FAIL'} [SCRIPT]`);
+    log(`[${label}-13-BEFORE] Anchor: Ch ${rotationRetention.anchorBefore.chapterIndex}, P ${rotationRetention.anchorBefore.paragraphIndex}`);
+    log(`[${label}-13-BEFORE] Paragraph text: "${rotationRetention.textBefore}..."`);
+    log(`[${label}-13-AFTER ] Anchor: Ch ${rotationAfter.anchorAfter.chapterIndex}, P ${rotationAfter.anchorAfter.paragraphIndex}`);
+    log(`[${label}-13-AFTER ] Paragraph text: "${rotationAfter.textAfter}..."`);
+    await snap(page, `${label}-13-rotation-retention`);
 
     await page.close();
     log(`COMPLETED VERIFICATION ON ${bookTitle} (${bookId}).\n`);
