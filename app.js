@@ -10671,9 +10671,6 @@ window.playSanctuaryRevealSound = playSanctuaryRevealSound;
 window.openBookInReader = openBookInReader;
 window.finishIntro = finishIntro;
 window.dismissGoogleAuthGate = dismissGoogleAuthGate;
-window.renderCleanAuthenticCoverHTML = renderCleanAuthenticCoverHTML;
-window.translateVisibleReaderPage = translateVisibleReaderPage;
-window.translateSheetElement = translateSheetElement;
 
 // Bridge live mutable arrays and objects used by classic scripts
 Object.defineProperty(window, 'libraryBooks', {
