@@ -121,53 +121,15 @@ function selectOpeningVideo(category) {
   return selectedVideo;
 }
 
-const AUDIO_UNLOCK_EVENTS = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'];
-
-function removeAudioUnlockListeners() {
-  if (!unlockAudioHandler) return;
-  AUDIO_UNLOCK_EVENTS.forEach(evt => {
-    window.removeEventListener(evt, unlockAudioHandler, true);
-  });
-  unlockAudioHandler = null;
-}
-
-function attachAudioUnlockOnFirstInteraction() {
-  removeAudioUnlockListeners();
-  const unmuteBadge = document.getElementById('intro-unmute-badge');
-  if (unmuteBadge && introVideo && introVideo.muted) {
-    unmuteBadge.style.display = 'flex';
-  }
-  unlockAudioHandler = (e) => {
-    const skipBtn = document.getElementById('intro-skip-corner-btn');
-    if (e && e.target && skipBtn && (e.target === skipBtn || skipBtn.contains(e.target))) {
-      return;
-    }
-    removeAudioUnlockListeners();
-    if (!introVideo || !isIntroActive) {
-      return;
-    }
-    introVideo.defaultMuted = false;
-    introVideo.muted = false;
-    introVideo.volume = 1.0;
-    if (unmuteBadge) {
-      unmuteBadge.classList.add('active-sound');
-      unmuteBadge.innerHTML = '<span class="unmute-icon">🔊</span><span class="unmute-text">Sound Active</span>';
-      setTimeout(() => {
-        unmuteBadge.style.opacity = '0';
-        setTimeout(() => { unmuteBadge.style.display = 'none'; }, 400);
-      }, 1500);
-    }
-    const p = introVideo.play();
-    if (p !== undefined) {
-      p.catch(() => {
-        introVideo.muted = true;
-      });
-    }
-  };
-
-  AUDIO_UNLOCK_EVENTS.forEach(evt => {
-    window.addEventListener(evt, unlockAudioHandler, { capture: true, passive: true, once: true });
-  });
+function syncIntroSpeakerButton() {
+  const speakerBtn = document.getElementById('intro-speaker-toggle-btn');
+  const speakerIcon = document.getElementById('intro-speaker-icon');
+  if (!speakerBtn || !introVideo) return;
+  speakerBtn.removeAttribute('hidden');
+  const isMuted = Boolean(introVideo.muted);
+  speakerBtn.setAttribute('aria-pressed', isMuted ? 'false' : 'true');
+  speakerBtn.setAttribute('aria-label', isMuted ? 'Unmute audio' : 'Mute audio');
+  if (speakerIcon) speakerIcon.textContent = isMuted ? '🔇' : '🔊';
 }
 
 function loadAndPlayVideo(videoUrl) {
@@ -188,13 +150,18 @@ function loadAndPlayVideo(videoUrl) {
   const playPromise = introVideo.play();
   if (playPromise !== undefined) {
     playPromise
-      .then(() => removeAudioUnlockListeners())
+      .then(() => {
+        window.__lireaIntroAutoplayState = 'unmuted';
+        syncIntroSpeakerButton();
+      })
       .catch(() => {
+        window.__lireaIntroAutoplayState = 'muted-fallback';
         introVideo.muted = true;
-        attachAudioUnlockOnFirstInteraction();
+        syncIntroSpeakerButton();
         const mutedPromise = introVideo.play();
         if (mutedPromise !== undefined) {
           mutedPromise.catch(() => {
+            window.__lireaIntroAutoplayState = 'blocked';
             finishIntro(true);
           });
         }
@@ -222,9 +189,7 @@ function initVideoPlayer() {
       finishIntro(false);
       return;
     }
-    if (introVideo.muted) {
-      attachAudioUnlockOnFirstInteraction();
-    }
+    syncIntroSpeakerButton();
   } else {
     const selectedVideo = selectOpeningVideo(activeDeviceCategory);
     if (!selectedVideo) {
@@ -259,10 +224,21 @@ function initVideoPlayer() {
   }, 25000);
 }
 
+function activateHomeTabAfterIntro() {
+  activeNavMode = 'home';
+  document.querySelectorAll('.nav-item[data-nav-mode]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-nav-mode') === 'home');
+  });
+  if (typeof renderBookshelf === 'function') {
+    renderBookshelf();
+  }
+}
+
 function finishIntro(instant = false) {
   if (!isIntroActive) return;
   isIntroActive = false;
-  removeAudioUnlockListeners();
+
+  activateHomeTabAfterIntro();
 
   if (instant) {
     if (introContainer) introContainer.style.display = 'none';
@@ -273,7 +249,6 @@ function finishIntro(instant = false) {
 
   if (introContainer) introContainer.classList.add('fade-out');
   if (mainSite) mainSite.classList.add('active');
-  playSanctuaryRevealSound();
   maybeShowGoogleAuthAfterIntro();
 
   setTimeout(() => {
@@ -1285,7 +1260,7 @@ sanitizeAccountsDbOnLoad();
 let purchasedBookIds = loadUserPurchasedBooks();
 let pendingPurchaseBookId = null;
 
-let activeNavMode = 'free'; // Default to 'free' so library is open and populated immediately on all devices
+let activeNavMode = 'home'; // Default to 'home' so the Home tab opens immediately when intro ends or is skipped
 let activeCategoryFilter = 'all';
 let searchQuery = '';
 let currentBook = null;

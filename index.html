@@ -48,19 +48,21 @@
       preload="metadata">
       Your browser does not support HTML5 video.
     </video>
-    <div id="intro-unmute-badge" class="intro-unmute-badge" style="display: none;">
-      <span class="unmute-icon">🔊</span>
-      <span class="unmute-text">Tap anywhere for sound</span>
+    <div class="intro-controls-corner">
+      <button type="button" id="intro-speaker-toggle-btn" class="intro-speaker-toggle-btn" aria-label="Unmute audio" aria-pressed="false" title="Toggle sound" hidden>
+        <span id="intro-speaker-icon" aria-hidden="true">🔇</span>
+      </button>
+      <button type="button" id="intro-skip-corner-btn" class="intro-skip-corner-btn" aria-label="Skip intro">
+        <span>Skip</span>
+      </button>
     </div>
-    <button type="button" id="intro-skip-corner-btn" class="intro-skip-corner-btn" aria-label="Enter Sanctuary">
-      <span>Enter Sanctuary &rarr;</span>
-    </button>
   </div>
   <script>
     (function () {
       var v = document.getElementById('intro-video');
       var container = document.getElementById('intro-container');
-      var unmuteBadge = document.getElementById('intro-unmute-badge');
+      var speakerBtn = document.getElementById('intro-speaker-toggle-btn');
+      var speakerIcon = document.getElementById('intro-speaker-icon');
       var skipBtn = document.getElementById('intro-skip-corner-btn');
       if (!v) return;
 
@@ -92,10 +94,19 @@
       try { localStorage.setItem(lastKey, chosen); } catch (e) {}
 
       window.__lireaIntroBootstrapped = chosen;
+      window.__lireaIntroAutoplayState = 'pending';
       v.defaultMuted = false;
       v.muted = false;
       v.volume = 1.0;
       v.src = chosen;
+
+      function syncSpeakerUI() {
+        if (!speakerBtn) return;
+        var isMuted = Boolean(v.muted);
+        speakerBtn.setAttribute('aria-pressed', isMuted ? 'false' : 'true');
+        speakerBtn.setAttribute('aria-label', isMuted ? 'Unmute audio' : 'Mute audio');
+        if (speakerIcon) speakerIcon.textContent = isMuted ? '🔇' : '🔊';
+      }
 
       function triggerEnter() {
         if (window.finishIntro) {
@@ -105,7 +116,6 @@
           if (container) container.classList.add('fade-out');
           var main = document.getElementById('main-site');
           if (main) main.classList.add('active');
-          if (window.playSanctuaryRevealSound) window.playSanctuaryRevealSound();
           setTimeout(function() {
             if (container) container.style.display = 'none';
             try { v.pause(); } catch (e) {}
@@ -113,11 +123,11 @@
         }
       }
 
-      // Video runs fully to natural completion
+      // Video runs to natural completion, then goes straight to Home
       v.addEventListener('ended', triggerEnter);
       v.addEventListener('error', function() { triggerEnter(); });
 
-      // Explicit skip button if the user wants to enter immediately
+      // Clear Skip button goes straight to Home
       if (skipBtn) {
         skipBtn.addEventListener('click', function(e) {
           e.stopPropagation();
@@ -125,26 +135,17 @@
         });
       }
 
-      function enableAudioNow() {
-        v.muted = false;
-        v.volume = 1.0;
-        if (unmuteBadge) {
-          unmuteBadge.classList.add('active-sound');
-          unmuteBadge.innerHTML = '<span class="unmute-icon">🔊</span><span class="unmute-text">Sound Active</span>';
-          setTimeout(function() {
-            unmuteBadge.style.opacity = '0';
-            setTimeout(function() { unmuteBadge.style.display = 'none'; }, 400);
-          }, 1500);
-        }
-      }
-
-      // Tapping/clicking anywhere unmutes the audio without interrupting the video
-      if (container) {
-        container.addEventListener('click', function(e) {
-          if (e.target === skipBtn || (skipBtn && skipBtn.contains(e.target))) return;
-          if (v.muted) {
-            enableAudioNow();
+      // Small unobtrusive speaker toggle button
+      if (speakerBtn) {
+        speakerBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          v.muted = !v.muted;
+          if (!v.muted) {
+            v.volume = 1.0;
+            var playP = v.play();
+            if (playP && typeof playP.catch === 'function') playP.catch(function () {});
           }
+          syncSpeakerUI();
         });
       }
 
@@ -156,25 +157,20 @@
         }
       }, 25000);
 
-      // Attempt immediate unmuted playback
+      // Attempt immediate unmuted playback first; if blocked by browser policy, fall back to muted
       var p = v.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(function () {
-          // If browser policy blocks unmuted autoplay, start muted and prompt for 1-tap sound
+      if (p && typeof p.then === 'function') {
+        p.then(function () {
+          window.__lireaIntroAutoplayState = 'unmuted';
+          if (speakerBtn) speakerBtn.removeAttribute('hidden');
+          syncSpeakerUI();
+        }).catch(function () {
+          window.__lireaIntroAutoplayState = 'muted-fallback';
           v.muted = true;
-          if (unmuteBadge) unmuteBadge.style.display = 'flex';
-          v.play().then(function() {
-            var unlock = function(e) {
-              if (e && e.target && skipBtn && (e.target === skipBtn || skipBtn.contains(e.target))) return;
-              enableAudioNow();
-              ['click', 'touchstart', 'keydown'].forEach(function(ev) {
-                window.removeEventListener(ev, unlock, true);
-              });
-            };
-            ['click', 'touchstart', 'keydown'].forEach(function(ev) {
-              window.addEventListener(ev, unlock, { capture: true, once: true });
-            });
-          }).catch(function () {
+          if (speakerBtn) speakerBtn.removeAttribute('hidden');
+          syncSpeakerUI();
+          v.play().catch(function () {
+            window.__lireaIntroAutoplayState = 'blocked';
             triggerEnter();
           });
         });
