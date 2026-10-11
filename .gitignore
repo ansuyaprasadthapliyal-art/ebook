@@ -12,6 +12,8 @@ scratch/
 *.pdf
 !The_Attention_Advantage_Dr_Sahar_Yousef.pdf
 books/full_catalog_bundle.js
+public/books/full_catalog_bundle.js
+**/full_catalog_bundle.js
 *.bundle.js
 
 # Large video assets
@@ -47,5 +49,7 @@ service_role*
 supabase/.temp/
 supabase/.branches/
 
-# Dependencies
+# Dependencies & Build Output
 node_modules/
+dist/
+.vite/

@@ -282,6 +282,7 @@ function finishIntro(instant = false) {
   }, 600);
 }
 window.finishIntro = finishIntro;
+if (window.__pendingFinishIntro) finishIntro(false);
 
 // ========================================================
 // 3 & 4. 100% LEGAL PUBLIC DOMAIN & OPEN-LICENSE PDF CATALOG
