@@ -470,11 +470,16 @@ export class ModularReaderEngine {
 
       const formatPageHtml = (page) => {
         if (!page) return '';
-        let html = page.html ? page.html : (page.paragraphs || []).map(p => `<p>${p.text || ''}</p>`).join('');
-        if (bridge && typeof bridge.applyTextHighlightsAndSearch === 'function') {
-          html = bridge.applyTextHighlightsAndSearch(html, page.chapterIndex, page.firstParagraphIndex);
+        if (page.html) {
+          return page.html;
         }
-        return html;
+        return (page.paragraphs || []).map((p, pIdx) => {
+          let textHtml = p.text || '';
+          if (bridge && typeof bridge.applyTextHighlightsAndSearch === 'function') {
+            textHtml = bridge.applyTextHighlightsAndSearch(textHtml, page.chapterIndex, (page.firstParagraphIndex || 0) + pIdx);
+          }
+          return `<p data-p-idx="${(page.firstParagraphIndex || 0) + pIdx}">${textHtml}</p>`;
+        }).join('');
       };
 
       if (rightBody) rightBody.innerHTML = formatPageHtml(rightPage);
