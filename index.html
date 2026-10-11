@@ -101,6 +101,7 @@
         if (window.finishIntro) {
           window.finishIntro(false);
         } else {
+          window.__pendingFinishIntro = true;
           if (container) container.classList.add('fade-out');
           var main = document.getElementById('main-site');
           if (main) main.classList.add('active');
@@ -1715,11 +1716,10 @@
   </div>
 
   <!-- PDF Text Extraction Engine, On-Demand 310-Book Catalog, Real Cover Registry & Cover Discovery Studio -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
-  <script src="books/trending_100_catalog.js?v=v115_fix" defer></script>
-  <script src="covers/cover_registry.js?v=v115_fix" defer></script>
-  <script src="app.js?v=v115_fix" defer></script>
-  <script src="cover_engine.js?v=v115_fix" defer></script>
-
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="/books/trending_100_catalog.js"></script>
+  <script src="/covers/cover_registry.js"></script>
+  <script type="module" src="/src/main.js"></script>
+  <script src="/cover_engine.js" defer></script>
 </body>
 </html>

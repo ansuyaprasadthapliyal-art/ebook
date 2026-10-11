@@ -1,0 +1,21 @@
+{
+  "name": "lirea-books",
+  "version": "1.0.0",
+  "description": "Liréa Books — Digital Sanctuary & Interactive Ebook Reader",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "supabase": "supabase"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.64.0",
+    "supabase": "^2.120.0",
+    "vite": "^6.2.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.117.3"
+  }
+}

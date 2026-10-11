@@ -86,3 +86,33 @@ When prompting or using GitHub Copilot (in VS Code or Desktop App):
      powershell -ExecutionPolicy Bypass -File "scratch\build_book_pdf.ps1"
      ```
    - This script generates `the_focus_architecture_printable.html` and calls Google Chrome Headless to compile `The_Focus_Architecture_Dr_Sahar_Yousef.pdf`.
+
+---
+
+## 6. Issues Found, Not Fixed (Phase 0 Audit)
+
+The following architectural and runtime issues were identified during the Phase 0 modular restructuring and are documented for resolution in upcoming phases (Phase 1+):
+
+1. **Client-Side Paid Content Storage & Verification**:
+   - *Issue*: Paid book unlock state is stored client-side in `localStorage` (`lirea_purchased_books_v1`) and client IndexedDB (`lirea_personal_vault_v1`). Any user can simulate purchase without backend validation.
+   - *Resolution Plan (Phase 1)*: Hook book access directly into Supabase RLS policies and verified rows in `public.payments`.
+
+2. **Mock Server Endpoints on Static GitHub Pages (`/api/accounts`)**:
+   - *Issue*: `syncAccountsToServer()` and `fetchAccountsFromServer()` attempted `fetch('/api/accounts')`, which returns 404 on static GitHub Pages hosting.
+   - *Resolution Plan (Phase 1)*: Replace mock endpoints with Supabase `profiles` and `accounts_db` sync.
+
+3. **Google Identity (GIS) Client ID & Local IP Mismatches**:
+   - *Issue*: `GOOGLE_OAUTH_CLIENT_ID` was hardcoded; Google GIS blocks raw local IPs (`127.0.0.1` / network IPs) with Error 400 origin mismatch.
+   - *Resolution Plan (Phase 1)*: Transition authentication fully to Supabase Auth Google provider.
+
+4. **Public Unauthenticated Translation Endpoint (`gtx`)**:
+   - *Issue*: In-reader multilingual translation relies on the unauthenticated public endpoint `translate.googleapis.com/translate_a/single?client=gtx`, which has no uptime guarantee and is susceptible to IP rate-limiting.
+   - *Resolution Plan (Phase 1)*: Consider caching translation dictionaries in Supabase or using an authorized Edge Function translation proxy.
+
+5. **Hardcoded Fallback Chapters for Catalog Entries**:
+   - *Issue*: Category books fall back to truncated 1-chapter samples if remote bundles are offline.
+   - *Resolution Plan (Phase 1)*: Stream full chapter texts from Supabase storage / database tables.
+
+6. **Paid Book JSON Files Publicly Downloadable (`public/books/`)**:
+   - *Issue*: Paid book JSON payloads (e.g. `book-paid-1.json` through `book-paid-55.json`) reside in `public/books/` and are copied directly into `dist/books/`, making the full text of paid collector books publicly downloadable over HTTP (`https://lireabooks.me/books/book-paid-*.json`) by anyone without authentication or purchase validation.
+   - *Resolution Plan (Phase 1)*: Relocate paid book contents out of the public static folder into authenticated Supabase Storage buckets or protected database tables with strict RLS policies, only accessible via signed URLs or an Edge Function after verifying payment records in `public.payments`.
