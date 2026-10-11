@@ -8950,6 +8950,7 @@ function bindUIEvents() {
       if (nextSpread !== readerSettings.spreadMode) {
         triggerGpbLoadingTransition(() => {
           readerSettings.spreadMode = nextSpread;
+          readerSettings.layoutMode = (nextSpread === 'scroll') ? 'scroll' : 'paged';
           applyReaderSettings();
         }, 280, false);
       }

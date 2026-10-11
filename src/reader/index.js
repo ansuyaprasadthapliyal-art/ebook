@@ -100,7 +100,7 @@ export class ModularReaderEngine {
 
     const bridge = this.getBridge();
     const settings = bridge ? bridge.getReaderSettings() : {};
-    const isScrollMode = settings && settings.layoutMode === 'scroll';
+    const isScrollMode = settings && (settings.layoutMode === 'scroll' || settings.spreadMode === 'scroll');
 
     this.layoutState = computeResponsiveLayout(width, height, isScrollMode);
     applyLayoutToDOM({ readerModal, spreadStage, scrollArea }, this.layoutState);
@@ -181,7 +181,7 @@ export class ModularReaderEngine {
     const scrollArea = document.getElementById('reader-scroll-area');
     const width = scrollArea?.clientWidth || window.innerWidth;
     const height = scrollArea?.clientHeight || window.innerHeight;
-    const isScrollMode = settings && settings.layoutMode === 'scroll';
+    const isScrollMode = settings && (settings.layoutMode === 'scroll' || settings.spreadMode === 'scroll');
     this.layoutState = computeResponsiveLayout(width, height, isScrollMode);
     applyLayoutToDOM({ readerModal, spreadStage: document.getElementById('reader-book-spread'), scrollArea }, this.layoutState);
 
@@ -330,7 +330,7 @@ export class ModularReaderEngine {
 
     const width = scrollArea.clientWidth || window.innerWidth;
     const height = scrollArea.clientHeight || window.innerHeight;
-    const isScrollMode = settings && settings.layoutMode === 'scroll';
+    const isScrollMode = settings && (settings.layoutMode === 'scroll' || settings.spreadMode === 'scroll');
     this.layoutState = computeResponsiveLayout(width, height, isScrollMode);
     applyLayoutToDOM({ readerModal, spreadStage: document.getElementById('reader-book-spread'), scrollArea }, this.layoutState);
 
