@@ -4405,6 +4405,11 @@ function getPagesLeftInChapterLabel(book, pageNumber) {
 }
 
 function getChapterTitleForPage(book, pageNumber) {
+  if (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive && Array.isArray(window.__lireaNewReader.computedPages)) {
+    const nrPages = window.__lireaNewReader.computedPages;
+    const nrPage = nrPages[Math.max(0, Math.min(nrPages.length - 1, pageNumber - 1))];
+    if (nrPage) return nrPage.chapterTitle || (book ? book.title : 'Chapter 1');
+  }
   if (!book || !Array.isArray(book.pages)) return 'Chapter 1';
   const pageObj = book.pages[Math.max(0, Math.min(book.pages.length - 1, pageNumber - 1))];
   return pageObj ? (pageObj.chapterTitle || book.title) : book.title;
@@ -5123,15 +5128,13 @@ function renderCurrentBookView() {
   if (currentPageNumber < 1) currentPageNumber = 1;
   if (currentPageNumber > totalPages) currentPageNumber = totalPages;
 
-  // In double-page mode, align left page to odd numbers (1, 3, 5, ...)
-  if (layoutMode === 'double' && currentPageNumber % 2 === 0) {
-    currentPageNumber = Math.max(1, currentPageNumber - 1);
-  }
+  // In double-page mode, align left sheet to odd numbers (1, 3, 5, ...) while preserving exact currentPageNumber
+  const leftPageNum = (layoutMode === 'double' && currentPageNumber % 2 === 0)
+    ? Math.max(1, currentPageNumber - 1)
+    : currentPageNumber;
+  const rightPageNum = layoutMode === 'double' ? leftPageNum + 1 : -1;
 
-  const leftPageNum = currentPageNumber;
-  const rightPageNum = layoutMode === 'double' ? currentPageNumber + 1 : -1;
-
-  const activePageObj = currentBook.pages[leftPageNum - 1] || currentBook.pages[0];
+  const activePageObj = currentBook.pages[currentPageNumber - 1] || currentBook.pages[leftPageNum - 1] || currentBook.pages[0];
   currentChapterIndex = activePageObj && activePageObj.chapterIndex >= 0 ? activePageObj.chapterIndex : 0;
 
   if (readerBookTitle) readerBookTitle.textContent = currentBook.title;
@@ -5156,14 +5159,14 @@ function renderCurrentBookView() {
   preloadNearbyPages(currentBook, leftPageNum);
   updatePaperStackPhysics(leftPageNum, totalPages);
 
-  const highestVisiblePage = layoutMode === 'double' ? Math.min(totalPages, rightPageNum) : leftPageNum;
+  const highestVisiblePage = layoutMode === 'double' ? Math.min(totalPages, rightPageNum) : currentPageNumber;
   const pct = totalPages > 1
-    ? Math.min(100, Math.max(1, Math.round((highestVisiblePage / totalPages) * 100)))
+    ? Math.min(100, Math.max(1, Math.round((currentPageNumber / totalPages) * 100)))
     : 100;
 
   readingProgress[currentBook.id] = {
     chapterIndex: currentChapterIndex,
-    pageNumber: leftPageNum,
+    pageNumber: currentPageNumber,
     pct
   };
   saveJSON(STORAGE_KEYS.progress, readingProgress);
@@ -5175,7 +5178,7 @@ function renderCurrentBookView() {
       chapterIndex: currentChapterIndex,
       paragraphIndex: 0,
       charOffset: 0,
-      pageNumber: leftPageNum,
+      pageNumber: currentPageNumber,
       pct,
       timestamp: Date.now()
     });
@@ -5188,7 +5191,7 @@ function renderCurrentBookView() {
   const scrubber = document.getElementById('page-scrubber-input');
   const timeLeftPill = document.getElementById('reader-time-left-pill');
   if (progText) {
-    progText.textContent = `${leftPageNum} / ${totalPages}`;
+    progText.textContent = `${currentPageNumber} / ${totalPages}`;
   }
   if (timeLeftPill && typeof window.__lireaEstimateReadingTimeLeft === 'function') {
     const chapObj = currentBook.chapters && currentBook.chapters[currentChapterIndex];
@@ -5201,10 +5204,10 @@ function renderCurrentBookView() {
   if (progFill) progFill.style.width = `${pct}%`;
   if (scrubber) {
     scrubber.max = String(totalPages);
-    scrubber.value = String(leftPageNum);
+    scrubber.value = String(currentPageNumber);
   }
 
-  const atStart = leftPageNum <= 1;
+  const atStart = currentPageNumber <= 1;
   const atEnd = highestVisiblePage >= totalPages;
   ['page-curl-prev', 'prev-page-btn'].forEach(id => {
     const btn = document.getElementById(id);
@@ -5299,31 +5302,63 @@ async function openBookInReader(bookId, targetPageNum = null) {
   renderCurrentBookView();
 }
 
+function syncActiveTocPanelVisibility() {
+  const activeTabBtn = document.querySelector('#toc-drawer .gpb-toc-tab.active[data-toc-tab]');
+  const activeTabName = activeTabBtn ? (activeTabBtn.getAttribute('data-toc-tab') || 'chapters') : 'chapters';
+  document.querySelectorAll('#toc-drawer [data-toc-panel]').forEach(panel => {
+    const isMatch = panel.getAttribute('data-toc-panel') === activeTabName;
+    if (isMatch) {
+      panel.removeAttribute('hidden');
+      panel.style.display = '';
+    } else {
+      panel.setAttribute('hidden', '');
+      panel.style.display = 'none';
+    }
+  });
+}
+
 function renderTOC() {
   if (!tocList || !currentBook) return;
-  ensureBookPagesBuilt(currentBook);
+  const isNewReader = Boolean(window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive);
+  if (!isNewReader) {
+    ensureBookPagesBuilt(currentBook);
+  }
   const tocEntries = Array.isArray(currentBook.toc) ? currentBook.toc : [];
   const isUploadedPdf = Array.isArray(currentBook.extractedPdfPages) && currentBook.extractedPdfPages.length > 0;
 
   const tocBookTitle = document.getElementById('gpb-toc-book-title');
   if (tocBookTitle) tocBookTitle.textContent = currentBook.title;
 
-  const allItems = isUploadedPdf
-    ? tocEntries.map((entry) => ({
+  let allItems = [];
+  if (isNewReader && Array.isArray(window.__lireaNewReader?.computedPages) && window.__lireaNewReader.computedPages.length > 0) {
+    const seenChap = new Set();
+    window.__lireaNewReader.computedPages.forEach(pg => {
+      if (pg && !seenChap.has(pg.chapterIndex)) {
+        seenChap.add(pg.chapterIndex);
+        allItems.push({
+          title: pg.chapterTitle || `Chapter ${pg.chapterIndex + 1}`,
+          pageNumber: pg.pageNumber || 1
+        });
+      }
+    });
+  } else if (isUploadedPdf) {
+    allItems = tocEntries.map((entry) => ({
+      title: entry.title,
+      pageNumber: entry.pageNumber
+    }));
+  } else {
+    allItems = [
+      { title: 'Cover', pageNumber: 1 },
+      { title: 'Title Page', pageNumber: 3 },
+      { title: 'Copyright', pageNumber: 4 },
+      { title: 'Dedication', pageNumber: 5 },
+      { title: 'Contents', pageNumber: 6 },
+      ...tocEntries.map((entry) => ({
         title: entry.title,
         pageNumber: entry.pageNumber
       }))
-    : [
-        { title: 'Cover', pageNumber: 1 },
-        { title: 'Title Page', pageNumber: 3 },
-        { title: 'Copyright', pageNumber: 4 },
-        { title: 'Dedication', pageNumber: 5 },
-        { title: 'Contents', pageNumber: 6 },
-        ...tocEntries.map((entry) => ({
-          title: entry.title,
-          pageNumber: entry.pageNumber
-        }))
-      ];
+    ];
+  }
 
   tocList.innerHTML = allItems.map(item => `
     <button class="toc-item-btn" type="button" data-toc-page="${item.pageNumber}">
@@ -5447,6 +5482,7 @@ function renderTOC() {
           const delId = delBtn.getAttribute('data-del-id');
           highlightsAndNotes = highlightsAndNotes.filter(item => item.id !== delId);
           saveJSON(STORAGE_KEYS.notes, highlightsAndNotes);
+          renderTOC();
           refreshVisibleSpreadHighlights();
         });
       });
@@ -5463,16 +5499,20 @@ function renderTOC() {
     }
   }
 
+  syncActiveTocPanelVisibility();
   updateActiveTocItem();
 }
 
 function updateActiveTocItem() {
   if (!tocList || !currentBook) return;
+  const curP = (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive)
+    ? (window.__lireaNewReader.currentPageIndex + 1)
+    : currentPageNumber;
   const buttons = Array.from(tocList.querySelectorAll('[data-toc-page]'));
   let activeBtn = buttons[0];
   buttons.forEach(btn => {
     const p = Number(btn.getAttribute('data-toc-page')) || 1;
-    if (p <= currentPageNumber + 1) {
+    if (p <= curP) {
       activeBtn = btn;
     }
     btn.classList.remove('active');
@@ -5484,19 +5524,21 @@ function updateBookmarkState() {
   const btn = document.getElementById('bookmark-page-btn');
   const ribbon = document.getElementById('page-bookmark-ribbon');
   const pill = document.getElementById('reader-Bookmark-pill');
+  const menuBmBtn = document.getElementById('gpb-menu-bookmark');
   if (!currentBook) return;
 
   const curP = (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive)
     ? (window.__lireaNewReader.currentPageIndex + 1)
     : currentPageNumber;
 
-  const step = getPageStep();
   const isBookmarked = bookmarks.some(
-    b => b.bookId === currentBook.id &&
-         (b.pageNumber === curP || (step === 2 && b.pageNumber === curP + 1))
+    b => b.bookId === currentBook.id && b.pageNumber === curP
   );
 
   if (btn) btn.classList.toggle('active', isBookmarked);
+  if (menuBmBtn) {
+    menuBmBtn.textContent = isBookmarked ? 'Remove bookmark' : 'Add bookmark';
+  }
   if (ribbon) {
     ribbon.classList.toggle('active', isBookmarked);
     if (isBookmarked) {
@@ -5542,6 +5584,7 @@ function toggleCurrentPageBookmark() {
   }
   saveJSON(STORAGE_KEYS.bookmarks, bookmarks);
   updateBookmarkState();
+  renderTOC();
 }
 
 function updateZoomLabel() {
@@ -8578,13 +8621,8 @@ function bindUIEvents() {
         b.classList.toggle('active', isAct);
         b.setAttribute('aria-selected', isAct ? 'true' : 'false');
       });
-      document.querySelectorAll('.gpb-toc-panel[data-toc-panel]').forEach(panel => {
-        if (panel.getAttribute('data-toc-panel') === targetTab) {
-          panel.removeAttribute('hidden');
-        } else {
-          panel.setAttribute('hidden', '');
-        }
-      });
+      renderTOC();
+      syncActiveTocPanelVisibility();
     });
   });
 
@@ -9835,6 +9873,13 @@ function bindUIEvents() {
       quotesToProcess.forEach(q => removeHighlightForSelectedText(q, activeSelectionHighlightId));
 
       // If user clicked a colour that did NOT have the cross (✕) sign, apply the highlight in that colour
+      const activePageForNote = (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive)
+        ? (window.__lireaNewReader.currentPageIndex + 1)
+        : currentPageNumber;
+      const activeChapForNote = (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.currentAnchor)
+        ? window.__lireaNewReader.currentAnchor.chapterIndex
+        : currentChapterIndex;
+
       if (!isRemovingSameColor && color) {
         const groupId = `hl-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
         quotesToProcess.slice().reverse().forEach(q => {
@@ -9844,8 +9889,8 @@ function bindUIEvents() {
             id: groupId,
             bookId: currentBook.id,
             bookTitle: currentBook.title,
-            chapterIndex: currentChapterIndex,
-            pageNumber: currentPageNumber,
+            chapterIndex: activeChapForNote,
+            pageNumber: activePageForNote,
             quote: cleanQ,
             note: '',
             color
@@ -9860,6 +9905,7 @@ function bindUIEvents() {
       const sel = window.getSelection();
       if (sel) sel.removeAllRanges();
       if (selectionToolbar) selectionToolbar.style.display = 'none';
+      renderTOC();
       refreshVisibleSpreadHighlights();
     });
   });
@@ -9872,13 +9918,19 @@ function bindUIEvents() {
       if (userNote === null) return;
       const cleanQ = pendingSelectionText.replace(/\s+/g, ' ').trim();
       const noteColor = activeSelectionHighlightColor || 'gold';
+      const activePageForNote = (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive)
+        ? (window.__lireaNewReader.currentPageIndex + 1)
+        : currentPageNumber;
+      const activeChapForNote = (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.currentAnchor)
+        ? window.__lireaNewReader.currentAnchor.chapterIndex
+        : currentChapterIndex;
       removeHighlightForSelectedText(cleanQ, activeSelectionHighlightId);
       highlightsAndNotes.unshift({
         id: `hl-${Date.now()}`,
         bookId: currentBook.id,
         bookTitle: currentBook.title,
-        chapterIndex: currentChapterIndex,
-        pageNumber: currentPageNumber,
+        chapterIndex: activeChapForNote,
+        pageNumber: activePageForNote,
         quote: cleanQ,
         note: userNote.trim(),
         color: noteColor
@@ -9889,6 +9941,7 @@ function bindUIEvents() {
       syncSelectionToolbarButtons(null, null);
       window.getSelection().removeAllRanges();
       if (selectionToolbar) selectionToolbar.style.display = 'none';
+      renderTOC();
       refreshVisibleSpreadHighlights();
     });
   }

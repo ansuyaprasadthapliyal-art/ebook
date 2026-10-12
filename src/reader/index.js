@@ -223,6 +223,9 @@ export class ModularReaderEngine {
     this.updateChapterTitle();
     this.renderCurrentSpread();
     this.updateProgressMetrics();
+    if (bridge && typeof bridge.renderTOC === 'function') {
+      bridge.renderTOC();
+    }
 
     const visibleText = document.getElementById('reader-page-right-body')?.textContent || '';
     readerTracking.emit('reader:page_view', {
@@ -369,6 +372,9 @@ export class ModularReaderEngine {
     this.syncCurrentPageIndexFromAnchor();
     this.renderCurrentSpread();
     this.updateProgressMetrics();
+    if (bridge && typeof bridge.renderTOC === 'function') {
+      bridge.renderTOC();
+    }
   }
 
   triggerTurnAnimation(direction = 'next') {
