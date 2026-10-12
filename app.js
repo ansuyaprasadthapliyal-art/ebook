@@ -940,6 +940,112 @@ const TOP_30_CATEGORIES_CATALOG = [
   }
 ];
 
+// ============================================================================
+// CATALOG QUARANTINE REGISTRY (75 Defective Books + 3 Licensing-Risk Books = 78)
+// Hidden from shelves, search, and direct opening until re-ingested / reviewed.
+// ============================================================================
+const QUARANTINED_BOOK_REASONS = {
+  // 3 Licensing-Risk Books (held for rights review)
+  'book-paid-2':   'licensing-review: Think and Grow Rich (1937 copyright status review)',
+  'book-paid-7':   'licensing-review: Eloquent JavaScript (CC BY-NC-SA 3.0 commercial tier review)',
+  'book-free-7':   'licensing-review: Pro Git (CC BY-NC-SA 3.0 commercial site review)',
+
+  // 47 Wrong-Content Defective Books
+  'book-paid-19':  'defective: wrong-content (contains fiction novel instead of Acres of Diamonds)',
+  'book-paid-21':  'defective: wrong-content (contains Epictetus instead of Seneca)',
+  'book-free-119': 'defective: wrong-content (contains Marx Capital instead of Marshall Principles of Economics)',
+  'book-free-131': 'defective: wrong-content (wrong Gutenberg text for Atkinson Mind Power)',
+  'book-free-132': 'defective: wrong-content (contains Bierce stories instead of The Kybalion)',
+  'book-free-133': 'defective: wrong-content (contains Barnum text instead of William James Talks to Teachers)',
+  'book-free-134': 'defective: wrong-content (contains 1898 periodical instead of Marden How to Get What You Want)',
+  'book-free-136': 'defective: wrong-content (contains Freud Group Psychology instead of Psychopathology of Everyday Life)',
+  'book-free-137': 'defective: wrong-content (contains Chinese poetry of Li Bai instead of Allen Mastery of Destiny)',
+  'book-free-138': 'defective: wrong-content (contains Timothy Dexter instead of Bucke Cosmic Consciousness)',
+  'book-free-139': 'defective: wrong-content (contains 18th-c treatise instead of Larson Poise and Power)',
+  'book-free-140': 'defective: wrong-content (contains poetry anthology instead of Larson Your Forces)',
+  'book-free-142': 'defective: wrong-content (contains Upanishads instead of Arnold Light of Asia)',
+  'book-free-143': 'defective: wrong-content (contains Hunt Manual of Photography instead of Okakura Book of Tea)',
+  'book-free-144': 'defective: wrong-content (contains OSS Simple Sabotage Manual instead of Clausewitz Principles of War)',
+  'book-free-146': 'defective: wrong-content (contains Florida abolitionist tract instead of Carnegie Gospel of Wealth)',
+  'book-free-147': 'defective: wrong-content (contains poetry anthology instead of Troward Hidden Power)',
+  'book-free-149': 'defective: wrong-content (contains natural history of otters instead of Troward Dore Lectures)',
+  'book-free-150': 'defective: wrong-content (contains Augustan Reprint pamphlet instead of Cady Lessons in Truth)',
+  'book-free-151': 'defective: wrong-content (contains The Little Review instead of Frost New Hampshire)',
+  'book-free-182': 'defective: wrong-content (contains O Pioneers! instead of Cather My Antonia)',
+  'book-free-183': 'defective: wrong-content (contains poetry book instead of Cather O Pioneers!)',
+  'book-free-201': 'defective: wrong-content (contains Robin Hood stories instead of Scott Rob Roy)',
+  'book-free-213': 'defective: wrong-content (contains Blake Songs of Innocence instead of Shakespeare Sonnets)',
+  'book-free-214': 'defective: wrong-content (contains Stephens Irish Fairy Tales instead of Joyce Dubliners)',
+  'book-free-221': 'defective: wrong-content (contains Hewlett Open Country instead of Maugham Of Human Bondage)',
+  'book-free-226': 'defective: wrong-content (contains London Iron Heel/essays instead of The Sea-Wolf)',
+  'book-free-228': 'defective: wrong-content (contains London Adventure instead of The Iron Heel)',
+  'book-paid-40':  'defective: wrong-content (contains Walpole The Secret City instead of Allen Above Life\'s Turmoil)',
+  'book-paid-41':  'defective: wrong-content (contains Cloyster novel instead of Ramacharaka Fourteen Lessons)',
+  'book-paid-42':  'defective: wrong-content (contains checkers manual instead of Trine In Tune with the Infinite)',
+  'book-paid-44':  'defective: wrong-content (contains Lady Gregory Poets and Dreamers instead of Mulford Thoughts Are Things)',
+  'book-paid-45':  'defective: wrong-content (contains Quebec tourist guide instead of Atkinson Thought Vibration)',
+  'book-paid-46':  'defective: wrong-content (contains Werner China of the Chinese instead of Hearn Kwaidan)',
+  'book-paid-47':  'defective: wrong-content (contains treatise on prayer instead of Hearn Glimpses of Unfamiliar Japan)',
+  'book-paid-49':  'defective: wrong-content (contains British travel book instead of Atkinson Memory)',
+  'book-paid-52':  'defective: wrong-content (contains Victorian novel instead of Ricardo Principles of Political Economy)',
+  'book-paid-56':  'defective: wrong-content (contains King Queen of Bedlam instead of Dumont Personal Magnetism)',
+  'book-paid-57':  'defective: wrong-content (contains Morrison Martin Hewitt instead of Carnegie Empire of Business)',
+  'book-paid-58':  'defective: wrong-content (contains 1964 brokerage novel instead of Ford My Life and Work)',
+  'book-paid-59':  'defective: wrong-content (contains Parish Buenos Ayres instead of Troward Edinburgh Lectures)',
+  'book-paid-64':  'defective: wrong-content (contains Miehle printing press miscellany instead of Smiles Character)',
+  'book-paid-65':  'defective: wrong-content (contains Ruskin Munera Pulveris instead of Barnum Art of Money Getting)',
+  'book-paid-66':  'defective: wrong-content (contains Carnegie biography instead of Taylor Scientific Management)',
+  'book-paid-68':  'defective: wrong-content (contains Melville Moby-Dick instead of Conrad Under Western Eyes)',
+  'book-paid-69':  'defective: wrong-content (contains Montaigne Essays instead of Erasmus Praise of Folly)',
+  'book-paid-76':  'defective: wrong-content (contains London The Sea-Wolf instead of Martin Eden)',
+
+  // 28 Abrupt-Ending / Truncated / Giant-Blob Defective Books
+  'book-paid-6':   'defective: abrupt-ending (ends with unclosed dash/quote)',
+  'book-free-8':   'defective: abrupt-ending (ends with OCR-corrupted TOC appendix list)',
+  'book-free-10':  'defective: abrupt-ending (ends with [Unfinished] marker)',
+  'book-free-18':  'defective: abrupt-ending (ends in appended music catalog)',
+  'book-free-19':  'defective: abrupt-ending (ends on bare heading THE AMERICAN SCHOLAR)',
+  'book-paid-27':  'defective: abrupt-ending (ends mid-equation G = gravitational field)',
+  'book-free-63':  'defective: abrupt-ending (ends in transcriber errata notes)',
+  'book-free-86':  'defective: abrupt-ending (ends in unpunctuated fables index list)',
+  'book-free-92':  'defective: abrupt-ending (ends with trailing line number 20)',
+  'book-free-95':  'defective: abrupt-ending (ends with unpunctuated footer End of the Voyage Extraordinaire)',
+  'book-free-99':  'defective: abrupt-ending (ends with sequel promo blurb)',
+  'book-free-114': 'defective: abrupt-ending (ends with unpunctuated attribution)',
+  'book-free-115': 'defective: abrupt-ending (ends with garbled OCR string)',
+  'book-free-117': 'defective: abrupt-ending (truncated mid-word on any po)',
+  'book-free-128': 'defective: abrupt-ending (ends with unpunctuated Latin colophon)',
+  'book-free-153': 'defective: abrupt-ending (ends mid-index entry)',
+  'book-free-180': 'defective: abrupt-ending (ends in transcriber credits)',
+  'book-free-191': 'defective: abrupt-ending (ends with unpunctuated date line)',
+  'book-free-194': 'defective: abrupt-ending (incomplete: ends at END OF THE FOURTH VOLUME)',
+  'book-paid-31':  'defective: giant-blob (16 unsplit chapter-paragraphs, ends in PG trademark license)',
+  'book-paid-32':  'defective: abrupt-ending (truncated mid-word)',
+  'book-paid-33':  'defective: abrupt-ending (retains Gutenberg footer line)',
+  'book-paid-37':  'defective: abrupt-ending (ends in transcriber errata note)',
+  'book-paid-50':  'defective: abrupt-ending (ends in ASCII table border)',
+  'book-paid-70':  'defective: abrupt-ending (ends on date range 1914-1921)',
+  'book-paid-74':  'defective: abrupt-ending (ends on bare heading A Note on the Text)',
+  'book-paid-78':  'defective: abrupt-ending (incomplete: ends at END OF VOLUME I)',
+  'book-paid-80':  'defective: giant-blob (14 unsplit chapter-paragraphs, truncated in PG trademark license)'
+};
+
+const QUARANTINED_BOOK_IDS = Object.freeze(Object.keys(QUARANTINED_BOOK_REASONS));
+
+function isBookQuarantined(bookOrId) {
+  if (!bookOrId) return false;
+  if (typeof bookOrId === 'object') {
+    return Boolean(bookOrId.quarantined || QUARANTINED_BOOK_REASONS[bookOrId.id]);
+  }
+  return Boolean(QUARANTINED_BOOK_REASONS[String(bookOrId)]);
+}
+
+if (typeof window !== 'undefined') {
+  window.QUARANTINED_BOOK_REASONS = QUARANTINED_BOOK_REASONS;
+  window.QUARANTINED_BOOK_IDS = QUARANTINED_BOOK_IDS;
+  window.isBookQuarantined = isBookQuarantined;
+}
+
 function buildCompleteLibraryCatalog() {
   const catalog = [];
   const rankedCategories = TOP_30_CATEGORIES_CATALOG.filter(c => c.rank.startsWith('#'));
@@ -1096,6 +1202,12 @@ function buildCompleteLibraryCatalog() {
       chapters: bundledChaps,
       _fullLoaded: Boolean(fullBundle[item.id] && !fullBundle[item.id].isPreview)
     });
+  });
+
+  catalog.forEach((book) => {
+    const qReason = QUARANTINED_BOOK_REASONS[book.id] || null;
+    book.quarantined = Boolean(qReason);
+    book.quarantineReason = qReason;
   });
 
   return catalog;
@@ -2041,7 +2153,7 @@ function renderGoogleAuthUI() {
 
 function openPurchaseModal(book) {
   const modal = document.getElementById('purchase-book-modal');
-  if (!modal || !book) return;
+  if (!modal || !book || isBookQuarantined(book)) return false;
   pendingPurchaseBookId = book.id;
 
   const coverEl = document.getElementById('purchase-book-cover');
@@ -2094,7 +2206,10 @@ function closePurchaseModal() {
 
 function handleBookCardClick(bookId) {
   const book = libraryBooks.find(b => b.id === bookId);
-  if (!book) return;
+  if (!book || isBookQuarantined(book)) {
+    showGpbToast('This edition is temporarily unavailable while being restored.');
+    return false;
+  }
 
   // If it's a paid book that is not owned yet, open purchase modal
   if (book.tier === 'paid' && !isBookOwned(book.id)) {
@@ -2116,13 +2231,14 @@ function renderContinueBanner() {
   let lastId = null;
   try { lastId = localStorage.getItem(STORAGE_KEYS.lastBookId); } catch (e) {}
 
+  const activeBooks = libraryBooks.filter(b => !isBookQuarantined(b));
   let book = null;
   if (activeCategoryFilter !== 'all') {
-    book = libraryBooks.find(b => b.id === lastId && b.category === activeCategoryFilter) ||
-           libraryBooks.find(b => b.category === activeCategoryFilter);
+    book = activeBooks.find(b => b.id === lastId && b.category === activeCategoryFilter) ||
+           activeBooks.find(b => b.category === activeCategoryFilter);
   }
   if (!book) {
-    book = libraryBooks.find(b => b.id === lastId) || libraryBooks[0];
+    book = activeBooks.find(b => b.id === lastId) || activeBooks[0];
   }
   if (!book) return;
 
@@ -2264,7 +2380,8 @@ const CATEGORY_COMPANION_MAP = {
 };
 
 function getBooksForCategory(catId, sourceBooks, minRowBooks = 8) {
-  const primary = sourceBooks.filter(b => b.category === catId);
+  const cleanSource = (Array.isArray(sourceBooks) ? sourceBooks : []).filter(b => !isBookQuarantined(b));
+  const primary = cleanSource.filter(b => b.category === catId);
   if (primary.length >= minRowBooks) return primary;
 
   const seenIds = new Set(primary.map(b => b.id));
@@ -2272,7 +2389,7 @@ function getBooksForCategory(catId, sourceBooks, minRowBooks = 8) {
   const companions = CATEGORY_COMPANION_MAP[catId] || ['Classics', 'Self-Help'];
 
   for (const compCat of companions) {
-    for (const bk of sourceBooks) {
+    for (const bk of cleanSource) {
       if (bk.category === compCat && !seenIds.has(bk.id)) {
         seenIds.add(bk.id);
         result.push(bk);
@@ -2397,8 +2514,9 @@ function renderBookshelf() {
   }
 
   const q = searchQuery.trim().toLowerCase();
-  const allFreePool = libraryBooks.filter(b => b.tier !== 'paid');
-  const allPaidPool = libraryBooks.filter(b => b.tier === 'paid');
+  const activeCatalogBooks = libraryBooks.filter(b => !isBookQuarantined(b));
+  const allFreePool = activeCatalogBooks.filter(b => b.tier !== 'paid');
+  const allPaidPool = activeCatalogBooks.filter(b => b.tier === 'paid');
   const categoryScopedFreeIds = activeCategoryFilter === 'all'
     ? null
     : new Set(getBooksForCategory(activeCategoryFilter, allFreePool, 8).map(b => b.id));
@@ -2406,7 +2524,7 @@ function renderBookshelf() {
     ? null
     : new Set(getBooksForCategory(activeCategoryFilter, allPaidPool, 2).map(b => b.id));
 
-  const filtered = libraryBooks.filter(b => {
+  const filtered = activeCatalogBooks.filter(b => {
     const matchesCat =
       activeCategoryFilter === 'all' ||
       b.category === activeCategoryFilter ||
@@ -2614,8 +2732,8 @@ function bindBookCardsAndVaultDeleteButtons(rootEl = document) {
 
 function renderPersonalVaultHomeSection(container, vaultStats, q = '') {
   if (!container) return;
-  const allPaid = libraryBooks.filter(b => b.tier === 'paid');
-  const allFree = libraryBooks.filter(b => b.tier !== 'paid');
+  const allPaid = libraryBooks.filter(b => !isBookQuarantined(b) && b.tier === 'paid');
+  const allFree = libraryBooks.filter(b => !isBookQuarantined(b) && b.tier !== 'paid');
 
   const matchFn = (b) => {
     if (!q) return true;
@@ -5147,7 +5265,10 @@ function canTurnNextPage() {
 
 async function openBookInReader(bookId, targetPageNum = null) {
   const book = libraryBooks.find(b => b.id === bookId);
-  if (!book) return;
+  if (!book || isBookQuarantined(book) || isBookQuarantined(bookId)) {
+    showGpbToast('This edition is temporarily unavailable while being restored.');
+    return false;
+  }
 
   // Rollout flag (?reader=new or localStorage 'lirea_reader_engine' === 'new')
   if (typeof window.__lireaNewReaderOpenBook === 'function' && window.__lireaIsNewReaderEnabled?.()) {
@@ -6033,6 +6154,7 @@ async function checkBookInPersonalVault(bookId) {
 let pendingDownloadBook = null;
 
 function openBookDownloadModal(book) {
+  if (!book || isBookQuarantined(book)) return false;
   pendingDownloadBook = book;
   const modal = document.getElementById('book-download-modal');
   if (!modal) {
@@ -6091,7 +6213,7 @@ function closeBookDownloadModal() {
 }
 
 async function executeBookDownload(book) {
-  if (!book) return;
+  if (!book || isBookQuarantined(book)) return false;
   const progressWrap = document.getElementById('dl-progress-wrapper');
   const actionsBar = document.getElementById('dl-actions-bar');
   const progressBar = document.getElementById('dl-progress-bar');
@@ -7413,10 +7535,10 @@ function applyCategoryFilter(categoryId, userSelected = false) {
     if (libSec) libSec.style.display = 'block';
 
     // Ensure selecting a category always displays the matching books (switch from empty Home/Paid view to Free Book)
-    const matchingInPaid = libraryBooks.some(b => b.tier === 'paid' && (activeCategoryFilter === 'all' || b.category === activeCategoryFilter));
+    const matchingInPaid = libraryBooks.some(b => !isBookQuarantined(b) && b.tier === 'paid' && (activeCategoryFilter === 'all' || b.category === activeCategoryFilter));
     const matchingInRecent = recentBookIds.some(id => {
       const bk = libraryBooks.find(b => b.id === id);
-      return bk && (activeCategoryFilter === 'all' || bk.category === activeCategoryFilter);
+      return bk && !isBookQuarantined(bk) && (activeCategoryFilter === 'all' || bk.category === activeCategoryFilter);
     });
     if (
       activeNavMode === 'home' ||
@@ -10483,9 +10605,11 @@ window.addEventListener('DOMContentLoaded', () => {
     if (targetBookParam) {
       const cleanParam = targetBookParam.toLowerCase().trim();
       const matchedBook = libraryBooks.find(b => 
-        b.id === cleanParam || 
-        b.id === `book-${cleanParam}` || 
-        (b.title && b.title.toLowerCase().includes(cleanParam))
+        !isBookQuarantined(b) && (
+          b.id === cleanParam || 
+          b.id === `book-${cleanParam}` || 
+          (b.title && b.title.toLowerCase().includes(cleanParam))
+        )
       );
       if (matchedBook) {
         const pageParam = parseInt(urlParams.get('page'), 10);

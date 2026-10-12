@@ -117,7 +117,9 @@ export class GlobalLibrarySearchEngine {
    * Synchronously or cooperatively indexes a single book (or array of books) into the inverted index.
    */
   async indexBooks(books = []) {
-    const bookList = (Array.isArray(books) ? books : [books]).filter(b => b && b.id);
+    const bookList = (Array.isArray(books) ? books : [books]).filter(
+      b => b && b.id && !b.quarantined && !(typeof window !== 'undefined' && window.isBookQuarantined?.(b.id))
+    );
     if (bookList.length === 0) return 0;
 
     // 1. Dispatch to background Web Worker if available
@@ -257,6 +259,7 @@ export class GlobalLibrarySearchEngine {
     const hitScores = new Map();
     tokenPostingLists.forEach((list) => {
       for (const item of list) {
+        if (!item || (typeof window !== 'undefined' && window.isBookQuarantined?.(item.bookId))) continue;
         const key = `${item.bookId}::${item.chapterIndex}`;
         const existing = hitScores.get(key);
         if (!existing) {

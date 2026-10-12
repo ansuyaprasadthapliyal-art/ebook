@@ -140,6 +140,18 @@ export class ModularReaderEngine {
     const readerModal = document.getElementById('reader-modal');
     if (!readerModal) return false;
 
+    const allBooks = window.libraryBooks || [];
+    let book = allBooks.find(b => b.id === bookId);
+    if (!book && bridge) book = bridge.getCurrentBook();
+
+    if (!book || book.quarantined || (typeof window !== 'undefined' && window.isBookQuarantined?.(book.id || bookId))) {
+      console.warn('[ModularReader] Book not found or quarantined:', bookId);
+      if (bridge && typeof bridge.showGpbToast === 'function') {
+        bridge.showGpbToast('This edition is temporarily unavailable while being restored.');
+      }
+      return false;
+    }
+
     readerModal.classList.add('new-reader-engine');
     readerModal.classList.add('open');
     readerModal.setAttribute('data-engine', 'new');
@@ -147,15 +159,6 @@ export class ModularReaderEngine {
     this.isActive = true;
     this.hudVisible = true;
     readerModal.classList.remove('hud-hidden');
-
-    const allBooks = window.libraryBooks || [];
-    let book = allBooks.find(b => b.id === bookId);
-    if (!book && bridge) book = bridge.getCurrentBook();
-
-    if (!book) {
-      console.warn('[ModularReader] Book not found:', bookId);
-      return false;
-    }
 
     this.currentBook = book;
     if (bridge) bridge.setCurrentBook(book);
