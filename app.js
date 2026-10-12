@@ -1313,15 +1313,14 @@ function isGmailAddress(email) {
 function sanitizeAccountsDbOnLoad() {
   let modified = false;
 
-  // Sanitize accountsDb - purge accounts without Gmail, Name, or Phone
+  // Sanitize accountsDb - preserve valid email accounts (including Google OAuth accounts without phone)
   if (accountsDb && typeof accountsDb === 'object') {
     Object.keys(accountsDb).forEach(emailKey => {
       const acc = accountsDb[emailKey];
-      const validGmail = isGmailAddress(emailKey) && acc && isGmailAddress(acc.email);
-      const hasPhone = Boolean(acc && acc.phone && String(acc.phone).trim().length >= 5);
-      const hasName = Boolean(acc && acc.name && String(acc.name).trim().length >= 2);
+      const hasValidEmail = Boolean(emailKey && emailKey.includes('@') && acc && acc.email && acc.email.includes('@'));
+      const hasName = Boolean(acc && acc.name && String(acc.name).trim().length >= 1);
 
-      if (!validGmail || !hasPhone || !hasName) {
+      if (!hasValidEmail || !hasName) {
         delete accountsDb[emailKey];
         modified = true;
       }
@@ -1333,8 +1332,7 @@ function sanitizeAccountsDbOnLoad() {
     const prevLen = savedGoogleAccounts.length;
     savedGoogleAccounts = savedGoogleAccounts.filter(acc => {
       const cleanEmail = normalizeEmail(acc && acc.email);
-      const dbRec = accountsDb[cleanEmail];
-      return isGmailAddress(cleanEmail) && dbRec && dbRec.phone;
+      return Boolean(cleanEmail && cleanEmail.includes('@'));
     });
     if (savedGoogleAccounts.length !== prevLen) {
       modified = true;
@@ -1342,22 +1340,23 @@ function sanitizeAccountsDbOnLoad() {
     }
   }
 
-  // Sanitize currentUser - only valid Gmail with phone and name allowed
+  // Sanitize currentUser - preserve Google OAuth users (who have name & email from Google metadata, no phone required)
   if (currentUser) {
     const cleanEmail = normalizeEmail(currentUser.email);
     const dbRec = accountsDb[cleanEmail];
-    const validGmail = isGmailAddress(cleanEmail);
-    const hasPhone = Boolean((currentUser.phone && String(currentUser.phone).trim().length >= 5) || (dbRec && dbRec.phone));
-    const hasName = Boolean(currentUser.name && String(currentUser.name).trim().length >= 2);
+    const isPlaceholderLocal = cleanEmail === 'reader@lirea.local';
+    const hasValidEmail = Boolean(cleanEmail && cleanEmail.includes('@') && !isPlaceholderLocal);
+    const hasName = Boolean(currentUser.name && String(currentUser.name).trim().length >= 1);
 
-    if (!validGmail || !hasPhone || !hasName || !dbRec) {
+    if (!hasValidEmail || !hasName) {
       currentUser = null;
       try { localStorage.removeItem(STORAGE_KEYS.currentUser); } catch (e) {}
       modified = true;
-    } else {
-      currentUser.phone = dbRec.phone;
-      currentUser.countryCode = dbRec.countryCode || '';
-      currentUser.phoneNumber = dbRec.phoneNumber || '';
+    } else if (dbRec) {
+      currentUser.phone = currentUser.phone || dbRec.phone || '';
+      currentUser.countryCode = currentUser.countryCode || dbRec.countryCode || '';
+      currentUser.phoneNumber = currentUser.phoneNumber || dbRec.phoneNumber || '';
+      currentUser.picture = currentUser.picture || dbRec.picture || '';
       saveJSON(STORAGE_KEYS.currentUser, currentUser);
     }
   }
@@ -1506,10 +1505,10 @@ function rebuildSavedAccountsListFromDb() {
   ]);
   const updatedList = [];
   allEmails.forEach(email => {
-    if (!email || !isGmailAddress(email)) return;
+    if (!email || !email.includes('@')) return;
     const dbRec = accountsDb[email];
-    if (!dbRec || !dbRec.phone) return;
     const localRec = savedGoogleAccounts.find(a => normalizeEmail(a.email) === email);
+    if (!dbRec && !localRec) return;
     const name = (dbRec && dbRec.name) || (localRec && localRec.name) || 'Reader';
     const ownedCount = dbRec && Array.isArray(dbRec.purchasedBookIds)
       ? dbRec.purchasedBookIds.length
@@ -1517,8 +1516,8 @@ function rebuildSavedAccountsListFromDb() {
     updatedList.push({
       name,
       email,
-      phone: dbRec.phone,
-      picture: dbRec.picture || '',
+      phone: (dbRec && dbRec.phone) || (localRec && localRec.phone) || '',
+      picture: (dbRec && dbRec.picture) || (localRec && localRec.picture) || '',
       ownedCount,
       deviceId
     });
@@ -1866,6 +1865,11 @@ function initGoogleIdentityServices(triggerOneTap = false) {
 }
 
 function triggerGoogleAccountChooserPopup() {
+  if (typeof window !== 'undefined' && window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.signInWithGoogle === 'function') {
+    window.__lireaGoogleAuth.signInWithGoogle();
+    return;
+  }
+
   const directInp = document.getElementById('direct-gmail-input');
 
   // Handle local network IP addresses where Google OAuth blocks raw IPs with Error 400
@@ -2170,11 +2174,11 @@ function openPurchaseModal(book) {
   if (authorEl) authorEl.textContent = book.author;
   if (priceEl) priceEl.textContent = book.price || '$12.99';
 
-  if (currentUser && currentUser.email && currentUser.phone) {
+  if (currentUser && currentUser.email) {
     if (idBox) {
       idBox.innerHTML = `
-        <strong>Gmail Account Verified:</strong> ${escapeHTML(currentUser.name)} (${escapeHTML(currentUser.email)})<br>
-        <span>Mobile: <strong>${escapeHTML(currentUser.phone)}</strong> &bull; Device: <strong>${escapeHTML(deviceId)}</strong></span>
+        <strong>Google Account Verified:</strong> ${escapeHTML(currentUser.name || currentUser.email.split('@')[0])} (${escapeHTML(currentUser.email)})<br>
+        <span>${currentUser.phone ? `Mobile: <strong>${escapeHTML(currentUser.phone)}</strong> &bull; ` : ''}Device: <strong>${escapeHTML(deviceId)}</strong></span>
       `;
     }
     if (confirmBtn) {
@@ -10720,6 +10724,26 @@ Object.defineProperty(window, 'readingProgress', {
 
 window.__lireaSyncHostUser = (userObj) => {
   currentUser = userObj || null;
+  saveJSON(STORAGE_KEYS.currentUser, currentUser);
+  if (userObj && userObj.email) {
+    const cleanEmail = normalizeEmail(userObj.email);
+    const existingAcc = accountsDb[cleanEmail] || {};
+    accountsDb[cleanEmail] = {
+      ...existingAcc,
+      id: userObj.id || existingAcc.id,
+      name: userObj.name || existingAcc.name || cleanEmail.split('@')[0] || 'Reader',
+      email: cleanEmail,
+      picture: userObj.picture || existingAcc.picture || '',
+      phone: existingAcc.phone || '',
+      countryCode: existingAcc.countryCode || '',
+      phoneNumber: existingAcc.phoneNumber || '',
+      provider: 'google',
+      registeredAt: existingAcc.registeredAt || new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    saveJSON(STORAGE_KEYS.accountsDb, accountsDb);
+    closeGoogleAuthGate();
+  }
   renderBookshelf();
   renderContinueBanner();
   renderBookmarksView();

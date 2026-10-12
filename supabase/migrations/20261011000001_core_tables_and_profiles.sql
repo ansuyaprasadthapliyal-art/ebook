@@ -39,12 +39,15 @@ begin
   values (
     new.id,
     coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name', split_part(new.email, '@', 1)),
-    new.raw_user_meta_data->>'avatar_url'
+    coalesce(new.raw_user_meta_data->>'avatar_url', new.raw_user_meta_data->>'picture')
   )
+  on conflict (id) do update
+    set display_name = coalesce(excluded.display_name, public.profiles.display_name),
+        avatar_url = coalesce(excluded.avatar_url, public.profiles.avatar_url)
   returning signup_number into v_signup_number;
 
   update public.profiles
-  set leaderboard_group = ((v_signup_number - 1) / 1000) + 1
+  set leaderboard_group = coalesce(leaderboard_group, ((v_signup_number - 1) / 1000) + 1)
   where id = new.id;
 
   return new;

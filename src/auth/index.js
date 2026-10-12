@@ -58,12 +58,15 @@ function pickAvatarColor(emailOrName) {
   return AVATAR_PALETTE[Math.abs(hash) % AVATAR_PALETTE.length];
 }
 
+export const OAUTH_RETURN_STATE_KEY = 'lirea_oauth_return_state_v1';
+
 export class LireaGoogleAuthManager {
   constructor() {
     this.rememberedAccounts = this._loadRememberedAccounts();
     this.currentUser = this._loadActiveAccount();
     this.listExpanded = true;
     this.lastOAuthPromptOptions = null;
+    this.isSigningInWithGoogle = false;
   }
 
   _loadRememberedAccounts() {
@@ -282,16 +285,364 @@ export class LireaGoogleAuthManager {
   }
 
   /**
+   * Builds the runtime `redirectTo` URL on THIS website from `window.location.origin` and `pathname`.
+   * Never hard-codes localhost or a domain, and never uses `/auth/v1/callback`.
+   */
+  getOAuthRedirectUrl() {
+    if (typeof window === 'undefined' || !window.location) return '/';
+    const pathname = window.location.pathname || '/';
+    return `${window.location.origin}${pathname}`;
+  }
+
+  /**
+   * Persists the user's current view / open book before leaving for Google OAuth so returning restores their exact context.
+   */
+  saveReturnStateBeforeOAuth() {
+    if (typeof window === 'undefined') return;
+    try {
+      const activeNavBtn = document.querySelector('.nav-item.active[data-nav-mode]');
+      const navMode = activeNavBtn ? activeNavBtn.getAttribute('data-nav-mode') : null;
+      const readerModal = document.getElementById('reader-modal');
+      const isReaderOpen = Boolean(readerModal && readerModal.classList.contains('open'));
+      const openBookId = isReaderOpen && window.currentBook?.id ? window.currentBook.id : null;
+      const openPageNum = isReaderOpen ? (window.currentPageNumber || 1) : null;
+      sessionStorage.setItem(OAUTH_RETURN_STATE_KEY, JSON.stringify({
+        navMode,
+        openBookId,
+        openPageNum,
+        search: window.location.search || '',
+        savedAt: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  /**
+   * Restores the page/section/book the user came from upon returning from Google OAuth redirect.
+   */
+  restoreReturnStateAfterOAuth() {
+    if (typeof window === 'undefined') return;
+    try {
+      const raw = sessionStorage.getItem(OAUTH_RETURN_STATE_KEY);
+      if (!raw) return;
+      sessionStorage.removeItem(OAUTH_RETURN_STATE_KEY);
+      const state = JSON.parse(raw);
+      if (!state || typeof state !== 'object') return;
+
+      // Dismiss intro overlay and auth modals when returning from OAuth redirect
+      if (typeof window.finishIntro === 'function') {
+        window.finishIntro(true);
+      }
+      if (typeof window.dismissGoogleAuthGate === 'function') {
+        window.dismissGoogleAuthGate();
+      }
+      const dropdown = document.getElementById('account-dropdown-panel');
+      if (dropdown) dropdown.setAttribute('hidden', '');
+
+      if (state.navMode) {
+        const navBtn = document.querySelector(`.nav-item[data-nav-mode="${state.navMode}"]`);
+        if (navBtn) navBtn.click();
+      }
+      if (state.openBookId && typeof window.openBookInReader === 'function') {
+        setTimeout(() => {
+          window.openBookInReader(state.openBookId, state.openPageNum || 1);
+        }, 120);
+      }
+    } catch (e) {}
+  }
+
+  /**
+   * Shows or clears loading state on all "Continue with Google" buttons and prevents repeated clicks.
+   */
+  setGoogleSignInLoading(isLoading) {
+    this.isSigningInWithGoogle = Boolean(isLoading);
+    if (typeof document === 'undefined') return;
+
+    const btnIds = ['google-continue-oauth-btn', 'google-oauth-popup-btn', 'lirea-g-modal-submit'];
+    btnIds.forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.disabled = this.isSigningInWithGoogle;
+      if (this.isSigningInWithGoogle) {
+        btn.setAttribute('aria-busy', 'true');
+        btn.style.opacity = '0.72';
+        btn.style.pointerEvents = 'none';
+      } else {
+        btn.removeAttribute('aria-busy');
+        btn.style.opacity = '';
+        btn.style.pointerEvents = '';
+      }
+    });
+
+    const switcherLabel = document.querySelector('#google-continue-oauth-btn .google-continue-btn-label');
+    if (switcherLabel) {
+      switcherLabel.textContent = this.isSigningInWithGoogle ? 'Connecting to Google...' : 'Continue with Google';
+    }
+    const gateLabel = document.getElementById('google-submit-btn-text');
+    if (gateLabel) {
+      gateLabel.textContent = this.isSigningInWithGoogle ? 'Connecting to Google...' : 'Continue with Google';
+    }
+  }
+
+  /**
+   * Displays an authentication error in the existing `.google-auth-error` banners and keeps the page usable.
+   */
+  showAuthError(message, type = 'error') {
+    if (typeof document === 'undefined') return;
+    const msg = String(message || '').trim();
+    const errorIds = ['google-auth-error', 'account-switcher-auth-error'];
+    errorIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!msg) {
+        el.setAttribute('hidden', '');
+        el.textContent = '';
+        el.classList.remove('info');
+      } else {
+        el.textContent = msg;
+        el.classList.toggle('info', type === 'info');
+        el.removeAttribute('hidden');
+      }
+    });
+  }
+
+  /**
+   * Inspects the URL for OAuth error parameters (e.g. cancelled sign-in or provider error),
+   * displays the error in the existing style, and cleans the URL so the page stays usable.
+   */
+  checkUrlForOAuthErrors() {
+    if (typeof window === 'undefined' || !window.location) return false;
+    try {
+      const searchParams = new URLSearchParams(window.location.search || '');
+      const hashRaw = (window.location.hash || '').replace(/^#/, '');
+      const hashParams = new URLSearchParams(hashRaw);
+
+      const errCode = searchParams.get('error') || hashParams.get('error');
+      const errDesc = searchParams.get('error_description') || hashParams.get('error_description');
+      if (!errCode && !errDesc) return false;
+
+      this.setGoogleSignInLoading(false);
+      const friendlyMessage = errCode === 'access_denied'
+        ? 'Google sign-in was cancelled. You can continue browsing or try again anytime.'
+        : decodeURIComponent(String(errDesc || errCode).replace(/\+/g, ' '));
+
+      this.showAuthError(friendlyMessage);
+
+      // Clean OAuth error parameters from URL without reloading
+      const cleanUrl = new URL(window.location.href);
+      ['error', 'error_code', 'error_description'].forEach(k => cleanUrl.searchParams.delete(k));
+      if (cleanUrl.hash && (cleanUrl.hash.includes('error=') || cleanUrl.hash.includes('error_description='))) {
+        cleanUrl.hash = '';
+      }
+      if (window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState({}, document.title, cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /**
+   * Ensures the signed-in Supabase user has a profile row in `public.profiles` using Google metadata
+   * (`full_name`/`name` and `avatar_url`/`picture`). Safe to run more than once (idempotent upsert).
+   */
+  async ensureSupabaseProfileRow(user) {
+    if (!supabase || !user || !user.id) return;
+    try {
+      const meta = user.user_metadata || {};
+      const displayName = String(
+        meta.full_name || meta.name || (user.email ? user.email.split('@')[0] : 'Reader')
+      ).trim();
+      const avatarUrl = String(meta.avatar_url || meta.picture || '').trim() || null;
+
+      await supabase
+        .from('profiles')
+        .upsert(
+          {
+            id: user.id,
+            display_name: displayName,
+            avatar_url: avatarUrl
+          },
+          { onConflict: 'id' }
+        );
+    } catch (e) {
+      // Profile trigger on auth.users already creates the row; ignore client upsert errors when offline
+    }
+  }
+
+  /**
+   * Handles a Supabase authenticated user session (from OAuth redirect or active session),
+   * reusing the same Supabase user ID and syncing their profile.
+   */
+  async handleSupabaseUserSession(user) {
+    if (!user || !user.email) return null;
+    this.setGoogleSignInLoading(false);
+    this.showAuthError('');
+
+    const meta = user.user_metadata || {};
+    const account = await this.registerAndActivateAccount({
+      id: user.id,
+      email: user.email,
+      name: meta.full_name || meta.name || user.email.split('@')[0],
+      picture: meta.avatar_url || meta.picture || ''
+    });
+
+    await this.ensureSupabaseProfileRow(user);
+    this.restoreReturnStateAfterOAuth();
+
+    // Clean OAuth callback tokens/code from URL address bar after session is captured
+    if (typeof window !== 'undefined' && window.location && window.history?.replaceState) {
+      const hashStr = window.location.hash || '';
+      const searchStr = window.location.search || '';
+      if (hashStr.includes('access_token=') || searchStr.includes('code=')) {
+        if (typeof window.finishIntro === 'function') {
+          window.finishIntro(true);
+        }
+        const cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete('code');
+        if (cleanUrl.hash && cleanUrl.hash.includes('access_token=')) {
+          cleanUrl.hash = '';
+        }
+        window.history.replaceState({}, document.title, cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+      }
+    }
+
+    return account;
+  }
+
+  /**
+   * Starts Google OAuth sign-in with the project's existing Supabase client:
+   * `supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } })`
+   */
+  async signInWithGoogle(extraOptions = {}) {
+    if (this.isSigningInWithGoogle) {
+      return { busy: true };
+    }
+
+    const skipRedirect = Boolean(
+      extraOptions?.skipBrowserRedirect ||
+      (typeof window !== 'undefined' && window.__lireaSkipOAuthRedirect)
+    );
+    const redirectTo = this.getOAuthRedirectUrl();
+    const options = {
+      redirectTo
+    };
+    if (skipRedirect) {
+      options.skipBrowserRedirect = true;
+    }
+    if (extraOptions?.queryParams && typeof extraOptions.queryParams === 'object') {
+      options.queryParams = extraOptions.queryParams;
+    }
+
+    const oauthPayload = {
+      provider: 'google',
+      options
+    };
+    this.lastOAuthPromptOptions = oauthPayload;
+
+    this.showAuthError('');
+    this.setGoogleSignInLoading(true);
+    this.saveReturnStateBeforeOAuth();
+
+    if (!supabase || !supabase.auth) {
+      this.setGoogleSignInLoading(false);
+      this.showAuthError('Supabase authentication client is not configured.');
+      return { error: new Error('Supabase client unavailable') };
+    }
+
+    try {
+      const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options
+      });
+
+      if (error) {
+        this.setGoogleSignInLoading(false);
+        this.showAuthError(error.message || 'Could not start Google sign-in. Please try again.');
+        return { error, options: oauthPayload };
+      }
+
+      if (skipRedirect) {
+        this.setGoogleSignInLoading(false);
+      } else if (data?.url && typeof window !== 'undefined') {
+        window.location.assign(data.url);
+      }
+
+      return { redirected: !skipRedirect, url: data?.url || null, options: oauthPayload };
+    } catch (err) {
+      this.setGoogleSignInLoading(false);
+      this.showAuthError(err?.message || 'Google sign-in failed to start. Please check your connection and try again.');
+      return { error: err, options: oauthPayload };
+    }
+  }
+
+  /**
+   * Migrates local namespaced keys when a previously local-only account upgrades to its canonical Supabase `user.id`.
+   */
+  _migrateUserNamespaceIfNeeded(oldId, newId) {
+    if (!oldId || !newId || oldId === newId || typeof window === 'undefined') return;
+    try {
+      const oldKeys = this.getUserStorageKeys(oldId);
+      const newKeys = this.getUserStorageKeys(newId);
+      ['progressMap', 'bookmarks', 'highlights', 'recentBooks', 'purchasedBooks'].forEach(field => {
+        const val = localStorage.getItem(oldKeys[field]);
+        if (val && !localStorage.getItem(newKeys[field])) {
+          localStorage.setItem(newKeys[field], val);
+        }
+      });
+      const oldPrefix = `lirea_progress_${oldId}_`;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(oldPrefix)) {
+          const bookId = k.slice(oldPrefix.length);
+          const newBookKey = newKeys.bookProgressKey(bookId);
+          if (!localStorage.getItem(newBookKey)) {
+            localStorage.setItem(newBookKey, localStorage.getItem(k));
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  /**
    * Registers or updates an authenticated Google account in `lirea_google_accounts_v1` and sets it active.
+   * Safe to run more than once; reuses the same user record for returning users and never creates duplicates.
    */
   async registerAndActivateAccount(accountInput = {}) {
     const email = normalizeGmail(accountInput.email);
     if (!email) return null;
 
-    const id = deriveDeterministicUserId(email, accountInput.id);
-    const name = String(accountInput.name || email.split('@')[0] || 'Reader').trim();
-    const picture = String(accountInput.picture || accountInput.avatar_url || '').trim();
-    const avatarColor = accountInput.avatarColor || pickAvatarColor(email);
+    const existingIdx = this.rememberedAccounts.findIndex(
+      a => normalizeGmail(a.email) === email || (accountInput.id && a.id === accountInput.id)
+    );
+    const existingRecord = existingIdx !== -1 ? this.rememberedAccounts[existingIdx] : null;
+
+    const id = accountInput.id
+      ? String(accountInput.id).trim()
+      : (existingRecord?.id || deriveDeterministicUserId(email, null));
+
+    if (existingRecord && existingRecord.id && existingRecord.id !== id) {
+      this._migrateUserNamespaceIfNeeded(existingRecord.id, id);
+    }
+
+    const meta = accountInput.user_metadata || {};
+    const name = String(
+      accountInput.name ||
+      meta.full_name ||
+      meta.name ||
+      existingRecord?.name ||
+      email.split('@')[0] ||
+      'Reader'
+    ).trim();
+    const picture = String(
+      accountInput.picture ||
+      accountInput.avatar_url ||
+      meta.avatar_url ||
+      meta.picture ||
+      existingRecord?.picture ||
+      ''
+    ).trim();
+    const avatarColor = accountInput.avatarColor || existingRecord?.avatarColor || pickAvatarColor(email);
 
     // Flush outgoing user state before switching
     if (!this.currentUser || this.currentUser.id !== id) {
@@ -308,8 +659,7 @@ export class LireaGoogleAuthManager {
       lastSignedInAt: new Date().toISOString()
     };
 
-    // Upsert into remembered accounts list (keeping most recently active first or preserving order)
-    const existingIdx = this.rememberedAccounts.findIndex(a => normalizeGmail(a.email) === email || a.id === id);
+    // Upsert into remembered accounts list (never creating duplicates for the same Google account)
     if (existingIdx !== -1) {
       this.rememberedAccounts[existingIdx] = {
         ...this.rememberedAccounts[existingIdx],
@@ -379,12 +729,7 @@ export class LireaGoogleAuthManager {
           token: response.credential
         });
         if (!error && data?.user) {
-          return this.registerAndActivateAccount({
-            id: data.user.id,
-            email: data.user.email,
-            name: data.user.user_metadata?.full_name || data.user.user_metadata?.name,
-            picture: data.user.user_metadata?.avatar_url
-          });
+          return this.handleSupabaseUserSession(data.user);
         }
       } catch (e) {}
     }
@@ -392,18 +737,19 @@ export class LireaGoogleAuthManager {
   }
 
   /**
-   * Launches "+ Add another account" with `prompt: 'select_account'` via Supabase OAuth / GIS,
-   * or opens the built-in account selector modal when running locally without external OAuth keys.
+   * Launches "+ Add another account" with `prompt: 'select_account'` via Supabase OAuth,
+   * or opens the built-in account selector modal when running with `skipBrowserRedirect`.
    */
   async addAnotherAccount(prefillAccount = null, extraOptions = {}) {
     const skipRedirect = Boolean(
       extraOptions?.skipBrowserRedirect ||
       (typeof window !== 'undefined' && window.__lireaSkipOAuthRedirect)
     );
+    const redirectTo = this.getOAuthRedirectUrl();
     const oauthOptions = {
       provider: 'google',
       options: {
-        redirectTo: typeof window !== 'undefined' ? window.location.origin : '/',
+        redirectTo,
         skipBrowserRedirect: skipRedirect,
         queryParams: {
           prompt: 'select_account',
@@ -418,51 +764,24 @@ export class LireaGoogleAuthManager {
       return this.registerAndActivateAccount(prefillAccount);
     }
 
-    // 1. Try live Supabase OAuth with `prompt: 'select_account'` if Supabase URL/Key are configured
+    // 1. Start Supabase Google OAuth with `prompt: 'select_account'`
     if (supabase) {
-      try {
-        const { data, error } = await supabase.auth.signInWithOAuth(oauthOptions);
-        if (!error && data?.url) {
-          if (!skipRedirect && typeof window !== 'undefined') {
-            window.location.assign(data.url);
-          } else {
-            this.openAddAccountModal();
-          }
-          return { redirected: !skipRedirect, url: data.url, modalOpened: skipRedirect, options: oauthOptions };
-        }
-      } catch (e) {}
-    }
-
-    // 2. Try Google Identity Services OAuth2 Token Client with `prompt: 'select_account'`
-    if (typeof window !== 'undefined' && window.google?.accounts?.oauth2?.initTokenClient && import.meta.env.VITE_GOOGLE_CLIENT_ID) {
-      try {
-        const client = window.google.accounts.oauth2.initTokenClient({
-          client_id: import.meta.env.VITE_GOOGLE_CLIENT_ID,
-          scope: 'openid email profile',
+      const res = await this.signInWithGoogle({
+        skipBrowserRedirect: skipRedirect,
+        queryParams: {
           prompt: 'select_account',
-          callback: async (tokenResp) => {
-            if (tokenResp && tokenResp.access_token) {
-              const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-                headers: { Authorization: `Bearer ${tokenResp.access_token}` }
-              });
-              if (res.ok) {
-                const profile = await res.json();
-                await this.registerAndActivateAccount({
-                  id: profile.sub ? `usr_${profile.sub}` : undefined,
-                  email: profile.email,
-                  name: profile.name,
-                  picture: profile.picture
-                });
-              }
-            }
-          }
-        });
-        client.requestAccessToken({ prompt: 'select_account' });
-        return { gisPrompted: true, options: oauthOptions };
-      } catch (e) {}
+          access_type: 'offline'
+        }
+      });
+      if (!res?.error && res?.url) {
+        if (skipRedirect) {
+          this.openAddAccountModal();
+        }
+        return { redirected: !skipRedirect, url: res.url, modalOpened: skipRedirect, options: oauthOptions };
+      }
     }
 
-    // 3. Fallback interactive Google Account Chooser modal (`prompt: 'select_account'`)
+    // 2. Fallback interactive Google Account Chooser modal (`prompt: 'select_account'`)
     this.openAddAccountModal();
     return { modalOpened: true, options: oauthOptions };
   }
@@ -653,8 +972,13 @@ export class LireaGoogleAuthManager {
     const toggleChevronBtn = document.getElementById('account-list-toggle-btn');
     const signoutAllBtn = document.getElementById('account-signout-all-btn');
     const signoutLabel = document.getElementById('account-signout-label');
+    const continueGoogleBtn = document.getElementById('google-continue-oauth-btn');
 
     const active = this.currentUser;
+
+    if (continueGoogleBtn) {
+      continueGoogleBtn.style.display = 'inline-flex';
+    }
 
     // 1. Update Topbar Profile Pill
     if (active && active.email) {
@@ -770,7 +1094,9 @@ export class LireaGoogleAuthManager {
 
     const closeBtn = document.getElementById('account-switcher-close-btn');
     const dropdown = document.getElementById('account-dropdown-panel');
+    const activeCard = document.getElementById('account-switcher-active-card');
     const toggleBtn = document.getElementById('account-list-toggle-btn');
+    const continueGoogleBtn = document.getElementById('google-continue-oauth-btn');
     const addAnotherBtn = document.getElementById('account-add-another-btn');
     const signoutAllBtn = document.getElementById('account-signout-all-btn');
 
@@ -782,12 +1108,31 @@ export class LireaGoogleAuthManager {
       });
     }
 
+    if (activeCard && !activeCard._gBound) {
+      activeCard._gBound = true;
+      activeCard.addEventListener('click', (e) => {
+        if (toggleBtn && (e.target === toggleBtn || toggleBtn.contains(e.target))) return;
+        if (!this.currentUser || !this.currentUser.email) {
+          e.stopPropagation();
+          this.signInWithGoogle();
+        }
+      });
+    }
+
     if (toggleBtn && !toggleBtn._gBound) {
       toggleBtn._gBound = true;
       toggleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         this.listExpanded = !this.listExpanded;
         this.renderSwitcherUI();
+      });
+    }
+
+    if (continueGoogleBtn && !continueGoogleBtn._gBound) {
+      continueGoogleBtn._gBound = true;
+      continueGoogleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.signInWithGoogle();
       });
     }
 
@@ -811,22 +1156,40 @@ export class LireaGoogleAuthManager {
   init() {
     if (typeof window === 'undefined') return;
 
-    // Listen to Supabase Auth state changes (e.g. returning from Google OAuth redirect)
+    // Reset button loading state if returning via browser back/forward cache
+    window.addEventListener('pageshow', () => {
+      this.setGoogleSignInLoading(false);
+    });
+
+    // Listen to Supabase Auth state changes (including returning from Google OAuth redirect)
     if (supabase && supabase.auth) {
       supabase.auth.onAuthStateChange((event, session) => {
-        if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session?.user) {
-          this.registerAndActivateAccount({
-            id: session.user.id,
-            email: session.user.email,
-            name: session.user.user_metadata?.full_name || session.user.user_metadata?.name,
-            picture: session.user.user_metadata?.avatar_url
-          });
+        if (
+          (event === 'INITIAL_SESSION' || event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') &&
+          session?.user
+        ) {
+          this.handleSupabaseUserSession(session.user);
         }
+      });
+
+      // Also check existing / URL-detected session on initial page load
+      supabase.auth.getSession().then(({ data, error }) => {
+        if (error) {
+          this.setGoogleSignInLoading(false);
+          this.showAuthError(error.message || 'Authentication session could not be verified.');
+          return;
+        }
+        if (data?.session?.user) {
+          this.handleSupabaseUserSession(data.session.user);
+        }
+      }).catch(() => {
+        this.setGoogleSignInLoading(false);
       });
     }
 
     const onReady = () => {
       this.bindDOMEvents();
+      this.checkUrlForOAuthErrors();
       if (this.currentUser && this.currentUser.id) {
         this.loadUserNamespaceIntoMemoryState(this.currentUser.id);
       }

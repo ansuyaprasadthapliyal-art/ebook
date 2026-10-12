@@ -35,6 +35,9 @@ jobs:
         run: npm ci
 
       - name: Build Vite application
+        env:
+          VITE_SUPABASE_URL: https://sftskqdgtwllhjtikmeo.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_X5iWmXcz4yd7LIz6OKAciQ_fz8PfSyo
         run: npm run build
 
       - name: Upload GitHub Pages artifact
