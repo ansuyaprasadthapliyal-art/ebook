@@ -517,6 +517,25 @@ export class ModularReaderEngine {
       if (rightBody) rightBody.innerHTML = formatPageHtml(rightPage);
       if (leftBody) leftBody.innerHTML = formatPageHtml(leftPage);
 
+      const clampBodyOverflow = (bodyEl) => {
+        if (!bodyEl) return;
+        bodyEl.style.fontSize = '';
+        bodyEl.style.lineHeight = '';
+        const paragraphs = bodyEl.querySelectorAll('p');
+        paragraphs.forEach(p => { p.style.marginBottom = ''; });
+        if (bodyEl.clientHeight > 40 && bodyEl.scrollHeight > bodyEl.clientHeight) {
+          paragraphs.forEach(p => { p.style.marginBottom = '0.25em'; });
+          if (bodyEl.scrollHeight > bodyEl.clientHeight) {
+            const ratio = Math.max(0.75, (bodyEl.clientHeight / bodyEl.scrollHeight) * 0.96);
+            const computedFs = parseFloat(window.getComputedStyle(bodyEl).fontSize) || 18;
+            bodyEl.style.fontSize = `${(computedFs * ratio).toFixed(2)}px`;
+            bodyEl.style.lineHeight = '1.35';
+          }
+        }
+      };
+      clampBodyOverflow(rightBody);
+      clampBodyOverflow(leftBody);
+
       if (bridge && typeof bridge.bindHighlightMarks === 'function') {
         if (rightBody) bridge.bindHighlightMarks(rightBody);
         if (leftBody) bridge.bindHighlightMarks(leftBody);

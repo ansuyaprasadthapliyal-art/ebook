@@ -3122,13 +3122,13 @@ function measureCharsPerLineForFont(bodyWidthPx, fontSizePx, fontKey) {
         const sampleWidth = ctx.measureText(sample).width;
         if (sampleWidth > 10) {
           const avgCharPx = sampleWidth / sample.length;
-          // Account for justified word-wrapping & hyphenation (~94% packing efficiency per line)
-          return Math.max(24, Math.floor((bodyWidthPx / avgCharPx) * 0.94));
+          // Conservative line-packing factor so wrapped justified text never overflows clientHeight
+          return Math.max(20, Math.floor((bodyWidthPx / avgCharPx) * 0.86));
         }
       }
     }
   } catch (e) {}
-  return Math.max(24, Math.floor(bodyWidthPx / (fontSizePx * 0.485)));
+  return Math.max(20, Math.floor(bodyWidthPx / (fontSizePx * 0.55)));
 }
 
 function estimateWrappedLines(plainText, charsPerLine, indentExtra = 0) {
@@ -3174,8 +3174,8 @@ function getUniformPageTypography() {
   const baseFontSize = Math.max(12, Math.min(32, rawLayoutSize));
   const baseLineHeight = Math.max(1.25, Math.min(2.35, Number(readerSettings.line) || DEFAULT_LINE_SPACING));
 
-  let stageW = vw;
-  let stageH = vh;
+  let stageW = Math.round(vw * 0.94) - 24;
+  let stageH = Math.round(vh * 0.92) - 24;
   if (viewMode === 'original') {
     if (layoutMode === 'single') {
       stageW = isPhoneViewport ? Math.min(vw * 0.96, vh * 0.72) : Math.min(vw * 0.92, vh * 0.68);
@@ -3186,7 +3186,7 @@ function getUniformPageTypography() {
     }
   }
 
-  const sheetW = layoutMode === 'double' ? (stageW - 1) / 2 : stageW;
+  const sheetW = layoutMode === 'double' ? Math.floor((stageW - 36) / 2) : Math.max(200, stageW - 16);
   const sheetH = stageH;
 
   const heightScale = viewMode === 'original' ? Math.min(1, sheetH / Math.max(1, vh)) : 1;
@@ -3200,29 +3200,33 @@ function getUniformPageTypography() {
   let padTop = Math.max(20, Math.min(30, Math.round(sheetH * 0.036)));
   let padBottom = Math.max(14, Math.min(20, Math.round(sheetH * 0.025)));
   let padX = Math.max(26, Math.min(46, Math.round(sheetW * 0.064)));
-  let footerH = 22;
+  let headerH = 28;
+  let footerH = 28;
 
   if (viewMode === 'original') {
     padTop = isPhoneViewport ? 16 : 22;
     padBottom = isPhoneViewport ? 12 : 16;
     padX = isPhoneViewport ? 16 : 32;
+    headerH = 0;
     footerH = 0;
   } else if (layoutMode === 'single') {
     if (isPhoneViewport) {
       padTop = 18;
       padBottom = 12;
       padX = Math.max(16, Math.round(vw * 0.048));
-      footerH = 20;
+      headerH = 24;
+      footerH = 24;
     } else {
       padTop = 26;
       padBottom = 18;
       padX = Math.max(28, Math.min(72, Math.round(vw * 0.072)));
-      footerH = 22;
+      headerH = 28;
+      footerH = 28;
     }
   }
 
-  const bodyWidthPx = Math.max(160, sheetW - padX * 2);
-  const bodyHeightPx = Math.max(160, sheetH - padTop - padBottom - footerH);
+  const bodyWidthPx = Math.max(140, sheetW - padX * 2);
+  const bodyHeightPx = Math.max(140, sheetH - padTop - padBottom - headerH - footerH);
   const charsPerLine = measureCharsPerLineForFont(bodyWidthPx, fontSizePx, readerSettings.font || 'serif');
 
   return {
@@ -3235,6 +3239,7 @@ function getUniformPageTypography() {
     padTop,
     padBottom,
     padX,
+    headerH,
     footerH,
     bodyWidthPx,
     bodyHeightPx,
@@ -3242,7 +3247,7 @@ function getUniformPageTypography() {
     lineHeight,
     paraGapEm,
     charsPerLine,
-    signature: `v15:${viewMode}:${layoutMode}:${fontSizePx}:${lineHeight}:${readerSettings.font || 'serif'}:${Math.round(bodyWidthPx)}x${Math.round(bodyHeightPx)}:${charsPerLine}`
+    signature: `v16:${viewMode}:${layoutMode}:${fontSizePx}:${lineHeight}:${readerSettings.font || 'serif'}:${Math.round(bodyWidthPx)}x${Math.round(bodyHeightPx)}:${charsPerLine}`
   };
 }
 
@@ -3289,29 +3294,35 @@ function splitParagraphToFitLines(rawText, targetLines, charsPerLine, indentExtr
   // 3. Fallback to last word space before searchLimit so the page fills completely to the bottom line
   if (splitAt === -1 || splitAt < Math.floor(searchLimit * 0.68)) {
     const wordSpace = clean.lastIndexOf(' ', searchLimit);
-    if (wordSpace > 16) {
+    if (wordSpace > 1) {
       splitAt = wordSpace;
     }
   }
 
-  if (splitAt <= 12 || splitAt >= clean.length - 6) {
-    return [clean, null];
+  // 4. Hard fallback if there is no earlier space or splitAt was not found when fullLines > targetLines
+  if (splitAt <= 0 || splitAt >= clean.length - 1) {
+    const nextSpace = clean.indexOf(' ', Math.max(1, Math.min(searchLimit, Math.floor(clean.length * 0.5))));
+    if (nextSpace > 0 && nextSpace < clean.length - 1) {
+      splitAt = nextSpace;
+    } else if (clean.length > searchLimit) {
+      splitAt = Math.max(1, searchLimit);
+    } else {
+      return [clean, null];
+    }
   }
 
   let firstPart = clean.slice(0, splitAt).trim();
   let secondPart = clean.slice(splitAt).trim();
+  if (!firstPart || !secondPart) {
+    return [clean, null];
+  }
 
-  // Balance unclosed <em> or _ across split
+  // Balance unclosed <em> across split
   const openEmFirst = (firstPart.match(/<em>/gi) || []).length;
   const closeEmFirst = (firstPart.match(/<\/em>/gi) || []).length;
   if (openEmFirst > closeEmFirst) {
     firstPart += '</em>';
     secondPart = '<em>' + secondPart;
-  }
-  const underscoreCount = (firstPart.match(/_/g) || []).length;
-  if (underscoreCount % 2 === 1) {
-    firstPart += '_';
-    secondPart = '_' + secondPart;
   }
 
   return [firstPart, secondPart];
@@ -3527,7 +3538,7 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
   const lineHeightPx = typo.fontSizePx * typo.lineHeight;
   const charsPerLine = typo.charsPerLine;
   const paraGapLines = (typo.paraGapEm * typo.fontSizePx) / lineHeightPx;
-  const maxLinesRegularPage = Math.max(5, Number((typo.bodyHeightPx / lineHeightPx - 0.35).toFixed(2)));
+  const maxLinesRegularPage = Math.max(4, Number((typo.bodyHeightPx / lineHeightPx - 1.2).toFixed(2)));
 
   // Build a continuous stream of chapter headings and paragraphs so pages fill top-to-bottom
   // without leaving half-empty pages when a chapter ends mid-page.
@@ -3660,7 +3671,7 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
         validParas.push({ isFigure: true, src: p.src, caption: p.caption || '', origIdx });
         return;
       }
-      let clean = String(p || '').trim();
+      const clean = String(p || '').trim();
       if (clean.startsWith('[[LIREA_FIGURE::') && clean.endsWith(']]')) {
         const inner = clean.slice(16, -2);
         const sepIdx = inner.indexOf('::');
@@ -3671,41 +3682,10 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
           return;
         }
       }
-      // Runtime guard: strip any external publisher links, donation prompts, or OCR noise
-      if (
-        /think-and-grow-rich-ebook\.com|Free Digital Download PDF eBook Edition|Re-published by:|make a donation|Online Distributed Proofreading|pgdp\.net|gutenberg\.org|standardebooks\.org|CleaningOutTheCloset|Diamond's Mine Online Library|PACIFIC\s+scMooL|kand a N/i.test(clean)
-      ) {
-        return;
-      }
-      clean = clean
-        .replace(/https?:\/\/\S+/gi, '')
-        .replace(/\bwww\.\S+/gi, '')
-        .replace(/\uFFFD/g, '\u2014')
-        .replace(/\b(self|non|well|half|all|cross|ever|co)-\s+([a-z]{2,}\b)/gi, '$1-$2')
-        .replace(/(\b[a-zA-Z]{2,})-\s+([a-zA-Z]{2,}\b)/g, '$1$2')
-        .replace(/\bcireumstances\b/gi, 'circumstances')
-        .replace(/\bcireumstance\b/gi, 'circumstance')
-        .replace(/\s*\|\s*/g, ' ')
-        .replace(/\s{2,}/g, ' ')
-        .trim();
       if (clean) {
         validParas.push({ text: clean, origIdx });
       }
     });
-    // Repair paragraphs split mid-sentence by scan/page breaks: if a long paragraph does not end a
-    // sentence and the next one starts in lowercase, they are one paragraph.
-    for (let mi = validParas.length - 1; mi > 0; mi--) {
-      const prev = validParas[mi - 1];
-      const cur = validParas[mi];
-      if (prev.isFigure || cur.isFigure) continue;
-      const prevText = String(prev.text || '');
-      const curText = String(cur.text || '');
-      const endsSentence = /[.!?\u2026:]["'\u201D\u2019)\]]*$/.test(prevText);
-      if (!endsSentence && prevText.length > 120 && /^["'\u201C\u2018(]?[a-z]/.test(curText)) {
-        prev.text = `${prevText} ${curText}`.replace(/\s{2,}/g, ' ');
-        validParas.splice(mi, 1);
-      }
-    }
     if (validParas.length === 0) {
       validParas.push({ text: `${chap.title || `Chapter ${cIdx + 1}`}`, origIdx: 0 });
     }
@@ -3869,6 +3849,7 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
           chapterIndex: item.cIdx
         });
         searchParts.push(plainText);
+        lineSum += totalCost;
         if (chapterPageRanges[item.cIdx]) {
           chapterPageRanges[item.cIdx].endPage = pages.length + 1;
         } else {
@@ -4594,9 +4575,7 @@ function refreshVisibleSpreadHighlights() {
 }
 
 function applyTextHighlightsAndSearch(rawText, chapterIndex, pIdx) {
-  const normalized = String(rawText || '')
-    .replace(/__+/g, '—')
-    .replace(/(?<![a-zA-Z0-9])_|_(?![a-zA-Z0-9])/g, '');
+  const normalized = String(rawText || '');
   let safeHtml = escapeHTML(normalized)
     .replace(/&lt;em&gt;/gi, '<em>')
     .replace(/&lt;\/em&gt;/gi, '</em>')
@@ -5000,28 +4979,28 @@ function fitPage(pageObj, sheetEl, headerEl, bodyEl, footerEl, book) {
   sheetEl.style.setProperty('--page-pad-bottom', `${typo.padBottom}px`);
   sheetEl.style.setProperty('--page-pad-x', `${typo.padX}px`);
 
-  const frontMatterTypes = ['blank-verso', 'cover', 'title-page', 'copyright-page', 'dedication-page', 'inline-toc', 'colophon', 'scanned'];
-  if (frontMatterTypes.includes(pageObj.type)) {
-    return;
-  }
-
   if (isOriginalMode && book && book._pdfDoc && !pageObj.canvasDataUrl) {
     renderHighResPdfPageFallback(pageObj, book, bodyEl);
     return;
   }
 
   const availH = bodyEl.clientHeight;
-  if (availH <= 60) return;
+  if (availH <= 40) return;
 
-  // Gently adjust vertical padding & paragraph gap if needed, without distorting font size or line height
-  if (bodyEl.scrollHeight > availH + 1) {
-    const tighterGapEm = Math.max(0.20, typo.paraGapEm * 0.60);
+  // Gently adjust vertical padding & paragraph gap if needed, and if still overflowing, scale down slightly so scrollHeight <= clientHeight
+  if (bodyEl.scrollHeight > availH) {
+    const tighterGapEm = Math.max(0.18, typo.paraGapEm * 0.55);
     sheetEl.style.setProperty('--page-para-gap', `${tighterGapEm.toFixed(2)}em`);
     const excessPx = (bodyEl.scrollHeight - availH) + 2;
-    const trimTop = Math.min(typo.padTop - 8, Math.ceil(excessPx * 0.55));
+    const trimTop = Math.min(typo.padTop - 6, Math.ceil(excessPx * 0.55));
     const trimBottom = Math.min(typo.padBottom - 6, Math.ceil(excessPx * 0.45));
-    sheetEl.style.setProperty('--page-pad-top', `${Math.max(8, typo.padTop - trimTop)}px`);
+    sheetEl.style.setProperty('--page-pad-top', `${Math.max(6, typo.padTop - trimTop)}px`);
     sheetEl.style.setProperty('--page-pad-bottom', `${Math.max(6, typo.padBottom - trimBottom)}px`);
+    if (bodyEl.scrollHeight > bodyEl.clientHeight && bodyEl.clientHeight > 40) {
+      const ratio = Math.max(0.72, (bodyEl.clientHeight / bodyEl.scrollHeight) * 0.96);
+      sheetEl.style.setProperty('--page-font-size', `${(typo.fontSizePx * ratio).toFixed(2)}px`);
+      sheetEl.style.setProperty('--page-line-height', `${Math.max(1.25, typo.lineHeight * 0.92).toFixed(3)}`);
+    }
   }
 }
 

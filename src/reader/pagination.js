@@ -49,52 +49,47 @@ export const paginationCache = new PaginationLRUCache();
  * Calculates page typography bounds for current container.
  */
 export function getPageTypographyBounds(containerWidth, containerHeight, isTwoPage, fontSize = 18, lineHeight = 1.6) {
-  const pageWidth = isTwoPage ? (containerWidth / 2) - 32 : containerWidth - 32;
-  const pageHeight = containerHeight - 64; // Account for margins and headers
+  const safeFontSize = Math.max(12, Math.min(36, Number(fontSize) || 18));
+  const safeLineHeight = Math.max(1.2, Math.min(2.4, Number(lineHeight) || 1.6));
+  const sheetWidth = isTwoPage
+    ? Math.min(Math.floor((containerWidth - 16) / 2), 720)
+    : Math.min(containerWidth, 760);
+  const usableWidth = Math.max(140, sheetWidth - 64);
+  const usableHeight = Math.max(120, containerHeight - 120);
 
-  const charsPerLine = Math.max(28, Math.min(85, Math.floor(pageWidth / (fontSize * 0.58))));
-  const linesPerPage = Math.max(10, Math.min(55, Math.floor(pageHeight / (fontSize * lineHeight))));
+  const charsPerLine = Math.max(18, Math.min(82, Math.floor(usableWidth / (safeFontSize * 0.60))));
+  const rawLines = Math.floor(usableHeight / (safeFontSize * safeLineHeight)) - 1;
+  const linesPerPage = Math.max(4, Math.min(52, rawLines));
 
   return {
     charsPerLine,
     linesPerPage,
-    wordsPerPage: Math.round((charsPerLine * linesPerPage) / 5.2)
+    wordsPerPage: Math.max(25, Math.round((charsPerLine * linesPerPage) / 5.6))
   };
 }
 
-/**
- * Splits a paragraph across a page boundary while enforcing Bookerly `orphans: 2` and `widows: 2`.
- * - Never leaves a single-line orphan at the bottom of the current page (`linesAvailable < 2`).
- * - If splitting a paragraph leaves only 1 widow line on the next page (`overflowLines === 1`),
- *   pulls one extra line from the current page to the next page so the next page has >= 2 lines.
- *
- * @param {string} text
- * @param {number} charsPerLine
- * @param {number} linesAvailableOnPage
- * @returns {{ action: 'fit' | 'defer_to_next_page' | 'split', currentSlice: string, nextSlice: string, currentLines: number, nextLines: number, widowOrphanBalanced: boolean }}
- */
-export function balanceParagraphWidowsAndOrphans(text, charsPerLine = 60, linesAvailableOnPage = 20) {
+function groupWordsIntoVisualLines(text, charsPerLine = 60) {
   const clean = String(text || '').trim();
-  const safeCharsPerLine = Math.max(20, charsPerLine || 60);
+  const safeCharsPerLine = Math.max(16, charsPerLine || 60);
   const words = clean.split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [];
 
-  if (words.length === 0) {
-    return {
-      action: 'fit',
-      currentSlice: '',
-      nextSlice: '',
-      currentLines: 0,
-      nextLines: 0,
-      widowOrphanBalanced: false
-    };
-  }
-
-  // Group words into estimated visual lines based on character width
   const lines = [];
   let currentLineWords = [];
   let currentLineChars = 0;
 
   for (const word of words) {
+    if (word.length > safeCharsPerLine) {
+      if (currentLineWords.length > 0) {
+        lines.push(currentLineWords.join(' '));
+        currentLineWords = [];
+        currentLineChars = 0;
+      }
+      for (let i = 0; i < word.length; i += safeCharsPerLine) {
+        lines.push(word.slice(i, i + safeCharsPerLine));
+      }
+      continue;
+    }
     const addedLen = currentLineWords.length === 0 ? word.length : word.length + 1;
     if (currentLineChars + addedLen > safeCharsPerLine && currentLineWords.length > 0) {
       lines.push(currentLineWords.join(' '));
@@ -108,11 +103,41 @@ export function balanceParagraphWidowsAndOrphans(text, charsPerLine = 60, linesA
   if (currentLineWords.length > 0) {
     lines.push(currentLineWords.join(' '));
   }
+  return lines;
+}
+
+/**
+ * Splits a paragraph across a page boundary while enforcing Bookerly `orphans: 2` and `widows: 2`.
+ * - Never leaves a single-line orphan at the bottom of the current page (`linesAvailable < 2`).
+ * - If splitting a paragraph leaves only 1 widow line on the next page (`overflowLines === 1`),
+ *   pulls one extra line from the current page to the next page so the next page has >= 2 lines.
+ *
+ * @param {string} text
+ * @param {number} charsPerLine
+ * @param {number} linesAvailableOnPage
+ * @param {boolean} forceSplitWhenOversized
+ * @returns {{ action: 'fit' | 'defer_to_next_page' | 'split', currentSlice: string, nextSlice: string, currentLines: number, nextLines: number, widowOrphanBalanced: boolean }}
+ */
+export function balanceParagraphWidowsAndOrphans(text, charsPerLine = 60, linesAvailableOnPage = 20, forceSplitWhenOversized = false) {
+  const clean = String(text || '').trim();
+  const lines = groupWordsIntoVisualLines(clean, charsPerLine);
+
+  if (lines.length === 0) {
+    return {
+      action: 'fit',
+      currentSlice: '',
+      nextSlice: '',
+      currentLines: 0,
+      nextLines: 0,
+      widowOrphanBalanced: false
+    };
+  }
 
   const totalLines = lines.length;
+  const maxLines = Math.max(1, Math.floor(linesAvailableOnPage));
 
   // Fits completely on the current page
-  if (totalLines <= linesAvailableOnPage) {
+  if (totalLines <= maxLines) {
     return {
       action: 'fit',
       currentSlice: clean,
@@ -123,10 +148,30 @@ export function balanceParagraphWidowsAndOrphans(text, charsPerLine = 60, linesA
     };
   }
 
+  // If this is the first paragraph on an empty page and it exceeds maxLines, we MUST split it so the page does not overflow
+  if (forceSplitWhenOversized) {
+    let splitLineIdx = Math.max(1, Math.min(totalLines - 1, maxLines));
+    let overflowLines = totalLines - splitLineIdx;
+    let balanced = false;
+    if (overflowLines === 1 && splitLineIdx >= 3) {
+      splitLineIdx -= 1;
+      overflowLines = totalLines - splitLineIdx;
+      balanced = true;
+    }
+    return {
+      action: 'split',
+      currentSlice: lines.slice(0, splitLineIdx).join(' '),
+      nextSlice: lines.slice(splitLineIdx).join(' '),
+      currentLines: splitLineIdx,
+      nextLines: overflowLines,
+      widowOrphanBalanced: balanced
+    };
+  }
+
   // Orphan protection (`orphans: 2`): if fewer than 2 lines remain on this page,
   // or if the paragraph itself is < 4 lines (cannot satisfy both 2-line orphan + 2-line widow),
   // defer the entire paragraph to the next page.
-  if (linesAvailableOnPage < 2 || totalLines < 4) {
+  if (maxLines < 2 || totalLines < 4) {
     return {
       action: 'defer_to_next_page',
       currentSlice: '',
@@ -137,7 +182,7 @@ export function balanceParagraphWidowsAndOrphans(text, charsPerLine = 60, linesA
     };
   }
 
-  let splitLineIdx = linesAvailableOnPage;
+  let splitLineIdx = maxLines;
   let overflowLines = totalLines - splitLineIdx;
   let balanced = false;
 
@@ -188,9 +233,10 @@ export async function paginateBookCooperative(book, bounds, onProgress = null) {
   }
 
   const pages = [];
-  const wordsPerPage = bounds.wordsPerPage || 260;
-  const charsPerLine = bounds.charsPerLine || 60;
-  const linesPerPage = bounds.linesPerPage || 26;
+  const wordsPerPage = bounds.wordsPerPage || 220;
+  const charsPerLine = bounds.charsPerLine || 56;
+  const linesPerPage = bounds.linesPerPage || 22;
+  const paraGapLines = 0.65;
 
   for (let cIdx = 0; cIdx < book.chapters.length; cIdx++) {
     const chapter = book.chapters[cIdx];
@@ -206,16 +252,26 @@ export async function paginateBookCooperative(book, bounds, onProgress = null) {
       const pageParagraphs = [];
 
       while (currentParagraphIdx < chapter.paragraphs.length && accumulatedWords < wordsPerPage && accumulatedLines < linesPerPage) {
-        const rawParaText = carryOverSlice !== null ? carryOverSlice : (chapter.paragraphs[currentParagraphIdx] || '');
-        const pWordCount = rawParaText.split(/\s+/).filter(Boolean).length;
-        const estParaLines = Math.max(1, Math.ceil(rawParaText.length / charsPerLine));
-        const linesRemaining = linesPerPage - accumulatedLines;
+        const rawEntry = chapter.paragraphs[currentParagraphIdx];
+        const rawParaString = carryOverSlice !== null
+          ? carryOverSlice
+          : (typeof rawEntry === 'string' ? rawEntry : (rawEntry && rawEntry.caption ? rawEntry.caption : String(rawEntry || '')));
+        const cleanParaText = String(rawParaString || '').trim();
+        if (!cleanParaText) {
+          carryOverSlice = null;
+          currentParagraphIdx++;
+          continue;
+        }
 
-        // If we already have content on this page and adding this paragraph overflows the page:
-        if (pageParagraphs.length > 0 && (accumulatedLines + estParaLines > linesPerPage || accumulatedWords + pWordCount > wordsPerPage)) {
-          // Check if we should split with widow/orphan balancing or defer the paragraph to the next page
-          if (linesRemaining >= 3 && estParaLines >= 4) {
-            const splitRes = balanceParagraphWidowsAndOrphans(rawParaText, charsPerLine, linesRemaining);
+        const pWordCount = cleanParaText.split(/\s+/).filter(Boolean).length;
+        const wrappedLines = groupWordsIntoVisualLines(cleanParaText, charsPerLine);
+        const estParaLines = Math.max(1, wrappedLines.length);
+        const gapCost = pageParagraphs.length > 0 ? paraGapLines : 0;
+        const linesRemaining = linesPerPage - accumulatedLines - gapCost;
+
+        if (estParaLines > linesRemaining || (pageParagraphs.length > 0 && accumulatedWords + pWordCount > wordsPerPage)) {
+          if (pageParagraphs.length === 0) {
+            const splitRes = balanceParagraphWidowsAndOrphans(cleanParaText, charsPerLine, Math.max(1, Math.floor(linesPerPage)), true);
             if (splitRes.action === 'split' && splitRes.currentSlice && splitRes.nextSlice) {
               const sliceWords = splitRes.currentSlice.split(/\s+/).filter(Boolean).length;
               pageParagraphs.push({
@@ -228,42 +284,51 @@ export async function paginateBookCooperative(book, bounds, onProgress = null) {
               carryOverSlice = splitRes.nextSlice;
               break;
             }
+          } else if (linesRemaining >= 3 && estParaLines >= 4) {
+            const splitRes = balanceParagraphWidowsAndOrphans(cleanParaText, charsPerLine, Math.floor(linesRemaining), false);
+            if (splitRes.action === 'split' && splitRes.currentSlice && splitRes.nextSlice) {
+              const sliceWords = splitRes.currentSlice.split(/\s+/).filter(Boolean).length;
+              pageParagraphs.push({
+                index: currentParagraphIdx,
+                text: splitRes.currentSlice,
+                widowOrphanBalanced: splitRes.widowOrphanBalanced
+              });
+              accumulatedWords += Math.max(1, sliceWords);
+              accumulatedLines += gapCost + splitRes.currentLines;
+              carryOverSlice = splitRes.nextSlice;
+              break;
+            }
           }
-          // Otherwise defer the whole paragraph to the top of the next page (prevents 1-line orphans/widows)
-          break;
+          if (pageParagraphs.length > 0) {
+            break;
+          }
         }
 
         pageParagraphs.push({
           index: currentParagraphIdx,
-          text: rawParaText
+          text: cleanParaText
         });
         accumulatedWords += Math.max(1, pWordCount);
-        accumulatedLines += estParaLines;
+        accumulatedLines += gapCost + estParaLines;
         carryOverSlice = null;
         currentParagraphIdx++;
       }
 
-      // Safety guard: ensure progress even on single gigantic paragraphs
       if (pageParagraphs.length === 0 && currentParagraphIdx < chapter.paragraphs.length) {
-        const fallbackText = carryOverSlice !== null ? carryOverSlice : (chapter.paragraphs[currentParagraphIdx] || '');
-        const pWordCount = fallbackText.split(/\s+/).filter(Boolean).length;
-        pageParagraphs.push({
-          index: currentParagraphIdx,
-          text: fallbackText
-        });
-        accumulatedWords += Math.max(1, pWordCount);
-        carryOverSlice = null;
         currentParagraphIdx++;
+        continue;
       }
 
-      pages.push({
-        pageNumber: pages.length + 1,
-        chapterIndex: cIdx,
-        chapterTitle: chapter.title || `Chapter ${cIdx + 1}`,
-        firstParagraphIndex: startParaIdx,
-        paragraphs: pageParagraphs,
-        wordCount: accumulatedWords
-      });
+      if (pageParagraphs.length > 0) {
+        pages.push({
+          pageNumber: pages.length + 1,
+          chapterIndex: cIdx,
+          chapterTitle: chapter.title || `Chapter ${cIdx + 1}`,
+          firstParagraphIndex: startParaIdx,
+          paragraphs: pageParagraphs,
+          wordCount: accumulatedWords
+        });
+      }
 
       // Cooperative yield every 25 pages so the UI thread is never starved
       if (pages.length % 25 === 0) {
