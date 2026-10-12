@@ -2006,42 +2006,37 @@ function completeGoogleSignIn(name, email, phone = '', countryCode = '', phoneNu
 }
 
 function renderGoogleAuthUI() {
+  if (typeof window !== 'undefined' && window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.renderSwitcherUI === 'function') {
+    window.__lireaGoogleAuth.renderSwitcherUI();
+    return;
+  }
+
   const avatarEl = document.getElementById('google-user-avatar');
   const kickerEl = document.getElementById('google-user-kicker');
   const nameEl = document.getElementById('google-user-name');
   const sidebarStatus = document.getElementById('sidebar-device-status');
-
   const dropAvatar = document.getElementById('dropdown-avatar');
   const dropName = document.getElementById('dropdown-user-name');
   const dropEmail = document.getElementById('dropdown-user-email');
-  const dropPhone = document.getElementById('dropdown-user-phone');
-  const dropOwned = document.getElementById('dropdown-owned-count');
-  const dropDevice = document.getElementById('dropdown-device-id');
-  const signoutBtn = document.getElementById('signout-google-btn');
 
-  if (dropOwned) dropOwned.textContent = 'All';
-  if (dropDevice) dropDevice.textContent = 'Active';
-
-  if (avatarEl) {
-    avatarEl.textContent = 'L';
-    avatarEl.style.background = 'var(--burgundy-dark)';
-    avatarEl.style.color = 'var(--gold-main)';
-    avatarEl.style.fontWeight = '700';
+  if (currentUser && currentUser.email && currentUser.email !== 'reader@lirea.local') {
+    const initial = String(currentUser.name || currentUser.email || 'G').trim().charAt(0).toUpperCase();
+    if (avatarEl) avatarEl.textContent = initial;
+    if (kickerEl) kickerEl.textContent = 'Google Account';
+    if (nameEl) nameEl.textContent = currentUser.name || 'Reader';
+    if (sidebarStatus) sidebarStatus.textContent = currentUser.email;
+    if (dropAvatar) dropAvatar.textContent = initial;
+    if (dropName) dropName.textContent = currentUser.name || 'Reader';
+    if (dropEmail) dropEmail.textContent = currentUser.email;
+  } else {
+    if (avatarEl) avatarEl.textContent = 'G';
+    if (kickerEl) kickerEl.textContent = 'Google';
+    if (nameEl) nameEl.textContent = 'Sign in';
+    if (sidebarStatus) sidebarStatus.textContent = 'Guest Sanctuary';
+    if (dropAvatar) dropAvatar.textContent = 'G';
+    if (dropName) dropName.textContent = 'Not signed in';
+    if (dropEmail) dropEmail.textContent = 'Choose or add a Google account';
   }
-  if (kickerEl) kickerEl.textContent = 'Liréa';
-  if (nameEl) nameEl.textContent = 'Reader';
-  if (sidebarStatus) sidebarStatus.textContent = 'Private Sanctuary';
-
-  if (dropAvatar) {
-    dropAvatar.textContent = 'L';
-    dropAvatar.style.background = 'var(--burgundy-dark)';
-    dropAvatar.style.color = 'var(--gold-main)';
-    dropAvatar.style.fontWeight = '700';
-  }
-  if (dropName) dropName.textContent = 'Reader Sanctuary';
-  if (dropEmail) dropEmail.textContent = 'Full Access Unlocked';
-  if (dropPhone) dropPhone.setAttribute('hidden', '');
-  if (signoutBtn) signoutBtn.style.display = 'none';
 }
 
 function openPurchaseModal(book) {
@@ -5075,6 +5070,20 @@ function renderCurrentBookView() {
     pct
   };
   saveJSON(STORAGE_KEYS.progress, readingProgress);
+  const activeAuthUser = window.__lireaGoogleAuth?.currentUser || currentUser;
+  if (activeAuthUser && activeAuthUser.id) {
+    saveJSON(`lirea_progress_${activeAuthUser.id}_${currentBook.id}`, {
+      bookId: currentBook.id,
+      userId: activeAuthUser.id,
+      chapterIndex: currentChapterIndex,
+      paragraphIndex: 0,
+      charOffset: 0,
+      pageNumber: leftPageNum,
+      pct,
+      timestamp: Date.now()
+    });
+    saveJSON(`lirea_progress_map_${activeAuthUser.id}`, readingProgress);
+  }
 
   // Update Bottom Bar & Scrubber (Exact Google Play Books fraction: `15 / 180` + Dynamic WPM Time Left in Chapter)
   const progText = document.getElementById('reader-progress-text');
@@ -5658,8 +5667,12 @@ const LIREA_VAULT_DB_NAME = 'lirea_personal_vault_v1';
 const LIREA_VAULT_STORE_NAME = 'imported_books';
 
 function getActiveVaultOwnerKey() {
-  if (typeof currentUser !== 'undefined' && currentUser && currentUser.email) {
-    return String(currentUser.email).trim().toLowerCase();
+  if (typeof window !== 'undefined' && window.__lireaGoogleAuth?.currentUser?.id) {
+    return String(window.__lireaGoogleAuth.currentUser.id);
+  }
+  if (typeof currentUser !== 'undefined' && currentUser) {
+    if (currentUser.id) return String(currentUser.id);
+    if (currentUser.email) return String(currentUser.email).trim().toLowerCase();
   }
   return 'guest';
 }
@@ -10519,6 +10532,14 @@ Object.defineProperty(window, 'readingProgress', {
   enumerable: true
 });
 
+window.__lireaSyncHostUser = (userObj) => {
+  currentUser = userObj || null;
+  renderBookshelf();
+  renderContinueBanner();
+  renderBookmarksView();
+  renderNotesView();
+};
+
 // Phase 1 Additive Bridge: Exposes getters, setters, and legacy feature hooks
 // for the new modular reader shell without altering any existing app.js logic.
 window.__lireaReaderBridge = {
@@ -10532,18 +10553,22 @@ window.__lireaReaderBridge = {
   setReaderSettings: (s) => { readerSettings = s; },
   getReadingProgress: () => readingProgress,
   saveReadingProgress: (prog) => {
-    readingProgress = prog;
-    saveJSON(STORAGE_KEYS.readingProgress, readingProgress);
+    readingProgress = prog || {};
+    saveJSON(STORAGE_KEYS.progress, readingProgress);
   },
   getBookmarks: () => bookmarks,
   saveBookmarks: (bm) => {
-    bookmarks = bm;
+    bookmarks = Array.isArray(bm) ? bm : [];
     saveJSON(STORAGE_KEYS.bookmarks, bookmarks);
+    const uid = window.__lireaGoogleAuth?.currentUser?.id;
+    if (uid) saveJSON(`lirea_bookmarks_${uid}`, bookmarks);
   },
   getHighlights: () => highlightsAndNotes,
   saveHighlights: (hn) => {
-    highlightsAndNotes = hn;
+    highlightsAndNotes = Array.isArray(hn) ? hn : [];
     saveJSON(STORAGE_KEYS.notes, highlightsAndNotes);
+    const uid = window.__lireaGoogleAuth?.currentUser?.id;
+    if (uid) saveJSON(`lirea_highlights_${uid}`, highlightsAndNotes);
   },
   applyTextHighlightsAndSearch: (html, chapIdx, pIdx) => applyTextHighlightsAndSearch(html, chapIdx, pIdx),
   showSelectionToolbarAtRect: (rect) => showSelectionToolbarAtRect(rect),

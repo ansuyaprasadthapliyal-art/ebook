@@ -466,39 +466,64 @@
             </button>
           </div>
 
-          <!-- Option 2: Liréa Reader Profile Pill -->
+          <!-- Option 2: Google Account Switcher Pill & Material 3 Popover -->
           <div class="google-account-wrap">
-            <button id="google-topbar-btn" class="google-topbar-btn" type="button" title="Liréa Reader Profile">
-              <span id="google-user-avatar" class="google-user-avatar" style="background:var(--burgundy-dark); color:var(--gold-main); font-weight:700;">L</span>
+            <button id="google-topbar-btn" class="google-topbar-btn" type="button" title="Google Account">
+              <span id="google-user-avatar" class="google-user-avatar" style="background:#5c6bc0; color:#ffffff; font-weight:600;">G</span>
               <span class="theme-btn-text">
-                <span id="google-user-kicker" class="theme-btn-kicker">Lir&eacute;a</span>
-                <span id="google-user-name" class="theme-btn-current">Reader</span>
+                <span id="google-user-kicker" class="theme-btn-kicker">Google</span>
+                <span id="google-user-name" class="theme-btn-current">Sign in</span>
               </span>
             </button>
 
-            <!-- Dropdown Account & Reading Stats Card -->
-            <div id="account-dropdown-panel" class="account-dropdown-panel" hidden>
-              <div class="account-dropdown-header">
-                <span id="dropdown-avatar" class="google-user-avatar lg" style="background:var(--burgundy-dark); color:var(--gold-main); font-weight:700;">L</span>
-                <div class="account-dropdown-meta">
-                  <div id="dropdown-user-name" class="account-dropdown-name">Reader Sanctuary</div>
-                  <div id="dropdown-user-email" class="account-dropdown-email">Full Access Unlocked</div>
-                  <div id="dropdown-user-phone" class="account-dropdown-phone" hidden></div>
-                </div>
+            <!-- Google Material 3 Multi-Account Switcher Card (Excludes "Manage your Google Account" & storage quota) -->
+            <div id="account-dropdown-panel" class="account-dropdown-panel g-account-switcher-popover" role="dialog" aria-label="Google Accounts" hidden>
+              <div class="g-switcher-top-row">
+                <button type="button" id="account-switcher-close-btn" class="g-switcher-close-btn" aria-label="Close account menu" title="Close">✕</button>
               </div>
-              <div class="account-stats-row">
-                <div class="account-stat-box">
-                  <span class="stat-num" id="dropdown-owned-count">All</span>
-                  <span class="stat-lbl">Books Unlocked</span>
+
+              <div class="g-switcher-inner-card">
+                <!-- Primary Active Account Row -->
+                <div id="account-switcher-active-card" class="g-switcher-active-header">
+                  <div class="g-avatar-rainbow-ring">
+                    <span id="dropdown-avatar" class="google-user-avatar xl">G</span>
+                  </div>
+                  <div class="account-dropdown-meta g-switcher-active-meta">
+                    <div id="dropdown-user-name" class="account-dropdown-name">Not signed in</div>
+                    <div id="dropdown-user-email" class="account-dropdown-email">Choose or add a Google account</div>
+                  </div>
+                  <button type="button" id="account-list-toggle-btn" class="g-switcher-chevron-btn" aria-expanded="true" aria-label="Toggle account list" title="Hide or show accounts">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                  </button>
                 </div>
-                <div class="account-stat-box">
-                  <span class="stat-num" id="dropdown-device-id">Active</span>
-                  <span class="stat-lbl">Local Sanctuary</span>
+
+                <!-- Collapsible Multi-Account List & Actions -->
+                <div id="account-switcher-list-wrap" class="g-switcher-list-wrap">
+                  <div id="account-switcher-other-list" class="g-switcher-other-list" hidden></div>
+
+                  <button type="button" id="account-add-another-btn" class="g-switcher-action-row">
+                    <span class="g-switcher-action-icon add-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                      </svg>
+                    </span>
+                    <span class="g-switcher-action-label">Add another account</span>
+                  </button>
+
+                  <button type="button" id="account-signout-all-btn" class="g-switcher-action-row signout-row">
+                    <span class="g-switcher-action-icon signout-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                      </svg>
+                    </span>
+                    <span id="account-signout-label" class="g-switcher-action-label">Sign out of all accounts</span>
+                  </button>
                 </div>
-              </div>
-              <div class="account-dropdown-actions" style="display:none;">
-                <button type="button" id="switch-google-account-btn" class="account-action-btn primary" style="display:none;">Switch</button>
-                <button type="button" id="signout-google-btn" class="account-action-btn" style="display:none;">Sign Out</button>
               </div>
             </div>
           </div>
