@@ -4498,8 +4498,10 @@ function updateResponsiveBookStage() {
     rightSheet.style.display = layoutMode === 'single' ? 'none' : 'flex';
   }
 
-  const effectiveZoom = Math.max(0.85, Math.min(1.4, currentZoomScale));
+  const effectiveZoom = Math.max(0.8, Math.min(1.5, Number(currentZoomScale) || 1));
   spreadStage.style.setProperty('--book-zoom-scale', String(effectiveZoom));
+  if (readerModal) readerModal.style.setProperty('--book-zoom-scale', String(effectiveZoom));
+  document.documentElement.style.setProperty('--book-zoom-scale', String(effectiveZoom));
 }
 
 function updatePaperStackPhysics(pageNum, totalPages) {
@@ -7649,9 +7651,15 @@ function applyReaderSettings() {
   const viewMode = readerSettings.viewMode || 'flowing';
   const textAlign = readerSettings.textAlign || 'justify';
   const alignLabel = readerSettings.alignLabel || 'Default';
-  const nightLight = readerSettings.nightLight || 'off';
+  const nightLight = ['off', 'auto', 'on'].includes(readerSettings.nightLight) ? readerSettings.nightLight : 'off';
+  readerSettings.nightLight = nightLight;
   const aaActiveTab = readerSettings.aaActiveTab || 'primary';
   const spreadStage = document.getElementById('reader-book-spread');
+
+  const currentHour = new Date().getHours();
+  const currentMin = new Date().getMinutes();
+  const isEveningTime = (currentHour > 18 || (currentHour === 18 && currentMin >= 30) || currentHour < 6);
+  const effectiveNightLight = nightLight === 'on' ? true : (nightLight === 'auto' ? isEveningTime : false);
 
   const setIsolatedReaderVars = (el) => {
     if (!el) return;
@@ -7673,14 +7681,9 @@ function applyReaderSettings() {
     readerModal.setAttribute('data-theme', activeTheme);
     readerModal.setAttribute('data-paper-stock', activeTheme);
     readerModal.setAttribute('data-view-mode', viewMode);
-    
-    // Circadian Night Light: auto-shift after 6:30 PM (18:30) to warm candlelight sepia
-    const currentHour = new Date().getHours();
-    const currentMin = new Date().getMinutes();
-    const isEveningTime = (currentHour > 18 || (currentHour === 18 && currentMin >= 30) || currentHour < 6);
-    const effectiveNightLight = (nightLight === 'on') || (readerSettings.circadianNightLight !== 'off' && isEveningTime);
     readerModal.classList.toggle('night-light-on', effectiveNightLight);
     readerModal.setAttribute('data-night-light', effectiveNightLight ? 'on' : 'off');
+    readerModal.setAttribute('data-night-light-mode', nightLight);
     setIsolatedReaderVars(readerModal);
   }
   if (spreadStage) {
@@ -7740,9 +7743,12 @@ function applyReaderSettings() {
   }
 
   readerSettings.size = clampedSize;
+  readerSettings.fontSize = clampedSize;
 
   const clampedLine = Math.max(1.25, Math.min(2.35, Number(readerSettings.line) || DEFAULT_LINE_SPACING));
   readerSettings.line = Number(clampedLine.toFixed(2));
+  readerSettings.lineHeight = readerSettings.line;
+  readerSettings.fontFamily = resolvedFont;
 
   const typo = getUniformPageTypography();
 
@@ -7754,14 +7760,24 @@ function applyReaderSettings() {
   document.documentElement.style.setProperty('--reader-line-height', String(typo.lineHeight));
   document.documentElement.style.setProperty('--reader-text-align', textAlign);
 
-  const brightnessVal = Math.max(65, Math.min(115, Number(readerSettings.brightness) || 100));
+  const brightnessVal = Math.max(60, Math.min(115, Number(readerSettings.brightness) || 100));
   readerSettings.brightness = brightnessVal;
-  document.documentElement.style.setProperty('--reader-brightness', (brightnessVal / 100).toFixed(2));
+  const brightnessRatio = (brightnessVal / 100).toFixed(2);
+  document.documentElement.style.setProperty('--reader-brightness', brightnessRatio);
+  if (readerModal) readerModal.style.setProperty('--reader-brightness', brightnessRatio);
+  if (spreadStage) spreadStage.style.setProperty('--reader-brightness', brightnessRatio);
 
   const brightnessLabel = document.getElementById('lighting-brightness-val');
   const brightnessRange = document.getElementById('lighting-brightness-range');
   if (brightnessLabel) brightnessLabel.textContent = `${brightnessVal}%`;
   if (brightnessRange) brightnessRange.value = String(brightnessVal);
+
+  currentZoomScale = Math.max(0.8, Math.min(1.5, Number(currentZoomScale || readerSettings.zoomScale) || 1));
+  readerSettings.zoomScale = currentZoomScale;
+  document.documentElement.style.setProperty('--book-zoom-scale', String(currentZoomScale));
+  if (readerModal) readerModal.style.setProperty('--book-zoom-scale', String(currentZoomScale));
+  if (spreadStage) spreadStage.style.setProperty('--book-zoom-scale', String(currentZoomScale));
+  updateZoomLabel();
 
   // Google Play Books displays font size & line spacing as percentages (16px = 100%, 2.29 = 139%)
   const pctScale = Math.round((clampedSize / 16) * 100);
@@ -7825,14 +7841,17 @@ function applyReaderSettings() {
 
   const rememberZoomToggle = document.getElementById('gpb-remember-zoom-toggle');
   if (rememberZoomToggle) rememberZoomToggle.checked = Boolean(readerSettings.rememberZoom);
-  const tapScrollToggle = document.getElementById('gpb-tap-scroll-toggle');
-  if (tapScrollToggle) tapScrollToggle.checked = Boolean(readerSettings.tapToScroll);
 
   const nightLightBtn = document.getElementById('night-light-toggle-btn');
   if (nightLightBtn) {
-    nightLightBtn.classList.toggle('active', nightLight === 'on');
-    nightLightBtn.setAttribute('aria-checked', nightLight === 'on' ? 'true' : 'false');
+    nightLightBtn.classList.toggle('active', effectiveNightLight);
+    nightLightBtn.setAttribute('aria-checked', effectiveNightLight ? 'true' : 'false');
   }
+  document.querySelectorAll('[data-night-light-mode]').forEach(btn => {
+    const isActMode = btn.getAttribute('data-night-light-mode') === nightLight;
+    btn.classList.toggle('active', isActMode);
+    btn.setAttribute('aria-pressed', isActMode ? 'true' : 'false');
+  });
 
   document.querySelectorAll('.paper-stock-btn[data-paper-stock]').forEach(btn => {
     const isActStock = btn.getAttribute('data-paper-stock') === activeTheme;
@@ -7868,7 +7887,11 @@ function applyReaderSettings() {
     btn.classList.toggle('active', btn.getAttribute('data-sound-toggle') === (readerSettings.sound || 'off'));
   });
 
-  if (currentBook && readerModal && readerModal.classList.contains('open')) {
+  if (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive) {
+    if (typeof window.__lireaNewReader.onSettingsUpdated === 'function') {
+      window.__lireaNewReader.onSettingsUpdated();
+    }
+  } else if (currentBook && readerModal && readerModal.classList.contains('open')) {
     const oldTotal = Array.isArray(currentBook.pages) ? currentBook.pages.length : 1;
     const oldPage = currentPageNumber;
     const needsRepaginate = currentBook._paginationSignature !== typo.signature;
@@ -8998,24 +9021,27 @@ function bindUIEvents() {
   if (zoomOutBtn) {
     zoomOutBtn.addEventListener('click', () => {
       currentZoomScale = Math.max(0.8, Number((currentZoomScale - 0.1).toFixed(2)));
+      readerSettings.zoomScale = currentZoomScale;
       updateZoomLabel();
-      renderCurrentBookView();
+      applyReaderSettings();
       showReaderHud(3400);
     });
   }
   if (zoomInBtn) {
     zoomInBtn.addEventListener('click', () => {
       currentZoomScale = Math.min(1.5, Number((currentZoomScale + 0.1).toFixed(2)));
+      readerSettings.zoomScale = currentZoomScale;
       updateZoomLabel();
-      renderCurrentBookView();
+      applyReaderSettings();
       showReaderHud(3400);
     });
   }
   if (zoomValLabel) {
     zoomValLabel.addEventListener('click', () => {
       currentZoomScale = 1.0;
+      readerSettings.zoomScale = currentZoomScale;
       updateZoomLabel();
-      renderCurrentBookView();
+      applyReaderSettings();
       showReaderHud(3400);
     });
   }
@@ -9080,23 +9106,27 @@ function bindUIEvents() {
       readerSettings.nightLight = readerSettings.nightLight === 'on' ? 'off' : 'on';
       applyReaderSettings();
       if (readerSettings.nightLight === 'on') {
-        showGpbToast('Night Light begins this evening.');
+        showGpbToast('Night Light turned on.');
       }
     });
   }
+  document.querySelectorAll('[data-night-light-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nextNlMode = btn.getAttribute('data-night-light-mode') || 'off';
+      readerSettings.nightLight = ['off', 'auto', 'on'].includes(nextNlMode) ? nextNlMode : 'off';
+      applyReaderSettings();
+      if (readerSettings.nightLight === 'auto') {
+        showGpbToast('Night Light set to automatic (evening hours).');
+      } else if (readerSettings.nightLight === 'on') {
+        showGpbToast('Night Light turned on.');
+      }
+    });
+  });
 
   const rememberZoomToggle = document.getElementById('gpb-remember-zoom-toggle');
   if (rememberZoomToggle) {
     rememberZoomToggle.addEventListener('change', (e) => {
       readerSettings.rememberZoom = Boolean(e.target.checked);
-      saveJSON(STORAGE_KEYS.settings, readerSettings);
-    });
-  }
-
-  const tapScrollToggle = document.getElementById('gpb-tap-scroll-toggle');
-  if (tapScrollToggle) {
-    tapScrollToggle.addEventListener('change', (e) => {
-      readerSettings.tapToScroll = Boolean(e.target.checked);
       saveJSON(STORAGE_KEYS.settings, readerSettings);
     });
   }
@@ -10736,6 +10766,10 @@ window.__lireaReaderBridge = {
   updateBookmarkState: () => updateBookmarkState(),
   showGpbToast: (msg) => showGpbToast(msg),
   ensureFullBookLoaded: (b, p) => ensureFullBookLoaded(b, p),
+  ensureBookPagesBuilt: (b, force) => ensureBookPagesBuilt(b, force),
+  populateSheetElement: (...args) => populateSheetElement(...args),
+  updateResponsiveBookStage: () => updateResponsiveBookStage(),
+  renderCurrentBookView: () => renderCurrentBookView(),
   applyPageCurlGeometry: (dir, prog) => applyPageCurlGeometry(dir, prog),
   clearPageCurlStyles: () => clearPageCurlStyles(),
   bindHighlightMarks: (el) => {
@@ -10760,5 +10794,28 @@ window.__lireaReaderBridge = {
     });
   }
 };
+
+window.ensureBookPagesBuilt = ensureBookPagesBuilt;
+window.populateSheetElement = populateSheetElement;
+window.updateResponsiveBookStage = updateResponsiveBookStage;
+window.renderCurrentBookView = renderCurrentBookView;
+Object.defineProperty(window, 'readerSettings', {
+  get() { return readerSettings; },
+  set(val) { readerSettings = val; },
+  configurable: true,
+  enumerable: true
+});
+Object.defineProperty(window, 'currentBook', {
+  get() { return currentBook; },
+  set(val) { currentBook = val; },
+  configurable: true,
+  enumerable: true
+});
+Object.defineProperty(window, 'currentPageNumber', {
+  get() { return currentPageNumber; },
+  set(val) { currentPageNumber = val; },
+  configurable: true,
+  enumerable: true
+});
 
 

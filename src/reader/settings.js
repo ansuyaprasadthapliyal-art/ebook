@@ -94,15 +94,57 @@ export function applyReaderSettingsToDOM(settings, modalEl) {
     rightSheet.style.color = theme.text;
   }
 
-  const fontSize = settings.fontSize || 18;
-  const lineHeight = settings.lineHeight || 1.6;
-  const fontFamily = settings.fontFamily || "'Literata', Georgia, serif";
+  const fontMap = {
+    serif: "'Lora', Georgia, var(--font-serif)",
+    original: "'Lora', Georgia, var(--font-serif)",
+    literata: "'Literata', Georgia, serif",
+    merriweather: "'Merriweather', Georgia, serif",
+    display: 'var(--font-display)',
+    sans: "'Roboto', var(--font-sans)",
+    mono: "'JetBrains Mono', var(--font-mono)"
+  };
+  const fontSize = Number(settings.fontSize || settings.size) || 18;
+  const lineHeight = Number(settings.lineHeight || settings.line) || 1.6;
+  const fontFamily = settings.fontFamily || fontMap[settings.font] || "'Literata', Georgia, serif";
   const textAlign = settings.textAlign || 'justify';
+  const viewMode = settings.viewMode || 'flowing';
+
+  modalEl.setAttribute('data-view-mode', viewMode);
+  const spreadEl = document.getElementById('reader-book-spread');
+  if (spreadEl) spreadEl.setAttribute('data-view-mode', viewMode);
 
   modalEl.style.setProperty('--reader-font-size', `${fontSize}px`);
   modalEl.style.setProperty('--reader-line-height', String(lineHeight));
   modalEl.style.setProperty('--reader-font', fontFamily);
   modalEl.style.setProperty('--reader-align', textAlign);
+
+  // Brightness (60% - 115%)
+  const brightnessVal = Math.max(60, Math.min(115, Number(settings.brightness) || 100));
+  const brightnessRatio = (brightnessVal / 100).toFixed(2);
+  modalEl.style.setProperty('--reader-brightness', brightnessRatio);
+  if (spreadEl) spreadEl.style.setProperty('--reader-brightness', brightnessRatio);
+  if (typeof document !== 'undefined' && document.documentElement) {
+    document.documentElement.style.setProperty('--reader-brightness', brightnessRatio);
+  }
+
+  // Zoom Scale (80% - 150%)
+  const zoomScale = Math.max(0.8, Math.min(1.5, Number(settings.zoomScale) || 1));
+  modalEl.style.setProperty('--book-zoom-scale', String(zoomScale));
+  if (spreadEl) spreadEl.style.setProperty('--book-zoom-scale', String(zoomScale));
+  if (typeof document !== 'undefined' && document.documentElement) {
+    document.documentElement.style.setProperty('--book-zoom-scale', String(zoomScale));
+  }
+
+  // Explicit Night Light ('off' | 'auto' | 'on')
+  const nlMode = ['off', 'auto', 'on'].includes(settings.nightLight) ? settings.nightLight : 'off';
+  const now = new Date();
+  const curHr = now.getHours();
+  const curMin = now.getMinutes();
+  const isEvening = (curHr > 18 || (curHr === 18 && curMin >= 30) || curHr < 6);
+  const effectiveNightLight = nlMode === 'on' ? true : (nlMode === 'auto' ? isEvening : false);
+  modalEl.classList.toggle('night-light-on', effectiveNightLight);
+  modalEl.setAttribute('data-night-light', effectiveNightLight ? 'on' : 'off');
+  modalEl.setAttribute('data-night-light-mode', nlMode);
 
   // Apply margins
   const marginMode = settings.marginMode || 'comfortable';

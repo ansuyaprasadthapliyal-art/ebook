@@ -848,9 +848,6 @@
         <!-- Hidden Legacy Controls for Keyboard/JS Compatibility -->
         <div hidden>
           <button id="tts-toggle-btn" type="button"><span id="tts-btn-label">Listen</span></button>
-          <button id="zoom-out-btn" type="button">−</button>
-          <span id="zoom-val-label">100%</span>
-          <button id="zoom-in-btn" type="button">+</button>
           <button id="bookmark-page-btn" type="button"></button>
           <button id="fullscreen-toggle-btn" type="button"></button>
         </div>
@@ -1105,14 +1102,15 @@
              TAB 1B: `Zoom` TAB (Shown in `Original pages` mode — Video 00:25–00:28)
              ==================================================== -->
         <div id="gpb-aa-pane-zoom" class="gpb-aa-pane" hidden>
+          <span class="gpb-section-title">Page zoom</span>
+          <div class="gpb-stepper-pill-row">
+            <button id="zoom-out-btn" class="gpb-dark-pill-btn" type="button" aria-label="Zoom out">−</button>
+            <span id="zoom-val-label" class="gpb-center-pct" title="Reset zoom to 100%">100%</span>
+            <button id="zoom-in-btn" class="gpb-dark-pill-btn" type="button" aria-label="Zoom in">+</button>
+          </div>
           <label class="gpb-switch-row">
             <span>Remember zoom</span>
             <input type="checkbox" id="gpb-remember-zoom-toggle" class="gpb-switch-input">
-            <span class="gpb-switch-slider"></span>
-          </label>
-          <label class="gpb-switch-row">
-            <span>Tap to scroll</span>
-            <input type="checkbox" id="gpb-tap-scroll-toggle" class="gpb-switch-input">
             <span class="gpb-switch-slider"></span>
           </label>
         </div>
@@ -1148,7 +1146,7 @@
           <div class="gpb-brightness-pill-wrap">
             <span class="gpb-brightness-sun">☀</span>
             <input type="range" id="lighting-brightness-range" class="gpb-brightness-pill-slider" min="60" max="115" value="100" aria-label="Reading brightness">
-            <strong id="lighting-brightness-val" hidden>100%</strong>
+            <strong id="lighting-brightness-val" class="gpb-brightness-pct">100%</strong>
           </div>
 
           <div class="gpb-viewing-theme-header-row" style="margin-top:14px;">
@@ -1313,6 +1311,11 @@
 
           <div class="gpb-switch-row" style="margin-top:14px;">
             <span>Reading Night Light</span>
+            <div id="night-light-mode-group" class="gpb-layout-segmented gpb-night-light-segmented" role="group" aria-label="Reading Night Light mode">
+              <button type="button" class="gpb-layout-seg-btn active" data-night-light-mode="off" aria-pressed="true">Off</button>
+              <button type="button" class="gpb-layout-seg-btn" data-night-light-mode="auto" aria-pressed="false">Auto</button>
+              <button type="button" class="gpb-layout-seg-btn" data-night-light-mode="on" aria-pressed="false">On</button>
+            </div>
             <button type="button" id="night-light-toggle-btn" class="gpb-toggle-pill-switch" role="switch" aria-checked="false" aria-label="Reading Night Light">
               <span class="gpb-toggle-thumb"></span>
             </button>

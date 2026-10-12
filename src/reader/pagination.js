@@ -15,7 +15,10 @@ class PaginationLRUCache {
 
   generateKey(bookId, settings, width, height, isTwoPage) {
     const s = settings || {};
-    return `${bookId}_f:${s.fontFamily || 'Literata'}_s:${s.fontSize || 18}_lh:${s.lineHeight || 1.6}_w:${width}_h:${height}_m:${isTwoPage ? '2' : '1'}`;
+    const ff = s.fontFamily || s.font || 'Literata';
+    const fs = Number(s.fontSize || s.size) || 18;
+    const lh = Number(s.lineHeight || s.line) || 1.6;
+    return `${bookId}_f:${ff}_s:${fs}_lh:${lh}_w:${width}_h:${height}_m:${isTwoPage ? '2' : '1'}`;
   }
 
   get(key) {
@@ -211,6 +214,15 @@ export function balanceParagraphWidowsAndOrphans(text, charsPerLine = 60, linesA
 export async function paginateBookCooperative(book, bounds, onProgress = null) {
   if (!book) return [];
 
+  const fullBundleRegistry = (typeof window !== 'undefined' && (window.LIREA_FULL_BOOK_TEXTS || window.FULL_BOOK_CHAPTERS || window.FULL_CATALOG_BUNDLE)) || {};
+  if (fullBundleRegistry[book.id] && Array.isArray(fullBundleRegistry[book.id].chapters) && fullBundleRegistry[book.id].chapters.length > 0) {
+    const bundleChaps = fullBundleRegistry[book.id].chapters;
+    if (!Array.isArray(book.chapters) || book.chapters.length < bundleChaps.length) {
+      book.chapters = bundleChaps;
+      book._fullLoaded = true;
+    }
+  }
+
   // Support vault PDF/EPUB or pre-rendered books
   if ((!Array.isArray(book.chapters) || book.chapters.length === 0) && Array.isArray(book.pages) && book.pages.length > 0) {
     return book.pages.map((p, idx) => {
@@ -359,7 +371,9 @@ export async function getOrComputePagination(book, settings, width, height, isTw
     return cached;
   }
 
-  const bounds = getPageTypographyBounds(width, height, isTwoPage, settings?.fontSize, settings?.lineHeight);
+  const fs = Number(settings?.fontSize || settings?.size) || 18;
+  const lh = Number(settings?.lineHeight || settings?.line) || 1.6;
+  const bounds = getPageTypographyBounds(width, height, isTwoPage, fs, lh);
   const pages = await paginateBookCooperative(book, bounds);
 
   paginationCache.set(cacheKey, pages);
@@ -368,4 +382,6 @@ export async function getOrComputePagination(book, settings, width, height, isTw
 
 if (typeof window !== 'undefined') {
   window.__lireaBalanceWidowsOrphans = balanceParagraphWidowsAndOrphans;
+  window.__lireaPaginateCooperative = paginateBookCooperative;
+  window.__lireaGetPageTypographyBounds = getPageTypographyBounds;
 }

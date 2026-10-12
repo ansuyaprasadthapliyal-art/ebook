@@ -8374,11 +8374,24 @@ body.reader-active::-webkit-scrollbar,
   filter: brightness(var(--reader-brightness, 1));
 }
 
+.gpb-brightness-pct {
+  margin-left: 10px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #e3e3e3;
+  min-width: 42px;
+  text-align: right;
+}
+
+.gpb-night-light-segmented {
+  min-width: 156px;
+}
+
 .gpb-night-light-overlay {
   position: fixed;
   inset: 0;
-  pointer-events: none;
-  z-index: 95;
+  pointer-events: none !important;
+  z-index: 125 !important;
   background: rgba(255, 148, 42, 0.22);
   mix-blend-mode: multiply;
   opacity: 0;

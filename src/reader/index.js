@@ -207,7 +207,17 @@ export class ModularReaderEngine {
       height,
       this.layoutState.isTwoPage
     );
-    this.syncCurrentPageIndexFromAnchor();
+    if (typeof targetLocation === 'number' && targetLocation > 0 && this.computedPages.length > 0) {
+      this.currentPageIndex = Math.max(0, Math.min(this.computedPages.length - 1, targetLocation - 1));
+      const targetPageObj = this.computedPages[this.currentPageIndex];
+      if (targetPageObj) {
+        this.currentAnchor.chapterIndex = targetPageObj.chapterIndex;
+        this.currentAnchor.paragraphIndex = targetPageObj.firstParagraphIndex;
+        this.currentAnchor.pageNumber = targetPageObj.pageNumber;
+      }
+    } else {
+      this.syncCurrentPageIndexFromAnchor();
+    }
 
     // Index full book for Global Library Search and X-Ray NER
     if (typeof window.__lireaLibrarySearch?.indexBooks === 'function') {

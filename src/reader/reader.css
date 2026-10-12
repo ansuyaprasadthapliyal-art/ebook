@@ -126,6 +126,9 @@
   box-sizing: border-box !important;
   overflow: hidden !important;
   position: relative !important;
+  filter: brightness(var(--reader-brightness, 1)) !important;
+  transform: scale(var(--book-zoom-scale, 1)) !important;
+  transform-origin: center center !important;
 }
 
 #reader-modal.new-reader-engine .lirea-book-sheets {
@@ -313,5 +316,13 @@
 
 #reader-modal.new-reader-engine .gpb-layout-seg-btn[data-spread-mode="scroll"] {
   display: inline-flex !important;
+}
+
+/* 9. Night Light Overlay in New Reader: Above toolbars (z-index > 100) with pointer-events: none */
+#reader-modal.new-reader-engine .gpb-night-light-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 125 !important;
+  pointer-events: none !important;
 }
 
