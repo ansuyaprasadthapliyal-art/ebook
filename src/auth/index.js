@@ -1014,7 +1014,7 @@ export class LireaGoogleAuthManager {
       }
       if (kickerEl) kickerEl.textContent = 'Google Account';
       if (nameEl) nameEl.textContent = active.name.split(' ')[0] || active.name;
-      if (sidebarStatus) sidebarStatus.textContent = active.email;
+      if (sidebarStatus) sidebarStatus.textContent = 'Private Library';
     } else {
       if (avatarEl) {
         avatarEl.textContent = 'G';
@@ -1024,7 +1024,7 @@ export class LireaGoogleAuthManager {
       }
       if (kickerEl) kickerEl.textContent = 'Google';
       if (nameEl) nameEl.textContent = 'Sign in';
-      if (sidebarStatus) sidebarStatus.textContent = 'Guest Sanctuary';
+      if (sidebarStatus) sidebarStatus.textContent = 'Private Library';
     }
 
     // 2. Update Active Account Header in Switcher Card

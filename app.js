@@ -2142,7 +2142,7 @@ function renderGoogleAuthUI() {
     if (avatarEl) avatarEl.textContent = initial;
     if (kickerEl) kickerEl.textContent = 'Google Account';
     if (nameEl) nameEl.textContent = currentUser.name || 'Reader';
-    if (sidebarStatus) sidebarStatus.textContent = currentUser.email;
+    if (sidebarStatus) sidebarStatus.textContent = 'Private Library';
     if (dropAvatar) dropAvatar.textContent = initial;
     if (dropName) dropName.textContent = currentUser.name || 'Reader';
     if (dropEmail) dropEmail.textContent = currentUser.email;
@@ -2150,7 +2150,7 @@ function renderGoogleAuthUI() {
     if (avatarEl) avatarEl.textContent = 'G';
     if (kickerEl) kickerEl.textContent = 'Google';
     if (nameEl) nameEl.textContent = 'Sign in';
-    if (sidebarStatus) sidebarStatus.textContent = 'Guest Sanctuary';
+    if (sidebarStatus) sidebarStatus.textContent = 'Private Library';
     if (dropAvatar) dropAvatar.textContent = 'G';
     if (dropName) dropName.textContent = 'Not signed in';
     if (dropEmail) dropEmail.textContent = 'Choose or add a Google account';
