@@ -1929,15 +1929,7 @@ function triggerGoogleAccountChooserPopup() {
 
 function maybeShowGoogleAuthAfterIntro() {
   renderGoogleAuthUI();
-  const hash = (typeof window !== 'undefined' && window.location.hash) || '';
-  const search = (typeof window !== 'undefined' && window.location.search) || '';
-  if (hash.includes('access_token=') || search.includes('code=')) {
-    return;
-  }
-  const hasUser = currentUser && currentUser.email && currentUser.email !== 'reader@lirea.local' && currentUser.email !== 'reader@gmail.com';
-  if (!hasUser) {
-    openGoogleAuthGate();
-  }
+  // Homepage remains freely accessible for users and review crawlers without being blocked by a login wall
 }
 
 function openGoogleAuthGate() {
