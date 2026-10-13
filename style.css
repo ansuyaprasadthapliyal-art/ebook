@@ -4525,6 +4525,10 @@ body.reader-active::-webkit-scrollbar,
   top: calc(100% + 10px);
   right: 0;
   width: 356px;
+  max-width: min(356px, 92vw);
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+  box-sizing: border-box;
   background: #e9eef6;
   color: #1f1f1f;
   border: 1px solid rgba(0, 0, 0, 0.08);
@@ -4533,6 +4537,7 @@ body.reader-active::-webkit-scrollbar,
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24), 0 2px 8px rgba(0, 0, 0, 0.1);
   z-index: 1200;
   font-family: 'Plus Jakarta Sans', 'Roboto', system-ui, -apple-system, sans-serif;
+  scrollbar-width: thin;
 }
 
 .account-dropdown-panel[hidden] {
@@ -4656,6 +4661,9 @@ body.reader-active::-webkit-scrollbar,
 .g-switcher-other-list {
   display: flex;
   flex-direction: column;
+  max-height: 240px;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .g-switcher-other-list[hidden] {
@@ -8844,8 +8852,7 @@ body.nav-drawer-open .nav-drawer-backdrop {
 .theme-effects-vault,
 #category-vault-section,
 .term-inspector-card,
-.lirea-translate-popover,
-.account-dropdown-panel {
+.lirea-translate-popover {
   position: fixed !important;
   left: 8px !important;
   right: 8px !important;

@@ -10,6 +10,8 @@ const mainSite = document.getElementById('main-site');
 let isIntroActive = true;
 let activeDeviceCategory = null;
 let unlockAudioHandler = null;
+let activeNavMode = 'home';
+let activeCategoryFilter = 'all';
 
 // ========================================================
 // 1. EXACT BROWSER VIEWPORT SYNC (COMPENSATES FOR NAV BARS)
@@ -257,7 +259,6 @@ function finishIntro(instant = false) {
   }, 600);
 }
 window.finishIntro = finishIntro;
-if (window.__pendingFinishIntro) finishIntro(false);
 
 // ========================================================
 // 3 & 4. 100% LEGAL PUBLIC DOMAIN & OPEN-LICENSE PDF CATALOG
@@ -1371,8 +1372,8 @@ sanitizeAccountsDbOnLoad();
 let purchasedBookIds = loadUserPurchasedBooks();
 let pendingPurchaseBookId = null;
 
-let activeNavMode = 'home'; // Default to 'home' so the Home tab opens immediately when intro ends or is skipped
-let activeCategoryFilter = 'all';
+activeNavMode = 'home'; // Default to 'home' so the Home tab opens immediately when intro ends or is skipped
+activeCategoryFilter = 'all';
 let searchQuery = '';
 let currentBook = null;
 let currentChapterIndex = 0;
@@ -1928,24 +1929,29 @@ function triggerGoogleAccountChooserPopup() {
 
 function maybeShowGoogleAuthAfterIntro() {
   renderGoogleAuthUI();
-  const authGate = document.getElementById('google-auth-gate');
-  if (authGate) {
-    authGate.classList.remove('open');
-    authGate.setAttribute('aria-hidden', 'true');
-    authGate.style.display = 'none';
+  const hash = (typeof window !== 'undefined' && window.location.hash) || '';
+  const search = (typeof window !== 'undefined' && window.location.search) || '';
+  if (hash.includes('access_token=') || search.includes('code=')) {
+    return;
+  }
+  const hasUser = currentUser && currentUser.email && currentUser.email !== 'reader@lirea.local' && currentUser.email !== 'reader@gmail.com';
+  if (!hasUser) {
+    openGoogleAuthGate();
   }
 }
 
 function openGoogleAuthGate() {
-  // Completely disabled - no auth gate required
   const authGate = document.getElementById('google-auth-gate');
-  if (authGate) {
-    authGate.classList.remove('open');
-    authGate.setAttribute('aria-hidden', 'true');
-    authGate.style.display = 'none';
-  }
-  return;
+  if (!authGate) return;
+  authGate.style.removeProperty('display');
+  authGate.style.display = 'flex';
+  authGate.classList.add('open');
+  authGate.setAttribute('aria-hidden', 'false');
+  renderSavedGoogleAccountsList();
+  showAuthFeedback('');
+  showProfileFeedback('');
 }
+window.openGoogleAuthGate = openGoogleAuthGate;
 
 function closeGoogleAuthGate() {
   const authGate = document.getElementById('google-auth-gate');
@@ -1954,15 +1960,11 @@ function closeGoogleAuthGate() {
   showProfileFeedback('');
   authGate.classList.remove('open');
   authGate.setAttribute('aria-hidden', 'true');
+  authGate.style.display = 'none';
 }
 
 function dismissGoogleAuthGate() {
-  const authGate = document.getElementById('google-auth-gate');
-  if (!authGate) return;
-  showAuthFeedback('');
-  showProfileFeedback('');
-  authGate.classList.remove('open');
-  authGate.setAttribute('aria-hidden', 'true');
+  closeGoogleAuthGate();
 }
 window.dismissGoogleAuthGate = dismissGoogleAuthGate;
 
@@ -10841,5 +10843,10 @@ Object.defineProperty(window, 'currentPageNumber', {
   configurable: true,
   enumerable: true
 });
+
+window.lireaAppReady = true;
+if (window.__pendingFinishIntro) {
+  finishIntro(false);
+}
 
 

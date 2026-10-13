@@ -479,6 +479,19 @@ export class LireaGoogleAuthManager {
     this.setGoogleSignInLoading(false);
     this.showAuthError('');
 
+    if (typeof window !== 'undefined' && !window.lireaAppReady) {
+      await new Promise(resolve => {
+        if (window.lireaAppReady) return resolve();
+        const checkInterval = setInterval(() => {
+          if (window.lireaAppReady || document.readyState === 'complete') {
+            clearInterval(checkInterval);
+            resolve();
+          }
+        }, 30);
+        setTimeout(() => { clearInterval(checkInterval); resolve(); }, 1500);
+      });
+    }
+
     const meta = user.user_metadata || {};
     const account = await this.registerAndActivateAccount({
       id: user.id,
@@ -489,6 +502,10 @@ export class LireaGoogleAuthManager {
 
     await this.ensureSupabaseProfileRow(user);
     this.restoreReturnStateAfterOAuth();
+
+    if (typeof window !== 'undefined' && typeof window.dismissGoogleAuthGate === 'function') {
+      window.dismissGoogleAuthGate();
+    }
 
     // Clean OAuth callback tokens/code from URL address bar after session is captured
     if (typeof window !== 'undefined' && window.location && window.history?.replaceState) {
