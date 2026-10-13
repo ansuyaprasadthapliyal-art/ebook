@@ -1,10 +1,11 @@
 === GOOGLE MULTI-ACCOUNT SWITCHER & SUPABASE AUTH VERIFICATION ===
-Target: http://localhost:4173/?reader=new
-Timestamp: 2026-10-12T11:10:03.203Z
+Target: http://localhost:3000/?reader=new
+Timestamp: 2026-10-12T17:33:27.466Z
 
-[PASS] 1. Google Material 3 Layout & Confirmed Exclusions — M3 Controls=true, ForbiddenItemsAbsent=true
-[PASS] 2. Remembered Accounts List (`lirea_google_accounts_v1`) & "+ Add another account" — lirea_google_accounts_v1=3 accounts, active="story@gmail.com" ("Suryansh Story"), otherListRows=2, oauthPrompt="select_account", oauthUrlSelectAccount=true, addAnotherModal=true
-[PASS] 3. Fast Account Switch (`login_hint`), In-Memory Reader Reset & Per-User Data Isolation — user1Page=7->user2Reset=1->user1Restored=7, login_hint="work@lirea.me", user2Leaks=0, user1RestoredItems=2
-[PASS] 4. Single Account Sign-Out Promotion & Sign-Out of All Accounts — promotedAfterSingleSignOut="work@lirea.me", remainingAfterOne=2, remainingAfterSignOutAll=0
+[FATAL ERROR] page.goto: Timeout 30000ms exceeded.
+Call log:
+[2m  - navigating to "http://localhost:3000/?reader=new", waiting until "networkidle"[22m
 
-OVERALL STATUS: ALL 4 GOOGLE MULTI-ACCOUNT SWITCHER CHECKS PASSED
+    at C:\Users\story\Downloads\EBOOK\tests\google-account-switcher.mjs:42:16
+
+OVERALL STATUS: SOME CHECKS FAILED

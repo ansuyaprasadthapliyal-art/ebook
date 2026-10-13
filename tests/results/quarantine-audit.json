@@ -1,0 +1,610 @@
+{
+  "timestamp": "2026-10-12T17:44:45.508Z",
+  "status": "FAIL",
+  "legacy": {
+    "totalCatalogBooks": 311,
+    "quarantinedCount": 78,
+    "activeLibraryCount": 233,
+    "shelfRenderedCount": 0,
+    "leakedOnShelf": [],
+    "searchLeaks": [],
+    "directOpenResults": {
+      "book-paid-2": {
+        "modalOpened": false
+      },
+      "book-paid-7": {
+        "modalOpened": false
+      },
+      "book-free-7": {
+        "modalOpened": false
+      },
+      "book-paid-19": {
+        "modalOpened": false
+      },
+      "book-paid-21": {
+        "modalOpened": false
+      },
+      "book-free-119": {
+        "modalOpened": false
+      }
+    },
+    "hiddenIds": [
+      "book-paid-2",
+      "book-paid-7",
+      "book-free-7",
+      "book-paid-19",
+      "book-paid-21",
+      "book-free-119",
+      "book-free-131",
+      "book-free-132",
+      "book-free-133",
+      "book-free-134",
+      "book-free-136",
+      "book-free-137",
+      "book-free-138",
+      "book-free-139",
+      "book-free-140",
+      "book-free-142",
+      "book-free-143",
+      "book-free-144",
+      "book-free-146",
+      "book-free-147",
+      "book-free-149",
+      "book-free-150",
+      "book-free-151",
+      "book-free-182",
+      "book-free-183",
+      "book-free-201",
+      "book-free-213",
+      "book-free-214",
+      "book-free-221",
+      "book-free-226",
+      "book-free-228",
+      "book-paid-40",
+      "book-paid-41",
+      "book-paid-42",
+      "book-paid-44",
+      "book-paid-45",
+      "book-paid-46",
+      "book-paid-47",
+      "book-paid-49",
+      "book-paid-52",
+      "book-paid-56",
+      "book-paid-57",
+      "book-paid-58",
+      "book-paid-59",
+      "book-paid-64",
+      "book-paid-65",
+      "book-paid-66",
+      "book-paid-68",
+      "book-paid-69",
+      "book-paid-76",
+      "book-paid-6",
+      "book-free-8",
+      "book-free-10",
+      "book-free-18",
+      "book-free-19",
+      "book-paid-27",
+      "book-free-63",
+      "book-free-86",
+      "book-free-92",
+      "book-free-95",
+      "book-free-99",
+      "book-free-114",
+      "book-free-115",
+      "book-free-117",
+      "book-free-128",
+      "book-free-153",
+      "book-free-180",
+      "book-free-191",
+      "book-free-194",
+      "book-paid-31",
+      "book-paid-32",
+      "book-paid-33",
+      "book-paid-37",
+      "book-paid-50",
+      "book-paid-70",
+      "book-paid-74",
+      "book-paid-78",
+      "book-paid-80"
+    ],
+    "detailedList": [
+      {
+        "id": "book-paid-2",
+        "title": "Think and Grow Rich (1937 Original PDF)",
+        "author": "Napoleon Hill",
+        "reason": "licensing-review: Think and Grow Rich (1937 copyright status review)"
+      },
+      {
+        "id": "book-paid-7",
+        "title": "Eloquent JavaScript (CC-BY Edition PDF)",
+        "author": "Marijn Haverbeke",
+        "reason": "licensing-review: Eloquent JavaScript (CC BY-NC-SA 3.0 commercial tier review)"
+      },
+      {
+        "id": "book-free-7",
+        "title": "Pro Git (Open-Source CC-BY PDF)",
+        "author": "Scott Chacon & Ben Straub",
+        "reason": "licensing-review: Pro Git (CC BY-NC-SA 3.0 commercial site review)"
+      },
+      {
+        "id": "book-paid-19",
+        "title": "Acres of Diamonds (1890 PDF)",
+        "author": "Russell H. Conwell",
+        "reason": "defective: wrong-content (contains fiction novel instead of Acres of Diamonds)"
+      },
+      {
+        "id": "book-paid-21",
+        "title": "Letters from a Stoic (Epistulae PDF)",
+        "author": "Seneca",
+        "reason": "defective: wrong-content (contains Epictetus instead of Seneca)"
+      },
+      {
+        "id": "book-free-119",
+        "title": "Principles of Economics",
+        "author": "Alfred Marshall (1890)",
+        "reason": "defective: wrong-content (contains Marx Capital instead of Marshall Principles of Economics)"
+      },
+      {
+        "id": "book-free-131",
+        "title": "Mind Power: The Secret of Mental Magic",
+        "author": "William Walker Atkinson (1919)",
+        "reason": "defective: wrong-content (wrong Gutenberg text for Atkinson Mind Power)"
+      },
+      {
+        "id": "book-free-132",
+        "title": "The Kybalion: Hermetic Philosophy",
+        "author": "Three Initiates (1908)",
+        "reason": "defective: wrong-content (contains Bierce stories instead of The Kybalion)"
+      },
+      {
+        "id": "book-free-133",
+        "title": "Talks to Teachers on Psychology and Life's Ideals",
+        "author": "William James (1899)",
+        "reason": "defective: wrong-content (contains Barnum text instead of William James Talks to Teachers)"
+      },
+      {
+        "id": "book-free-134",
+        "title": "How to Get What You Want",
+        "author": "Orison Swett Marden (1917)",
+        "reason": "defective: wrong-content (contains 1898 periodical instead of Marden How to Get What You Want)"
+      },
+      {
+        "id": "book-free-136",
+        "title": "Psychopathology of Everyday Life",
+        "author": "Sigmund Freud (1901)",
+        "reason": "defective: wrong-content (contains Freud Group Psychology instead of Psychopathology of Everyday Life)"
+      },
+      {
+        "id": "book-free-137",
+        "title": "The Mastery of Destiny",
+        "author": "James Allen (1909)",
+        "reason": "defective: wrong-content (contains Chinese poetry of Li Bai instead of Allen Mastery of Destiny)"
+      },
+      {
+        "id": "book-free-138",
+        "title": "Cosmic Consciousness: A Study in the Evolution of the Human Mind",
+        "author": "Richard Maurice Bucke (1901)",
+        "reason": "defective: wrong-content (contains Timothy Dexter instead of Bucke Cosmic Consciousness)"
+      },
+      {
+        "id": "book-free-139",
+        "title": "Poise and Power",
+        "author": "Christian D. Larson (1901)",
+        "reason": "defective: wrong-content (contains 18th-c treatise instead of Larson Poise and Power)"
+      },
+      {
+        "id": "book-free-140",
+        "title": "Your Forces and How to Use Them",
+        "author": "Christian D. Larson (1912)",
+        "reason": "defective: wrong-content (contains poetry anthology instead of Larson Your Forces)"
+      },
+      {
+        "id": "book-free-142",
+        "title": "The Light of Asia",
+        "author": "Sir Edwin Arnold (1879)",
+        "reason": "defective: wrong-content (contains Upanishads instead of Arnold Light of Asia)"
+      },
+      {
+        "id": "book-free-143",
+        "title": "The Book of Tea",
+        "author": "Okakura Kakuzo (1906)",
+        "reason": "defective: wrong-content (contains Hunt Manual of Photography instead of Okakura Book of Tea)"
+      },
+      {
+        "id": "book-free-144",
+        "title": "Principles of War",
+        "author": "General Carl von Clausewitz (1909)",
+        "reason": "defective: wrong-content (contains OSS Simple Sabotage Manual instead of Clausewitz Principles of War)"
+      },
+      {
+        "id": "book-free-146",
+        "title": "The Gospel of Wealth and Other Timely Essays",
+        "author": "Andrew Carnegie (1889)",
+        "reason": "defective: wrong-content (contains Florida abolitionist tract instead of Carnegie Gospel of Wealth)"
+      },
+      {
+        "id": "book-free-147",
+        "title": "The Hidden Power and Other Papers upon Mental Science",
+        "author": "Thomas Troward (1916)",
+        "reason": "defective: wrong-content (contains poetry anthology instead of Troward Hidden Power)"
+      },
+      {
+        "id": "book-free-149",
+        "title": "The Dore Lectures on Mental Science",
+        "author": "Thomas Troward (1909)",
+        "reason": "defective: wrong-content (contains natural history of otters instead of Troward Dore Lectures)"
+      },
+      {
+        "id": "book-free-150",
+        "title": "Lessons in Truth",
+        "author": "H. Emilie Cady (1903)",
+        "reason": "defective: wrong-content (contains Augustan Reprint pamphlet instead of Cady Lessons in Truth)"
+      },
+      {
+        "id": "book-free-151",
+        "title": "New Hampshire: A Poem with Notes and Grace Notes",
+        "author": "Robert Frost (1923)",
+        "reason": "defective: wrong-content (contains The Little Review instead of Frost New Hampshire)"
+      },
+      {
+        "id": "book-free-182",
+        "title": "My Antonia",
+        "author": "Willa Cather (1918)",
+        "reason": "defective: wrong-content (contains O Pioneers! instead of Cather My Antonia)"
+      },
+      {
+        "id": "book-free-183",
+        "title": "O Pioneers!",
+        "author": "Willa Cather (1913)",
+        "reason": "defective: wrong-content (contains poetry book instead of Cather O Pioneers!)"
+      },
+      {
+        "id": "book-free-201",
+        "title": "Rob Roy",
+        "author": "Sir Walter Scott (1817)",
+        "reason": "defective: wrong-content (contains Robin Hood stories instead of Scott Rob Roy)"
+      },
+      {
+        "id": "book-free-213",
+        "title": "Shakespeare's Sonnets",
+        "author": "William Shakespeare (1609)",
+        "reason": "defective: wrong-content (contains Blake Songs of Innocence instead of Shakespeare Sonnets)"
+      },
+      {
+        "id": "book-free-214",
+        "title": "Dubliners",
+        "author": "James Joyce (1914)",
+        "reason": "defective: wrong-content (contains Stephens Irish Fairy Tales instead of Joyce Dubliners)"
+      },
+      {
+        "id": "book-free-221",
+        "title": "Of Human Bondage",
+        "author": "W. Somerset Maugham (1915)",
+        "reason": "defective: wrong-content (contains Hewlett Open Country instead of Maugham Of Human Bondage)"
+      },
+      {
+        "id": "book-free-226",
+        "title": "The Sea-Wolf",
+        "author": "Jack London (1904)",
+        "reason": "defective: wrong-content (contains London Iron Heel/essays instead of The Sea-Wolf)"
+      },
+      {
+        "id": "book-free-228",
+        "title": "The Iron Heel",
+        "author": "Jack London (1908)",
+        "reason": "defective: wrong-content (contains London Adventure instead of The Iron Heel)"
+      },
+      {
+        "id": "book-paid-40",
+        "title": "Above Life's Turmoil",
+        "author": "James Allen (1910)",
+        "reason": "defective: wrong-content (contains Walpole The Secret City instead of Allen Above Life's Turmoil)"
+      },
+      {
+        "id": "book-paid-41",
+        "title": "Fourteen Lessons in Yogi Philosophy and Oriental Occultism",
+        "author": "Yogi Ramacharaka (1904)",
+        "reason": "defective: wrong-content (contains Cloyster novel instead of Ramacharaka Fourteen Lessons)"
+      },
+      {
+        "id": "book-paid-42",
+        "title": "In Tune with the Infinite",
+        "author": "Ralph Waldo Trine (1897)",
+        "reason": "defective: wrong-content (contains checkers manual instead of Trine In Tune with the Infinite)"
+      },
+      {
+        "id": "book-paid-44",
+        "title": "Thoughts Are Things",
+        "author": "Prentice Mulford (1918)",
+        "reason": "defective: wrong-content (contains Lady Gregory Poets and Dreamers instead of Mulford Thoughts Are Things)"
+      },
+      {
+        "id": "book-paid-45",
+        "title": "Thought Vibration or the Law of Attraction in the Thought World",
+        "author": "William Walker Atkinson (1908)",
+        "reason": "defective: wrong-content (contains Quebec tourist guide instead of Atkinson Thought Vibration)"
+      },
+      {
+        "id": "book-paid-46",
+        "title": "Kwaidan: Stories and Studies of Strange Things",
+        "author": "Lafcadio Hearn (1905)",
+        "reason": "defective: wrong-content (contains Werner China of the Chinese instead of Hearn Kwaidan)"
+      },
+      {
+        "id": "book-paid-47",
+        "title": "Glimpses of Unfamiliar Japan",
+        "author": "Lafcadio Hearn (1894)",
+        "reason": "defective: wrong-content (contains treatise on prayer instead of Hearn Glimpses of Unfamiliar Japan)"
+      },
+      {
+        "id": "book-paid-49",
+        "title": "Memory: How to Develop, Train and Use It",
+        "author": "William Walker Atkinson (1909)",
+        "reason": "defective: wrong-content (contains British travel book instead of Atkinson Memory)"
+      },
+      {
+        "id": "book-paid-52",
+        "title": "On the Principles of Political Economy and Taxation",
+        "author": "David Ricardo (1817)",
+        "reason": "defective: wrong-content (contains Victorian novel instead of Ricardo Principles of Political Economy)"
+      },
+      {
+        "id": "book-paid-56",
+        "title": "The Art and Science of Personal Magnetism",
+        "author": "Theron Q. Dumont (1913)",
+        "reason": "defective: wrong-content (contains King Queen of Bedlam instead of Dumont Personal Magnetism)"
+      },
+      {
+        "id": "book-paid-57",
+        "title": "The Empire of Business",
+        "author": "Andrew Carnegie (1902)",
+        "reason": "defective: wrong-content (contains Morrison Martin Hewitt instead of Carnegie Empire of Business)"
+      },
+      {
+        "id": "book-paid-58",
+        "title": "My Life and Work",
+        "author": "Henry Ford (1922)",
+        "reason": "defective: wrong-content (contains 1964 brokerage novel instead of Ford My Life and Work)"
+      },
+      {
+        "id": "book-paid-59",
+        "title": "The Edinburgh Lectures on Mental Science",
+        "author": "Thomas Troward (1909)",
+        "reason": "defective: wrong-content (contains Parish Buenos Ayres instead of Troward Edinburgh Lectures)"
+      },
+      {
+        "id": "book-paid-64",
+        "title": "Character",
+        "author": "Samuel Smiles (1871)",
+        "reason": "defective: wrong-content (contains Miehle printing press miscellany instead of Smiles Character)"
+      },
+      {
+        "id": "book-paid-65",
+        "title": "The Art of Money Getting; or, Golden Rules for Making Money",
+        "author": "P. T. Barnum (1880)",
+        "reason": "defective: wrong-content (contains Ruskin Munera Pulveris instead of Barnum Art of Money Getting)"
+      },
+      {
+        "id": "book-paid-66",
+        "title": "The Principles of Scientific Management",
+        "author": "Frederick Winslow Taylor (1911)",
+        "reason": "defective: wrong-content (contains Carnegie biography instead of Taylor Scientific Management)"
+      },
+      {
+        "id": "book-paid-68",
+        "title": "Under Western Eyes",
+        "author": "Joseph Conrad (1911)",
+        "reason": "defective: wrong-content (contains Melville Moby-Dick instead of Conrad Under Western Eyes)"
+      },
+      {
+        "id": "book-paid-69",
+        "title": "The Praise of Folly",
+        "author": "Desiderius Erasmus (1511)",
+        "reason": "defective: wrong-content (contains Montaigne Essays instead of Erasmus Praise of Folly)"
+      },
+      {
+        "id": "book-paid-76",
+        "title": "Martin Eden",
+        "author": "Jack London (1909)",
+        "reason": "defective: wrong-content (contains London The Sea-Wolf instead of Martin Eden)"
+      },
+      {
+        "id": "book-paid-6",
+        "title": "The Mysterious Affair at Styles (PDF)",
+        "author": "Agatha Christie (1920)",
+        "reason": "defective: abrupt-ending (ends with unclosed dash/quote)"
+      },
+      {
+        "id": "book-free-8",
+        "title": "Raja Yoga & Karma Yoga (PDF)",
+        "author": "Swami Vivekananda (1896)",
+        "reason": "defective: abrupt-ending (ends with OCR-corrupted TOC appendix list)"
+      },
+      {
+        "id": "book-free-10",
+        "title": "The Autobiography of Benjamin Franklin (PDF)",
+        "author": "Benjamin Franklin (1791)",
+        "reason": "defective: abrupt-ending (ends with [Unfinished] marker)"
+      },
+      {
+        "id": "book-free-18",
+        "title": "Notes on Nursing & Health (PDF)",
+        "author": "Florence Nightingale (1859)",
+        "reason": "defective: abrupt-ending (ends in appended music catalog)"
+      },
+      {
+        "id": "book-free-19",
+        "title": "Self-Reliance & Essays (PDF)",
+        "author": "Ralph Waldo Emerson (1841)",
+        "reason": "defective: abrupt-ending (ends on bare heading THE AMERICAN SCHOLAR)"
+      },
+      {
+        "id": "book-paid-27",
+        "title": "Relativity: The Special and General Theory (PDF)",
+        "author": "Albert Einstein (1916)",
+        "reason": "defective: abrupt-ending (ends mid-equation G = gravitational field)"
+      },
+      {
+        "id": "book-free-63",
+        "title": "The Scarlet Letter",
+        "author": "Nathaniel Hawthorne (1850)",
+        "reason": "defective: abrupt-ending (ends in transcriber errata notes)"
+      },
+      {
+        "id": "book-free-86",
+        "title": "Aesop's Fables",
+        "author": "Aesop (1884)",
+        "reason": "defective: abrupt-ending (ends in unpunctuated fables index list)"
+      },
+      {
+        "id": "book-free-92",
+        "title": "The Tempest",
+        "author": "William Shakespeare (1623)",
+        "reason": "defective: abrupt-ending (ends with trailing line number 20)"
+      },
+      {
+        "id": "book-free-95",
+        "title": "Journey to the Center of the Earth",
+        "author": "Jules Verne (1864)",
+        "reason": "defective: abrupt-ending (ends with unpunctuated footer End of the Voyage Extraordinaire)"
+      },
+      {
+        "id": "book-free-99",
+        "title": "Tarzan of the Apes",
+        "author": "Edgar Rice Burroughs (1912)",
+        "reason": "defective: abrupt-ending (ends with sequel promo blurb)"
+      },
+      {
+        "id": "book-free-114",
+        "title": "The Master Key System",
+        "author": "Charles F. Haanel (1916)",
+        "reason": "defective: abrupt-ending (ends with unpunctuated attribution)"
+      },
+      {
+        "id": "book-free-115",
+        "title": "Your Invisible Power",
+        "author": "Genevieve Behrend (1921)",
+        "reason": "defective: abrupt-ending (ends with garbled OCR string)"
+      },
+      {
+        "id": "book-free-117",
+        "title": "The Way to Wealth",
+        "author": "Benjamin Franklin (1758)",
+        "reason": "defective: abrupt-ending (truncated mid-word on any po)"
+      },
+      {
+        "id": "book-free-128",
+        "title": "The Confessions of St. Augustine",
+        "author": "Saint Augustine (1909)",
+        "reason": "defective: abrupt-ending (ends with unpunctuated Latin colophon)"
+      },
+      {
+        "id": "book-free-153",
+        "title": "Thrift",
+        "author": "Samuel Smiles (1875)",
+        "reason": "defective: abrupt-ending (ends mid-index entry)"
+      },
+      {
+        "id": "book-free-180",
+        "title": "The House of Mirth",
+        "author": "Edith Wharton (1905)",
+        "reason": "defective: abrupt-ending (ends in transcriber credits)"
+      },
+      {
+        "id": "book-free-191",
+        "title": "Moll Flanders",
+        "author": "Daniel Defoe (1722)",
+        "reason": "defective: abrupt-ending (ends with unpunctuated date line)"
+      },
+      {
+        "id": "book-free-194",
+        "title": "The Life and Opinions of Tristram Shandy, Gentleman",
+        "author": "Laurence Sterne (1759)",
+        "reason": "defective: abrupt-ending (incomplete: ends at END OF THE FOURTH VOLUME)"
+      },
+      {
+        "id": "book-paid-31",
+        "title": "The Victorious Attitude",
+        "author": "Orison Swett Marden (1916)",
+        "reason": "defective: giant-blob (16 unsplit chapter-paragraphs, ends in PG trademark license)"
+      },
+      {
+        "id": "book-paid-32",
+        "title": "The Science of Being Great",
+        "author": "Wallace D. Wattles (1910)",
+        "reason": "defective: abrupt-ending (truncated mid-word)"
+      },
+      {
+        "id": "book-paid-33",
+        "title": "Pushing to the Front",
+        "author": "Orison Swett Marden (1894)",
+        "reason": "defective: abrupt-ending (retains Gutenberg footer line)"
+      },
+      {
+        "id": "book-paid-37",
+        "title": "Totem and Taboo",
+        "author": "Sigmund Freud (1913)",
+        "reason": "defective: abrupt-ending (ends in transcriber errata note)"
+      },
+      {
+        "id": "book-paid-50",
+        "title": "The Influence of Sea Power Upon History",
+        "author": "Alfred Thayer Mahan (1890)",
+        "reason": "defective: abrupt-ending (ends in ASCII table border)"
+      },
+      {
+        "id": "book-paid-70",
+        "title": "Ulysses",
+        "author": "James Joyce (1922)",
+        "reason": "defective: abrupt-ending (ends on date range 1914-1921)"
+      },
+      {
+        "id": "book-paid-74",
+        "title": "The Age of Innocence",
+        "author": "Edith Wharton (1920)",
+        "reason": "defective: abrupt-ending (ends on bare heading A Note on the Text)"
+      },
+      {
+        "id": "book-paid-78",
+        "title": "An Essay Concerning Human Understanding",
+        "author": "John Locke (1689)",
+        "reason": "defective: abrupt-ending (incomplete: ends at END OF VOLUME I)"
+      },
+      {
+        "id": "book-paid-80",
+        "title": "The Expression of the Emotions in Man and Animals",
+        "author": "Charles Darwin (1872)",
+        "reason": "defective: giant-blob (14 unsplit chapter-paragraphs, truncated in PG trademark license)"
+      }
+    ]
+  },
+  "newReader": {
+    "directOpenResults": {
+      "book-paid-2": {
+        "returned": false,
+        "modalOpened": false
+      },
+      "book-paid-7": {
+        "returned": false,
+        "modalOpened": false
+      },
+      "book-free-7": {
+        "returned": false,
+        "modalOpened": false
+      },
+      "book-paid-19": {
+        "returned": false,
+        "modalOpened": false
+      },
+      "book-paid-21": {
+        "returned": false,
+        "modalOpened": false
+      },
+      "book-free-119": {
+        "returned": false,
+        "modalOpened": false
+      }
+    }
+  }
+}

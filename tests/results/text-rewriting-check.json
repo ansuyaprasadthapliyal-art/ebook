@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-10-12T17:45:13.643Z",
+  "status": "PASS",
+  "bookId": "book-free-2",
+  "totalSourceParagraphs": 131,
+  "exactUnmodifiedParagraphs": 131,
+  "mismatchesCount": 0,
+  "mismatches": [],
+  "underscorePreservedInHighlightFn": true
+}

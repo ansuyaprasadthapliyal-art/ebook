@@ -1285,7 +1285,8 @@ let readerSettings = loadJSON(STORAGE_KEYS.settings, {
   lighting: 'daylight',
   brightness: 100
 });
-let websiteTheme = localStorage.getItem(STORAGE_KEYS.websiteTheme) || 'eyecare';
+let websiteTheme = 'teal';
+try { localStorage.setItem(STORAGE_KEYS.websiteTheme, 'teal'); } catch (e) {}
 
 let deviceId = getOrCreateDeviceId();
 let accountsDb = loadJSON(STORAGE_KEYS.accountsDb, {});
@@ -7927,16 +7928,12 @@ if (typeof window !== 'undefined') {
 }
 
 function applyWebsiteTheme() {
-  const validTheme = THEME_EFFECTS_CATALOG.some(t => t.id === websiteTheme)
-    ? websiteTheme
-    : 'eyecare';
-  websiteTheme = validTheme;
-  document.documentElement.setAttribute('data-app-theme', validTheme);
-  const theme = THEME_EFFECTS_CATALOG.find(t => t.id === validTheme) || THEME_EFFECTS_CATALOG[0];
+  websiteTheme = 'teal';
+  document.documentElement.setAttribute('data-app-theme', 'teal');
   const activeSwatch = document.getElementById('active-theme-swatch');
   const activeName = document.getElementById('active-theme-name');
-  if (activeSwatch) activeSwatch.style.background = theme.swatch;
-  if (activeName) activeName.textContent = theme.name;
+  if (activeSwatch) activeSwatch.style.background = 'linear-gradient(135deg, #0d9488, #14b8a6)';
+  if (activeName) activeName.textContent = 'Spatial Teal';
 }
 
 function escapeHTML(str) {

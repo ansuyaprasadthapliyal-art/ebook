@@ -1,490 +1,38 @@
 /* ========================================================
-   LIRÉA READER (BOOXREADER-INSPIRED DESIGN SYSTEM)
-   24 Eye-Safe Light & Warm Readable Paper Themes (No Overly Dark Themes)
+   LIRÉA BOOKS — SPATIAL UI CONCEPT 1: FLOATING GLASS PAVILION
+   Deep Oceanic Obsidian Teal Frosted Glassmorphism
+   Ultra-High Performance Unified Spatial Theme Architecture
    ======================================================== */
 :root,
-[data-app-theme="eyecare"] {
-  --bg-app: #d7e4d8;
-  --bg-sidebar: #cad9cc;
-  --bg-surface: #e3efe4;
-  --bg-elevated: #d0dfd1;
-  --bg-reader: #dce8dd;
-  --text-primary: #16281b;
-  --text-secondary: #354f3c;
-  --text-muted: #526e59;
-  --border-color: rgba(27, 46, 32, 0.12);
-  --border-strong: rgba(27, 46, 32, 0.24);
-  --accent-crimson: #9c2b34;
-  --accent-gold: #ae7720;
-  --accent-soft: rgba(156, 43, 52, 0.12);
-  --shadow-card: 0 10px 26px rgba(27, 46, 32, 0.08);
-  --bg-pattern: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.32), transparent 60%);
-}
-
-/* 2. Warm Maple Wood (Light Golden Woodgrain Paper — Crisp Dark Ink) */
-[data-app-theme="wooden"] {
-  --bg-app: #ead9c3;
-  --bg-sidebar: #dfccb2;
-  --bg-surface: #f4e7d4;
-  --bg-elevated: #e5d2b8;
-  --bg-reader: #f1e2cc;
-  --text-primary: #291a0e;
-  --text-secondary: #543922;
-  --text-muted: #785538;
-  --border-color: rgba(58, 36, 18, 0.13);
-  --border-strong: rgba(58, 36, 18, 0.25);
-  --accent-crimson: #9e2a25;
-  --accent-gold: #b06d18;
-  --accent-soft: rgba(158, 42, 37, 0.12);
-  --shadow-card: 0 10px 26px rgba(58, 36, 18, 0.1);
-  --bg-pattern:
-    repeating-linear-gradient(
-      90deg,
-      rgba(130, 85, 45, 0.045) 0px,
-      rgba(130, 85, 45, 0.045) 2px,
-      transparent 2px,
-      transparent 10px
-    ),
-    linear-gradient(135deg, rgba(255, 248, 236, 0.45), rgba(185, 140, 90, 0.1));
-}
-
-/* 3. Vintage Sepia */
-[data-app-theme="sepia"] {
-  --bg-app: #efe4ce;
-  --bg-sidebar: #e6d8bd;
-  --bg-surface: #f7eedb;
-  --bg-elevated: #eadbc0;
-  --bg-reader: #f4ead5;
-  --text-primary: #2e2216;
-  --text-secondary: #594530;
-  --text-muted: #7d644b;
-  --border-color: rgba(59, 45, 31, 0.12);
-  --border-strong: rgba(59, 45, 31, 0.23);
-  --accent-crimson: #9e2828;
-  --accent-gold: #b8731a;
-  --accent-soft: rgba(158, 40, 40, 0.12);
-  --shadow-card: 0 10px 26px rgba(59, 45, 31, 0.09);
-  --bg-pattern: radial-gradient(circle at 50% 30%, rgba(255, 248, 231, 0.4), rgba(166, 130, 86, 0.08));
-}
-
-/* 4. Crisp Day Paper */
-[data-app-theme="light"] {
-  --bg-app: #f7f5f0;
-  --bg-sidebar: #efeae1;
-  --bg-surface: #ffffff;
-  --bg-elevated: #f3efe6;
-  --bg-reader: #fbf9f5;
-  --text-primary: #181a1d;
-  --text-secondary: #484e5c;
-  --text-muted: #6e7685;
-  --border-color: rgba(28, 30, 33, 0.1);
-  --border-strong: rgba(28, 30, 33, 0.2);
-  --accent-crimson: #b02530;
-  --accent-gold: #c9821e;
-  --accent-soft: rgba(176, 37, 48, 0.1);
-  --shadow-card: 0 10px 28px rgba(28, 30, 33, 0.07);
-  --bg-pattern: none;
-}
-
-/* 5. Soft Pearl Slate (Replaces Dark Obsidian with Soft Daylight Slate) */
+[data-app-theme="teal"],
+[data-app-theme="eyecare"],
+[data-app-theme="wooden"],
+[data-app-theme="sepia"],
+[data-app-theme="light"],
 [data-app-theme="dark"] {
-  --bg-app: #e2e7ee;
-  --bg-sidebar: #d5dce6;
-  --bg-surface: #eef2f7;
-  --bg-elevated: #dce2eb;
-  --bg-reader: #eaeff5;
-  --text-primary: #18202c;
-  --text-secondary: #3b485c;
-  --text-muted: #5d6b82;
-  --border-color: rgba(24, 32, 44, 0.11);
-  --border-strong: rgba(24, 32, 44, 0.22);
-  --accent-crimson: #a82834;
-  --accent-gold: #b5761e;
-  --accent-soft: rgba(168, 40, 52, 0.11);
-  --shadow-card: 0 10px 26px rgba(24, 32, 44, 0.08);
-  --bg-pattern: none;
-}
-
-/* 6. Blush Rosewood Paper (Warm Rose-Tinted Parchment) */
-[data-app-theme="rosewood"] {
-  --bg-app: #f2dfe3;
-  --bg-sidebar: #e8d0d6;
-  --bg-surface: #fbf0f2;
-  --bg-elevated: #edd8dd;
-  --bg-reader: #f7e8eb;
-  --text-primary: #2d1419;
-  --text-secondary: #5c313a;
-  --text-muted: #82515b;
-  --border-color: rgba(70, 25, 35, 0.12);
-  --border-strong: rgba(70, 25, 35, 0.24);
-  --accent-crimson: #a32234;
-  --accent-gold: #b06e1a;
-  --accent-soft: rgba(163, 34, 52, 0.12);
-  --shadow-card: 0 10px 26px rgba(70, 25, 35, 0.08);
+  --bg-app: #020f0e;
+  --bg-sidebar: rgba(4, 25, 24, 0.75);
+  --bg-surface: rgba(8, 38, 36, 0.62);
+  --bg-elevated: rgba(12, 48, 46, 0.58);
+  --bg-reader: #06201f;
+  --text-primary: #f0fdfa;
+  --text-secondary: #99f6e4;
+  --text-muted: #5eead4;
+  --border-color: rgba(45, 212, 191, 0.18);
+  --border-strong: rgba(45, 212, 191, 0.38);
+  --accent-crimson: #14b8a6;
+  --accent-teal: #14b8a6;
+  --accent-cyan: #2dd4bf;
+  --accent-gold: #2dd4bf;
+  --accent-soft: rgba(20, 184, 166, 0.16);
+  --shadow-card: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 20px rgba(20, 184, 166, 0.14);
+  --shadow-spatial: 0 24px 50px rgba(0, 0, 0, 0.6), 0 0 32px rgba(45, 212, 191, 0.22);
+  --glass-blur: blur(20px) saturate(180%);
   --bg-pattern:
-    repeating-linear-gradient(
-      90deg,
-      rgba(140, 50, 65, 0.03) 0px,
-      rgba(140, 50, 65, 0.03) 3px,
-      transparent 3px,
-      transparent 12px
-    );
-}
-
-/* 7. Zen Bamboo (Golden Woven Bamboo Grain Effect) */
-[data-app-theme="bamboo"] {
-  --bg-app: #e7dec3;
-  --bg-sidebar: #ddd1b0;
-  --bg-surface: #f1e9d2;
-  --bg-elevated: #e2d6b5;
-  --bg-reader: #ece3c9;
-  --text-primary: #241e10;
-  --text-secondary: #4f442b;
-  --text-muted: #736443;
-  --border-color: rgba(45, 38, 22, 0.12);
-  --border-strong: rgba(45, 38, 22, 0.24);
-  --accent-crimson: #9e2d24;
-  --accent-gold: #9c6b19;
-  --accent-soft: rgba(158, 45, 36, 0.12);
-  --shadow-card: 0 10px 26px rgba(45, 38, 22, 0.09);
-  --bg-pattern:
-    repeating-linear-gradient(
-      0deg,
-      rgba(120, 95, 45, 0.05) 0px,
-      rgba(120, 95, 45, 0.05) 1px,
-      transparent 1px,
-      transparent 7px
-    );
-}
-
-/* 8. Ancient Vellum (Aged Manuscript Parchment Effect) */
-[data-app-theme="parchment"] {
-  --bg-app: #e8d5b5;
-  --bg-sidebar: #dec69f;
-  --bg-surface: #f2e2c6;
-  --bg-elevated: #e3cca6;
-  --bg-reader: #eeddc0;
-  --text-primary: #261a0e;
-  --text-secondary: #523b23;
-  --text-muted: #78593a;
-  --border-color: rgba(74, 50, 25, 0.14);
-  --border-strong: rgba(74, 50, 25, 0.26);
-  --accent-crimson: #8f1d21;
-  --accent-gold: #a86514;
-  --accent-soft: rgba(143, 29, 33, 0.13);
-  --shadow-card: 0 12px 28px rgba(60, 38, 16, 0.11);
-  --bg-pattern:
-    radial-gradient(ellipse at center, rgba(255, 248, 232, 0.45) 0%, rgba(138, 98, 52, 0.14) 100%);
-}
-
-/* 9. Warm Saddle Chamois (Soft Tan Folio Paper) */
-[data-app-theme="leather"] {
-  --bg-app: #ecddd0;
-  --bg-sidebar: #e0cebe;
-  --bg-surface: #f6ebe1;
-  --bg-elevated: #e6d5c6;
-  --bg-reader: #f2e4d8;
-  --text-primary: #291c14;
-  --text-secondary: #573e30;
-  --text-muted: #7d5d4b;
-  --border-color: rgba(55, 35, 22, 0.12);
-  --border-strong: rgba(55, 35, 22, 0.24);
-  --accent-crimson: #9e2b25;
-  --accent-gold: #ad6c1b;
-  --accent-soft: rgba(158, 43, 37, 0.12);
-  --shadow-card: 0 10px 26px rgba(55, 35, 22, 0.09);
-  --bg-pattern: none;
-}
-
-/* 10. Belgian Warm Linen (Cross-Woven Flax Canvas Effect) */
-[data-app-theme="linen"] {
-  --bg-app: #ece7dc;
-  --bg-sidebar: #e2dcd0;
-  --bg-surface: #f5f1e8;
-  --bg-elevated: #e6e0d3;
-  --bg-reader: #f1ede3;
-  --text-primary: #201e1a;
-  --text-secondary: #4f4b42;
-  --text-muted: #757064;
-  --border-color: rgba(37, 35, 31, 0.11);
-  --border-strong: rgba(37, 35, 31, 0.21);
-  --accent-crimson: #a32931;
-  --accent-gold: #b5761e;
-  --accent-soft: rgba(163, 41, 49, 0.11);
-  --shadow-card: 0 10px 25px rgba(37, 35, 31, 0.07);
-  --bg-pattern:
-    repeating-linear-gradient(0deg, rgba(80, 70, 55, 0.03) 0px, rgba(80, 70, 55, 0.03) 1px, transparent 1px, transparent 4px),
-    repeating-linear-gradient(90deg, rgba(80, 70, 55, 0.03) 0px, rgba(80, 70, 55, 0.03) 1px, transparent 1px, transparent 4px);
-}
-
-/* 11. Matte E-Ink Carta (Paperwhite Monochrome Display Effect) */
-[data-app-theme="eink"] {
-  --bg-app: #e8e9e4;
-  --bg-sidebar: #dedfd9;
-  --bg-surface: #f2f3ee;
-  --bg-elevated: #e2e3dd;
-  --bg-reader: #eeeee9;
-  --text-primary: #141514;
-  --text-secondary: #3d3f3d;
-  --text-muted: #666966;
-  --border-color: rgba(20, 21, 20, 0.15);
-  --border-strong: rgba(20, 21, 20, 0.32);
-  --accent-crimson: #222422;
-  --accent-gold: #4a4d4a;
-  --accent-soft: rgba(20, 21, 20, 0.1);
-  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.06);
-  --bg-pattern: none;
-}
-
-/* 12. Kyoto Matcha (Ceremonial Green Tea Leaf) */
-[data-app-theme="matcha"] {
-  --bg-app: #dce5ce;
-  --bg-sidebar: #cfdabd;
-  --bg-surface: #e7efda;
-  --bg-elevated: #d5e0c4;
-  --bg-reader: #e2ebd4;
-  --text-primary: #1a2614;
-  --text-secondary: #3d5232;
-  --text-muted: #5d7550;
-  --border-color: rgba(30, 43, 24, 0.11);
-  --border-strong: rgba(30, 43, 24, 0.22);
-  --accent-crimson: #9e2c34;
-  --accent-gold: #9c721c;
-  --accent-soft: rgba(158, 44, 52, 0.11);
-  --shadow-card: 0 10px 26px rgba(30, 43, 24, 0.08);
-  --bg-pattern: radial-gradient(circle at 80% 15%, rgba(255, 255, 255, 0.35), transparent 60%);
-}
-
-/* 13. Honey Candlelight (Warm Zero-Blue Amber Paper — High Readability) */
-[data-app-theme="candlelight"] {
-  --bg-app: #f4e2be;
-  --bg-sidebar: #ead4aa;
-  --bg-surface: #fbf0d8;
-  --bg-elevated: #eedbb2;
-  --bg-reader: #f8e8c8;
-  --text-primary: #2b1d0c;
-  --text-secondary: #593e1e;
-  --text-muted: #805c33;
-  --border-color: rgba(65, 42, 15, 0.13);
-  --border-strong: rgba(65, 42, 15, 0.25);
-  --accent-crimson: #a32c1f;
-  --accent-gold: #b86f14;
-  --accent-soft: rgba(184, 111, 20, 0.14);
-  --shadow-card: 0 10px 26px rgba(65, 42, 15, 0.09);
-  --bg-pattern: radial-gradient(circle at 50% 0%, rgba(255, 230, 175, 0.45), transparent 70%);
-}
-
-/* 14. Nordic Fjord (Misty Glacier Blue-Grey) */
-[data-app-theme="nordic"] {
-  --bg-app: #dce5ec;
-  --bg-sidebar: #cedae3;
-  --bg-surface: #e8eff4;
-  --bg-elevated: #d4dfe8;
-  --bg-reader: #e2eaf0;
-  --text-primary: #15222e;
-  --text-secondary: #3a4f63;
-  --text-muted: #5d758a;
-  --border-color: rgba(24, 38, 51, 0.11);
-  --border-strong: rgba(24, 38, 51, 0.22);
-  --accent-crimson: #a62b38;
-  --accent-gold: #b07822;
-  --accent-soft: rgba(166, 43, 56, 0.11);
-  --shadow-card: 0 10px 26px rgba(24, 38, 51, 0.08);
-  --bg-pattern: none;
-}
-
-/* 15. Soft Velvet Rose (Pastel Burgundy Cream Paper) */
-[data-app-theme="velvet"] {
-  --bg-app: #f0dce3;
-  --bg-sidebar: #e5ccd5;
-  --bg-surface: #f9edf1;
-  --bg-elevated: #ebd5dd;
-  --bg-reader: #f5e4ea;
-  --text-primary: #2b121b;
-  --text-secondary: #592c3c;
-  --text-muted: #804a5d;
-  --border-color: rgba(65, 20, 36, 0.12);
-  --border-strong: rgba(65, 20, 36, 0.24);
-  --accent-crimson: #a82440;
-  --accent-gold: #b3701e;
-  --accent-soft: rgba(168, 36, 64, 0.12);
-  --shadow-card: 0 10px 26px rgba(65, 20, 36, 0.08);
-  --bg-pattern: radial-gradient(circle at 50% 25%, rgba(255, 240, 245, 0.4), transparent 65%);
-}
-
-/* 16. Florentine Marble (Cool Alabaster Stone Veining Effect) */
-[data-app-theme="marble"] {
-  --bg-app: #edeef0;
-  --bg-sidebar: #e3e5e8;
-  --bg-surface: #f7f8fa;
-  --bg-elevated: #e7e9ec;
-  --bg-reader: #f3f4f6;
-  --text-primary: #181c22;
-  --text-secondary: #454d5b;
-  --text-muted: #6d7685;
-  --border-color: rgba(27, 31, 38, 0.1);
-  --border-strong: rgba(27, 31, 38, 0.2);
-  --accent-crimson: #9e2632;
-  --accent-gold: #b87c24;
-  --accent-soft: rgba(158, 38, 50, 0.1);
-  --shadow-card: 0 10px 28px rgba(27, 31, 38, 0.07);
-  --bg-pattern:
-    linear-gradient(125deg, transparent 35%, rgba(140, 150, 165, 0.06) 38%, transparent 41%),
-    linear-gradient(65deg, transparent 60%, rgba(140, 150, 165, 0.05) 63%, transparent 66%);
-}
-
-/* 17. Sahara Sandstone (Warm Terracotta Ochre Clay) */
-[data-app-theme="sandstone"] {
-  --bg-app: #ead6c0;
-  --bg-sidebar: #dfc7ad;
-  --bg-surface: #f4e4d2;
-  --bg-elevated: #e5ceb4;
-  --bg-reader: #efdec9;
-  --text-primary: #2b1b10;
-  --text-secondary: #5c3d28;
-  --text-muted: #825b41;
-  --border-color: rgba(51, 32, 20, 0.12);
-  --border-strong: rgba(51, 32, 20, 0.23);
-  --accent-crimson: #a82e24;
-  --accent-gold: #bf731b;
-  --accent-soft: rgba(168, 46, 36, 0.12);
-  --shadow-card: 0 10px 26px rgba(51, 32, 20, 0.09);
-  --bg-pattern: none;
-}
-
-/* 18. Provençal Dusk (Calming Botanical Lavender Mist) */
-[data-app-theme="lavender"] {
-  --bg-app: #e4dff0;
-  --bg-sidebar: #d8d1e8;
-  --bg-surface: #efeaf9;
-  --bg-elevated: #ddd6ed;
-  --bg-reader: #eae5f5;
-  --text-primary: #1f1830;
-  --text-secondary: #483c63;
-  --text-muted: #6e608c;
-  --border-color: rgba(35, 28, 53, 0.11);
-  --border-strong: rgba(35, 28, 53, 0.21);
-  --accent-crimson: #9e2b4b;
-  --accent-gold: #b37824;
-  --accent-soft: rgba(158, 43, 75, 0.11);
-  --shadow-card: 0 10px 26px rgba(35, 28, 53, 0.08);
-  --bg-pattern: none;
-}
-
-/* 19. Mint Woodland (Soft Botanical Meadow Paper) */
-[data-app-theme="forest"] {
-  --bg-app: #d5eadc;
-  --bg-sidebar: #c5dfd0;
-  --bg-surface: #e5f5eb;
-  --bg-elevated: #cee5d7;
-  --bg-reader: #dff0e6;
-  --text-primary: #13261b;
-  --text-secondary: #2f523e;
-  --text-muted: #4f755f;
-  --border-color: rgba(19, 38, 27, 0.12);
-  --border-strong: rgba(19, 38, 27, 0.23);
-  --accent-crimson: #9c2b34;
-  --accent-gold: #a67219;
-  --accent-soft: rgba(156, 43, 52, 0.11);
-  --shadow-card: 0 10px 26px rgba(19, 38, 27, 0.08);
-  --bg-pattern: none;
-}
-
-/* 20. Creamy Oat Latte (Soft Coffee & Warm Cream Paper) */
-[data-app-theme="espresso"] {
-  --bg-app: #ebe0d5;
-  --bg-sidebar: #dfd1c3;
-  --bg-surface: #f7efe7;
-  --bg-elevated: #e5d8ca;
-  --bg-reader: #f2e8df;
-  --text-primary: #241b15;
-  --text-secondary: #524034;
-  --text-muted: #786152;
-  --border-color: rgba(45, 32, 24, 0.12);
-  --border-strong: rgba(45, 32, 24, 0.23);
-  --accent-crimson: #9e2a2b;
-  --accent-gold: #b06e1c;
-  --accent-soft: rgba(158, 42, 43, 0.11);
-  --shadow-card: 0 10px 26px rgba(45, 32, 24, 0.08);
-  --bg-pattern: none;
-}
-
-/* 21. Sunlit Apricot Copper (Soft Peach-Bronze Paper) */
-[data-app-theme="copper"] {
-  --bg-app: #f0ddd1;
-  --bg-sidebar: #e5cdbe;
-  --bg-surface: #fbf0e9;
-  --bg-elevated: #ebd4c5;
-  --bg-reader: #f7e6dc;
-  --text-primary: #291810;
-  --text-secondary: #593828;
-  --text-muted: #805743;
-  --border-color: rgba(58, 30, 18, 0.12);
-  --border-strong: rgba(58, 30, 18, 0.24);
-  --accent-crimson: #a82e22;
-  --accent-gold: #b86d19;
-  --accent-soft: rgba(168, 46, 34, 0.12);
-  --shadow-card: 0 10px 26px rgba(58, 30, 18, 0.08);
-  --bg-pattern: none;
-}
-
-/* 22. Architect Daylight Grid (Soft Sky Drafting Paper) */
-[data-app-theme="blueprint"] {
-  --bg-app: #dae8f5;
-  --bg-sidebar: #cadbed;
-  --bg-surface: #ebf4fc;
-  --bg-elevated: #d3e3f2;
-  --bg-reader: #e3eef9;
-  --text-primary: #122438;
-  --text-secondary: #314f6e;
-  --text-muted: #547496;
-  --border-color: rgba(18, 36, 56, 0.12);
-  --border-strong: rgba(18, 36, 56, 0.24);
-  --accent-crimson: #9e2835;
-  --accent-gold: #ad721c;
-  --accent-soft: rgba(158, 40, 53, 0.11);
-  --shadow-card: 0 10px 26px rgba(18, 36, 56, 0.08);
-  --bg-pattern:
-    linear-gradient(rgba(30, 75, 125, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(30, 75, 125, 0.045) 1px, transparent 1px);
-}
-
-/* 23. Morning Starlight (Soft Periwinkle & Crisp Ink) */
-[data-app-theme="starlight"] {
-  --bg-app: #dfe4f7;
-  --bg-sidebar: #d1d8f0;
-  --bg-surface: #eff2fc;
-  --bg-elevated: #d8def5;
-  --bg-reader: #e8ecfa;
-  --text-primary: #171c36;
-  --text-secondary: #3b436e;
-  --text-muted: #616a96;
-  --border-color: rgba(23, 28, 54, 0.11);
-  --border-strong: rgba(23, 28, 54, 0.22);
-  --accent-crimson: #a32644;
-  --accent-gold: #b0741e;
-  --accent-soft: rgba(163, 38, 68, 0.11);
-  --shadow-card: 0 10px 26px rgba(23, 28, 54, 0.08);
-  --bg-pattern: none;
-}
-
-/* 24. Crystal Studio (Bright Ice-Ivory High-Contrast Paper) */
-[data-app-theme="cyber"] {
-  --bg-app: #e6ecf2;
-  --bg-sidebar: #d8e0e8;
-  --bg-surface: #f5f8fc;
-  --bg-elevated: #e0e7ef;
-  --bg-reader: #eef3f8;
-  --text-primary: #111824;
-  --text-secondary: #334155;
-  --text-muted: #58677d;
-  --border-color: rgba(17, 24, 36, 0.11);
-  --border-strong: rgba(17, 24, 36, 0.22);
-  --accent-crimson: #be123c;
-  --accent-gold: #0284c7;
-  --accent-soft: rgba(190, 18, 60, 0.11);
-  --shadow-card: 0 10px 26px rgba(17, 24, 36, 0.08);
-  --bg-pattern: none;
+    radial-gradient(circle at 50% 0%, rgba(20, 184, 166, 0.25) 0%, transparent 55%),
+    radial-gradient(circle at 85% 15%, rgba(45, 212, 191, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 15% 65%, rgba(13, 148, 136, 0.16) 0%, transparent 55%),
+    linear-gradient(180deg, #072625 0%, #031413 50%, #010a09 100%);
 }
 
 :root {
@@ -510,6 +58,7 @@ body {
   font-family: var(--font-sans);
   background-color: var(--bg-app);
   background-image: var(--bg-pattern, none);
+  background-attachment: fixed;
   color: var(--text-primary);
   min-height: 100vh;
   min-height: 100dvh;
@@ -11714,3 +11263,125 @@ body {
 
 
 
+
+
+/* ========================================================
+   SPATIAL UI CONCEPT 1: GLASS PAVILION COMPONENT ENHANCEMENTS
+   ======================================================== */
+.topbar {
+  background: rgba(4, 25, 24, 0.72) !important;
+  border-bottom: 1px solid rgba(45, 212, 191, 0.18) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.38) !important;
+}
+
+.app-sidebar {
+  background: rgba(3, 20, 19, 0.78) !important;
+  border-right: 1px solid rgba(45, 212, 191, 0.18) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+}
+
+.search-box {
+  background: rgba(8, 38, 36, 0.6) !important;
+  border: 1px solid rgba(45, 212, 191, 0.22) !important;
+  border-radius: 9999px !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.search-box:focus-within {
+  border-color: #2dd4bf !important;
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.25), 0 0 20px rgba(20, 184, 166, 0.25) !important;
+  background: rgba(12, 48, 46, 0.8) !important;
+}
+
+.shelf-tier-block {
+  background: rgba(6, 32, 30, 0.55) !important;
+  border: 1px solid rgba(45, 212, 191, 0.18) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+}
+
+.shelf-tier-header {
+  border-bottom: 1px solid rgba(45, 212, 191, 0.16) !important;
+}
+
+.book-card {
+  background: rgba(8, 38, 36, 0.6) !important;
+  border: 1px solid rgba(45, 212, 191, 0.18) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease !important;
+}
+
+.book-card:hover {
+  transform: translateY(-6px) scale(1.02) !important;
+  border-color: rgba(45, 212, 191, 0.48) !important;
+  background: rgba(12, 46, 44, 0.75) !important;
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.55), 0 0 24px rgba(20, 184, 166, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.lirea-brand-hero {
+  background: rgba(8, 38, 36, 0.55) !important;
+  border: 1px solid rgba(45, 212, 191, 0.22) !important;
+  border-radius: 20px !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(20, 184, 166, 0.12) !important;
+}
+
+.lirea-brand-hero a {
+  color: #2dd4bf !important;
+  transition: color 0.2s ease, text-shadow 0.2s ease !important;
+}
+
+.lirea-brand-hero a:hover {
+  color: #5eead4 !important;
+  text-shadow: 0 0 12px rgba(45, 212, 191, 0.6) !important;
+}
+
+.lirea-about-section {
+  background: rgba(8, 38, 36, 0.45) !important;
+  border-top: 1px solid rgba(45, 212, 191, 0.2) !important;
+  border-radius: 20px !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+.lirea-about-section a {
+  color: #2dd4bf !important;
+}
+
+.lirea-about-section a:hover {
+  color: #5eead4 !important;
+  text-shadow: 0 0 12px rgba(45, 212, 191, 0.6) !important;
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.25), rgba(45, 212, 191, 0.12)) !important;
+  color: #f0fdfa !important;
+  border-color: rgba(45, 212, 191, 0.38) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), 0 0 16px rgba(20, 184, 166, 0.2) !important;
+}
+
+.lirea-cat-circle-arrow {
+  background: rgba(8, 38, 36, 0.85) !important;
+  color: #2dd4bf !important;
+  border: 1px solid rgba(45, 212, 191, 0.35) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 14px rgba(45, 212, 191, 0.2) !important;
+}
+
+.lirea-cat-circle-arrow:hover {
+  background: #14b8a6 !important;
+  color: #020f0e !important;
+  border-color: #2dd4bf !important;
+  box-shadow: 0 10px 28px rgba(20, 184, 166, 0.5) !important;
+}
