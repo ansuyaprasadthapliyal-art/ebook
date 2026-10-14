@@ -325,8 +325,12 @@
       : { chapterIndex: 0, pageNumber: 1, pct: 0 };
     const isPaid = book.tier === 'paid';
     const owned = isPaid && typeof isBookOwned === 'function' && isBookOwned(book.id);
-    const priceLabel = owned ? 'Owned ✓' : (book.isImported ? 'Read' : (book.price || (isPaid ? '$10.99' : 'Free')));
     const rec = getCoverRecord(book);
+    const inCart = (typeof window.isInCart === 'function') ? window.isInCart(book.id) : false;
+    const isWishlisted = (typeof window.isInWishlist === 'function') ? window.isInWishlist(book.id) : false;
+    const localizedPrice = (typeof window.formatPrice === 'function')
+      ? (owned ? 'Owned ✓' : (book.isImported ? 'Read' : (isPaid ? window.formatPrice(book.price || 12.99) : 'Free')))
+      : (owned ? 'Owned ✓' : (book.isImported ? 'Read' : (book.price || (isPaid ? '$10.99' : 'Free'))));
     const deleteVaultBtnHtml = book.isImported
       ? `<button type="button" class="lirea-delete-imported-btn" data-delete-imported-book="${escapeHTML(book.id)}" title="Remove Book" aria-label="Remove ${escapeHTML(rec.title)}">✕</button>`
       : '';
@@ -342,14 +346,41 @@
           <h3 class="book-title" title="${escapeHTML(rec.title)}">${escapeHTML(rec.title)}</h3>
           <p class="book-author">${escapeHTML(rec.author)}</p>
 
-          <div class="book-meta-row" style="margin-top:6px;">
+          <div class="book-card-rating-row" style="margin-top:2px;">
+            <span class="star-score" style="color:#e37400; font-size:12px; font-weight:600;">★ 4.8</span>
+            <span style="color:#5f6368; font-size:11px;">(82.4k)</span>
+          </div>
+
+          <div class="book-meta-row" style="margin-top:4px;">
             <span class="book-category-tag">${escapeHTML(book.category)} • ${escapeHTML(rec.edition.replace(' Edition', ''))}</span>
             <span class="book-tier-tag ${owned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free')}">
-              ${escapeHTML(priceLabel)}
+              ${escapeHTML(localizedPrice)}
             </span>
           </div>
 
-          <div class="book-progress-wrap">
+          <div class="book-card-actions" style="margin-top:8px;">
+            <span class="book-card-price-tag ${!isPaid || owned ? 'free' : ''}">${escapeHTML(localizedPrice)}</span>
+            <div class="book-card-action-group">
+              <button type="button" class="book-card-wish-btn" data-action="wish" aria-label="Wishlist" title="${isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="${isWishlisted ? '#ef4444' : 'none'}" stroke="${isWishlisted ? '#ef4444' : 'currentColor'}" stroke-width="2">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </button>
+              ${isPaid && !owned
+                ? `
+                  <button type="button" class="book-card-sample-btn" data-action="sample" title="Read Free Sample">Sample</button>
+                  <button type="button" class="book-card-cart-btn ${inCart ? 'in-cart' : ''}" data-action="cart">${inCart ? 'In Cart ✓' : 'Add to Cart'}</button>
+                  <button type="button" class="book-card-buy-btn" data-action="buy" title="Buy with Razorpay">Buy</button>
+                `
+                : `
+                  <button type="button" class="book-card-sample-btn" data-action="sample" title="Read Free Sample">Sample</button>
+                  <button type="button" class="book-card-cart-btn" data-action="read">${owned ? 'Read' : 'Read Free'}</button>
+                `
+              }
+            </div>
+          </div>
+
+          <div class="book-progress-wrap" style="margin-top:6px;">
             <div class="book-progress-bar">
               <div class="book-progress-fill" style="width: ${prog.pct}%;"></div>
             </div>

@@ -346,7 +346,12 @@
           <h3 class="book-title" title="${escapeHTML(rec.title)}">${escapeHTML(rec.title)}</h3>
           <p class="book-author">${escapeHTML(rec.author)}</p>
 
-          <div class="book-meta-row" style="margin-top:6px;">
+          <div class="book-card-rating-row" style="margin-top:2px;">
+            <span class="star-score" style="color:#e37400; font-size:12px; font-weight:600;">★ 4.8</span>
+            <span style="color:#5f6368; font-size:11px;">(82.4k)</span>
+          </div>
+
+          <div class="book-meta-row" style="margin-top:4px;">
             <span class="book-category-tag">${escapeHTML(book.category)} • ${escapeHTML(rec.edition.replace(' Edition', ''))}</span>
             <span class="book-tier-tag ${owned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free')}">
               ${escapeHTML(localizedPrice)}

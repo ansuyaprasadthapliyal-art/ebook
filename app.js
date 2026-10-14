@@ -1244,6 +1244,9 @@ const STORAGE_KEYS = {
 };
 
 let libraryBooks = buildCompleteLibraryCatalog();
+if (typeof window !== 'undefined') {
+  window.libraryBooks = libraryBooks;
+}
 let readingProgress = loadJSON(STORAGE_KEYS.progress, {});
 let recentBookIds = loadJSON(STORAGE_KEYS.recentBooks, [
   'book-paid-1',
@@ -1356,6 +1359,9 @@ function sanitizeAccountsDbOnLoad() {
 sanitizeAccountsDbOnLoad();
 
 let purchasedBookIds = loadUserPurchasedBooks();
+if (typeof window !== 'undefined') {
+  window.purchasedBookIds = purchasedBookIds;
+}
 let pendingPurchaseBookId = null;
 
 activeNavMode = 'home'; // Default to 'home' so the Home tab opens immediately when intro ends or is skipped
@@ -2624,11 +2630,22 @@ function renderBookshelf() {
   if (libraryMasterHeader) {
     libraryMasterHeader.style.display = 'flex';
   }
+  const spotlightCard = document.getElementById('gpb-spotlight-card');
+  if (spotlightCard) {
+    spotlightCard.style.display = isHome ? 'flex' : 'none';
+  }
+  if (libraryMasterHeader) {
+    libraryMasterHeader.style.display = isHome ? 'none' : 'flex';
+  }
   if (recentSection) {
     recentSection.style.display = (activeNavMode === 'recent') ? 'block' : 'none';
   }
   if (paidSection) {
-    paidSection.style.display = (activeNavMode === 'paid') ? 'block' : 'none';
+    paidSection.style.display = (activeNavMode === 'paid' || isHome) ? 'block' : 'none';
+    const paidTitle = paidSection.querySelector('.shelf-tier-title');
+    const paidSub = paidSection.querySelector('.shelf-tier-sub');
+    if (paidTitle) paidTitle.textContent = isHome ? 'Top-selling ebooks' : 'Paid Editions';
+    if (paidSub) paidSub.textContent = isHome ? 'Popular collector editions on Google Play' : '50 Full-Length Collector Editions (200+ Pages Each)';
   }
   if (freeSection) {
     freeSection.style.display = (activeNavMode === 'free' || isHome) ? 'block' : 'none';
@@ -2642,6 +2659,13 @@ function renderBookshelf() {
       : `<div class="empty-state">No recent books found in this category.</div>`;
   }
 
+  if (isHome) {
+    paidGrid.classList.add('gpb-carousel-track');
+    paidGrid.classList.remove('bookshelf-grid');
+  } else {
+    paidGrid.classList.remove('gpb-carousel-track');
+    paidGrid.classList.add('bookshelf-grid');
+  }
   paidGrid.innerHTML = paidBooks.length > 0
     ? paidBooks.map(cardRenderer).join('')
     : `<div class="empty-state">No matching paid collector editions found in this category.</div>`;
@@ -10675,6 +10699,23 @@ window.handleFileImport = handleFileImport;
 window.isBookOwned = isBookOwned;
 window.playSanctuaryRevealSound = playSanctuaryRevealSound;
 window.openBookInReader = openBookInReader;
+window.setActiveNavMode = function(mode) {
+  activeNavMode = mode;
+  document.querySelectorAll('.sidebar-nav .nav-item').forEach(item => {
+    item.classList.toggle('active', item.getAttribute('data-nav-mode') === mode);
+  });
+  document.querySelectorAll('.gpb-subnav-bar .gpb-subnav-tab').forEach(tab => {
+    tab.classList.toggle('active', tab.getAttribute('data-nav-mode') === mode);
+  });
+  renderBookshelf();
+};
+window.setActiveCategoryFilter = function(catId) {
+  activeCategoryFilter = catId;
+  document.querySelectorAll('.gpb-genre-chip').forEach(chip => {
+    chip.classList.toggle('active', chip.getAttribute('data-genre-chip') === catId);
+  });
+  renderBookshelf();
+};
 window.finishIntro = finishIntro;
 window.dismissGoogleAuthGate = dismissGoogleAuthGate;
 

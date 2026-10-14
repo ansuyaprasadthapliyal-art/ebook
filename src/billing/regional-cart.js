@@ -1,3 +1,110 @@
+
+// ========================================================
+// GOOGLE PLAY BOOKS PRODUCT DETAILS MODAL ENGINE
+// ========================================================
+export function openGpbBookDetails(book) {
+  if (!book) return;
+  const modal = document.getElementById('gpb-book-details-modal');
+  if (!modal) return;
+
+  const isPaid = book.tier === 'paid';
+  const isOwned = (typeof window.isBookOwned === 'function') ? window.isBookOwned(book.id) : (isPaid && (window.purchasedBookIds || []).includes(book.id));
+  const inCart = (typeof window.isInCart === 'function') ? window.isInCart(book.id) : false;
+  const isWishlisted = (typeof window.isInWishlist === 'function') ? window.isInWishlist(book.id) : false;
+  const priceStr = isOwned ? 'Owned ✓' : (isPaid ? formatPrice(book.price || 12.99) : 'Free');
+
+  const titleEl = document.getElementById('gpb-details-title');
+  const authorEl = document.getElementById('gpb-details-author');
+  const catEl = document.getElementById('gpb-details-cat');
+  const pagesEl = document.getElementById('gpb-details-pages');
+  const priceEl = document.getElementById('gpb-details-price');
+  const coverBox = document.getElementById('gpb-details-cover-box');
+  const buyBtn = document.getElementById('gpb-details-buy-btn');
+  const sampleBtn = document.getElementById('gpb-details-sample-btn');
+  const cartBtn = document.getElementById('gpb-details-cart-btn');
+  const wishBtn = document.getElementById('gpb-details-wish-btn');
+  const descEl = document.getElementById('gpb-details-desc');
+
+  if (titleEl) titleEl.textContent = book.title;
+  if (authorEl) authorEl.textContent = book.author;
+  if (catEl) catEl.textContent = book.category || 'Curated Classics';
+  if (pagesEl) pagesEl.textContent = `${book.pages ? book.pages.length : (isPaid ? '240' : '180')} Pages`;
+  if (priceEl) priceEl.textContent = priceStr;
+  if (descEl) descEl.textContent = book.description || `Immerse yourself in "${book.title}" by ${book.author}. An unabridged collector edition with authentic page spreads, customizable reading typography, and Google sync.`;
+
+  if (coverBox) {
+    if (typeof window.renderCleanAuthenticCoverHTML === 'function') {
+      coverBox.innerHTML = window.renderCleanAuthenticCoverHTML(book);
+    } else {
+      coverBox.innerHTML = `<img src="covers/${book.id}.jpg?v=prev1" alt="${String(book.title || '')}" onerror="this.src='covers/cover-fallback.svg'">`;
+    }
+  }
+
+  if (buyBtn) {
+    if (isOwned) {
+      buyBtn.textContent = 'Read Now';
+      buyBtn.onclick = () => {
+        modal.style.display = 'none';
+        if (typeof window.openBookInReader === 'function') window.openBookInReader(book.id);
+      };
+    } else if (isPaid) {
+      buyBtn.textContent = `Buy for ${priceStr}`;
+      buyBtn.onclick = () => {
+        modal.style.display = 'none';
+        launchRazorpayPayment({
+          amountUsd: parseUsdNumeric(book.price),
+          bookIds: [book.id],
+          title: book.title,
+          description: `Full Collector Edition by ${book.author}`
+        });
+      };
+    } else {
+      buyBtn.textContent = 'Read Free';
+      buyBtn.onclick = () => {
+        modal.style.display = 'none';
+        if (typeof window.openBookInReader === 'function') window.openBookInReader(book.id);
+      };
+    }
+  }
+
+  if (sampleBtn) {
+    sampleBtn.style.display = isOwned ? 'none' : 'inline-block';
+    sampleBtn.onclick = () => {
+      modal.style.display = 'none';
+      openBookSample(book.id);
+    };
+  }
+
+  if (cartBtn) {
+    cartBtn.style.display = (isPaid && !isOwned) ? 'inline-block' : 'none';
+    cartBtn.textContent = inCart ? 'In Cart ✓' : 'Add to Cart';
+    cartBtn.onclick = () => {
+      addToCart(book.id);
+      cartBtn.textContent = 'In Cart ✓';
+    };
+  }
+
+  if (wishBtn) {
+    wishBtn.onclick = () => {
+      toggleWishlist(book.id);
+      const nowWish = (typeof window.isInWishlist === 'function') ? window.isInWishlist(book.id) : false;
+      const svg = wishBtn.querySelector('svg');
+      if (svg) svg.setAttribute('fill', nowWish ? '#ea4335' : 'none');
+    };
+  }
+
+  modal.style.display = 'flex';
+  modal.setAttribute('aria-hidden', 'false');
+
+  const closeBtn = document.getElementById('close-gpb-details-btn');
+  if (closeBtn) {
+    closeBtn.onclick = () => {
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+    };
+  }
+}
+
 /**
  * Liréa Books — Google Play Books Feature Suite & Razorpay Checkout Integration
  * 1. Dual Actions on Paid Books: "Free Sample" Preview vs "Add to Cart" / "Buy"
@@ -78,6 +185,56 @@ export function setBillingPreferences(countryCode, languageCode) {
         saveJSONSafe('lirea_accounts_db_v1', window.accountsDb);
       }
     }
+  }
+
+  // Handle Google Play Books Subnav Tabs
+  const subnav = document.getElementById('gpb-subnav-bar');
+  if (subnav) {
+    subnav.addEventListener('click', (e) => {
+      const tab = e.target.closest('.gpb-subnav-tab');
+      if (!tab) return;
+      if (tab.id === 'gpb-genres-tab-btn') {
+        const chips = document.getElementById('gpb-genre-chips');
+        if (chips) chips.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      const mode = tab.getAttribute('data-nav-mode');
+      if (!mode) return;
+      subnav.querySelectorAll('.gpb-subnav-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      if (typeof window.setActiveNavMode === 'function') {
+        window.setActiveNavMode(mode);
+      } else {
+        window.activeNavMode = mode;
+        if (typeof window.renderBookshelf === 'function') window.renderBookshelf();
+      }
+    });
+  }
+
+  // Handle Google Play Genre Filter Chips
+  const genreChips = document.getElementById('gpb-genre-chips');
+  if (genreChips) {
+    genreChips.addEventListener('click', (e) => {
+      const chip = e.target.closest('.gpb-genre-chip');
+      if (!chip) return;
+      const cat = chip.getAttribute('data-genre-chip');
+      genreChips.querySelectorAll('.gpb-genre-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+
+      if (typeof window.setActiveCategoryFilter === 'function') {
+        window.setActiveCategoryFilter(cat);
+      } else {
+        window.activeCategoryFilter = cat;
+        if (typeof window.renderBookshelf === 'function') window.renderBookshelf();
+      }
+    });
+  }
+
+  // Spotlight card price update
+  const spotlightPrice = document.getElementById('gpb-spotlight-price');
+  if (spotlightPrice) {
+    spotlightPrice.textContent = formatPrice(14.99);
   }
 
   updateTopbarRegionBadge();
@@ -452,15 +609,18 @@ export function checkoutCart() {
 // ========================================================
 export function openBookSample(bookId) {
   const books = window.libraryBooks || [];
-  const book = books.find(b => b.id === bookId);
+  let book = books.find(b => b.id === bookId);
+  if (!book && (bookId === 'book-focus-architecture' || !bookId)) {
+    book = books[0] || { id: 'book-focus-architecture', title: 'The Architecture of Focus & Deep Mind', author: 'Liréa Research Editorial', price: '$12.99' };
+  }
   if (!book) return;
 
   window.__lireaSampleMode = true;
-  window.__lireaSampleBookId = bookId;
+  window.__lireaSampleBookId = book.id || bookId;
 
   // Open book in reader bypassing login check for samples
   if (typeof window.openBookInReader === 'function') {
-    window.openBookInReader(bookId);
+    window.openBookInReader(book.id || bookId);
   }
 
   showReaderSampleBanner(book);
@@ -657,9 +817,16 @@ export function initRegionalCartModule() {
   // Intercept clicks on books for sample, cart, buy, and wish actions
   document.addEventListener('click', (e) => {
     const card = e.target.closest('.book-card');
-    if (!card || !card.hasAttribute('data-book-id')) return;
-    const bookId = card.getAttribute('data-book-id');
-    const book = (window.libraryBooks || []).find(b => b.id === bookId);
+    const spotlightCard = e.target.closest('.gpb-spotlight-card');
+    const actionEl = e.target.closest('[data-action]');
+    if (!card && !spotlightCard && !actionEl) return;
+
+    const bookId = actionEl?.getAttribute('data-book-id') || card?.getAttribute('data-book-id') || spotlightCard?.getAttribute('data-book-id') || 'book-focus-architecture';
+    const books = window.libraryBooks || [];
+    let book = books.find(b => b.id === bookId);
+    if (!book && (bookId === 'book-focus-architecture' || !bookId)) {
+      book = books[0] || { id: 'book-focus-architecture', title: 'The Architecture of Focus & Deep Mind', author: 'Liréa Research Editorial', price: '$12.99' };
+    }
 
     const sampleBtn = e.target.closest('[data-action="sample"]');
     if (sampleBtn) {
@@ -697,6 +864,14 @@ export function initRegionalCartModule() {
       e.stopPropagation();
       e.preventDefault();
       toggleWishlist(bookId);
+      return;
+    }
+
+    // Clicking card opens Google Play Books product details
+    if (card && book && !e.target.closest('[data-delete-imported-book]')) {
+      e.stopPropagation();
+      e.preventDefault();
+      openGpbBookDetails(book);
       return;
     }
   }, true);

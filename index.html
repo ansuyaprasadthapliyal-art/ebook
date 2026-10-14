@@ -503,6 +503,31 @@
           </div>
         </div>
       </header>
+      <!-- Google Play Books Sub-Navigation Tabs Bar -->
+      <nav class="gpb-subnav-bar" id="gpb-subnav-bar" aria-label="Google Play Books Navigation">
+        <button type="button" class="gpb-subnav-tab active" data-nav-mode="home">Ebooks</button>
+        <button type="button" class="gpb-subnav-tab" data-nav-mode="paid">Top-selling</button>
+        <button type="button" class="gpb-subnav-tab" data-nav-mode="free">Top free</button>
+        <button type="button" class="gpb-subnav-tab" data-nav-mode="recent">My books</button>
+        <button type="button" class="gpb-subnav-tab" id="gpb-genres-tab-btn">Genres ▾</button>
+      </nav>
+
+      <!-- Google Play Genre Filter Chips Bar -->
+      <div class="gpb-genre-chips-container" id="gpb-genre-chips">
+        <button type="button" class="gpb-genre-chip active" data-genre-chip="all">All</button>
+        <button type="button" class="gpb-genre-chip" data-genre-chip="Self-Help">Self-Help</button>
+        <button type="button" class="gpb-genre-chip" data-genre-chip="Finance">Finance</button>
+        <button type="button" class="gpb-genre-chip" data-genre-chip="Philosophy">Philosophy</button>
+        <button type="button" class="gpb-genre-chip" data-genre-chip="Psychology">Psychology</button>
+        <button type="button" class="gpb-genre-chip" data-genre-chip="Classics">Classics</button>
+        <button type="button" class="gpb-genre-chip" data-genre-chip="Fiction">Fiction</button>
+        <button type="button" class="gpb-genre-chip" data-genre-chip="Coding">Coding &amp; Tech</button>
+        <button type="button" class="gpb-genre-chip" data-genre-chip="Romance">Romance</button>
+        <button type="button" class="gpb-genre-chip" data-genre-chip="Sci-Fi">Sci-Fi</button>
+        <button type="button" class="gpb-genre-chip" data-genre-chip="History">History</button>
+        <button type="button" class="gpb-genre-chip" data-genre-chip="Biography">Biography</button>
+      </div>
+
 
     <!-- Slide-out Cart Drawer -->
     <div id="cart-drawer-backdrop" class="cart-drawer-backdrop" aria-hidden="true"></div>
@@ -586,48 +611,55 @@
            ==================================================== -->
       <section id="view-library" class="view-section active">
 
-        <!-- Panoramic Hero Banner (Matching Editorial Theme Reference) -->
-        <section id="scenic-hero-banner" class="scenic-hero-banner">
-          <div class="scenic-hero-overlay"></div>
-          <div class="scenic-hero-content">
-            <span class="scenic-hero-kicker">Digital Sanctuary &bull; 310 Legal Editions</span>
-            <h2 class="scenic-hero-title">Good Books Bright Minds</h2>
-            <p class="scenic-hero-sub">Discover timeless literature, philosophy, and curated masterpieces in a distraction-free digital sanctuary.</p>
-            <div class="scenic-hero-actions">
-              <button type="button" id="hero-explore-btn" class="scenic-hero-btn primary">
-                Explore Books &rarr;
+        <!-- Google Play Books Spotlight Featured Bestseller -->
+        <section id="gpb-spotlight-card" class="gpb-spotlight-card">
+          <div class="gpb-spotlight-meta">
+            <span class="gpb-spotlight-badge">⭐ FEATURED BESTSELLER • COLLECTOR EDITION</span>
+            <h2 class="gpb-spotlight-title">The Architecture of Focus &amp; Deep Mind</h2>
+            <p class="gpb-spotlight-sub">Master intentional attention, cognitive endurance, and high-impact intellectual flow in a distracted world.</p>
+            <div class="gpb-spotlight-rating-row">
+              <span class="stars">★★★★★ 4.8</span>
+              <span>(82.4k ratings)</span>
+              <span>•</span>
+              <span>240 Pages</span>
+              <span>•</span>
+              <span id="gpb-spotlight-price" style="font-weight:700; color:#34d399;">₹999</span>
+            </div>
+            <div class="gpb-spotlight-actions">
+              <button type="button" class="gpb-spotlight-btn-primary" data-action="buy" data-book-id="book-focus-architecture">
+                Buy Full Edition
               </button>
-              <button type="button" id="hero-video-btn" class="scenic-hero-btn secondary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                </svg>
-                Watch Video
+              <button type="button" class="gpb-spotlight-btn-secondary" data-action="sample" data-book-id="book-focus-architecture">
+                Read Free Sample
+              </button>
+              <button type="button" class="book-card-cart-btn" data-action="cart" data-book-id="book-focus-architecture" style="border-radius:24px; padding:10px 18px;">
+                Add to Cart
               </button>
             </div>
           </div>
-        </section>
-
-        <!-- Liréa Books Hero & Purpose Banner (Google OAuth & Brand Compliance) -->
-        <header id="lirea-brand-hero" class="lirea-brand-hero" style="padding: 24px 20px 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px;">
-          <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
-            <img src="logo-seal.png?v=3" alt="Liréa Books Logo" style="width: 44px; height: 44px; border-radius: 50%;">
-            <div>
-              <h1 style="font-size: 1.75rem; font-weight: 700; margin: 0; color: #ffffff;">Liréa Books</h1>
-              <p style="margin: 4px 0 0; color: #94a3b8; font-size: 0.95rem;">Digital Sanctuary &amp; Interactive Ebook Reader</p>
-            </div>
+          <div class="gpb-spotlight-cover-art">
+            <img src="covers/book-focus-architecture.jpg?v=prev1" alt="The Architecture of Focus" onerror="this.src='covers/cover-fallback.svg'">
           </div>
-          <p style="max-width: 820px; line-height: 1.6; color: #cbd5e1; font-size: 0.96rem; margin: 8px 0 12px 0;">
-            Welcome to <strong>Liréa Books</strong>. Explore over 310 full-length legal editions, classical literature, and educational masterpieces. Browse the library freely as a guest without needing to log in, enjoy distraction-free reading with authentic two-page spreads, and optionally sign in with Google to synchronize your reading progress across all devices.
+        
+        <!-- Liréa Books Brand & Google OAuth Verification Compliance -->
+        <footer class="lirea-gpb-footer">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <img src="logo-seal.png?v=3" alt="Liréa Books Wax Seal" style="width:28px; height:28px; border-radius:50%;">
+            <h1>Liréa Books</h1>
+          </div>
+          <p>
+            Liréa Books on Google Play. Access curated unabridged editions, classical literature, and educational masterpieces. Synchronize your reading progress across all devices with your verified Google account.
           </p>
-          <div style="display: flex; gap: 16px; font-size: 0.88rem; align-items: center;">
-            <a href="/privacy.html" style="color: #60a5fa; text-decoration: none; font-weight: 500;">Privacy Policy</a>
-            <span style="opacity: 0.4;">•</span>
-            <a href="/terms.html" style="color: #60a5fa; text-decoration: none; font-weight: 500;">Terms of Service</a>
+          <div style="display:flex; gap:16px; align-items:center;">
+            <a href="/privacy.html">Privacy Policy</a>
+            <span>•</span>
+            <a href="/terms.html">Terms of Service</a>
           </div>
-        </header>
+        </footer>
+</section>
 
-        <!-- Empty Home Canvas -->
-        <div id="home-empty-section" class="home-empty-section"></div>
+        <!-- Empty Home Canvas (Hidden) -->
+        <div id="home-empty-section" class="home-empty-section" style="display:none;"></div>
 
         <!-- Continue Reading Banner (Hidden on Home) -->
         <div id="continue-reading-card" class="continue-banner" style="display: none;">
@@ -846,7 +878,49 @@
        GOOGLE PLAY BOOKS 100% MATCHING EBOOK READING INTERFACE
        Flowing Text & Original Pages • Exact Google Play Books Aa Theme Menu
        ======================================================== -->
-  <div id="reader-modal" class="reader-modal gpb-reader-modal" data-paper-stock="night" data-view-mode="flowing" data-aa-tab="primary" aria-hidden="true" role="application" aria-label="Google Play Books Reading Interface">
+  
+    <!-- Google Play Books Product Details Modal -->
+    <div id="gpb-book-details-modal" class="gpb-details-modal" style="display: none;" aria-hidden="true">
+      <div class="gpb-details-card">
+        <button type="button" id="close-gpb-details-btn" class="gpb-details-close-btn" aria-label="Close details">✕</button>
+        <div class="gpb-details-header-row">
+          <div class="gpb-details-cover-box" id="gpb-details-cover-box"></div>
+          <div class="gpb-details-meta">
+            <h2 class="gpb-details-title" id="gpb-details-title">Book Title</h2>
+            <p class="gpb-details-author" id="gpb-details-author">Author Name</p>
+            <div class="gpb-details-pill-row">
+              <span class="gpb-details-pill" id="gpb-details-cat">Philosophy</span>
+              <span class="gpb-details-pill">Ebook</span>
+              <span class="gpb-details-pill" id="gpb-details-pages">240 Pages</span>
+              <span class="gpb-details-pill">English</span>
+            </div>
+            <div class="book-card-rating-row" style="margin-top:8px;">
+              <span class="star-score">★ 4.8</span>
+              <span style="color:#5f6368;">(82.4k ratings) • Eligible for Family Library</span>
+            </div>
+            <div class="gpb-details-price" id="gpb-details-price">₹999</div>
+            <div class="gpb-details-actions-row">
+              <button type="button" id="gpb-details-buy-btn" class="gpb-details-buy-btn">Buy with Razorpay</button>
+              <button type="button" id="gpb-details-sample-btn" class="gpb-details-sample-btn">Read Free Sample</button>
+              <button type="button" id="gpb-details-cart-btn" class="book-card-cart-btn" style="border-radius:24px; padding:10px 18px;">Add to Cart</button>
+              <button type="button" id="gpb-details-wish-btn" class="book-card-wish-btn" style="padding:8px;" aria-label="Wishlist">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="gpb-details-body">
+          <h3 style="font-size:1.1rem; margin:0 0 8px 0; color:#202124;">About this ebook</h3>
+          <p id="gpb-details-desc" style="color:#5f6368; line-height:1.6; margin:0; font-size:0.95rem;">
+            Experience the complete, unabridged collector edition with high-fidelity typography, authentic page spreads, and Whispersync annotations.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="reader-modal" class="reader-modal gpb-reader-modal" data-paper-stock="night" data-view-mode="flowing" data-aa-tab="primary" aria-hidden="true" role="application" aria-label="Google Play Books Reading Interface">
 
     <!-- Warm Amber Night Light Overlay (Google Play Books Night Light Filter) -->
     <div id="gpb-night-light-overlay" class="gpb-night-light-overlay" aria-hidden="true"></div>
