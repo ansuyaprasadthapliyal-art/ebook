@@ -1,3 +1,25 @@
+
+function getFontFamilyForSetting(fontKey) {
+  const fontMap = {
+    literata: "'Literata', Georgia, serif",
+    serif: "'Literata', Georgia, serif",
+    original: "'Literata', Georgia, serif",
+    calibri: "'Calibri', 'Carlito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    aptos: "'Aptos', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    times: "'Times New Roman', Times, 'Liberation Serif', serif",
+    georgia: "Georgia, 'Times New Roman', serif",
+    garamond: "'EB Garamond', 'Cormorant Garamond', Garamond, Georgia, serif",
+    merriweather: "'Merriweather', Georgia, serif",
+    lora: "'Lora', Georgia, serif",
+    sans: "'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    arial: "Arial, 'Helvetica Neue', Helvetica, sans-serif",
+    mono: "'Courier Prime', 'Courier New', Consolas, monospace",
+    playfair: "'Playfair Display', Georgia, serif",
+    display: 'var(--font-display)'
+  };
+  return fontMap[String(fontKey || '').toLowerCase()] || fontMap.literata;
+}
+
 // ========================================================
 // LIRÉA READER — BOOXREADER-INSPIRED PDF & EPUB PLATFORM
 // Multi-Device Opening Video + Offline Bookshelf & Study Reader
@@ -3159,58 +3181,26 @@ function getUniformPageTypography() {
   const baseFontSize = Math.max(12, Math.min(32, rawLayoutSize));
   const baseLineHeight = Math.max(1.25, Math.min(2.35, Number(readerSettings.line) || DEFAULT_LINE_SPACING));
 
-  let stageW = Math.round(vw * 0.94) - 24;
-  let stageH = Math.round(vh * 0.92) - 24;
-  if (viewMode === 'original') {
-    if (layoutMode === 'single') {
-      stageW = isPhoneViewport ? Math.min(vw * 0.96, vh * 0.72) : Math.min(vw * 0.92, vh * 0.68);
-      stageH = isPhoneViewport ? Math.min(vh * 0.94, (vw * 0.96) / 0.72) : Math.min(vh, (vw * 0.92) / 0.68);
-    } else {
-      stageW = Math.min(vw * 0.92, vh * 1.36);
-      stageH = Math.min(vh, (vw * 0.92) / 1.36);
-    }
-  }
+  let stageW = Math.round(vw * 0.96) - 16;
+  let stageH = Math.min(920, Math.max(480, vh - 84));
 
   const sheetW = layoutMode === 'double'
-    ? Math.floor((stageW - 36) / 2)
-    : (layoutMode === 'wide' ? Math.min(1080, Math.round(vw * 0.94)) : Math.min(760, stageW - 16));
+    ? Math.floor((Math.min(1560, stageW) - 20) / 2)
+    : (layoutMode === 'wide' ? Math.min(1380, stageW) : Math.min(880, stageW));
   const sheetH = stageH;
 
-  const heightScale = viewMode === 'original' ? Math.min(1, sheetH / Math.max(1, vh)) : 1;
   const phoneFontFactor = (isPhoneViewport && layoutMode === 'single')
     ? Math.max(0.70, Math.min(0.76, vw / 510))
     : (isTabletViewport && layoutMode === 'single' ? 0.84 : 1);
-  const fontSizePx = Number((baseFontSize * heightScale * phoneFontFactor).toFixed(2));
+  const fontSizePx = Number((baseFontSize * phoneFontFactor).toFixed(2));
   const lineHeight = isPhoneViewport ? Math.min(baseLineHeight, 1.68) : baseLineHeight;
-  const paraGapEm = isPhoneViewport ? 0.42 : 0.48;
+  const paraGapEm = 0.45;
 
-  let padTop = Math.max(20, Math.min(30, Math.round(sheetH * 0.036)));
-  let padBottom = Math.max(14, Math.min(20, Math.round(sheetH * 0.025)));
-  let padX = Math.max(26, Math.min(46, Math.round(sheetW * 0.064)));
-  let headerH = 28;
-  let footerH = 28;
-
-  if (viewMode === 'original') {
-    padTop = isPhoneViewport ? 16 : 22;
-    padBottom = isPhoneViewport ? 12 : 16;
-    padX = isPhoneViewport ? 16 : 32;
-    headerH = 0;
-    footerH = 0;
-  } else if (layoutMode === 'single') {
-    if (isPhoneViewport) {
-      padTop = 18;
-      padBottom = 12;
-      padX = Math.max(16, Math.round(vw * 0.048));
-      headerH = 24;
-      footerH = 24;
-    } else {
-      padTop = 26;
-      padBottom = 18;
-      padX = Math.max(28, Math.min(72, Math.round(vw * 0.072)));
-      headerH = 28;
-      footerH = 28;
-    }
-  }
+  const padTop = isPhoneViewport ? 14 : 24;
+  const padBottom = isPhoneViewport ? 12 : 16;
+  const padX = isPhoneViewport ? 16 : (layoutMode === 'double' ? 32 : 40);
+  const headerH = 32; // 24px + 8px margin
+  const footerH = 32; // 24px + 8px margin
 
   const bodyWidthPx = Math.max(140, sheetW - padX * 2);
   const bodyHeightPx = Math.max(140, sheetH - padTop - padBottom - headerH - footerH);
@@ -3979,12 +3969,17 @@ function paginateStreamByMeasurement(ctx) {
   m.style.cssText = 'position:fixed;left:-99999px;top:0;visibility:hidden;pointer-events:none;';
   const imp = (k, v) => m.style.setProperty(k, v, 'important');
   imp('width', `${typo.bodyWidthPx}px`);
+  imp('max-width', `${typo.bodyWidthPx}px`);
   imp('height', 'auto');
   imp('max-height', 'none');
   imp('min-height', '0');
   imp('overflow', 'visible');
   imp('padding', '0');
   imp('box-sizing', 'border-box');
+  imp('font-family', getFontFamilyForSetting(readerSettings.font || 'serif'));
+  imp('font-size', `${typo.fontSizePx.toFixed(2)}px`);
+  imp('line-height', String(typo.lineHeight));
+  imp('text-align', readerSettings.textAlign || 'justify');
   m.style.setProperty('--page-font-size', `${typo.fontSizePx.toFixed(2)}px`);
   m.style.setProperty('--page-line-height', typo.lineHeight.toFixed(3));
   m.style.setProperty('--page-para-gap', `${typo.paraGapEm.toFixed(2)}em`);
@@ -4222,7 +4217,7 @@ function paginateStreamByMeasurement(ctx) {
         const avail = limit - hb;
 
         // If paragraph is short (< 35 words) or there is less than 2 full lines of room, push entire paragraph to next page
-        if (pageBlocks.length > 0 && (words.length < 35 || avail < lineHeightPx * 2.2)) {
+        if (pageBlocks.length > 0 && avail < lineHeightPx * 1.35) {
           m.removeChild(p);
           break;
         }
@@ -4288,7 +4283,7 @@ function paginateStreamByMeasurement(ctx) {
         }
 
         // 3. Prefer natural sentence boundary within the last 12 words of k
-        const minSentK = Math.max(14, k - 12);
+        const minSentK = Math.max(10, k - 4);
         let sentBreakK = -1;
         for (let si = k; si >= minSentK; si--) {
           const w = words[si - 1];
@@ -4992,10 +4987,9 @@ function fitPage(pageObj, sheetEl, headerEl, bodyEl, footerEl, book) {
     const trimBottom = Math.min(typo.padBottom - 6, Math.ceil(excessPx * 0.45));
     sheetEl.style.setProperty('--page-pad-top', `${Math.max(6, typo.padTop - trimTop)}px`);
     sheetEl.style.setProperty('--page-pad-bottom', `${Math.max(6, typo.padBottom - trimBottom)}px`);
-    if (bodyEl.scrollHeight > bodyEl.clientHeight && bodyEl.clientHeight > 40) {
-      const ratio = Math.max(0.72, (bodyEl.clientHeight / bodyEl.scrollHeight) * 0.96);
+    if (bodyEl.scrollHeight > bodyEl.clientHeight + 4 && bodyEl.clientHeight > 40) {
+      const ratio = Math.max(0.92, (bodyEl.clientHeight / bodyEl.scrollHeight));
       sheetEl.style.setProperty('--page-font-size', `${(typo.fontSizePx * ratio).toFixed(2)}px`);
-      sheetEl.style.setProperty('--page-line-height', `${Math.max(1.25, typo.lineHeight * 0.92).toFixed(3)}`);
     }
   }
 }
