@@ -121,55 +121,13 @@ body {
   pointer-events: none !important;
 }
 
-.intro-controls-corner {
-  position: absolute;
-  top: max(20px, env(safe-area-inset-top, 0px));
-  right: max(20px, env(safe-area-inset-right, 0px));
-  z-index: 2010;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
+.intro-controls-corner,
+.intro-skip-corner-btn,
 .intro-speaker-toggle-btn {
   display: none !important;
-}
-
-.intro-speaker-toggle-btn[hidden] {
-  display: none !important;
-}
-
-.intro-speaker-toggle-btn:hover {
-  background: rgba(15, 23, 42, 0.95);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.45);
-  transform: translateY(-1px);
-}
-
-.intro-skip-corner-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 18px;
-  min-height: 38px;
-  background: rgba(15, 23, 42, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 9999px;
-  color: rgba(255, 255, 255, 0.9);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: all 0.2s ease;
-}
-
-.intro-skip-corner-btn:hover {
-  background: rgba(15, 23, 42, 0.95);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.45);
-  transform: translateY(-1px);
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 

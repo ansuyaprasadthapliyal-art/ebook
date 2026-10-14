@@ -136,6 +136,20 @@ export class ModularReaderEngine {
   }
 
   async openBook(bookId, targetLocation = null) {
+    const authMgr = (typeof window !== 'undefined') ? window.__lireaGoogleAuth : null;
+    const activeUser = (authMgr && authMgr.currentUser) || (typeof window !== 'undefined' ? window.currentUser : null);
+    if (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local') {
+      if (typeof window.openGoogleAuthGate === 'function') {
+        window.openGoogleAuthGate();
+      } else if (authMgr && typeof authMgr.signInWithGoogle === 'function') {
+        authMgr.signInWithGoogle();
+      }
+      if (typeof window.showGpbToast === 'function') {
+        window.showGpbToast('Please continue with Google to read this edition.');
+      }
+      return false;
+    }
+
     const bridge = this.getBridge();
     const readerModal = document.getElementById('reader-modal');
     if (!readerModal) return false;

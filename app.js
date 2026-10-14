@@ -143,31 +143,17 @@ function loadAndPlayVideo(videoUrl) {
   introVideo.pause();
   introVideo.src = videoUrl;
   introVideo.playsInline = true;
-  introVideo.defaultMuted = false;
-  introVideo.muted = false;
-  introVideo.volume = 1.0;
-  introVideo.removeAttribute('muted');
+  introVideo.defaultMuted = true;
+  introVideo.muted = true;
+  introVideo.volume = 0;
+  introVideo.setAttribute('muted', '');
   introVideo.load();
 
   const playPromise = introVideo.play();
   if (playPromise !== undefined) {
-    playPromise
-      .then(() => {
-        window.__lireaIntroAutoplayState = 'unmuted';
-        syncIntroSpeakerButton();
-      })
-      .catch(() => {
-        window.__lireaIntroAutoplayState = 'muted-fallback';
-        introVideo.muted = true;
-        syncIntroSpeakerButton();
-        const mutedPromise = introVideo.play();
-        if (mutedPromise !== undefined) {
-          mutedPromise.catch(() => {
-            window.__lireaIntroAutoplayState = 'blocked';
-            finishIntro(true);
-          });
-        }
-      });
+    playPromise.catch(() => {
+      finishIntro(true);
+    });
   }
 }
 
@@ -1291,12 +1277,11 @@ try { localStorage.setItem(STORAGE_KEYS.websiteTheme, 'teal'); } catch (e) {}
 let deviceId = getOrCreateDeviceId();
 let accountsDb = loadJSON(STORAGE_KEYS.accountsDb, {});
 let deviceSavedPasswords = loadJSON(STORAGE_KEYS.deviceSavedPasswords, {});
-let currentUser = loadJSON(STORAGE_KEYS.currentUser, null) || {
-  name: 'Reader',
-  email: 'reader@lirea.local',
-  phone: '',
-  avatar: 'L'
-};
+let currentUser = loadJSON(STORAGE_KEYS.currentUser, null);
+if (currentUser && (currentUser.email === 'reader@lirea.local' || !currentUser.email)) {
+  currentUser = null;
+  try { localStorage.removeItem(STORAGE_KEYS.currentUser); } catch (e) {}
+}
 let savedGoogleAccounts = loadJSON(STORAGE_KEYS.savedAccounts, []);
 
 function normalizeEmail(email) {
@@ -2210,6 +2195,16 @@ function handleBookCardClick(bookId) {
     return false;
   }
 
+  // Require Google Sign-In — no guest account reading
+  const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
+  if (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isGmailAddress(activeUser.email)) {
+    if (typeof openGoogleAuthGate === 'function') {
+      openGoogleAuthGate();
+    }
+    showGpbToast('Please sign in with Google to read this book.');
+    return;
+  }
+
   // If it's a paid book that is not owned yet, open purchase modal
   if (book.tier === 'paid' && !isBookOwned(book.id)) {
     openPurchaseModal(book);
@@ -2886,7 +2881,7 @@ readerSettings = {
   lighting: 'daylight',
   brightness: 100,
   physics: 'on', // 'on' | 'off'
-  sound: 'on',   // 'off' | 'on'
+  sound: 'off',   // 'off' | 'on'
   circadianNightLight: 'auto', // 'auto' | 'off' | 'on'
   ...readerSettings
 };
@@ -2994,86 +2989,10 @@ function closeAllReaderPanels() {
   });
 }
 
-// Synthesize subtle, realistic paper page-turn sound via Web Audio API
-function playPaperTurnSound(durationSec = 0.22) {
-  if (readerSettings.sound !== 'on') return;
-  try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
-    if (!audioCtx) audioCtx = new AudioContextClass();
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
-    }
+// Audio removed per user preference — zero sound overhead
+function playPaperTurnSound() {}
 
-    const sampleRate = audioCtx.sampleRate;
-    const frameCount = Math.floor(sampleRate * durationSec);
-    const buffer = audioCtx.createBuffer(1, frameCount, sampleRate);
-    const data = buffer.getChannelData(0);
-
-    let b0 = 0, b1 = 0, b2 = 0;
-    for (let i = 0; i < frameCount; i++) {
-      const t = i / frameCount;
-      const env = Math.sin(Math.PI * Math.pow(t, 0.75)) * (1 - 0.35 * t);
-      const white = Math.random() * 2 - 1;
-      b0 = 0.99 * b0 + white * 0.08;
-      b1 = 0.96 * b1 + white * 0.12;
-      b2 = 0.85 * b2 + white * 0.22;
-      data[i] = (b0 + b1 + b2) * env * 0.14;
-    }
-
-    const noiseSource = audioCtx.createBufferSource();
-    noiseSource.buffer = buffer;
-
-    const bandpass = audioCtx.createBiquadFilter();
-    bandpass.type = 'bandpass';
-    bandpass.frequency.setValueAtTime(1350, audioCtx.currentTime);
-    bandpass.frequency.exponentialRampToValueAtTime(780, audioCtx.currentTime + durationSec);
-    bandpass.Q.setValueAtTime(1.1, audioCtx.currentTime);
-
-    const gainNode = audioCtx.createGain();
-    gainNode.gain.setValueAtTime(0.01, audioCtx.currentTime);
-    gainNode.gain.linearRampToValueAtTime(0.16, audioCtx.currentTime + durationSec * 0.28);
-    gainNode.gain.exponentialRampToValueAtTime(0.002, audioCtx.currentTime + durationSec);
-
-    noiseSource.connect(bandpass);
-    bandpass.connect(gainNode);
-    gainNode.connect(audioCtx.destination);
-    noiseSource.start();
-  } catch (e) {}
-}
-
-function playSanctuaryRevealSound() {
-  try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
-    if (!audioCtx) audioCtx = new AudioContextClass();
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
-    }
-
-    const now = audioCtx.currentTime;
-    // Harmonic warm sanctuary bell/chime (A major chord: 220Hz, 440Hz, 554.37Hz, 659.25Hz)
-    const freqs = [220, 440, 554.37, 659.25];
-    freqs.forEach((freq, idx) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      osc.type = idx === 0 ? 'sine' : 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-
-      const peakGain = 0.08 / (idx + 1);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(peakGain, now + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start(now);
-      osc.stop(now + 2.5);
-    });
-  } catch (e) {}
-}
+function playSanctuaryRevealSound() {}
 
 function buildEditorialIllustrationSvg(title, seedIdx = 1) {
   const palettes = [
@@ -5247,6 +5166,15 @@ function canTurnNextPage() {
 }
 
 async function openBookInReader(bookId, targetPageNum = null) {
+  const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
+  if (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isGmailAddress(activeUser.email)) {
+    if (typeof openGoogleAuthGate === 'function') {
+      openGoogleAuthGate();
+    }
+    showGpbToast('Please sign in with Google to read this book.');
+    return false;
+  }
+
   const book = libraryBooks.find(b => b.id === bookId);
   if (!book || isBookQuarantined(book) || isBookQuarantined(bookId)) {
     showGpbToast('This edition is temporarily unavailable while being restored.');
