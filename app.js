@@ -4480,6 +4480,10 @@ function updateResponsiveBookStage() {
   if (rightSheet) {
     rightSheet.style.display = layoutMode === 'single' ? 'none' : 'flex';
   }
+  const centerSpine = document.getElementById('reader-center-spine');
+  if (centerSpine) {
+    centerSpine.style.display = layoutMode === 'single' ? 'none' : 'block';
+  }
 
   const effectiveZoom = Math.max(0.8, Math.min(1.5, Number(currentZoomScale) || 1));
   spreadStage.style.setProperty('--book-zoom-scale', String(effectiveZoom));
@@ -4631,11 +4635,8 @@ function getRenderedPageContentHTML(book, pageNumber) {
     return virtualPageHtmlCache.get(cacheKey);
   }
 
-  let pageObj = book.pages[pageNumber - 1];
-  // In single-page layout, if viewing Page 1 (which is the blank verso in 2-page mode), show the Cover!
-  if (layoutMode === 'single' && pageNumber === 1 && book.pages[1] && book.pages[1].type === 'cover') {
-    pageObj = book.pages[1];
-  }
+  const hasLeadingBlankVerso = Boolean(book.pages && book.pages[0] && book.pages[0].type === 'blank-verso' && book.pages[1] && book.pages[1].type === 'cover');
+  let pageObj = (layoutMode === 'single' && hasLeadingBlankVerso) ? (book.pages[pageNumber] || book.pages[pageNumber - 1]) : book.pages[pageNumber - 1];
 
   let html = '';
 
@@ -5215,6 +5216,10 @@ function renderCurrentBookView() {
       btn.classList.toggle('disabled', atEnd);
     }
   });
+  const gpbPrevChev = document.getElementById('gpb-reader-prev-chevron');
+  const gpbNextChev = document.getElementById('gpb-reader-next-chevron');
+  if (gpbPrevChev) { gpbPrevChev.disabled = atStart; gpbPrevChev.style.display = atStart ? 'none' : 'flex'; }
+  if (gpbNextChev) { gpbNextChev.disabled = atEnd; gpbNextChev.style.display = atEnd ? 'none' : 'flex'; }
 
   updateBookmarkState();
   updateActiveTocItem();
@@ -7645,11 +7650,28 @@ if (typeof window !== 'undefined') {
 }
 
 function applyReaderSettings() {
-  const activeTheme = readerSettings.theme || readerSettings.paperStock || 'eyecare';
+  const activeTheme = (readerSettings.theme && readerSettings.theme !== 'eyecare')
+    ? readerSettings.theme
+    : (readerSettings.paperStock && readerSettings.paperStock !== 'eyecare' ? readerSettings.paperStock : 'day');
   readerSettings.theme = activeTheme;
   readerSettings.paperStock = activeTheme;
 
-  const pal = READER_THEME_PALETTES[activeTheme] || READER_THEME_PALETTES.eyecare;
+  const pal = READER_THEME_PALETTES[activeTheme] || READER_THEME_PALETTES.day;
+
+  const BACKDROP_COLORS = {
+    day: '#f1f3f4',
+    white: '#f1f3f4',
+    light: '#f1f3f4',
+    sepia: '#ebdcc6',
+    night: '#121212',
+    dark: '#121212',
+    amber: '#23180d'
+  };
+  const backdropColor = BACKDROP_COLORS[activeTheme] || '#f1f3f4';
+  if (readerModal) {
+    readerModal.style.backgroundColor = backdropColor;
+    readerModal.style.setProperty('--gpb-reader-backdrop', backdropColor);
+  }
 
   // Apply Google Play Books Theme & View Mode (Flowing text / Original pages)
   const viewMode = readerSettings.viewMode || 'flowing';
@@ -8308,6 +8330,10 @@ function turnToNextPage() {
 // UI EVENT BINDINGS
 // ========================================================
 function bindUIEvents() {
+  const gpbPrevChev = document.getElementById('gpb-reader-prev-chevron');
+  const gpbNextChev = document.getElementById('gpb-reader-next-chevron');
+  if (gpbPrevChev) gpbPrevChev.addEventListener('click', (e) => { e.stopPropagation(); turnToPrevPage(); });
+  if (gpbNextChev) gpbNextChev.addEventListener('click', (e) => { e.stopPropagation(); turnToNextPage(); });
   // Theme & Categories Vaults (Floating Overlays anchored below sticky topbar at any scroll position)
   const themeToggleBtn = document.getElementById('theme-drawer-toggle-btn');
   const themeVaultSection = document.getElementById('theme-effects-section');
@@ -9304,7 +9330,7 @@ function bindUIEvents() {
     document.documentElement.classList.remove('reader-active');
     document.body.classList.remove('reader-active');
     if (readerModal) {
-      readerModal.classList.remove('open', 'hud-hidden');
+      readerModal.classList.remove('open', 'hud-hidden', 'is-sample');
       readerModal.setAttribute('aria-hidden', 'true');
     }
     if (selectionToolbar) selectionToolbar.style.display = 'none';

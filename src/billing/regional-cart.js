@@ -653,6 +653,8 @@ export function showReaderSampleBanner(book) {
   }
 
   banner.style.display = 'flex';
+  const readerModal = document.getElementById('reader-modal');
+  if (readerModal) readerModal.classList.add('is-sample');
 
   const buyBtn = document.getElementById('sample-banner-buy-btn');
   if (buyBtn) {

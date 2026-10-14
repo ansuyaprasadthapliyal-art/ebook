@@ -444,7 +444,9 @@
   const origGetRenderedPageContentHTML = window.getRenderedPageContentHTML;
   if (typeof origGetRenderedPageContentHTML === 'function') {
     window.getRenderedPageContentHTML = function (book, pageNumber) {
-      const pageObj = book && Array.isArray(book.pages) ? book.pages[pageNumber - 1] : null;
+      const layoutMode = (typeof window.getEffectiveSpreadLayout === 'function') ? window.getEffectiveSpreadLayout() : 'single';
+      const hasLeadingBlankVerso = Boolean(book && book.pages && book.pages[0] && book.pages[0].type === 'blank-verso' && book.pages[1] && book.pages[1].type === 'cover');
+      const pageObj = book && Array.isArray(book.pages) ? (layoutMode === 'single' && hasLeadingBlankVerso ? (book.pages[pageNumber] || book.pages[pageNumber - 1]) : book.pages[pageNumber - 1]) : null;
       if (pageObj && pageObj.type === 'cover') {
         return `
           <div class="lirea-reader-canonical-cover">
