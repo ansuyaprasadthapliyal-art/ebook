@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta http-equiv="Permissions-Policy" content="autoplay=*, speaker-selection=*">
-  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,600&family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,600&family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="manifest" href="manifest.json?v=3">
   <meta name="theme-color" content="#0d1117">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1348,27 +1348,65 @@
              TAB 1A: `Text` TAB (Shown in `Flowing text` mode — Video 00:58–01:24)
              ==================================================== -->
         <div id="gpb-aa-pane-text" class="gpb-aa-pane">
-          <!-- 1. Circular Font Buttons: Original, Sans, Literata, Merriweather -->
+          <!-- 1. MS Word & Google Play Books Font Family Palette -->
+          <div class="gpb-section-header-compact">
+            <span class="gpb-section-title">Font style (MS Word &amp; Classic Editions)</span>
+          </div>
           <div class="gpb-font-circles-strip">
-            <button type="button" class="gpb-font-circle-item active" data-font="serif">
-              <span class="gpb-font-circle-avatar" style="font-family:'Lora',Georgia,serif;">A</span>
-              <span class="gpb-font-circle-label">Original</span>
-            </button>
-            <button type="button" class="gpb-font-circle-item" data-font="sans">
-              <span class="gpb-font-circle-avatar" style="font-family:'Roboto',sans-serif;">A</span>
-              <span class="gpb-font-circle-label">Sans</span>
-            </button>
-            <button type="button" class="gpb-font-circle-item" data-font="literata">
-              <span class="gpb-font-circle-avatar" style="font-family:'Literata',Georgia,serif;">A</span>
+            <button type="button" class="gpb-font-circle-item active" data-font="literata" title="Literata (Google Play Books Default)">
+              <span class="gpb-font-circle-avatar" style="font-family:'Literata',Georgia,serif;">Aa</span>
               <span class="gpb-font-circle-label">Literata</span>
             </button>
-            <button type="button" class="gpb-font-circle-item" data-font="merriweather">
-              <span class="gpb-font-circle-avatar" style="font-family:'Merriweather',serif;">A</span>
+            <button type="button" class="gpb-font-circle-item" data-font="calibri" title="Calibri (MS Word Standard)">
+              <span class="gpb-font-circle-avatar" style="font-family:'Calibri','Carlito',sans-serif;">Aa</span>
+              <span class="gpb-font-circle-label">Calibri</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="aptos" title="Aptos (New Microsoft 365 Default)">
+              <span class="gpb-font-circle-avatar" style="font-family:'Aptos','Segoe UI',sans-serif;">Aa</span>
+              <span class="gpb-font-circle-label">Aptos</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="times" title="Times New Roman (MS Word Classic Serif)">
+              <span class="gpb-font-circle-avatar" style="font-family:'Times New Roman',Times,serif;">Aa</span>
+              <span class="gpb-font-circle-label">Times</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="georgia" title="Georgia (Editorial Book Serif)">
+              <span class="gpb-font-circle-avatar" style="font-family:'Georgia',serif;">Aa</span>
+              <span class="gpb-font-circle-label">Georgia</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="garamond" title="Garamond (Master Publisher Serif)">
+              <span class="gpb-font-circle-avatar" style="font-family:'EB Garamond',Garamond,serif;">Aa</span>
+              <span class="gpb-font-circle-label">Garamond</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="merriweather" title="Merriweather (High-Contrast Editorial)">
+              <span class="gpb-font-circle-avatar" style="font-family:'Merriweather',serif;">Aa</span>
               <span class="gpb-font-circle-label">Merriweather</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="lora" title="Lora (Literary Serif)">
+              <span class="gpb-font-circle-avatar" style="font-family:'Lora',Georgia,serif;">Aa</span>
+              <span class="gpb-font-circle-label">Lora</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="sans" title="Roboto (Clean Google Sans)">
+              <span class="gpb-font-circle-avatar" style="font-family:'Roboto',sans-serif;">Aa</span>
+              <span class="gpb-font-circle-label">Roboto</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="arial" title="Arial (MS Word Clean Sans)">
+              <span class="gpb-font-circle-avatar" style="font-family:Arial,sans-serif;">Aa</span>
+              <span class="gpb-font-circle-label">Arial</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="mono" title="Courier Prime (MS Word Monospace / Typewriter)">
+              <span class="gpb-font-circle-avatar" style="font-family:'Courier Prime',Courier,monospace;">Aa</span>
+              <span class="gpb-font-circle-label">Courier</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="playfair" title="Playfair Display (Luxury Editorial)">
+              <span class="gpb-font-circle-avatar" style="font-family:'Playfair Display',serif;">Aa</span>
+              <span class="gpb-font-circle-label">Playfair</span>
             </button>
           </div>
 
-          <!-- 2. Font Size Row: [ T↓ ]  100%  [ T↑ ] -->
+          <!-- 2. Font Size Stepper & Quick-Select MS Word Chips -->
+          <div class="gpb-section-header-compact" style="margin-top:14px;">
+            <span class="gpb-section-title">Font size (MS Word presets)</span>
+          </div>
           <div class="gpb-stepper-pill-row">
             <button id="font-dec-btn" class="gpb-dark-pill-btn" type="button" aria-label="Decrease font size">
               <span class="gpb-t-small">T</span>
@@ -1377,10 +1415,23 @@
             <button id="font-inc-btn" class="gpb-dark-pill-btn" type="button" aria-label="Increase font size">
               <span class="gpb-t-large">T</span>
             </button>
-            <input type="range" id="font-size-range" min="12" max="32" step="1" value="16" hidden>
+            <input type="range" id="font-size-range" min="12" max="32" step="1" value="18" hidden>
+          </div>
+          <div class="gpb-font-size-chips-row">
+            <button type="button" class="gpb-size-chip" data-pt-size="12">12pt</button>
+            <button type="button" class="gpb-size-chip" data-pt-size="14">14pt</button>
+            <button type="button" class="gpb-size-chip" data-pt-size="16">16pt</button>
+            <button type="button" class="gpb-size-chip active" data-pt-size="18">18pt</button>
+            <button type="button" class="gpb-size-chip" data-pt-size="20">20pt</button>
+            <button type="button" class="gpb-size-chip" data-pt-size="24">24pt</button>
+            <button type="button" class="gpb-size-chip" data-pt-size="28">28pt</button>
+            <button type="button" class="gpb-size-chip" data-pt-size="32">32pt</button>
           </div>
 
-          <!-- 3. Line Spacing Row: [ ↕≡- ]  139%  [ ↕≡+ ] -->
+          <!-- 3. Line Spacing Row & Quick Chips -->
+          <div class="gpb-section-header-compact" style="margin-top:14px;">
+            <span class="gpb-section-title">Line spacing</span>
+          </div>
           <div class="gpb-stepper-pill-row">
             <button id="line-dec-btn" class="gpb-dark-pill-btn" type="button" aria-label="Decrease line spacing">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1390,7 +1441,7 @@
                 <line x1="12" y1="17" x2="21" y2="17"></line>
               </svg>
             </button>
-            <span id="line-spacing-val" class="gpb-center-pct">139%</span>
+            <span id="line-spacing-val" class="gpb-center-pct">100%</span>
             <button id="line-inc-btn" class="gpb-dark-pill-btn" type="button" aria-label="Increase line spacing">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M6 3v18M3 6l3-3 3 3M3 18l3 3 3-3"></path>
@@ -1399,11 +1450,12 @@
                 <line x1="12" y1="19" x2="21" y2="19"></line>
               </svg>
             </button>
-            <div hidden>
-              <button type="button" data-line="1.45"></button>
-              <button type="button" data-line="1.65"></button>
-              <button type="button" data-line="2.29"></button>
-            </div>
+          </div>
+          <div class="gpb-font-size-chips-row" style="margin-bottom:8px;">
+            <button type="button" class="gpb-spacing-chip" data-line-val="1.30">1.30 Compact</button>
+            <button type="button" class="gpb-spacing-chip active" data-line-val="1.68">1.68 Normal</button>
+            <button type="button" class="gpb-spacing-chip" data-line-val="1.85">1.85 Relaxed</button>
+            <button type="button" class="gpb-spacing-chip" data-line-val="2.10">2.10 Double</button>
           </div>
 
           <!-- 4. Justification Dropdown (`Default` / `Left` / `Justify` — Video 01:19–01:23) -->
@@ -1466,9 +1518,13 @@
               <span class="gpb-seg-check">✓</span>
               <span>2 pages</span>
             </button>
-            <button type="button" class="gpb-layout-seg-btn" data-spread-mode="single">
+            <button type="button" class="gpb-layout-seg-btn active" data-spread-mode="single">
               <span class="gpb-seg-check">✓</span>
               <span>1 page</span>
+            </button>
+            <button type="button" class="gpb-layout-seg-btn" data-spread-mode="wide">
+              <span class="gpb-seg-check">✓</span>
+              <span>Full page</span>
             </button>
             <button type="button" class="gpb-layout-seg-btn" data-spread-mode="scroll">
               <span class="gpb-seg-check">✓</span>

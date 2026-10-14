@@ -2921,9 +2921,9 @@ let virtualPageHtmlCache = new Map(); // Virtualization cache: stores only nearb
 let hudAutoHideTimer = null;
 let audioCtx = null;
 
-const DEFAULT_SIZE_DOUBLE_PX = 16; // 100% in Google Play Books (16 / 16 = 1.00)
-const DEFAULT_SIZE_SINGLE_PX = 24.96; // 156% in Google Play Books (24.96 / 16 = 1.56)
-const DEFAULT_LINE_SPACING = 2.29; // 139% in Google Play Books (2.29 / 1.65 = 1.3878 -> 139%)
+const DEFAULT_SIZE_DOUBLE_PX = 16.0; // 100% standard for 2-page spread
+const DEFAULT_SIZE_SINGLE_PX = 18.0; // 100% standard for 1-page (MS Word standard 18pt body)
+const DEFAULT_LINE_SPACING = 1.68; // 100% standard line height (MS Word comfortable spacing) // 139% in Google Play Books (2.29 / 1.65 = 1.3878 -> 139%)
 
 // Ensure extended Google Play Books settings defaults exist without clobbering user preferences
 readerSettings = {
@@ -2951,8 +2951,10 @@ readerSettings = {
   ...readerSettings
 };
 
-if (!readerSettings._layoutDefaultsV10) {
-  readerSettings.font = 'serif';
+if (!readerSettings._layoutDefaultsV12) {
+  readerSettings.theme = 'day';
+  readerSettings.paperStock = 'day';
+  readerSettings.font = 'literata';
   readerSettings.sizeDouble = DEFAULT_SIZE_DOUBLE_PX;
   readerSettings.sizeSingle = DEFAULT_SIZE_SINGLE_PX;
   readerSettings.size = DEFAULT_SIZE_SINGLE_PX;
@@ -2960,7 +2962,7 @@ if (!readerSettings._layoutDefaultsV10) {
   readerSettings.textAlign = 'justify';
   readerSettings.alignLabel = 'Default';
   readerSettings.spreadMode = 'single';
-  readerSettings._layoutDefaultsV10 = true;
+  readerSettings._layoutDefaultsV12 = true;
 }
 
 let gpbToastTimer = null;
@@ -3169,7 +3171,9 @@ function getUniformPageTypography() {
     }
   }
 
-  const sheetW = layoutMode === 'double' ? Math.floor((stageW - 36) / 2) : Math.max(200, stageW - 16);
+  const sheetW = layoutMode === 'double'
+    ? Math.floor((stageW - 36) / 2)
+    : (layoutMode === 'wide' ? Math.min(1080, Math.round(vw * 0.94)) : Math.min(760, stageW - 16));
   const sheetH = stageH;
 
   const heightScale = viewMode === 'original' ? Math.min(1, sheetH / Math.max(1, vh)) : 1;
@@ -4457,6 +4461,7 @@ async function ensureFullBookLoaded(book, desiredPage = null) {
 }
 
 function getEffectiveSpreadLayout() {
+  if (readerSettings.spreadMode === 'wide') return 'wide';
   if (readerSettings.spreadMode === 'single') return 'single';
   if (readerSettings.spreadMode === 'double') {
     if (window.innerWidth < 920) return 'single';
@@ -7748,13 +7753,21 @@ function applyReaderSettings() {
   });
 
   const fontMap = {
-    serif: "'Lora', Georgia, var(--font-serif)",
-    original: "'Lora', Georgia, var(--font-serif)",
     literata: "'Literata', Georgia, serif",
+    serif: "'Literata', Georgia, serif",
+    original: "'Literata', Georgia, serif",
+    calibri: "'Calibri', 'Carlito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    aptos: "'Aptos', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    times: "'Times New Roman', Times, 'Liberation Serif', serif",
+    georgia: "Georgia, 'Times New Roman', serif",
+    garamond: "'EB Garamond', 'Cormorant Garamond', Garamond, Georgia, serif",
     merriweather: "'Merriweather', Georgia, serif",
-    display: 'var(--font-display)',
-    sans: "'Roboto', var(--font-sans)",
-    mono: "'JetBrains Mono', var(--font-mono)"
+    lora: "'Lora', Georgia, serif",
+    sans: "'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    arial: "Arial, 'Helvetica Neue', Helvetica, sans-serif",
+    mono: "'Courier Prime', 'Courier New', Consolas, monospace",
+    playfair: "'Playfair Display', Georgia, serif",
+    display: 'var(--font-display)'
   };
   const resolvedFont = fontMap[readerSettings.font] || fontMap.serif;
   const layoutMode = getEffectiveSpreadLayout();
@@ -7818,6 +7831,16 @@ function applyReaderSettings() {
 
   const alignCurrentLabel = document.getElementById('gpb-align-current-label');
   if (alignCurrentLabel) alignCurrentLabel.textContent = alignLabel;
+
+  document.querySelectorAll('[data-pt-size]').forEach(btn => {
+    const pt = Number(btn.getAttribute('data-pt-size'));
+    btn.classList.toggle('active', Math.round(clampedSize) === pt);
+  });
+  document.querySelectorAll('[data-line-val]').forEach(btn => {
+    const lVal = Number(btn.getAttribute('data-line-val'));
+    btn.classList.toggle('active', Math.abs(readerSettings.line - lVal) < 0.08);
+  });
+
   document.querySelectorAll('.gpb-align-option').forEach(opt => {
     opt.classList.toggle('active', opt.getAttribute('data-align-label') === alignLabel);
   });
@@ -7897,6 +7920,28 @@ function applyReaderSettings() {
   document.querySelectorAll('[data-spread-mode]').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-spread-mode') === (readerSettings.spreadMode || 'double'));
   });
+  
+  // MS Word Font Size Quick-Select Chips (12pt, 14pt, 16pt, 18pt, 20pt, 24pt, 28pt, 32pt)
+  document.querySelectorAll('[data-pt-size]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pt = Number(btn.getAttribute('data-pt-size')) || 18;
+      const isSingle = getEffectiveSpreadLayout() !== 'double';
+      if (isSingle) readerSettings.sizeSingle = pt;
+      else readerSettings.sizeDouble = pt;
+      readerSettings.size = pt;
+      applyReaderSettings();
+    });
+  });
+
+  // Line Spacing Quick-Select Chips (1.30, 1.65, 1.85, 2.10)
+  document.querySelectorAll('[data-line-val]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lineVal = Number(btn.getAttribute('data-line-val')) || 1.68;
+      readerSettings.line = lineVal;
+      applyReaderSettings();
+    });
+  });
+
   document.querySelectorAll('[data-font]').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-font') === (readerSettings.font || 'serif'));
   });

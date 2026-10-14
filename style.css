@@ -13865,15 +13865,15 @@ body {
   position: relative !important;
 }
 
-/* Single-page mode: Elevated Book Page Card */
+/* Single-page mode: Elevated Book Page Card (Standard 1 Page) */
 #reader-modal #reader-book-spread[data-spread-layout="single"] #reader-content,
 #reader-modal #reader-book-spread[data-spread-layout="single"] .lirea-book-sheets,
 #reader-modal #reader-content[data-spread-layout="single"],
 .lirea-book-stage[data-spread-layout="single"] #reader-content {
-  width: min(720px, 90vw) !important;
-  max-width: 720px !important;
+  width: min(760px, 92vw) !important;
+  max-width: 760px !important;
   height: 100% !important;
-  max-height: 840px !important;
+  max-height: 850px !important;
   background: var(--book-paper, #ffffff) !important;
   border-radius: 8px !important;
   box-shadow: 0 1px 3px rgba(60, 64, 67, 0.22), 0 8px 24px rgba(60, 64, 67, 0.12) !important;
@@ -13887,7 +13887,7 @@ body {
 #reader-modal #reader-content[data-spread-layout="single"] #reader-page-left,
 .lirea-book-stage[data-spread-layout="single"] #reader-page-left {
   width: 100% !important;
-  max-width: 720px !important;
+  max-width: 760px !important;
   height: 100% !important;
   background: var(--book-paper, #ffffff) !important;
   border-radius: 8px !important;
@@ -13910,6 +13910,52 @@ body {
   border: none !important;
 }
 
+/* Full-page mode: Expansive Full Screen Reading (MS Word Full Page) */
+#reader-modal #reader-book-spread[data-spread-layout="wide"] #reader-content,
+#reader-modal #reader-book-spread[data-spread-layout="wide"] .lirea-book-sheets,
+#reader-modal #reader-content[data-spread-layout="wide"],
+.lirea-book-stage[data-spread-layout="wide"] #reader-content {
+  width: min(1080px, 95vw) !important;
+  max-width: 1080px !important;
+  height: 100% !important;
+  max-height: 870px !important;
+  background: var(--book-paper, #ffffff) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 4px rgba(60, 64, 67, 0.22), 0 10px 30px rgba(60, 64, 67, 0.14) !important;
+  overflow: hidden !important;
+  margin: 0 auto !important;
+  display: block !important;
+  grid-template-columns: 1fr !important;
+}
+
+#reader-modal #reader-book-spread[data-spread-layout="wide"] #reader-page-left,
+#reader-modal #reader-content[data-spread-layout="wide"] #reader-page-left,
+.lirea-book-stage[data-spread-layout="wide"] #reader-page-left {
+  width: 100% !important;
+  max-width: 1080px !important;
+  height: 100% !important;
+  background: var(--book-paper, #ffffff) !important;
+  border-radius: 8px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+}
+
+#reader-modal #reader-book-spread[data-spread-layout="wide"] .lirea-page-body,
+#reader-modal #reader-content[data-spread-layout="wide"] .lirea-page-body {
+  max-width: 960px !important;
+}
+
+#reader-modal #reader-book-spread[data-spread-layout="wide"] #reader-page-right,
+#reader-modal #reader-content[data-spread-layout="wide"] #reader-page-right,
+#reader-modal #reader-book-spread[data-spread-layout="wide"] #reader-center-spine,
+#reader-modal #reader-content[data-spread-layout="wide"] #reader-center-spine,
+.lirea-book-stage[data-spread-layout="wide"] #reader-page-right,
+.lirea-book-stage[data-spread-layout="wide"] #reader-center-spine {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
 /* Double-page mode: Elevated Two-Page Spread */
 #reader-modal #reader-book-spread[data-spread-layout="double"] #reader-content,
 #reader-modal #reader-book-spread[data-spread-layout="double"] .lirea-book-sheets,
@@ -13918,7 +13964,7 @@ body {
   width: min(1200px, 94vw) !important;
   max-width: 1200px !important;
   height: 100% !important;
-  max-height: 840px !important;
+  max-height: 850px !important;
   background: transparent !important;
   display: flex !important;
   gap: 20px !important;
@@ -13938,47 +13984,180 @@ body {
   display: flex !important;
 }
 
-/* Page Inner Layout */
+/* Page Inner Layout & FULL-PAGE TEXT ENGINE */
 #reader-modal .lirea-page {
-  padding: 44px 52px !important;
+  padding: 38px 48px !important;
   box-sizing: border-box !important;
   color: var(--book-ink, #202124) !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
   overflow: hidden !important;
+  height: 100% !important;
 }
 
 #reader-modal .lirea-page-header {
   height: 28px !important;
+  min-height: 28px !important;
   display: flex !important;
   align-items: center !important;
   font-family: 'Google Sans', -apple-system, sans-serif !important;
   font-size: 0.82rem !important;
   color: #70757a !important;
   letter-spacing: 0.02em !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+  margin-bottom: 12px !important;
 }
 
 #reader-modal .lirea-page-body {
-  flex: 1 !important;
-  font-family: 'Literata', Georgia, serif !important;
-  font-size: 1.12rem !important;
-  line-height: 1.74 !important;
+  flex: 1 1 auto !important;
+  font-family: var(--reader-font, var(--reader-font-family, 'Literata', Georgia, serif)) !important;
+  font-size: var(--page-font-size, var(--reader-size, var(--reader-font-size, 1.12rem))) !important;
+  line-height: var(--page-line-height, var(--reader-line, var(--reader-line-height, 1.68))) !important;
+  text-align: var(--reader-text-align, justify) !important;
   color: var(--book-ink, #202124) !important;
-  max-width: 620px !important;
+  max-width: 660px !important;
+  width: 100% !important;
   margin: 0 auto !important;
   letter-spacing: 0.01em !important;
   overflow: hidden !important;
 }
 
+#reader-modal .lirea-page-body p {
+  margin-bottom: var(--page-para-gap, 0.88em) !important;
+  text-align: inherit !important;
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+#reader-modal .lirea-page-body h1,
+#reader-modal .lirea-page-body h2,
+#reader-modal .lirea-page-body .lirea-chapter-banner {
+  font-family: var(--reader-font, 'Google Sans', serif) !important;
+  color: var(--book-ink, #202124) !important;
+  margin-top: 0.8em !important;
+  margin-bottom: 0.6em !important;
+}
+
 #reader-modal .lirea-page-footer {
   height: 28px !important;
+  min-height: 28px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   font-family: 'Google Sans', -apple-system, sans-serif !important;
   font-size: 0.8rem !important;
   color: #70757a !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+  margin-top: 12px !important;
+}
+
+/* MS Word Font Strip: 4 Columns per Row, 12 Total Fonts */
+.gpb-font-circles-strip {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 10px 8px !important;
+  padding: 8px 0 !important;
+  max-height: 260px !important;
+  overflow-y: auto !important;
+}
+
+.gpb-font-circle-item {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  padding: 4px 2px !important;
+  border-radius: 8px !important;
+  transition: transform 0.15s ease, background 0.15s ease !important;
+}
+
+.gpb-font-circle-item:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.gpb-font-circle-avatar {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  background: #2b2c30 !important;
+  color: #e3e3e3 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.15rem !important;
+  font-weight: 500 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.gpb-font-circle-item.active .gpb-font-circle-avatar {
+  background: #01875f !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 0 3px rgba(1, 135, 95, 0.35) !important;
+}
+
+.gpb-font-circle-label {
+  font-size: 0.72rem !important;
+  color: #9aa0a6 !important;
+  white-space: nowrap !important;
+  font-family: 'Google Sans', sans-serif !important;
+}
+
+.gpb-font-circle-item.active .gpb-font-circle-label {
+  color: #8ab4f8 !important;
+  font-weight: 600 !important;
+}
+
+/* MS Word Font Size Quick Chips */
+.gpb-font-size-chips-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-top: 8px !important;
+}
+
+.gpb-size-chip,
+.gpb-spacing-chip {
+  flex: 1 1 auto !important;
+  padding: 6px 10px !important;
+  border-radius: 14px !important;
+  background: #2b2c30 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #bdc1c6 !important;
+  font-family: 'Google Sans', sans-serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  text-align: center !important;
+  transition: all 0.15s ease !important;
+}
+
+.gpb-size-chip:hover,
+.gpb-spacing-chip:hover {
+  background: #35363a !important;
+  color: #ffffff !important;
+}
+
+.gpb-size-chip.active,
+.gpb-spacing-chip.active {
+  background: #01875f !important;
+  color: #ffffff !important;
+  border-color: #01875f !important;
+  font-weight: 700 !important;
+}
+
+.gpb-section-header-compact {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 4px 0 !important;
 }
 
 /* Free Sample Floating Banner & Paywall HUD Sync */
