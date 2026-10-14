@@ -13258,3 +13258,158 @@ body {
   text-align: center;
   line-height: 1.2;
 }
+
+
+
+/* ========================================================
+   GOOGLE PLAY BOOKS SIDEBAR MODERNIZATION
+   ======================================================== */
+.gpb-sidebar-footer {
+  margin-top: auto;
+  padding: 18px 16px;
+  border-top: 1px solid #f1f3f4;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gpb-family-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #e6f4ea;
+  color: #01875f;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.gpb-sidebar-legal-links {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #5f6368;
+}
+
+.gpb-sidebar-legal-links a {
+  color: #5f6368;
+  text-decoration: none;
+}
+
+.gpb-sidebar-legal-links a:hover {
+  color: #202124;
+  text-decoration: underline;
+}
+
+/* ========================================================
+   GOOGLE PLAY SEARCH PREDICTIVE AUTOCOMPLETE
+   ======================================================== */
+.search-box {
+  position: relative;
+}
+
+.gpb-search-autocomplete {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+  border: 1px solid #dadce0;
+  z-index: 2200;
+  max-height: 380px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+}
+
+.gpb-search-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background 0.18s ease;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.gpb-search-item:last-child {
+  border-bottom: none;
+}
+
+.gpb-search-item:hover {
+  background: #f8f9fa;
+}
+
+.gpb-search-item-thumb {
+  width: 32px;
+  height: 46px;
+  border-radius: 4px;
+  object-fit: cover;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+
+.gpb-search-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.gpb-search-item-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #202124;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.gpb-search-item-author {
+  font-size: 0.78rem;
+  color: #5f6368;
+  margin: 2px 0 0 0;
+}
+
+.gpb-search-item-price {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #01875f;
+  flex-shrink: 0;
+}
+
+/* Material Floating Dark Snackbar */
+.gpb-toast-banner {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #323232;
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: 'Google Sans', 'Roboto', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  z-index: 3500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: gpbToastSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes gpbToastSlideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

@@ -353,54 +353,66 @@
 
       <nav class="sidebar-nav" aria-label="Main Navigation">
         <button class="nav-item active" data-nav-mode="home" type="button">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path>
           </svg>
-          <span>Home</span>
+          <span>Ebooks</span>
           <span class="nav-badge" id="nav-home-badge" style="display:none;">0</span>
         </button>
 
-        <button class="nav-item" data-nav-mode="recent" type="button">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <polyline points="12 6 12 12 16 14"></polyline>
-          </svg>
-          <span>Recent</span>
-          <span class="nav-badge" id="nav-recent-badge">8</span>
-        </button>
-
         <button class="nav-item" data-nav-mode="paid" type="button">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
-            <path d="m9 10 2 2 4-4"></path>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
           </svg>
-          <span>Paid Book</span>
+          <span>Top-selling</span>
           <span class="nav-badge" id="nav-paid-badge">50</span>
         </button>
 
         <button class="nav-item" data-nav-mode="free" type="button">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
           </svg>
-          <span>Free Book</span>
+          <span>Top free</span>
           <span class="nav-badge" id="nav-free-badge">260</span>
+        </button>
+
+        <button class="nav-item" data-nav-mode="recent" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>My books</span>
+          <span class="nav-badge" id="nav-recent-badge">8</span>
+        </button>
+
+        <button class="nav-item" data-nav-mode="wishlist" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Wishlist</span>
+          <span class="nav-badge" id="nav-wishlist-badge" style="display:none;">0</span>
         </button>
       </nav>
 
-            <div class="sidebar-quote-card">
-        <img src="assets/sidebar-plant.png" alt="Botanical Illustration" class="sidebar-quote-plant" loading="lazy">
-        <div class="sidebar-quote-content">
-          <p class="sidebar-quote-text">&ldquo;A book is a dream that you hold in your hand.&rdquo;</p>
-          <cite class="sidebar-quote-author">&mdash; Neil Gaiman</cite>
+      <!-- Google Play Books Sidebar Footer Utilities -->
+      <div class="gpb-sidebar-footer">
+        <div class="gpb-family-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Family Library</span>
         </div>
-      </div>
-
-      <div class="sidebar-footer">
-        <div class="offline-pill">
-          <span class="offline-dot"></span>
-          <span id="sidebar-device-status">Private Library</span>
+        <div class="gpb-sidebar-legal-links">
+          <a href="/privacy.html">Privacy</a>
+          <span>•</span>
+          <a href="/terms.html">Terms</a>
+          <span>•</span>
+          <a href="https://play.google.com/books" target="_blank" rel="noopener">Google Play</a>
         </div>
       </div>
     </aside>
@@ -430,6 +442,10 @@
             <path d="m21 21-4.3-4.3"></path>
           </svg>
           <input type="search" id="library-search" placeholder="Search all 310 books, categories, authors..." autocomplete="off">
+          <!-- Google Play Predictive Search Dropdown -->
+          <div id="gpb-search-autocomplete" class="gpb-search-autocomplete" style="display:none;" aria-hidden="true">
+            <div id="gpb-search-suggest-list" class="gpb-search-suggest-list"></div>
+          </div>
         </div>
 
         <div class="topbar-actions">

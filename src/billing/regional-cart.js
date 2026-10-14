@@ -727,6 +727,9 @@ export function toggleWishlist(bookId) {
   saveJSONSafe(WISHLIST_STORAGE_KEY, wishlistBookIds);
   if (typeof window !== 'undefined') window.wishlistBookIds = wishlistBookIds;
   updateWishlistBadge();
+
+
+
   if (typeof window.renderBookshelf === 'function') {
     window.renderBookshelf();
   }
@@ -1127,7 +1130,98 @@ export function initRegionalCartModule() {
 
   updateWishlistBadge();
 
-    // Re-render bookshelf so cards immediately show Google Play Books Sample & Buy buttons
+      // ==========================================
+  // GOOGLE PLAY PREDICTIVE SEARCH AUTOCOMPLETE
+  // ==========================================
+  const searchInput = document.getElementById('library-search') || document.getElementById('topbar-search-input');
+  const autocompleteBox = document.getElementById('gpb-search-autocomplete');
+  const suggestList = document.getElementById('gpb-search-suggest-list');
+
+  if (searchInput && autocompleteBox && suggestList) {
+    searchInput.addEventListener('input', () => {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      if (q.length < 2) {
+        autocompleteBox.style.display = 'none';
+        autocompleteBox.setAttribute('aria-hidden', 'true');
+        return;
+      }
+
+      const books = window.libraryBooks || [];
+      const matches = books.filter(b => {
+        const title = (b.title || '').toLowerCase();
+        const author = (b.author || '').toLowerCase();
+        const cat = (b.category || '').toLowerCase();
+        return title.includes(q) || author.includes(q) || cat.includes(q);
+      }).slice(0, 6);
+
+      if (matches.length === 0) {
+        suggestList.innerHTML = `<div style="padding:12px 16px; font-size:0.85rem; color:#5f6368; text-align:center;">No matching ebooks found on Google Play.</div>`;
+      } else {
+        suggestList.innerHTML = matches.map(book => {
+          const isPaid = book.tier === 'paid';
+          const isOwned = (typeof window.isBookOwned === 'function') ? window.isBookOwned(book.id) : false;
+          const priceBadge = isOwned ? 'Owned ✓' : (isPaid ? formatPrice(book.price || 12.99) : 'Free');
+
+          return `
+            <div class="gpb-search-item" data-search-book-id="${book.id}">
+              <img src="covers/${book.id}.jpg?v=prev1" alt="${book.title}" class="gpb-search-item-thumb" onerror="this.src='covers/cover-fallback.svg'">
+              <div class="gpb-search-item-info">
+                <div class="gpb-search-item-title">${book.title}</div>
+                <div class="gpb-search-item-author">${book.author} &bull; ${book.category || 'Classics'}</div>
+              </div>
+              <div class="gpb-search-item-price">${priceBadge}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      autocompleteBox.style.display = 'flex';
+      autocompleteBox.setAttribute('aria-hidden', 'false');
+    });
+
+    suggestList.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-search-book-id]');
+      if (!item) return;
+      const id = item.getAttribute('data-search-book-id');
+      const books = window.libraryBooks || [];
+      const book = books.find(b => b.id === id);
+      if (book) {
+        autocompleteBox.style.display = 'none';
+        autocompleteBox.setAttribute('aria-hidden', 'true');
+        openGpbBookDetails(book);
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-box')) {
+        autocompleteBox.style.display = 'none';
+        autocompleteBox.setAttribute('aria-hidden', 'true');
+      }
+    });
+  }
+
+  // Sync sidebar [data-nav-mode] items with subnav tabs
+  document.querySelectorAll('.app-sidebar .nav-item[data-nav-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-nav-mode');
+      document.querySelectorAll('.app-sidebar .nav-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.gpb-subnav-tab').forEach(t => {
+        t.classList.toggle('active', t.getAttribute('data-nav-mode') === mode);
+      });
+      document.querySelectorAll('.gpb-bottom-nav-item').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-bottom-nav') === mode);
+      });
+
+      if (mode === 'wishlist') {
+        window.activeNavMode = 'wishlist';
+        if (typeof window.renderBookshelf === 'function') window.renderBookshelf();
+      }
+    });
+  });
+
+  // Re-render bookshelf so cards immediately show Google Play Books Sample & Buy buttons
   setTimeout(() => {
     if (typeof window.renderBookshelf === 'function') {
       window.renderBookshelf();
