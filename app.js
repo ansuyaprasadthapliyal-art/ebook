@@ -1945,6 +1945,27 @@ function dismissGoogleAuthGate() {
   closeGoogleAuthGate();
 }
 window.dismissGoogleAuthGate = dismissGoogleAuthGate;
+window.showGpbToast = showGpbToast;
+window.handleBookCardClick = handleBookCardClick;
+window.saveUserPurchasedBooks = saveUserPurchasedBooks;
+Object.defineProperty(window, 'purchasedBookIds', {
+  get() { return purchasedBookIds; },
+  set(val) { purchasedBookIds = val; },
+  configurable: true,
+  enumerable: true
+});
+Object.defineProperty(window, 'currentUser', {
+  get() { return currentUser; },
+  set(val) { currentUser = val; },
+  configurable: true,
+  enumerable: true
+});
+Object.defineProperty(window, 'accountsDb', {
+  get() { return accountsDb; },
+  set(val) { accountsDb = val; },
+  configurable: true,
+  enumerable: true
+});
 
 function renderSavedGoogleAccountsList() {
   const wrap = document.getElementById('saved-google-accounts-wrap');

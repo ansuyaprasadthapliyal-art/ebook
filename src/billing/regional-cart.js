@@ -1,0 +1,598 @@
+/**
+ * Liréa Books — Regional Billing, Dynamic Currency Converter & Add to Cart System
+ * Supports mandatory regional & language onboarding following Google sign-in.
+ */
+
+export const REGIONAL_CURRENCIES = {
+  IN: { code: 'INR', symbol: '₹', rate: 83.0, name: 'India', flag: '🇮🇳', roundRule: 'clean99' },
+  US: { code: 'USD', symbol: '$', rate: 1.0, name: 'United States', flag: '🇺🇸', roundRule: 'cents' },
+  GB: { code: 'GBP', symbol: '£', rate: 0.79, name: 'United Kingdom', flag: '🇬🇧', roundRule: 'cents' },
+  DE: { code: 'EUR', symbol: '€', rate: 0.92, name: 'Germany / European Union', flag: '🇪🇺', roundRule: 'cents' },
+  CA: { code: 'CAD', symbol: 'C$', rate: 1.35, name: 'Canada', flag: '🇨🇦', roundRule: 'cents' },
+  AU: { code: 'AUD', symbol: 'A$', rate: 1.52, name: 'Australia', flag: '🇦🇺', roundRule: 'cents' },
+  AE: { code: 'AED', symbol: 'د.إ', rate: 3.67, name: 'United Arab Emirates', flag: '🇦🇪', roundRule: 'integer' },
+  SA: { code: 'SAR', symbol: 'ر.س', rate: 3.75, name: 'Saudi Arabia', flag: '🇸🇦', roundRule: 'integer' },
+  JP: { code: 'JPY', symbol: '¥', rate: 152.0, name: 'Japan', flag: '🇯🇵', roundRule: 'integer' },
+  SG: { code: 'SGD', symbol: 'S$', rate: 1.34, name: 'Singapore', flag: '🇸🇬', roundRule: 'cents' },
+  BR: { code: 'BRL', symbol: 'R$', rate: 5.60, name: 'Brazil', flag: '🇧🇷', roundRule: 'cents' },
+  MX: { code: 'MXN', symbol: 'Mex$', rate: 19.40, name: 'Mexico', flag: '🇲🇽', roundRule: 'integer' },
+  NZ: { code: 'NZD', symbol: 'NZ$', rate: 1.65, name: 'New Zealand', flag: '🇳🇿', roundRule: 'cents' },
+  ZA: { code: 'ZAR', symbol: 'R', rate: 17.80, name: 'South Africa', flag: '🇿🇦', roundRule: 'integer' },
+  CH: { code: 'CHF', symbol: 'CHF', rate: 0.86, name: 'Switzerland', flag: '🇨🇭', roundRule: 'cents' }
+};
+
+export const BILLING_STORAGE_KEY = 'lirea_billing_preferences_v1';
+export const CART_STORAGE_KEY = 'lirea_cart_items_v1';
+export const WISHLIST_STORAGE_KEY = 'lirea_wishlist_books_v1';
+
+function loadJSONSafe(key, fallback) {
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function saveJSONSafe(key, val) {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch (e) {}
+}
+
+let cartBookIds = loadJSONSafe(CART_STORAGE_KEY, []);
+let wishlistBookIds = loadJSONSafe(WISHLIST_STORAGE_KEY, []);
+
+export function getBillingPreferences() {
+  return loadJSONSafe(BILLING_STORAGE_KEY, null);
+}
+
+export function setBillingPreferences(countryCode, languageCode) {
+  const code = (countryCode || 'IN').toUpperCase();
+  const cfg = REGIONAL_CURRENCIES[code] || REGIONAL_CURRENCIES.IN;
+  const prefs = {
+    country: code,
+    language: languageCode || 'en',
+    currency: cfg.code,
+    symbol: cfg.symbol,
+    rate: cfg.rate,
+    flag: cfg.flag,
+    name: cfg.name,
+    updatedAt: new Date().toISOString()
+  };
+
+  saveJSONSafe(BILLING_STORAGE_KEY, prefs);
+
+  if (window.currentUser) {
+    window.currentUser.billingPreferences = prefs;
+    saveJSONSafe('lirea_google_user_v1', window.currentUser);
+    if (window.currentUser.email && window.accountsDb) {
+      const cleanEmail = String(window.currentUser.email).trim().toLowerCase();
+      if (window.accountsDb[cleanEmail]) {
+        window.accountsDb[cleanEmail].billingPreferences = prefs;
+        saveJSONSafe('lirea_accounts_db_v1', window.accountsDb);
+      }
+    }
+  }
+
+  updateTopbarRegionBadge();
+  if (typeof window.renderBookshelf === 'function') {
+    window.renderBookshelf();
+  }
+  renderCartDrawer();
+  return prefs;
+}
+
+export function updateTopbarRegionBadge() {
+  const prefs = getBillingPreferences() || REGIONAL_CURRENCIES.IN;
+  const flagEl = document.getElementById('topbar-region-flag');
+  const codeEl = document.getElementById('topbar-region-code');
+  if (flagEl) flagEl.textContent = prefs.flag || '🇮🇳';
+  if (codeEl) codeEl.textContent = `${prefs.currency || prefs.code || 'INR'} (${prefs.symbol || '₹'})`;
+
+  const cartFlag = document.getElementById('cart-region-flag');
+  const cartText = document.getElementById('cart-region-text');
+  if (cartFlag) cartFlag.textContent = prefs.flag || '🇮🇳';
+  if (cartText) cartText.textContent = `Billed in ${prefs.currency || prefs.code || 'INR'} (${prefs.symbol || '₹'})`;
+}
+
+export function parseUsdNumeric(priceVal) {
+  if (typeof priceVal === 'number') return priceVal;
+  if (!priceVal) return 12.99;
+  const clean = String(priceVal).replace(/[^0-9.]/g, '');
+  const num = parseFloat(clean);
+  return isNaN(num) || num <= 0 ? 12.99 : num;
+}
+
+export function formatPrice(rawPrice, targetCountry = null) {
+  if (rawPrice === 'FREE' || rawPrice === 'Free' || rawPrice === 0) return 'FREE';
+  const prefs = getBillingPreferences();
+  const countryCode = (targetCountry || (prefs && prefs.country) || 'IN').toUpperCase();
+  const cfg = REGIONAL_CURRENCIES[countryCode] || REGIONAL_CURRENCIES.IN;
+  const usd = parseUsdNumeric(rawPrice);
+  const converted = usd * cfg.rate;
+
+  if (cfg.roundRule === 'clean99') {
+    const rounded = Math.max(99, Math.round(converted / 100) * 100 - 1);
+    return `${cfg.symbol}${rounded.toLocaleString()}`;
+  } else if (cfg.roundRule === 'integer') {
+    const rounded = Math.round(converted);
+    return `${cfg.symbol}${rounded.toLocaleString()}`;
+  } else {
+    return `${cfg.symbol}${converted.toFixed(2)}`;
+  }
+}
+
+export function isBookInCart(bookId) {
+  return cartBookIds.includes(bookId);
+}
+
+export function addToCart(bookId) {
+  const books = window.libraryBooks || [];
+  const book = books.find(b => b.id === bookId);
+  if (!book) return;
+
+  if (isBookInCart(bookId)) {
+    openCartDrawer();
+    return;
+  }
+
+  cartBookIds.push(bookId);
+  saveJSONSafe(CART_STORAGE_KEY, cartBookIds);
+  updateCartBadge();
+  renderCartDrawer();
+  if (typeof window.renderBookshelf === 'function') {
+    window.renderBookshelf();
+  }
+  if (typeof window.showGpbToast === 'function') {
+    window.showGpbToast(`Added "${book.title}" to cart!`);
+  }
+}
+
+export function removeFromCart(bookId) {
+  cartBookIds = cartBookIds.filter(id => id !== bookId);
+  saveJSONSafe(CART_STORAGE_KEY, cartBookIds);
+  updateCartBadge();
+  renderCartDrawer();
+  if (typeof window.renderBookshelf === 'function') {
+    window.renderBookshelf();
+  }
+}
+
+export function clearCart() {
+  cartBookIds = [];
+  saveJSONSafe(CART_STORAGE_KEY, cartBookIds);
+  updateCartBadge();
+  renderCartDrawer();
+  if (typeof window.renderBookshelf === 'function') {
+    window.renderBookshelf();
+  }
+}
+
+export function updateCartBadge() {
+  const badge = document.getElementById('cart-badge-count');
+  if (!badge) return;
+  const count = cartBookIds.length;
+  badge.textContent = String(count);
+  badge.style.display = count > 0 ? 'flex' : 'none';
+
+  const drawerCount = document.getElementById('cart-drawer-count');
+  if (drawerCount) {
+    drawerCount.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+  }
+}
+
+export function openCartDrawer() {
+  const drawer = document.getElementById('cart-drawer');
+  const backdrop = document.getElementById('cart-drawer-backdrop');
+  if (!drawer) return;
+  drawer.classList.add('open');
+  drawer.setAttribute('aria-hidden', 'false');
+  if (backdrop) {
+    backdrop.classList.add('active');
+    backdrop.setAttribute('aria-hidden', 'false');
+  }
+  renderCartDrawer();
+}
+
+export function closeCartDrawer() {
+  const drawer = document.getElementById('cart-drawer');
+  const backdrop = document.getElementById('cart-drawer-backdrop');
+  if (drawer) {
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+  }
+  if (backdrop) {
+    backdrop.classList.remove('active');
+    backdrop.setAttribute('aria-hidden', 'true');
+  }
+}
+
+export function renderCartDrawer() {
+  const itemsContainer = document.getElementById('cart-drawer-items');
+  const emptyState = document.getElementById('cart-empty-state');
+  const subtotalEl = document.getElementById('cart-subtotal-val');
+  const totalEl = document.getElementById('cart-total-val');
+  if (!itemsContainer) return;
+
+  updateCartBadge();
+
+  if (cartBookIds.length === 0) {
+    itemsContainer.innerHTML = '';
+    if (emptyState) emptyState.style.display = 'flex';
+    if (subtotalEl) subtotalEl.textContent = formatPrice(0);
+    if (totalEl) totalEl.textContent = formatPrice(0);
+    return;
+  }
+
+  if (emptyState) emptyState.style.display = 'none';
+
+  const books = window.libraryBooks || [];
+  let totalUsd = 0;
+  itemsContainer.innerHTML = cartBookIds.map(bookId => {
+    const book = books.find(b => b.id === bookId);
+    if (!book) return '';
+    const usd = parseUsdNumeric(book.price);
+    totalUsd += usd;
+    const localizedPrice = formatPrice(book.price);
+
+    return `
+      <div class="cart-item-card" data-cart-item="${book.id}">
+        <div class="cart-item-thumb" style="background: ${book.coverGradient || '#19322c'};">
+          <span>${String(book.format || 'PDF')}</span>
+        </div>
+        <div class="cart-item-details">
+          <h4 class="cart-item-title">${String(book.title || '')}</h4>
+          <p class="cart-item-author">${String(book.author || '')}</p>
+          <div class="cart-item-price">${String(localizedPrice)}</div>
+        </div>
+        <button type="button" class="cart-item-remove-btn" data-remove-id="${book.id}" aria-label="Remove ${String(book.title)}" title="Remove">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      </div>
+    `;
+  }).join('');
+
+  const formattedTotal = formatPrice(totalUsd);
+  if (subtotalEl) subtotalEl.textContent = formattedTotal;
+  if (totalEl) totalEl.textContent = formattedTotal;
+
+  itemsContainer.querySelectorAll('[data-remove-id]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.getAttribute('data-remove-id');
+      removeFromCart(id);
+    });
+  });
+}
+
+export function checkoutCart() {
+  if (cartBookIds.length === 0) {
+    if (typeof window.showGpbToast === 'function') {
+      window.showGpbToast('Your cart is empty.');
+    }
+    return;
+  }
+
+  const activeUser = (window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || window.currentUser;
+  if (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !activeUser.email.endsWith('@gmail.com')) {
+    closeCartDrawer();
+    const gate = document.getElementById('google-auth-gate');
+    if (gate) {
+      gate.style.display = 'flex';
+      gate.setAttribute('aria-hidden', 'false');
+    }
+    if (typeof window.showGpbToast === 'function') {
+      window.showGpbToast('Please sign in with Google to complete your purchase.');
+    }
+    return;
+  }
+
+  if (!getBillingPreferences()) {
+    checkMandatoryRegionalPreferences(true);
+    return;
+  }
+
+  // Grant ownership of all paid books in cart
+  const purchased = window.purchasedBookIds || [];
+  cartBookIds.forEach(id => {
+    if (!purchased.includes(id)) {
+      purchased.push(id);
+    }
+  });
+
+  window.purchasedBookIds = purchased;
+  if (typeof window.saveUserPurchasedBooks === 'function') {
+    window.saveUserPurchasedBooks();
+  } else {
+    saveJSONSafe('lirea_purchased_books_v1', purchased);
+  }
+
+  clearCart();
+  closeCartDrawer();
+  if (typeof window.showGpbToast === 'function') {
+    window.showGpbToast('Purchase complete! Books added to your permanent Google Library.');
+  }
+  if (typeof window.renderBookshelf === 'function') {
+    window.renderBookshelf();
+  }
+}
+
+export function toggleWishlist(bookId) {
+  if (wishlistBookIds.includes(bookId)) {
+    wishlistBookIds = wishlistBookIds.filter(id => id !== bookId);
+    if (typeof window.showGpbToast === 'function') {
+      window.showGpbToast('Removed from Wishlist');
+    }
+  } else {
+    wishlistBookIds.push(bookId);
+    if (typeof window.showGpbToast === 'function') {
+      window.showGpbToast('Saved to Wishlist');
+    }
+  }
+  saveJSONSafe(WISHLIST_STORAGE_KEY, wishlistBookIds);
+  if (typeof window.renderBookshelf === 'function') {
+    window.renderBookshelf();
+  }
+}
+
+export function checkMandatoryRegionalPreferences(forceOpen = false) {
+  const modal = document.getElementById('regional-preference-modal');
+  if (!modal) return;
+
+  const currentPrefs = getBillingPreferences();
+  if (!forceOpen && currentPrefs && currentPrefs.country) {
+    updateTopbarRegionBadge();
+    return;
+  }
+
+  const countrySelect = document.getElementById('regional-country-select');
+  const langSelect = document.getElementById('regional-language-select');
+  if (countrySelect && currentPrefs?.country) {
+    countrySelect.value = currentPrefs.country;
+  }
+  if (langSelect && currentPrefs?.language) {
+    langSelect.value = currentPrefs.language;
+  }
+
+  updateRegionalPreview();
+
+  modal.style.display = 'flex';
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+export function updateRegionalPreview() {
+  const countrySelect = document.getElementById('regional-country-select');
+  if (!countrySelect) return;
+  const code = (countrySelect.value || 'IN').toUpperCase();
+  const cfg = REGIONAL_CURRENCIES[code] || REGIONAL_CURRENCIES.IN;
+  const codeEl = document.getElementById('preview-currency-code');
+  const priceEl = document.getElementById('preview-sample-price');
+  if (codeEl) codeEl.textContent = `${cfg.name} • ${cfg.code} (${cfg.symbol})`;
+  if (priceEl) priceEl.textContent = formatPrice(14.99, code);
+}
+
+// Custom book card renderer matching the user's reference image
+export function createEditorialBookCardHTML(book) {
+  const progress = (window.readingProgress && window.readingProgress[book.id]) || { chapterIndex: 0, pageNumber: 1, pct: 0 };
+  const isPaid = book.tier === 'paid';
+  const isOwned = typeof window.isBookOwned === 'function' ? window.isBookOwned(book.id) : (isPaid && (window.purchasedBookIds || []).includes(book.id));
+  const localizedPrice = isOwned ? 'OWNED ✓' : formatPrice(book.price || (isPaid ? '$12.99' : 'FREE'));
+  const inCart = isBookInCart(book.id);
+  const isWishlisted = wishlistBookIds.includes(book.id);
+  const rankPrefix = book.rankBadge ? `${book.rankBadge} • ` : '';
+
+  return `
+    <article class="book-card" data-book-id="${book.id}">
+      <div class="book-cover-art" style="background: ${book.coverGradient || '#19322c'};">
+        <div class="cover-top-badges">
+          <span class="price-badge ${isOwned ? 'owned' : (isPaid ? 'paid' : 'free')}">${String(localizedPrice)}</span>
+          <span class="format-badge">${String(book.format || 'PDF')}</span>
+        </div>
+        <div class="cover-center-title">${String(book.title || '')}</div>
+        <div class="cover-seal-footer">Liréa Edition</div>
+      </div>
+      <div class="book-info">
+        <div class="book-meta-row">
+          <span class="book-category-tag">${String(rankPrefix + (book.category || 'Literature'))}</span>
+          <span class="book-tier-tag ${isOwned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free')}">${isOwned ? 'Owned ✓' : (isPaid ? `Paid • ${String(localizedPrice)}` : 'Free')}</span>
+        </div>
+        <div class="book-card-rating-row">
+          <span>★ 4.8</span>
+          <span style="color:#72847f; font-size:0.74rem; font-weight:500;">(82.1k)</span>
+        </div>
+        <h3 class="book-title">${String(book.title || '')}</h3>
+        <p class="book-author">${String(book.author || '')}</p>
+        <div class="book-card-actions">
+          <span class="book-card-price-tag ${!isPaid || isOwned ? 'free' : ''}">${String(localizedPrice)}</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button type="button" class="book-card-wish-btn" data-action="wish" aria-label="Wishlist" title="${isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="${isWishlisted ? '#ef4444' : 'none'}" stroke="${isWishlisted ? '#ef4444' : 'currentColor'}" stroke-width="2">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </button>
+            ${isPaid && !isOwned
+              ? `<button type="button" class="book-card-cart-btn ${inCart ? 'in-cart' : ''}" data-action="cart">${inCart ? 'In Cart ✓' : 'Add to Cart'}</button>`
+              : `<button type="button" class="book-card-cart-btn" data-action="read">Read Now</button>`
+            }
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+export function initRegionalCartModule() {
+  if (typeof window === 'undefined') return;
+
+  // Expose on window for interoperability
+  window.createBookCardHTML = createEditorialBookCardHTML;
+  window.formatPrice = formatPrice;
+  window.addToCart = addToCart;
+  window.removeFromCart = removeFromCart;
+  window.openCartDrawer = openCartDrawer;
+  window.closeCartDrawer = closeCartDrawer;
+  window.checkMandatoryRegionalPreferences = checkMandatoryRegionalPreferences;
+
+  // Intercept clicks on books for cart & wish actions
+  document.addEventListener('click', (e) => {
+    const card = e.target.closest('.book-card');
+    if (!card || !card.hasAttribute('data-book-id')) return;
+    const bookId = card.getAttribute('data-book-id');
+
+    const cartBtn = e.target.closest('[data-action="cart"]');
+    if (cartBtn) {
+      e.stopPropagation();
+      e.preventDefault();
+      addToCart(bookId);
+      return;
+    }
+
+    const wishBtn = e.target.closest('[data-action="wish"]');
+    if (wishBtn) {
+      e.stopPropagation();
+      e.preventDefault();
+      toggleWishlist(bookId);
+      return;
+    }
+  }, true);
+
+  // Regional Modal Events
+  const countrySelect = document.getElementById('regional-country-select');
+  const confirmBtn = document.getElementById('regional-confirm-btn');
+  const regionBtn = document.getElementById('topbar-region-btn');
+  const cartChangeBtn = document.getElementById('cart-change-region-btn');
+  const modal = document.getElementById('regional-preference-modal');
+
+  if (countrySelect) countrySelect.addEventListener('change', updateRegionalPreview);
+  if (confirmBtn) {
+    confirmBtn.addEventListener('click', () => {
+      const countryVal = document.getElementById('regional-country-select')?.value || 'IN';
+      const langVal = document.getElementById('regional-language-select')?.value || 'en';
+      const saved = setBillingPreferences(countryVal, langVal);
+      if (modal) {
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
+      }
+      if (typeof window.showGpbToast === 'function') {
+        window.showGpbToast(`Preferences set: ${saved.flag} ${saved.currency} (${saved.symbol})`);
+      }
+    });
+  }
+
+  if (regionBtn) regionBtn.addEventListener('click', () => checkMandatoryRegionalPreferences(true));
+  if (cartChangeBtn) cartChangeBtn.addEventListener('click', () => checkMandatoryRegionalPreferences(true));
+
+  // Cart Drawer Events
+  const cartBtn = document.getElementById('topbar-cart-btn');
+  const closeCartBtn = document.getElementById('close-cart-drawer-btn');
+  const cartBackdrop = document.getElementById('cart-drawer-backdrop');
+  const checkoutBtn = document.getElementById('cart-checkout-btn');
+
+  if (cartBtn) cartBtn.addEventListener('click', openCartDrawer);
+  if (closeCartBtn) closeCartBtn.addEventListener('click', closeCartDrawer);
+  if (cartBackdrop) cartBackdrop.addEventListener('click', closeCartDrawer);
+  if (checkoutBtn) checkoutBtn.addEventListener('click', checkoutCart);
+
+  // Hero Banner Buttons
+  const heroExploreBtn = document.getElementById('hero-explore-btn');
+  const heroVideoBtn = document.getElementById('hero-video-btn');
+  const videoModal = document.getElementById('ambient-video-modal');
+  const videoModalBackdrop = document.getElementById('ambient-video-backdrop');
+  const videoModalClose = document.getElementById('close-ambient-video-btn');
+  const ambientVideoEl = document.getElementById('ambient-modal-video');
+
+  if (heroExploreBtn) {
+    heroExploreBtn.addEventListener('click', () => {
+      const target = document.getElementById('library-master-header') || document.getElementById('free-books-section');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  if (heroVideoBtn) {
+    heroVideoBtn.addEventListener('click', () => {
+      if (videoModal) {
+        videoModal.style.display = 'flex';
+        videoModal.setAttribute('aria-hidden', 'false');
+        if (ambientVideoEl) {
+          ambientVideoEl.currentTime = 0;
+          ambientVideoEl.play().catch(() => {});
+        }
+      }
+    });
+  }
+
+  function closeVideoModal() {
+    if (videoModal) {
+      videoModal.style.display = 'none';
+      videoModal.setAttribute('aria-hidden', 'true');
+      if (ambientVideoEl) {
+        ambientVideoEl.pause();
+      }
+    }
+  }
+
+  if (videoModalClose) videoModalClose.addEventListener('click', closeVideoModal);
+  if (videoModalBackdrop) videoModalBackdrop.addEventListener('click', closeVideoModal);
+
+  // Escape key trap for non-optional mandatory modal
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (modal && modal.style.display !== 'none') {
+        const hasPrefs = Boolean(getBillingPreferences());
+        if (!hasPrefs) {
+          e.preventDefault();
+          e.stopPropagation();
+        } else {
+          modal.style.display = 'none';
+          modal.setAttribute('aria-hidden', 'true');
+        }
+      }
+      if (videoModal && videoModal.style.display !== 'none') {
+        closeVideoModal();
+      }
+      const drawer = document.getElementById('cart-drawer');
+      if (drawer && drawer.classList.contains('open')) {
+        closeCartDrawer();
+      }
+    }
+  });
+
+  // Hook into Google sign-in / host sync
+  const originalSyncHost = window.__lireaSyncHostUser;
+  window.__lireaSyncHostUser = (userObj) => {
+    if (typeof originalSyncHost === 'function') {
+      originalSyncHost(userObj);
+    }
+    if (userObj && userObj.email) {
+      checkMandatoryRegionalPreferences();
+    }
+  };
+
+  updateTopbarRegionBadge();
+  updateCartBadge();
+
+  // If already signed in with Google on startup and preferences not yet chosen, trigger mandatory prompt
+  setTimeout(() => {
+    const active = (window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || window.currentUser;
+    if (active && active.email && !getBillingPreferences()) {
+      checkMandatoryRegionalPreferences();
+    }
+  }, 1000);
+}
+
+// Auto-initialize when loaded
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initRegionalCartModule);
+  } else {
+    initRegionalCartModule();
+  }
+}

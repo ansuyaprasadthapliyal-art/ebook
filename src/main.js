@@ -9,3 +9,4 @@ import './pwa/os-integration.js';
 import './reader/xray.js';
 import './search/library-search.js';
 import './reader/index.js';
+import './billing/regional-cart.js';
