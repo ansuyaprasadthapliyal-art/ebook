@@ -339,6 +339,13 @@
       <article class="book-card lirea-marketplace-card ${book.isImported ? 'is-imported-vault-card' : ''}" data-book-id="${escapeHTML(book.id)}">
         <div class="book-cover-art lirea-marketplace-cover-box">
           ${renderCleanAuthenticCoverHTML(book)}
+          <button type="button" class="gpb-card-overflow-btn" data-action="card-menu" data-book-id="${escapeHTML(book.id)}" aria-label="More options for ${escapeHTML(rec.title)}" title="More options">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="5" r="2"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+              <circle cx="12" cy="19" r="2"></circle>
+            </svg>
+          </button>
           ${deleteVaultBtnHtml}
         </div>
 

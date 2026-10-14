@@ -2,7 +2,7 @@
 // Liréa Service Worker (v5) — Vite Hashed Assets, Whispersync Background Sync & Web Share Target
 // ========================================================
 
-const CACHE_NAME = 'lirea-sanctuary-v7';
+const CACHE_NAME = 'lirea-sanctuary-v8';
 const WHISPERSYNC_DB = 'lirea_whispersync_db';
 const WHISPERSYNC_STORE = 'lirea_sync_queue';
 const WHISPERSYNC_TAG = 'lirea-whispersync-queue';
@@ -157,6 +157,23 @@ self.addEventListener('fetch', (event) => {
   // Web Share Target API: intercept POST /import from mobile OS share sheet
   if (event.request.method === 'POST' && url.origin === self.location.origin && url.pathname === '/import') {
     event.respondWith(handleWebShareTargetPost(event.request));
+    return;
+  }
+
+  // Google Fonts caching for offline reading
+  if (url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com') {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open('gpb-fonts-v1').then((c) => c.put(event.request, clone));
+          }
+          return res;
+        }).catch(() => caches.match(event.request));
+      })
+    );
     return;
   }
 

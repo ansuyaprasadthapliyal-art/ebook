@@ -2318,6 +2318,13 @@ function createBookCardHTML(book) {
           <span class="price-badge ${owned ? 'owned' : (isPaid ? 'paid' : 'free')}">${escapeHTML(priceLabel)}</span>
           <span class="format-badge">${escapeHTML(book.format)}</span>
         </div>
+        <button type="button" class="gpb-card-overflow-btn" data-action="card-menu" data-book-id="" aria-label="More options for " title="More options">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="5" r="2"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+            <circle cx="12" cy="19" r="2"></circle>
+          </svg>
+        </button>
         <div class="cover-center-title">${escapeHTML(book.title)}</div>
         <div class="cover-seal-footer">Liréa Edition</div>
       </div>

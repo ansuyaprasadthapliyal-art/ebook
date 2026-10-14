@@ -771,6 +771,89 @@ export function updateRegionalPreview() {
   if (priceEl) priceEl.textContent = formatPrice(14.99, code);
 }
 
+let activeOverflowBook = null;
+let activeOverflowTrigger = null;
+
+export function openCardOverflowMenu(book, triggerBtn) {
+  const popover = document.getElementById('gpb-card-menu-popover');
+  if (!popover || !book || !triggerBtn) return;
+
+  if (activeOverflowTrigger === triggerBtn && !popover.hasAttribute('hidden')) {
+    closeCardMenuPopover();
+    return;
+  }
+
+  activeOverflowBook = book;
+  activeOverflowTrigger = triggerBtn;
+
+  const isPaid = book.tier === 'paid';
+  const isOwned = (typeof window.isBookOwned === 'function') ? window.isBookOwned(book.id) : (isPaid && (window.purchasedBookIds || []).includes(book.id));
+  const inCart = isBookInCart(book.id);
+  const isWish = wishlistBookIds.includes(book.id);
+
+  // Update wishlist item
+  const wishText = document.getElementById('gpb-cmi-wish-text');
+  const wishBtn = popover.querySelector('[data-card-menu-action="wishlist"]');
+  if (wishText) wishText.textContent = isWish ? 'Remove from wishlist' : 'Add to wishlist';
+  if (wishBtn) {
+    const svgPath = wishBtn.querySelector('path');
+    if (svgPath) {
+      svgPath.setAttribute('fill', isWish ? '#ef4444' : 'none');
+      svgPath.setAttribute('stroke', isWish ? '#ef4444' : 'currentColor');
+    }
+  }
+
+  // Update sample / read item
+  const sampleBtn = document.getElementById('gpb-cmi-sample-btn');
+  const sampleText = document.getElementById('gpb-cmi-sample-text');
+  if (sampleBtn) {
+    sampleBtn.style.display = 'flex';
+    if (sampleText) {
+      sampleText.textContent = (isPaid && !isOwned) ? 'Read sample' : 'Read book';
+    }
+  }
+
+  // Update cart item
+  const cartBtn = document.getElementById('gpb-cmi-cart-btn');
+  const cartText = document.getElementById('gpb-cmi-cart-text');
+  if (cartBtn) {
+    if (!isPaid || isOwned) {
+      cartBtn.style.display = 'none';
+    } else {
+      cartBtn.style.display = 'flex';
+      if (cartText) cartText.textContent = inCart ? 'In cart ✓' : 'Add to cart';
+    }
+  }
+
+  // Position popover relative to trigger button
+  const rect = triggerBtn.getBoundingClientRect();
+  const popoverWidth = 200;
+  let top = rect.bottom + 6;
+  let left = rect.right - popoverWidth;
+  if (left < 10) left = 10;
+  if (left + popoverWidth > window.innerWidth - 10) left = window.innerWidth - popoverWidth - 10;
+  if (top + 220 > window.innerHeight) {
+    top = Math.max(10, rect.top - 220);
+  }
+
+  popover.style.top = `${top}px`;
+  popover.style.left = `${left}px`;
+  popover.removeAttribute('hidden');
+  triggerBtn.classList.add('active');
+}
+
+export function closeCardMenuPopover() {
+  const popover = document.getElementById('gpb-card-menu-popover');
+  if (popover) {
+    popover.setAttribute('hidden', '');
+  }
+  if (activeOverflowTrigger) {
+    activeOverflowTrigger.classList.remove('active');
+    activeOverflowTrigger = null;
+  }
+  activeOverflowBook = null;
+}
+
 // Google Play Books Custom Book Card Renderer
 export function createEditorialBookCardHTML(book) {
   const progress = (window.readingProgress && window.readingProgress[book.id]) || { chapterIndex: 0, pageNumber: 1, pct: 0 };
@@ -788,6 +871,13 @@ export function createEditorialBookCardHTML(book) {
           <span class="price-badge ${isOwned ? 'owned' : (isPaid ? 'paid' : 'free')}">${String(localizedPrice)}</span>
           <span class="format-badge">${String(book.format || 'PDF')}</span>
         </div>
+        <button type="button" class="gpb-card-overflow-btn" data-action="card-menu" data-book-id="${book.id}" aria-label="More options for ${String(book.title || '')}" title="More options">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="5" r="2"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+            <circle cx="12" cy="19" r="2"></circle>
+          </svg>
+        </button>
         <div class="cover-center-title">${String(book.title || '')}</div>
         <div class="cover-seal-footer">Liréa Edition</div>
       </div>
@@ -829,6 +919,8 @@ export function createEditorialBookCardHTML(book) {
 if (typeof window !== 'undefined') {
   window.createBookCardHTML = createEditorialBookCardHTML;
   window.createEditorialBookCardHTML = createEditorialBookCardHTML;
+  window.openCardOverflowMenu = openCardOverflowMenu;
+  window.closeCardMenuPopover = closeCardMenuPopover;
   window.formatPrice = formatPrice;
   window.addToCart = addToCart;
   window.removeFromCart = removeFromCart;
@@ -856,6 +948,14 @@ export function initRegionalCartModule() {
     let book = books.find(b => b.id === bookId);
     if (!book && (bookId === 'book-focus-architecture' || !bookId)) {
       book = books[0] || { id: 'book-focus-architecture', title: 'The Architecture of Focus & Deep Mind', author: 'Liréa Research Editorial', price: '$12.99' };
+    }
+
+    const cardMenuBtn = e.target.closest('[data-action="card-menu"]');
+    if (cardMenuBtn) {
+      e.stopPropagation();
+      e.preventDefault();
+      openCardOverflowMenu(book, cardMenuBtn);
+      return;
     }
 
     const sampleBtn = e.target.closest('[data-action="sample"]');
@@ -905,6 +1005,60 @@ export function initRegionalCartModule() {
       return;
     }
   }, true);
+
+  // Wire up Card Menu Popover Actions
+  const cardMenuPopover = document.getElementById('gpb-card-menu-popover');
+  if (cardMenuPopover) {
+    cardMenuPopover.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-card-menu-action]');
+      if (!item || !activeOverflowBook) return;
+      e.stopPropagation();
+      e.preventDefault();
+
+      const action = item.getAttribute('data-card-menu-action');
+      const book = activeOverflowBook;
+      closeCardMenuPopover();
+
+      if (action === 'wishlist') {
+        toggleWishlist(book.id);
+      } else if (action === 'sample') {
+        const isPaid = book.tier === 'paid';
+        const isOwned = (typeof window.isBookOwned === 'function') ? window.isBookOwned(book.id) : (isPaid && (window.purchasedBookIds || []).includes(book.id));
+        if (isPaid && !isOwned) {
+          openBookSample(book.id);
+        } else {
+          if (typeof window.openBookInReader === 'function') window.openBookInReader(book.id);
+        }
+      } else if (action === 'cart') {
+        addToCart(book.id);
+      } else if (action === 'details') {
+        openGpbBookDetails(book);
+      } else if (action === 'share') {
+        const shareUrl = `${window.location.origin}/#book=${book.id}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(() => {
+            showGpbToast('Link copied to clipboard');
+          }).catch(() => {
+            showGpbToast(`Book link: ${shareUrl}`);
+          });
+        } else {
+          showGpbToast(`Book link: ${shareUrl}`);
+        }
+      }
+    });
+  }
+
+  // Dismiss Card Menu Popover on outside click, scroll, resize, or escape
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#gpb-card-menu-popover') && !e.target.closest('[data-action="card-menu"]')) {
+      closeCardMenuPopover();
+    }
+  });
+  window.addEventListener('scroll', () => closeCardMenuPopover(), { passive: true });
+  window.addEventListener('resize', () => closeCardMenuPopover(), { passive: true });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeCardMenuPopover();
+  });
 
   // Hook into single book purchase modal ("Unlock & Add to My Google Library")
   const confirmPurchaseBtn = document.getElementById('confirm-purchase-btn');

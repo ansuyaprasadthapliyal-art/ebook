@@ -13413,3 +13413,111 @@ body {
     transform: translate(-50%, 0);
   }
 }
+
+/* ========================================================
+   GOOGLE PLAY BOOKS 3-DOT OVERFLOW MENU ON BOOK CARDS
+   ======================================================== */
+.gpb-card-overflow-btn {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: rgba(32, 33, 36, 0.72) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0 !important;
+  transform: scale(0.88) !important;
+  transition: opacity 0.2s cubic-bezier(0, 0, 0.2, 1), transform 0.2s cubic-bezier(0, 0, 0.2, 1), background 0.15s ease !important;
+  z-index: 10 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24) !important;
+}
+
+.book-card:hover .gpb-card-overflow-btn,
+.gpb-card-overflow-btn:focus-visible,
+.gpb-card-overflow-btn.active {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+
+.gpb-card-overflow-btn:hover {
+  background: rgba(32, 33, 36, 0.95) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35) !important;
+}
+
+@media (hover: none) {
+  .gpb-card-overflow-btn {
+    opacity: 0.85 !important;
+    transform: scale(1) !important;
+  }
+}
+
+/* Material Context Popover Menu */
+.gpb-card-menu-popover {
+  position: fixed !important;
+  z-index: 99999 !important;
+  background: #ffffff !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  min-width: 196px !important;
+  padding: 6px 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  animation: gpbMenuPop 0.16s cubic-bezier(0, 0, 0.2, 1) !important;
+}
+
+@keyframes gpbMenuPop {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.gpb-card-menu-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  padding: 10px 16px !important;
+  background: transparent !important;
+  border: none !important;
+  font-family: 'Google Sans', 'Roboto', -apple-system, sans-serif !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  color: #3c4043 !important;
+  cursor: pointer !important;
+  text-align: left !important;
+  transition: background 0.14s ease, color 0.14s ease !important;
+}
+
+.gpb-card-menu-item:hover {
+  background: #f1f3f4 !important;
+  color: #202124 !important;
+}
+
+.gpb-card-menu-item svg {
+  flex-shrink: 0 !important;
+  color: #5f6368 !important;
+  transition: color 0.14s ease !important;
+}
+
+.gpb-card-menu-item:hover svg {
+  color: #01875f !important;
+}
+
+/* Google Literata Reader Typography & Amber Themes */
+[data-font="literata"],
+.gpb-reader-modal[data-font="literata"] .lirea-page-body {
+  font-family: 'Literata', Georgia, serif !important;
+}
+
+.gpb-reader-modal .lirea-page {
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease !important;
+}
+
