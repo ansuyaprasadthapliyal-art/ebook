@@ -937,6 +937,42 @@
       </div>
     </header>
 
+    <!-- Google Play Books Floating Free Sample Banner -->
+    <div id="reader-sample-banner" class="reader-sample-banner" style="display:none;">
+      <div class="sample-banner-left">
+        <span class="sample-badge">FREE SAMPLE</span>
+        <span class="sample-text">You are reading a free sample preview</span>
+      </div>
+      <button type="button" id="sample-banner-buy-btn" class="sample-banner-buy-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span id="sample-banner-price-text">Buy Full Book with Razorpay</span>
+      </button>
+    </div>
+
+    <!-- Google Play Books End of Sample Paywall Card -->
+    <div id="reader-sample-paywall" class="reader-sample-paywall" style="display:none;" aria-hidden="true">
+      <div class="sample-paywall-card">
+        <div class="sample-paywall-brand">
+          <img src="logo-seal.png?v=3" alt="Lir&eacute;a Seal" class="wax-logo-img">
+          <span>Lir&eacute;a Collector Edition</span>
+        </div>
+        <h3 id="sample-paywall-title">Enjoyed the Sample?</h3>
+        <p>You have reached the end of the free sample. Unlock the complete unabridged 200+ page edition with instant Razorpay checkout to continue reading.</p>
+        <div class="sample-paywall-price-box">
+          <span class="price-label">Complete Edition:</span>
+          <strong id="sample-paywall-price">&#x20B9;999</strong>
+        </div>
+        <div class="sample-paywall-actions">
+          <button type="button" id="sample-paywall-buy-btn" class="sample-paywall-buy-btn">
+            Unlock Full Book with Razorpay
+          </button>
+          <button type="button" id="sample-paywall-library-btn" class="sample-paywall-cancel-btn">
+            Back to Library
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- ========================================================
          GOOGLE PLAY BOOKS 3-DOTS (`⋮`) OVERFLOW MENU (Video 00:34 & 00:52)
          ======================================================== -->
@@ -1739,6 +1775,7 @@
 
   <!-- PDF Text Extraction Engine, On-Demand 310-Book Catalog, Real Cover Registry & Cover Discovery Studio -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="/books/trending_100_catalog.js"></script>
   <script src="/covers/cover_registry.js"></script>
   <script type="module" src="/src/main.js"></script>

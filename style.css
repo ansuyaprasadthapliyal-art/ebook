@@ -12242,3 +12242,229 @@ body {
   color: #ffffff !important;
   border-color: #19322c !important;
 }
+
+/* ========================================================
+   GOOGLE PLAY BOOKS DUAL ACTIONS, SAMPLE BANNER & RAZORPAY
+   ======================================================== */
+.book-card-action-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.book-card-sample-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #ffffff;
+  color: #19322c;
+  border: 1.5px solid rgba(25, 50, 44, 0.25);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.book-card-sample-btn:hover {
+  background: #f1ede4;
+  border-color: #19322c;
+  transform: translateY(-1px);
+}
+
+.book-card-buy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #d97706;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+}
+
+.book-card-buy-btn:hover {
+  background: #b45309;
+  transform: scale(1.03);
+}
+
+/* Floating Free Sample Banner in Reader */
+.reader-sample-banner {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  background: rgba(25, 50, 44, 0.94);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  padding: 5px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  animation: slideDownSample 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideDownSample {
+  from { opacity: 0; transform: translate(-50%, -10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.sample-badge {
+  background: #d97706;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  letter-spacing: 0.5px;
+}
+
+.sample-text {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+
+.sample-banner-buy-btn {
+  background: #ffffff;
+  color: #19322c;
+  border: none;
+  border-radius: 9999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.sample-banner-buy-btn:hover {
+  background: #f1ede4;
+  transform: scale(1.04);
+}
+
+/* Google Play Books End of Sample Paywall Card */
+.reader-sample-paywall {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: rgba(14, 28, 24, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.sample-paywall-card {
+  background: #ffffff;
+  border-radius: 22px;
+  max-width: 460px;
+  width: 100%;
+  padding: 32px 28px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(25, 50, 44, 0.12);
+  animation: modalPopIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sample-paywall-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #72847f;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.sample-paywall-card h3 {
+  font-family: var(--font-display, 'Cinzel', serif);
+  font-size: 1.35rem;
+  color: #19322c;
+  margin-bottom: 8px;
+}
+
+.sample-paywall-card p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #4a5d58;
+  margin-bottom: 20px;
+}
+
+.sample-paywall-price-box {
+  background: #f2efe9;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sample-paywall-price-box .price-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #19322c;
+}
+
+.sample-paywall-price-box strong {
+  font-size: 1.25rem;
+  color: #19322c;
+}
+
+.sample-paywall-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sample-paywall-buy-btn {
+  width: 100%;
+  padding: 13px 20px;
+  background: #19322c;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  box-shadow: 0 4px 14px rgba(25, 50, 44, 0.2);
+}
+
+.sample-paywall-buy-btn:hover {
+  background: #24463e;
+  transform: translateY(-2px);
+}
+
+.sample-paywall-cancel-btn {
+  width: 100%;
+  padding: 10px 20px;
+  background: transparent;
+  color: #72847f;
+  border: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sample-paywall-cancel-btn:hover {
+  color: #19322c;
+}

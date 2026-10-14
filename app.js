@@ -2296,6 +2296,9 @@ function renderContinueBanner() {
 }
 
 function createBookCardHTML(book) {
+  if (typeof window.createEditorialBookCardHTML === 'function') {
+    return window.createEditorialBookCardHTML(book);
+  }
   const prog = readingProgress[book.id] || { chapterIndex: 0, pageNumber: 1, pct: 0 };
   const isPaid = book.tier === 'paid';
   const owned = isPaid && isBookOwned(book.id);
@@ -5078,6 +5081,13 @@ function renderCurrentBookView() {
   const activePageObj = currentBook.pages[currentPageNumber - 1] || currentBook.pages[leftPageNum - 1] || currentBook.pages[0];
   currentChapterIndex = activePageObj && activePageObj.chapterIndex >= 0 ? activePageObj.chapterIndex : 0;
 
+  // Google Play Books Sample Preview Enforcement (First 2 Chapters Free)
+  if (window.__lireaSampleMode && !((typeof isBookOwned === 'function' ? isBookOwned(currentBook.id) : (Array.isArray(purchasedBookIds) && purchasedBookIds.includes(currentBook.id))))) {
+    if (currentChapterIndex >= 2 && typeof window.showReaderSamplePaywall === 'function') {
+      window.showReaderSamplePaywall(currentBook);
+    }
+  }
+
   if (readerBookTitle) readerBookTitle.textContent = currentBook.title;
   const tocBookTitle = document.getElementById('gpb-toc-book-title');
   if (tocBookTitle) tocBookTitle.textContent = currentBook.title;
@@ -5187,8 +5197,9 @@ function canTurnNextPage() {
 }
 
 async function openBookInReader(bookId, targetPageNum = null) {
+  const isSample = Boolean(window.__lireaSampleMode);
   const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
-  if (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isGmailAddress(activeUser.email)) {
+  if (!isSample && (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isGmailAddress(activeUser.email))) {
     if (typeof openGoogleAuthGate === 'function') {
       openGoogleAuthGate();
     }
@@ -5250,6 +5261,10 @@ async function openBookInReader(bookId, targetPageNum = null) {
 
   renderTOC();
   renderCurrentBookView();
+
+  if (isSample && typeof window.showReaderSampleBanner === 'function') {
+    window.showReaderSampleBanner(book);
+  }
 }
 
 function syncActiveTocPanelVisibility() {
@@ -8191,6 +8206,17 @@ function navigateToPage(targetPageNum, direction = 'next') {
   const clampedTarget = Math.max(1, Math.min(totalPages, targetPageNum));
   if (clampedTarget === currentPageNumber) return;
 
+  // Google Play Books Sample Preview Enforcement (First 2 Chapters Free)
+  if (window.__lireaSampleMode && !((typeof isBookOwned === 'function' ? isBookOwned(currentBook.id) : (Array.isArray(purchasedBookIds) && purchasedBookIds.includes(currentBook.id))))) {
+    const targetPageObj = currentBook.pages[clampedTarget - 1];
+    if (targetPageObj && targetPageObj.chapterIndex >= 2) {
+      if (typeof window.showReaderSamplePaywall === 'function') {
+        window.showReaderSamplePaywall(currentBook);
+      }
+      return;
+    }
+  }
+
   playPaperTurnSound(0.22);
 
   if (!isPhysicsEnabled()) {
@@ -9226,6 +9252,11 @@ function bindUIEvents() {
     clearHudAutoHide();
     stopTextToSpeech();
     closeAllReaderPanels();
+    window.__lireaSampleMode = false;
+    const sampleBanner = document.getElementById('reader-sample-banner');
+    if (sampleBanner) sampleBanner.style.display = 'none';
+    const samplePaywall = document.getElementById('reader-sample-paywall');
+    if (samplePaywall) samplePaywall.style.display = 'none';
     preScrubPageNumber = null;
     const returnChip = document.getElementById('scrubber-return-chip');
     if (returnChip) returnChip.setAttribute('hidden', '');
@@ -10637,7 +10668,7 @@ window.addEventListener('DOMContentLoaded', () => {
 // ========================================================
 window.escapeHTML = escapeHTML;
 window.renderBookshelf = renderBookshelf;
-window.createBookCardHTML = createBookCardHTML;
+window.createBookCardHTML = (typeof window.createEditorialBookCardHTML === 'function') ? window.createEditorialBookCardHTML : createBookCardHTML;
 window.openPurchaseModal = openPurchaseModal;
 window.getRenderedPageContentHTML = getRenderedPageContentHTML;
 window.handleFileImport = handleFileImport;
