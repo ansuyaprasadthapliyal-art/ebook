@@ -2617,6 +2617,7 @@ function renderBookshelf() {
 
   // Section visibility: Home displays the featured collection, and each tab opens its dedicated section
   const isHome = activeNavMode === 'home';
+  const isWishlist = activeNavMode === 'wishlist';
 
   if (homeEmptySection) {
     homeEmptySection.style.display = 'none';
@@ -2638,17 +2639,26 @@ function renderBookshelf() {
     libraryMasterHeader.style.display = isHome ? 'none' : 'flex';
   }
   if (recentSection) {
-    recentSection.style.display = (activeNavMode === 'recent') ? 'block' : 'none';
+    recentSection.style.display = (activeNavMode === 'recent' || isWishlist) ? 'block' : 'none';
+  const recTitle = recentSection.querySelector('.shelf-tier-title');
+  const recSub = recentSection.querySelector('.shelf-tier-sub');
+  if (isWishlist) {
+    if (recTitle) recTitle.textContent = 'Wishlist';
+    if (recSub) recSub.textContent = 'Books saved to your Google Play collection';
+  } else {
+    if (recTitle) recTitle.textContent = 'My Books';
+    if (recSub) recSub.textContent = 'Recently Opened & Study Sessions';
+  }
   }
   if (paidSection) {
-    paidSection.style.display = (activeNavMode === 'paid' || isHome) ? 'block' : 'none';
+    paidSection.style.display = (activeNavMode === 'paid' || isHome) && !isWishlist ? 'block' : 'none';
     const paidTitle = paidSection.querySelector('.shelf-tier-title');
     const paidSub = paidSection.querySelector('.shelf-tier-sub');
     if (paidTitle) paidTitle.textContent = isHome ? 'Top-selling ebooks' : 'Paid Editions';
     if (paidSub) paidSub.textContent = isHome ? 'Popular collector editions on Google Play' : '50 Full-Length Collector Editions (200+ Pages Each)';
   }
   if (freeSection) {
-    freeSection.style.display = (activeNavMode === 'free' || isHome) ? 'block' : 'none';
+    freeSection.style.display = (activeNavMode === 'free' || isHome) && !isWishlist ? 'block' : 'none';
   }
 
   const cardRenderer = (typeof window.createBookCardHTML === 'function') ? window.createBookCardHTML : createBookCardHTML;

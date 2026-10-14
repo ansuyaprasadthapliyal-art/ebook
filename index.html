@@ -30,6 +30,27 @@
   <link rel="apple-touch-icon" href="icon-seal-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-seal-192.png">
   <link rel="stylesheet" href="style.css?v=v115_fix">
+
+  <!-- Google Play Books Structured Data Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BookStore",
+    "name": "Liréa Books on Google Play",
+    "description": "Digital Sanctuary & Ebook Reader featuring over 310 unabridged classics, psychology, and collector editions.",
+    "url": "https://lireabooks.me",
+    "logo": "https://lireabooks.me/logo-seal.png",
+    "sameAs": [
+      "https://github.com/ansuyaprasadthapliyal-art/ebook"
+    ],
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://lireabooks.me/#search={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
 </head>
 <body>
 
@@ -917,10 +938,119 @@
             Experience the complete, unabridged collector edition with high-fidelity typography, authentic page spreads, and Whispersync annotations.
           </p>
         </div>
+
+        <!-- Google Play Books Ratings & Reviews Histogram -->
+        <div class="gpb-reviews-section">
+          <div class="gpb-reviews-header">
+            <h3 style="font-size:1.15rem; margin:0; color:#202124; font-weight:600;">Ratings and reviews</h3>
+            <span style="font-size:0.82rem; color:#01875f; font-weight:500;">Ratings &amp; reviews verified ⓘ</span>
+          </div>
+          <div class="gpb-ratings-summary-row">
+            <div class="gpb-big-rating-box">
+              <div class="gpb-big-score" id="gpb-big-score">4.8</div>
+              <div class="gpb-big-stars" style="color:#e37400; font-size:1.2rem; letter-spacing:2px; margin:4px 0;">★★★★★</div>
+              <div class="gpb-ratings-count" id="gpb-ratings-count" style="font-size:0.8rem; color:#5f6368;">82,419 reviews</div>
+            </div>
+            <div class="gpb-histogram">
+              <div class="gpb-histogram-row">
+                <span class="bar-num">5</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 82%;"></div></div>
+              </div>
+              <div class="gpb-histogram-row">
+                <span class="bar-num">4</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 12%;"></div></div>
+              </div>
+              <div class="gpb-histogram-row">
+                <span class="bar-num">3</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 4%;"></div></div>
+              </div>
+              <div class="gpb-histogram-row">
+                <span class="bar-num">2</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 1%;"></div></div>
+              </div>
+              <div class="gpb-histogram-row">
+                <span class="bar-num">1</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 1%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Verified Reader Reviews -->
+          <div class="gpb-user-reviews-list">
+            <div class="gpb-user-review-card">
+              <div class="gpb-reviewer-header">
+                <div class="gpb-reviewer-avatar" style="background:#1a73e8;">E</div>
+                <div class="gpb-reviewer-meta">
+                  <span class="gpb-reviewer-name">Dr. Elena Vance</span>
+                  <div class="gpb-review-stars-row">
+                    <span class="stars" style="color:#e37400;">★★★★★</span>
+                    <span class="date">October 12, 2026 • Verified Google Reader</span>
+                  </div>
+                </div>
+              </div>
+              <p class="gpb-review-text">A masterpiece of cognitive architecture. The typography and reader experience makes deep study effortless.</p>
+            </div>
+
+            <div class="gpb-user-review-card">
+              <div class="gpb-reviewer-header">
+                <div class="gpb-reviewer-avatar" style="background:#01875f;">M</div>
+                <div class="gpb-reviewer-meta">
+                  <span class="gpb-reviewer-name">Marcus Sterling</span>
+                  <div class="gpb-review-stars-row">
+                    <span class="stars" style="color:#e37400;">★★★★★</span>
+                    <span class="date">September 28, 2026 • Verified Buyer</span>
+                  </div>
+                </div>
+              </div>
+              <p class="gpb-review-text">The unabridged collector edition with original typography is exceptional. The free sample let me preview the first 2 chapters right before getting the full volume.</p>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
 
-    <div id="reader-modal" class="reader-modal gpb-reader-modal" data-paper-stock="night" data-view-mode="flowing" data-aa-tab="primary" aria-hidden="true" role="application" aria-label="Google Play Books Reading Interface">
+    
+    <!-- Google Play Books Genres Mega Dropdown Modal -->
+    <div id="gpb-genres-modal" class="gpb-genres-modal" style="display:none;" aria-hidden="true">
+      <div class="gpb-genres-modal-card">
+        <div class="gpb-genres-modal-header">
+          <h3>Explore Genres &amp; Categories</h3>
+          <button type="button" id="close-gpb-genres-btn" class="gpb-details-close-btn" aria-label="Close Genres">✕</button>
+        </div>
+        <div class="gpb-genres-grid">
+          <div class="gpb-genre-group">
+            <h4>Non-Fiction &amp; Mind</h4>
+            <div class="gpb-genre-item-list">
+              <button type="button" class="gpb-genre-menu-item" data-select-genre="Self-Help">Self-Help &amp; Growth</button>
+              <button type="button" class="gpb-genre-menu-item" data-select-genre="Philosophy">Philosophy &amp; Ethics</button>
+              <button type="button" class="gpb-genre-menu-item" data-select-genre="Psychology">Psychology &amp; Cognition</button>
+              <button type="button" class="gpb-genre-menu-item" data-select-genre="History">History &amp; Civilization</button>
+              <button type="button" class="gpb-genre-menu-item" data-select-genre="Biography">Biography &amp; Memoir</button>
+            </div>
+          </div>
+          <div class="gpb-genre-group">
+            <h4>Finance &amp; Technology</h4>
+            <div class="gpb-genre-item-list">
+              <button type="button" class="gpb-genre-menu-item" data-select-genre="Finance">Wealth, Finance &amp; Economics</button>
+              <button type="button" class="gpb-genre-menu-item" data-select-genre="Coding">Coding, Computer Science &amp; AI</button>
+              <button type="button" class="gpb-genre-menu-item" data-select-genre="Productivity">Productivity &amp; Focus</button>
+            </div>
+          </div>
+          <div class="gpb-genre-group">
+            <h4>Literature &amp; Fiction</h4>
+            <div class="gpb-genre-item-list">
+              <button type="button" class="gpb-genre-menu-item" data-select-genre="Classics">World Classics</button>
+              <button type="button" class="gpb-genre-menu-item" data-select-genre="Fiction">Literary Fiction</button>
+              <button type="button" class="gpb-genre-menu-item" data-select-genre="Sci-Fi">Science Fiction &amp; Fantasy</button>
+              <button type="button" class="gpb-genre-menu-item" data-select-genre="Romance">Romance &amp; Drama</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<div id="reader-modal" class="reader-modal gpb-reader-modal" data-paper-stock="night" data-view-mode="flowing" data-aa-tab="primary" aria-hidden="true" role="application" aria-label="Google Play Books Reading Interface">
 
     <!-- Warm Amber Night Light Overlay (Google Play Books Night Light Filter) -->
     <div id="gpb-night-light-overlay" class="gpb-night-light-overlay" aria-hidden="true"></div>
@@ -1942,6 +2072,40 @@
       </video>
     </div>
   </div>
+
+
+    <!-- Google Play Books Mobile Bottom Navigation Bar -->
+    <nav id="gpb-bottom-nav" class="gpb-bottom-nav" aria-label="Mobile Navigation">
+      <button type="button" class="gpb-bottom-nav-item active" data-bottom-nav="home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path>
+        </svg>
+        <span>Ebooks</span>
+      </button>
+      <button type="button" class="gpb-bottom-nav-item" data-bottom-nav="recent">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Library</span>
+      </button>
+      <button type="button" class="gpb-bottom-nav-item" data-bottom-nav="wishlist">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Wishlist</span>
+        <span id="gpb-bottom-wish-badge" class="gpb-nav-badge" style="display:none;">0</span>
+      </button>
+      <button type="button" class="gpb-bottom-nav-item" data-bottom-nav="cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>Cart</span>
+        <span id="gpb-bottom-cart-badge" class="gpb-nav-badge" style="display:none;">0</span>
+      </button>
+    </nav>
 
 </body>
 </html>

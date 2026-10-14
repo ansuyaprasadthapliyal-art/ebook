@@ -12975,3 +12975,286 @@ body {
   color: #ffffff !important;
   border-color: #19322c !important;
 }
+
+
+
+/* ========================================================
+   GOOGLE PLAY BOOKS RATINGS & REVIEWS HISTOGRAM
+   ======================================================== */
+.gpb-reviews-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e8eaed;
+}
+
+.gpb-reviews-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.gpb-ratings-summary-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 22px;
+}
+
+.gpb-big-rating-box {
+  text-align: center;
+  min-width: 110px;
+}
+
+.gpb-big-score {
+  font-family: 'Google Sans', var(--font-sans);
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: #202124;
+  line-height: 1;
+}
+
+.gpb-histogram {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gpb-histogram-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #5f6368;
+}
+
+.gpb-histogram-row .bar-num {
+  width: 12px;
+  text-align: right;
+}
+
+.gpb-histogram-row .bar-track {
+  flex: 1;
+  height: 6px;
+  background: #e8eaed;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.gpb-histogram-row .bar-fill {
+  height: 100%;
+  background: #01875f;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.gpb-user-reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gpb-user-review-card {
+  padding: 14px 16px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #e8eaed;
+}
+
+.gpb-reviewer-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.gpb-reviewer-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.gpb-reviewer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gpb-reviewer-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #202124;
+}
+
+.gpb-review-stars-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: #5f6368;
+}
+
+.gpb-review-text {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #3c4043;
+  line-height: 1.5;
+}
+
+/* ========================================================
+   GOOGLE PLAY BOOKS GENRES MEGA DROPDOWN MODAL
+   ======================================================== */
+.gpb-genres-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 2600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.gpb-genres-modal-card {
+  background: #ffffff;
+  border-radius: 20px;
+  max-width: 760px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 24px 28px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  border: 1px solid #dadce0;
+}
+
+.gpb-genres-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e8eaed;
+  padding-bottom: 14px;
+}
+
+.gpb-genres-modal-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #202124;
+}
+
+.gpb-genres-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 24px;
+}
+
+.gpb-genre-group h4 {
+  margin: 0 0 10px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #202124;
+}
+
+.gpb-genre-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gpb-genre-menu-item {
+  width: 100%;
+  text-align: left;
+  background: #f8f9fa;
+  border: 1px solid #e8eaed;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  color: #3c4043;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gpb-genre-menu-item:hover {
+  background: #e6f4ea;
+  color: #01875f;
+  border-color: #ceead6;
+  font-weight: 500;
+}
+
+/* ========================================================
+   GOOGLE PLAY BOOKS MOBILE BOTTOM NAVIGATION BAR
+   ======================================================== */
+.gpb-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: #ffffff;
+  border-top: 1px solid #dadce0;
+  z-index: 1500;
+  display: none;
+  justify-content: space-around;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .gpb-bottom-nav {
+    display: flex;
+  }
+  body {
+    padding-bottom: 64px;
+  }
+}
+
+.gpb-bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: none;
+  border: none;
+  color: #5f6368;
+  font-size: 11px;
+  gap: 3px;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.gpb-bottom-nav-item.active {
+  color: #01875f;
+  font-weight: 600;
+}
+
+.gpb-bottom-nav-item.active svg {
+  color: #01875f;
+}
+
+.gpb-nav-badge {
+  position: absolute;
+  top: 6px;
+  right: calc(50% - 18px);
+  background: #d93025;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 1px 5px;
+  min-width: 14px;
+  text-align: center;
+  line-height: 1.2;
+}

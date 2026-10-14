@@ -154,6 +154,10 @@ function saveJSONSafe(key, val) {
 
 let cartBookIds = loadJSONSafe(CART_STORAGE_KEY, []);
 let wishlistBookIds = loadJSONSafe(WISHLIST_STORAGE_KEY, []);
+if (typeof window !== 'undefined') {
+  window.cartBookIds = cartBookIds;
+  window.wishlistBookIds = wishlistBookIds;
+}
 
 export function getBillingPreferences() {
   return loadJSONSafe(BILLING_STORAGE_KEY, null);
@@ -194,8 +198,11 @@ export function setBillingPreferences(countryCode, languageCode) {
       const tab = e.target.closest('.gpb-subnav-tab');
       if (!tab) return;
       if (tab.id === 'gpb-genres-tab-btn') {
-        const chips = document.getElementById('gpb-genre-chips');
-        if (chips) chips.scrollIntoView({ behavior: 'smooth' });
+        const modal = document.getElementById('gpb-genres-modal');
+        if (modal) {
+          modal.style.display = 'flex';
+          modal.setAttribute('aria-hidden', 'false');
+        }
         return;
       }
       const mode = tab.getAttribute('data-nav-mode');
@@ -302,6 +309,8 @@ export function addToCart(bookId) {
   cartBookIds.push(bookId);
   saveJSONSafe(CART_STORAGE_KEY, cartBookIds);
   updateCartBadge();
+
+
   renderCartDrawer();
   if (typeof window.renderBookshelf === 'function') {
     window.renderBookshelf();
@@ -333,10 +342,17 @@ export function clearCart() {
 
 export function updateCartBadge() {
   const badge = document.getElementById('cart-badge-count');
-  if (!badge) return;
   const count = cartBookIds.length;
-  badge.textContent = String(count);
-  badge.style.display = count > 0 ? 'flex' : 'none';
+  if (badge) {
+    badge.textContent = String(count);
+    badge.style.display = count > 0 ? 'flex' : 'none';
+  }
+
+  const bottomBadge = document.getElementById('gpb-bottom-cart-badge');
+  if (bottomBadge) {
+    bottomBadge.textContent = String(count);
+    bottomBadge.style.display = count > 0 ? 'inline-block' : 'none';
+  }
 
   const drawerCount = document.getElementById('cart-drawer-count');
   if (drawerCount) {
@@ -687,6 +703,15 @@ export function showReaderSamplePaywall(book) {
   }
 }
 
+export function updateWishlistBadge() {
+  const bottomWishBadge = document.getElementById('gpb-bottom-wish-badge');
+  const count = wishlistBookIds.length;
+  if (bottomWishBadge) {
+    bottomWishBadge.textContent = String(count);
+    bottomWishBadge.style.display = count > 0 ? 'inline-block' : 'none';
+  }
+}
+
 export function toggleWishlist(bookId) {
   if (wishlistBookIds.includes(bookId)) {
     wishlistBookIds = wishlistBookIds.filter(id => id !== bookId);
@@ -700,6 +725,8 @@ export function toggleWishlist(bookId) {
     }
   }
   saveJSONSafe(WISHLIST_STORAGE_KEY, wishlistBookIds);
+  if (typeof window !== 'undefined') window.wishlistBookIds = wishlistBookIds;
+  updateWishlistBadge();
   if (typeof window.renderBookshelf === 'function') {
     window.renderBookshelf();
   }
@@ -1025,7 +1052,82 @@ export function initRegionalCartModule() {
     }
   }, 1000);
 
-  // Re-render bookshelf so cards immediately show Google Play Books Sample & Buy buttons
+  // Google Play Books Genres Mega Dropdown
+  const genresTabBtn = document.getElementById('gpb-genres-tab-btn');
+  const genresModal = document.getElementById('gpb-genres-modal');
+  const closeGenresBtn = document.getElementById('close-gpb-genres-btn');
+
+  if (genresTabBtn && genresModal) {
+    genresTabBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      genresModal.style.display = 'flex';
+      genresModal.setAttribute('aria-hidden', 'false');
+    });
+  }
+
+  if (closeGenresBtn && genresModal) {
+    closeGenresBtn.addEventListener('click', () => {
+      genresModal.style.display = 'none';
+      genresModal.setAttribute('aria-hidden', 'true');
+    });
+  }
+
+  if (genresModal) {
+    genresModal.addEventListener('click', (e) => {
+      if (e.target === genresModal) {
+        genresModal.style.display = 'none';
+        genresModal.setAttribute('aria-hidden', 'true');
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-select-genre]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const genre = btn.getAttribute('data-select-genre');
+      if (genresModal) {
+        genresModal.style.display = 'none';
+        genresModal.setAttribute('aria-hidden', 'true');
+      }
+      // Activate matching genre chip
+      document.querySelectorAll('.gpb-genre-chip').forEach(c => {
+        c.classList.toggle('active', c.getAttribute('data-genre-chip') === genre);
+      });
+      window.activeCategoryFilter = genre;
+      if (typeof window.renderBookshelf === 'function') {
+        window.renderBookshelf();
+      }
+    });
+  });
+
+  // Google Play Books Mobile Bottom Navigation
+  document.querySelectorAll('.gpb-bottom-nav-item[data-bottom-nav]').forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const navTarget = item.getAttribute('data-bottom-nav');
+      document.querySelectorAll('.gpb-bottom-nav-item').forEach(b => b.classList.remove('active'));
+      item.classList.add('active');
+
+      if (navTarget === 'home') {
+        window.activeNavMode = 'home';
+        document.querySelectorAll('.gpb-subnav-tab').forEach(t => t.classList.toggle('active', t.getAttribute('data-nav-mode') === 'home'));
+        if (typeof window.renderBookshelf === 'function') window.renderBookshelf();
+      } else if (navTarget === 'recent') {
+        window.activeNavMode = 'recent';
+        document.querySelectorAll('.gpb-subnav-tab').forEach(t => t.classList.toggle('active', t.getAttribute('data-nav-mode') === 'recent'));
+        if (typeof window.renderBookshelf === 'function') window.renderBookshelf();
+      } else if (navTarget === 'wishlist') {
+        window.activeNavMode = 'wishlist';
+        if (typeof window.renderBookshelf === 'function') window.renderBookshelf();
+      } else if (navTarget === 'cart') {
+        openCartDrawer();
+      }
+    });
+  });
+
+  updateWishlistBadge();
+
+    // Re-render bookshelf so cards immediately show Google Play Books Sample & Buy buttons
   setTimeout(() => {
     if (typeof window.renderBookshelf === 'function') {
       window.renderBookshelf();
