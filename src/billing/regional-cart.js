@@ -527,6 +527,10 @@ export function launchRazorpayPayment({
         window.showGpbToast(`Payment Successful! Unlocked with Razorpay (${paymentId})`);
       }
 
+      if (typeof window.dispatchKindleWhispersyncDelivery === 'function') {
+        window.dispatchKindleWhispersyncDelivery(bookIds, response);
+      }
+
       if (typeof window.renderBookshelf === 'function') {
         window.renderBookshelf();
       }
@@ -989,12 +993,16 @@ export function initRegionalCartModule() {
       e.stopPropagation();
       e.preventDefault();
       if (book) {
-        launchRazorpayPayment({
-          amountUsd: parseUsdNumeric(book.price),
-          bookIds: [bookId],
-          title: book.title,
-          description: `Collector edition by ${book.author}`
-        });
+        if (typeof window.openPurchaseModal === 'function') {
+          window.openPurchaseModal(book);
+        } else {
+          launchRazorpayPayment({
+            amountUsd: parseUsdNumeric(book.price),
+            bookIds: [bookId],
+            title: book.title,
+            description: `Collector edition by ${book.author}`
+          });
+        }
       }
       return;
     }

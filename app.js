@@ -1577,7 +1577,8 @@ function saveUserPurchasedBooks() {
 }
 
 function isBookOwned(bookId) {
-  return true;
+  if (!bookId) return false;
+  return Array.isArray(purchasedBookIds) && purchasedBookIds.includes(bookId);
 }
 
 function recordRecentBook(bookId) {
@@ -2203,6 +2204,12 @@ function openPurchaseModal(book) {
   if (authorEl) authorEl.textContent = book.author;
   if (priceEl) priceEl.textContent = book.price || '$12.99';
 
+  const wsTargetEl = document.getElementById('purchase-ws-target-name');
+  if (wsTargetEl) {
+    const defDev = typeof getDefaultKindleDevice === 'function' ? getDefaultKindleDevice() : null;
+    wsTargetEl.textContent = defDev ? defDev.name : 'Kindle Cloud Reader (This Web Browser)';
+  }
+
   if (currentUser && currentUser.email) {
     if (idBox) {
       idBox.innerHTML = `
@@ -2211,7 +2218,7 @@ function openPurchaseModal(book) {
       `;
     }
     if (confirmBtn) {
-      confirmBtn.innerHTML = `<span>Purchase &amp; Unlock Now (${escapeHTML(book.price || '$12.99')})</span>`;
+      confirmBtn.innerHTML = `<span>Buy now with 1-Click (${escapeHTML(book.price || '$12.99')})</span>`;
     }
   } else {
     if (idBox) {
@@ -2221,7 +2228,7 @@ function openPurchaseModal(book) {
       `;
     }
     if (confirmBtn) {
-      confirmBtn.innerHTML = `<span>Sign in with Gmail to Unlock (${escapeHTML(book.price || '$12.99')})</span>`;
+      confirmBtn.innerHTML = `<span>Sign in with Gmail to Buy (${escapeHTML(book.price || '$12.99')})</span>`;
     }
   }
 
@@ -2366,11 +2373,18 @@ function createBookCardHTML(book) {
         </div>
         <h3 class="book-title">${escapeHTML(book.title)}</h3>
         <p class="book-author">${escapeHTML(book.author)}</p>
-        <div class="book-progress-wrap">
-          <div class="book-progress-bar">
-            <div class="book-progress-fill" style="width: ${prog.pct}%;"></div>
+        <div class="book-card-actions">
+          <span class="book-card-price-tag ${!isPaid || owned ? 'free' : ''}">${escapeHTML(priceLabel)}</span>
+          <div class="book-card-action-group">
+            ${isPaid && !owned
+              ? `
+                <button type="button" class="book-card-sample-btn kindle-sample-btn" data-action="sample" title="Read Free Sample">Read Sample</button>
+                <button type="button" class="book-card-cart-btn kindle-cart-btn" data-action="cart">Add to Cart</button>
+                <button type="button" class="book-card-buy-btn kindle-buy-1click-btn" data-action="buy" title="Buy now with 1-Click">Buy now with 1-Click</button>
+              `
+              : `<button type="button" class="book-card-cart-btn kindle-read-now-btn" data-action="read">Read Now</button>`
+            }
           </div>
-          <span class="book-progress-pct">${prog.pct}%</span>
         </div>
       </div>
     </article>
@@ -2851,7 +2865,7 @@ function bindBookCardsAndVaultDeleteButtons(rootEl = document) {
     document.addEventListener('click', (e) => {
       const card = e.target.closest('.book-card');
       if (card && card.hasAttribute('data-book-id')) {
-        if (e.target.closest('.lirea-delete-imported-btn')) return;
+        if (e.target.closest('.lirea-delete-imported-btn') || e.target.closest('[data-action]') || e.target.closest('button')) return;
         const bookId = card.getAttribute('data-book-id');
         handleBookCardClick(bookId);
       }
@@ -8741,11 +8755,14 @@ function bindUIEvents() {
     }
   });
 
-  // Sidebar / Drawer Navigation Sections
-  document.querySelectorAll('.nav-item[data-nav-mode]').forEach(btn => {
+  // Sidebar / Drawer & Subnav Navigation Sections
+  document.querySelectorAll('.nav-item[data-nav-mode], .gpb-subnav-tab[data-nav-mode], .amazon-subnav-tab[data-nav-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
       activeNavMode = btn.getAttribute('data-nav-mode') || 'home';
       document.querySelectorAll('.nav-item[data-nav-mode]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-nav-mode') === activeNavMode);
+      });
+      document.querySelectorAll('.gpb-subnav-tab[data-nav-mode], .amazon-subnav-tab[data-nav-mode]').forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-nav-mode') === activeNavMode);
       });
       closeNavDrawer();
@@ -10570,7 +10587,9 @@ function bindUIEvents() {
       renderGoogleAuthUI();
       renderBookshelf();
       closePurchaseModal();
-      openBookInReader(unlockedBookId);
+      if (typeof dispatchKindleWhispersyncDelivery === 'function') {
+        dispatchKindleWhispersyncDelivery([unlockedBookId]);
+      }
     });
   }
 
@@ -11942,6 +11961,121 @@ function initKindleDeviceManagement() {
       }
     }
   });
+
+  initKindleOrderConfirmationListeners();
+}
+
+function closeKindleOrderConfirmedModal() {
+  const modal = document.getElementById('kindle-order-confirmed-modal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.style.display = 'none';
+}
+
+function dispatchKindleWhispersyncDelivery(bookIds = [], paymentDetails = {}) {
+  const targetDevice = getDefaultKindleDevice() || {
+    id: 'dev_cloud_reader',
+    name: 'Kindle Cloud Reader (This Web Browser)',
+    type: 'cloud_reader'
+  };
+
+  // Find book objects from libraryBooks
+  const books = window.libraryBooks || libraryBooks || [];
+  const deliveredBooks = bookIds.map(id => books.find(b => b.id === id) || { id, title: 'Kindle Edition Book', author: 'Liréa Research Editorial' });
+  const primaryBook = deliveredBooks[0] || { title: 'Kindle Edition Book', author: 'Liréa Research Editorial' };
+
+  // Update target device's lastSync in registered devices list
+  const devices = getKindleDevices();
+  const dev = devices.find(d => d.id === targetDevice.id) || devices[0];
+  if (dev) {
+    dev.lastSync = 'Just now';
+    saveKindleDevices(devices);
+    renderKindleDevicesList();
+  }
+
+  // Update Reading Insights furthest locations so user can jump straight in
+  const insights = getKindleReadingInsights();
+  insights.lastSyncedTimestamp = Date.now();
+  bookIds.forEach(id => {
+    if (!insights.furthestLocations[id]) {
+      insights.furthestLocations[id] = {
+        title: primaryBook.title,
+        page: 1,
+        totalPages: (primaryBook.pages && primaryBook.pages.length) || 100,
+        loc: 1,
+        totalLoc: 1200,
+        pct: 0,
+        updatedAt: Date.now()
+      };
+    }
+  });
+  saveKindleReadingInsights(insights);
+  updateKindleInsightsUI();
+
+  // Populate Order Confirmed Modal
+  const modal = document.getElementById('kindle-order-confirmed-modal');
+  if (modal) {
+    const titleEl = document.getElementById('kindle-order-book-title');
+    const authorEl = document.getElementById('kindle-order-book-author');
+    const coverEl = document.getElementById('kindle-order-book-cover');
+    const deviceEl = document.getElementById('kindle-order-device-name');
+    const readBtn = document.getElementById('kindle-order-read-btn');
+    const manageBtn = document.getElementById('kindle-order-manage-btn');
+
+    if (titleEl) titleEl.textContent = primaryBook.title;
+    if (authorEl) authorEl.textContent = primaryBook.author;
+    if (coverEl) {
+      coverEl.style.background = primaryBook.coverGradient || '#1e3a34';
+      if (primaryBook.coverImage) {
+        coverEl.style.backgroundImage = `url('${primaryBook.coverImage}')`;
+      }
+    }
+    if (deviceEl) deviceEl.textContent = targetDevice.name;
+
+    if (readBtn) {
+      readBtn.onclick = () => {
+        closeKindleOrderConfirmedModal();
+        if (typeof openBookInReader === 'function') {
+          openBookInReader(primaryBook.id);
+        }
+      };
+    }
+
+    if (manageBtn) {
+      manageBtn.onclick = () => {
+        closeKindleOrderConfirmedModal();
+        openKindleDevicesModal();
+      };
+    }
+
+    modal.style.display = 'flex';
+    modal.classList.add('open');
+  }
+
+  if (typeof showGpbToast === 'function') {
+    showGpbToast(`Whispersync: Wireless 1-Click delivery pushed to ${targetDevice.name}`);
+  }
+}
+
+function initKindleOrderConfirmationListeners() {
+  const closeBtn = document.getElementById('kindle-order-close-btn');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeKindleOrderConfirmedModal);
+  }
+
+  const backdrop = document.getElementById('kindle-order-backdrop');
+  if (backdrop) {
+    backdrop.addEventListener('click', closeKindleOrderConfirmedModal);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const modal = document.getElementById('kindle-order-confirmed-modal');
+      if (modal && modal.classList.contains('open')) {
+        closeKindleOrderConfirmedModal();
+      }
+    }
+  });
 }
 
 // ==========================================================================
@@ -12641,6 +12775,8 @@ window.openKindleDevicesModal = openKindleDevicesModal;
 window.closeKindleDevicesModal = closeKindleDevicesModal;
 window.renderKindleDevicesList = renderKindleDevicesList;
 window.updateDeliverTargetPill = updateDeliverTargetPill;
+window.dispatchKindleWhispersyncDelivery = dispatchKindleWhispersyncDelivery;
+window.closeKindleOrderConfirmedModal = closeKindleOrderConfirmedModal;
 
 window.lireaAppReady = true;
 if (window.__pendingFinishIntro) {

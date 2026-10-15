@@ -17279,6 +17279,319 @@ body {
   }
 }
 
+/* ==========================================================================
+   AMAZON KINDLE 1-CLICK ORDER CONFIRMATION & WHISPERSYNC PUSH STYLES
+   ========================================================================== */
+.kindle-purchase-ws-box {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  background: rgba(255, 153, 0, 0.1) !important;
+  border: 1px solid rgba(255, 153, 0, 0.3) !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+  margin: 12px 0 !important;
+  text-align: left !important;
+}
 
+.kindle-ws-box-icon {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 6px !important;
+  background: rgba(255, 153, 0, 0.2) !important;
+  color: #ff9900 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
 
+.kindle-ws-box-info {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
 
+.kindle-ws-box-label {
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.6px !important;
+  color: #ff9900 !important;
+  font-weight: 700 !important;
+}
+
+.kindle-ws-box-target {
+  font-size: 13.5px !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.kindle-1click-confirm-btn {
+  background: #ffd814 !important;
+  border-color: #fcd200 !important;
+  color: #0f1111 !important;
+  font-weight: 700 !important;
+}
+
+.kindle-1click-confirm-btn:hover {
+  background: #f7ca00 !important;
+}
+
+/* Amazon Kindle 1-Click Order Confirmation & Whispersync Push Modal */
+.kindle-order-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10060 !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif) !important;
+}
+
+.kindle-order-modal.open {
+  display: flex !important;
+}
+
+.kindle-order-backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgba(10, 15, 22, 0.85) !important;
+  backdrop-filter: blur(6px) !important;
+}
+
+.kindle-order-dialog {
+  position: relative !important;
+  width: 580px !important;
+  max-width: 92vw !important;
+  background: #19222d !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  animation: kindleModalZoom 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.kindle-order-header {
+  padding: 16px 20px !important;
+  background: #131921 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+.kindle-order-header-check {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background: rgba(0, 214, 143, 0.15) !important;
+  color: #00d68f !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  border: 1.5px solid rgba(0, 214, 143, 0.4) !important;
+}
+
+.kindle-order-header-titles {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+
+.kindle-order-tag {
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  color: #ff9900 !important;
+  letter-spacing: 0.8px !important;
+}
+
+.kindle-order-title {
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+.kindle-order-close-btn {
+  background: transparent !important;
+  border: none !important;
+  color: #9ca3af !important;
+  font-size: 18px !important;
+  cursor: pointer !important;
+  padding: 4px !important;
+}
+
+.kindle-order-close-btn:hover {
+  color: #ffffff !important;
+}
+
+.kindle-order-body {
+  padding: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+
+.kindle-order-book-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  background: #232f3e !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  padding: 14px 16px !important;
+}
+
+.kindle-order-cover {
+  width: 60px !important;
+  height: 84px !important;
+  border-radius: 4px !important;
+  background: #1e3a34;
+  background-size: cover !important;
+  background-position: center !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  flex-shrink: 0 !important;
+}
+
+.kindle-order-book-details {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.kindle-order-book-name {
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+.kindle-order-book-by {
+  margin: 0 !important;
+  font-size: 12.5px !important;
+  color: #cbd5e1 !important;
+}
+
+.kindle-order-format-pill {
+  display: inline-block !important;
+  align-self: flex-start !important;
+  background: rgba(255, 153, 0, 0.15) !important;
+  color: #ff9900 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 2px 8px !important;
+  border-radius: 4px !important;
+  margin-top: 2px !important;
+}
+
+.kindle-order-push-card {
+  display: flex !important;
+  gap: 14px !important;
+  background: #0f1722 !important;
+  border: 1px solid rgba(0, 214, 143, 0.3) !important;
+  border-radius: 8px !important;
+  padding: 14px 16px !important;
+  box-shadow: 0 4px 16px rgba(0, 214, 143, 0.08) !important;
+}
+
+.kindle-order-push-icon {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 8px !important;
+  background: rgba(0, 214, 143, 0.15) !important;
+  color: #00d68f !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.kindle-order-push-info {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.kindle-order-push-headline {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  font-size: 12.5px !important;
+  color: #cbd5e1 !important;
+}
+
+.kindle-order-push-headline strong {
+  color: #00d68f !important;
+  font-size: 13.5px !important;
+}
+
+.kindle-order-push-status {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  font-size: 11.5px !important;
+  color: #9ca3af !important;
+  line-height: 1.4 !important;
+  margin-top: 2px !important;
+}
+
+.kindle-order-live-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: #00d68f !important;
+  box-shadow: 0 0 8px #00d68f !important;
+  flex-shrink: 0 !important;
+  margin-top: 3px !important;
+  animation: kindlePulseRing 1.5s infinite !important;
+}
+
+.kindle-order-footer {
+  padding: 14px 20px !important;
+  background: #131921 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+}
+
+.kindle-order-secondary-btn {
+  background: #232f3e !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 8px 16px !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+.kindle-order-secondary-btn:hover {
+  background: #2d3b4d !important;
+  border-color: #ff9900 !important;
+  color: #ff9900 !important;
+}
+
+.kindle-order-primary-btn {
+  background: #ffd814 !important;
+  border: 1px solid #fcd200 !important;
+  color: #0f1111 !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  padding: 8px 20px !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease !important;
+}
+
+.kindle-order-primary-btn:hover {
+  background: #f7ca00 !important;
+}

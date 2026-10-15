@@ -2298,11 +2298,89 @@
         <!-- Populated dynamically with signed-in Google account or prompt to sign in -->
       </div>
 
+      <!-- Kindle Whispersync Delivery Target Indicator -->
+      <div id="purchase-whispersync-delivery-box" class="kindle-purchase-ws-box">
+        <div class="kindle-ws-box-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </div>
+        <div class="kindle-ws-box-info">
+          <span class="kindle-ws-box-label">Instant 1-Click Whispersync Delivery Target:</span>
+          <strong id="purchase-ws-target-name" class="kindle-ws-box-target">Kindle Cloud Reader (This Web Browser)</strong>
+        </div>
+      </div>
+
       <div class="purchase-actions">
-        <button type="button" id="confirm-purchase-btn" class="google-continue-btn">
-          <span>Unlock &amp; Add to My Google Library</span>
+        <button type="button" id="confirm-purchase-btn" class="google-continue-btn kindle-1click-confirm-btn">
+          <span>Buy now with 1-Click &amp; Whispersync Push</span>
         </button>
         <button type="button" id="cancel-purchase-btn" class="google-guest-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       AMAZON KINDLE 1-CLICK ORDER CONFIRMATION & WHISPERSYNC PUSH MODAL
+       - Instant wireless delivery receipt to default registered Kindle
+       - Live Whispersync delivery status
+       - Read Now in Cloud Reader / Manage Devices shortcuts
+       ======================================================== -->
+  <div id="kindle-order-confirmed-modal" class="kindle-order-modal" style="display:none;" role="dialog" aria-modal="true" aria-label="1-Click Order Placed">
+    <div id="kindle-order-backdrop" class="kindle-order-backdrop"></div>
+    <div class="kindle-order-dialog">
+      <!-- Top banner -->
+      <div class="kindle-order-header">
+        <div class="kindle-order-header-check">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="kindle-order-header-titles">
+          <span class="kindle-order-tag">AMAZON KINDLE 1-CLICK CONFIRMED</span>
+          <h3 class="kindle-order-title">Thank you! Your Kindle eBook has been purchased.</h3>
+        </div>
+        <button id="kindle-order-close-btn" class="kindle-order-close-btn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="kindle-order-body">
+        <!-- Book Preview Row -->
+        <div class="kindle-order-book-card">
+          <div id="kindle-order-book-cover" class="kindle-order-cover"></div>
+          <div class="kindle-order-book-details">
+            <h4 id="kindle-order-book-title" class="kindle-order-book-name">Book Title</h4>
+            <p id="kindle-order-book-author" class="kindle-order-book-by">Author Name</p>
+            <div class="kindle-order-format-pill">Kindle Edition with Whispersync</div>
+          </div>
+        </div>
+
+        <!-- Whispersync Wireless Push Status Card -->
+        <div class="kindle-order-push-card">
+          <div class="kindle-order-push-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+              <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+              <line x1="12" y1="20" x2="12.01" y2="20"></line>
+            </svg>
+          </div>
+          <div class="kindle-order-push-info">
+            <div class="kindle-order-push-headline">
+              <span>Wireless Whispersync Delivery Target:</span>
+              <strong id="kindle-order-device-name">Alex's Kindle Paperwhite</strong>
+            </div>
+            <div class="kindle-order-push-status">
+              <span class="kindle-order-live-dot"></span>
+              <span>Wireless download sent to device. Whispersync will keep your reading position, highlights, and bookmarks synced across all registered Kindle apps and devices.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kindle-order-footer">
+        <button type="button" id="kindle-order-manage-btn" class="kindle-order-secondary-btn">Manage Content &amp; Devices</button>
+        <button type="button" id="kindle-order-read-btn" class="kindle-order-primary-btn">Read Now in Cloud Reader</button>
       </div>
     </div>
   </div>
