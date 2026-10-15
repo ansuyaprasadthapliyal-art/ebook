@@ -15306,3 +15306,267 @@ body {
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   AMAZON KINDLE IN-BOOK CONTEXT SELECTION CARD (Dictionary, Wikipedia, Translate)
+   ========================================================================== */
+.selection-toolbar.kindle-selection-card {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 360px !important;
+  max-width: calc(100vw - 24px) !important;
+  background: #191919 !important;
+  color: #e0e0e0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+  overflow: hidden !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif) !important;
+  z-index: 10000 !important;
+  transition: opacity 0.12s ease, transform 0.12s ease !important;
+}
+
+/* Header Tabs */
+.kindle-card-tabs {
+  display: flex !important;
+  align-items: center !important;
+  background: #141414 !important;
+  border-bottom: 1px solid #2d2d2d !important;
+  padding: 0 6px !important;
+  gap: 2px !important;
+  position: relative !important;
+}
+
+.kindle-card-tab {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 9px 12px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  color: #9aa0a6 !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  line-height: 1 !important;
+}
+
+.kindle-card-tab svg {
+  opacity: 0.8 !important;
+  transition: stroke 0.15s ease !important;
+}
+
+.kindle-card-tab:hover {
+  color: #ffffff !important;
+}
+
+.kindle-card-tab:hover svg {
+  opacity: 1 !important;
+}
+
+.kindle-card-tab.active {
+  color: #ffffff !important;
+  border-bottom: 2px solid #ff9900 !important;
+}
+
+.kindle-card-tab.active svg {
+  stroke: #ff9900 !important;
+  opacity: 1 !important;
+}
+
+.kindle-card-close-btn {
+  margin-left: auto !important;
+  background: transparent !important;
+  border: none !important;
+  color: #777777 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  padding: 6px 10px !important;
+  line-height: 1 !important;
+  transition: color 0.15s ease !important;
+}
+
+.kindle-card-close-btn:hover {
+  color: #ffffff !important;
+}
+
+/* Card Body */
+.kindle-card-body {
+  padding: 12px 14px !important;
+  min-height: 80px !important;
+  max-height: 140px !important;
+  overflow-y: auto !important;
+  background: #191919 !important;
+}
+
+.kindle-tab-panel {
+  display: block;
+}
+
+.kindle-dict-headword-row {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  margin-bottom: 6px !important;
+  flex-wrap: wrap !important;
+}
+
+.kindle-dict-word {
+  font-family: var(--font-kindle-serif, 'Bookerly', Georgia, serif) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  letter-spacing: -0.01em !important;
+}
+
+.kindle-dict-phonetic {
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 12px !important;
+  color: #ff9900 !important;
+  font-style: italic !important;
+}
+
+.kindle-dict-pos {
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 11px !important;
+  font-style: italic !important;
+  color: #9aa0a6 !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  padding: 1px 6px !important;
+  border-radius: 3px !important;
+}
+
+.kindle-dict-definition {
+  font-family: var(--font-kindle-serif, 'Bookerly', Georgia, serif) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: #d1d5db !important;
+}
+
+.kindle-wiki-header,
+.kindle-trans-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 6px !important;
+}
+
+.kindle-wiki-title {
+  font-family: var(--font-kindle-serif, 'Bookerly', Georgia, serif) !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  color: #ffffff !important;
+}
+
+.kindle-wiki-source,
+.kindle-trans-lang {
+  font-size: 11px !important;
+  color: #ff9900 !important;
+  font-weight: 600 !important;
+}
+
+.kindle-wiki-extract,
+.kindle-trans-output {
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  color: #d1d5db !important;
+}
+
+/* Card Footer */
+.kindle-card-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 8px 12px !important;
+  background: #141414 !important;
+  border-top: 1px solid #2d2d2d !important;
+  gap: 8px !important;
+}
+
+.kindle-hl-swatches {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+
+.kindle-hl-swatches .hl-btn {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50% !important;
+  border: 2px solid transparent !important;
+  cursor: pointer !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.kindle-hl-swatches .hl-btn:hover {
+  transform: scale(1.15) !important;
+}
+
+.kindle-hl-swatches .hl-btn.is-active-hl {
+  box-shadow: 0 0 0 2px #ffffff !important;
+  transform: scale(1.15) !important;
+}
+
+.kindle-hl-swatches .kindle-hl-yellow {
+  background: #fed836 !important;
+  border-color: #e5c330 !important;
+}
+
+.kindle-hl-swatches .kindle-hl-blue {
+  background: #64b5f6 !important;
+  border-color: #42a5f5 !important;
+}
+
+.kindle-hl-swatches .kindle-hl-pink {
+  background: #f06292 !important;
+  border-color: #e91e63 !important;
+}
+
+.kindle-hl-swatches .kindle-hl-orange {
+  background: #ffb74d !important;
+  border-color: #ffa726 !important;
+}
+
+.kindle-footer-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+
+.kindle-action-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 5px 8px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 4px !important;
+  color: #e0e0e0 !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.14s ease !important;
+  line-height: 1 !important;
+}
+
+.kindle-action-btn svg {
+  stroke: #c4c7c5 !important;
+  transition: stroke 0.14s ease !important;
+}
+
+.kindle-action-btn:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ff9900 !important;
+  border-color: #ff9900 !important;
+}
+
+.kindle-action-btn:hover svg {
+  stroke: #ff9900 !important;
+}

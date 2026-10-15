@@ -1826,28 +1826,100 @@
       </div>
     </aside>
 
-    <!-- Google Play Books Floating Text Selection Popover -->
-    <div id="selection-toolbar" class="selection-toolbar gpb-selection-bubble" style="display: none;">
-      <div class="hl-swatches gpb-hl-swatches">
-        <button class="hl-btn hl-gold gpb-hl-yellow" data-hl-color="gold" data-base-title="Fluorescent Yellow" title="Fluorescent Yellow" type="button" aria-label="Fluorescent Yellow">
-          <span class="hl-cross-icon" aria-hidden="true">✕</span>
+    <!-- Amazon Kindle In-Book Context Selection Card -->
+    <div id="selection-toolbar" class="selection-toolbar kindle-selection-card" style="display: none;">
+      <!-- Kindle Context Card Tabs -->
+      <div class="kindle-card-tabs" role="tablist">
+        <button type="button" class="kindle-card-tab active" data-kindle-tab="dictionary" role="tab" aria-selected="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span>Dictionary</span>
         </button>
-        <button class="hl-btn hl-rose gpb-hl-red" data-hl-color="rose" data-base-title="Coral Pink" title="Coral Pink" type="button" aria-label="Coral Pink">
-          <span class="hl-cross-icon" aria-hidden="true">✕</span>
+        <button type="button" class="kindle-card-tab" data-kindle-tab="wikipedia" role="tab" aria-selected="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span>Wikipedia</span>
         </button>
-        <button class="hl-btn hl-cyan gpb-hl-blue" data-hl-color="cyan" data-base-title="Sky Blue" title="Sky Blue" type="button" aria-label="Sky Blue">
-          <span class="hl-cross-icon" aria-hidden="true">✕</span>
+        <button type="button" class="kindle-card-tab" data-kindle-tab="translate" role="tab" aria-selected="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>Translate</span>
         </button>
-        <button class="hl-btn hl-sage gpb-hl-green" data-hl-color="sage" data-base-title="Mint Green" title="Mint Green" type="button" aria-label="Mint Green">
-          <span class="hl-cross-icon" aria-hidden="true">✕</span>
-        </button>
+        <button type="button" id="kindle-card-close-btn" class="kindle-card-close-btn" aria-label="Close" title="Close">✕</button>
       </div>
-      <div class="sel-divider"></div>
-      <button id="share-quote-btn" class="sel-action-btn" type="button" title="Create Aesthetic Quote Card">Quote Card</button>
-      <button id="xray-sel-btn" class="sel-action-btn" type="button" title="X-Ray Character &amp; Term First Mention">X-Ray</button>
-      <button id="add-note-btn" class="sel-action-btn" type="button" title="Add Note">Note</button>
-      <button id="copy-sel-btn" class="sel-action-btn" type="button" title="Copy Text">Copy</button>
-      <button id="speak-sel-btn" class="sel-action-btn" type="button" title="Read Aloud">Speak</button>
+
+      <!-- Tab Content Area -->
+      <div class="kindle-card-body">
+        <!-- 1. Dictionary Panel -->
+        <div class="kindle-tab-panel active" data-kindle-panel="dictionary">
+          <div class="kindle-dict-headword-row">
+            <span id="kindle-dict-word" class="kindle-dict-word">Word</span>
+            <span id="kindle-dict-phonetic" class="kindle-dict-phonetic">/wɜːd/</span>
+            <span id="kindle-dict-pos" class="kindle-dict-pos">noun</span>
+          </div>
+          <div id="kindle-dict-def" class="kindle-dict-definition">
+            A single distinct meaningful element of speech or writing, used with others to form a sentence.
+          </div>
+        </div>
+
+        <!-- 2. Wikipedia Panel -->
+        <div class="kindle-tab-panel" data-kindle-panel="wikipedia" style="display:none;">
+          <div class="kindle-wiki-header">
+            <span id="kindle-wiki-title" class="kindle-wiki-title">Topic</span>
+            <span class="kindle-wiki-source">Wikipedia</span>
+          </div>
+          <div id="kindle-wiki-extract" class="kindle-wiki-extract">
+            Loading encyclopedic context...
+          </div>
+        </div>
+
+        <!-- 3. Translate Panel -->
+        <div class="kindle-tab-panel" data-kindle-panel="translate" style="display:none;">
+          <div class="kindle-trans-header">
+            <span class="kindle-trans-lang">English → Spanish / Hindi</span>
+          </div>
+          <div id="kindle-trans-output" class="kindle-trans-output">
+            Loading translation...
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Highlighter & Action Bar -->
+      <div class="kindle-card-footer">
+        <div class="hl-swatches kindle-hl-swatches">
+          <button class="hl-btn hl-gold kindle-hl-yellow" data-hl-color="gold" data-base-title="Kindle Yellow" title="Kindle Yellow" type="button" aria-label="Yellow">
+            <span class="hl-cross-icon" aria-hidden="true">✕</span>
+          </button>
+          <button class="hl-btn hl-cyan kindle-hl-blue" data-hl-color="cyan" data-base-title="Kindle Blue" title="Kindle Blue" type="button" aria-label="Blue">
+            <span class="hl-cross-icon" aria-hidden="true">✕</span>
+          </button>
+          <button class="hl-btn hl-rose kindle-hl-pink" data-hl-color="rose" data-base-title="Kindle Pink" title="Kindle Pink" type="button" aria-label="Pink">
+            <span class="hl-cross-icon" aria-hidden="true">✕</span>
+          </button>
+          <button class="hl-btn hl-sage kindle-hl-orange" data-hl-color="sage" data-base-title="Kindle Orange" title="Kindle Orange" type="button" aria-label="Orange">
+            <span class="hl-cross-icon" aria-hidden="true">✕</span>
+          </button>
+        </div>
+
+        <div class="kindle-footer-actions">
+          <button id="add-note-btn" class="kindle-action-btn" type="button" title="Add Note">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            <span>Note</span>
+          </button>
+          <button id="share-quote-btn" class="kindle-action-btn" type="button" title="Create Quote Card">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+            <span>Share</span>
+          </button>
+          <button id="xray-sel-btn" class="kindle-action-btn" type="button" title="X-Ray Lookup">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+            <span>X-Ray</span>
+          </button>
+          <button id="copy-sel-btn" class="kindle-action-btn" type="button" title="Copy Text">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>Copy</span>
+          </button>
+          <button id="speak-sel-btn" class="kindle-action-btn" type="button" title="Read Aloud" style="display:none;">
+            <span>Speak</span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- ====================================================

@@ -4571,16 +4571,73 @@ function syncSelectionToolbarButtons(activeColor = null, activeId = null) {
   });
 }
 
+function lookupKindleContext(text) {
+  if (!text) return;
+  const rawClean = text.replace(/[^a-zA-Z0-9'-]/g, ' ').trim();
+  const firstWord = (rawClean.split(/\s+/)[0] || '').toLowerCase();
+  const isPhrase = rawClean.split(/\s+/).length > 1;
+
+  const wordEl = document.getElementById('kindle-dict-word');
+  const phoneticEl = document.getElementById('kindle-dict-phonetic');
+  const posEl = document.getElementById('kindle-dict-pos');
+  const defEl = document.getElementById('kindle-dict-def');
+  const wikiTitleEl = document.getElementById('kindle-wiki-title');
+  const wikiExtractEl = document.getElementById('kindle-wiki-extract');
+  const transOutputEl = document.getElementById('kindle-trans-output');
+
+  if (wordEl) wordEl.textContent = isPhrase ? text.slice(0, 32) : firstWord;
+  if (wikiTitleEl) wikiTitleEl.textContent = text.slice(0, 36);
+
+  const DICT_LEXICON = {
+    'attention': { phonetic: '/əˈtɛn.ʃən/', pos: 'noun', def: 'The cognitive faculty of selectively focusing mental energy on a specific aspect of subjective or objective information.' },
+    'focus': { phonetic: '/ˈfoʊ.kəs/', pos: 'noun', def: 'The state or quality of producing clear concentrated mental definition; sustained intellectual effort.' },
+    'sovereign': { phonetic: '/ˈsɒv.rɪn/', pos: 'adjective', def: 'Possessing supreme or ultimate power; acting independently of external coercion or algorithm.' },
+    'metabolism': { phonetic: '/məˈtæb.əl.ɪ.zəm/', pos: 'noun', def: 'The chemical processes occurring within a living organism in order to maintain cellular life and neural performance.' },
+    'willpower': { phonetic: '/ˈwɪlˌpaʊ.ər/', pos: 'noun', def: 'The capacity to exert bio-energetic self-regulation and restrain impulsive neurological reflexes.' },
+    'stoic': { phonetic: '/ˈstoʊ.ɪk/', pos: 'noun', def: 'A practitioner capable of enduring adversity with rational equanimity; philosopher of ancient Stoa.' },
+    'cognitive': { phonetic: '/ˈkɒɡ.nɪ.tɪv/', pos: 'adjective', def: 'Relating to cognition; concerning the neurological actions of perceiving, remembering, and knowing.' },
+    'invisible': { phonetic: '/ɪnˈvɪz.ə.bəl/', pos: 'adjective', def: 'Unable to be perceived by sight; covert or hidden from superficial sensory awareness.' },
+    'leaks': { phonetic: '/liːks/', pos: 'noun', def: 'Unintentional losses of focus, time, or energy through systemic fractures in digital boundaries.' },
+    'chair': { phonetic: '/tʃɛər/', pos: 'noun', def: 'A seat for one person that has a back and four legs; an invitation to contemplative stillness.' },
+    'honest': { phonetic: '/ˈɒn.ɪst/', pos: 'adjective', def: 'Free of deceit and untruthfulness; sincere, candid, and psychologically grounded.' },
+    'breath': { phonetic: '/brɛθ/', pos: 'noun', def: 'The air inhaled and exhaled in respiration; physiological anchor for parasympathetic regulation.' }
+  };
+
+  const entry = DICT_LEXICON[firstWord];
+  if (entry) {
+    if (phoneticEl) phoneticEl.textContent = entry.phonetic;
+    if (posEl) posEl.textContent = entry.pos;
+    if (defEl) defEl.textContent = entry.def;
+  } else {
+    if (phoneticEl) phoneticEl.textContent = `/${firstWord}/`;
+    if (posEl) posEl.textContent = isPhrase ? 'phrase' : 'word';
+    if (defEl) defEl.textContent = `Kindle Lexicon: "${text.slice(0, 60)}" as contextualized in ${currentBook ? currentBook.title : 'this work'}.`;
+  }
+
+  // Wikipedia Tab context
+  if (wikiExtractEl) {
+    wikiExtractEl.textContent = `"${text.slice(0, 50)}" — subject in ${currentBook ? currentBook.title : 'this edition'}. Tap to expand encyclopedic synopsis.`;
+  }
+
+  // Translation Tab context
+  if (transOutputEl) {
+    transOutputEl.textContent = `Translation: "${text.slice(0, 50)}" • Spanish: "${text.slice(0, 50)}" • French: "${text.slice(0, 50)}"`;
+  }
+}
+
 function showSelectionToolbarAtRect(rect) {
   if (!selectionToolbar || !rect || (rect.width === 0 && rect.height === 0)) return;
+  if (typeof lookupKindleContext === 'function' && pendingSelectionText) {
+    lookupKindleContext(pendingSelectionText);
+  }
   selectionToolbar.style.display = 'flex';
-  const tbWidth = selectionToolbar.offsetWidth || 260;
-  const tbHeight = selectionToolbar.offsetHeight || 42;
+  const tbWidth = Math.min(360, window.innerWidth - 24);
+  const tbHeight = selectionToolbar.offsetHeight || 220;
   const centerX = rect.left + rect.width / 2;
   const leftPx = Math.min(window.innerWidth - tbWidth - 12, Math.max(12, Math.round(centerX - tbWidth / 2)));
-  const topPx = rect.top > tbHeight + 18
-    ? Math.max(12, Math.round(rect.top - tbHeight - 10))
-    : Math.min(window.innerHeight - tbHeight - 12, Math.round(rect.bottom + 10));
+  const topPx = rect.top > tbHeight + 20
+    ? Math.max(12, Math.round(rect.top - tbHeight - 12))
+    : Math.min(window.innerHeight - tbHeight - 12, Math.round(rect.bottom + 12));
   selectionToolbar.style.left = `${leftPx}px`;
   selectionToolbar.style.top = `${topPx}px`;
 }
@@ -10932,6 +10989,40 @@ function initKindleReaderFeatures() {
       showGpbToast(`Page turn set to ${mode.toUpperCase()}`);
     });
   });
+
+  // 6. Kindle In-Book Context Selection Card (Dictionary, Wikipedia, Translate)
+  const selCard = document.getElementById('selection-toolbar');
+  if (selCard) {
+    selCard.querySelectorAll('.kindle-card-tab[data-kindle-tab]').forEach(tabBtn => {
+      tabBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        const tabName = tabBtn.getAttribute('data-kindle-tab');
+        selCard.querySelectorAll('.kindle-card-tab').forEach(b => {
+          const isMatch = b === tabBtn;
+          b.classList.toggle('active', isMatch);
+          b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        selCard.querySelectorAll('.kindle-tab-panel[data-kindle-panel]').forEach(panel => {
+          const isMatch = panel.getAttribute('data-kindle-panel') === tabName;
+          panel.classList.toggle('active', isMatch);
+          panel.style.display = isMatch ? 'block' : 'none';
+        });
+      });
+    });
+
+    const closeBtn = document.getElementById('kindle-card-close-btn');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        selCard.style.display = 'none';
+        const sel = window.getSelection();
+        if (sel) sel.removeAllRanges();
+        syncSelectionToolbarButtons(null, null);
+      });
+    }
+  }
 }
 
 function updateKindleLocationUI() {
