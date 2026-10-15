@@ -1490,6 +1490,66 @@
     </aside>
 
     <!-- ========================================================
+         AMAZON KINDLE NOTEBOOK & ANNOTATIONS DRAWER
+         - Highlights, Notes & Bookmarks Grouped by Location
+         - 4 Filter Tabs: All, Highlights, Notes, Bookmarks
+         - Citation Export (PDF / Print / Download Text / Copy)
+         ======================================================== -->
+    <aside id="kindle-notebook-drawer" class="kindle-notebook-drawer" aria-label="Kindle Notebook">
+      <div class="kindle-notebook-header">
+        <div class="kindle-notebook-title-col">
+          <div class="kindle-notebook-title-row">
+            <span class="kindle-notebook-badge">NOTEBOOK</span>
+            <h3 style="font-size:1.02rem; font-weight:600; margin:0; color:#f0f0f0;">Notebook</h3>
+          </div>
+          <span id="kindle-notebook-book-title" class="kindle-notebook-subtitle">The Attention Advantage</span>
+        </div>
+        <div class="kindle-notebook-header-actions">
+          <button id="kindle-export-notebook-btn" class="kindle-export-btn" type="button" title="Export Notes &amp; Citations">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Export</span>
+          </button>
+          <button id="close-notebook-btn" class="kindle-notebook-close-btn" type="button" aria-label="Close Notebook">✕</button>
+        </div>
+      </div>
+
+      <!-- Notebook Filter Tabs Bar -->
+      <div class="kindle-notebook-tabs" role="tablist">
+        <button type="button" class="kindle-notebook-tab active" data-notebook-tab="all" role="tab" aria-selected="true">All (<span id="nb-count-all">0</span>)</button>
+        <button type="button" class="kindle-notebook-tab" data-notebook-tab="highlights" role="tab" aria-selected="false">Highlights (<span id="nb-count-hl">0</span>)</button>
+        <button type="button" class="kindle-notebook-tab" data-notebook-tab="notes" role="tab" aria-selected="false">Notes (<span id="nb-count-notes">0</span>)</button>
+        <button type="button" class="kindle-notebook-tab" data-notebook-tab="bookmarks" role="tab" aria-selected="false">Bookmarks (<span id="nb-count-bm">0</span>)</button>
+      </div>
+
+      <!-- Notebook Items List Container -->
+      <div id="kindle-notebook-list" class="kindle-notebook-body">
+        <!-- Rendered dynamically by renderKindleNotebook() -->
+      </div>
+    </aside>
+
+    <!-- Kindle Notebook Citation Export Modal -->
+    <div id="kindle-export-modal" class="kindle-export-modal" style="display:none;" role="dialog" aria-modal="true" aria-label="Export Notebook">
+      <div class="kindle-export-backdrop"></div>
+      <div class="kindle-export-dialog">
+        <div class="kindle-export-dialog-header">
+          <h4 style="margin:0; font-size:1.1rem; color:#fff; font-weight:700;">Export Notebook</h4>
+          <button id="close-export-modal-btn" class="kindle-export-dialog-close" type="button" aria-label="Close">✕</button>
+        </div>
+        <div class="kindle-export-dialog-body">
+          <p style="font-size:0.88rem; color:#c4c7c5; margin:0 0 12px;">Export all highlights and notes with Kindle citation coordinates (Location and Page index) for research, academic citation, or print archival.</p>
+          <div class="kindle-export-preview-box">
+            <pre id="kindle-export-preview-text" class="kindle-export-preview-text"></pre>
+          </div>
+        </div>
+        <div class="kindle-export-dialog-footer">
+          <button id="kindle-export-copy-btn" class="kindle-export-action-btn secondary" type="button">Copy to Clipboard</button>
+          <button id="kindle-export-print-btn" class="kindle-export-action-btn secondary" type="button">Print / Save PDF</button>
+          <button id="kindle-export-download-btn" class="kindle-export-action-btn primary" type="button">Download .txt</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
          AMAZON KINDLE `Aa` DISPLAY SETTINGS PANEL
          - Refined Kindle Typography (Bookerly, Amazon Ember, Baskerville)
          - 4 Kindle Themes: White, Sepia, Black, Green

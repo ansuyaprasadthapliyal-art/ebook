@@ -3120,6 +3120,8 @@ function closeAllReaderPanels() {
   if (xrayDrawer) xrayDrawer.classList.remove('open');
   const insightsDrawer = document.getElementById('kindle-insights-drawer');
   if (insightsDrawer) insightsDrawer.classList.remove('open');
+  const nbDrawer = document.getElementById('kindle-notebook-drawer');
+  if (nbDrawer) nbDrawer.classList.remove('open');
   const moreMenu = document.getElementById('gpb-more-menu');
   if (moreMenu) moreMenu.setAttribute('hidden', '');
   const alignMenu = document.getElementById('gpb-align-dropdown-menu');
@@ -10951,24 +10953,58 @@ function initKindleReaderFeatures() {
     });
   }
 
-  // 3. Notebook Toggle (Opens Notes/Bookmarks Drawer)
-  if (notebookToggleBtn) {
-    notebookToggleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (!tocDrawer) return;
-      closeAllReaderPanels();
-      renderTOC();
-      document.querySelectorAll('.gpb-toc-tab[data-toc-tab]').forEach(b => {
-        const isNotes = b.getAttribute('data-toc-tab') === 'notes';
-        b.classList.toggle('active', isNotes);
-        b.setAttribute('aria-selected', isNotes ? 'true' : 'false');
-      });
-      syncActiveTocPanelVisibility();
-      tocDrawer.classList.add('open');
-      notebookToggleBtn.classList.add('active');
+  // 3. Amazon Kindle Notebook Drawer Toggle & Management
+  const nbDrawer = document.getElementById('kindle-notebook-drawer');
+  const closeNbBtn = document.getElementById('close-notebook-btn');
+  const exportNbBtn = document.getElementById('kindle-export-notebook-btn');
+
+  function toggleKindleNotebook(e) {
+    if (e) e.stopPropagation();
+    if (!nbDrawer) return;
+    const willOpen = !nbDrawer.classList.contains('open');
+    closeAllReaderPanels();
+    if (willOpen) {
+      renderKindleNotebook('all');
+      nbDrawer.classList.add('open');
+      if (notebookToggleBtn) notebookToggleBtn.classList.add('active');
       clearHudAutoHide();
+    }
+  }
+
+  if (notebookToggleBtn) {
+    notebookToggleBtn.addEventListener('click', toggleKindleNotebook);
+  }
+  if (closeNbBtn) {
+    closeNbBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (nbDrawer) nbDrawer.classList.remove('open');
+      if (notebookToggleBtn) notebookToggleBtn.classList.remove('active');
     });
   }
+
+  if (nbDrawer) {
+    nbDrawer.querySelectorAll('.kindle-notebook-tab[data-notebook-tab]').forEach(tabBtn => {
+      tabBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const tab = tabBtn.getAttribute('data-notebook-tab');
+        nbDrawer.querySelectorAll('.kindle-notebook-tab').forEach(b => {
+          const isMatch = b === tabBtn;
+          b.classList.toggle('active', isMatch);
+          b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        renderKindleNotebook(tab);
+      });
+    });
+  }
+
+  if (exportNbBtn) {
+    exportNbBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openKindleExportModal();
+    });
+  }
+
+  initKindleExportModalEvents();
 
   // 4. Kindle Location Metric Cycling
   if (kindleLocPill) {
@@ -11168,8 +11204,10 @@ function jumpToKindleFurthestPage() {
   if (!currentBook) return;
   const insights = getKindleReadingInsights();
   const rec = insights.furthestLocations[currentBook.id];
-  if (rec && typeof goToPage === 'function') {
-    goToPage(rec.page);
+  if (rec) {
+    if (typeof navigateToPage === 'function') {
+      navigateToPage(rec.page);
+    }
     const insightsDrawer = document.getElementById('kindle-insights-drawer');
     if (insightsDrawer) insightsDrawer.classList.remove('open');
     if (typeof showGpbToast === 'function') {
@@ -11315,6 +11353,270 @@ function startKindleReadingTracker() {
       updateKindleInsightsUI();
     }
   }, 10000);
+}
+
+// ==========================================================================
+// AMAZON KINDLE NOTEBOOK & CITATION EXPORT ENGINE
+// ==========================================================================
+let currentKindleNotebookFilter = 'all';
+
+function renderKindleNotebook(filter = 'all') {
+  currentKindleNotebookFilter = filter;
+  const listEl = document.getElementById('kindle-notebook-list');
+  const bookTitleEl = document.getElementById('kindle-notebook-book-title');
+  if (bookTitleEl && currentBook) {
+    bookTitleEl.textContent = currentBook.title;
+  }
+
+  if (!Array.isArray(highlightsAndNotes) || highlightsAndNotes.length === 0) {
+    highlightsAndNotes = loadJSON(STORAGE_KEYS.notes, []);
+  }
+
+  const items = Array.isArray(highlightsAndNotes) ? highlightsAndNotes.filter(item => {
+    return !currentBook || String(item.bookId) === String(currentBook.id);
+  }) : [];
+
+  const bms = (currentBook && Array.isArray(bookmarks))
+    ? bookmarks.filter(bm => String(bm.bookId) === String(currentBook.id))
+    : [];
+
+  const hlCount = items.filter(it => it.quote && it.quote.trim().length > 0).length;
+  const noteCount = items.filter(it => it.note && it.note.trim().length > 0).length;
+  const bmCount = bms.length;
+  const totalCount = items.length + bmCount;
+
+  const countAllEl = document.getElementById('nb-count-all');
+  const countHlEl = document.getElementById('nb-count-hl');
+  const countNotesEl = document.getElementById('nb-count-notes');
+  const countBmEl = document.getElementById('nb-count-bm');
+
+  if (countAllEl) countAllEl.textContent = String(totalCount);
+  if (countHlEl) countHlEl.textContent = String(hlCount);
+  if (countNotesEl) countNotesEl.textContent = String(noteCount);
+  if (countBmEl) countBmEl.textContent = String(bmCount);
+
+  if (!listEl) return;
+  listEl.innerHTML = '';
+
+  let filtered = [];
+  if (filter === 'all') {
+    filtered = items.concat(bms.map(bm => ({ ...bm, isBookmark: true })));
+  } else if (filter === 'highlights') {
+    filtered = items.filter(it => it.quote && it.quote.trim().length > 0);
+  } else if (filter === 'notes') {
+    filtered = items.filter(it => it.note && it.note.trim().length > 0);
+  } else if (filter === 'bookmarks') {
+    filtered = bms.map(bm => ({ ...bm, isBookmark: true }));
+  }
+
+  if (filtered.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'kindle-nb-empty-state';
+    empty.innerHTML = `
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+      <div style="font-size:14px; font-weight:700; color:#e0e0e0; margin-bottom:6px;">No Notes or Highlights</div>
+      <div style="font-size:12px; line-height:1.5;">Select text anywhere in this book to highlight in Bookerly, attach thoughts, or bookmark pages.</div>
+    `;
+    listEl.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'kindle-nb-item';
+
+    const colorKey = item.isBookmark ? 'bookmark' : (item.color || 'gold');
+    const colorNames = { gold: 'Yellow', cyan: 'Blue', rose: 'Pink', sage: 'Orange', bookmark: 'Bookmark' };
+    const colorName = colorNames[colorKey] || 'Highlight';
+
+    const totalPages = (currentBook && Array.isArray(currentBook.pages)) ? currentBook.pages.length : 100;
+    const pageNum = item.pageNumber || 1;
+    const loc = Math.max(1, Math.round((pageNum / totalPages) * 2400));
+
+    card.innerHTML = `
+      <div class="kindle-nb-stripe ${colorKey}"></div>
+      <div class="kindle-nb-header-row">
+        <span class="kindle-nb-meta">${item.isBookmark ? 'Page Bookmark' : `Highlight (${colorName})`} • Location ${loc} (Page ${pageNum})</span>
+      </div>
+      ${item.quote ? `<div class="kindle-nb-quote">“${escapeHTML(item.quote)}”</div>` : ''}
+      ${item.note ? `<div class="kindle-nb-note-box">${escapeHTML(item.note)}</div>` : ''}
+      <div class="kindle-nb-actions">
+        <button type="button" class="kindle-nb-action-link" data-jump-page="${pageNum}">Go to Location</button>
+        <button type="button" class="kindle-nb-action-link delete-link" data-del-id="${item.id || ''}" data-is-bm="${item.isBookmark ? '1' : '0'}">Delete</button>
+      </div>
+    `;
+
+    const jumpBtn = card.querySelector('[data-jump-page]');
+    if (jumpBtn) {
+      jumpBtn.addEventListener('click', () => {
+        if (typeof navigateToPage === 'function') {
+          navigateToPage(pageNum);
+        }
+        const nbDrawer = document.getElementById('kindle-notebook-drawer');
+        if (nbDrawer) nbDrawer.classList.remove('open');
+        const nbBtn = document.getElementById('notebook-toggle-btn');
+        if (nbBtn) nbBtn.classList.remove('active');
+      });
+    }
+
+    const delBtn = card.querySelector('[data-del-id]');
+    if (delBtn) {
+      delBtn.addEventListener('click', () => {
+        if (item.isBookmark) {
+          bookmarks = bookmarks.filter(b => b.id !== item.id && b.pageNumber !== pageNum);
+          saveJSON(STORAGE_KEYS.bookmarks, bookmarks);
+        } else {
+          highlightsAndNotes = highlightsAndNotes.filter(h => h.id !== item.id);
+          saveJSON(STORAGE_KEYS.notes, highlightsAndNotes);
+          refreshVisibleSpreadHighlights();
+        }
+        renderKindleNotebook(currentKindleNotebookFilter);
+        showGpbToast('Annotation removed from Notebook');
+      });
+    }
+
+    listEl.appendChild(card);
+  });
+}
+
+function generateKindleCitationExportText() {
+  const bookTitle = currentBook ? currentBook.title : 'Kindle Edition';
+  const author = (currentBook && currentBook.author) ? currentBook.author : 'Liréa Books';
+  const totalPages = (currentBook && Array.isArray(currentBook.pages)) ? currentBook.pages.length : 100;
+
+  if (!Array.isArray(highlightsAndNotes) || highlightsAndNotes.length === 0) {
+    highlightsAndNotes = loadJSON(STORAGE_KEYS.notes, []);
+  }
+
+  const items = Array.isArray(highlightsAndNotes) ? highlightsAndNotes.filter(item => {
+    return !currentBook || String(item.bookId) === String(currentBook.id);
+  }) : [];
+
+  let out = `======================================================================\n`;
+  out += `AMAZON KINDLE NOTEBOOK CITATION EXPORT\n`;
+  out += `Title: ${bookTitle}\n`;
+  out += `Author: ${author}\n`;
+  out += `Exported from: Kindle Cloud Reader / Liréa Sanctuary\n`;
+  out += `Date: ${new Date().toLocaleString()}\n`;
+  out += `Total Annotations: ${items.length}\n`;
+  out += `======================================================================\n\n`;
+
+  if (items.length === 0) {
+    out += `No highlights or notes recorded in this book.\n`;
+    return out;
+  }
+
+  items.forEach((item, idx) => {
+    const pageNum = item.pageNumber || 1;
+    const loc = Math.max(1, Math.round((pageNum / totalPages) * 2400));
+    const colorNames = { gold: 'Yellow', cyan: 'Blue', rose: 'Pink', sage: 'Orange' };
+    const colorName = colorNames[item.color] || 'Yellow';
+
+    out += `[${idx + 1}] Highlight (${colorName}) | Location ${loc} | Page ${pageNum}\n`;
+    if (item.quote) {
+      out += `"${item.quote.trim()}"\n`;
+    }
+    if (item.note && item.note.trim()) {
+      out += `Note: ${item.note.trim()}\n`;
+    }
+    out += `----------------------------------------------------------------------\n\n`;
+  });
+
+  return out;
+}
+
+function openKindleExportModal() {
+  const modal = document.getElementById('kindle-export-modal');
+  const preview = document.getElementById('kindle-export-preview-text');
+  if (!modal || !preview) return;
+
+  const text = generateKindleCitationExportText();
+  preview.textContent = text;
+  modal.classList.add('open');
+  modal.style.display = 'flex';
+}
+
+function closeKindleExportModal() {
+  const modal = document.getElementById('kindle-export-modal');
+  if (modal) {
+    modal.classList.remove('open');
+    modal.style.display = 'none';
+  }
+}
+
+function initKindleExportModalEvents() {
+  const modal = document.getElementById('kindle-export-modal');
+  if (!modal || modal._eventsInit) return;
+  modal._eventsInit = true;
+
+  const closeBtn = document.getElementById('close-export-modal-btn');
+  const backdrop = modal.querySelector('.kindle-export-backdrop');
+  const copyBtn = document.getElementById('kindle-export-copy-btn');
+  const printBtn = document.getElementById('kindle-export-print-btn');
+  const downloadBtn = document.getElementById('kindle-export-download-btn');
+
+  if (closeBtn) closeBtn.addEventListener('click', closeKindleExportModal);
+  if (backdrop) backdrop.addEventListener('click', closeKindleExportModal);
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const text = generateKindleCitationExportText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showGpbToast('Kindle citations copied to clipboard!');
+        }).catch(() => {
+          showGpbToast('Citations ready');
+        });
+      } else {
+        showGpbToast('Citations ready');
+      }
+    });
+  }
+
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      const text = generateKindleCitationExportText();
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const bTitle = currentBook ? currentBook.title.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 30) : 'Kindle_Notebook';
+      a.href = url;
+      a.download = `${bTitle}_Kindle_Notebook.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showGpbToast('Notebook citations exported (.txt)');
+    });
+  }
+
+  if (printBtn) {
+    printBtn.addEventListener('click', () => {
+      const text = generateKindleCitationExportText();
+      const printWin = window.open('', '_blank');
+      if (printWin) {
+        printWin.document.write(`
+          <html>
+            <head>
+              <title>Kindle Notebook Export - ${currentBook ? currentBook.title : ''}</title>
+              <style>
+                body { font-family: 'Bookerly', Georgia, serif; line-height: 1.6; padding: 40px; color: #111; max-width: 800px; margin: auto; }
+                pre { font-family: 'Bookerly', Georgia, serif; white-space: pre-wrap; font-size: 13px; }
+              </style>
+            </head>
+            <body>
+              <pre>${escapeHTML(text)}</pre>
+            </body>
+          </html>
+        `);
+        printWin.document.close();
+        printWin.focus();
+        setTimeout(() => {
+          printWin.print();
+        }, 300);
+      }
+    });
+  }
 }
 
 function updateKindleLocationUI() {
@@ -11732,6 +12034,11 @@ window.getKindleReadingInsights = getKindleReadingInsights;
 window.updateKindleInsightsUI = updateKindleInsightsUI;
 window.syncKindleWhispersync = syncKindleWhispersync;
 window.jumpToKindleFurthestPage = jumpToKindleFurthestPage;
+window.renderKindleNotebook = renderKindleNotebook;
+window.generateKindleCitationExportText = generateKindleCitationExportText;
+window.openKindleExportModal = openKindleExportModal;
+window.closeKindleExportModal = closeKindleExportModal;
+window.setHighlightsAndNotes = (hn) => { highlightsAndNotes = Array.isArray(hn) ? hn : []; };
 
 window.lireaAppReady = true;
 if (window.__pendingFinishIntro) {
