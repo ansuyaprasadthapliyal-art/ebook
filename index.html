@@ -449,6 +449,16 @@
         </div>
 
         <div class="topbar-actions">
+          <!-- Google Play Books "+ Upload files" Pill Button -->
+          <button id="gpb-upload-files-btn" class="gpb-upload-files-btn" type="button" title="Upload PDF or EPUB files">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>Upload files</span>
+          </button>
+          <input type="file" id="gpb-hidden-file-input" accept=".pdf,.epub,application/pdf,application/epub+zip" style="display:none;" />
           <!-- Google Account Switcher Pill & Material 3 Popover -->
           <!-- Regional Currency Selector Pill -->
           <button id="topbar-region-btn" class="topbar-region-btn" type="button" title="Select Country &amp; Billing Currency">
@@ -546,6 +556,7 @@
         <button type="button" class="gpb-subnav-tab" data-nav-mode="paid">Top-selling</button>
         <button type="button" class="gpb-subnav-tab" data-nav-mode="free">Top free</button>
         <button type="button" class="gpb-subnav-tab" data-nav-mode="recent">My books</button>
+        <button type="button" class="gpb-subnav-tab" data-nav-mode="uploads" id="gpb-uploads-tab-btn">Uploads</button>
         <button type="button" class="gpb-subnav-tab" id="gpb-genres-tab-btn">Genres ▾</button>
       </nav>
 
@@ -2185,6 +2196,21 @@
       </svg>
       <span class="gpb-cmi-text">About this ebook</span>
     </button>
+    <button type="button" class="gpb-card-menu-item gpb-cmi-imported-only" data-card-menu-action="download-file" role="menuitem" id="gpb-cmi-download-btn" style="display:none;">
+      <svg class="gpb-cmi-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      <span class="gpb-cmi-text">Download original file</span>
+    </button>
+    <button type="button" class="gpb-card-menu-item gpb-cmi-imported-only" data-card-menu-action="delete-book" role="menuitem" id="gpb-cmi-delete-btn" style="display:none; color:#d93025;">
+      <svg class="gpb-cmi-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d93025" stroke-width="2">
+        <polyline points="3 6 5 6 21 6"></polyline>
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+      </svg>
+      <span class="gpb-cmi-text" style="color:#d93025;">Delete from library</span>
+    </button>
     <button type="button" class="gpb-card-menu-item" data-card-menu-action="share" role="menuitem">
       <svg class="gpb-cmi-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="18" cy="5" r="3"></circle>
@@ -2229,6 +2255,46 @@
         <span id="gpb-bottom-cart-badge" class="gpb-nav-badge" style="display:none;">0</span>
       </button>
     </nav>
+
+
+  <!-- Full-Screen Drag-and-Drop Ingestion Overlay -->
+  <div id="gpb-drag-drop-overlay" class="gpb-drag-drop-overlay" style="display:none;" aria-hidden="true">
+    <div class="gpb-drag-drop-card">
+      <div class="gpb-drag-drop-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+      </div>
+      <h2 class="gpb-drag-drop-title">Drop files to upload to your Google Play Books library</h2>
+      <p class="gpb-drag-drop-subtitle">Supports PDF &amp; EPUB up to 100 MB with automatic cover &amp; typography extraction</p>
+    </div>
+  </div>
+
+  <!-- Google Play Books Ingestion Progress Modal -->
+  <div id="gpb-upload-modal" class="gpb-upload-modal" style="display:none;" aria-hidden="true">
+    <div class="gpb-upload-modal-content">
+      <div class="gpb-upload-modal-header">
+        <div class="gpb-upload-file-icon" id="gpb-upload-file-icon">PDF</div>
+        <div class="gpb-upload-header-meta">
+          <div class="gpb-upload-filename" id="gpb-upload-filename">Processing file...</div>
+          <div class="gpb-upload-filesize" id="gpb-upload-filesize">0 MB</div>
+        </div>
+        <button type="button" class="gpb-upload-close-btn" id="close-gpb-upload-modal-btn" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="gpb-upload-progress-container">
+        <div class="gpb-upload-progress-track">
+          <div class="gpb-upload-progress-bar" id="gpb-upload-progress-bar" style="width: 0%;"></div>
+        </div>
+        <div class="gpb-upload-progress-labels">
+          <span class="gpb-upload-status-text" id="gpb-upload-status-text">Extracting typography &amp; high-res cover...</span>
+          <span class="gpb-upload-pct" id="gpb-upload-pct">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
 </body>
 </html>

@@ -2327,18 +2327,23 @@ function createBookCardHTML(book) {
   if (typeof window.createEditorialBookCardHTML === 'function') {
     return window.createEditorialBookCardHTML(book);
   }
+  const isImported = Boolean(book.isImported);
   const prog = readingProgress[book.id] || { chapterIndex: 0, pageNumber: 1, pct: 0 };
-  const isPaid = book.tier === 'paid';
-  const owned = isPaid && isBookOwned(book.id);
-  const priceLabel = owned ? 'OWNED ✓' : (book.price || (isPaid ? '$12.99' : 'FREE'));
+  const isPaid = book.tier === 'paid' && !isImported;
+  const owned = isImported || (isPaid && isBookOwned(book.id));
+  const priceLabel = isImported ? 'UPLOADED' : (owned ? 'OWNED ✓' : (book.price || (isPaid ? '$12.99' : 'FREE')));
   const rankPrefix = book.rankBadge ? `${book.rankBadge} • ` : '';
+  const coverUrl = book.coverImage || book.customCoverUrl;
+  const coverBg = coverUrl
+    ? `background-image: url('${coverUrl}'); background-size: cover; background-position: center;`
+    : `background: ${book.coverGradient || '#19322c'};`;
 
   return `
-    <article class="book-card" data-book-id="${book.id}">
-      <div class="book-cover-art" style="background: ${book.coverGradient};">
+    <article class="book-card ${isImported ? 'is-imported-card' : ''}" data-book-id="${book.id}">
+      <div class="book-cover-art" style="${coverBg}">
         <div class="cover-top-badges">
-          <span class="price-badge ${owned ? 'owned' : (isPaid ? 'paid' : 'free')}">${escapeHTML(priceLabel)}</span>
-          <span class="format-badge">${escapeHTML(book.format)}</span>
+          ${isImported ? '<span class="price-badge gpb-uploaded-badge">Uploaded</span>' : `<span class="price-badge ${owned ? 'owned' : (isPaid ? 'paid' : 'free')}">${escapeHTML(priceLabel)}</span>`}
+          <span class="format-badge">${escapeHTML(book.format || 'PDF')}</span>
         </div>
         <button type="button" class="gpb-card-overflow-btn" data-action="card-menu" data-book-id="" aria-label="More options for " title="More options">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -2555,7 +2560,8 @@ function renderBookshelf() {
     home: 'Home',
     recent: 'Recent',
     paid: 'Paid Book',
-    free: 'Free Book'
+    free: 'Free Book',
+    uploads: 'Uploads'
   };
   const modeTitle = modeTitleMap[activeNavMode] || 'Home';
   const catSuffix = activeCategoryFilter === 'all'
@@ -2601,11 +2607,20 @@ function renderBookshelf() {
     ? getBooksForCategory(activeCategoryFilter, allFreePool, 8)
     : filtered.filter(b => b.tier !== 'paid');
 
-  let recentBooks = recentBookIds
-    .map(id => filtered.find(b => b.id === id))
-    .filter(Boolean);
-  if (recentBooks.length === 0 && filtered.length > 0) {
-    recentBooks = filtered.slice(0, 6);
+  const isUploads = activeNavMode === 'uploads';
+  let recentBooks;
+  if (isUploads) {
+    recentBooks = libraryBooks.filter(b => b.isImported);
+    if (q) {
+      recentBooks = recentBooks.filter(b => b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q));
+    }
+  } else {
+    recentBooks = recentBookIds
+      .map(id => filtered.find(b => b.id === id))
+      .filter(Boolean);
+    if (recentBooks.length === 0 && filtered.length > 0) {
+      recentBooks = filtered.slice(0, 6);
+    }
   }
 
   const vaultStats = typeof getPersonalVaultUsageStats === 'function'
@@ -2624,7 +2639,9 @@ function renderBookshelf() {
   if (navFreeBadge) navFreeBadge.textContent = String(freeBooks.length);
 
   if (countLabel) {
-    if (activeNavMode === 'recent') {
+    if (activeNavMode === 'uploads') {
+      countLabel.textContent = `${recentBooks.length} uploaded ${recentBooks.length === 1 ? 'book' : 'books'} • Personal Google Play Library`;
+    } else if (activeNavMode === 'recent') {
       countLabel.textContent = `${recentBooks.length} recent ${recentBooks.length === 1 ? 'edition' : 'editions'} • ${activeCatObj.badge}`;
     } else if (activeNavMode === 'paid') {
       countLabel.textContent = `${paidBooks.length} paid ${paidBooks.length === 1 ? 'edition' : 'editions'} (200+ pages each) • ${activeCatObj.badge}`;
@@ -2668,34 +2685,61 @@ function renderBookshelf() {
     libraryMasterHeader.style.display = isHome ? 'none' : 'flex';
   }
   if (recentSection) {
-    recentSection.style.display = (activeNavMode === 'recent' || isWishlist) ? 'block' : 'none';
-  const recTitle = recentSection.querySelector('.shelf-tier-title');
-  const recSub = recentSection.querySelector('.shelf-tier-sub');
-  if (isWishlist) {
-    if (recTitle) recTitle.textContent = 'Wishlist';
-    if (recSub) recSub.textContent = 'Books saved to your Google Play collection';
-  } else {
-    if (recTitle) recTitle.textContent = 'My Books';
-    if (recSub) recSub.textContent = 'Recently Opened & Study Sessions';
-  }
+    recentSection.style.display = (activeNavMode === 'recent' || isWishlist || isUploads) ? 'block' : 'none';
+    const recTitle = recentSection.querySelector('.shelf-tier-title');
+    const recSub = recentSection.querySelector('.shelf-tier-sub');
+    if (isUploads) {
+      if (recTitle) recTitle.textContent = 'Your Uploads';
+      if (recSub) recSub.textContent = 'Personal PDF & EPUB files uploaded to your Google Play account';
+    } else if (isWishlist) {
+      if (recTitle) recTitle.textContent = 'Wishlist';
+      if (recSub) recSub.textContent = 'Books saved to your Google Play collection';
+    } else {
+      if (recTitle) recTitle.textContent = 'My Books';
+      if (recSub) recSub.textContent = 'Recently Opened & Study Sessions';
+    }
   }
   if (paidSection) {
-    paidSection.style.display = (activeNavMode === 'paid' || isHome) && !isWishlist ? 'block' : 'none';
+    paidSection.style.display = (activeNavMode === 'paid' || isHome) && !isWishlist && !isUploads ? 'block' : 'none';
     const paidTitle = paidSection.querySelector('.shelf-tier-title');
     const paidSub = paidSection.querySelector('.shelf-tier-sub');
     if (paidTitle) paidTitle.textContent = isHome ? 'Top-selling ebooks' : 'Paid Editions';
     if (paidSub) paidSub.textContent = isHome ? 'Popular collector editions on Google Play' : '50 Full-Length Collector Editions (200+ Pages Each)';
   }
   if (freeSection) {
-    freeSection.style.display = (activeNavMode === 'free' || isHome) && !isWishlist ? 'block' : 'none';
+    freeSection.style.display = (activeNavMode === 'free' || isHome) && !isWishlist && !isUploads ? 'block' : 'none';
   }
 
   const cardRenderer = (typeof window.createBookCardHTML === 'function') ? window.createBookCardHTML : createBookCardHTML;
 
   if (recentGrid) {
-    recentGrid.innerHTML = recentBooks.length > 0
-      ? recentBooks.map(cardRenderer).join('')
-      : `<div class="empty-state">No recent books found in this category.</div>`;
+    if (isUploads && recentBooks.length === 0) {
+      recentGrid.innerHTML = `
+        <div class="empty-state gpb-uploads-empty-state">
+          <div class="gpb-empty-icon">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </div>
+          <h3 class="gpb-empty-heading">No uploaded books yet</h3>
+          <p class="gpb-empty-sub">Upload your own PDF or EPUB books to read them with high-fidelity 3D cylindrical page-turn physics on all devices.</p>
+          <button type="button" class="gpb-primary-upload-btn" onclick="document.getElementById('gpb-upload-files-btn').click()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>Upload files</span>
+          </button>
+        </div>
+      `;
+    } else {
+      recentGrid.innerHTML = recentBooks.length > 0
+        ? recentBooks.map(cardRenderer).join('')
+        : `<div class="empty-state">${isUploads ? 'No uploaded books match your search.' : 'No recent books found in this category.'}</div>`;
+    }
   }
 
   if (isHome) {
@@ -5243,16 +5287,16 @@ function canTurnNextPage() {
 
 async function openBookInReader(bookId, targetPageNum = null) {
   const isSample = Boolean(window.__lireaSampleMode);
+  const book = libraryBooks.find(b => b.id === bookId);
+  const isImported = Boolean(book && book.isImported);
   const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
-  if (!isSample && (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isGmailAddress(activeUser.email))) {
+  if (!isSample && !isImported && (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isGmailAddress(activeUser.email))) {
     if (typeof openGoogleAuthGate === 'function') {
       openGoogleAuthGate();
     }
     showGpbToast('Please sign in with Google to read this book.');
     return false;
   }
-
-  const book = libraryBooks.find(b => b.id === bookId);
   if (!book || isBookQuarantined(book) || isBookQuarantined(bookId)) {
     showGpbToast('This edition is temporarily unavailable while being restored.');
     return false;
@@ -8124,11 +8168,33 @@ function applyPageCurlGeometry(direction, progress, dyRatio = 0, explicitTargetP
   leftPageEl.classList.remove('page-settling');
   rightPageEl.classList.remove('page-settling');
 
-  const isDark = (readerSettings.paperStock || 'day') === 'night';
+  const activeThemeStock = readerSettings.paperStock || 'day';
+  const isDark = activeThemeStock === 'night';
+  const isSepia = activeThemeStock === 'sepia';
+  const spreadW = Math.max(300, readerContentEl.clientWidth || 800);
   const sinCurve = Math.sin(clamped * Math.PI);
-  // 3D cylindrical roll band width (~15% of spread width in mid-turn, tapering at start/end)
-  const cylWidthPct = Math.max(5.0, 15.0 * Math.pow(sinCurve, 0.72));
+
+  // Patent-accurate Google Play Books Cylindrical Physics:
+  // Radius R(x) = 40px + 0.15 * deltaX; curl angle theta = deltaX / (2*R)
+  const deltaX = clamped * spreadW;
+  const cylinderRadius = 40 + 0.15 * deltaX;
+  const curlAngleRad = deltaX / (2 * Math.max(10, cylinderRadius));
+  const curlAngleDeg = Math.min(65, (curlAngleRad * 180 / Math.PI) * sinCurve);
+
+  // 3D cylindrical roll band width (~15% of spread width in mid-turn, tapering smoothly)
+  const cylWidthPct = Math.max(5.0, Math.min(22.0, (cylinderRadius * 1.8 / spreadW) * 100 * Math.pow(sinCurve, 0.72) + 4));
   const tiltDeg = Math.max(-5, Math.min(5, dyRatio * 6));
+
+  // Volumetric Lighting & Theme-adapted Palette
+  const underlayShadowColor = isDark
+    ? 'rgba(0, 0, 0, 0.75)'
+    : (isSepia ? 'rgba(62, 39, 35, 0.32)' : 'rgba(60, 64, 67, 0.28)');
+  const backFaceBg = isDark
+    ? '#1e1e1e'
+    : (isSepia ? '#fbf0d9' : '#fafafa');
+  const specularColor = isDark
+    ? 'rgba(255, 255, 255, 0.25)'
+    : (isSepia ? 'rgba(255, 255, 255, 0.38)' : 'rgba(255, 255, 255, 0.45)');
 
   if (direction === 'next') {
     const foldPct = (1 - clamped) * 100;
@@ -9524,8 +9590,10 @@ function bindUIEvents() {
       targetEl &&
       targetEl.closest('.lirea-page-body, p, h1, h2, h3, blockquote, mark, span, em, strong, button, a')
     );
-    // Never hijack mouse drag on text nodes so highlighting/selecting text works smoothly everywhere on the page
-    dragAllowed = onEdgeBtn || !onTextNode;
+    const rect = bookSpreadEl ? bookSpreadEl.getBoundingClientRect() : null;
+    const isOuterEdge = rect ? (clientX <= rect.left + 80 || clientX >= rect.right - 80) : false;
+    // Edge zones & margins always allow smooth 3D page curl drag, while central body text prioritizes text selection
+    dragAllowed = onEdgeBtn || isOuterEdge || !onTextNode;
   }
 
   function moveInteractiveDrag(clientX, clientY) {
@@ -9594,7 +9662,8 @@ function bindUIEvents() {
     if (activeCurlDirection) {
       const dir = activeCurlDirection;
       const startProg = activeCurlProgress;
-      const shouldComplete = startProg > 0.18 || Math.abs(dx) > 65 || velocityX > 0.45;
+      // Google Play Books Master Specification: threshold > 35% or velocity > 300px/s (0.30 px/ms)
+      const shouldComplete = startProg > 0.35 || velocityX > 0.30;
       const endProg = shouldComplete ? 0.995 : 0.005;
       const step = getPageStep();
       const targetPage = dir === 'next'
@@ -9607,7 +9676,8 @@ function bindUIEvents() {
 
       isAnimatingPageTurn = true;
       const settleStart = performance.now();
-      const settleDuration = Math.max(110, Math.round(Math.abs(endProg - startProg) * 260));
+      // Spring-damper settle duration: 280ms - 340ms
+      const settleDuration = Math.max(280, Math.min(340, Math.round(Math.abs(endProg - startProg) * 320)));
 
       function settleStep(now) {
         const t = Math.min(1, (now - settleStart) / settleDuration);
@@ -9665,6 +9735,40 @@ function bindUIEvents() {
   }
 
   if (bookSpreadEl) {
+    // Desktop Edge Peeking on Hover (Within 40px of left/right outer edge peels corner by 15px)
+    let isHoverPeeking = false;
+    bookSpreadEl.addEventListener('mousemove', (e) => {
+      if (dragStartX !== null || isAnimatingPageTurn || window.innerWidth < 768) return;
+      const rect = bookSpreadEl.getBoundingClientRect();
+      const x = e.clientX;
+      const y = e.clientY;
+      if (y < rect.top || y > rect.bottom) {
+        if (isHoverPeeking) {
+          clearPageCurlStyles();
+          isHoverPeeking = false;
+        }
+        return;
+      }
+      // Right edge within 40px
+      if (x >= rect.right - 40 && x <= rect.right && canTurnNextPage()) {
+        isHoverPeeking = true;
+        applyPageCurlGeometry('next', 0.028, 0); // ~15px subtle corner peel
+      } else if (x <= rect.left + 40 && x >= rect.left && canTurnPrevPage()) {
+        isHoverPeeking = true;
+        applyPageCurlGeometry('prev', 0.028, 0); // ~15px subtle corner peel
+      } else if (isHoverPeeking) {
+        clearPageCurlStyles();
+        isHoverPeeking = false;
+      }
+    });
+
+    bookSpreadEl.addEventListener('mouseleave', () => {
+      if (isHoverPeeking && dragStartX === null && !isAnimatingPageTurn) {
+        clearPageCurlStyles();
+        isHoverPeeking = false;
+      }
+    });
+
     bookSpreadEl.addEventListener('touchstart', (e) => {
       if (e.touches.length !== 1) return;
       startInteractiveDrag(e.touches[0].clientX, e.touches[0].clientY, e.target, true);
@@ -10774,6 +10878,8 @@ window.addEventListener('DOMContentLoaded', () => {
 // ========================================================
 window.escapeHTML = escapeHTML;
 window.renderBookshelf = renderBookshelf;
+window.applyPageCurlGeometry = applyPageCurlGeometry;
+window.clearPageCurlStyles = clearPageCurlStyles;
 window.createBookCardHTML = (typeof window.createEditorialBookCardHTML === 'function') ? window.createEditorialBookCardHTML : createBookCardHTML;
 window.openPurchaseModal = openPurchaseModal;
 window.getRenderedPageContentHTML = getRenderedPageContentHTML;

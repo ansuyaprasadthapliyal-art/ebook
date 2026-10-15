@@ -339,6 +339,7 @@
       <article class="book-card lirea-marketplace-card ${book.isImported ? 'is-imported-vault-card' : ''}" data-book-id="${escapeHTML(book.id)}">
         <div class="book-cover-art lirea-marketplace-cover-box">
           ${renderCleanAuthenticCoverHTML(book)}
+          ${book.isImported ? '<span class="price-badge gpb-uploaded-badge">Uploaded</span>' : ''}
           <button type="button" class="gpb-card-overflow-btn" data-action="card-menu" data-book-id="${escapeHTML(book.id)}" aria-label="More options for ${escapeHTML(rec.title)}" title="More options">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
               <circle cx="12" cy="5" r="2"></circle>
@@ -359,9 +360,9 @@
           </div>
 
           <div class="book-meta-row" style="margin-top:4px;">
-            <span class="book-category-tag">${escapeHTML(book.category)} • ${escapeHTML(rec.edition.replace(' Edition', ''))}</span>
-            <span class="book-tier-tag ${owned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free')}">
-              ${escapeHTML(localizedPrice)}
+            <span class="book-category-tag">${book.isImported ? 'Personal Upload' : `${escapeHTML(book.category)} • ${escapeHTML(rec.edition.replace(' Edition', ''))}`}</span>
+            <span class="book-tier-tag ${book.isImported ? 'is-owned' : (owned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free'))}">
+              ${book.isImported ? 'Uploaded' : escapeHTML(localizedPrice)}
             </span>
           </div>
 

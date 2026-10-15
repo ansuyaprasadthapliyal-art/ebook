@@ -14180,3 +14180,358 @@ body {
   transition: opacity 0.2s ease, transform 0.2s ease !important;
 }
 
+
+
+/* ========================================================
+   GOOGLE PLAY BOOKS PERSONAL BOOK IMPORT & 3D CURL STYLING
+   ======================================================== */
+
+/* Material 3 "+ Upload files" Button */
+.gpb-upload-files-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #01875f;
+  color: #ffffff;
+  border: 1px solid #01875f;
+  border-radius: 9999px;
+  padding: 0 16px;
+  height: 36px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.gpb-upload-files-btn:hover {
+  background-color: #016f4e;
+  border-color: #016f4e;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+  transform: translateY(-1px);
+}
+
+.gpb-upload-files-btn:active {
+  background-color: #01583d;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transform: translateY(0);
+}
+
+.gpb-upload-files-btn svg {
+  flex-shrink: 0;
+  stroke: #ffffff;
+}
+
+/* Full-Screen Frosted Glass Drag & Drop Overlay */
+.gpb-drag-drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: none;
+  animation: gpbFadeIn 0.2s ease-out forwards;
+}
+
+@keyframes gpbFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gpb-drag-drop-card {
+  background: #ffffff;
+  border: 2.5px dashed #01875f;
+  border-radius: 28px;
+  padding: 48px 36px;
+  max-width: 540px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: scale(0.96);
+  animation: gpbScaleUp 0.25s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+[data-app-theme="dark"] .gpb-drag-drop-card {
+  background: #202124;
+  border-color: #01875f;
+  color: #e8eaed;
+}
+
+@keyframes gpbScaleUp {
+  to { transform: scale(1); }
+}
+
+.gpb-drag-drop-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(1, 135, 95, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.gpb-drag-drop-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #202124;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+
+[data-app-theme="dark"] .gpb-drag-drop-title {
+  color: #f1f3f4;
+}
+
+.gpb-drag-drop-subtitle {
+  font-size: 0.92rem;
+  color: #5f6368;
+  line-height: 1.5;
+  max-width: 440px;
+}
+
+[data-app-theme="dark"] .gpb-drag-drop-subtitle {
+  color: #9aa0a6;
+}
+
+/* Ingestion Progress Modal / Sheet */
+.gpb-upload-modal {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100000;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.12);
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  padding: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  animation: gpbSlideUp 0.3s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+[data-app-theme="dark"] .gpb-upload-modal {
+  background: #28292c;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #e8eaed;
+}
+
+@keyframes gpbSlideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.gpb-upload-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.gpb-upload-file-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #01875f;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gpb-upload-header-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.gpb-upload-filename {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #202124;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+
+[data-app-theme="dark"] .gpb-upload-filename {
+  color: #f1f3f4;
+}
+
+.gpb-upload-filesize {
+  font-size: 0.78rem;
+  color: #5f6368;
+}
+
+[data-app-theme="dark"] .gpb-upload-filesize {
+  color: #9aa0a6;
+}
+
+.gpb-upload-close-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  color: #5f6368;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.gpb-upload-close-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #202124;
+}
+
+[data-app-theme="dark"] .gpb-upload-close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.gpb-upload-progress-container {
+  width: 100%;
+}
+
+.gpb-upload-progress-track {
+  width: 100%;
+  height: 6px;
+  background: #e0e0e0;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+[data-app-theme="dark"] .gpb-upload-progress-track {
+  background: #3c4043;
+}
+
+.gpb-upload-progress-bar {
+  height: 100%;
+  background: #01875f;
+  border-radius: 3px;
+  transition: width 0.25s ease-out;
+}
+
+.gpb-upload-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: #5f6368;
+}
+
+[data-app-theme="dark"] .gpb-upload-progress-labels {
+  color: #9aa0a6;
+}
+
+.gpb-upload-pct {
+  font-weight: 700;
+  color: #01875f;
+}
+
+/* Uploaded Pill Badge on Book Cover */
+.price-badge.gpb-uploaded-badge {
+  background: #01875f !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 6px rgba(1, 135, 95, 0.35);
+}
+
+/* Uploads Tab Empty State */
+.gpb-uploads-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  text-align: center;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.gpb-uploads-empty-state .gpb-empty-icon {
+  margin-bottom: 20px;
+  background: rgba(1, 135, 95, 0.08);
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gpb-empty-heading {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary, #202124);
+  margin-bottom: 8px;
+}
+
+.gpb-empty-sub {
+  font-size: 0.95rem;
+  color: var(--text-secondary, #5f6368);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.gpb-primary-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #01875f;
+  color: #ffffff;
+  border: none;
+  border-radius: 24px;
+  padding: 12px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(1, 135, 95, 0.3);
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.gpb-primary-upload-btn:hover {
+  background: #016f4e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(1, 135, 95, 0.4);
+}
+
+/* Responsive adjustments for Uploads UI */
+@media (max-width: 600px) {
+  .gpb-upload-files-btn span {
+    display: none;
+  }
+  .gpb-upload-files-btn {
+    padding: 0 10px;
+    width: 36px;
+    border-radius: 50%;
+  }
+  .gpb-upload-modal {
+    bottom: 74px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+}

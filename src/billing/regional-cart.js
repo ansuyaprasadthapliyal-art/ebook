@@ -788,8 +788,9 @@ export function openCardOverflowMenu(book, triggerBtn) {
   activeOverflowBook = book;
   activeOverflowTrigger = triggerBtn;
 
-  const isPaid = book.tier === 'paid';
-  const isOwned = (typeof window.isBookOwned === 'function') ? window.isBookOwned(book.id) : (isPaid && (window.purchasedBookIds || []).includes(book.id));
+  const isImported = Boolean(book.isImported);
+  const isPaid = book.tier === 'paid' && !isImported;
+  const isOwned = isImported || ((typeof window.isBookOwned === 'function') ? window.isBookOwned(book.id) : (isPaid && (window.purchasedBookIds || []).includes(book.id)));
   const inCart = isBookInCart(book.id);
   const isWish = wishlistBookIds.includes(book.id);
 
@@ -798,6 +799,7 @@ export function openCardOverflowMenu(book, triggerBtn) {
   const wishBtn = popover.querySelector('[data-card-menu-action="wishlist"]');
   if (wishText) wishText.textContent = isWish ? 'Remove from wishlist' : 'Add to wishlist';
   if (wishBtn) {
+    wishBtn.style.display = isImported ? 'none' : 'flex';
     const svgPath = wishBtn.querySelector('path');
     if (svgPath) {
       svgPath.setAttribute('fill', isWish ? '#ef4444' : 'none');
@@ -826,6 +828,12 @@ export function openCardOverflowMenu(book, triggerBtn) {
       if (cartText) cartText.textContent = inCart ? 'In cart ✓' : 'Add to cart';
     }
   }
+
+  // Update imported options (Download original & Delete)
+  const downloadBtn = document.getElementById('gpb-cmi-download-btn');
+  const deleteBtn = document.getElementById('gpb-cmi-delete-btn');
+  if (downloadBtn) downloadBtn.style.display = isImported ? 'flex' : 'none';
+  if (deleteBtn) deleteBtn.style.display = isImported ? 'flex' : 'none';
 
   // Position popover relative to trigger button
   const rect = triggerBtn.getBoundingClientRect();
@@ -859,18 +867,25 @@ export function closeCardMenuPopover() {
 // Google Play Books Custom Book Card Renderer
 export function createEditorialBookCardHTML(book) {
   const progress = (window.readingProgress && window.readingProgress[book.id]) || { chapterIndex: 0, pageNumber: 1, pct: 0 };
-  const isPaid = book.tier === 'paid';
-  const isOwned = typeof window.isBookOwned === 'function' ? window.isBookOwned(book.id) : (isPaid && (window.purchasedBookIds || []).includes(book.id));
-  const localizedPrice = isOwned ? 'OWNED ✓' : formatPrice(book.price || (isPaid ? '$12.99' : 'FREE'));
+  const isImported = Boolean(book.isImported);
+  const isPaid = book.tier === 'paid' && !isImported;
+  const isOwned = isImported || (typeof window.isBookOwned === 'function' ? window.isBookOwned(book.id) : (isPaid && (window.purchasedBookIds || []).includes(book.id)));
+  const localizedPrice = isImported ? 'UPLOADED' : (isOwned ? 'OWNED ✓' : formatPrice(book.price || (isPaid ? '$12.99' : 'FREE')));
   const inCart = isBookInCart(book.id);
   const isWishlisted = wishlistBookIds.includes(book.id);
   const rankPrefix = book.rankBadge ? `${book.rankBadge} • ` : '';
+  const coverStyle = book.coverImage
+    ? `background-image: url('${book.coverImage}'); background-size: cover; background-position: center;`
+    : `background: ${book.coverGradient || '#19322c'};`;
 
   return `
-    <article class="book-card" data-book-id="${book.id}">
-      <div class="book-cover-art" style="background: ${book.coverGradient || '#19322c'};">
+    <article class="book-card ${isImported ? 'is-imported-card' : ''}" data-book-id="${book.id}">
+      <div class="book-cover-art" style="${coverStyle}">
         <div class="cover-top-badges">
-          <span class="price-badge ${isOwned ? 'owned' : (isPaid ? 'paid' : 'free')}">${String(localizedPrice)}</span>
+          ${isImported
+            ? `<span class="price-badge gpb-uploaded-badge">Uploaded</span>`
+            : `<span class="price-badge ${isOwned ? 'owned' : (isPaid ? 'paid' : 'free')}">${String(localizedPrice)}</span>`
+          }
           <span class="format-badge">${String(book.format || 'PDF')}</span>
         </div>
         <button type="button" class="gpb-card-overflow-btn" data-action="card-menu" data-book-id="${book.id}" aria-label="More options for ${String(book.title || '')}" title="More options">
@@ -880,13 +895,12 @@ export function createEditorialBookCardHTML(book) {
             <circle cx="12" cy="19" r="2"></circle>
           </svg>
         </button>
-        <div class="cover-center-title">${String(book.title || '')}</div>
-        <div class="cover-seal-footer">Liréa Edition</div>
+        ${!book.coverImage ? `<div class="cover-center-title">${String(book.title || '')}</div><div class="cover-seal-footer">Liréa Edition</div>` : ''}
       </div>
       <div class="book-info">
         <div class="book-meta-row">
-          <span class="book-category-tag">${String(rankPrefix + (book.category || 'Literature'))}</span>
-          <span class="book-tier-tag ${isOwned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free')}">${isOwned ? 'Owned ✓' : (isPaid ? `Paid • ${String(localizedPrice)}` : 'Free')}</span>
+          <span class="book-category-tag">${String(isImported ? 'Personal Upload' : rankPrefix + (book.category || 'Literature'))}</span>
+          <span class="book-tier-tag ${isOwned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free')}">${isImported ? 'Uploaded' : (isOwned ? 'Owned ✓' : (isPaid ? `Paid • ${String(localizedPrice)}` : 'Free'))}</span>
         </div>
         <div class="book-card-rating-row">
           <span>★ 4.8</span>
@@ -897,11 +911,13 @@ export function createEditorialBookCardHTML(book) {
         <div class="book-card-actions">
           <span class="book-card-price-tag ${!isPaid || isOwned ? 'free' : ''}">${String(localizedPrice)}</span>
           <div class="book-card-action-group">
+            ${!isImported ? `
             <button type="button" class="book-card-wish-btn" data-action="wish" aria-label="Wishlist" title="${isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="${isWishlisted ? '#ef4444' : 'none'}" stroke="${isWishlisted ? '#ef4444' : 'currentColor'}" stroke-width="2">
                 <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
               </svg>
             </button>
+            ` : ''}
             ${isPaid && !isOwned
               ? `
                 <button type="button" class="book-card-sample-btn" data-action="sample" title="Read Free Sample">Sample</button>
@@ -1033,6 +1049,14 @@ export function initRegionalCartModule() {
         }
       } else if (action === 'cart') {
         addToCart(book.id);
+      } else if (action === 'download-file') {
+        if (typeof window.downloadImportedBook === 'function') {
+          window.downloadImportedBook(book.id);
+        }
+      } else if (action === 'delete-book') {
+        if (typeof window.deleteImportedBook === 'function') {
+          window.deleteImportedBook(book.id);
+        }
       } else if (action === 'details') {
         openGpbBookDetails(book);
       } else if (action === 'share') {

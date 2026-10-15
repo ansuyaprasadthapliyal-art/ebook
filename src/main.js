@@ -10,3 +10,12 @@ import './pwa/os-integration.js';
 import './reader/xray.js';
 import './search/library-search.js';
 import './reader/index.js';
+import { initBookImporter } from './importer/book-importer.js';
+
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => initBookImporter());
+  } else {
+    initBookImporter();
+  }
+}
