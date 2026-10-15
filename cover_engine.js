@@ -336,10 +336,13 @@
       : '';
 
     return `
-      <article class="book-card lirea-marketplace-card ${book.isImported ? 'is-imported-vault-card' : ''}" data-book-id="${escapeHTML(book.id)}">
+      <article class="book-card lirea-marketplace-card kindle-book-card ${book.isImported ? 'is-imported-vault-card' : ''}" data-book-id="${escapeHTML(book.id)}">
         <div class="book-cover-art lirea-marketplace-cover-box">
           ${renderCleanAuthenticCoverHTML(book)}
-          ${book.isImported ? '<span class="price-badge gpb-uploaded-badge">Uploaded</span>' : ''}
+          ${book.isImported
+            ? '<span class="price-badge gpb-uploaded-badge kindle-personal-badge">Uploaded</span>'
+            : `<span class="price-badge ${owned ? 'owned kindle-owned-badge' : (isPaid ? 'paid kindle-edition-badge' : 'free kindle-ku-badge')}">${owned ? 'Owned ✓' : (isPaid ? 'Kindle Edition' : 'Kindle Unlimited')}</span>`
+          }
           <button type="button" class="gpb-card-overflow-btn" data-action="card-menu" data-book-id="${escapeHTML(book.id)}" aria-label="More options for ${escapeHTML(rec.title)}" title="More options">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
               <circle cx="12" cy="5" r="2"></circle>
@@ -354,15 +357,15 @@
           <h3 class="book-title" title="${escapeHTML(rec.title)}">${escapeHTML(rec.title)}</h3>
           <p class="book-author">${escapeHTML(rec.author)}</p>
 
-          <div class="book-card-rating-row" style="margin-top:2px;">
-            <span class="star-score" style="color:#e37400; font-size:12px; font-weight:600;">★ 4.8</span>
-            <span style="color:#5f6368; font-size:11px;">(82.4k)</span>
+          <div class="book-card-rating-row kindle-rating-row" style="margin-top:2px;">
+            <span class="kindle-stars" style="color:#ffa41c; font-size:12px; letter-spacing:1px;">★★★★★</span>
+            <span class="kindle-review-count" style="color:#007185; font-size:11px; font-weight:600;">(4,821)</span>
           </div>
 
           <div class="book-meta-row" style="margin-top:4px;">
-            <span class="book-category-tag">${book.isImported ? 'Personal Upload' : `${escapeHTML(book.category)} • ${escapeHTML(rec.edition.replace(' Edition', ''))}`}</span>
+            <span class="book-category-tag">${book.isImported ? 'Personal Document' : `${escapeHTML(book.category)} • ${escapeHTML(rec.edition.replace(' Edition', ''))}`}</span>
             <span class="book-tier-tag ${book.isImported ? 'is-owned' : (owned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free'))}">
-              ${book.isImported ? 'Uploaded' : escapeHTML(localizedPrice)}
+              ${book.isImported ? 'Personal Doc' : (owned ? 'Owned ✓' : (isPaid ? `Kindle • ${escapeHTML(localizedPrice)}` : 'Kindle Unlimited'))}
             </span>
           </div>
 
@@ -376,13 +379,13 @@
               </button>
               ${isPaid && !owned
                 ? `
-                  <button type="button" class="book-card-sample-btn" data-action="sample" title="Read Free Sample">Sample</button>
-                  <button type="button" class="book-card-cart-btn ${inCart ? 'in-cart' : ''}" data-action="cart">${inCart ? 'In Cart ✓' : 'Add to Cart'}</button>
-                  <button type="button" class="book-card-buy-btn" data-action="buy" title="Buy with Razorpay">Buy</button>
+                  <button type="button" class="book-card-sample-btn kindle-sample-btn" data-action="sample" title="Read Free Sample">Read Sample</button>
+                  <button type="button" class="book-card-cart-btn kindle-cart-btn ${inCart ? 'in-cart' : ''}" data-action="cart">${inCart ? 'In Cart ✓' : 'Add to Cart'}</button>
+                  <button type="button" class="book-card-buy-btn kindle-buy-1click-btn" data-action="buy" title="Buy now with 1-Click">Buy now with 1-Click</button>
                 `
                 : `
-                  <button type="button" class="book-card-sample-btn" data-action="sample" title="Read Free Sample">Sample</button>
-                  <button type="button" class="book-card-cart-btn" data-action="read">${owned ? 'Read' : 'Read Free'}</button>
+                  <button type="button" class="book-card-sample-btn kindle-sample-btn" data-action="sample" title="Read Free Sample">Read Sample</button>
+                  <button type="button" class="book-card-cart-btn kindle-read-now-btn" data-action="read">${owned ? 'Read Now' : 'Read Free'}</button>
                 `
               }
             </div>

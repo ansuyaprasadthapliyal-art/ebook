@@ -14869,3 +14869,440 @@ body {
     width: auto;
   }
 }
+
+/* ========================================================
+   AMAZON KINDLE STOREFRONT & NAVIGATION SUITE
+   - Amazon Dark Navy Header (#131921 / #232f3e)
+   - Kindle Amber Accents (#ff9900 / #febd69 / #f08804)
+   - "Deliver to: Kindle Cloud Reader" Pill
+   - Amazon Composite Search Bar (Category + Search + Amber Icon)
+   - Amazon Subnav Bar (Kindle Books, Bestsellers, KU, Personal Docs)
+   - Kindle Edition Cards with 5-Star Amber Reviews & 1-Click Buy
+   ======================================================== */
+
+.topbar.amazon-topbar {
+  background: #131921 !important;
+  border-bottom: 1px solid #232f3e !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+  color: #ffffff !important;
+  min-height: 60px !important;
+  padding: 0 18px !important;
+}
+
+.topbar-brand-name.amazon-brand-name {
+  color: #ffffff !important;
+  font-family: var(--font-kindle-serif, 'Bookerly', Georgia, serif) !important;
+  font-size: 1.3rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.3px !important;
+}
+
+.kindle-accent-logo {
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  color: #ff9900 !important;
+  font-size: 1.15rem !important;
+  margin-left: 3px !important;
+}
+
+.nav-drawer-toggle-btn.amazon-menu-btn {
+  color: #ffffff !important;
+}
+
+.nav-drawer-toggle-btn.amazon-menu-btn:hover {
+  background: #232f3e !important;
+  color: #febd69 !important;
+}
+
+/* Amazon "Deliver to" Pill */
+.amazon-deliver-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  color: #cccccc;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.amazon-deliver-pill:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.amazon-deliver-pill svg {
+  color: #ff9900;
+  flex-shrink: 0;
+}
+
+.amazon-deliver-pill .deliver-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.amazon-deliver-pill .deliver-sub {
+  font-size: 11px;
+  color: #cccccc;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif);
+}
+
+.amazon-deliver-pill .deliver-target {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif);
+}
+
+/* Amazon Composite Search Box */
+.search-box.amazon-search-box {
+  background: #ffffff !important;
+  border-radius: 4px !important;
+  border: 2px solid transparent !important;
+  height: 40px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: stretch !important;
+  max-width: 640px !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  position: relative !important;
+}
+
+.search-box.amazon-search-box:focus-within {
+  border-color: #ff9900 !important;
+  box-shadow: 0 0 0 2px rgba(255, 153, 0, 0.45) !important;
+}
+
+.amazon-search-cat-select {
+  background: #f3f3f3;
+  border-right: 1px solid #d5d9d9;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #0f1111;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif);
+  cursor: pointer;
+  white-space: nowrap;
+  border-top-left-radius: 2px;
+  border-bottom-left-radius: 2px;
+  transition: background 0.15s ease;
+}
+
+.amazon-search-cat-select:hover {
+  background: #dadada;
+}
+
+.search-box.amazon-search-box input#library-search {
+  flex: 1;
+  border: none !important;
+  padding: 0 12px !important;
+  font-size: 14px !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  color: #0f1111 !important;
+  background: transparent !important;
+}
+
+.search-box.amazon-search-box input#library-search::placeholder {
+  color: #767676 !important;
+  font-size: 13px !important;
+}
+
+.amazon-search-btn {
+  background: #febd69 !important;
+  border: none !important;
+  width: 46px !important;
+  min-width: 46px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  color: #111111 !important;
+  border-top-right-radius: 2px !important;
+  border-bottom-right-radius: 2px !important;
+  transition: background 0.15s ease !important;
+}
+
+.amazon-search-btn:hover {
+  background: #f3a847 !important;
+}
+
+/* Amazon Topbar Actions */
+.amazon-send-to-kindle-btn {
+  background: #232f3e !important;
+  color: #ffffff !important;
+  border: 1px solid #3a4b5f !important;
+  border-radius: 4px !important;
+  padding: 6px 12px !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+.amazon-send-to-kindle-btn:hover {
+  background: #37475a !important;
+  border-color: #febd69 !important;
+  color: #febd69 !important;
+}
+
+.amazon-region-btn {
+  background: #131921 !important;
+  border: 1px solid #3a4b5f !important;
+  color: #ffffff !important;
+  border-radius: 3px !important;
+  padding: 5px 10px !important;
+  font-size: 12px !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+}
+
+.amazon-region-btn:hover {
+  border-color: #ffffff !important;
+}
+
+.amazon-cart-btn {
+  color: #ffffff !important;
+}
+
+.amazon-cart-btn:hover {
+  color: #febd69 !important;
+  background: #232f3e !important;
+}
+
+.cart-badge.amazon-cart-badge {
+  background: #f08804 !important;
+  color: #111111 !important;
+  font-weight: 700 !important;
+}
+
+.amazon-account-btn {
+  padding: 4px 8px !important;
+  border: 1px solid transparent !important;
+  border-radius: 3px !important;
+}
+
+.amazon-account-btn:hover {
+  border-color: #ffffff !important;
+  background: transparent !important;
+}
+
+.amazon-user-avatar {
+  background: #f08804 !important;
+  color: #111111 !important;
+}
+
+/* Amazon Subnav Bar */
+.gpb-subnav-bar.amazon-subnav-bar {
+  background: #232f3e !important;
+  border-bottom: 1px solid #131921 !important;
+  height: 38px !important;
+  padding: 0 18px !important;
+}
+
+.gpb-subnav-tab.amazon-subnav-tab {
+  color: #ffffff !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 8px 14px !important;
+  border-bottom: 2px solid transparent !important;
+}
+
+.gpb-subnav-tab.amazon-subnav-tab:hover {
+  color: #febd69 !important;
+}
+
+.gpb-subnav-tab.amazon-subnav-tab.active {
+  color: #febd69 !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid #febd69 !important;
+}
+
+/* Kindle Book Cards */
+.kindle-book-card {
+  border: 1px solid #e7e7e7 !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.kindle-book-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12) !important;
+}
+
+.kindle-book-card .book-title {
+  font-family: var(--font-kindle-serif, 'Bookerly', Georgia, serif) !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: #0f1111 !important;
+  line-height: 1.28 !important;
+}
+
+.kindle-book-card .book-author {
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 0.85rem !important;
+  color: #565959 !important;
+}
+
+.kindle-book-card .price-badge.kindle-edition-badge {
+  background: #232f3e !important;
+  color: #ffffff !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.6px !important;
+  border-radius: 3px !important;
+  padding: 3px 6px !important;
+}
+
+.kindle-book-card .price-badge.kindle-ku-badge {
+  background: #007185 !important;
+  color: #ffffff !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.4px !important;
+  border-radius: 3px !important;
+  padding: 3px 6px !important;
+}
+
+.kindle-book-card .price-badge.kindle-owned-badge {
+  background: #067d62 !important;
+  color: #ffffff !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  border-radius: 3px !important;
+  padding: 3px 6px !important;
+}
+
+.kindle-book-card .price-badge.kindle-personal-badge {
+  background: #f08804 !important;
+  color: #111111 !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  border-radius: 3px !important;
+  padding: 3px 6px !important;
+}
+
+/* Amazon Review Stars */
+.kindle-rating-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin: 3px 0 !important;
+}
+
+.kindle-stars {
+  color: #ffa41c !important;
+  font-size: 0.9rem !important;
+  letter-spacing: 1px !important;
+  line-height: 1 !important;
+}
+
+.kindle-review-count {
+  color: #007185 !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+}
+
+/* Kindle 1-Click Buy, Sample & Read Now CTAs */
+.book-card-buy-btn.kindle-buy-1click-btn {
+  background: linear-gradient(to bottom, #ffd814, #f7ca00) !important;
+  border: 1px solid #fcd200 !important;
+  border-radius: 20px !important;
+  color: #0f1111 !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 6px 13px !important;
+  box-shadow: 0 2px 5px rgba(213,217,217,.5) !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  white-space: nowrap !important;
+}
+
+.book-card-buy-btn.kindle-buy-1click-btn:hover {
+  background: linear-gradient(to bottom, #f7dfa5, #f0c14b) !important;
+  border-color: #a88734 !important;
+}
+
+.book-card-sample-btn.kindle-sample-btn {
+  background: #ffffff !important;
+  border: 1px solid #d5d9d9 !important;
+  border-radius: 20px !important;
+  color: #0f1111 !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 6px 11px !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  white-space: nowrap !important;
+}
+
+.book-card-sample-btn.kindle-sample-btn:hover {
+  background: #f7fafa !important;
+  border-color: #007185 !important;
+  color: #007185 !important;
+}
+
+.book-card-cart-btn.kindle-cart-btn {
+  background: #ffa41c !important;
+  border: 1px solid #ff8f00 !important;
+  border-radius: 20px !important;
+  color: #0f1111 !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 6px 11px !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  white-space: nowrap !important;
+}
+
+.book-card-cart-btn.kindle-cart-btn:hover {
+  background: #fa8900 !important;
+}
+
+.book-card-cart-btn.kindle-read-now-btn {
+  background: linear-gradient(to bottom, #ffd814, #f7ca00) !important;
+  border: 1px solid #fcd200 !important;
+  border-radius: 20px !important;
+  color: #0f1111 !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 6px 14px !important;
+  box-shadow: 0 2px 5px rgba(213,217,217,.5) !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  white-space: nowrap !important;
+}
+
+.book-card-cart-btn.kindle-read-now-btn:hover {
+  background: linear-gradient(to bottom, #f7dfa5, #f0c14b) !important;
+  border-color: #a88734 !important;
+}
+
+@media (max-width: 900px) {
+  .amazon-deliver-pill {
+    display: none !important;
+  }
+}

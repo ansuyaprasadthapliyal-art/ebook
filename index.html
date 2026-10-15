@@ -421,67 +421,87 @@
     <main class="app-main">
 
       <!-- Top Bar: Top-Left Hamburger & Logo (Mobile/Tablet), Full-Width Search, Category Selector, Theme & Effects Selector & Google Profile -->
-      <header class="topbar">
+      <!-- Top Bar: Amazon Kindle Storefront Header -->
+      <header class="topbar amazon-topbar">
         <div class="topbar-brand-group">
-          <button id="nav-drawer-toggle-btn" class="nav-drawer-toggle-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false" title="Menu">
+          <button id="nav-drawer-toggle-btn" class="nav-drawer-toggle-btn amazon-menu-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false" title="Menu">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <line x1="3" y1="12" x2="21" y2="12"></line>
               <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
           </button>
-          <div class="topbar-left-brand">
+          <div class="topbar-left-brand amazon-brand">
             <img src="logo-seal.png?v=3" alt="Liréa Books Wax Seal" class="wax-logo-img">
-            <span class="topbar-brand-name">Liréa Books</span>
+            <span class="topbar-brand-name amazon-brand-name">Liréa <span class="kindle-accent-logo">kindle</span></span>
+          </div>
+
+          <!-- Amazon "Deliver to" Location Pill -->
+          <div class="amazon-deliver-pill" id="amazon-deliver-pill" title="Deliver to: Your Kindle Cloud Reader">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <div class="deliver-text">
+              <span class="deliver-sub">Deliver to</span>
+              <span class="deliver-target">Kindle Cloud Reader</span>
+            </div>
           </div>
         </div>
 
-        <div class="search-box">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
-          </svg>
-          <input type="search" id="library-search" placeholder="Search all 310 books, categories, authors..." autocomplete="off">
-          <!-- Google Play Predictive Search Dropdown -->
+        <div class="search-box amazon-search-box">
+          <div class="amazon-search-cat-select" id="amazon-search-cat-pill">
+            <span>Kindle Store</span>
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="12,16 6,8 18,8"/>
+            </svg>
+          </div>
+          <input type="search" id="library-search" placeholder="Search Amazon Kindle Store, authors, titles..." autocomplete="off">
+          <button type="button" id="amazon-search-submit-btn" class="amazon-search-btn" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </button>
+          <!-- Predictive Search Dropdown -->
           <div id="gpb-search-autocomplete" class="gpb-search-autocomplete" style="display:none;" aria-hidden="true">
             <div id="gpb-search-suggest-list" class="gpb-search-suggest-list"></div>
           </div>
         </div>
 
         <div class="topbar-actions">
-          <!-- Google Play Books "+ Upload files" Pill Button -->
-          <button id="gpb-upload-files-btn" class="gpb-upload-files-btn" type="button" title="Upload PDF or EPUB files">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Send to Kindle Pill Button -->
+          <button id="gpb-upload-files-btn" class="gpb-upload-files-btn amazon-send-to-kindle-btn" type="button" title="Send to Kindle (PDF or EPUB)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="17 8 12 3 7 8"></polyline>
               <line x1="12" y1="3" x2="12" y2="15"></line>
             </svg>
-            <span>Upload files</span>
+            <span>Send to Kindle</span>
           </button>
           <input type="file" id="gpb-hidden-file-input" accept=".pdf,.epub,application/pdf,application/epub+zip" style="display:none;" />
-          <!-- Google Account Switcher Pill & Material 3 Popover -->
           <!-- Regional Currency Selector Pill -->
-          <button id="topbar-region-btn" class="topbar-region-btn" type="button" title="Select Country &amp; Billing Currency">
+          <button id="topbar-region-btn" class="topbar-region-btn amazon-region-btn" type="button" title="Select Country &amp; Billing Currency">
             <span id="topbar-region-flag" class="topbar-region-flag">&#x1F1EE;&#x1F1F3;</span>
             <span id="topbar-region-code" class="topbar-region-code">INR (&#x20B9;)</span>
           </button>
 
           <!-- Shopping Cart Pill Button -->
-          <button id="topbar-cart-btn" class="topbar-cart-btn" type="button" aria-label="Shopping Cart" title="View Cart">
+          <button id="topbar-cart-btn" class="topbar-cart-btn amazon-cart-btn" type="button" aria-label="Shopping Cart" title="View Cart">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <path d="M16 10a4 4 0 0 1-8 0"></path>
             </svg>
-            <span id="cart-badge-count" class="cart-badge" style="display:none;">0</span>
+            <span id="cart-badge-count" class="cart-badge amazon-cart-badge" style="display:none;">0</span>
           </button>
 
           <div class="google-account-wrap">
-            <button id="google-topbar-btn" class="google-topbar-btn" type="button" title="Google Account">
-              <span id="google-user-avatar" class="google-user-avatar" style="background:#5c6bc0; color:#ffffff; font-weight:600;">G</span>
+            <button id="google-topbar-btn" class="google-topbar-btn amazon-account-btn" type="button" title="Your Account &amp; Lists">
+              <span id="google-user-avatar" class="google-user-avatar amazon-user-avatar" style="background:#f08804; color:#111111; font-weight:700;">K</span>
               <span class="theme-btn-text">
-                <span id="google-user-kicker" class="theme-btn-kicker">Google</span>
-                <span id="google-user-name" class="theme-btn-current">Sign in</span>
+                <span id="google-user-kicker" class="theme-btn-kicker" style="color: #cccccc;">Hello, sign in</span>
+                <span id="google-user-name" class="theme-btn-current" style="color: #ffffff; font-weight: 700;">Account &amp; Lists</span>
               </span>
             </button>
 
@@ -550,14 +570,14 @@
           </div>
         </div>
       </header>
-      <!-- Google Play Books Sub-Navigation Tabs Bar -->
-      <nav class="gpb-subnav-bar" id="gpb-subnav-bar" aria-label="Google Play Books Navigation">
-        <button type="button" class="gpb-subnav-tab active" data-nav-mode="home">Ebooks</button>
-        <button type="button" class="gpb-subnav-tab" data-nav-mode="paid">Top-selling</button>
-        <button type="button" class="gpb-subnav-tab" data-nav-mode="free">Top free</button>
-        <button type="button" class="gpb-subnav-tab" data-nav-mode="recent">My books</button>
-        <button type="button" class="gpb-subnav-tab" data-nav-mode="uploads" id="gpb-uploads-tab-btn">Uploads</button>
-        <button type="button" class="gpb-subnav-tab" id="gpb-genres-tab-btn">Genres ▾</button>
+      <!-- Amazon Kindle Sub-Navigation Tabs Bar -->
+      <nav class="gpb-subnav-bar amazon-subnav-bar" id="gpb-subnav-bar" aria-label="Kindle Store Navigation">
+        <button type="button" class="gpb-subnav-tab amazon-subnav-tab active" data-nav-mode="home">Kindle Books</button>
+        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="paid">Kindle Bestsellers</button>
+        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="free">Prime &amp; Free</button>
+        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="recent">Your Kindle Library</button>
+        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="uploads" id="gpb-uploads-tab-btn">Personal Documents</button>
+        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" id="gpb-genres-tab-btn">Kindle Genres ▾</button>
       </nav>
 
       <!-- Google Play Genre Filter Chips Bar -->

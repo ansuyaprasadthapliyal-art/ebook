@@ -879,12 +879,12 @@ export function createEditorialBookCardHTML(book) {
     : `background: ${book.coverGradient || '#19322c'};`;
 
   return `
-    <article class="book-card ${isImported ? 'is-imported-card' : ''}" data-book-id="${book.id}">
+    <article class="book-card ${isImported ? 'is-imported-card' : ''} kindle-book-card" data-book-id="${book.id}">
       <div class="book-cover-art" style="${coverStyle}">
         <div class="cover-top-badges">
           ${isImported
-            ? `<span class="price-badge gpb-uploaded-badge">Uploaded</span>`
-            : `<span class="price-badge ${isOwned ? 'owned' : (isPaid ? 'paid' : 'free')}">${String(localizedPrice)}</span>`
+            ? `<span class="price-badge gpb-uploaded-badge kindle-personal-badge" title="Send to Kindle document">Uploaded</span>`
+            : `<span class="price-badge ${isOwned ? 'owned kindle-owned-badge' : (isPaid ? 'paid kindle-edition-badge' : 'free kindle-ku-badge')}">${isOwned ? 'Owned ✓' : (isPaid ? 'Kindle Edition' : 'Kindle Unlimited')}</span>`
           }
           <span class="format-badge">${String(book.format || 'PDF')}</span>
         </div>
@@ -899,12 +899,12 @@ export function createEditorialBookCardHTML(book) {
       </div>
       <div class="book-info">
         <div class="book-meta-row">
-          <span class="book-category-tag">${String(isImported ? 'Personal Upload' : rankPrefix + (book.category || 'Literature'))}</span>
-          <span class="book-tier-tag ${isOwned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free')}">${isImported ? 'Uploaded' : (isOwned ? 'Owned ✓' : (isPaid ? `Paid • ${String(localizedPrice)}` : 'Free'))}</span>
+          <span class="book-category-tag">${String(isImported ? 'Personal Document' : rankPrefix + (book.category || 'Literature'))}</span>
+          <span class="book-tier-tag ${isOwned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free')}">${isImported ? 'Personal Doc' : (isOwned ? 'Owned ✓' : (isPaid ? `Kindle • ${String(localizedPrice)}` : 'Kindle Unlimited'))}</span>
         </div>
-        <div class="book-card-rating-row">
-          <span>★ 4.8</span>
-          <span style="color:#72847f; font-size:0.74rem; font-weight:500;">(82.1k)</span>
+        <div class="book-card-rating-row kindle-rating-row">
+          <span class="kindle-stars" style="color: #ffa41c; font-size: 0.85rem; letter-spacing: 1px;">★★★★★</span>
+          <span class="kindle-review-count" style="color:#565959; font-size:0.75rem; font-weight:500;">(4,821)</span>
         </div>
         <h3 class="book-title">${String(book.title || '')}</h3>
         <p class="book-author">${String(book.author || '')}</p>
@@ -920,11 +920,11 @@ export function createEditorialBookCardHTML(book) {
             ` : ''}
             ${isPaid && !isOwned
               ? `
-                <button type="button" class="book-card-sample-btn" data-action="sample" title="Read Free Sample">Sample</button>
-                <button type="button" class="book-card-cart-btn ${inCart ? 'in-cart' : ''}" data-action="cart">${inCart ? 'In Cart ✓' : 'Add to Cart'}</button>
-                <button type="button" class="book-card-buy-btn" data-action="buy" title="Buy with Razorpay">Buy</button>
+                <button type="button" class="book-card-sample-btn kindle-sample-btn" data-action="sample" title="Read Free Sample">Read Sample</button>
+                <button type="button" class="book-card-cart-btn kindle-cart-btn ${inCart ? 'in-cart' : ''}" data-action="cart">${inCart ? 'In Cart ✓' : 'Add to Cart'}</button>
+                <button type="button" class="book-card-buy-btn kindle-buy-1click-btn" data-action="buy" title="Buy now with 1-Click">Buy now with 1-Click</button>
               `
-              : `<button type="button" class="book-card-cart-btn" data-action="read">Read Now</button>`
+              : `<button type="button" class="book-card-cart-btn kindle-read-now-btn" data-action="read">Read Now</button>`
             }
           </div>
         </div>

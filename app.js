@@ -2339,10 +2339,10 @@ function createBookCardHTML(book) {
     : `background: ${book.coverGradient || '#19322c'};`;
 
   return `
-    <article class="book-card ${isImported ? 'is-imported-card' : ''}" data-book-id="${book.id}">
+    <article class="book-card ${isImported ? 'is-imported-card' : ''} kindle-book-card" data-book-id="${book.id}">
       <div class="book-cover-art" style="${coverBg}">
         <div class="cover-top-badges">
-          ${isImported ? '<span class="price-badge gpb-uploaded-badge">Uploaded</span>' : `<span class="price-badge ${owned ? 'owned' : (isPaid ? 'paid' : 'free')}">${escapeHTML(priceLabel)}</span>`}
+          ${isImported ? '<span class="price-badge gpb-uploaded-badge kindle-personal-badge">Uploaded</span>' : `<span class="price-badge ${owned ? 'owned kindle-owned-badge' : (isPaid ? 'paid kindle-edition-badge' : 'free kindle-ku-badge')}">${owned ? 'Owned ✓' : (isPaid ? 'Kindle Edition' : 'Kindle Unlimited')}</span>`}
           <span class="format-badge">${escapeHTML(book.format || 'PDF')}</span>
         </div>
         <button type="button" class="gpb-card-overflow-btn" data-action="card-menu" data-book-id="" aria-label="More options for " title="More options">
@@ -2357,8 +2357,12 @@ function createBookCardHTML(book) {
       </div>
       <div class="book-info">
         <div class="book-meta-row">
-          <span class="book-category-tag">${escapeHTML(rankPrefix + book.category)}</span>
-          <span class="book-tier-tag ${owned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free')}">${owned ? 'Owned ✓' : (isPaid ? `Paid • ${escapeHTML(priceLabel)}` : 'Free')}</span>
+          <span class="book-category-tag">${escapeHTML(isImported ? 'Personal Document' : rankPrefix + book.category)}</span>
+          <span class="book-tier-tag ${owned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free')}">${isImported ? 'Personal Doc' : (owned ? 'Owned ✓' : (isPaid ? `Kindle • ${escapeHTML(priceLabel)}` : 'Kindle Unlimited'))}</span>
+        </div>
+        <div class="book-card-rating-row kindle-rating-row">
+          <span class="kindle-stars" style="color: #ffa41c; font-size: 0.85rem; letter-spacing: 1px;">★★★★★</span>
+          <span class="kindle-review-count" style="color:#565959; font-size:0.75rem; font-weight:500;">(4,821)</span>
         </div>
         <h3 class="book-title">${escapeHTML(book.title)}</h3>
         <p class="book-author">${escapeHTML(book.author)}</p>
@@ -8653,6 +8657,20 @@ function bindUIEvents() {
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
       searchQuery = e.target.value || '';
+      if (searchQuery.trim().length > 0 && activeNavMode === 'home') {
+        activeNavMode = 'free';
+        document.querySelectorAll('.nav-item[data-nav-mode]').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-nav-mode') === activeNavMode);
+        });
+      }
+      renderBookshelf();
+    });
+  }
+
+  const amazonSearchBtn = document.getElementById('amazon-search-submit-btn');
+  if (amazonSearchBtn && searchInput) {
+    amazonSearchBtn.addEventListener('click', () => {
+      searchQuery = searchInput.value || '';
       if (searchQuery.trim().length > 0 && activeNavMode === 'home') {
         activeNavMode = 'free';
         document.querySelectorAll('.nav-item[data-nav-mode]').forEach(b => {
