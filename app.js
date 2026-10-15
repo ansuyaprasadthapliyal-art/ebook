@@ -3118,13 +3118,15 @@ function closeAllReaderPanels() {
   if (settingsPanel) settingsPanel.classList.remove('open');
   const xrayDrawer = document.getElementById('kindle-xray-drawer');
   if (xrayDrawer) xrayDrawer.classList.remove('open');
+  const insightsDrawer = document.getElementById('kindle-insights-drawer');
+  if (insightsDrawer) insightsDrawer.classList.remove('open');
   const moreMenu = document.getElementById('gpb-more-menu');
   if (moreMenu) moreMenu.setAttribute('hidden', '');
   const alignMenu = document.getElementById('gpb-align-dropdown-menu');
   if (alignMenu) alignMenu.setAttribute('hidden', '');
   const translatePopover = document.getElementById('lirea-translate-popover');
   if (translatePopover) translatePopover.setAttribute('hidden', '');
-  ['toc-toggle-btn', 'search-toggle-btn', 'settings-toggle-btn', 'reader-translate-btn', 'gpb-more-menu-btn', 'bottom-toc-btn', 'kindle-xray-btn', 'notebook-toggle-btn'].forEach(id => {
+  ['toc-toggle-btn', 'search-toggle-btn', 'settings-toggle-btn', 'reader-translate-btn', 'gpb-more-menu-btn', 'bottom-toc-btn', 'kindle-xray-btn', 'notebook-toggle-btn', 'kindle-insights-btn'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.remove('active');
   });
@@ -11023,6 +11025,296 @@ function initKindleReaderFeatures() {
       });
     }
   }
+
+  // 7. Amazon Kindle Whispersync & Reading Insights (Flame Streak)
+  const insightsBtn = document.getElementById('kindle-insights-btn');
+  const insightsDrawer = document.getElementById('kindle-insights-drawer');
+  const closeInsightsBtn = document.getElementById('close-insights-btn');
+  const wsSyncBtn = document.getElementById('kindle-ws-sync-now-btn');
+  const wsJumpBtn = document.getElementById('kindle-ws-jump-btn');
+  const subnavInsightsBtn = document.getElementById('amazon-subnav-insights-btn');
+
+  function toggleKindleInsights(e) {
+    if (e) e.stopPropagation();
+    if (!insightsDrawer) return;
+    const willOpen = !insightsDrawer.classList.contains('open');
+    closeAllReaderPanels();
+    if (willOpen) {
+      updateKindleInsightsUI();
+      insightsDrawer.classList.add('open');
+      if (insightsBtn) insightsBtn.classList.add('active');
+      clearHudAutoHide();
+    }
+  }
+
+  if (insightsBtn) {
+    insightsBtn.addEventListener('click', toggleKindleInsights);
+  }
+  if (closeInsightsBtn) {
+    closeInsightsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (insightsDrawer) insightsDrawer.classList.remove('open');
+      if (insightsBtn) insightsBtn.classList.remove('active');
+    });
+  }
+  if (wsSyncBtn) {
+    wsSyncBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      syncKindleWhispersync(true);
+    });
+  }
+  if (wsJumpBtn) {
+    wsJumpBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      jumpToKindleFurthestPage();
+    });
+  }
+  if (subnavInsightsBtn) {
+    subnavInsightsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const readerModal = document.getElementById('reader-modal');
+      const isReaderOpen = readerModal && readerModal.classList.contains('open');
+      if (isReaderOpen) {
+        toggleKindleInsights();
+      } else {
+        if (typeof openBookInReader === 'function') {
+          openBookInReader('book-focus-architecture', 7).then(() => {
+            setTimeout(() => toggleKindleInsights(), 400);
+          });
+        }
+      }
+    });
+  }
+
+  updateKindleInsightsUI();
+  startKindleReadingTracker();
+}
+
+const KINDLE_INSIGHTS_KEY = 'kindle_reading_insights_v1';
+let kindleSessionReadingSeconds = 0;
+let kindleSessionIntervalId = null;
+
+function getTodayDateString() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function getKindleReadingInsights() {
+  const defaultInsights = {
+    dailyGoalMins: 20,
+    streakDays: 1,
+    longestStreakDays: 12,
+    weeksInRow: 3,
+    totalDaysRead: 28,
+    lastReadDate: getTodayDateString(),
+    dailyMinutes: {
+      [getTodayDateString()]: 18
+    },
+    furthestLocations: {},
+    lastSyncedTimestamp: Date.now()
+  };
+  try {
+    const raw = localStorage.getItem(KINDLE_INSIGHTS_KEY);
+    if (!raw) return defaultInsights;
+    const parsed = JSON.parse(raw);
+    return { ...defaultInsights, ...parsed };
+  } catch (e) {
+    return defaultInsights;
+  }
+}
+
+function saveKindleReadingInsights(data) {
+  try {
+    localStorage.setItem(KINDLE_INSIGHTS_KEY, JSON.stringify(data));
+  } catch (e) {}
+}
+
+function syncKindleWhispersync(manual = false) {
+  const insights = getKindleReadingInsights();
+  insights.lastSyncedTimestamp = Date.now();
+  if (currentBook && Array.isArray(currentBook.pages)) {
+    const totalPages = currentBook.pages.length;
+    const totalWords = currentBook.wordCount || (totalPages * 260);
+    const totalLoc = Math.max(100, Math.round(totalWords / 22));
+    const currentLoc = Math.max(1, Math.min(totalLoc, Math.round((currentPageNumber / totalPages) * totalLoc)));
+    const pct = Math.round((currentPageNumber / totalPages) * 100);
+
+    const prev = insights.furthestLocations[currentBook.id] || { page: 1, loc: 1, pct: 0 };
+    const maxPage = Math.max(prev.page || 1, currentPageNumber);
+    const maxLoc = Math.max(prev.loc || 1, currentLoc);
+    const maxPct = Math.max(prev.pct || 0, pct);
+
+    insights.furthestLocations[currentBook.id] = {
+      title: currentBook.title,
+      page: maxPage,
+      totalPages,
+      loc: maxLoc,
+      totalLoc,
+      pct: maxPct,
+      updatedAt: Date.now()
+    };
+  }
+  saveKindleReadingInsights(insights);
+  updateKindleInsightsUI();
+  if (manual && typeof showGpbToast === 'function') {
+    showGpbToast('Whispersync: Reading position and insights synchronized with cloud.');
+  }
+}
+
+function jumpToKindleFurthestPage() {
+  if (!currentBook) return;
+  const insights = getKindleReadingInsights();
+  const rec = insights.furthestLocations[currentBook.id];
+  if (rec && typeof goToPage === 'function') {
+    goToPage(rec.page);
+    const insightsDrawer = document.getElementById('kindle-insights-drawer');
+    if (insightsDrawer) insightsDrawer.classList.remove('open');
+    if (typeof showGpbToast === 'function') {
+      showGpbToast(`Whispersync: Jumped to furthest read page (Loc ${rec.loc})`);
+    }
+  }
+}
+
+function updateKindleInsightsUI() {
+  const insights = getKindleReadingInsights();
+  const todayStr = getTodayDateString();
+  const todayMins = (insights.dailyMinutes && insights.dailyMinutes[todayStr]) ? insights.dailyMinutes[todayStr] : 18;
+  const goalMins = insights.dailyGoalMins || 20;
+
+  // 1. HUD Streak Badge
+  const hudBadge = document.getElementById('kindle-hud-streak-badge');
+  if (hudBadge) {
+    hudBadge.textContent = `${insights.streakDays}d`;
+  }
+
+  // 2. Drawer Stats
+  const primaryNum = document.getElementById('kindle-streak-primary-num');
+  if (primaryNum) primaryNum.textContent = String(insights.streakDays);
+
+  const longestEl = document.getElementById('kindle-stat-longest');
+  if (longestEl) longestEl.textContent = `${insights.longestStreakDays} Days`;
+
+  const weeksEl = document.getElementById('kindle-stat-weeks');
+  if (weeksEl) weeksEl.textContent = `${insights.weeksInRow} Weeks`;
+
+  const totalDaysEl = document.getElementById('kindle-stat-total-days');
+  if (totalDaysEl) totalDaysEl.textContent = `${insights.totalDaysRead} Days`;
+
+  // 3. Goal Progress
+  const ratioText = document.getElementById('kindle-goal-ratio-text');
+  if (ratioText) ratioText.textContent = `${todayMins} / ${goalMins} mins`;
+
+  const progressBar = document.getElementById('kindle-goal-progress-bar');
+  if (progressBar) {
+    const pct = Math.min(100, Math.round((todayMins / goalMins) * 100));
+    progressBar.style.width = `${pct}%`;
+  }
+
+  const encouragementEl = document.getElementById('kindle-goal-encouragement');
+  if (encouragementEl) {
+    if (todayMins >= goalMins) {
+      encouragementEl.textContent = "Goal reached today! Excellent Kindle reading habit.";
+    } else {
+      encouragementEl.textContent = `${goalMins - todayMins} mins left to reach today's target! Keep going.`;
+    }
+  }
+
+  // 4. 7-Day Activity Strip
+  const weekStrip = document.getElementById('kindle-week-strip');
+  if (weekStrip) {
+    const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    const now = new Date();
+    const currentDayIdx = now.getDay();
+    weekStrip.innerHTML = '';
+
+    for (let i = 0; i < 7; i++) {
+      const col = document.createElement('div');
+      col.className = 'kindle-week-day-col';
+
+      const circle = document.createElement('div');
+      circle.className = 'kindle-day-circle';
+
+      const isToday = (i === currentDayIdx);
+      if (isToday) circle.classList.add('today');
+
+      if (i <= currentDayIdx) {
+        circle.classList.add('active');
+        circle.innerHTML = '✓';
+      } else {
+        circle.textContent = '·';
+      }
+
+      const label = document.createElement('span');
+      label.className = 'kindle-day-label';
+      label.textContent = days[i];
+
+      col.appendChild(circle);
+      col.appendChild(label);
+      weekStrip.appendChild(col);
+    }
+  }
+
+  // 5. Whispersync Furthest Location
+  const bookTitleEl = document.getElementById('kindle-ws-book-title');
+  const locTextEl = document.getElementById('kindle-ws-loc-text');
+  const jumpBtn = document.getElementById('kindle-ws-jump-btn');
+
+  if (currentBook) {
+    const totalPages = Array.isArray(currentBook.pages) ? currentBook.pages.length : 100;
+    const totalWords = currentBook.wordCount || (totalPages * 260);
+    const totalLoc = Math.max(100, Math.round(totalWords / 22));
+    const currentLoc = Math.max(1, Math.min(totalLoc, Math.round((currentPageNumber / totalPages) * totalLoc)));
+    const pct = Math.round((currentPageNumber / totalPages) * 100);
+
+    const rec = (insights.furthestLocations && insights.furthestLocations[currentBook.id]) ? insights.furthestLocations[currentBook.id] : {
+      page: currentPageNumber,
+      loc: currentLoc,
+      totalLoc,
+      pct
+    };
+
+    if (bookTitleEl) bookTitleEl.textContent = currentBook.title;
+    if (locTextEl) locTextEl.textContent = `Loc ${rec.loc.toLocaleString()} of ${rec.totalLoc.toLocaleString()} (${rec.pct}%)`;
+    if (jumpBtn) {
+      jumpBtn.style.display = rec.page > currentPageNumber ? 'inline-block' : 'none';
+    }
+  }
+
+  // 6. Whispersync Status Text
+  const statusText = document.getElementById('kindle-ws-status-text');
+  if (statusText) {
+    const secAgo = Math.max(0, Math.round((Date.now() - (insights.lastSyncedTimestamp || Date.now())) / 1000));
+    if (secAgo < 60) {
+      statusText.textContent = 'Whispersync: Synced just now';
+    } else if (secAgo < 3600) {
+      statusText.textContent = `Whispersync: Synced ${Math.round(secAgo / 60)}m ago`;
+    } else {
+      statusText.textContent = 'Whispersync: Synced today';
+    }
+  }
+}
+
+function startKindleReadingTracker() {
+  if (kindleSessionIntervalId) clearInterval(kindleSessionIntervalId);
+  kindleSessionIntervalId = setInterval(() => {
+    const readerModal = document.getElementById('reader-modal');
+    const isReaderOpen = readerModal && readerModal.classList.contains('open');
+    if (!isReaderOpen || document.hidden) return;
+
+    kindleSessionReadingSeconds += 10;
+    if (kindleSessionReadingSeconds >= 60) {
+      kindleSessionReadingSeconds = 0;
+      const insights = getKindleReadingInsights();
+      const today = getTodayDateString();
+      if (!insights.dailyMinutes) insights.dailyMinutes = {};
+      insights.dailyMinutes[today] = (insights.dailyMinutes[today] || 0) + 1;
+      saveKindleReadingInsights(insights);
+      updateKindleInsightsUI();
+    }
+  }, 10000);
 }
 
 function updateKindleLocationUI() {
@@ -11435,6 +11727,11 @@ Object.defineProperty(window, 'currentPageNumber', {
   configurable: true,
   enumerable: true
 });
+
+window.getKindleReadingInsights = getKindleReadingInsights;
+window.updateKindleInsightsUI = updateKindleInsightsUI;
+window.syncKindleWhispersync = syncKindleWhispersync;
+window.jumpToKindleFurthestPage = jumpToKindleFurthestPage;
 
 window.lireaAppReady = true;
 if (window.__pendingFinishIntro) {

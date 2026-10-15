@@ -578,6 +578,7 @@
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="recent">Your Kindle Library</button>
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="uploads" id="gpb-uploads-tab-btn">Personal Documents</button>
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab" id="gpb-genres-tab-btn">Kindle Genres ▾</button>
+        <button type="button" class="gpb-subnav-tab amazon-subnav-tab kindle-insights-subnav-tab" id="amazon-subnav-insights-btn" title="View Kindle Reading Insights &amp; Streaks"><span style="color:#ff9900; margin-right:4px;">🔥</span>Reading Insights</button>
       </nav>
 
       <!-- Google Play Genre Filter Chips Bar -->
@@ -1175,6 +1176,14 @@
           </svg>
         </button>
 
+        <!-- 6. Amazon Kindle Whispersync & Reading Insights (Flame Streak) -->
+        <button id="kindle-insights-btn" class="lirea-ctrl-btn gpb-icon-btn kindle-icon-btn kindle-insights-btn" title="Reading Insights &amp; Whispersync" aria-label="Reading Insights" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 3.5z"></path>
+          </svg>
+          <span id="kindle-hud-streak-badge" class="kindle-hud-streak-badge">1d</span>
+        </button>
+
         <!-- 6. Search Inside Book (Magnifying Glass) -->
         <button id="search-toggle-btn" class="lirea-ctrl-btn gpb-icon-btn kindle-icon-btn" title="Search in book (F)" aria-label="Search in book" type="button">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1386,6 +1395,97 @@
       </div>
       <div id="kindle-xray-content" class="kindle-xray-body">
         <!-- Rendered dynamically by LireaXRayEngine -->
+      </div>
+    </aside>
+
+    <!-- ========================================================
+         AMAZON KINDLE WHISPERSYNC & READING INSIGHTS DRAWER
+         - Daily Reading Goal & Time Tracker
+         - Current & Longest Reading Streaks (Flame 🔥)
+         - 7-Day Activity Matrix
+         - Whispersync Multi-Device Cloud Sync
+         ======================================================== -->
+    <aside id="kindle-insights-drawer" class="kindle-insights-drawer" aria-label="Kindle Reading Insights &amp; Whispersync">
+      <div class="kindle-insights-header">
+        <div class="kindle-insights-title-row">
+          <span class="kindle-insights-badge">INSIGHTS</span>
+          <h3 style="font-size:1.02rem; font-weight:600; margin:0; color:#f0f0f0;">Reading Insights</h3>
+        </div>
+        <button id="close-insights-btn" class="kindle-insights-close-btn" type="button" aria-label="Close Insights">✕</button>
+      </div>
+
+      <!-- Whispersync Status Strip -->
+      <div class="kindle-whispersync-strip">
+        <div class="kindle-ws-indicator">
+          <span class="kindle-ws-dot"></span>
+          <span id="kindle-ws-status-text">Whispersync: Synced just now</span>
+        </div>
+        <button id="kindle-ws-sync-now-btn" class="kindle-ws-sync-btn" type="button" title="Sync reading position with cloud">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+          <span>Sync Now</span>
+        </button>
+      </div>
+
+      <div class="kindle-insights-body">
+        <!-- 1. Streak Hero Card -->
+        <div class="kindle-streak-hero-card">
+          <div class="kindle-streak-flame-col">
+            <span class="kindle-streak-flame-icon">🔥</span>
+            <div class="kindle-streak-primary-val" id="kindle-streak-primary-num">1</div>
+            <div class="kindle-streak-primary-unit">Days in a Row</div>
+          </div>
+          <div class="kindle-streak-stats-col">
+            <div class="kindle-streak-stat-item">
+              <span class="kindle-streak-stat-label">Longest Streak</span>
+              <span class="kindle-streak-stat-val" id="kindle-stat-longest">12 Days</span>
+            </div>
+            <div class="kindle-streak-stat-item">
+              <span class="kindle-streak-stat-label">Weeks in a Row</span>
+              <span class="kindle-streak-stat-val" id="kindle-stat-weeks">3 Weeks</span>
+            </div>
+            <div class="kindle-streak-stat-item">
+              <span class="kindle-streak-stat-label">Total Days Read</span>
+              <span class="kindle-streak-stat-val" id="kindle-stat-total-days">28 Days</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Daily Reading Goal Card -->
+        <div class="kindle-insight-card kindle-goal-card">
+          <div class="kindle-goal-header">
+            <span class="kindle-card-heading">Daily Reading Target</span>
+            <span class="kindle-goal-ratio" id="kindle-goal-ratio-text">18 / 20 mins</span>
+          </div>
+          <div class="kindle-goal-progress-track">
+            <div class="kindle-goal-progress-fill" id="kindle-goal-progress-bar" style="width: 90%;"></div>
+          </div>
+          <div class="kindle-goal-footer">
+            <span id="kindle-goal-encouragement" class="kindle-goal-note">2 mins left to reach today's target! Keep going.</span>
+          </div>
+        </div>
+
+        <!-- 3. 7-Day Activity Strip -->
+        <div class="kindle-insight-card kindle-calendar-card">
+          <span class="kindle-card-heading">This Week's Activity</span>
+          <div class="kindle-week-strip" id="kindle-week-strip">
+            <!-- Dynamically populated 7 days (Sun - Sat) -->
+          </div>
+        </div>
+
+        <!-- 4. Whispersync Furthest Location Card -->
+        <div class="kindle-insight-card kindle-furthest-loc-card">
+          <div class="kindle-card-heading-row">
+            <span class="kindle-card-heading">Furthest Page Read</span>
+            <span class="kindle-loc-tag" id="kindle-ws-furthest-badge">Synchronized</span>
+          </div>
+          <div class="kindle-furthest-book-row">
+            <span id="kindle-ws-book-title" class="kindle-ws-book-title">The Attention Advantage</span>
+          </div>
+          <div class="kindle-furthest-loc-info">
+            <span id="kindle-ws-loc-text">Loc 842 of 2,400 (35%)</span>
+            <button id="kindle-ws-jump-btn" class="kindle-ws-jump-btn" type="button">Go to furthest page</button>
+          </div>
+        </div>
       </div>
     </aside>
 

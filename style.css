@@ -15570,3 +15570,361 @@ body {
 .kindle-action-btn:hover svg {
   stroke: #ff9900 !important;
 }
+
+/* ==========================================================================
+   AMAZON KINDLE WHISPERSYNC & READING INSIGHTS DRAWER & HUD STYLES
+   ========================================================================== */
+.kindle-insights-btn {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.kindle-hud-streak-badge {
+  position: absolute !important;
+  bottom: 3px !important;
+  right: 3px !important;
+  background: #ff9900 !important;
+  color: #111111 !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  padding: 1px 4px !important;
+  border-radius: 9px !important;
+  line-height: 1 !important;
+  pointer-events: none !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+}
+
+.kindle-insights-subnav-tab {
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+/* Kindle Insights Drawer */
+.kindle-insights-drawer {
+  position: fixed !important;
+  top: 52px !important;
+  right: 0 !important;
+  bottom: 48px !important;
+  width: 380px !important;
+  max-width: 92vw !important;
+  background: #18191c !important;
+  color: #e8e8e8 !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.6) !important;
+  z-index: 280 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transform: translateX(100%) !important;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+}
+
+.kindle-insights-drawer.open {
+  transform: translateX(0) !important;
+}
+
+.kindle-insights-header {
+  padding: 16px 20px 12px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.kindle-insights-title-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.kindle-insights-badge {
+  background: #ff9900 !important;
+  color: #111111 !important;
+  font-weight: 700 !important;
+  font-size: 0.74rem !important;
+  padding: 2px 7px !important;
+  border-radius: 4px !important;
+  letter-spacing: 0.03em !important;
+}
+
+.kindle-insights-close-btn {
+  background: transparent !important;
+  border: none !important;
+  color: #9aa0a6 !important;
+  font-size: 18px !important;
+  cursor: pointer !important;
+  padding: 4px 6px !important;
+  line-height: 1 !important;
+  transition: color 0.15s ease !important;
+}
+
+.kindle-insights-close-btn:hover {
+  color: #ffffff !important;
+}
+
+/* Whispersync Status Strip */
+.kindle-whispersync-strip {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 8px 16px !important;
+  background: rgba(255, 153, 0, 0.08) !important;
+  border-bottom: 1px solid rgba(255, 153, 0, 0.15) !important;
+  font-size: 11px !important;
+}
+
+.kindle-ws-indicator {
+  display: inline-flex !important;
+  align-items: center !important;
+  color: #d1d5db !important;
+}
+
+.kindle-ws-dot {
+  display: inline-block !important;
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: #4caf50 !important;
+  margin-right: 7px !important;
+  box-shadow: 0 0 6px rgba(76, 175, 80, 0.6) !important;
+}
+
+.kindle-ws-sync-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 3px 8px !important;
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.14s ease !important;
+}
+
+.kindle-ws-sync-btn:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: #ff9900 !important;
+  color: #ff9900 !important;
+}
+
+/* Insights Body */
+.kindle-insights-body {
+  padding: 16px !important;
+  flex: 1 !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+/* 1. Streak Hero Card */
+.kindle-streak-hero-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  padding: 16px !important;
+  background: #222327 !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.kindle-streak-flame-col {
+  text-align: center !important;
+  min-width: 86px !important;
+}
+
+.kindle-streak-flame-icon {
+  font-size: 32px !important;
+  display: block !important;
+  filter: drop-shadow(0 0 8px rgba(255, 153, 0, 0.4)) !important;
+}
+
+.kindle-streak-primary-val {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  color: #ff9900 !important;
+  line-height: 1 !important;
+  margin-top: 4px !important;
+}
+
+.kindle-streak-primary-unit {
+  font-size: 11px !important;
+  color: #9aa0a6 !important;
+  margin-top: 4px !important;
+}
+
+.kindle-streak-stats-col {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding-left: 14px !important;
+}
+
+.kindle-streak-stat-item {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  font-size: 12px !important;
+}
+
+.kindle-streak-stat-label {
+  color: #9aa0a6 !important;
+}
+
+.kindle-streak-stat-val {
+  color: #f0f0f0 !important;
+  font-weight: 600 !important;
+}
+
+/* Insight Card Shared */
+.kindle-insight-card {
+  padding: 14px !important;
+  background: #222327 !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.kindle-card-heading {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #9aa0a6 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+}
+
+.kindle-card-heading-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 8px !important;
+}
+
+/* 2. Daily Goal Card */
+.kindle-goal-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.kindle-goal-ratio {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #ff9900 !important;
+}
+
+.kindle-goal-progress-track {
+  height: 8px !important;
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  margin: 10px 0 !important;
+  overflow: hidden !important;
+}
+
+.kindle-goal-progress-fill {
+  height: 100% !important;
+  border-radius: 4px !important;
+  background: linear-gradient(to right, #ff9900, #ffb84d) !important;
+  transition: width 0.3s ease !important;
+}
+
+.kindle-goal-footer {
+  font-size: 11px !important;
+  color: #c4c7c5 !important;
+}
+
+/* 3. 7-Day Activity Strip */
+.kindle-week-strip {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-top: 12px !important;
+}
+
+.kindle-week-day-col {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+
+.kindle-day-circle {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #888888 !important;
+  transition: all 0.2s ease !important;
+}
+
+.kindle-day-circle.active {
+  background: #ff9900 !important;
+  color: #111111 !important;
+  box-shadow: 0 0 10px rgba(255, 153, 0, 0.5) !important;
+}
+
+.kindle-day-circle.today {
+  border: 2px solid #ff9900 !important;
+}
+
+.kindle-day-label {
+  font-size: 10px !important;
+  color: #9aa0a6 !important;
+}
+
+/* 4. Furthest Page Card */
+.kindle-loc-tag {
+  font-size: 10px !important;
+  color: #4caf50 !important;
+  font-weight: 700 !important;
+}
+
+.kindle-ws-book-title {
+  font-family: var(--font-kindle-serif, 'Bookerly', Georgia, serif) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+.kindle-furthest-loc-info {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-top: 8px !important;
+}
+
+#kindle-ws-loc-text {
+  font-size: 12px !important;
+  color: #ff9900 !important;
+  font-weight: 600 !important;
+}
+
+.kindle-ws-jump-btn {
+  padding: 5px 10px !important;
+  background: #ff9900 !important;
+  color: #111111 !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  border: none !important;
+  border-radius: 4px !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+.kindle-ws-jump-btn:hover {
+  background: #ffb84d !important;
+}
+
