@@ -31,12 +31,50 @@
   --bg-pattern: none;
 }
 
+@font-face {
+  font-family: 'Bookerly';
+  src: url('/fonts/Bookerly-Regular.ttf') format('truetype'),
+       url('./fonts/Bookerly-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bookerly';
+  src: url('/fonts/Bookerly-Bold.ttf') format('truetype'),
+       url('./fonts/Bookerly-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bookerly';
+  src: url('/fonts/Bookerly-RegularItalic.ttf') format('truetype'),
+       url('./fonts/Bookerly-RegularItalic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bookerly';
+  src: url('/fonts/Bookerly-BoldItalic.ttf') format('truetype'),
+       url('./fonts/Bookerly-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Bookerly', 'Lora', Georgia, 'Times New Roman', serif;
+  --font-kindle-serif: 'Bookerly', Georgia, 'Times New Roman', serif;
+  --font-kindle-sans: 'Amazon Ember', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-display: 'Cinzel', Georgia, serif;
   --font-mono: 'Space Grotesk', monospace;
-  --reader-font: var(--font-serif);
+  --reader-font: var(--font-kindle-serif);
   --reader-size: 18px;
   --reader-line: 1.75;
   --reader-max-width: 95%;
@@ -6840,7 +6878,8 @@ body.reader-active::-webkit-scrollbar,
   transform: none !important;
 }
 
-/* 7. Google Play Books Dark Top App Bar (#lirea-reader-topbar — 00:03, 00:16, 00:33, 00:51) */
+/* 7. Amazon Kindle Cloud Reader Topbar & HUD Chrome */
+.kindle-topbar,
 .gpb-topbar {
   position: fixed !important;
   top: 0 !important;
@@ -6848,29 +6887,58 @@ body.reader-active::-webkit-scrollbar,
   right: 0 !important;
   transform: translateY(0) !important;
   width: 100% !important;
-  height: 56px !important;
+  height: 52px !important;
   padding: 0 16px !important;
   border-radius: 0 !important;
-  background: #131314 !important;
-  color: #e3e3e3 !important;
+  background: #111111 !important;
+  color: #e8e8e8 !important;
   border: none !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45) !important;
   z-index: 120 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
   transition: opacity 0.22s ease, transform 0.22s ease !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', 'Plus Jakarta Sans', sans-serif) !important;
 }
 
-.reader-modal.hud-hidden .gpb-topbar {
+.reader-modal.hud-hidden .gpb-topbar,
+.reader-modal.hud-hidden .kindle-topbar {
   opacity: 0 !important;
   transform: translateY(-100%) !important;
   pointer-events: none !important;
 }
 
-.gpb-back-btn,
-.gpb-icon-btn {
-  width: 40px !important;
-  height: 40px !important;
-  border-radius: 50% !important;
+.kindle-back-btn,
+.gpb-back-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 36px !important;
+  padding: 0 12px 0 6px !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: #e8e8e8 !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 0.88rem !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, border-color 0.15s ease !important;
+}
+
+.kindle-back-btn:hover,
+.gpb-back-btn:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+.gpb-icon-btn,
+.kindle-icon-btn {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 4px !important;
   padding: 0 !important;
   display: inline-flex;
   align-items: center;
@@ -6879,40 +6947,72 @@ body.reader-active::-webkit-scrollbar,
   border: none !important;
   color: #e3e3e3 !important;
   cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease !important;
 }
 
-.gpb-back-btn:hover,
 .gpb-icon-btn:hover,
-.gpb-icon-btn.active {
-  background: rgba(168, 199, 250, 0.14) !important;
-  color: #a8c7fa !important;
+.kindle-icon-btn:hover,
+.gpb-icon-btn.active,
+.kindle-icon-btn.active {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ff9900 !important;
+}
+
+.kindle-xray-btn {
+  background: rgba(255, 153, 0, 0.16) !important;
+  border: 1px solid rgba(255, 153, 0, 0.5) !important;
+  color: #ff9900 !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  padding: 4px 12px !important;
+  border-radius: 14px !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  transition: all 0.18s ease !important;
+}
+
+.kindle-xray-btn:hover,
+.kindle-xray-btn.active {
+  background: #ff9900 !important;
+  color: #111111 !important;
 }
 
 .gpb-book-title,
+.kindle-book-title,
 .gpb-topbar-title-wrap .lirea-topbar-book-title {
-  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: var(--font-kindle-serif, 'Bookerly', Georgia, serif) !important;
   font-size: 1.05rem !important;
-  font-weight: 400 !important;
-  color: #e3e3e3 !important;
-  max-width: 55vw !important;
+  font-weight: 600 !important;
+  color: #f0f0f0 !important;
+  letter-spacing: -0.01em !important;
+  max-width: 50vw !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 
 .gpb-topbar-right,
-.gpb-topbar-actions {
+.gpb-topbar-actions,
+.kindle-topbar-right {
   display: flex;
   align-items: center;
-  gap: 6px !important;
+  gap: 8px !important;
 }
 
-.gpb-aa-trigger {
-  width: 42px !important;
-  height: 40px !important;
+.gpb-aa-trigger,
+.kindle-aa-trigger {
+  width: 38px !important;
+  height: 38px !important;
 }
 
-.gpb-aa-glyph {
-  font-family: 'Roboto', sans-serif;
+.gpb-aa-glyph,
+.kindle-aa-glyph {
+  font-family: var(--font-kindle-serif, 'Bookerly', Georgia, serif) !important;
   font-size: 1.05rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -7033,11 +7133,241 @@ body.reader-active::-webkit-scrollbar,
 }
 
 .gpb-progress-fraction,
-.gpb-fraction-counter {
-  font-family: 'Roboto', sans-serif !important;
-  font-size: 0.84rem !important;
-  font-weight: 400 !important;
-  color: #e3e3e3 !important;
+.gpb-fraction-counter,
+.kindle-progress-fraction {
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+  color: #d0d0d0 !important;
+}
+
+/* Kindle Location Coordinate Footer Pill */
+.kindle-location-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #e0e0e0;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  user-select: none;
+}
+
+.kindle-location-cluster:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.kindle-loc-badge {
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  color: #ff9900 !important;
+}
+
+.kindle-loc-metric {
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif) !important;
+  font-size: 0.82rem !important;
+  color: #cccccc !important;
+}
+
+/* Kindle Snappy 180ms Slide Navigation */
+.kindle-slide-container {
+  will-change: transform;
+}
+
+.kindle-sliding-next {
+  animation: kindleSlideNext 180ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.kindle-sliding-prev {
+  animation: kindleSlidePrev 180ms cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes kindleSlideNext {
+  0% { transform: translate3d(40px, 0, 0); opacity: 0.85; }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+@keyframes kindleSlidePrev {
+  0% { transform: translate3d(-40px, 0, 0); opacity: 0.85; }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+/* Kindle 4 Themes */
+.reader-modal[data-paper-stock="white"],
+.lirea-book-stage[data-paper-stock="white"] {
+  --reader-bg: #ffffff !important;
+  --reader-text: #111111 !important;
+  --book-paper: #ffffff !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+}
+
+.reader-modal[data-paper-stock="sepia"],
+.lirea-book-stage[data-paper-stock="sepia"] {
+  --reader-bg: #f8f1e3 !important;
+  --reader-text: #382a1d !important;
+  --book-paper: #f8f1e3 !important;
+  background: #f8f1e3 !important;
+  color: #382a1d !important;
+}
+
+.reader-modal[data-paper-stock="night"],
+.reader-modal[data-paper-stock="black"],
+.lirea-book-stage[data-paper-stock="night"],
+.lirea-book-stage[data-paper-stock="black"] {
+  --reader-bg: #111111 !important;
+  --reader-text: #d4d4d4 !important;
+  --book-paper: #111111 !important;
+  background: #111111 !important;
+  color: #d4d4d4 !important;
+}
+
+.reader-modal[data-paper-stock="green"],
+.lirea-book-stage[data-paper-stock="green"] {
+  --reader-bg: #e2ece1 !important;
+  --reader-text: #1a331c !important;
+  --book-paper: #e2ece1 !important;
+  background: #e2ece1 !important;
+  color: #1a331c !important;
+}
+
+/* Kindle X-Ray Side Drawer */
+.kindle-xray-drawer {
+  position: fixed;
+  top: 52px;
+  right: 0;
+  bottom: 48px;
+  width: 380px;
+  max-width: 90vw;
+  background: #18191c;
+  color: #e8e8e8;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.6);
+  z-index: 280;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: var(--font-kindle-sans, 'Amazon Ember', sans-serif);
+}
+
+.kindle-xray-drawer.open {
+  transform: translateX(0);
+}
+
+.kindle-xray-header {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kindle-xray-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kindle-xray-badge {
+  background: #ff9900;
+  color: #111111;
+  font-weight: 700;
+  font-size: 0.76rem;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.kindle-xray-close-btn {
+  background: transparent;
+  border: none;
+  color: #a0a0a0;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.kindle-xray-close-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.kindle-xray-tabs {
+  display: flex;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0 16px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.kindle-xray-tab {
+  flex: 1;
+  padding: 12px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #a0a0a0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: center;
+}
+
+.kindle-xray-tab.active {
+  color: #ff9900;
+  border-bottom-color: #ff9900;
+}
+
+.kindle-xray-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kindle-xray-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 12px 14px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+}
+
+.kindle-xray-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 153, 0, 0.4);
+}
+
+.kindle-xray-item-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kindle-xray-item-count {
+  font-size: 0.76rem;
+  color: #ff9900;
+  font-weight: 600;
+}
+
+.kindle-xray-item-snippet {
+  font-size: 0.84rem;
+  color: #b8b8b8;
+  line-height: 1.45;
+  font-style: italic;
 }
 
 /* 9. Mode-Specific Dark `Aa` Popover Card (#reader-settings-panel — 00:17, 00:25, 00:58, 01:25) */
@@ -13715,17 +14045,21 @@ body {
   transition: transform 0.25s ease, opacity 0.25s ease !important;
 }
 
-.gpb-book-title {
-  font-family: 'Google Sans', -apple-system, sans-serif !important;
-  font-size: 1rem !important;
-  font-weight: 500 !important;
+.gpb-book-title,
+.kindle-book-title,
+#reader-book-title {
+  font-family: var(--font-kindle-serif, 'Bookerly', Georgia, serif) !important;
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
   color: inherit !important;
 }
 
-.gpb-chapter-title {
-  font-family: 'Google Sans', -apple-system, sans-serif !important;
+.gpb-chapter-title,
+.kindle-chapter-title,
+#reader-chapter-title {
+  font-family: var(--font-kindle-sans, 'Amazon Ember', 'Plus Jakarta Sans', sans-serif) !important;
   font-size: 0.85rem !important;
-  color: #5f6368 !important;
+  color: var(--kindle-chrome-subtext, #888888) !important;
 }
 
 .gpb-icon-btn {
@@ -14002,7 +14336,7 @@ body {
   min-height: 24px !important;
   display: flex !important;
   align-items: center !important;
-  font-family: 'Google Sans', -apple-system, sans-serif !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', -apple-system, sans-serif) !important;
   font-size: 0.82rem !important;
   color: #70757a !important;
   letter-spacing: 0.02em !important;
@@ -14012,7 +14346,7 @@ body {
 
 #reader-modal .lirea-page-body {
   flex: 1 1 auto !important;
-  font-family: var(--reader-font, var(--reader-font-family, 'Literata', Georgia, serif)) !important;
+  font-family: var(--reader-font, var(--reader-font-family, 'Bookerly', Georgia, serif)) !important;
   font-size: var(--page-font-size, var(--reader-size, var(--reader-font-size, 1.12rem))) !important;
   line-height: var(--page-line-height, var(--reader-line, var(--reader-line-height, 1.68))) !important;
   text-align: var(--reader-text-align, justify) !important;

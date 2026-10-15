@@ -95,17 +95,21 @@ export function applyReaderSettingsToDOM(settings, modalEl) {
   }
 
   const fontMap = {
-    serif: "'Lora', Georgia, var(--font-serif)",
-    original: "'Lora', Georgia, var(--font-serif)",
+    bookerly: "'Bookerly', Georgia, 'Times New Roman', serif",
+    ember: "'Amazon Ember', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+    baskerville: "'Baskerville', 'Libre Baskerville', Georgia, serif",
+    palatino: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif",
+    serif: "'Bookerly', 'Lora', Georgia, var(--font-serif)",
+    original: "'Bookerly', 'Lora', Georgia, var(--font-serif)",
     literata: "'Literata', Georgia, serif",
     merriweather: "'Merriweather', Georgia, serif",
     display: 'var(--font-display)',
-    sans: "'Roboto', var(--font-sans)",
-    mono: "'JetBrains Mono', var(--font-mono)"
+    sans: "'Amazon Ember', 'Roboto', var(--font-sans)",
+    mono: "'Courier Prime', 'Space Grotesk', monospace"
   };
   const fontSize = Number(settings.fontSize || settings.size) || 18;
   const lineHeight = Number(settings.lineHeight || settings.line) || 1.6;
-  const fontFamily = settings.fontFamily || fontMap[settings.font] || "'Literata', Georgia, serif";
+  const fontFamily = settings.fontFamily || fontMap[settings.font] || fontMap.bookerly;
   const textAlign = settings.textAlign || 'justify';
   const viewMode = settings.viewMode || 'flowing';
 

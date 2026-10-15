@@ -2991,17 +2991,18 @@ const DEFAULT_SIZE_DOUBLE_PX = 16.0; // 100% standard for 2-page spread
 const DEFAULT_SIZE_SINGLE_PX = 18.0; // 100% standard for 1-page (MS Word standard 18pt body)
 const DEFAULT_LINE_SPACING = 1.68; // 100% standard line height (MS Word comfortable spacing) // 139% in Google Play Books (2.29 / 1.65 = 1.3878 -> 139%)
 
-// Ensure extended Google Play Books settings defaults exist without clobbering user preferences
+// Ensure extended Amazon Kindle & Reader settings defaults exist without clobbering user preferences
 readerSettings = {
-  theme: 'eyecare',
+  theme: 'day',
   paperStock: 'day',
   viewMode: 'flowing', // 'flowing' | 'original'
   spreadMode: 'single', // default to broad single-page mode
-  font: 'serif', // 'Original' font option in Aa panel
+  font: 'bookerly', // Amazon Bookerly font default
+  pageTransition: 'slide', // 'slide' (Kindle 180ms) | 'instant' (E-ink 0ms) | 'curl' (3D curl)
   size: DEFAULT_SIZE_SINGLE_PX, // broad comfortable single-page font
   sizeDouble: DEFAULT_SIZE_DOUBLE_PX, // 100% default for 2 pages
   sizeSingle: DEFAULT_SIZE_SINGLE_PX, // 156% default for 1 page
-  line: DEFAULT_LINE_SPACING, // 2.29 = 139% in Google Play Books
+  line: DEFAULT_LINE_SPACING,
   textAlign: 'justify',
   alignLabel: 'Default',
   aaActiveTab: 'primary', // 'primary' ('Text' or 'Zoom') | 'lighting'
@@ -3017,10 +3018,11 @@ readerSettings = {
   ...readerSettings
 };
 
-if (!readerSettings._layoutDefaultsV12) {
+if (!readerSettings._kindleDefaultsV1) {
   readerSettings.theme = 'day';
   readerSettings.paperStock = 'day';
-  readerSettings.font = 'literata';
+  readerSettings.font = 'bookerly';
+  readerSettings.pageTransition = 'slide';
   readerSettings.sizeDouble = DEFAULT_SIZE_DOUBLE_PX;
   readerSettings.sizeSingle = DEFAULT_SIZE_SINGLE_PX;
   readerSettings.size = DEFAULT_SIZE_SINGLE_PX;
@@ -3028,7 +3030,7 @@ if (!readerSettings._layoutDefaultsV12) {
   readerSettings.textAlign = 'justify';
   readerSettings.alignLabel = 'Default';
   readerSettings.spreadMode = 'single';
-  readerSettings._layoutDefaultsV12 = true;
+  readerSettings._kindleDefaultsV1 = true;
 }
 
 let gpbToastTimer = null;
@@ -3110,13 +3112,15 @@ function closeAllReaderPanels() {
   if (tocDrawer) tocDrawer.classList.remove('open');
   if (searchDrawer) searchDrawer.classList.remove('open');
   if (settingsPanel) settingsPanel.classList.remove('open');
+  const xrayDrawer = document.getElementById('kindle-xray-drawer');
+  if (xrayDrawer) xrayDrawer.classList.remove('open');
   const moreMenu = document.getElementById('gpb-more-menu');
   if (moreMenu) moreMenu.setAttribute('hidden', '');
   const alignMenu = document.getElementById('gpb-align-dropdown-menu');
   if (alignMenu) alignMenu.setAttribute('hidden', '');
   const translatePopover = document.getElementById('lirea-translate-popover');
   if (translatePopover) translatePopover.setAttribute('hidden', '');
-  ['toc-toggle-btn', 'search-toggle-btn', 'settings-toggle-btn', 'reader-translate-btn', 'gpb-more-menu-btn', 'bottom-toc-btn'].forEach(id => {
+  ['toc-toggle-btn', 'search-toggle-btn', 'settings-toggle-btn', 'reader-translate-btn', 'gpb-more-menu-btn', 'bottom-toc-btn', 'kindle-xray-btn', 'notebook-toggle-btn'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.remove('active');
   });
@@ -5221,13 +5225,23 @@ function renderCurrentBookView() {
     saveJSON(`lirea_progress_map_${activeAuthUser.id}`, readingProgress);
   }
 
-  // Update Bottom Bar & Scrubber (Exact Google Play Books fraction: `15 / 180` + Dynamic WPM Time Left in Chapter)
+  // Update Bottom Bar & Scrubber (Kindle Location `Loc`, Reading Time Left & Progress)
   const progText = document.getElementById('reader-progress-text');
   const progFill = document.getElementById('reader-progress-fill');
   const scrubber = document.getElementById('page-scrubber-input');
   const timeLeftPill = document.getElementById('reader-time-left-pill');
+  const kindleLocDisplay = document.getElementById('kindle-loc-display');
+
+  // Amazon Kindle Location Index Calculation
+  const totalWords = currentBook.wordCount || (totalPages * 260);
+  const totalLoc = Math.max(100, Math.round(totalWords / 22));
+  const currentLoc = Math.max(1, Math.min(totalLoc, Math.round((currentPageNumber / totalPages) * totalLoc)));
+
+  if (kindleLocDisplay) {
+    kindleLocDisplay.textContent = `Loc ${currentLoc.toLocaleString()}`;
+  }
   if (progText) {
-    progText.textContent = `${currentPageNumber} / ${totalPages}`;
+    progText.textContent = `${currentPageNumber} / ${totalPages} (${pct}%)`;
   }
   if (timeLeftPill && typeof window.__lireaEstimateReadingTimeLeft === 'function') {
     const chapObj = currentBook.chapters && currentBook.chapters[currentChapterIndex];
@@ -7791,9 +7805,13 @@ function applyReaderSettings() {
   });
 
   const fontMap = {
+    bookerly: "'Bookerly', Georgia, 'Times New Roman', serif",
+    ember: "'Amazon Ember', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+    baskerville: "'Baskerville', 'Libre Baskerville', Georgia, serif",
+    palatino: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif",
+    serif: "'Bookerly', Georgia, serif",
+    original: "'Bookerly', Georgia, serif",
     literata: "'Literata', Georgia, serif",
-    serif: "'Literata', Georgia, serif",
-    original: "'Literata', Georgia, serif",
     calibri: "'Calibri', 'Carlito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
     aptos: "'Aptos', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
     times: "'Times New Roman', Times, 'Liberation Serif', serif",
@@ -7801,13 +7819,13 @@ function applyReaderSettings() {
     garamond: "'EB Garamond', 'Cormorant Garamond', Garamond, Georgia, serif",
     merriweather: "'Merriweather', Georgia, serif",
     lora: "'Lora', Georgia, serif",
-    sans: "'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    sans: "'Amazon Ember', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
     arial: "Arial, 'Helvetica Neue', Helvetica, sans-serif",
     mono: "'Courier Prime', 'Courier New', Consolas, monospace",
     playfair: "'Playfair Display', Georgia, serif",
     display: 'var(--font-display)'
   };
-  const resolvedFont = fontMap[readerSettings.font] || fontMap.serif;
+  const resolvedFont = fontMap[readerSettings.font] || fontMap.bookerly;
   const layoutMode = getEffectiveSpreadLayout();
   const rawLayoutSize = layoutMode === 'single'
     ? (Number(readerSettings.sizeSingle) || DEFAULT_SIZE_SINGLE_PX)
@@ -8387,36 +8405,57 @@ function navigateToPage(targetPageNum, direction = 'next') {
 
   playPaperTurnSound(0.22);
 
-  if (!isPhysicsEnabled()) {
+  const transitionMode = readerSettings.pageTransition || 'slide';
+
+  if (transitionMode === 'instant' || !isPhysicsEnabled()) {
     currentPageNumber = clampedTarget;
     renderCurrentBookView();
     return;
   }
 
-  isAnimatingPageTurn = true;
-  prepareTurnLayers(direction, clampedTarget);
+  if (transitionMode === 'curl') {
+    isAnimatingPageTurn = true;
+    prepareTurnLayers(direction, clampedTarget);
 
-  const startTime = performance.now();
-  // Snappy responsive page curl: 220ms on all mobile & desktop hardware
-  const duration = 220;
+    const startTime = performance.now();
+    // Snappy responsive page curl: 220ms
+    const duration = 220;
 
-  function stepFrame(now) {
-    const t = Math.min(1, (now - startTime) / duration);
-    // Snappy ease-out curve for instant feedback
-    const eased = 1 - Math.pow(1 - t, 2.5);
-    applyPageCurlGeometry(direction, Math.max(0.01, Math.min(0.99, eased)), 0, clampedTarget);
+    function stepFrame(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 2.5);
+      applyPageCurlGeometry(direction, Math.max(0.01, Math.min(0.99, eased)), 0, clampedTarget);
 
-    if (t < 1) {
-      requestAnimationFrame(stepFrame);
-    } else {
-      currentPageNumber = clampedTarget;
-      renderCurrentBookView();
-      clearPageCurlStyles();
-      isAnimatingPageTurn = false;
+      if (t < 1) {
+        requestAnimationFrame(stepFrame);
+      } else {
+        currentPageNumber = clampedTarget;
+        renderCurrentBookView();
+        clearPageCurlStyles();
+        isAnimatingPageTurn = false;
+      }
     }
+
+    requestAnimationFrame(stepFrame);
+    return;
   }
 
-  requestAnimationFrame(stepFrame);
+  // Authentic Amazon Kindle Snappy 180ms Horizontal Slide (translate3d)
+  isAnimatingPageTurn = true;
+  const spreadEl = document.getElementById('reader-content');
+  if (spreadEl) {
+    spreadEl.classList.remove('kindle-sliding-next', 'kindle-sliding-prev');
+    void spreadEl.offsetWidth; // Force reflow
+    spreadEl.classList.add(direction === 'next' ? 'kindle-sliding-next' : 'kindle-sliding-prev');
+  }
+
+  currentPageNumber = clampedTarget;
+  renderCurrentBookView();
+
+  setTimeout(() => {
+    if (spreadEl) spreadEl.classList.remove('kindle-sliding-next', 'kindle-sliding-prev');
+    isAnimatingPageTurn = false;
+  }, 190);
 }
 
 function turnToPrevPage() {
@@ -10764,6 +10803,251 @@ function initTermAndCharacterInspector() {
 }
 
 // ========================================================
+// 13B. AMAZON KINDLE X-RAY & LOCATION COORDINATES CONTROLLER
+// ========================================================
+let kindleLocMetricMode = 0; // 0 = full (Loc + time + %), 1 = time left in chapter, 2 = time left in book, 3 = Loc only, 4 = hidden
+
+function initKindleReaderFeatures() {
+  const xrayBtn = document.getElementById('kindle-xray-btn');
+  const xrayDrawer = document.getElementById('kindle-xray-drawer');
+  const closeXRayBtn = document.getElementById('close-xray-btn');
+  const bookmarkRibbonBtn = document.getElementById('kindle-bookmark-btn');
+  const notebookToggleBtn = document.getElementById('notebook-toggle-btn');
+  const kindleLocPill = document.getElementById('kindle-location-pill');
+
+  // 1. Kindle X-Ray Panel Toggle
+  function toggleKindleXRay(e) {
+    if (e) e.stopPropagation();
+    if (!xrayDrawer) return;
+    const willOpen = !xrayDrawer.classList.contains('open');
+    closeAllReaderPanels();
+    if (willOpen) {
+      renderKindleXRayPanel('people');
+      xrayDrawer.classList.add('open');
+      if (xrayBtn) xrayBtn.classList.add('active');
+      clearHudAutoHide();
+    } else {
+      showReaderHud(3400);
+    }
+  }
+
+  if (xrayBtn) xrayBtn.addEventListener('click', toggleKindleXRay);
+  if (closeXRayBtn) {
+    closeXRayBtn.addEventListener('click', () => {
+      if (xrayDrawer) xrayDrawer.classList.remove('open');
+      if (xrayBtn) xrayBtn.classList.remove('active');
+      showReaderHud(3400);
+    });
+  }
+
+  // X-Ray Tab Switching (People | Terms | Images)
+  document.querySelectorAll('.kindle-xray-tab[data-xray-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const targetTab = tab.getAttribute('data-xray-tab') || 'people';
+      document.querySelectorAll('.kindle-xray-tab').forEach(t => {
+        const isAct = t.getAttribute('data-xray-tab') === targetTab;
+        t.classList.toggle('active', isAct);
+        t.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+      renderKindleXRayPanel(targetTab);
+    });
+  });
+
+  // 2. Dog-Ear Ribbon Bookmark Toggle
+  if (bookmarkRibbonBtn) {
+    bookmarkRibbonBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleCurrentPageBookmark();
+      const ribbonEl = document.getElementById('page-bookmark-ribbon');
+      const isBookmarked = isPageBookmarked(currentPageNumber);
+      if (ribbonEl) {
+        if (isBookmarked) {
+          ribbonEl.removeAttribute('hidden');
+          ribbonEl.style.display = 'block';
+        } else {
+          ribbonEl.setAttribute('hidden', '');
+          ribbonEl.style.display = 'none';
+        }
+      }
+      bookmarkRibbonBtn.classList.toggle('active-ribbon', isBookmarked);
+      showGpbToast(isBookmarked ? 'Bookmark added (ribbon placed)' : 'Bookmark removed');
+    });
+  }
+
+  // 3. Notebook Toggle (Opens Notes/Bookmarks Drawer)
+  if (notebookToggleBtn) {
+    notebookToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!tocDrawer) return;
+      closeAllReaderPanels();
+      renderTOC();
+      document.querySelectorAll('.gpb-toc-tab[data-toc-tab]').forEach(b => {
+        const isNotes = b.getAttribute('data-toc-tab') === 'notes';
+        b.classList.toggle('active', isNotes);
+        b.setAttribute('aria-selected', isNotes ? 'true' : 'false');
+      });
+      syncActiveTocPanelVisibility();
+      tocDrawer.classList.add('open');
+      notebookToggleBtn.classList.add('active');
+      clearHudAutoHide();
+    });
+  }
+
+  // 4. Kindle Location Metric Cycling
+  if (kindleLocPill) {
+    kindleLocPill.addEventListener('click', (e) => {
+      e.stopPropagation();
+      kindleLocMetricMode = (kindleLocMetricMode + 1) % 5;
+      updateKindleLocationUI();
+    });
+  }
+
+  // 5. Page Turn Animation Transition Selector
+  document.querySelectorAll('[data-page-transition]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-page-transition') || 'slide';
+      readerSettings.pageTransition = mode;
+      document.querySelectorAll('[data-page-transition]').forEach(b => {
+        b.classList.toggle('active', b === btn);
+      });
+      saveJSON(STORAGE_KEYS.settings, readerSettings);
+      showGpbToast(`Page turn set to ${mode.toUpperCase()}`);
+    });
+  });
+}
+
+function updateKindleLocationUI() {
+  if (!currentBook || !Array.isArray(currentBook.pages)) return;
+  const totalPages = currentBook.pages.length;
+  const totalWords = currentBook.wordCount || (totalPages * 260);
+  const totalLoc = Math.max(100, Math.round(totalWords / 22));
+  const currentLoc = Math.max(1, Math.min(totalLoc, Math.round((currentPageNumber / totalPages) * totalLoc)));
+  const pct = Math.round((currentPageNumber / totalPages) * 100);
+
+  const locDisplay = document.getElementById('kindle-loc-display');
+  const timeLeftPill = document.getElementById('reader-time-left-pill');
+  const progText = document.getElementById('reader-progress-text');
+  const locPill = document.getElementById('kindle-location-pill');
+  if (!locPill) return;
+
+  const chapObj = currentBook.chapters && currentBook.chapters[currentChapterIndex];
+  const totalParas = chapObj && Array.isArray(chapObj.paragraphs) ? chapObj.paragraphs.length : 10;
+  const est = typeof window.__lireaEstimateReadingTimeLeft === 'function'
+    ? window.__lireaEstimateReadingTimeLeft(currentBook, currentChapterIndex, 0, totalParas)
+    : null;
+  const chapTime = (est && est.chapterTimeText) ? est.chapterTimeText : '1 min left';
+  const minsRemaining = Math.max(1, Math.round((totalPages - currentPageNumber) * 1.5));
+  const bookTime = minsRemaining > 60 ? `${Math.floor(minsRemaining / 60)}h ${minsRemaining % 60}m left` : `${minsRemaining}m left in book`;
+
+  if (kindleLocMetricMode === 0) {
+    locPill.style.display = 'inline-flex';
+    if (locDisplay) { locDisplay.style.display = 'inline'; locDisplay.textContent = `Loc ${currentLoc.toLocaleString()} of ${totalLoc.toLocaleString()}`; }
+    if (timeLeftPill) { timeLeftPill.style.display = 'inline'; timeLeftPill.textContent = chapTime; }
+    if (progText) { progText.style.display = 'inline'; progText.textContent = `${pct}%`; }
+  } else if (kindleLocMetricMode === 1) {
+    locPill.style.display = 'inline-flex';
+    if (locDisplay) locDisplay.style.display = 'none';
+    if (timeLeftPill) { timeLeftPill.style.display = 'inline'; timeLeftPill.textContent = chapTime; }
+    if (progText) progText.style.display = 'none';
+  } else if (kindleLocMetricMode === 2) {
+    locPill.style.display = 'inline-flex';
+    if (locDisplay) locDisplay.style.display = 'none';
+    if (timeLeftPill) { timeLeftPill.style.display = 'inline'; timeLeftPill.textContent = bookTime; }
+    if (progText) progText.style.display = 'none';
+  } else if (kindleLocMetricMode === 3) {
+    locPill.style.display = 'inline-flex';
+    if (locDisplay) { locDisplay.style.display = 'inline'; locDisplay.textContent = `Loc ${currentLoc.toLocaleString()}`; }
+    if (timeLeftPill) timeLeftPill.style.display = 'none';
+    if (progText) progText.style.display = 'none';
+  } else {
+    locPill.style.display = 'none';
+  }
+}
+
+function renderKindleXRayPanel(activeTab = 'people') {
+  const container = document.getElementById('kindle-xray-content');
+  if (!container || !currentBook) return;
+
+  if (activeTab === 'people') {
+    let entities = [];
+    if (window.__lireaXRayEngine && typeof window.__lireaXRayEngine.getOrBuildEntityIndex === 'function') {
+      const entityMap = window.__lireaXRayEngine.getOrBuildEntityIndex(currentBook);
+      if (entityMap) entities = Array.from(entityMap.values()).sort((a, b) => b.count - a.count);
+    }
+    // Fallback lightweight extraction if engine not initialized
+    if (!entities.length && Array.isArray(currentBook.pages)) {
+      const foundMap = new Map();
+      const properRegex = /\b[A-Z][a-z]{2,15}\b/g;
+      currentBook.pages.slice(0, 30).forEach((pg, pIdx) => {
+        const text = String(pg.html || pg.text || '').replace(/<[^>]+>/g, ' ');
+        let m;
+        while ((m = properRegex.exec(text)) !== null) {
+          const w = m[0];
+          if (['The', 'And', 'For', 'With', 'Then', 'That', 'This', 'From', 'Chapter'].includes(w)) continue;
+          const k = w.toLowerCase();
+          if (!foundMap.has(k)) {
+            foundMap.set(k, { name: w, count: 1, page: pIdx + 1, snippet: text.slice(Math.max(0, m.index - 30), Math.min(text.length, m.index + 80)).trim() });
+          } else {
+            foundMap.get(k).count++;
+          }
+        }
+      });
+      entities = Array.from(foundMap.values()).filter(x => x.count >= 2).sort((a, b) => b.count - a.count);
+    }
+
+    if (!entities.length) {
+      container.innerHTML = `
+        <div style="text-align:center; padding:32px 16px; color:#888;">
+          <p style="font-size:0.95rem; margin-bottom:8px;">No major characters indexed yet.</p>
+          <span style="font-size:0.82rem; color:#666;">X-Ray dynamically indexes characters as you read through chapters.</span>
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = entities.slice(0, 30).map(item => `
+      <div class="kindle-xray-item" data-jump-page="${item.firstMention?.pageNumber || item.page || 1}">
+        <div class="kindle-xray-item-name">
+          <span>${escapeHTML(item.name)}</span>
+          <span class="kindle-xray-item-count">${item.count} mention${item.count > 1 ? 's' : ''}</span>
+        </div>
+        <div class="kindle-xray-item-snippet">"${escapeHTML(item.firstMention?.snippet || item.snippet || 'Introduced in early chapter.')}..."</div>
+        <div style="margin-top:6px; font-size:0.75rem; color:#ff9900;">First mentioned: Page ${item.firstMention?.pageNumber || item.page || 1} • Tap to view</div>
+      </div>
+    `).join('');
+
+    container.querySelectorAll('.kindle-xray-item[data-jump-page]').forEach(el => {
+      el.addEventListener('click', () => {
+        const page = parseInt(el.getAttribute('data-jump-page'), 10) || 1;
+        closeAllReaderPanels();
+        navigateToPage(page);
+      });
+    });
+  } else if (activeTab === 'terms') {
+    const terms = Object.entries(GLOSSARY_TERMS || {});
+    container.innerHTML = terms.map(([k, v]) => `
+      <div class="kindle-xray-item">
+        <div class="kindle-xray-item-name">
+          <span>${escapeHTML(v.title || k)}</span>
+          <span class="kindle-xray-badge" style="font-size:0.7rem;">TERM</span>
+        </div>
+        <div style="font-size:0.84rem; color:#d0d0d0; margin-bottom:4px;">${escapeHTML(v.body || '')}</div>
+        <div class="kindle-xray-item-snippet">${escapeHTML(v.context || '')}</div>
+      </div>
+    `).join('');
+  } else if (activeTab === 'images') {
+    container.innerHTML = `
+      <div class="kindle-xray-item">
+        <div class="kindle-xray-item-name">Cover Artwork</div>
+        <div style="border-radius:6px; overflow:hidden; margin:8px 0;">
+          <img src="${escapeHTML(currentBook.coverUrl || '')}" alt="${escapeHTML(currentBook.title)}" style="width:100%; height:auto; display:block; max-height:220px; object-fit:cover;">
+        </div>
+        <div class="kindle-xray-item-snippet">${escapeHTML(currentBook.title)} — Unabridged Collector Edition Cover</div>
+      </div>
+    `;
+  }
+}
+
+// ========================================================
 // 14. PROGRESSIVE WEB APP (OFFLINE & INSTALL PROMPT)
 // ========================================================
 let deferredPwaPrompt = null;
@@ -10844,6 +11128,7 @@ window.addEventListener('DOMContentLoaded', () => {
   renderBookmarksView();
   renderNotesView();
   bindUIEvents();
+  initKindleReaderFeatures();
 
   // Auto-open book if URL contains ?book= or ?open=
   try {

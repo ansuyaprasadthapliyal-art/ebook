@@ -1094,27 +1094,37 @@
       </div>
     </div>
 
-    <!-- Google Play Books Top App Bar (Dark Chrome #131314 — Shown in HUD Mode) -->
-    <header id="lirea-reader-topbar" class="lirea-topbar gpb-topbar">
+    <!-- Amazon Kindle Cloud Reader Topbar Chrome (#lirea-reader-topbar) -->
+    <header id="lirea-reader-topbar" class="lirea-topbar gpb-topbar kindle-topbar">
       <div class="lirea-topbar-left gpb-topbar-left">
-        <button id="close-reader-btn" class="lirea-ctrl-btn gpb-icon-btn gpb-back-btn" title="Back to Library (Esc)" aria-label="Back to Library" type="button">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
+        <button id="close-reader-btn" class="lirea-ctrl-btn gpb-icon-btn gpb-back-btn kindle-back-btn" title="Back to Library (Esc)" aria-label="Back to Library" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
+          <span style="font-size:0.92rem; font-weight:500;">Library</span>
         </button>
 
-        <img src="logo-seal.png?v=3" alt="Liréa" class="wax-logo-img reader-wax-logo" title="Liréa Digital Sanctuary">
+        <img src="logo-seal.png?v=3" alt="Liréa" class="wax-logo-img reader-wax-logo" title="Kindle Reader Sanctuary">
 
         <div class="lirea-title-cluster gpb-title-cluster" style="cursor:pointer;" title="Tap to view Table of Contents">
-          <span id="reader-book-title" class="lirea-book-title gpb-book-title">Activate</span>
-          <span id="reader-chapter-title" class="lirea-chapter-title gpb-chapter-title" hidden>Chapter 1</span>
+          <span id="reader-book-title" class="lirea-book-title gpb-book-title kindle-book-title">Activate</span>
+          <span id="reader-chapter-title" class="lirea-chapter-title gpb-chapter-title kindle-chapter-title" hidden>Chapter 1</span>
         </div>
       </div>
 
-      <div class="lirea-topbar-right gpb-topbar-right">
-        <!-- 0. Table of Contents & Chapter Index (TOC) -->
-        <button id="toc-toggle-btn" class="lirea-ctrl-btn gpb-icon-btn" title="Table of Contents & Chapters (T)" aria-label="Table of Contents & Chapters" type="button">
+      <div class="lirea-topbar-right gpb-topbar-right kindle-topbar-right">
+        <!-- 1. Amazon Kindle X-Ray Button -->
+        <button id="kindle-xray-btn" class="kindle-xray-btn" title="X-Ray (Characters, Terms &amp; Images)" aria-label="X-Ray" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>X-Ray</span>
+        </button>
+
+        <!-- 2. Kindle "Go To" / Table of Contents & Chapter Index -->
+        <button id="toc-toggle-btn" class="lirea-ctrl-btn gpb-icon-btn kindle-icon-btn" title="Go To (Table of Contents &amp; Location)" aria-label="Go To" type="button">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="8" y1="6" x2="21" y2="6"></line>
             <line x1="8" y1="12" x2="21" y2="12"></line>
@@ -1125,33 +1135,36 @@
           </svg>
         </button>
 
-        <!-- 1. Search Inside Book (Magnifying Glass) -->
-        <button id="search-toggle-btn" class="lirea-ctrl-btn gpb-icon-btn" title="Search in book (F)" aria-label="Search in book" type="button">
+        <!-- 3. Kindle Aa Display Settings Button -->
+        <button id="settings-toggle-btn" class="lirea-ctrl-btn gpb-icon-btn kindle-icon-btn gpb-aa-trigger kindle-aa-trigger" title="Display settings (Aa)" aria-label="Display settings" type="button">
+          <span class="lirea-aa-icon gpb-aa-glyph kindle-aa-glyph">Aa</span>
+        </button>
+
+        <!-- 4. Kindle Notebook Button (Highlights, Notes & Annotations) -->
+        <button id="notebook-toggle-btn" class="lirea-ctrl-btn gpb-icon-btn kindle-icon-btn" title="Notebook (Highlights &amp; Notes)" aria-label="Notebook" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </button>
+
+        <!-- 5. Kindle Dog-Ear Ribbon Bookmark Toggle -->
+        <button id="kindle-bookmark-btn" class="lirea-ctrl-btn gpb-icon-btn kindle-icon-btn kindle-ribbon-btn" title="Bookmark page" aria-label="Bookmark page" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </button>
+
+        <!-- 6. Search Inside Book (Magnifying Glass) -->
+        <button id="search-toggle-btn" class="lirea-ctrl-btn gpb-icon-btn kindle-icon-btn" title="Search in book (F)" aria-label="Search in book" type="button">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="7.5"></circle>
             <path d="m20 20-4.2-4.2"></path>
           </svg>
         </button>
 
-        <!-- 2. Translate Book (Google Translate) -->
-        <button id="reader-translate-btn" class="lirea-ctrl-btn gpb-icon-btn" title="Translate book (Google Translate)" aria-label="Translate book" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m5 8 6 6"></path>
-            <path d="m4 14 6-6 2-3"></path>
-            <path d="M2 5h12"></path>
-            <path d="M7 2h1"></path>
-            <path d="m22 22-5-10-5 10"></path>
-            <path d="M14 18h6"></path>
-          </svg>
-        </button>
-
-        <!-- 3. Google Play Books Aa Display Options Button -->
-        <button id="settings-toggle-btn" class="lirea-ctrl-btn gpb-icon-btn gpb-aa-trigger" title="Display options (Aa)" aria-label="Display options" type="button">
-          <span class="lirea-aa-icon gpb-aa-glyph">Aa</span>
-        </button>
-
-        <!-- 3. Google Play Books 3-Dots Overflow Menu (⋮ — Video 00:34 & 00:52) -->
-        <button id="gpb-more-menu-btn" class="lirea-ctrl-btn gpb-icon-btn" title="More options" aria-label="More options" type="button">
+        <!-- 7. More Options / Overflow (⋮) -->
+        <button id="gpb-more-menu-btn" class="lirea-ctrl-btn gpb-icon-btn kindle-icon-btn" title="More options" aria-label="More options" type="button">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
             <circle cx="12" cy="5" r="2"></circle>
             <circle cx="12" cy="12" r="2"></circle>
@@ -1161,6 +1174,7 @@
 
         <!-- Hidden Legacy Controls for Keyboard/JS Compatibility -->
         <div hidden>
+          <button id="reader-translate-btn" type="button"></button>
           <button id="tts-toggle-btn" type="button"><span id="tts-btn-label">Listen</span></button>
           <button id="bookmark-page-btn" type="button"></button>
           <button id="fullscreen-toggle-btn" type="button"></button>
@@ -1335,9 +1349,31 @@
     </aside>
 
     <!-- ========================================================
-         GOOGLE PLAY BOOKS EXACT `Aa` POPOVER CARD (Video 00:17–00:28 & 00:58–01:28)
-         - Flowing text mode tabs: `Text` | `Lighting`
-         - Original pages mode tabs: `Zoom` | `Lighting`
+         AMAZON KINDLE X-RAY DRAWER (People, Terms, Images)
+         ======================================================== -->
+    <aside id="kindle-xray-drawer" class="kindle-xray-drawer" aria-label="Kindle X-Ray Panel">
+      <div class="kindle-xray-header">
+        <div class="kindle-xray-title-row">
+          <span class="kindle-xray-badge">X-RAY</span>
+          <h3 style="font-size:1.02rem; font-weight:600; margin:0; color:#f0f0f0;">X-Ray for this Book</h3>
+        </div>
+        <button id="close-xray-btn" class="kindle-xray-close-btn" type="button" aria-label="Close X-Ray">✕</button>
+      </div>
+      <div class="kindle-xray-tabs" role="tablist">
+        <button type="button" class="kindle-xray-tab active" data-xray-tab="people" role="tab" aria-selected="true">People</button>
+        <button type="button" class="kindle-xray-tab" data-xray-tab="terms" role="tab" aria-selected="false">Terms</button>
+        <button type="button" class="kindle-xray-tab" data-xray-tab="images" role="tab" aria-selected="false">Images</button>
+      </div>
+      <div id="kindle-xray-content" class="kindle-xray-body">
+        <!-- Rendered dynamically by LireaXRayEngine -->
+      </div>
+    </aside>
+
+    <!-- ========================================================
+         AMAZON KINDLE `Aa` DISPLAY SETTINGS PANEL
+         - Refined Kindle Typography (Bookerly, Amazon Ember, Baskerville)
+         - 4 Kindle Themes: White, Sepia, Black, Green
+         - Snappy 180ms Slide, Instant Flip (0ms) & Scroll
          ======================================================== -->
     <aside id="reader-settings-panel" class="lirea-panel lirea-settings-popover gpb-aa-sheet" aria-label="Display Options (Aa)">
       <!-- Top 2-Tab Header (`Text` / `Zoom` | `Lighting`) -->
@@ -1359,12 +1395,28 @@
              TAB 1A: `Text` TAB (Shown in `Flowing text` mode — Video 00:58–01:24)
              ==================================================== -->
         <div id="gpb-aa-pane-text" class="gpb-aa-pane">
-          <!-- 1. MS Word & Google Play Books Font Family Palette -->
+          <!-- 1. Amazon Kindle & Literary Font Family Palette -->
           <div class="gpb-section-header-compact">
-            <span class="gpb-section-title">Font style (MS Word &amp; Classic Editions)</span>
+            <span class="gpb-section-title">Font style (Amazon Kindle &amp; Classic Editions)</span>
           </div>
           <div class="gpb-font-circles-strip">
-            <button type="button" class="gpb-font-circle-item active" data-font="literata" title="Literata (Google Play Books Default)">
+            <button type="button" class="gpb-font-circle-item active" data-font="bookerly" title="Bookerly (Amazon Kindle Default)">
+              <span class="gpb-font-circle-avatar" style="font-family:'Bookerly',Georgia,serif; font-weight:700;">Aa</span>
+              <span class="gpb-font-circle-label">Bookerly</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="ember" title="Amazon Ember (Kindle Modern Sans)">
+              <span class="gpb-font-circle-avatar" style="font-family:'Amazon Ember','Plus Jakarta Sans',sans-serif; font-weight:600;">Aa</span>
+              <span class="gpb-font-circle-label">Ember</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="baskerville" title="Baskerville (Kindle Classic Serif)">
+              <span class="gpb-font-circle-avatar" style="font-family:'Baskerville',serif;">Aa</span>
+              <span class="gpb-font-circle-label">Baskerville</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="palatino" title="Palatino (Kindle Book Serif)">
+              <span class="gpb-font-circle-avatar" style="font-family:'Palatino Linotype',Palatino,serif;">Aa</span>
+              <span class="gpb-font-circle-label">Palatino</span>
+            </button>
+            <button type="button" class="gpb-font-circle-item" data-font="literata" title="Literata (Classic E-Reader)">
               <span class="gpb-font-circle-avatar" style="font-family:'Literata',Georgia,serif;">Aa</span>
               <span class="gpb-font-circle-label">Literata</span>
             </button>
@@ -1540,6 +1592,24 @@
             <button type="button" class="gpb-layout-seg-btn" data-spread-mode="scroll">
               <span class="gpb-seg-check">✓</span>
               <span>Scroll</span>
+            </button>
+        </div>
+
+        <!-- Amazon Kindle Page Turn Animation Transition Selector -->
+        <div id="kindle-aa-page-turn-section" class="gpb-page-layout-block" style="margin-top:14px;">
+          <span class="gpb-section-title">Page turn animation</span>
+          <div class="gpb-layout-segmented">
+            <button type="button" class="gpb-layout-seg-btn active" data-page-transition="slide" title="Amazon Kindle Snappy 180ms Slide">
+              <span class="gpb-seg-check">✓</span>
+              <span>Slide</span>
+            </button>
+            <button type="button" class="gpb-layout-seg-btn" data-page-transition="instant" title="Instant E-ink Kindle Flip (0ms)">
+              <span class="gpb-seg-check">✓</span>
+              <span>Instant</span>
+            </button>
+            <button type="button" class="gpb-layout-seg-btn" data-page-transition="curl" title="3D Cylindrical Page Curl">
+              <span class="gpb-seg-check">✓</span>
+              <span>3D Curl</span>
             </button>
           </div>
         </div>
@@ -1906,10 +1976,15 @@
         </div>
       </div>
 
-      <!-- Right: Predictive Reading Time Left in Chapter + `1 / 180` Page Counter -->
-      <div class="gpb-scrubber-right-meta">
-        <span id="reader-time-left-pill" class="lirea-progress-label gpb-time-left-pill">1 min left in chapter</span>
-        <span id="reader-progress-text" class="lirea-progress-label gpb-progress-fraction">1 / 180</span>
+      <!-- Right: Kindle Location Index & Dynamic Reading Speed Estimation -->
+      <div class="gpb-scrubber-right-meta kindle-bottom-meta">
+        <div id="kindle-location-pill" class="kindle-location-cluster" title="Tap to cycle Kindle metrics (Loc / Time Left / %)">
+          <span id="kindle-loc-display" class="kindle-loc-badge">Loc 1</span>
+          <span class="kindle-loc-sep">•</span>
+          <span id="reader-time-left-pill" class="lirea-progress-label gpb-time-left-pill kindle-loc-metric">1 min left</span>
+          <span class="kindle-loc-sep">•</span>
+          <span id="reader-progress-text" class="lirea-progress-label gpb-progress-fraction kindle-progress-fraction">1 / 180</span>
+        </div>
         <span id="reader-Bookmark-pill" class="lirea-bm-indicator" hidden>★</span>
       </div>
     </footer>

@@ -11,6 +11,7 @@ import { ReaderGestureController } from './gestures.js';
 import { getOrComputePagination } from './pagination.js';
 import { applyReaderSettingsToDOM, getEffectiveAnimationMode } from './settings.js';
 import { readerTracking, countWords } from '../tracking/index.js';
+import { LireaXRayEngine } from './xray.js';
 
 export function isNewReaderEnabled() {
   if (typeof window === 'undefined') return false;
@@ -51,6 +52,7 @@ export class ModularReaderEngine {
     window.__lireaNewReaderGoToChapter = (chapterIndex) => this.goToChapter(chapterIndex);
     window.__lireaNewReaderGoToAnchor = (anchor) => this.goToAnchor(anchor);
     window.__lireaNewReader = this;
+    window.__lireaXRayEngine = new LireaXRayEngine();
 
     this.gestureController = new ReaderGestureController({
       onNext: () => this.turnNext(),
