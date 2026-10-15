@@ -16510,5 +16510,775 @@ body {
   box-shadow: 0 0 6px rgba(255, 153, 0, 0.4) !important;
 }
 
+/* ==========================================================================
+   AMAZON KINDLE MULTI-DEVICE WHISPERSYNC & DEVICE MANAGEMENT MODAL
+   ========================================================================== */
+.kindle-devices-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10050 !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: var(--font-kindle-sans, 'Amazon Ember', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif) !important;
+}
+
+.kindle-devices-modal.open {
+  display: flex !important;
+}
+
+.kindle-devices-backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgba(10, 15, 22, 0.82) !important;
+  backdrop-filter: blur(5px) !important;
+  -webkit-backdrop-filter: blur(5px) !important;
+}
+
+.kindle-devices-dialog {
+  position: relative !important;
+  width: 780px !important;
+  max-width: 94vw !important;
+  max-height: 88vh !important;
+  background: #19222d !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  color: #e5e7eb !important;
+  animation: kindleModalZoom 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes kindleModalZoom {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.kindle-devices-dialog-header {
+  padding: 16px 22px !important;
+  background: #131921 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.kindle-devices-header-title-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.kindle-devices-header-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  color: #ff9900 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+}
+
+.kindle-devices-title {
+  margin: 0 !important;
+  font-size: 1.25rem !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.2px !important;
+}
+
+.kindle-devices-close-btn {
+  background: transparent !important;
+  border: none !important;
+  color: #9ca3af !important;
+  font-size: 20px !important;
+  cursor: pointer !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.15s ease !important;
+}
+
+.kindle-devices-close-btn:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+/* Whispersync Status Strip */
+.kindle-devices-status-strip {
+  padding: 12px 22px !important;
+  background: #0f1722 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 16px !important;
+}
+
+.kindle-devices-status-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.kindle-whispersync-pulse-dot {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  background: #00d68f !important;
+  box-shadow: 0 0 10px #00d68f !important;
+  flex-shrink: 0 !important;
+  animation: kindlePulseRing 2s infinite !important;
+}
+
+@keyframes kindlePulseRing {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 214, 143, 0.7); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(0, 214, 143, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 214, 143, 0); }
+}
+
+.kindle-devices-status-text {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.kindle-devices-status-text strong {
+  font-size: 13px !important;
+  color: #ffffff !important;
+}
+
+.kindle-devices-status-text span {
+  font-size: 11.5px !important;
+  color: #9ca3af !important;
+  line-height: 1.35 !important;
+}
+
+.kindle-toggle-label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  user-select: none !important;
+}
+
+.kindle-toggle-label input[type="checkbox"] {
+  display: none !important;
+}
+
+.kindle-toggle-slider {
+  width: 38px !important;
+  height: 20px !important;
+  background: #374151 !important;
+  border-radius: 20px !important;
+  position: relative !important;
+  transition: background 0.2s ease !important;
+}
+
+.kindle-toggle-slider::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 2px !important;
+  left: 2px !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.kindle-toggle-label input:checked + .kindle-toggle-slider {
+  background: #ff9900 !important;
+}
+
+.kindle-toggle-label input:checked + .kindle-toggle-slider::after {
+  transform: translateX(18px) !important;
+}
+
+.kindle-toggle-text {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #e5e7eb !important;
+}
+
+/* Active Default Delivery Banner */
+.kindle-devices-default-banner {
+  padding: 12px 22px !important;
+  background: rgba(255, 153, 0, 0.08) !important;
+  border-bottom: 1px solid rgba(255, 153, 0, 0.2) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+.kindle-default-banner-icon {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 153, 0, 0.15) !important;
+  color: #ff9900 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.kindle-default-banner-info {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.kindle-default-banner-label {
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.6px !important;
+  color: #fbd38d !important;
+  font-weight: 600 !important;
+}
+
+.kindle-default-banner-name {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+.kindle-btn-add-device {
+  background: #232f3e !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 7px 14px !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  transition: all 0.15s ease !important;
+}
+
+.kindle-btn-add-device:hover {
+  background: #2d3b4d !important;
+  border-color: #ff9900 !important;
+  color: #ff9900 !important;
+}
+
+/* Add Device Collapsible Form */
+.kindle-add-device-drawer {
+  padding: 16px 22px !important;
+  background: #131a24 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  animation: kindleFadeIn 0.2s ease !important;
+}
+
+@keyframes kindleFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.kindle-add-device-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+.kindle-add-device-head {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.kindle-add-device-head h4 {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.kindle-add-cancel-btn {
+  background: transparent !important;
+  border: none !important;
+  color: #9ca3af !important;
+  font-size: 15px !important;
+  cursor: pointer !important;
+}
+
+.kindle-add-device-form {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+.kindle-form-row {
+  display: flex !important;
+  gap: 14px !important;
+  align-items: flex-end !important;
+}
+
+.kindle-form-group {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+}
+
+.kindle-form-group label {
+  font-size: 11.5px !important;
+  color: #cbd5e1 !important;
+  font-weight: 600 !important;
+}
+
+.kindle-form-group input,
+.kindle-form-group select {
+  background: #1f2937 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  font-size: 12.5px !important;
+  padding: 8px 12px !important;
+  border-radius: 5px !important;
+  outline: none !important;
+  font-family: inherit !important;
+  transition: border-color 0.15s ease !important;
+}
+
+.kindle-form-group input:focus,
+.kindle-form-group select:focus {
+  border-color: #ff9900 !important;
+  box-shadow: 0 0 0 2px rgba(255, 153, 0, 0.25) !important;
+}
+
+.kindle-input-group-email {
+  display: flex !important;
+  align-items: center !important;
+  background: #1f2937 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 5px !important;
+  overflow: hidden !important;
+}
+
+.kindle-input-group-email input {
+  border: none !important;
+  background: transparent !important;
+  flex: 1 !important;
+  border-radius: 0 !important;
+}
+
+.kindle-email-domain {
+  padding: 0 12px !important;
+  color: #ff9900 !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  user-select: none !important;
+  background: rgba(255, 153, 0, 0.1) !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.kindle-form-actions-inline {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.kindle-btn-submit-device {
+  background: #ffd814 !important;
+  border: 1px solid #fcd200 !important;
+  color: #0f1111 !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  padding: 8px 18px !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: background 0.15s ease !important;
+}
+
+.kindle-btn-submit-device:hover {
+  background: #f7ca00 !important;
+}
+
+/* Dialog Body & Device Cards */
+.kindle-devices-dialog-body {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 18px 22px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+
+.kindle-devices-section-head {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+
+.kindle-devices-section-title {
+  margin: 0 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+.kindle-devices-hint {
+  font-size: 11.5px !important;
+  color: #9ca3af !important;
+}
+
+.kindle-devices-cards-container {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+/* Individual Device Card */
+.kindle-device-card {
+  background: #232f3e !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  padding: 14px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.kindle-device-card:hover {
+  border-color: rgba(255, 153, 0, 0.5) !important;
+}
+
+.kindle-device-card.is-default {
+  border: 1.5px solid #ff9900 !important;
+  background: #263345 !important;
+  box-shadow: 0 4px 18px rgba(255, 153, 0, 0.12) !important;
+}
+
+.kindle-device-card-header {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+}
+
+.kindle-device-icon-box {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #ff9900 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.kindle-device-card.is-default .kindle-device-icon-box {
+  background: rgba(255, 153, 0, 0.15) !important;
+  border-color: rgba(255, 153, 0, 0.3) !important;
+}
+
+.kindle-device-main-info {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.kindle-device-name-row {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+.kindle-device-title {
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+.kindle-badge-default {
+  background: #ffd814 !important;
+  color: #0f1111 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  padding: 2px 7px !important;
+  border-radius: 3px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+}
+
+.kindle-badge-browser {
+  background: rgba(38, 208, 124, 0.15) !important;
+  color: #26d07c !important;
+  border: 1px solid rgba(38, 208, 124, 0.3) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  padding: 1px 6px !important;
+  border-radius: 3px !important;
+  text-transform: uppercase !important;
+}
+
+.kindle-device-model-desc {
+  font-size: 12px !important;
+  color: #cbd5e1 !important;
+}
+
+.kindle-device-meta-row {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  font-size: 11px !important;
+  color: #9ca3af !important;
+}
+
+.kindle-device-meta-item strong {
+  color: #e5e7eb !important;
+}
+
+.kindle-device-email-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #18202c !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 4px !important;
+  padding: 4px 8px !important;
+  font-size: 11px !important;
+  color: #93c5fd !important;
+  font-family: monospace !important;
+}
+
+.kindle-device-copy-email-btn {
+  background: transparent !important;
+  border: none !important;
+  color: #ff9900 !important;
+  font-size: 10.5px !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  font-weight: 600 !important;
+  font-family: inherit !important;
+}
+
+.kindle-device-copy-email-btn:hover {
+  text-decoration: underline !important;
+}
+
+/* Device Card Actions */
+.kindle-device-card-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  padding-top: 8px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.kindle-btn-card-default {
+  background: #ffd814 !important;
+  border: 1px solid #fcd200 !important;
+  color: #0f1111 !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  padding: 6px 12px !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+.kindle-btn-card-default:hover {
+  background: #f7ca00 !important;
+}
+
+.kindle-btn-card-default.is-active {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: #9ca3af !important;
+  cursor: default !important;
+}
+
+.kindle-btn-card-sync {
+  background: #1e293b !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  padding: 6px 12px !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  transition: all 0.15s ease !important;
+}
+
+.kindle-btn-card-sync:hover {
+  background: #283548 !important;
+  border-color: #ff9900 !important;
+  color: #ff9900 !important;
+}
+
+.kindle-btn-card-sync.syncing svg {
+  animation: kindleSpin 0.7s linear infinite !important;
+}
+
+@keyframes kindleSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.kindle-btn-card-action {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: #cbd5e1 !important;
+  font-size: 11px !important;
+  padding: 5px 10px !important;
+  border-radius: 4px !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+.kindle-btn-card-action:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.kindle-btn-card-action.danger:hover {
+  color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.1) !important;
+}
+
+/* Send to Kindle Section */
+.kindle-send-to-kindle-section {
+  background: #141b24 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  padding: 14px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin-top: 6px !important;
+}
+
+.kindle-stk-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  color: #ff9900 !important;
+}
+
+.kindle-stk-header h4 {
+  margin: 0 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+.kindle-stk-desc {
+  margin: 0 !important;
+  font-size: 11.5px !important;
+  color: #9ca3af !important;
+  line-height: 1.4 !important;
+}
+
+.kindle-stk-approved-list {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: 4px !important;
+}
+
+.kindle-stk-email-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: #1f2937 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 20px !important;
+  padding: 4px 12px !important;
+  font-size: 11.5px !important;
+  color: #e5e7eb !important;
+}
+
+.stk-email-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: #26d07c !important;
+}
+
+.stk-email-tag {
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  color: #9ca3af !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.4px !important;
+}
+
+/* Dialog Footer */
+.kindle-devices-dialog-footer {
+  padding: 14px 22px !important;
+  background: #131921 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.kindle-devices-footer-note {
+  font-size: 11px !important;
+  color: #9ca3af !important;
+}
+
+.kindle-devices-done-btn {
+  background: #ffd814 !important;
+  border: 1px solid #fcd200 !important;
+  color: #0f1111 !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  padding: 8px 24px !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease !important;
+}
+
+.kindle-devices-done-btn:hover {
+  background: #f7ca00 !important;
+}
+
+@media (max-width: 640px) {
+  .kindle-form-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .kindle-devices-status-strip {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+  .kindle-device-card-actions {
+    justify-content: stretch !important;
+  }
+  .kindle-btn-card-default,
+  .kindle-btn-card-sync {
+    flex: 1 !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+}
+
+
 
 

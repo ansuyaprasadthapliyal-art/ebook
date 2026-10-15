@@ -444,7 +444,7 @@
             </svg>
             <div class="deliver-text">
               <span class="deliver-sub">Deliver to</span>
-              <span class="deliver-target">Kindle Cloud Reader</span>
+              <span class="deliver-target" id="amazon-deliver-target-label">Kindle Cloud Reader</span>
             </div>
           </div>
         </div>
@@ -554,6 +554,16 @@
                     <span class="g-switcher-action-label">Add another account</span>
                   </button>
 
+                  <button type="button" id="account-manage-devices-btn" class="g-switcher-action-row devices-row">
+                    <span class="g-switcher-action-icon devices-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                      </svg>
+                    </span>
+                    <span class="g-switcher-action-label">Manage Your Content &amp; Devices</span>
+                  </button>
+
                   <button type="button" id="account-signout-all-btn" class="g-switcher-action-row signout-row">
                     <span class="g-switcher-action-icon signout-icon" aria-hidden="true">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -577,6 +587,7 @@
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="free">Prime &amp; Free</button>
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="recent">Your Kindle Library</button>
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="uploads" id="gpb-uploads-tab-btn">Personal Documents</button>
+        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" id="amazon-subnav-devices-btn" title="Manage Registered Kindle Devices &amp; Default Delivery"><span style="margin-right:4px;">📱</span>Manage Devices</button>
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab" id="gpb-genres-tab-btn">Kindle Genres ▾</button>
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab kindle-insights-subnav-tab" id="amazon-subnav-insights-btn" title="View Kindle Reading Insights &amp; Streaks"><span style="color:#ff9900; margin-right:4px;">🔥</span>Reading Insights</button>
       </nav>
@@ -2412,6 +2423,152 @@
     <div class="pwa-banner-actions">
       <button type="button" id="pwa-install-btn" class="pwa-btn pwa-btn-install">Install</button>
       <button type="button" id="pwa-dismiss-btn" class="pwa-btn pwa-btn-dismiss">Later</button>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       AMAZON KINDLE MULTI-DEVICE WHISPERSYNC DELIVERY & MANAGEMENT DIALOG
+       - Manage Registered Devices (Paperwhite, Oasis, Scribe, Cloud Reader, iOS, Android)
+       - Set Default Delivery Destination (updates Topbar 'Deliver to' pill)
+       - One-Click Whispersync Sync Pulse
+       - Device-Specific Send-to-Kindle (@kindle.com) Email Addresses
+       - Register New Kindle Device
+       ======================================================== -->
+  <div id="kindle-devices-modal" class="kindle-devices-modal" style="display:none;" role="dialog" aria-modal="true" aria-label="Manage Your Devices &amp; Whispersync Delivery">
+    <div id="kindle-devices-backdrop" class="kindle-devices-backdrop"></div>
+    <div class="kindle-devices-dialog">
+      <!-- Dialog Header -->
+      <div class="kindle-devices-dialog-header">
+        <div class="kindle-devices-header-title-wrap">
+          <div class="kindle-devices-header-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+            <span>Kindle Devices</span>
+          </div>
+          <h3 class="kindle-devices-title">Manage Your Content and Devices</h3>
+        </div>
+        <button id="kindle-devices-close-btn" class="kindle-devices-close-btn" type="button" aria-label="Close Devices Dialog">✕</button>
+      </div>
+
+      <!-- Whispersync Status Strip -->
+      <div class="kindle-devices-status-strip">
+        <div class="kindle-devices-status-left">
+          <span class="kindle-whispersync-pulse-dot"></span>
+          <div class="kindle-devices-status-text">
+            <strong>Whispersync Device Synchronization</strong>
+            <span>Automatically syncs bookmarks, furthest read position, and notes across all your registered Kindle hardware and apps.</span>
+          </div>
+        </div>
+        <div class="kindle-devices-status-right">
+          <label class="kindle-toggle-label" for="kindle-whispersync-toggle">
+            <input type="checkbox" id="kindle-whispersync-toggle" checked>
+            <span class="kindle-toggle-slider"></span>
+            <span class="kindle-toggle-text">Enabled</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Active Default Delivery Banner -->
+      <div class="kindle-devices-default-banner">
+        <div class="kindle-default-banner-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </div>
+        <div class="kindle-default-banner-info">
+          <span class="kindle-default-banner-label">Current Default Delivery Destination</span>
+          <span class="kindle-default-banner-name" id="kindle-modal-default-device-name">Kindle Cloud Reader (This Web Browser)</span>
+        </div>
+        <button type="button" id="kindle-open-add-device-btn" class="kindle-btn-add-device">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Register New Device</span>
+        </button>
+      </div>
+
+      <!-- Add Device Collapsible Form -->
+      <div id="kindle-add-device-drawer" class="kindle-add-device-drawer" style="display:none;">
+        <div class="kindle-add-device-card">
+          <div class="kindle-add-device-head">
+            <h4>Register a New Kindle Device or Reading App</h4>
+            <button type="button" id="kindle-cancel-add-device-btn" class="kindle-add-cancel-btn">✕</button>
+          </div>
+          <form id="kindle-add-device-form" class="kindle-add-device-form" onsubmit="return false;">
+            <div class="kindle-form-row">
+              <div class="kindle-form-group">
+                <label for="kindle-new-device-name">Device Name *</label>
+                <input type="text" id="kindle-new-device-name" placeholder="e.g. My Paperwhite, iPad Pro" required>
+              </div>
+              <div class="kindle-form-group">
+                <label for="kindle-new-device-type">Device Hardware / Model</label>
+                <select id="kindle-new-device-type">
+                  <option value="paperwhite">Kindle Paperwhite (11th Gen - 6.8")</option>
+                  <option value="oasis">Kindle Oasis (10th Gen - 7.0")</option>
+                  <option value="scribe">Kindle Scribe (10.2" with Pen)</option>
+                  <option value="phone">Kindle for iOS (iPhone / iPad)</option>
+                  <option value="android">Kindle for Android</option>
+                  <option value="cloud_reader">Kindle Cloud Reader (Web Browser)</option>
+                </select>
+              </div>
+            </div>
+            <div class="kindle-form-row">
+              <div class="kindle-form-group">
+                <label for="kindle-new-device-email-prefix">Send-to-Kindle Email Handle</label>
+                <div class="kindle-input-group-email">
+                  <input type="text" id="kindle-new-device-email-prefix" placeholder="username_device">
+                  <span class="kindle-email-domain">@kindle.com</span>
+                </div>
+              </div>
+              <div class="kindle-form-actions-inline">
+                <button type="submit" id="kindle-submit-new-device-btn" class="kindle-btn-submit-device">Register Device</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Registered Devices List -->
+      <div class="kindle-devices-dialog-body">
+        <div class="kindle-devices-section-head">
+          <h4 class="kindle-devices-section-title">Your Registered Kindle Devices (<span id="kindle-devices-count">4</span>)</h4>
+          <span class="kindle-devices-hint">Click "Set as Default" to designate where 1-Click purchases and samples are delivered wirelessly.</span>
+        </div>
+        <div id="kindle-devices-cards-container" class="kindle-devices-cards-container">
+          <!-- Rendered dynamically by renderKindleDevicesList() in app.js -->
+        </div>
+
+        <!-- Send to Kindle Preferences & Approved Email List -->
+        <div class="kindle-send-to-kindle-section">
+          <div class="kindle-stk-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <h4>Approved Personal Document E-mail List</h4>
+          </div>
+          <p class="kindle-stk-desc">To send documents (.epub, .pdf, .mobi, .docx) to your Kindle devices, send them from an approved email address below:</p>
+          <div class="kindle-stk-approved-list">
+            <div class="kindle-stk-email-pill">
+              <span class="stk-email-dot"></span>
+              <span id="kindle-stk-user-email">reader@gmail.com</span>
+              <span class="stk-email-tag">Primary Verified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dialog Footer -->
+      <div class="kindle-devices-dialog-footer">
+        <div class="kindle-devices-footer-note">
+          <span>Powered by Amazon Whispersync Cloud Engine • Instant wireless synchronization</span>
+        </div>
+        <button id="kindle-devices-done-btn" class="kindle-devices-done-btn" type="button">Done</button>
+      </div>
     </div>
   </div>
 

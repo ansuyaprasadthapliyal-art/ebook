@@ -11213,6 +11213,7 @@ function initKindleReaderFeatures() {
 
   updateKindleInsightsUI();
   startKindleReadingTracker();
+  initKindleDeviceManagement();
 }
 
 const KINDLE_INSIGHTS_KEY = 'kindle_reading_insights_v1';
@@ -11442,6 +11443,505 @@ function startKindleReadingTracker() {
       updateKindleInsightsUI();
     }
   }, 10000);
+}
+
+// ==========================================================================
+// AMAZON KINDLE MULTI-DEVICE WHISPERSYNC & DEVICE MANAGEMENT ENGINE
+// ==========================================================================
+const KINDLE_DEVICES_KEY = 'kindle_registered_devices_v1';
+const KINDLE_DEFAULT_DEVICE_KEY = 'kindle_default_device_id';
+
+const INITIAL_KINDLE_DEVICES = [
+  {
+    id: 'dev_cloud_reader',
+    name: 'Kindle Cloud Reader (This Web Browser)',
+    type: 'cloud_reader',
+    model: 'Kindle Web Cloud Reader (Chrome / Windows)',
+    email: 'cloud_reader@kindle.com',
+    serial: 'CR-9481-WIND-001',
+    firmware: 'Web 2.8.4',
+    lastSync: 'Just now',
+    isCurrentBrowser: true,
+    isDefault: true
+  },
+  {
+    id: 'dev_paperwhite_11',
+    name: "Alex's Kindle Paperwhite",
+    type: 'paperwhite',
+    model: 'Kindle Paperwhite 11th Gen (16GB, 6.8" 300 ppi)',
+    email: 'alex_paperwhite@kindle.com',
+    serial: 'G001LG0691234AB8',
+    firmware: '5.16.8 (Up to date)',
+    lastSync: '4 minutes ago',
+    isCurrentBrowser: false,
+    isDefault: false
+  },
+  {
+    id: 'dev_oasis_10',
+    name: "Alex's Kindle Oasis",
+    type: 'oasis',
+    model: 'Kindle Oasis 10th Gen (32GB, Graphite, Warm Light)',
+    email: 'alex_oasis@kindle.com',
+    serial: 'G000WM0987654CD2',
+    firmware: '5.16.8 (Up to date)',
+    lastSync: 'Yesterday',
+    isCurrentBrowser: false,
+    isDefault: false
+  },
+  {
+    id: 'dev_iphone_15',
+    name: "Alex's iPhone 15 Pro",
+    type: 'phone',
+    model: 'Kindle for iOS (v6.92)',
+    email: 'alex_ios@kindle.com',
+    serial: 'IPHONE-15P-KDL-77',
+    firmware: 'iOS 18.0',
+    lastSync: '1 hour ago',
+    isCurrentBrowser: false,
+    isDefault: false
+  }
+];
+
+function getKindleDevices() {
+  try {
+    const raw = localStorage.getItem(KINDLE_DEVICES_KEY);
+    if (!raw) {
+      localStorage.setItem(KINDLE_DEVICES_KEY, JSON.stringify(INITIAL_KINDLE_DEVICES));
+      return INITIAL_KINDLE_DEVICES;
+    }
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) && parsed.length > 0 ? parsed : INITIAL_KINDLE_DEVICES;
+  } catch (e) {
+    return INITIAL_KINDLE_DEVICES;
+  }
+}
+
+function saveKindleDevices(devices) {
+  try {
+    localStorage.setItem(KINDLE_DEVICES_KEY, JSON.stringify(devices));
+  } catch (e) {}
+}
+
+function getDefaultKindleDevice() {
+  const devices = getKindleDevices();
+  const def = devices.find(d => d.isDefault);
+  return def || devices[0];
+}
+
+function setDefaultKindleDevice(deviceId) {
+  const devices = getKindleDevices();
+  let selected = null;
+  devices.forEach(d => {
+    if (d.id === deviceId) {
+      d.isDefault = true;
+      selected = d;
+    } else {
+      d.isDefault = false;
+    }
+  });
+  if (selected) {
+    saveKindleDevices(devices);
+    localStorage.setItem(KINDLE_DEFAULT_DEVICE_KEY, selected.id);
+    updateDeliverTargetPill();
+    renderKindleDevicesList();
+    if (typeof showGpbToast === 'function') {
+      showGpbToast(`Default Kindle delivery set to: ${selected.name}`);
+    }
+  }
+}
+
+function updateDeliverTargetPill() {
+  const defDevice = getDefaultKindleDevice();
+  if (!defDevice) return;
+  const labelEl = document.getElementById('amazon-deliver-target-label');
+  const pillEl = document.getElementById('amazon-deliver-pill');
+  const modalLabelEl = document.getElementById('kindle-modal-default-device-name');
+  if (labelEl) {
+    let displayName = defDevice.name;
+    if (defDevice.type === 'cloud_reader') {
+      displayName = 'Kindle Cloud Reader';
+    } else if (displayName.length > 24) {
+      displayName = `${displayName.slice(0, 22)}...`;
+    }
+    labelEl.textContent = displayName;
+  }
+  if (pillEl) {
+    pillEl.setAttribute('title', `Deliver to: ${defDevice.name}`);
+  }
+  if (modalLabelEl) {
+    modalLabelEl.textContent = defDevice.name;
+  }
+}
+
+function getDeviceTypeIconSVG(type) {
+  switch (type) {
+    case 'paperwhite':
+    case 'oasis':
+      return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+        <line x1="8" y1="6" x2="16" y2="6"></line>
+        <line x1="8" y1="10" x2="16" y2="10"></line>
+        <line x1="8" y1="14" x2="13" y2="14"></line>
+      </svg>`;
+    case 'scribe':
+      return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="2" width="18" height="20" rx="2"></rect>
+        <path d="M16 2v4a2 2 0 0 0 2 2h4"></path>
+        <line x1="8" y1="18" x2="16" y2="18"></line>
+      </svg>`;
+    case 'phone':
+    case 'android':
+      return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+      </svg>`;
+    case 'cloud_reader':
+    default:
+      return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+        <line x1="8" y1="21" x2="16" y2="21"></line>
+        <line x1="12" y1="17" x2="12" y2="21"></line>
+      </svg>`;
+  }
+}
+
+function renderKindleDevicesList() {
+  const container = document.getElementById('kindle-devices-cards-container');
+  const countEl = document.getElementById('kindle-devices-count');
+  const userEmailEl = document.getElementById('kindle-stk-user-email');
+  if (!container) return;
+
+  const devices = getKindleDevices();
+  if (countEl) countEl.textContent = String(devices.length);
+
+  const activeEmail = (currentUser && currentUser.email) ? currentUser.email : 'reader@gmail.com';
+  if (userEmailEl) userEmailEl.textContent = activeEmail;
+
+  container.innerHTML = devices.map(device => {
+    const isDef = Boolean(device.isDefault);
+    const isBrowser = Boolean(device.isCurrentBrowser);
+    const iconSvg = getDeviceTypeIconSVG(device.type);
+
+    return `
+      <div class="kindle-device-card ${isDef ? 'is-default' : ''}" data-device-id="${escapeHTML(device.id)}">
+        <div class="kindle-device-card-header">
+          <div class="kindle-device-icon-box">
+            ${iconSvg}
+          </div>
+          <div class="kindle-device-main-info">
+            <div class="kindle-device-name-row">
+              <span class="kindle-device-title">${escapeHTML(device.name)}</span>
+              ${isDef ? `<span class="kindle-badge-default">★ Default Delivery Target</span>` : ''}
+              ${isBrowser ? `<span class="kindle-badge-browser">This Browser</span>` : ''}
+            </div>
+            <div class="kindle-device-model-desc">${escapeHTML(device.model || 'Amazon Kindle E-Reader')}</div>
+            <div class="kindle-device-meta-row">
+              <div class="kindle-device-meta-item">Serial: <strong>${escapeHTML(device.serial || 'CR-0000')}</strong></div>
+              <div class="kindle-device-meta-item">Firmware: <strong>${escapeHTML(device.firmware || 'Latest')}</strong></div>
+              <div class="kindle-device-meta-item">Last Synced: <strong class="kindle-last-sync-time">${escapeHTML(device.lastSync || 'Recently')}</strong></div>
+            </div>
+            <div style="margin-top:4px;">
+              <div class="kindle-device-email-badge">
+                <span>✉ ${escapeHTML(device.email || '')}</span>
+                <button type="button" class="kindle-device-copy-email-btn" data-copy-email="${escapeHTML(device.email || '')}">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="kindle-device-card-actions">
+          <button type="button" class="kindle-btn-card-default ${isDef ? 'is-active' : ''}" data-set-default="${escapeHTML(device.id)}" ${isDef ? 'disabled' : ''}>
+            ${isDef ? '✓ Default Target' : 'Set as Default Delivery'}
+          </button>
+          <button type="button" class="kindle-btn-card-sync" data-sync-device="${escapeHTML(device.id)}">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+            </svg>
+            <span>Sync Device</span>
+          </button>
+          <button type="button" class="kindle-btn-card-action" data-rename-device="${escapeHTML(device.id)}">Rename</button>
+          ${devices.length > 1 ? `<button type="button" class="kindle-btn-card-action danger" data-deregister-device="${escapeHTML(device.id)}">Deregister</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Bind event listeners on card action buttons
+  container.querySelectorAll('[data-set-default]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-set-default');
+      setDefaultKindleDevice(id);
+    });
+  });
+
+  container.querySelectorAll('[data-sync-device]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-sync-device');
+      syncKindleDevice(id, btn);
+    });
+  });
+
+  container.querySelectorAll('[data-rename-device]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-rename-device');
+      const dev = getKindleDevices().find(d => d.id === id);
+      if (!dev) return;
+      const newName = window.prompt('Enter new name for this Kindle device:', dev.name);
+      if (newName && newName.trim()) {
+        renameKindleDevice(id, newName.trim());
+      }
+    });
+  });
+
+  container.querySelectorAll('[data-deregister-device]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-deregister-device');
+      const dev = getKindleDevices().find(d => d.id === id);
+      if (!dev) return;
+      const ok = window.confirm(`Are you sure you want to deregister "${dev.name}"? It will no longer receive Whispersync updates or books.`);
+      if (ok) {
+        deregisterKindleDevice(id);
+      }
+    });
+  });
+
+  container.querySelectorAll('[data-copy-email]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const email = btn.getAttribute('data-copy-email');
+      if (email && navigator.clipboard) {
+        navigator.clipboard.writeText(email).then(() => {
+          if (typeof showGpbToast === 'function') {
+            showGpbToast(`Copied ${email} to clipboard`);
+          }
+        }).catch(() => {
+          if (typeof showGpbToast === 'function') {
+            showGpbToast(`Send-to-Kindle address: ${email}`);
+          }
+        });
+      }
+    });
+  });
+}
+
+function syncKindleDevice(deviceId, btnElement) {
+  const devices = getKindleDevices();
+  const dev = devices.find(d => d.id === deviceId);
+  if (!dev) return;
+
+  if (btnElement) {
+    btnElement.classList.add('syncing');
+    const span = btnElement.querySelector('span');
+    if (span) span.textContent = 'Syncing...';
+  }
+
+  // Also trigger central Whispersync sync
+  if (typeof syncKindleWhispersync === 'function') {
+    syncKindleWhispersync(false);
+  }
+
+  setTimeout(() => {
+    dev.lastSync = 'Just now';
+    saveKindleDevices(devices);
+    renderKindleDevicesList();
+    if (typeof showGpbToast === 'function') {
+      showGpbToast(`Whispersync: Pushed reading position & library to ${dev.name}`);
+    }
+  }, 600);
+}
+
+function renameKindleDevice(deviceId, newName) {
+  const devices = getKindleDevices();
+  const dev = devices.find(d => d.id === deviceId);
+  if (!dev) return;
+  dev.name = newName;
+  saveKindleDevices(devices);
+  updateDeliverTargetPill();
+  renderKindleDevicesList();
+  if (typeof showGpbToast === 'function') {
+    showGpbToast(`Device renamed to: ${newName}`);
+  }
+}
+
+function deregisterKindleDevice(deviceId) {
+  let devices = getKindleDevices();
+  if (devices.length <= 1) {
+    if (typeof showGpbToast === 'function') {
+      showGpbToast('Cannot deregister the only remaining Kindle device.');
+    }
+    return;
+  }
+  const target = devices.find(d => d.id === deviceId);
+  const wasDefault = target ? target.isDefault : false;
+  devices = devices.filter(d => d.id !== deviceId);
+  if (wasDefault && devices.length > 0) {
+    devices[0].isDefault = true;
+  }
+  saveKindleDevices(devices);
+  updateDeliverTargetPill();
+  renderKindleDevicesList();
+  if (typeof showGpbToast === 'function') {
+    showGpbToast(`Device deregistered successfully.`);
+  }
+}
+
+function registerNewKindleDevice({ name, type, emailPrefix }) {
+  if (!name || !name.trim()) return false;
+  const devices = getKindleDevices();
+  const cleanName = name.trim();
+  const cleanType = type || 'paperwhite';
+  const handle = emailPrefix && emailPrefix.trim() ? emailPrefix.trim().toLowerCase().replace(/[^a-z0-9_]/g, '') : cleanName.toLowerCase().replace(/[^a-z0-9]/g, '_');
+  const email = `${handle}@kindle.com`;
+  
+  const modelMap = {
+    paperwhite: 'Kindle Paperwhite 11th Gen (6.8" 300 ppi)',
+    oasis: 'Kindle Oasis 10th Gen (7.0" Warm Light)',
+    scribe: 'Kindle Scribe (10.2" with Pen)',
+    phone: 'Kindle for iOS (iPhone / iPad)',
+    android: 'Kindle for Android',
+    cloud_reader: 'Kindle Cloud Reader (Web Browser)'
+  };
+
+  const newDevice = {
+    id: `dev_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+    name: cleanName,
+    type: cleanType,
+    model: modelMap[cleanType] || 'Kindle Hardware Device',
+    email,
+    serial: `G091${Math.random().toString(36).substring(2, 10).toUpperCase()}`,
+    firmware: '5.16.8 (Latest)',
+    lastSync: 'Just now',
+    isCurrentBrowser: false,
+    isDefault: false
+  };
+
+  devices.push(newDevice);
+  saveKindleDevices(devices);
+  renderKindleDevicesList();
+  if (typeof showGpbToast === 'function') {
+    showGpbToast(`Registered new device: ${cleanName}`);
+  }
+  return true;
+}
+
+function openKindleDevicesModal() {
+  const modal = document.getElementById('kindle-devices-modal');
+  if (!modal) return;
+  renderKindleDevicesList();
+  updateDeliverTargetPill();
+  modal.style.display = 'flex';
+  modal.classList.add('open');
+}
+
+function closeKindleDevicesModal() {
+  const modal = document.getElementById('kindle-devices-modal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.style.display = 'none';
+  const drawer = document.getElementById('kindle-add-device-drawer');
+  if (drawer) drawer.style.display = 'none';
+}
+
+function initKindleDeviceManagement() {
+  updateDeliverTargetPill();
+
+  const deliverPill = document.getElementById('amazon-deliver-pill');
+  if (deliverPill) {
+    deliverPill.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openKindleDevicesModal();
+    });
+  }
+
+  const subnavDevicesBtn = document.getElementById('amazon-subnav-devices-btn');
+  if (subnavDevicesBtn) {
+    subnavDevicesBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openKindleDevicesModal();
+    });
+  }
+
+  const accountManageBtn = document.getElementById('account-manage-devices-btn');
+  if (accountManageBtn) {
+    accountManageBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const panel = document.getElementById('account-dropdown-panel');
+      if (panel) panel.hidden = true;
+      openKindleDevicesModal();
+    });
+  }
+
+  const closeBtn = document.getElementById('kindle-devices-close-btn');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeKindleDevicesModal);
+  }
+
+  const doneBtn = document.getElementById('kindle-devices-done-btn');
+  if (doneBtn) {
+    doneBtn.addEventListener('click', closeKindleDevicesModal);
+  }
+
+  const backdrop = document.getElementById('kindle-devices-backdrop');
+  if (backdrop) {
+    backdrop.addEventListener('click', closeKindleDevicesModal);
+  }
+
+  const openAddBtn = document.getElementById('kindle-open-add-device-btn');
+  const cancelAddBtn = document.getElementById('kindle-cancel-add-device-btn');
+  const addDrawer = document.getElementById('kindle-add-device-drawer');
+  if (openAddBtn && addDrawer) {
+    openAddBtn.addEventListener('click', () => {
+      const willOpen = addDrawer.style.display === 'none';
+      addDrawer.style.display = willOpen ? 'block' : 'none';
+      if (willOpen) {
+        const nameInput = document.getElementById('kindle-new-device-name');
+        if (nameInput) nameInput.focus();
+      }
+    });
+  }
+  if (cancelAddBtn && addDrawer) {
+    cancelAddBtn.addEventListener('click', () => {
+      addDrawer.style.display = 'none';
+    });
+  }
+
+  const addForm = document.getElementById('kindle-add-device-form');
+  if (addForm) {
+    addForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('kindle-new-device-name');
+      const typeSelect = document.getElementById('kindle-new-device-type');
+      const emailPrefixInput = document.getElementById('kindle-new-device-email-prefix');
+      const nameVal = nameInput ? nameInput.value : '';
+      const typeVal = typeSelect ? typeSelect.value : 'paperwhite';
+      const emailVal = emailPrefixInput ? emailPrefixInput.value : '';
+      if (nameVal && nameVal.trim()) {
+        registerNewKindleDevice({ name: nameVal, type: typeVal, emailPrefix: emailVal });
+        if (nameInput) nameInput.value = '';
+        if (emailPrefixInput) emailPrefixInput.value = '';
+        if (addDrawer) addDrawer.style.display = 'none';
+      }
+    });
+  }
+
+  const toggle = document.getElementById('kindle-whispersync-toggle');
+  if (toggle) {
+    toggle.addEventListener('change', () => {
+      const isEnabled = toggle.checked;
+      const text = toggle.closest('.kindle-toggle-label')?.querySelector('.kindle-toggle-text');
+      if (text) text.textContent = isEnabled ? 'Enabled' : 'Disabled';
+      if (typeof showGpbToast === 'function') {
+        showGpbToast(isEnabled ? 'Whispersync device synchronization enabled.' : 'Whispersync device synchronization paused.');
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const modal = document.getElementById('kindle-devices-modal');
+      if (modal && modal.classList.contains('open')) {
+        closeKindleDevicesModal();
+      }
+    }
+  });
 }
 
 // ==========================================================================
@@ -12128,6 +12628,19 @@ window.generateKindleCitationExportText = generateKindleCitationExportText;
 window.openKindleExportModal = openKindleExportModal;
 window.closeKindleExportModal = closeKindleExportModal;
 window.setHighlightsAndNotes = (hn) => { highlightsAndNotes = Array.isArray(hn) ? hn : []; };
+
+window.getKindleDevices = getKindleDevices;
+window.saveKindleDevices = saveKindleDevices;
+window.getDefaultKindleDevice = getDefaultKindleDevice;
+window.setDefaultKindleDevice = setDefaultKindleDevice;
+window.syncKindleDevice = syncKindleDevice;
+window.renameKindleDevice = renameKindleDevice;
+window.deregisterKindleDevice = deregisterKindleDevice;
+window.registerNewKindleDevice = registerNewKindleDevice;
+window.openKindleDevicesModal = openKindleDevicesModal;
+window.closeKindleDevicesModal = closeKindleDevicesModal;
+window.renderKindleDevicesList = renderKindleDevicesList;
+window.updateDeliverTargetPill = updateDeliverTargetPill;
 
 window.lireaAppReady = true;
 if (window.__pendingFinishIntro) {
