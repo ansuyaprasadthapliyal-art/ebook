@@ -2717,6 +2717,18 @@ function renderBookshelf() {
       if (recSub) recSub.textContent = 'Recently Opened & Study Sessions';
     }
   }
+  const recSection = document.getElementById('kindle-recommendations-section');
+  if (recSection) {
+    const showRecs = (isHome || activeNavMode === 'paid') && !isWishlist && !isUploads && !q;
+    recSection.style.display = showRecs ? 'block' : 'none';
+    if (showRecs && typeof renderKindleRecommendations === 'function') {
+      renderKindleRecommendations();
+      if (typeof initKindleRecommendationsCarousel === 'function') {
+        initKindleRecommendationsCarousel();
+      }
+    }
+  }
+
   if (paidSection) {
     paidSection.style.display = (activeNavMode === 'paid' || isHome) && !isWishlist && !isUploads ? 'block' : 'none';
     const paidTitle = paidSection.querySelector('.shelf-tier-title');
@@ -12079,6 +12091,152 @@ function initKindleOrderConfirmationListeners() {
 }
 
 // ==========================================================================
+// AMAZON KINDLE RECOMMENDATIONS & CUSTOMERS ALSO BOUGHT CAROUSEL ENGINE
+// ==========================================================================
+function getKindleRecommendations() {
+  const books = window.libraryBooks || libraryBooks || [];
+  if (!books.length) return [];
+
+  let lastId = null;
+  try { lastId = localStorage.getItem(STORAGE_KEYS.lastBookId); } catch (e) {}
+  const seedId = lastId || (Array.isArray(recentBookIds) && recentBookIds[0]) || 'book-focus-architecture';
+  const seedBook = books.find(b => b.id === seedId) || books[0];
+  const targetCategory = activeCategoryFilter !== 'all' ? activeCategoryFilter : seedBook.category;
+
+  // Filter candidate pool excluding seed book and quarantined books
+  const candidates = books.filter(b => b.id !== seedBook.id && !isBookQuarantined(b));
+
+  // Match same category books first, then related categories
+  const sameCat = candidates.filter(b => b.category === targetCategory);
+  const otherCat = candidates.filter(b => b.category !== targetCategory);
+
+  // Blend: prioritize same category, then other top books (up to 16 items)
+  const pool = [...sameCat, ...otherCat].slice(0, 16);
+
+  return pool.map((book, idx) => {
+    const isPaid = book.tier === 'paid' && !book.isImported;
+    const isOwned = Boolean(book.isImported) || (isPaid && isBookOwned(book.id));
+    const affinityPct = Math.max(88, 98 - idx);
+    const reviewCount = (3200 + (idx * 387) % 4500).toLocaleString();
+    return {
+      ...book,
+      isPaid,
+      isOwned,
+      affinityPct,
+      reviewCount
+    };
+  });
+}
+
+function renderKindleRecommendations() {
+  const track = document.getElementById('kindle-rec-track');
+  const seedEl = document.getElementById('kindle-rec-seed-book');
+  const subEl = document.getElementById('kindle-rec-subheading');
+  const counterEl = document.getElementById('kindle-rec-counter');
+  if (!track) return;
+
+  const books = window.libraryBooks || libraryBooks || [];
+  let lastId = null;
+  try { lastId = localStorage.getItem(STORAGE_KEYS.lastBookId); } catch (e) {}
+  const seedId = lastId || (Array.isArray(recentBookIds) && recentBookIds[0]) || 'book-focus-architecture';
+  const seedBook = books.find(b => b.id === seedId) || books[0];
+  const categoryName = (activeCategoryFilter !== 'all') ? activeCategoryFilter : (seedBook.category || 'Literature');
+
+  if (seedEl && seedBook) {
+    seedEl.textContent = seedBook.title;
+  }
+  if (subEl) {
+    subEl.textContent = `Curated based on your Whispersync reading history in ${categoryName}`;
+  }
+
+  const recs = getKindleRecommendations();
+  if (counterEl) {
+    const totalPages = Math.max(1, Math.ceil(recs.length / 4));
+    counterEl.textContent = `1 of ${totalPages}`;
+  }
+
+  track.innerHTML = recs.map(book => {
+    const priceText = book.isImported ? 'UPLOADED' : (book.isOwned ? 'OWNED ✓' : (book.price || (book.isPaid ? '$12.99' : 'FREE')));
+    const coverUrl = book.coverImage || book.customCoverUrl;
+    const coverImgSrc = coverUrl || 'covers/cover-fallback.svg';
+    const badgeText = book.isOwned ? 'Owned ✓' : (book.isPaid ? 'Kindle Edition' : 'Kindle Unlimited');
+    const badgeClass = book.isPaid ? '' : 'ku';
+
+    return `
+      <article class="kindle-rec-card kindle-book-card" data-book-id="${escapeHTML(book.id)}">
+        <div class="kindle-rec-card-affinity">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00d68f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>${book.affinityPct}% Match</span>
+        </div>
+        <div class="kindle-rec-card-cover-wrap">
+          <img class="kindle-rec-card-cover-img" src="${escapeHTML(coverImgSrc)}" alt="${escapeHTML(book.title)}" onerror="this.src='covers/cover-fallback.svg'" loading="lazy">
+          <span class="kindle-rec-card-badge ${badgeClass}">${escapeHTML(badgeText)}</span>
+        </div>
+        <div class="kindle-rec-card-info">
+          <div class="kindle-rec-card-stars">
+            <span class="stars">★★★★★</span>
+            <span class="count">(${book.reviewCount})</span>
+          </div>
+          <h4 class="kindle-rec-card-title" title="${escapeHTML(book.title)}">${escapeHTML(book.title)}</h4>
+          <p class="kindle-rec-card-author">${escapeHTML(book.author)}</p>
+          <div class="kindle-rec-card-price-row">
+            <span class="kindle-rec-card-price ${!book.isPaid || book.isOwned ? 'free' : ''}">${escapeHTML(priceText)}</span>
+          </div>
+          <div class="kindle-rec-actions">
+            ${book.isPaid && !book.isOwned
+              ? `
+                <button type="button" class="kindle-rec-buy-btn kindle-buy-1click-btn" data-action="buy" data-book-id="${escapeHTML(book.id)}" title="Buy now with 1-Click">Buy now with 1-Click</button>
+                <button type="button" class="kindle-rec-sample-btn kindle-sample-btn" data-action="sample" data-book-id="${escapeHTML(book.id)}">Read Sample</button>
+              `
+              : `<button type="button" class="kindle-rec-read-now-btn kindle-read-now-btn" data-action="read" data-book-id="${escapeHTML(book.id)}">Read Now</button>`
+            }
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+let kindleRecCarouselInitialized = false;
+function initKindleRecommendationsCarousel() {
+  if (kindleRecCarouselInitialized) return;
+  kindleRecCarouselInitialized = true;
+
+  const track = document.getElementById('kindle-rec-track');
+  const prevBtn = document.getElementById('kindle-rec-prev-btn');
+  const nextBtn = document.getElementById('kindle-rec-next-btn');
+  const counterEl = document.getElementById('kindle-rec-counter');
+
+  if (prevBtn && track) {
+    prevBtn.addEventListener('click', () => {
+      const scrollAmt = track.clientWidth * 0.75;
+      track.scrollBy({ left: -scrollAmt, behavior: 'smooth' });
+    });
+  }
+
+  if (nextBtn && track) {
+    nextBtn.addEventListener('click', () => {
+      const scrollAmt = track.clientWidth * 0.75;
+      track.scrollBy({ left: scrollAmt, behavior: 'smooth' });
+    });
+  }
+
+  if (track && counterEl) {
+    track.addEventListener('scroll', () => {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 0) return;
+      const progress = Math.max(0, Math.min(1, track.scrollLeft / maxScroll));
+      const totalPages = Math.max(1, Math.ceil(track.querySelectorAll('.kindle-rec-card').length / 4));
+      const currentPage = Math.min(totalPages, Math.max(1, Math.round(progress * (totalPages - 1)) + 1));
+      counterEl.textContent = `${currentPage} of ${totalPages}`;
+    }, { passive: true });
+  }
+}
+
+
+// ==========================================================================
 // AMAZON KINDLE NOTEBOOK & CITATION EXPORT ENGINE
 // ==========================================================================
 let currentKindleNotebookFilter = 'all';
@@ -12777,6 +12935,9 @@ window.renderKindleDevicesList = renderKindleDevicesList;
 window.updateDeliverTargetPill = updateDeliverTargetPill;
 window.dispatchKindleWhispersyncDelivery = dispatchKindleWhispersyncDelivery;
 window.closeKindleOrderConfirmedModal = closeKindleOrderConfirmedModal;
+window.renderKindleRecommendations = renderKindleRecommendations;
+window.getKindleRecommendations = getKindleRecommendations;
+window.initKindleRecommendationsCarousel = initKindleRecommendationsCarousel;
 
 window.lireaAppReady = true;
 if (window.__pendingFinishIntro) {
