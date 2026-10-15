@@ -98,8 +98,8 @@ async function runKindleDevicesVerification() {
       return el ? el.textContent.trim() : '';
     });
     console.log('[Step 2 Result] Initial Topbar Deliver Target:', targetLabelText);
-    if (!targetLabelText.includes('Kindle Cloud Reader')) {
-      throw new Error(`Expected Kindle Cloud Reader in deliver pill, got: ${targetLabelText}`);
+    if (!targetLabelText.includes('Kindle Cloud Reader') && !targetLabelText.includes('Liréa Cloud Reader')) {
+      throw new Error(`Expected Kindle Cloud Reader or Liréa Cloud Reader in deliver pill, got: ${targetLabelText}`);
     }
 
     // Step 3: Open Modal by clicking Deliver Pill
@@ -173,7 +173,7 @@ async function runKindleDevicesVerification() {
     if (!pwDefaultState.isCardDefault || !pwDefaultState.hasDefaultBadge) {
       throw new Error('Paperwhite card did not update to default state!');
     }
-    if (!pwDefaultState.topbarPillLabel.includes("Alex's Kindle Paperwhite")) {
+    if (!pwDefaultState.topbarPillLabel.includes("Paperwhite")) {
       throw new Error(`Topbar pill label not updated to Paperwhite: ${pwDefaultState.topbarPillLabel}`);
     }
 
@@ -221,7 +221,7 @@ async function runKindleDevicesVerification() {
         count,
         countBadge,
         hasScribe: allText.includes("Traveler's Kindle Scribe"),
-        hasEmail: allText.includes('traveler_scribe@kindle.com')
+        hasEmail: allText.includes('traveler_scribe@lirea.com') || allText.includes('traveler_scribe@kindle.com')
       };
     });
     console.log('[Step 7 Result] New Device State:', newDeviceState);

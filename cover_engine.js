@@ -341,7 +341,7 @@
           ${renderCleanAuthenticCoverHTML(book)}
           ${book.isImported
             ? '<span class="price-badge gpb-uploaded-badge kindle-personal-badge">Uploaded</span>'
-            : `<span class="price-badge ${owned ? 'owned kindle-owned-badge' : (isPaid ? 'paid kindle-edition-badge' : 'free kindle-ku-badge')}">${owned ? 'Owned ✓' : (isPaid ? 'Kindle Edition' : 'Kindle Unlimited')}</span>`
+            : `<span class="price-badge ${owned ? 'owned kindle-owned-badge' : (isPaid ? 'paid kindle-edition-badge' : 'free kindle-ku-badge')}">${owned ? 'Owned ✓' : (isPaid ? 'Liréa Edition' : 'Liréa Unlimited')}</span>`
           }
           <button type="button" class="gpb-card-overflow-btn" data-action="card-menu" data-book-id="${escapeHTML(book.id)}" aria-label="More options for ${escapeHTML(rec.title)}" title="More options">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -365,7 +365,7 @@
           <div class="book-meta-row" style="margin-top:4px;">
             <span class="book-category-tag">${book.isImported ? 'Personal Document' : `${escapeHTML(book.category)} • ${escapeHTML(rec.edition.replace(' Edition', ''))}`}</span>
             <span class="book-tier-tag ${book.isImported ? 'is-owned' : (owned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free'))}">
-              ${book.isImported ? 'Personal Doc' : (owned ? 'Owned ✓' : (isPaid ? `Kindle • ${escapeHTML(localizedPrice)}` : 'Kindle Unlimited'))}
+              ${book.isImported ? 'Personal Doc' : (owned ? 'Owned ✓' : (isPaid ? `Liréa • ${escapeHTML(localizedPrice)}` : 'Liréa Unlimited'))}
             </span>
           </div>
 

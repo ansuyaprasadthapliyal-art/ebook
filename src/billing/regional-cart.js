@@ -887,8 +887,8 @@ export function createEditorialBookCardHTML(book) {
       <div class="book-cover-art" style="${coverStyle}">
         <div class="cover-top-badges">
           ${isImported
-            ? `<span class="price-badge gpb-uploaded-badge kindle-personal-badge" title="Send to Kindle document">Uploaded</span>`
-            : `<span class="price-badge ${isOwned ? 'owned kindle-owned-badge' : (isPaid ? 'paid kindle-edition-badge' : 'free kindle-ku-badge')}">${isOwned ? 'Owned ✓' : (isPaid ? 'Kindle Edition' : 'Kindle Unlimited')}</span>`
+            ? `<span class="price-badge gpb-uploaded-badge kindle-personal-badge" title="Send to Liréa document">Uploaded</span>`
+            : `<span class="price-badge ${isOwned ? 'owned kindle-owned-badge' : (isPaid ? 'paid kindle-edition-badge' : 'free kindle-ku-badge')}">${isOwned ? 'Owned ✓' : (isPaid ? 'Liréa Edition' : 'Liréa Unlimited')}</span>`
           }
           <span class="format-badge">${String(book.format || 'PDF')}</span>
         </div>
@@ -904,7 +904,7 @@ export function createEditorialBookCardHTML(book) {
       <div class="book-info">
         <div class="book-meta-row">
           <span class="book-category-tag">${String(isImported ? 'Personal Document' : rankPrefix + (book.category || 'Literature'))}</span>
-          <span class="book-tier-tag ${isOwned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free')}">${isImported ? 'Personal Doc' : (isOwned ? 'Owned ✓' : (isPaid ? `Kindle • ${String(localizedPrice)}` : 'Kindle Unlimited'))}</span>
+          <span class="book-tier-tag ${isOwned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free')}">${isImported ? 'Personal Doc' : (isOwned ? 'Owned ✓' : (isPaid ? `Liréa • ${String(localizedPrice)}` : 'Liréa Unlimited'))}</span>
         </div>
         <div class="book-card-rating-row kindle-rating-row">
           <span class="kindle-stars" style="color: #ffa41c; font-size: 0.85rem; letter-spacing: 1px;">★★★★★</span>

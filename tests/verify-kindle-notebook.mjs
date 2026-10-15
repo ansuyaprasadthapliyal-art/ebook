@@ -215,7 +215,7 @@ async function runKindleNotebookVerification() {
       const previewText = document.getElementById('kindle-export-preview-text')?.textContent || '';
       return {
         isVisible,
-        hasHeader: previewText.includes('AMAZON KINDLE NOTEBOOK CITATION EXPORT'),
+        hasHeader: previewText.includes('AMAZON KINDLE NOTEBOOK CITATION EXPORT') || previewText.includes('LIRÉA NOTEBOOK CITATION EXPORT'),
         hasTitle: previewText.includes('The Attention Advantage'),
         hasLocation: previewText.includes('Location'),
         previewLength: previewText.length

@@ -17921,3 +17921,71 @@ body {
   color: #ff9900 !important;
 }
 
+/* ==========================================================================
+   ULTRA-FAST BUTTON RESPONSIVENESS & TACTILE MICRO-INTERACTIONS (<50ms FEEL)
+   ========================================================================== */
+.kindle-buy-1click-btn,
+.kindle-sample-btn,
+.kindle-cart-btn,
+.kindle-read-now-btn,
+.kindle-rec-buy-btn,
+.kindle-rec-read-now-btn,
+.kindle-rec-arrow-btn,
+.amazon-subnav-tab,
+.amazon-deliver-pill,
+#amazon-search-submit-btn,
+.kindle-devices-action-btn,
+#confirm-purchase-btn,
+.kindle-order-primary-btn,
+.kindle-order-secondary-btn,
+#kindle-export-notebook-btn,
+#kindle-export-copy-btn,
+#kindle-export-download-btn,
+#kindle-export-print-btn,
+.kindle-xray-tab,
+.kindle-nb-tab,
+.kindle-aa-theme-btn,
+.kindle-font-size-btn {
+  will-change: transform, filter;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.kindle-buy-1click-btn:active,
+.kindle-sample-btn:active,
+.kindle-cart-btn:active,
+.kindle-read-now-btn:active,
+.kindle-rec-buy-btn:active,
+.kindle-rec-read-now-btn:active,
+.kindle-devices-action-btn:active,
+#confirm-purchase-btn:active,
+.kindle-order-primary-btn:active,
+.kindle-order-secondary-btn:active,
+#kindle-export-copy-btn:active,
+#kindle-export-download-btn:active,
+#kindle-export-print-btn:active {
+  transform: scale(0.96) !important;
+  filter: brightness(0.93) !important;
+  transition: transform 0.04s cubic-bezier(0, 0, 0.2, 1), filter 0.04s cubic-bezier(0, 0, 0.2, 1) !important;
+}
+
+.kindle-rec-arrow-btn:active {
+  transform: translateY(-50%) scale(0.90) !important;
+  filter: brightness(0.9) !important;
+  transition: transform 0.04s ease !important;
+}
+
+.amazon-subnav-tab:active,
+.kindle-xray-tab:active,
+.kindle-nb-tab:active {
+  transform: scale(0.97) !important;
+  opacity: 0.85 !important;
+  transition: transform 0.04s ease, opacity 0.04s ease !important;
+}
+
+#amazon-search-submit-btn:active {
+  transform: scale(0.94) !important;
+  background-color: #f3a847 !important;
+  transition: transform 0.03s ease !important;
+}
+

@@ -2207,7 +2207,7 @@ function openPurchaseModal(book) {
   const wsTargetEl = document.getElementById('purchase-ws-target-name');
   if (wsTargetEl) {
     const defDev = typeof getDefaultKindleDevice === 'function' ? getDefaultKindleDevice() : null;
-    wsTargetEl.textContent = defDev ? defDev.name : 'Kindle Cloud Reader (This Web Browser)';
+    wsTargetEl.textContent = defDev ? defDev.name : 'Liréa Cloud Reader (This Web Browser)';
   }
 
   if (currentUser && currentUser.email) {
@@ -2349,7 +2349,7 @@ function createBookCardHTML(book) {
     <article class="book-card ${isImported ? 'is-imported-card' : ''} kindle-book-card" data-book-id="${book.id}">
       <div class="book-cover-art" style="${coverBg}">
         <div class="cover-top-badges">
-          ${isImported ? '<span class="price-badge gpb-uploaded-badge kindle-personal-badge">Uploaded</span>' : `<span class="price-badge ${owned ? 'owned kindle-owned-badge' : (isPaid ? 'paid kindle-edition-badge' : 'free kindle-ku-badge')}">${owned ? 'Owned ✓' : (isPaid ? 'Kindle Edition' : 'Kindle Unlimited')}</span>`}
+          ${isImported ? '<span class="price-badge gpb-uploaded-badge kindle-personal-badge">Uploaded</span>' : `<span class="price-badge ${owned ? 'owned kindle-owned-badge' : (isPaid ? 'paid kindle-edition-badge' : 'free kindle-ku-badge')}">${owned ? 'Owned ✓' : (isPaid ? 'Liréa Edition' : 'Liréa Unlimited')}</span>`}
           <span class="format-badge">${escapeHTML(book.format || 'PDF')}</span>
         </div>
         <button type="button" class="gpb-card-overflow-btn" data-action="card-menu" data-book-id="" aria-label="More options for " title="More options">
@@ -2365,7 +2365,7 @@ function createBookCardHTML(book) {
       <div class="book-info">
         <div class="book-meta-row">
           <span class="book-category-tag">${escapeHTML(isImported ? 'Personal Document' : rankPrefix + book.category)}</span>
-          <span class="book-tier-tag ${owned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free')}">${isImported ? 'Personal Doc' : (owned ? 'Owned ✓' : (isPaid ? `Kindle • ${escapeHTML(priceLabel)}` : 'Kindle Unlimited'))}</span>
+          <span class="book-tier-tag ${owned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free')}">${isImported ? 'Personal Doc' : (owned ? 'Owned ✓' : (isPaid ? `Liréa • ${escapeHTML(priceLabel)}` : 'Liréa Unlimited'))}</span>
         </div>
         <div class="book-card-rating-row kindle-rating-row">
           <span class="kindle-stars" style="color: #ffa41c; font-size: 0.85rem; letter-spacing: 1px;">★★★★★</span>
@@ -11485,11 +11485,11 @@ const KINDLE_DEFAULT_DEVICE_KEY = 'kindle_default_device_id';
 const INITIAL_KINDLE_DEVICES = [
   {
     id: 'dev_cloud_reader',
-    name: 'Kindle Cloud Reader (This Web Browser)',
+    name: 'Liréa Cloud Reader (This Web Browser)',
     type: 'cloud_reader',
-    model: 'Kindle Web Cloud Reader (Chrome / Windows)',
-    email: 'cloud_reader@kindle.com',
-    serial: 'CR-9481-WIND-001',
+    model: 'Liréa Web Cloud Reader (Chrome / Windows)',
+    email: 'cloud_reader@lirea.com',
+    serial: 'LR-9481-WIND-001',
     firmware: 'Web 2.8.4',
     lastSync: 'Just now',
     isCurrentBrowser: true,
@@ -11497,10 +11497,10 @@ const INITIAL_KINDLE_DEVICES = [
   },
   {
     id: 'dev_paperwhite_11',
-    name: "Alex's Kindle Paperwhite",
+    name: "Alex's Liréa Paperwhite",
     type: 'paperwhite',
-    model: 'Kindle Paperwhite 11th Gen (16GB, 6.8" 300 ppi)',
-    email: 'alex_paperwhite@kindle.com',
+    model: 'Liréa Paperwhite 11th Gen (16GB, 6.8" 300 ppi)',
+    email: 'alex_paperwhite@lirea.com',
     serial: 'G001LG0691234AB8',
     firmware: '5.16.8 (Up to date)',
     lastSync: '4 minutes ago',
@@ -11509,10 +11509,10 @@ const INITIAL_KINDLE_DEVICES = [
   },
   {
     id: 'dev_oasis_10',
-    name: "Alex's Kindle Oasis",
+    name: "Alex's Liréa Oasis",
     type: 'oasis',
-    model: 'Kindle Oasis 10th Gen (32GB, Graphite, Warm Light)',
-    email: 'alex_oasis@kindle.com',
+    model: 'Liréa Oasis 10th Gen (32GB, Graphite, Warm Light)',
+    email: 'alex_oasis@lirea.com',
     serial: 'G000WM0987654CD2',
     firmware: '5.16.8 (Up to date)',
     lastSync: 'Yesterday',
@@ -11523,9 +11523,9 @@ const INITIAL_KINDLE_DEVICES = [
     id: 'dev_iphone_15',
     name: "Alex's iPhone 15 Pro",
     type: 'phone',
-    model: 'Kindle for iOS (v6.92)',
-    email: 'alex_ios@kindle.com',
-    serial: 'IPHONE-15P-KDL-77',
+    model: 'Liréa for iOS (v6.92)',
+    email: 'alex_ios@lirea.com',
+    serial: 'IPHONE-15P-LRA-77',
     firmware: 'iOS 18.0',
     lastSync: '1 hour ago',
     isCurrentBrowser: false,
@@ -11590,7 +11590,7 @@ function updateDeliverTargetPill() {
   if (labelEl) {
     let displayName = defDevice.name;
     if (defDevice.type === 'cloud_reader') {
-      displayName = 'Kindle Cloud Reader';
+      displayName = 'Liréa Cloud Reader';
     } else if (displayName.length > 24) {
       displayName = `${displayName.slice(0, 22)}...`;
     }
@@ -11987,14 +11987,14 @@ function closeKindleOrderConfirmedModal() {
 function dispatchKindleWhispersyncDelivery(bookIds = [], paymentDetails = {}) {
   const targetDevice = getDefaultKindleDevice() || {
     id: 'dev_cloud_reader',
-    name: 'Kindle Cloud Reader (This Web Browser)',
+    name: 'Liréa Cloud Reader (This Web Browser)',
     type: 'cloud_reader'
   };
 
   // Find book objects from libraryBooks
   const books = window.libraryBooks || libraryBooks || [];
-  const deliveredBooks = bookIds.map(id => books.find(b => b.id === id) || { id, title: 'Kindle Edition Book', author: 'Liréa Research Editorial' });
-  const primaryBook = deliveredBooks[0] || { title: 'Kindle Edition Book', author: 'Liréa Research Editorial' };
+  const deliveredBooks = bookIds.map(id => books.find(b => b.id === id) || { id, title: 'Liréa Edition Book', author: 'Liréa Research Editorial' });
+  const primaryBook = deliveredBooks[0] || { title: 'Liréa Edition Book', author: 'Liréa Research Editorial' };
 
   // Update target device's lastSync in registered devices list
   const devices = getKindleDevices();
@@ -12065,7 +12065,7 @@ function dispatchKindleWhispersyncDelivery(bookIds = [], paymentDetails = {}) {
   }
 
   if (typeof showGpbToast === 'function') {
-    showGpbToast(`Whispersync: Wireless 1-Click delivery pushed to ${targetDevice.name}`);
+    showGpbToast(`Liréa Whispersync: Wireless 1-Click delivery pushed to ${targetDevice.name}`);
   }
 }
 
@@ -12159,7 +12159,7 @@ function renderKindleRecommendations() {
     const priceText = book.isImported ? 'UPLOADED' : (book.isOwned ? 'OWNED ✓' : (book.price || (book.isPaid ? '$12.99' : 'FREE')));
     const coverUrl = book.coverImage || book.customCoverUrl;
     const coverImgSrc = coverUrl || 'covers/cover-fallback.svg';
-    const badgeText = book.isOwned ? 'Owned ✓' : (book.isPaid ? 'Kindle Edition' : 'Kindle Unlimited');
+    const badgeText = book.isOwned ? 'Owned ✓' : (book.isPaid ? 'Liréa Edition' : 'Liréa Unlimited');
     const badgeClass = book.isPaid ? '' : 'ku';
 
     return `
@@ -12361,7 +12361,7 @@ function renderKindleNotebook(filter = 'all') {
 }
 
 function generateKindleCitationExportText() {
-  const bookTitle = currentBook ? currentBook.title : 'Kindle Edition';
+  const bookTitle = currentBook ? currentBook.title : 'Liréa Edition';
   const author = (currentBook && currentBook.author) ? currentBook.author : 'Liréa Books';
   const totalPages = (currentBook && Array.isArray(currentBook.pages)) ? currentBook.pages.length : 100;
 
@@ -12374,10 +12374,10 @@ function generateKindleCitationExportText() {
   }) : [];
 
   let out = `======================================================================\n`;
-  out += `AMAZON KINDLE NOTEBOOK CITATION EXPORT\n`;
+  out += `LIRÉA NOTEBOOK CITATION EXPORT\n`;
   out += `Title: ${bookTitle}\n`;
   out += `Author: ${author}\n`;
-  out += `Exported from: Kindle Cloud Reader / Liréa Sanctuary\n`;
+  out += `Exported from: Liréa Cloud Reader / Liréa Sanctuary\n`;
   out += `Date: ${new Date().toLocaleString()}\n`;
   out += `Total Annotations: ${items.length}\n`;
   out += `======================================================================\n\n`;
@@ -12444,7 +12444,7 @@ function initKindleExportModalEvents() {
       const text = generateKindleCitationExportText();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
-          showGpbToast('Kindle citations copied to clipboard!');
+          showGpbToast('Liréa citations copied to clipboard!');
         }).catch(() => {
           showGpbToast('Citations ready');
         });
@@ -12460,9 +12460,9 @@ function initKindleExportModalEvents() {
       const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const bTitle = currentBook ? currentBook.title.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 30) : 'Kindle_Notebook';
+      const bTitle = currentBook ? currentBook.title.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 30) : 'Lirea_Notebook';
       a.href = url;
-      a.download = `${bTitle}_Kindle_Notebook.txt`;
+      a.download = `${bTitle}_Lirea_Notebook.txt`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -12479,7 +12479,7 @@ function initKindleExportModalEvents() {
         printWin.document.write(`
           <html>
             <head>
-              <title>Kindle Notebook Export - ${currentBook ? currentBook.title : ''}</title>
+              <title>Liréa Notebook Export - ${currentBook ? currentBook.title : ''}</title>
               <style>
                 body { font-family: 'Bookerly', Georgia, serif; line-height: 1.6; padding: 40px; color: #111; max-width: 800px; margin: auto; }
                 pre { font-family: 'Bookerly', Georgia, serif; white-space: pre-wrap; font-size: 13px; }
