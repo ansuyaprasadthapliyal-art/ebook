@@ -1361,20 +1361,43 @@
       </div>
     </aside>
 
-    <!-- Google Play Books Search Inside Book Drawer -->
-    <aside id="search-drawer" class="lirea-panel lirea-search-panel gpb-drawer" aria-label="Search Inside Book">
-      <div class="lirea-panel-header gpb-panel-header">
-        <div>
-          <span class="lirea-panel-kicker">Google Play Books</span>
-          <h3>Search in book</h3>
+    <!-- ========================================================
+         AMAZON KINDLE IN-BOOK FULL-TEXT CONCORDANCE SEARCH DRAWER
+         - Instant full-text occurrence search with snippet previews
+         - Location coordinate index per hit
+         - Scope Filter: All Book vs This Chapter
+         ======================================================== -->
+    <aside id="search-drawer" class="lirea-panel lirea-search-panel kindle-search-drawer" aria-label="Kindle Search in Book">
+      <div class="kindle-search-header">
+        <div class="kindle-search-title-row">
+          <span class="kindle-search-badge">SEARCH</span>
+          <h3 style="font-size:1.02rem; font-weight:600; margin:0; color:#f0f0f0;">Search in this Book</h3>
         </div>
-        <button id="close-search-btn" class="lirea-panel-close" type="button" aria-label="Close Search">✕</button>
+        <button id="close-search-btn" class="kindle-search-close-btn" type="button" aria-label="Close Search">✕</button>
       </div>
-      <div class="lirea-search-box-wrap">
-        <input type="search" id="book-search-input" class="lirea-search-input" placeholder="Search word or phrase..." autocomplete="off">
-        <span id="book-search-count" class="lirea-search-count">Type to search all pages</span>
+
+      <!-- Search Input Composite -->
+      <div class="kindle-search-input-box">
+        <div class="kindle-search-field-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="kindle-search-field-icon">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="book-search-input" class="kindle-search-input" placeholder="Search in this book..." autocomplete="off">
+          <button type="button" id="kindle-search-clear-btn" class="kindle-search-clear-btn" aria-label="Clear search" style="display:none;">✕</button>
+        </div>
+
+        <!-- Scope Filter Tabs (All Book / This Chapter) -->
+        <div class="kindle-search-scope-bar">
+          <button type="button" class="kindle-search-scope-tab active" data-search-scope="all">All Book</button>
+          <button type="button" class="kindle-search-scope-tab" data-search-scope="chapter">This Chapter</button>
+        </div>
+
+        <div id="book-search-count" class="kindle-search-count">Type to search occurrences across all pages</div>
       </div>
-      <div id="book-search-results" class="lirea-search-results"></div>
+
+      <!-- Results List Container -->
+      <div id="book-search-results" class="kindle-search-results"></div>
     </aside>
 
     <!-- ========================================================

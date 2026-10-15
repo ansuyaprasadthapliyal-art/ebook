@@ -5728,17 +5728,33 @@ function updateZoomLabel() {
 // ========================================================
 // FULL-BOOK SEARCH ENGINE
 // ========================================================
+// AMAZON KINDLE IN-BOOK FULL-TEXT CONCORDANCE SEARCH ENGINE
+// ========================================================
+let kindleSearchScope = 'all';
+
 function runFullBookSearch(rawQuery) {
   const countEl = document.getElementById('book-search-count');
   const resultsEl = document.getElementById('book-search-results');
+  const clearBtn = document.getElementById('kindle-search-clear-btn');
   if (!resultsEl || !currentBook) return;
 
   ensureBookPagesBuilt(currentBook);
   const query = String(rawQuery || '').trim();
+
+  if (clearBtn) {
+    clearBtn.style.display = query.length > 0 ? 'inline-block' : 'none';
+  }
+
   if (query.length < 2) {
     activeSearchHighlight = '';
-    if (countEl) countEl.textContent = 'Type to search all pages';
-    resultsEl.innerHTML = `<div class="lirea-search-count">Type at least 2 characters to search across every page of this book.</div>`;
+    if (countEl) countEl.textContent = 'Type to search occurrences across all pages';
+    resultsEl.innerHTML = `
+      <div class="kindle-nb-empty-state" style="padding:36px 16px;">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:0.4; margin-bottom:8px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <div style="font-size:13px; font-weight:700; color:#e0e0e0; margin-bottom:4px;">Search in this Book</div>
+        <div style="font-size:11px; color:#9aa0a6;">Type at least 2 characters to search across every page of this Kindle edition.</div>
+      </div>
+    `;
     renderCurrentBookView();
     return;
   }
@@ -5747,13 +5763,27 @@ function runFullBookSearch(rawQuery) {
   const qLower = query.toLowerCase();
   const matches = [];
 
+  const totalPages = Array.isArray(currentBook.pages) ? currentBook.pages.length : 100;
+  const totalWords = currentBook.wordCount || (totalPages * 260);
+  const totalLoc = Math.max(100, Math.round(totalWords / 22));
+
   currentBook.pages.forEach(pageObj => {
+    if (kindleSearchScope === 'chapter' && pageObj.chapterIndex !== currentChapterIndex) {
+      return;
+    }
+
     const text = String(pageObj.searchText || '');
     const lower = text.toLowerCase();
-    const idx = lower.indexOf(qLower);
-    if (idx !== -1) {
-      const start = Math.max(0, idx - 46);
-      const end = Math.min(text.length, idx + query.length + 68);
+    let searchPos = 0;
+    let hitCountOnPage = 0;
+
+    while (searchPos < lower.length) {
+      const idx = lower.indexOf(qLower, searchPos);
+      if (idx === -1) break;
+
+      hitCountOnPage++;
+      const start = Math.max(0, idx - 42);
+      const end = Math.min(text.length, idx + query.length + 65);
       let snippet = text.slice(start, end).trim();
       if (start > 0) snippet = '…' + snippet;
       if (end < text.length) snippet = snippet + '…';
@@ -5761,39 +5791,52 @@ function runFullBookSearch(rawQuery) {
       const escapedTerm = escapeHTML(query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const highlightedSnippet = escapeHTML(snippet).replace(
         new RegExp(`(${escapedTerm})`, 'gi'),
-        '<mark class="lirea-search-match">$1</mark>'
+        '<mark class="kindle-search-match">$1</mark>'
       );
+
+      const loc = Math.max(1, Math.min(totalLoc, Math.round((pageObj.pageNumber / totalPages) * totalLoc)));
 
       matches.push({
         pageNumber: pageObj.pageNumber,
-        chapterTitle: pageObj.chapterTitle || currentBook.title,
+        chapterTitle: pageObj.chapterTitle || `Chapter ${(pageObj.chapterIndex || 0) + 1}`,
+        loc,
         snippetHtml: highlightedSnippet
       });
+
+      searchPos = idx + query.length;
+      if (hitCountOnPage >= 3) break;
     }
   });
 
-  if (countEl) countEl.textContent = `${matches.length} ${matches.length === 1 ? 'page match' : 'page matches'}`;
+  const scopeLabel = kindleSearchScope === 'chapter' ? 'in this chapter' : 'in this book';
+  if (countEl) {
+    countEl.textContent = `${matches.length} ${matches.length === 1 ? 'occurrence' : 'occurrences'} ${scopeLabel}`;
+  }
 
   if (matches.length === 0) {
-    resultsEl.innerHTML = `<div class="lirea-search-count">No matches found for "${escapeHTML(query)}".</div>`;
+    resultsEl.innerHTML = `
+      <div class="kindle-nb-empty-state" style="padding:36px 16px;">
+        <div style="font-size:13px; font-weight:700; color:#e0e0e0; margin-bottom:4px;">No matches found</div>
+        <div style="font-size:11px; color:#9aa0a6;">No occurrences of "${escapeHTML(query)}" found ${scopeLabel}.</div>
+      </div>
+    `;
     renderCurrentBookView();
     return;
   }
 
   resultsEl.innerHTML = matches.map(m => `
-    <button type="button" class="lirea-search-hit" data-search-page="${m.pageNumber}">
-      <div class="lirea-hit-head">
+    <button type="button" class="kindle-search-hit" data-search-page="${m.pageNumber}">
+      <div class="kindle-search-hit-head">
         <span>${escapeHTML(m.chapterTitle)}</span>
-        <span>Page ${m.pageNumber}</span>
+        <span class="kindle-search-hit-loc">Loc ${m.loc} (Page ${m.pageNumber})</span>
       </div>
-      <div class="lirea-hit-snippet">${m.snippetHtml}</div>
+      <div class="kindle-search-hit-snippet">${m.snippetHtml}</div>
     </button>
   `).join('');
 
   resultsEl.querySelectorAll('[data-search-page]').forEach(card => {
     card.addEventListener('click', () => {
       const targetPage = Number(card.getAttribute('data-search-page')) || 1;
-      closeAllReaderPanels();
       virtualPageHtmlCache.clear();
       navigateToPage(targetPage, targetPage >= currentPageNumber ? 'next' : 'prev');
     });
@@ -8931,10 +8974,42 @@ function bindUIEvents() {
     });
   }
   if (bookSearchInput) {
+    let searchDebounceTimer = null;
     bookSearchInput.addEventListener('input', (e) => {
-      runFullBookSearch(e.target.value);
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        runFullBookSearch(e.target.value);
+      }, 140);
+    });
+    bookSearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        runFullBookSearch(bookSearchInput.value);
+      }
     });
   }
+
+  const searchClearBtn = document.getElementById('kindle-search-clear-btn');
+  if (searchClearBtn && bookSearchInput) {
+    searchClearBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      bookSearchInput.value = '';
+      runFullBookSearch('');
+      bookSearchInput.focus();
+    });
+  }
+
+  document.querySelectorAll('.kindle-search-scope-tab[data-search-scope]').forEach(tab => {
+    tab.addEventListener('click', (e) => {
+      e.stopPropagation();
+      kindleSearchScope = tab.getAttribute('data-search-scope') || 'all';
+      document.querySelectorAll('.kindle-search-scope-tab').forEach(t => {
+        const isMatch = t === tab;
+        t.classList.toggle('active', isMatch);
+      });
+      if (bookSearchInput) runFullBookSearch(bookSearchInput.value);
+    });
+  });
 
   if (settingsToggleBtn && settingsPanel) {
     settingsToggleBtn.addEventListener('click', (e) => {
@@ -10005,6 +10080,20 @@ function bindUIEvents() {
     } else if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
       e.preventDefault();
       turnToNextPage();
+    } else if (e.key === 'f' || e.key === 'F' || ((e.ctrlKey || e.metaKey) && (e.key === 'f' || e.key === 'F'))) {
+      e.preventDefault();
+      const sDrawer = document.getElementById('search-drawer');
+      const sInp = document.getElementById('book-search-input');
+      const sBtn = document.getElementById('search-toggle-btn');
+      if (sDrawer) {
+        closeAllReaderPanels();
+        sDrawer.classList.add('open');
+        if (sBtn) sBtn.classList.add('active');
+        clearHudAutoHide();
+        if (sInp) {
+          setTimeout(() => { sInp.focus(); sInp.select(); }, 60);
+        }
+      }
     } else if (e.key === 'Escape') {
       e.preventDefault();
       if (selectionToolbar && selectionToolbar.style.display !== 'none') {
