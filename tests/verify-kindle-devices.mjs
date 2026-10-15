@@ -104,7 +104,10 @@ async function runKindleDevicesVerification() {
 
     // Step 3: Open Modal by clicking Deliver Pill
     console.log('[Step 3] Clicking Deliver Pill to open Kindle Devices Modal...');
-    await page.click('#amazon-deliver-pill');
+    await page.evaluate(() => {
+      const pill = document.getElementById('amazon-deliver-pill');
+      if (pill) pill.click();
+    });
     await page.waitForTimeout(400);
 
     const isModalOpen = await page.evaluate(() => {
@@ -246,7 +249,10 @@ async function runKindleDevicesVerification() {
 
     // Re-open via subnav tab
     console.log('[Step 9] Re-opening via Amazon Subnav "Manage Devices" button...');
-    await page.click('#amazon-subnav-devices-btn');
+    await page.evaluate(() => {
+      const btn = document.getElementById('amazon-subnav-devices-btn');
+      if (btn) btn.click();
+    });
     await page.waitForTimeout(300);
 
     const reopened = await page.evaluate(() => {

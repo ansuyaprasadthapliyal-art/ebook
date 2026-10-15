@@ -8111,27 +8111,6 @@ function applyReaderSettings() {
     btn.classList.toggle('active', btn.getAttribute('data-spread-mode') === (readerSettings.spreadMode || 'double'));
   });
   
-  // MS Word Font Size Quick-Select Chips (12pt, 14pt, 16pt, 18pt, 20pt, 24pt, 28pt, 32pt)
-  document.querySelectorAll('[data-pt-size]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const pt = Number(btn.getAttribute('data-pt-size')) || 18;
-      const isSingle = getEffectiveSpreadLayout() !== 'double';
-      if (isSingle) readerSettings.sizeSingle = pt;
-      else readerSettings.sizeDouble = pt;
-      readerSettings.size = pt;
-      applyReaderSettings();
-    });
-  });
-
-  // Line Spacing Quick-Select Chips (1.30, 1.65, 1.85, 2.10)
-  document.querySelectorAll('[data-line-val]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const lineVal = Number(btn.getAttribute('data-line-val')) || 1.68;
-      readerSettings.line = lineVal;
-      applyReaderSettings();
-    });
-  });
-
   document.querySelectorAll('[data-font]').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-font') === (readerSettings.font || 'serif'));
   });
@@ -8187,6 +8166,63 @@ function applyReaderSettings() {
 }
 if (typeof window !== 'undefined') {
   window.applyReaderSettings = applyReaderSettings;
+}
+
+let repaginateDebounceTimer = null;
+function setInstantReaderFontSize(newSize, immediateRepaginate = false) {
+  const isSingle = getEffectiveSpreadLayout() === 'single';
+  const clamped = Math.max(12, Math.min(32, Number(newSize) || 18));
+  if (isSingle) {
+    readerSettings.sizeSingle = clamped;
+  } else {
+    readerSettings.sizeDouble = clamped;
+  }
+  readerSettings.size = clamped;
+  readerSettings.fontSize = clamped;
+
+  const typo = getUniformPageTypography();
+  const fontSizePx = typo.fontSizePx;
+
+  // 1. Instant sub-millisecond visual update to CSS variables and page elements
+  document.documentElement.style.setProperty('--reader-size', `${fontSizePx}px`);
+  document.documentElement.style.setProperty('--reader-font-size', `${fontSizePx}px`);
+  document.documentElement.style.setProperty('--reader-line', String(typo.lineHeight));
+  document.documentElement.style.setProperty('--reader-line-height', String(typo.lineHeight));
+
+  const bookSpread = document.getElementById('reader-book-spread');
+  if (bookSpread) {
+    bookSpread.style.setProperty('--reader-size', `${fontSizePx}px`);
+    bookSpread.style.setProperty('--reader-font-size', `${fontSizePx}px`);
+  }
+
+  document.querySelectorAll('.book-page-sheet').forEach(sheet => {
+    sheet.style.setProperty('--page-font-size', `${fontSizePx.toFixed(2)}px`);
+  });
+
+  // 2. Instant UI label & chip feedback
+  const pctScale = Math.round((clamped / 16) * 100);
+  const sizeVal = document.getElementById('font-size-val');
+  const sizeRange = document.getElementById('font-size-range');
+  if (sizeVal) sizeVal.textContent = `${pctScale}%`;
+  if (sizeRange) sizeRange.value = String(clamped);
+
+  document.querySelectorAll('[data-pt-size]').forEach(btn => {
+    const pt = Number(btn.getAttribute('data-pt-size'));
+    btn.classList.toggle('active', Math.round(clamped) === pt);
+  });
+
+  // 3. Fast debounce on heavy repagination (100ms) for silky 60fps interaction
+  if (repaginateDebounceTimer) clearTimeout(repaginateDebounceTimer);
+  if (immediateRepaginate) {
+    applyReaderSettings();
+  } else {
+    repaginateDebounceTimer = setTimeout(() => {
+      applyReaderSettings();
+    }, 100);
+  }
+}
+if (typeof window !== 'undefined') {
+  window.setInstantReaderFontSize = setInstantReaderFontSize;
 }
 
 function applyWebsiteTheme() {
@@ -9117,7 +9153,11 @@ function bindUIEvents() {
     menuAboutBookItem.addEventListener('click', () => {
       closeAllReaderPanels();
       if (currentBook) {
-        showGpbToast(`${currentBook.title} by ${currentBook.author} — Standard Ebooks Unabridged Edition`);
+        if (typeof window.openGpbBookDetails === 'function') {
+          window.openGpbBookDetails(currentBook);
+        } else {
+          showGpbToast(`${currentBook.title} by ${currentBook.author} — Standard Ebooks Unabridged Edition`);
+        }
       }
     });
   }
@@ -9374,7 +9414,32 @@ function bindUIEvents() {
 
   if (resetLanguageBtn) {
     resetLanguageBtn.addEventListener('click', () => {
+      document.querySelectorAll('.lirea-lang-chip').forEach(c => c.classList.toggle('active', c.getAttribute('data-lang-code') === 'en'));
       setReadingLanguage('en');
+    });
+  }
+
+  // Polyglot Studio Quick Language Chips (Instant 1-tap translation)
+  document.querySelectorAll('.lirea-lang-chip[data-lang-code]').forEach(chip => {
+    chip.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const code = chip.getAttribute('data-lang-code') || 'en';
+      document.querySelectorAll('.lirea-lang-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      if (lireaLangSelect) lireaLangSelect.value = code;
+      const statusText = document.getElementById('lirea-translate-status-text');
+      if (statusText) statusText.textContent = `Translating spread to ${chip.textContent.trim()}...`;
+      await setReadingLanguage(code);
+      if (statusText) statusText.textContent = `Active: ${chip.textContent.trim()} • Fast Cached`;
+    });
+  });
+
+  const applyTransBtn = document.getElementById('apply-translation-btn');
+  if (applyTransBtn) {
+    applyTransBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const code = lireaLangSelect ? lireaLangSelect.value : 'en';
+      await setReadingLanguage(code);
     });
   }
 
@@ -9594,10 +9659,7 @@ function bindUIEvents() {
         ? (Number(readerSettings.sizeSingle) || DEFAULT_SIZE_SINGLE_PX)
         : (Number(readerSettings.sizeDouble) || DEFAULT_SIZE_DOUBLE_PX);
       const next = Math.max(12, Number((cur - 1).toFixed(2)));
-      if (isSingle) readerSettings.sizeSingle = next;
-      else readerSettings.sizeDouble = next;
-      readerSettings.size = next;
-      applyReaderSettings();
+      setInstantReaderFontSize(next);
     });
   }
   if (fontInc) {
@@ -9607,21 +9669,22 @@ function bindUIEvents() {
         ? (Number(readerSettings.sizeSingle) || DEFAULT_SIZE_SINGLE_PX)
         : (Number(readerSettings.sizeDouble) || DEFAULT_SIZE_DOUBLE_PX);
       const next = Math.min(32, Number((cur + 1).toFixed(2)));
-      if (isSingle) readerSettings.sizeSingle = next;
-      else readerSettings.sizeDouble = next;
-      readerSettings.size = next;
-      applyReaderSettings();
+      setInstantReaderFontSize(next);
     });
   }
   if (fontRange) {
     fontRange.addEventListener('input', (e) => {
       const next = Math.max(12, Math.min(32, Number(e.target.value) || DEFAULT_SIZE_DOUBLE_PX));
-      if (getEffectiveSpreadLayout() === 'single') readerSettings.sizeSingle = next;
-      else readerSettings.sizeDouble = next;
-      readerSettings.size = next;
-      applyReaderSettings();
+      setInstantReaderFontSize(next);
     });
   }
+  document.querySelectorAll('[data-pt-size]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const pt = Number(btn.getAttribute('data-pt-size')) || 18;
+      setInstantReaderFontSize(pt);
+    });
+  });
 
   // Line Spacing Stepper Buttons (`[↕≡] 139% [↕≡]`)
   const lineDec = document.getElementById('line-dec-btn');
@@ -11262,18 +11325,23 @@ function getTodayDateString() {
 function getKindleReadingInsights() {
   const defaultInsights = {
     dailyGoalMins: 20,
-    streakDays: 1,
-    longestStreakDays: 12,
-    weeksInRow: 3,
-    totalDaysRead: 28,
-    lastReadDate: getTodayDateString(),
-    dailyMinutes: {
-      [getTodayDateString()]: 18
-    },
+    streakDays: 0,
+    longestStreakDays: 0,
+    weeksInRow: 0,
+    totalDaysRead: 0,
+    lastReadDate: '',
+    dailyMinutes: {},
     furthestLocations: {},
     lastSyncedTimestamp: Date.now()
   };
   try {
+    // Author Clean Reset: reset seeded mock streak, wishlist, and cart once
+    if (!localStorage.getItem('lirea_author_clean_reset_v2')) {
+      localStorage.removeItem(KINDLE_INSIGHTS_KEY);
+      localStorage.removeItem('lirea_wishlist_books_v1');
+      localStorage.removeItem('lirea_cart_items_v1');
+      localStorage.setItem('lirea_author_clean_reset_v2', 'true');
+    }
     const raw = localStorage.getItem(KINDLE_INSIGHTS_KEY);
     if (!raw) return defaultInsights;
     const parsed = JSON.parse(raw);
@@ -11340,7 +11408,7 @@ function jumpToKindleFurthestPage() {
 function updateKindleInsightsUI() {
   const insights = getKindleReadingInsights();
   const todayStr = getTodayDateString();
-  const todayMins = (insights.dailyMinutes && insights.dailyMinutes[todayStr]) ? insights.dailyMinutes[todayStr] : 18;
+  const todayMins = (insights.dailyMinutes && insights.dailyMinutes[todayStr]) ? insights.dailyMinutes[todayStr] : 0;
   const goalMins = insights.dailyGoalMins || 20;
 
   // 1. HUD Streak Badge
@@ -12619,15 +12687,87 @@ function renderKindleXRayPanel(activeTab = 'people') {
       </div>
     `).join('');
   } else if (activeTab === 'images') {
-    container.innerHTML = `
-      <div class="kindle-xray-item">
-        <div class="kindle-xray-item-name">Cover Artwork</div>
-        <div style="border-radius:6px; overflow:hidden; margin:8px 0;">
-          <img src="${escapeHTML(currentBook.coverUrl || '')}" alt="${escapeHTML(currentBook.title)}" style="width:100%; height:auto; display:block; max-height:220px; object-fit:cover;">
+    const imagesList = [];
+    const coverPage = (Array.isArray(currentBook.pages) && currentBook.pages.find(p => p.type === 'cover'))?.pageNumber || 2;
+    const coverSrc = currentBook.coverUrl || currentBook.coverImage || `covers/${currentBook.id}.jpg?v=prev1`;
+    imagesList.push({
+      plate: 'PLATE I',
+      title: 'Front Cover Artwork',
+      page: coverPage,
+      src: coverSrc,
+      caption: `${currentBook.title} — Unabridged Collector Edition Front Cover Art`
+    });
+
+    const titlePage = (Array.isArray(currentBook.pages) && currentBook.pages.find(p => p.type === 'title-page'))?.pageNumber || 3;
+    imagesList.push({
+      plate: 'PLATE II',
+      title: 'Title Page & Frontispiece',
+      page: titlePage,
+      isGraphic: true,
+      caption: `${currentBook.title} by ${currentBook.author} — Typographic Frontispiece`
+    });
+
+    const colophonPage = (Array.isArray(currentBook.pages) && currentBook.pages.find(p => p.type === 'copyright-page'))?.pageNumber || 4;
+    imagesList.push({
+      plate: 'PLATE III',
+      title: 'Liréa Edition Colophon',
+      page: colophonPage,
+      src: 'logo-seal.png?v=3',
+      caption: `Official Liréa Publishing Colophon & Typography Specs`
+    });
+
+    if (Array.isArray(currentBook.pages)) {
+      const romanNumerals = ['IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
+      let extraIdx = 0;
+      currentBook.pages.forEach((pg) => {
+        if (pg.pageNumber > 4 && pg.html && pg.html.includes('<img')) {
+          const match = /<img[^>]+src=["']([^"']+)["'][^>]*alt=["']?([^"'>]*)["']?/i.exec(pg.html);
+          if (match && extraIdx < romanNumerals.length) {
+            imagesList.push({
+              plate: `PLATE ${romanNumerals[extraIdx++]}`,
+              title: match[2] || `Chapter Illustration (Page ${pg.pageNumber})`,
+              page: pg.pageNumber,
+              src: match[1],
+              caption: `Original Illustration from Chapter ${pg.chapterIndex >= 0 ? pg.chapterIndex + 1 : ''}`
+            });
+          }
+        }
+      });
+    }
+
+    container.innerHTML = imagesList.map(item => `
+      <div class="kindle-xray-item kindle-xray-image-item" data-jump-page="${item.page}">
+        <div class="kindle-xray-item-name">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="kindle-xray-plate-tag">${item.plate}</span>
+            <span>${escapeHTML(item.title)}</span>
+          </div>
+          <span class="kindle-xray-page-badge">Page ${item.page}</span>
         </div>
-        <div class="kindle-xray-item-snippet">${escapeHTML(currentBook.title)} — Unabridged Collector Edition Cover</div>
+        <div class="kindle-xray-img-preview-box">
+          ${item.src ? `<img src="${escapeHTML(item.src)}" alt="${escapeHTML(item.title)}" class="kindle-xray-thumb" onerror="this.style.display='none'">` : `
+            <div class="kindle-xray-graphic-stub">
+              <span style="font-family:var(--font-serif); font-size:1.05rem; color:#14b8a6; letter-spacing:1px; font-weight:600;">${escapeHTML(currentBook.title)}</span>
+              <span style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">${escapeHTML(currentBook.author)}</span>
+            </div>
+          `}
+        </div>
+        <div class="kindle-xray-item-snippet">${escapeHTML(item.caption)}</div>
+        <button type="button" class="kindle-xray-jump-btn" data-jump-page="${item.page}">
+          <span>View on Page ${item.page}</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+        </button>
       </div>
-    `;
+    `).join('');
+
+    container.querySelectorAll('[data-jump-page]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const page = parseInt(el.getAttribute('data-jump-page'), 10) || 1;
+        closeAllReaderPanels();
+        navigateToPage(page);
+      });
+    });
   }
 }
 

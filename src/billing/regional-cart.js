@@ -7,11 +7,17 @@ export function openGpbBookDetails(book) {
   const modal = document.getElementById('gpb-book-details-modal');
   if (!modal) return;
 
+  if (typeof window.ensureBookPagesBuilt === 'function' && (!book.pages || !book.pages.length)) {
+    try {
+      window.ensureBookPagesBuilt(book);
+    } catch (_) {}
+  }
+  const exactPages = (book.pages && book.pages.length) ? book.pages.length : (book.pageCount || (book.chapters ? book.chapters.length * 8 : 24));
   const isPaid = book.tier === 'paid';
-  const isOwned = (typeof window.isBookOwned === 'function') ? window.isBookOwned(book.id) : (isPaid && (window.purchasedBookIds || []).includes(book.id));
+  const isOwned = true; // Author sanctuary mode: all books free to read
   const inCart = (typeof window.isInCart === 'function') ? window.isInCart(book.id) : false;
   const isWishlisted = (typeof window.isInWishlist === 'function') ? window.isInWishlist(book.id) : false;
-  const priceStr = isOwned ? 'Owned ✓' : (isPaid ? formatPrice(book.price || 12.99) : 'Free');
+  const priceStr = 'Free Reading';
 
   const titleEl = document.getElementById('gpb-details-title');
   const authorEl = document.getElementById('gpb-details-author');
@@ -28,7 +34,7 @@ export function openGpbBookDetails(book) {
   if (titleEl) titleEl.textContent = book.title;
   if (authorEl) authorEl.textContent = book.author;
   if (catEl) catEl.textContent = book.category || 'Curated Classics';
-  if (pagesEl) pagesEl.textContent = `${book.pages ? book.pages.length : (isPaid ? '240' : '180')} Pages`;
+  if (pagesEl) pagesEl.textContent = `${exactPages} Pages`;
   if (priceEl) priceEl.textContent = priceStr;
   if (descEl) descEl.textContent = book.description || `Immerse yourself in "${book.title}" by ${book.author}. An unabridged collector edition with authentic page spreads, customizable reading typography, and Google sync.`;
 
@@ -41,38 +47,15 @@ export function openGpbBookDetails(book) {
   }
 
   if (buyBtn) {
-    if (isOwned) {
-      buyBtn.textContent = 'Read Now';
-      buyBtn.onclick = () => {
-        modal.style.display = 'none';
-        if (typeof window.openBookInReader === 'function') window.openBookInReader(book.id);
-      };
-    } else if (isPaid) {
-      buyBtn.textContent = `Buy for ${priceStr}`;
-      buyBtn.onclick = () => {
-        modal.style.display = 'none';
-        launchRazorpayPayment({
-          amountUsd: parseUsdNumeric(book.price),
-          bookIds: [book.id],
-          title: book.title,
-          description: `Full Collector Edition by ${book.author}`
-        });
-      };
-    } else {
-      buyBtn.textContent = 'Read Free';
-      buyBtn.onclick = () => {
-        modal.style.display = 'none';
-        if (typeof window.openBookInReader === 'function') window.openBookInReader(book.id);
-      };
-    }
+    buyBtn.textContent = 'Read Book (Free)';
+    buyBtn.onclick = () => {
+      modal.style.display = 'none';
+      if (typeof window.openBookInReader === 'function') window.openBookInReader(book.id);
+    };
   }
 
   if (sampleBtn) {
-    sampleBtn.style.display = isOwned ? 'none' : 'inline-block';
-    sampleBtn.onclick = () => {
-      modal.style.display = 'none';
-      openBookSample(book.id);
-    };
+    sampleBtn.style.display = 'none';
   }
 
   if (cartBtn) {
@@ -103,6 +86,9 @@ export function openGpbBookDetails(book) {
       modal.setAttribute('aria-hidden', 'true');
     };
   }
+}
+if (typeof window !== 'undefined') {
+  window.openGpbBookDetails = openGpbBookDetails;
 }
 
 /**

@@ -436,8 +436,8 @@
             <span class="topbar-brand-name amazon-brand-name">Liréa <span class="kindle-accent-logo">Books</span></span>
           </div>
 
-          <!-- Amazon "Deliver to" Location Pill -->
-          <div class="amazon-deliver-pill" id="amazon-deliver-pill" title="Deliver to: Your Liréa Cloud Reader">
+          <!-- Amazon "Deliver to" Location Pill (Hidden: Google Sign-In automatically syncs account) -->
+          <div class="amazon-deliver-pill" id="amazon-deliver-pill" style="display:none;" title="Deliver to: Your Liréa Cloud Reader">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
               <circle cx="12" cy="10" r="3"></circle>
@@ -470,8 +470,8 @@
         </div>
 
         <div class="topbar-actions">
-          <!-- Send to Kindle Pill Button -->
-          <button id="gpb-upload-files-btn" class="gpb-upload-files-btn amazon-send-to-kindle-btn" type="button" title="Send to Liréa (PDF or EPUB)">
+          <!-- Send to Liréa Pill Button (Hidden: Platform is exclusive to published books) -->
+          <button id="gpb-upload-files-btn" class="gpb-upload-files-btn amazon-send-to-kindle-btn" style="display:none;" type="button" title="Send to Liréa">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="17 8 12 3 7 8"></polyline>
@@ -586,8 +586,8 @@
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="paid">Liréa Bestsellers</button>
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="free">Prime &amp; Free</button>
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="recent">Your Liréa Library</button>
-        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="uploads" id="gpb-uploads-tab-btn">Personal Documents</button>
-        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" id="amazon-subnav-devices-btn" title="Manage Registered Liréa Devices &amp; Default Delivery"><span style="margin-right:4px;">📱</span>Manage Devices</button>
+        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="uploads" id="gpb-uploads-tab-btn" style="display:none;">Personal Documents</button>
+        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" id="amazon-subnav-devices-btn" style="display:none;" title="Manage Registered Liréa Devices &amp; Default Delivery"><span style="margin-right:4px;">📱</span>Manage Devices</button>
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab" id="gpb-genres-tab-btn">Liréa Genres ▾</button>
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab kindle-insights-subnav-tab" id="amazon-subnav-insights-btn" title="View Reading Insights &amp; Streaks"><span style="color:#ff9900; margin-right:4px;">🔥</span>Reading Insights</button>
       </nav>
@@ -1224,10 +1224,19 @@
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 3.5z"></path>
           </svg>
-          <span id="kindle-hud-streak-badge" class="kindle-hud-streak-badge">1d</span>
+          <span id="kindle-hud-streak-badge" class="kindle-hud-streak-badge">0d</span>
         </button>
 
-        <!-- 6. Search Inside Book (Magnifying Glass) -->
+        <!-- 7. Liréa Polyglot Translation Studio (Globe) -->
+        <button id="reader-translate-btn" class="lirea-ctrl-btn gpb-icon-btn kindle-icon-btn reader-translate-btn" title="Translate Book (T)" aria-label="Translate Book" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </button>
+
+        <!-- 8. Search Inside Book (Magnifying Glass) -->
         <button id="search-toggle-btn" class="lirea-ctrl-btn gpb-icon-btn kindle-icon-btn" title="Search in book (F)" aria-label="Search in book" type="button">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -1235,7 +1244,7 @@
           </svg>
         </button>
 
-        <!-- 7. More Options / Overflow (⋮) -->
+        <!-- 9. More Options / Overflow (⋮) -->
         <button id="gpb-more-menu-btn" class="lirea-ctrl-btn gpb-icon-btn kindle-icon-btn" title="More options" aria-label="More options" type="button">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
             <circle cx="12" cy="5" r="2"></circle>
@@ -1246,7 +1255,6 @@
 
         <!-- Hidden Legacy Controls for Keyboard/JS Compatibility -->
         <div hidden>
-          <button id="reader-translate-btn" type="button"></button>
           <button id="tts-toggle-btn" type="button"><span id="tts-btn-label">Listen</span></button>
           <button id="bookmark-page-btn" type="button"></button>
           <button id="fullscreen-toggle-btn" type="button"></button>
@@ -1307,29 +1315,45 @@
          GOOGLE TRANSLATE READER POPOVER (Single Entry Point)
          Translates visible reader pages into the selected language
          ======================================================== -->
-    <div id="lirea-translate-popover" class="lirea-translate-popover" hidden>
+    <div id="lirea-translate-popover" class="lirea-translate-popover lirea-polyglot-studio" hidden>
       <div class="lirea-translate-header">
         <div class="lirea-translate-title-row">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path>
-          </svg>
-          <span>Translate Page</span>
+          <span class="lirea-polyglot-pill">POLYGLOT STUDIO</span>
+          <h3 class="lirea-polyglot-heading">Translate Reading Text</h3>
         </div>
         <button id="close-translate-btn" class="lirea-panel-close gpb-close-btn" type="button" aria-label="Close Translate">✕</button>
       </div>
-      <div class="lirea-translate-desc">Translate visible pages as you read. Default is original English.</div>
+      <p class="lirea-translate-desc">Read unabridged editions in your preferred language with instant neural translation.</p>
+
+      <!-- Quick Language Chips Grid (Top Global Literary Languages) -->
+      <div class="lirea-quick-lang-section">
+        <span class="lirea-translate-label">Quick Select:</span>
+        <div class="lirea-quick-lang-grid" id="lirea-quick-lang-grid">
+          <button type="button" class="lirea-lang-chip active" data-lang-code="en"><span>🇬🇧</span> English</button>
+          <button type="button" class="lirea-lang-chip" data-lang-code="hi"><span>🇮🇳</span> हिन्दी</button>
+          <button type="button" class="lirea-lang-chip" data-lang-code="es"><span>🇪🇸</span> Español</button>
+          <button type="button" class="lirea-lang-chip" data-lang-code="fr"><span>🇫🇷</span> Français</button>
+          <button type="button" class="lirea-lang-chip" data-lang-code="de"><span>🇩🇪</span> Deutsch</button>
+          <button type="button" class="lirea-lang-chip" data-lang-code="ja"><span>🇯🇵</span> 日本語</button>
+          <button type="button" class="lirea-lang-chip" data-lang-code="sa"><span>🕉️</span> संस्कृतम्</button>
+          <button type="button" class="lirea-lang-chip" data-lang-code="ar"><span>🇸🇦</span> العربية</button>
+          <button type="button" class="lirea-lang-chip" data-lang-code="zh-CN"><span>🇨🇳</span> 中文</button>
+          <button type="button" class="lirea-lang-chip" data-lang-code="ru"><span>🇷🇺</span> Русский</button>
+        </div>
+      </div>
       
-      <div class="lirea-translate-field">
-        <label for="lirea-language-select" class="lirea-translate-label">Language:</label>
+      <div class="lirea-translate-field" style="margin-top:14px;">
+        <label for="lirea-language-select" class="lirea-translate-label">All 35+ Languages:</label>
         <select id="lirea-language-select" class="lirea-language-dropdown">
           <option value="en">English (Default Original)</option>
+          <option value="hi">Hindi (हिन्दी)</option>
           <option value="es">Spanish (Español)</option>
           <option value="fr">French (Français)</option>
           <option value="de">German (Deutsch)</option>
-          <option value="hi">Hindi (हिन्दी)</option>
-          <option value="zh-CN">Chinese (简体中文)</option>
           <option value="ja">Japanese (日本語)</option>
+          <option value="sa">Sanskrit (संस्कृतम्)</option>
           <option value="ar">Arabic (العربية)</option>
+          <option value="zh-CN">Chinese (简体中文)</option>
           <option value="ru">Russian (Русский)</option>
           <option value="pt">Portuguese (Português)</option>
           <option value="it">Italian (Italiano)</option>
@@ -1359,7 +1383,15 @@
         </select>
       </div>
 
-      <button type="button" id="reset-language-btn" class="lirea-reset-lang-btn">Restore Original (English)</button>
+      <div class="lirea-translate-status-row">
+        <span class="lirea-translate-status-dot"></span>
+        <span id="lirea-translate-status-text">Neural translation ready • Fast memory cached</span>
+      </div>
+
+      <div class="lirea-translate-actions-row">
+        <button type="button" id="apply-translation-btn" class="lirea-polyglot-primary-btn">Translate Spread</button>
+        <button type="button" id="reset-language-btn" class="lirea-reset-lang-btn">Restore Original</button>
+      </div>
     </div>
 
     <!-- ========================================================
@@ -1714,14 +1746,14 @@
 
           <!-- 2. Font Size Stepper & Quick-Select MS Word Chips -->
           <div class="gpb-section-header-compact" style="margin-top:14px;">
-            <span class="gpb-section-title">Font size (MS Word presets)</span>
+            <span class="gpb-section-title">Font size (Instant Adjust)</span>
           </div>
           <div class="gpb-stepper-pill-row">
-            <button id="font-dec-btn" class="gpb-dark-pill-btn" type="button" aria-label="Decrease font size">
+            <button id="font-dec-btn" class="gpb-dark-pill-btn kindle-font-size-btn" type="button" aria-label="Decrease font size">
               <span class="gpb-t-small">T</span>
             </button>
             <span id="font-size-val" class="gpb-center-pct">100%</span>
-            <button id="font-inc-btn" class="gpb-dark-pill-btn" type="button" aria-label="Increase font size">
+            <button id="font-inc-btn" class="gpb-dark-pill-btn kindle-font-size-btn" type="button" aria-label="Increase font size">
               <span class="gpb-t-large">T</span>
             </button>
             <input type="range" id="font-size-range" min="12" max="32" step="1" value="18" hidden>
@@ -1735,66 +1767,6 @@
             <button type="button" class="gpb-size-chip" data-pt-size="24">24pt</button>
             <button type="button" class="gpb-size-chip" data-pt-size="28">28pt</button>
             <button type="button" class="gpb-size-chip" data-pt-size="32">32pt</button>
-          </div>
-
-          <!-- 3. Line Spacing Row & Quick Chips -->
-          <div class="gpb-section-header-compact" style="margin-top:14px;">
-            <span class="gpb-section-title">Line spacing</span>
-          </div>
-          <div class="gpb-stepper-pill-row">
-            <button id="line-dec-btn" class="gpb-dark-pill-btn" type="button" aria-label="Decrease line spacing">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 4v16M3 8l3-3 3 3M3 16l3 3 3-3"></path>
-                <line x1="12" y1="7" x2="21" y2="7"></line>
-                <line x1="12" y1="12" x2="21" y2="12"></line>
-                <line x1="12" y1="17" x2="21" y2="17"></line>
-              </svg>
-            </button>
-            <span id="line-spacing-val" class="gpb-center-pct">100%</span>
-            <button id="line-inc-btn" class="gpb-dark-pill-btn" type="button" aria-label="Increase line spacing">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 3v18M3 6l3-3 3 3M3 18l3 3 3-3"></path>
-                <line x1="12" y1="5" x2="21" y2="5"></line>
-                <line x1="12" y1="12" x2="21" y2="12"></line>
-                <line x1="12" y1="19" x2="21" y2="19"></line>
-              </svg>
-            </button>
-          </div>
-          <div class="gpb-font-size-chips-row" style="margin-bottom:8px;">
-            <button type="button" class="gpb-spacing-chip" data-line-val="1.30">1.30 Compact</button>
-            <button type="button" class="gpb-spacing-chip active" data-line-val="1.68">1.68 Normal</button>
-            <button type="button" class="gpb-spacing-chip" data-line-val="1.85">1.85 Relaxed</button>
-            <button type="button" class="gpb-spacing-chip" data-line-val="2.10">2.10 Double</button>
-          </div>
-
-          <!-- 4. Justification Dropdown (`Default` / `Left` / `Justify` — Video 01:19–01:23) -->
-          <div class="gpb-align-dropdown-wrap">
-            <button type="button" id="gpb-align-dropdown-trigger" class="gpb-align-trigger">
-              <span class="gpb-align-trigger-left">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="3" y1="6" x2="21" y2="6"></line>
-                  <line x1="3" y1="10" x2="17" y2="10"></line>
-                  <line x1="3" y1="14" x2="21" y2="14"></line>
-                  <line x1="3" y1="18" x2="15" y2="18"></line>
-                </svg>
-                <span id="gpb-align-current-label">Default</span>
-              </span>
-              <span class="gpb-caret">▾</span>
-            </button>
-            <div id="gpb-align-dropdown-menu" class="gpb-align-menu" hidden>
-              <button type="button" class="gpb-align-option active" data-text-align="justify" data-align-label="Default">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="16" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-                <span>Default</span>
-              </button>
-              <button type="button" class="gpb-align-option" data-text-align="left" data-align-label="Left">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="14" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
-                <span>Left</span>
-              </button>
-              <button type="button" class="gpb-align-option" data-text-align="justify" data-align-label="Justify">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-                <span>Justify</span>
-              </button>
-            </div>
           </div>
         </div>
 

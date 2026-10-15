@@ -10795,6 +10795,239 @@ body.nav-drawer-open .nav-drawer-backdrop {
   color: #ffffff;
 }
 
+/* ========================================================
+   LIRÉA POLYGLOT TRANSLATION STUDIO & QUICK LANGUAGE CHIPS
+   ======================================================== */
+.lirea-polyglot-studio {
+  width: 360px !important;
+  background: rgba(11, 26, 25, 0.96) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  border: 1px solid rgba(20, 184, 166, 0.3) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(13, 148, 136, 0.22) !important;
+  padding: 18px 20px !important;
+  gap: 12px !important;
+  z-index: 290 !important;
+}
+
+.lirea-polyglot-pill {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #14b8a6;
+  background: rgba(20, 184, 166, 0.14);
+  border: 1px solid rgba(20, 184, 166, 0.28);
+  border-radius: 20px;
+  padding: 2px 8px;
+  margin-bottom: 2px;
+}
+
+.lirea-polyglot-heading {
+  font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.lirea-quick-lang-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lirea-quick-lang-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.lirea-lang-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  user-select: none;
+}
+
+.lirea-lang-chip:hover {
+  background: rgba(20, 184, 166, 0.12);
+  border-color: rgba(20, 184, 166, 0.35);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.lirea-lang-chip.active {
+  background: rgba(20, 184, 166, 0.22);
+  border-color: #14b8a6;
+  color: #2dd4bf;
+  box-shadow: 0 0 12px rgba(20, 184, 166, 0.3);
+  font-weight: 600;
+}
+
+.lirea-translate-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.lirea-translate-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  flex-shrink: 0;
+  animation: lireaPulseDot 2s infinite ease-in-out;
+}
+
+@keyframes lireaPulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.lirea-translate-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.lirea-polyglot-primary-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35);
+}
+
+.lirea-polyglot-primary-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.5);
+}
+
+/* ========================================================
+   KINDLE X-RAY MULTI-PLATE ART GALLERY STYLING
+   ======================================================== */
+.kindle-xray-image-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.kindle-xray-plate-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ff9900;
+  background: rgba(255, 153, 0, 0.14);
+  border: 1px solid rgba(255, 153, 0, 0.28);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.kindle-xray-page-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #14b8a6;
+  background: rgba(20, 184, 166, 0.12);
+  border: 1px solid rgba(20, 184, 166, 0.26);
+  border-radius: 12px;
+  padding: 2px 8px;
+}
+
+.kindle-xray-img-preview-box {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+}
+
+.kindle-xray-thumb {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.24s ease;
+}
+
+.kindle-xray-image-item:hover .kindle-xray-thumb {
+  transform: scale(1.02);
+}
+
+.kindle-xray-graphic-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  text-align: center;
+  background: radial-gradient(circle at center, rgba(20, 184, 166, 0.1) 0%, transparent 70%);
+}
+
+.kindle-xray-jump-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  margin-top: 2px;
+}
+
+.kindle-xray-jump-btn:hover {
+  background: rgba(20, 184, 166, 0.2);
+  border-color: #14b8a6;
+  color: #2dd4bf;
+}
+
+/* Ensure removed clutter is hidden */
+#amazon-deliver-pill,
+#gpb-upload-files-btn,
+#amazon-subnav-devices-btn,
+#gpb-uploads-tab-btn {
+  display: none !important;
+}
+
 /* Hide Google's intrusive banner and keep page positioned naturally */
 .goog-te-banner-frame.skiptranslate,
 body > .skiptranslate[style*="visibility: visible"] {
