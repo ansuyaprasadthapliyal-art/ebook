@@ -20,6 +20,56 @@ function getFontFamilyForSetting(fontKey) {
   return fontMap[String(fontKey || '').toLowerCase()] || fontMap.literata;
 }
 
+// High-performance debounce utility with flush and cancel support
+function debounce(fn, waitMs = 200) {
+  let timeoutId = null;
+  const debounced = function(...args) {
+    if (timeoutId !== null) clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => {
+      timeoutId = null;
+      fn.apply(this, args);
+    }, waitMs);
+  };
+  debounced.cancel = () => {
+    if (timeoutId !== null) {
+      clearTimeout(timeoutId);
+      timeoutId = null;
+    }
+  };
+  debounced.flush = function(...args) {
+    if (timeoutId !== null) {
+      clearTimeout(timeoutId);
+      timeoutId = null;
+      fn.apply(this, args);
+    }
+  };
+  return debounced;
+}
+
+// RequestAnimationFrame throttle utility for high-frequency interactions (mouse drag, scrubber, resize)
+function throttleRaf(fn) {
+  let queued = false;
+  let lastArgs = null;
+  let lastThis = null;
+  const throttled = function(...args) {
+    lastArgs = args;
+    lastThis = this;
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        fn.apply(lastThis, lastArgs);
+      });
+    }
+  };
+  throttled.cancel = () => {
+    queued = false;
+    lastArgs = null;
+    lastThis = null;
+  };
+  return throttled;
+}
+
 // ========================================================
 // LIRÉA READER — BOOXREADER-INSPIRED PDF & EPUB PLATFORM
 // Multi-Device Opening Video + Offline Bookshelf & Study Reader
@@ -182,8 +232,8 @@ function loadAndPlayVideo(videoUrl) {
 function initVideoPlayer() {
   syncBrowserViewportSize();
   if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', syncBrowserViewportSize);
-    window.visualViewport.addEventListener('scroll', syncBrowserViewportSize);
+    window.visualViewport.addEventListener('resize', syncBrowserViewportSize, { passive: true });
+    window.visualViewport.addEventListener('scroll', syncBrowserViewportSize, { passive: true });
   }
 
   if (!introVideo) {
@@ -5243,9 +5293,29 @@ function populateSheetElement(sheetEl, headerEl, bodyEl, footerEl, book, pageNum
   });
 }
 
-function updateCarouselNeighborPreviews() {
-  // Reader is kept in full-screen mode only; neighbor carousel previews are disabled for instant performance.
-}
+const debouncedSaveReadingProgress = debounce((bookId, chapterIndex, pageNumber, pct) => {
+  saveJSON(STORAGE_KEYS.progress, readingProgress);
+  const activeAuthUser = window.__lireaGoogleAuth?.currentUser || currentUser;
+  if (activeAuthUser && activeAuthUser.id) {
+    saveJSON(`lirea_progress_${activeAuthUser.id}_${bookId}`, {
+      bookId: bookId,
+      userId: activeAuthUser.id,
+      chapterIndex: chapterIndex,
+      paragraphIndex: 0,
+      charOffset: 0,
+      pageNumber: pageNumber,
+      pct,
+      timestamp: Date.now()
+    });
+    saveJSON(`lirea_progress_map_${activeAuthUser.id}`, readingProgress);
+  }
+}, 250);
+
+window.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && typeof debouncedSaveReadingProgress.flush === 'function') {
+    debouncedSaveReadingProgress.flush();
+  }
+});
 
 function renderCurrentBookView() {
   if (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive) {
@@ -5313,21 +5383,7 @@ function renderCurrentBookView() {
     pageNumber: currentPageNumber,
     pct
   };
-  saveJSON(STORAGE_KEYS.progress, readingProgress);
-  const activeAuthUser = window.__lireaGoogleAuth?.currentUser || currentUser;
-  if (activeAuthUser && activeAuthUser.id) {
-    saveJSON(`lirea_progress_${activeAuthUser.id}_${currentBook.id}`, {
-      bookId: currentBook.id,
-      userId: activeAuthUser.id,
-      chapterIndex: currentChapterIndex,
-      paragraphIndex: 0,
-      charOffset: 0,
-      pageNumber: currentPageNumber,
-      pct,
-      timestamp: Date.now()
-    });
-    saveJSON(`lirea_progress_map_${activeAuthUser.id}`, readingProgress);
-  }
+  debouncedSaveReadingProgress(currentBook.id, currentChapterIndex, currentPageNumber, pct);
 
   // Update Bottom Bar & Scrubber (Kindle Location `Loc`, Reading Time Left & Progress)
   const progText = document.getElementById('reader-progress-text');
@@ -7709,6 +7765,8 @@ function setupMouseDragScroll(el) {
   let startX = 0;
   let scrollLeft = 0;
   let moved = false;
+  let dragRafId = null;
+  let pendingScrollLeft = null;
 
   el.addEventListener('mousedown', (e) => {
     // Only respond to main/left mouse button
@@ -7723,6 +7781,10 @@ function setupMouseDragScroll(el) {
   window.addEventListener('mouseup', () => {
     if (!isDown) return;
     isDown = false;
+    if (dragRafId !== null) {
+      cancelAnimationFrame(dragRafId);
+      dragRafId = null;
+    }
     el.style.scrollBehavior = 'smooth';
     if (moved) {
       // Mark chips as dragging so the release doesn't accidentally trigger a click
@@ -7740,7 +7802,15 @@ function setupMouseDragScroll(el) {
     if (Math.abs(walk) > 4) {
       moved = true;
       e.preventDefault();
-      el.scrollLeft = scrollLeft - walk;
+      pendingScrollLeft = scrollLeft - walk;
+      if (dragRafId === null) {
+        dragRafId = requestAnimationFrame(() => {
+          if (isDown && pendingScrollLeft !== null) {
+            el.scrollLeft = pendingScrollLeft;
+          }
+          dragRafId = null;
+        });
+      }
     }
   });
 
@@ -8837,8 +8907,8 @@ function bindUIEvents() {
   // Library Search Input
   const searchInput = document.getElementById('library-search');
   if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value || '';
+    const triggerSearch = (queryVal) => {
+      searchQuery = queryVal || '';
       if (searchQuery.trim().length > 0 && activeNavMode === 'home') {
         activeNavMode = 'free';
         document.querySelectorAll('.nav-item[data-nav-mode]').forEach(b => {
@@ -8846,21 +8916,26 @@ function bindUIEvents() {
         });
       }
       renderBookshelf();
-    });
-  }
+    };
 
-  const amazonSearchBtn = document.getElementById('amazon-search-submit-btn');
-  if (amazonSearchBtn && searchInput) {
-    amazonSearchBtn.addEventListener('click', () => {
-      searchQuery = searchInput.value || '';
-      if (searchQuery.trim().length > 0 && activeNavMode === 'home') {
-        activeNavMode = 'free';
-        document.querySelectorAll('.nav-item[data-nav-mode]').forEach(b => {
-          b.classList.toggle('active', b.getAttribute('data-nav-mode') === activeNavMode);
-        });
-      }
-      renderBookshelf();
+    const debouncedSearch = debounce(triggerSearch, 180);
+
+    searchInput.addEventListener('input', (e) => {
+      debouncedSearch(e.target.value);
     });
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        debouncedSearch.flush(searchInput.value);
+      }
+    });
+
+    const amazonSearchBtn = document.getElementById('amazon-search-submit-btn');
+    if (amazonSearchBtn) {
+      amazonSearchBtn.addEventListener('click', () => {
+        debouncedSearch.flush(searchInput.value);
+      });
+    }
   }
 
   // Grid / List Layout Toggle
@@ -9656,8 +9731,21 @@ function bindUIEvents() {
 
   const brightnessRange = document.getElementById('lighting-brightness-range');
   if (brightnessRange) {
+    let brightnessRaf = null;
     brightnessRange.addEventListener('input', (e) => {
       readerSettings.brightness = Number(e.target.value);
+      if (brightnessRaf === null) {
+        brightnessRaf = requestAnimationFrame(() => {
+          brightnessRaf = null;
+          applyReaderSettings();
+        });
+      }
+    });
+    brightnessRange.addEventListener('change', () => {
+      if (brightnessRaf !== null) {
+        cancelAnimationFrame(brightnessRaf);
+        brightnessRaf = null;
+      }
       applyReaderSettings();
     });
   }
@@ -9815,12 +9903,18 @@ function bindUIEvents() {
     scrubberInput.addEventListener('mousedown', captureOriginPage);
     scrubberInput.addEventListener('touchstart', captureOriginPage, { passive: true });
 
+    let scrubberRafId = null;
     scrubberInput.addEventListener('input', (e) => {
       if (!currentBook) return;
       if (preScrubPageNumber === null) preScrubPageNumber = currentPageNumber;
       const target = Number(e.target.value) || 1;
       currentPageNumber = target;
-      renderCurrentBookView();
+      if (scrubberRafId === null) {
+        scrubberRafId = requestAnimationFrame(() => {
+          scrubberRafId = null;
+          renderCurrentBookView();
+        });
+      }
       if (scrubberReturnChip) {
         const total = Math.max(1, currentBook.pages.length);
         if (Math.abs(target - preScrubPageNumber) >= 2) {
@@ -9835,6 +9929,11 @@ function bindUIEvents() {
       clearHudAutoHide();
     });
     scrubberInput.addEventListener('change', () => {
+      if (scrubberRafId !== null) {
+        cancelAnimationFrame(scrubberRafId);
+        scrubberRafId = null;
+      }
+      renderCurrentBookView();
       showReaderHud(4500);
     });
   }

@@ -17973,6 +17973,8 @@ body {
   scroll-snap-align: start !important;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
   box-sizing: border-box !important;
+  content-visibility: auto;
+  contain-intrinsic-size: 215px 340px;
 }
 
 .kindle-rec-card:hover {
