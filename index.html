@@ -554,7 +554,7 @@
                     <span class="g-switcher-action-label">Add another account</span>
                   </button>
 
-                  <button type="button" id="account-manage-devices-btn" class="g-switcher-action-row devices-row">
+                  <button type="button" id="account-manage-devices-btn" class="g-switcher-action-row devices-row" style="display:none;">
                     <span class="g-switcher-action-icon devices-icon" aria-hidden="true">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
@@ -584,7 +584,7 @@
       <nav class="gpb-subnav-bar amazon-subnav-bar" id="gpb-subnav-bar" aria-label="Liréa Store Navigation">
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab active" data-nav-mode="home">Liréa Books</button>
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="paid">Liréa Bestsellers</button>
-        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="free">Prime &amp; Free</button>
+        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="free">Curated Free</button>
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="recent">Your Liréa Library</button>
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="uploads" id="gpb-uploads-tab-btn" style="display:none;">Personal Documents</button>
         <button type="button" class="gpb-subnav-tab amazon-subnav-tab" id="amazon-subnav-devices-btn" style="display:none;" title="Manage Registered Liréa Devices &amp; Default Delivery"><span style="margin-right:4px;">📱</span>Manage Devices</button>
@@ -694,31 +694,27 @@
         <!-- Google Play Books Spotlight Featured Bestseller -->
         <section id="gpb-spotlight-card" class="gpb-spotlight-card">
           <div class="gpb-spotlight-meta">
-            <span class="gpb-spotlight-badge">⭐ FEATURED BESTSELLER • COLLECTOR EDITION</span>
-            <h2 class="gpb-spotlight-title">The Architecture of Focus &amp; Deep Mind</h2>
-            <p class="gpb-spotlight-sub">Master intentional attention, cognitive endurance, and high-impact intellectual flow in a distracted world.</p>
+            <span class="gpb-spotlight-badge">⭐ PREMIER EDITION • UNABRIDGED</span>
+            <h2 class="gpb-spotlight-title">The Attention Advantage</h2>
+            <p class="gpb-spotlight-sub">Reclaim Your Focus • Master Your Mind • Build a Better You. A rigorous codex for deliberate attention, cognitive endurance, and deep flow.</p>
             <div class="gpb-spotlight-rating-row">
-              <span class="stars">★★★★★ 4.8</span>
-              <span>(82.4k ratings)</span>
+              <span class="stars" style="color:#14b8a6; font-weight:600;">Sovereign Mind Edition</span>
               <span>•</span>
-              <span>240 Pages</span>
+              <span id="gpb-spotlight-pages">210 Pages</span>
               <span>•</span>
-              <span id="gpb-spotlight-price" style="font-weight:700; color:#34d399;">₹999</span>
+              <span id="gpb-spotlight-price" style="font-weight:700; color:#34d399;">Free Reading</span>
             </div>
             <div class="gpb-spotlight-actions">
-              <button type="button" class="gpb-spotlight-btn-primary" data-action="buy" data-book-id="book-focus-architecture">
-                Buy Full Edition
+              <button type="button" class="gpb-spotlight-btn-primary" data-action="read" data-book-id="book-focus-architecture">
+                Read Edition (Free)
               </button>
-              <button type="button" class="gpb-spotlight-btn-secondary" data-action="sample" data-book-id="book-focus-architecture">
-                Read Free Sample
-              </button>
-              <button type="button" class="book-card-cart-btn" data-action="cart" data-book-id="book-focus-architecture" style="border-radius:24px; padding:10px 18px;">
-                Add to Cart
+              <button type="button" class="gpb-spotlight-btn-secondary" data-action="details" data-book-id="book-focus-architecture">
+                Book Details
               </button>
             </div>
           </div>
           <div class="gpb-spotlight-cover-art">
-            <img src="covers/book-focus-architecture.jpg?v=prev1" alt="The Architecture of Focus" onerror="this.src='covers/cover-fallback.svg'">
+            <img src="covers/book-focus-architecture.jpg?v=prev1" alt="The Attention Advantage" onerror="this.src='covers/cover-fallback.svg'">
           </div>
         
         <!-- Liréa Books Brand & Google OAuth Verification Compliance -->
@@ -845,14 +841,14 @@
             <h3 style="color: var(--text-primary, #ffffff); font-size: 1.2rem; margin: 0; font-weight: 700;">About Liréa Books</h3>
           </div>
           <p style="margin-bottom: 16px; line-height: 1.65; font-size: 0.95rem; color: #cbd5e1;">
-            <strong>Liréa Books</strong> is an interactive digital reading sanctuary and web application for exploring 310 curated legal editions, public domain literature, and educational masterpieces. Features include authentic two-page physics, customizable reading typography, distraction-free reading, study annotations, and cross-device reading progress synchronization via Google Authentication.
+            <strong>Liréa Books</strong> is an interactive digital reading sanctuary and web application for exploring 311 curated digital editions • Free Reading Sanctuary, public domain literature, and educational masterpieces. Features include authentic two-page physics, customizable reading typography, distraction-free reading, study annotations, and cross-device reading progress synchronization via Google Authentication.
           </p>
           <div style="display: flex; justify-content: center; align-items: center; gap: 24px; font-size: 0.9rem; flex-wrap: wrap;">
             <a href="/privacy.html" style="color: #60a5fa; text-decoration: none; font-weight: 500;">Privacy Policy</a>
             <span style="opacity: 0.4;">•</span>
             <a href="/terms.html" style="color: #60a5fa; text-decoration: none; font-weight: 500;">Terms of Service</a>
             <span style="opacity: 0.4;">•</span>
-            <span style="color: #94a3b8;">Contact: ansuyaprasadthapliyal@gmail.com</span>
+            <span style="color: #94a3b8;">Contact: lireabooks@gmail.com</span>
           </div>
         </div>
       </footer>
@@ -1006,15 +1002,9 @@
               <span class="gpb-details-pill" id="gpb-details-pages">240 Pages</span>
               <span class="gpb-details-pill">English</span>
             </div>
-            <div class="book-card-rating-row" style="margin-top:8px;">
-              <span class="star-score">★ 4.8</span>
-              <span style="color:#5f6368;">(82.4k ratings) • Eligible for Family Library</span>
-            </div>
-            <div class="gpb-details-price" id="gpb-details-price">₹999</div>
+            <div class="gpb-details-price" id="gpb-details-price">Free Reading</div>
             <div class="gpb-details-actions-row">
-              <button type="button" id="gpb-details-buy-btn" class="gpb-details-buy-btn">Buy with Razorpay</button>
-              <button type="button" id="gpb-details-sample-btn" class="gpb-details-sample-btn">Read Free Sample</button>
-              <button type="button" id="gpb-details-cart-btn" class="book-card-cart-btn" style="border-radius:24px; padding:10px 18px;">Add to Cart</button>
+              <button type="button" id="gpb-details-buy-btn" class="gpb-details-buy-btn">Read Book (Free)</button>
               <button type="button" id="gpb-details-wish-btn" class="book-card-wish-btn" style="padding:8px;" aria-label="Wishlist">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
@@ -1024,80 +1014,11 @@
           </div>
         </div>
         <div class="gpb-details-body">
-          <h3 style="font-size:1.1rem; margin:0 0 8px 0; color:#202124;">About this ebook</h3>
+          <h3 style="font-size:1.1rem; margin:0 0 8px 0; color:#202124;">About this edition</h3>
           <p id="gpb-details-desc" style="color:#5f6368; line-height:1.6; margin:0; font-size:0.95rem;">
-            Experience the complete, unabridged collector edition with high-fidelity typography, authentic page spreads, and Whispersync annotations.
+            Experience the complete, unabridged collector edition with high-fidelity typography, authentic page spreads, and Liréa Cloud Sync.
           </p>
         </div>
-
-        <!-- Google Play Books Ratings & Reviews Histogram -->
-        <div class="gpb-reviews-section">
-          <div class="gpb-reviews-header">
-            <h3 style="font-size:1.15rem; margin:0; color:#202124; font-weight:600;">Ratings and reviews</h3>
-            <span style="font-size:0.82rem; color:#01875f; font-weight:500;">Ratings &amp; reviews verified ⓘ</span>
-          </div>
-          <div class="gpb-ratings-summary-row">
-            <div class="gpb-big-rating-box">
-              <div class="gpb-big-score" id="gpb-big-score">4.8</div>
-              <div class="gpb-big-stars" style="color:#e37400; font-size:1.2rem; letter-spacing:2px; margin:4px 0;">★★★★★</div>
-              <div class="gpb-ratings-count" id="gpb-ratings-count" style="font-size:0.8rem; color:#5f6368;">82,419 reviews</div>
-            </div>
-            <div class="gpb-histogram">
-              <div class="gpb-histogram-row">
-                <span class="bar-num">5</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 82%;"></div></div>
-              </div>
-              <div class="gpb-histogram-row">
-                <span class="bar-num">4</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 12%;"></div></div>
-              </div>
-              <div class="gpb-histogram-row">
-                <span class="bar-num">3</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 4%;"></div></div>
-              </div>
-              <div class="gpb-histogram-row">
-                <span class="bar-num">2</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 1%;"></div></div>
-              </div>
-              <div class="gpb-histogram-row">
-                <span class="bar-num">1</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 1%;"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Verified Reader Reviews -->
-          <div class="gpb-user-reviews-list">
-            <div class="gpb-user-review-card">
-              <div class="gpb-reviewer-header">
-                <div class="gpb-reviewer-avatar" style="background:#1a73e8;">E</div>
-                <div class="gpb-reviewer-meta">
-                  <span class="gpb-reviewer-name">Dr. Elena Vance</span>
-                  <div class="gpb-review-stars-row">
-                    <span class="stars" style="color:#e37400;">★★★★★</span>
-                    <span class="date">October 12, 2026 • Verified Google Reader</span>
-                  </div>
-                </div>
-              </div>
-              <p class="gpb-review-text">A masterpiece of cognitive architecture. The typography and reader experience makes deep study effortless.</p>
-            </div>
-
-            <div class="gpb-user-review-card">
-              <div class="gpb-reviewer-header">
-                <div class="gpb-reviewer-avatar" style="background:#01875f;">M</div>
-                <div class="gpb-reviewer-meta">
-                  <span class="gpb-reviewer-name">Marcus Sterling</span>
-                  <div class="gpb-review-stars-row">
-                    <span class="stars" style="color:#e37400;">★★★★★</span>
-                    <span class="date">September 28, 2026 • Verified Buyer</span>
-                  </div>
-                </div>
-              </div>
-              <p class="gpb-review-text">The unabridged collector edition with original typography is exceptional. The free sample let me preview the first 2 chapters right before getting the full volume.</p>
-            </div>
-          </div>
-        </div>
-
       </div>
     </div>
 
@@ -1220,7 +1141,7 @@
         </button>
 
         <!-- 6. Amazon Kindle Whispersync & Reading Insights (Flame Streak) -->
-        <button id="kindle-insights-btn" class="lirea-ctrl-btn gpb-icon-btn kindle-icon-btn kindle-insights-btn" title="Reading Insights &amp; Whispersync" aria-label="Reading Insights" type="button">
+        <button id="kindle-insights-btn" class="lirea-ctrl-btn gpb-icon-btn kindle-icon-btn kindle-insights-btn" title="Reading Insights &amp; Liréa Sync" aria-label="Reading Insights" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 3.5z"></path>
           </svg>
@@ -1503,7 +1424,7 @@
          - 7-Day Activity Matrix
          - Whispersync Multi-Device Cloud Sync
          ======================================================== -->
-    <aside id="kindle-insights-drawer" class="kindle-insights-drawer" aria-label="Kindle Reading Insights &amp; Whispersync">
+    <aside id="kindle-insights-drawer" class="kindle-insights-drawer" aria-label="Liréa Reading Insights &amp; Cloud Sync">
       <div class="kindle-insights-header">
         <div class="kindle-insights-title-row">
           <span class="kindle-insights-badge">INSIGHTS</span>
@@ -1516,7 +1437,7 @@
       <div class="kindle-whispersync-strip">
         <div class="kindle-ws-indicator">
           <span class="kindle-ws-dot"></span>
-          <span id="kindle-ws-status-text">Whispersync: Synced just now</span>
+          <span id="kindle-ws-status-text">Liréa Sync: Synced just now</span>
         </div>
         <button id="kindle-ws-sync-now-btn" class="kindle-ws-sync-btn" type="button" title="Sync reading position with cloud">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
@@ -1529,21 +1450,21 @@
         <div class="kindle-streak-hero-card">
           <div class="kindle-streak-flame-col">
             <span class="kindle-streak-flame-icon">🔥</span>
-            <div class="kindle-streak-primary-val" id="kindle-streak-primary-num">1</div>
+            <div class="kindle-streak-primary-val" id="kindle-streak-primary-num">0</div>
             <div class="kindle-streak-primary-unit">Days in a Row</div>
           </div>
           <div class="kindle-streak-stats-col">
             <div class="kindle-streak-stat-item">
               <span class="kindle-streak-stat-label">Longest Streak</span>
-              <span class="kindle-streak-stat-val" id="kindle-stat-longest">12 Days</span>
+              <span class="kindle-streak-stat-val" id="kindle-stat-longest">0 Days</span>
             </div>
             <div class="kindle-streak-stat-item">
               <span class="kindle-streak-stat-label">Weeks in a Row</span>
-              <span class="kindle-streak-stat-val" id="kindle-stat-weeks">3 Weeks</span>
+              <span class="kindle-streak-stat-val" id="kindle-stat-weeks">0 Weeks</span>
             </div>
             <div class="kindle-streak-stat-item">
               <span class="kindle-streak-stat-label">Total Days Read</span>
-              <span class="kindle-streak-stat-val" id="kindle-stat-total-days">28 Days</span>
+              <span class="kindle-streak-stat-val" id="kindle-stat-total-days">0 Days</span>
             </div>
           </div>
         </div>
@@ -1552,13 +1473,13 @@
         <div class="kindle-insight-card kindle-goal-card">
           <div class="kindle-goal-header">
             <span class="kindle-card-heading">Daily Reading Target</span>
-            <span class="kindle-goal-ratio" id="kindle-goal-ratio-text">18 / 20 mins</span>
+            <span class="kindle-goal-ratio" id="kindle-goal-ratio-text">0 / 20 mins</span>
           </div>
           <div class="kindle-goal-progress-track">
-            <div class="kindle-goal-progress-fill" id="kindle-goal-progress-bar" style="width: 90%;"></div>
+            <div class="kindle-goal-progress-fill" id="kindle-goal-progress-bar" style="width: 0%;"></div>
           </div>
           <div class="kindle-goal-footer">
-            <span id="kindle-goal-encouragement" class="kindle-goal-note">2 mins left to reach today's target! Keep going.</span>
+            <span id="kindle-goal-encouragement" class="kindle-goal-note">Start reading today to build your streak!</span>
           </div>
         </div>
 
@@ -1678,9 +1599,9 @@
             <span class="gpb-section-title">Font style (Amazon Kindle &amp; Classic Editions)</span>
           </div>
           <div class="gpb-font-circles-strip">
-            <button type="button" class="gpb-font-circle-item active" data-font="bookerly" title="Bookerly (Amazon Kindle Default)">
+            <button type="button" class="gpb-font-circle-item active" data-font="bookerly" title="Liréa Serif (Premier Reading Typography)">
               <span class="gpb-font-circle-avatar" style="font-family:'Bookerly',Georgia,serif; font-weight:700;">Aa</span>
-              <span class="gpb-font-circle-label">Bookerly</span>
+              <span class="gpb-font-circle-label">Liréa Serif</span>
             </button>
             <button type="button" class="gpb-font-circle-item" data-font="ember" title="Amazon Ember (Kindle Modern Sans)">
               <span class="gpb-font-circle-avatar" style="font-family:'Amazon Ember','Plus Jakarta Sans',sans-serif; font-weight:600;">Aa</span>
@@ -2311,14 +2232,14 @@
           </svg>
         </div>
         <div class="kindle-ws-box-info">
-          <span class="kindle-ws-box-label">Instant 1-Click Whispersync Delivery Target:</span>
-          <strong id="purchase-ws-target-name" class="kindle-ws-box-target">Kindle Cloud Reader (This Web Browser)</strong>
+          <span class="kindle-ws-box-label">Instant Delivery Target:</span>
+          <strong id="purchase-ws-target-name" class="kindle-ws-box-target">Liréa Web Reader (This Browser)</strong>
         </div>
       </div>
 
       <div class="purchase-actions">
         <button type="button" id="confirm-purchase-btn" class="google-continue-btn kindle-1click-confirm-btn">
-          <span>Buy now with 1-Click &amp; Whispersync Push</span>
+          <span>Read Now with Liréa Sync</span>
         </button>
         <button type="button" id="cancel-purchase-btn" class="google-guest-btn">Cancel</button>
       </div>
@@ -2355,7 +2276,7 @@
           <div class="kindle-order-book-details">
             <h4 id="kindle-order-book-title" class="kindle-order-book-name">Book Title</h4>
             <p id="kindle-order-book-author" class="kindle-order-book-by">Author Name</p>
-            <div class="kindle-order-format-pill">Liréa Edition with Whispersync</div>
+            <div class="kindle-order-format-pill">Liréa Edition • Cloud Sync</div>
           </div>
         </div>
 
@@ -2371,12 +2292,12 @@
           </div>
           <div class="kindle-order-push-info">
             <div class="kindle-order-push-headline">
-              <span>Wireless Whispersync Delivery Target:</span>
-              <strong id="kindle-order-device-name">Alex's Liréa Paperwhite</strong>
+              <span>Liréa Sync Delivery Target:</span>
+              <strong id="kindle-order-device-name">Current Reader Device</strong>
             </div>
             <div class="kindle-order-push-status">
               <span class="kindle-order-live-dot"></span>
-              <span>Wireless download sent to device. Whispersync will keep your reading position, highlights, and bookmarks synced across all registered Liréa apps and devices.</span>
+              <span>Wireless download sent to device. Liréa Sync will keep your reading position, highlights, and bookmarks synced across all registered Liréa apps and devices.</span>
             </div>
           </div>
         </div>
@@ -2539,7 +2460,7 @@
         <div class="kindle-devices-status-left">
           <span class="kindle-whispersync-pulse-dot"></span>
           <div class="kindle-devices-status-text">
-            <strong>Whispersync Device Synchronization</strong>
+            <strong>Liréa Device Synchronization</strong>
             <span>Automatically syncs bookmarks, furthest read position, and notes across all your registered Liréa hardware and apps.</span>
           </div>
         </div>
@@ -2647,7 +2568,7 @@
       <!-- Dialog Footer -->
       <div class="kindle-devices-dialog-footer">
         <div class="kindle-devices-footer-note">
-          <span>Powered by Liréa Whispersync Cloud Engine • Instant wireless synchronization</span>
+          <span>Powered by Liréa Cloud Sync Engine • Instant wireless synchronization</span>
         </div>
         <button id="kindle-devices-done-btn" class="kindle-devices-done-btn" type="button">Done</button>
       </div>

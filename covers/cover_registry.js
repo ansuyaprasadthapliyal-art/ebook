@@ -1,18 +1,18 @@
 window.LIREA_REAL_COVER_REGISTRY = {
     "book-focus-architecture": {
         "id": "book-focus-architecture",
-        "isbn": "978-0-UCB-2026",
-        "title": "The Attention Advantage",
-        "author": "Dr. Sahar Yousef",
+        "isbn": "LIR-FOCUS-01",
+        "title": "The Attention Advantage: Reclaim Your Focus • Master Your Mind • Build a Better You",
+        "author": "Shivam Thapliyal",
         "edition": "Liréa Premier Digital Edition",
-        "publisher": "Liréa Publishing Group • UC Berkeley Haas Series",
+        "publisher": "Liréa Publishing Group",
         "localCoverUrl": "covers/book-focus-architecture.jpg?v=3",
         "remoteCoverUrl": "covers/book-focus-architecture.jpg?v=3",
-        "sourceWebsite": "Dr. Sahar Yousef Official Monograph Catalog",
-        "sourceType": "Official Monograph High-Resolution Art",
+        "sourceWebsite": "Liréa Original Editions",
+        "sourceType": "Original Digital Edition",
         "retrievedDate": "2026-10-08",
         "resolution": "1600 x 2400 px (Ultra-HD)",
-        "licenseStatus": "Verified Official Publisher Edition",
+        "licenseStatus": "Author Edition (Liréa Exclusive)",
         "rightsVerified": true,
         "confidence": "100%",
         "alternatives": [
@@ -26,7 +26,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
     },
     "book-paid-1":  {
                         "id":  "book-paid-1",
-                        "isbn":  "OL-ARCHIVE-1915",
+                        "isbn":  "LIR-1915",
                         "title":  "The Art of Public Speaking",
                         "author":  "Dale Carnegie",
                         "edition":  "1915 Edition",
@@ -37,7 +37,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-06",
                         "resolution":  "938 x 1500 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 1915 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 1915 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -69,7 +69,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-free-1":  {
                         "id":  "book-free-1",
-                        "isbn":  "OL-ARCHIVE-1921",
+                        "isbn":  "LIR-1921",
                         "title":  "How to Analyze People on Sight",
                         "author":  "Elsie Lincoln Benedict",
                         "edition":  "1921 Edition",
@@ -80,7 +80,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-04",
                         "resolution":  "1000 Ã— 1307 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 1921 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 1921 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -94,7 +94,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-paid-2":  {
                         "id":  "book-paid-2",
-                        "isbn":  "OL-ARCHIVE-1937",
+                        "isbn":  "LIR-1937",
                         "title":  "Think and Grow Rich",
                         "author":  "Napoleon Hill",
                         "edition":  "1937 Edition",
@@ -105,7 +105,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-06",
                         "resolution":  "702 x 1000 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 1937 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 1937 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -137,7 +137,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-free-2":  {
                         "id":  "book-free-2",
-                        "isbn":  "OL-ARCHIVE-1903",
+                        "isbn":  "LIR-1903",
                         "title":  "As a Man Thinketh",
                         "author":  "James Allen",
                         "edition":  "1903 Edition",
@@ -148,7 +148,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-04",
                         "resolution":  "890 Ã— 1500 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 1903 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 1903 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -162,7 +162,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-paid-3":  {
                         "id":  "book-paid-3",
-                        "isbn":  "OL-ARCHIVE-1899",
+                        "isbn":  "LIR-1899",
                         "title":  "The Ramayana and The Mahabharata",
                         "author":  "Romesh Chunder Dutt",
                         "edition":  "1899 Edition",
@@ -173,7 +173,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-06",
                         "resolution":  "1000 x 1000 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 1899 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 1899 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -199,7 +199,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-free-3":  {
                         "id":  "book-free-3",
-                        "isbn":  "OL-ARCHIVE-1885",
+                        "isbn":  "LIR-1885",
                         "title":  "The Bhagavad Gita",
                         "author":  "Edwin Arnold",
                         "edition":  "1885 Edition",
@@ -210,7 +210,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-04",
                         "resolution":  "1000 Ã— 1334 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 1885 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 1885 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -248,7 +248,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-paid-4":  {
                         "id":  "book-paid-4",
-                        "isbn":  "OL-ARCHIVE-1926",
+                        "isbn":  "LIR-1926",
                         "title":  "The Richest Man in Babylon",
                         "author":  "George S. Clason",
                         "edition":  "1926 Edition",
@@ -259,7 +259,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-06",
                         "resolution":  "940 x 1500 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 1926 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 1926 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -297,7 +297,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-free-4":  {
                         "id":  "book-free-4",
-                        "isbn":  "OL-ARCHIVE-1910",
+                        "isbn":  "LIR-1910",
                         "title":  "The Science of Getting Rich",
                         "author":  "Wallace D. Wattles",
                         "edition":  "1910 Edition",
@@ -308,7 +308,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-04",
                         "resolution":  "1000 Ã— 1379 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 1910 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 1910 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -346,7 +346,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-paid-5":  {
                         "id":  "book-paid-5",
-                        "isbn":  "OL-ARCHIVE-1925",
+                        "isbn":  "LIR-1925",
                         "title":  "The Great Gatsby",
                         "author":  "F. Scott Fitzgerald",
                         "edition":  "1925 Edition",
@@ -357,7 +357,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-06",
                         "resolution":  "1000 x 1500 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 1925 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 1925 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -383,7 +383,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-free-5":  {
                         "id":  "book-free-5",
-                        "isbn":  "OL-ARCHIVE-1813",
+                        "isbn":  "LIR-1813",
                         "title":  "Pride and Prejudice",
                         "author":  "Jane Austen",
                         "edition":  "1813 Edition",
@@ -394,7 +394,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-04",
                         "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 1813 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 1813 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -432,7 +432,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-paid-6":  {
                         "id":  "book-paid-6",
-                        "isbn":  "OL-ARCHIVE-1920",
+                        "isbn":  "LIR-1920",
                         "title":  "The Mysterious Affair at Styles",
                         "author":  "Agatha Christie",
                         "edition":  "1920 Edition",
@@ -443,7 +443,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-06",
                         "resolution":  "1000 x 1333 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 1920 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 1920 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -481,7 +481,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-free-6":  {
                         "id":  "book-free-6",
-                        "isbn":  "OL-ARCHIVE-1892",
+                        "isbn":  "LIR-1892",
                         "title":  "The Adventures of Sherlock Holmes",
                         "author":  "Arthur Conan Doyle",
                         "edition":  "1892 Edition",
@@ -492,7 +492,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-04",
                         "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 1892 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 1892 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -530,7 +530,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-paid-7":  {
                         "id":  "book-paid-7",
-                        "isbn":  "OL-ARCHIVE-2018",
+                        "isbn":  "LIR-2018",
                         "title":  "Eloquent JavaScript",
                         "author":  "Marijn Haverbeke",
                         "edition":  "2018 Edition",
@@ -541,7 +541,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-06",
                         "resolution":  "605 x 800 px (Official)",
-                        "licenseStatus":  "Public Domain (Published 2018 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 2018 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -555,7 +555,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-free-7":  {
                         "id":  "book-free-7",
-                        "isbn":  "OL-ARCHIVE-2014",
+                        "isbn":  "LIR-2014",
                         "title":  "Pro Git",
                         "author":  "Scott Chacon",
                         "edition":  "2014 Edition",
@@ -566,7 +566,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-04",
                         "resolution":  "1000 Ã— 1000 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 2014 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 2014 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -580,7 +580,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-paid-8":  {
                         "id":  "book-paid-8",
-                        "isbn":  "OL-ARCHIVE-1922",
+                        "isbn":  "LIR-1922",
                         "title":  "Siddhartha",
                         "author":  "Hermann Hesse",
                         "edition":  "1922 Edition",
@@ -591,7 +591,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-06",
                         "resolution":  "984 x 1500 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 1922 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 1922 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -629,7 +629,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-free-8":  {
                         "id":  "book-free-8",
-                        "isbn":  "OL-ARCHIVE-1896",
+                        "isbn":  "LIR-1896",
                         "title":  "Raja Yoga",
                         "author":  "Swami Vivekananda",
                         "edition":  "1896 Edition",
@@ -640,7 +640,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-04",
                         "resolution":  "1000 Ã— 1333 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 1896 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 1896 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -678,7 +678,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-paid-9":  {
                         "id":  "book-paid-9",
-                        "isbn":  "OL-ARCHIVE-1776",
+                        "isbn":  "LIR-1776",
                         "title":  "The Wealth of Nations",
                         "author":  "Adam Smith",
                         "edition":  "1776 Edition",
@@ -689,7 +689,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-06",
                         "resolution":  "1000 x 1500 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 1776 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 1776 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -727,7 +727,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-free-9":  {
                         "id":  "book-free-9",
-                        "isbn":  "OL-ARCHIVE-1910",
+                        "isbn":  "LIR-1910",
                         "title":  "The Art of War",
                         "author":  "Sun Tzu",
                         "edition":  "1910 Edition",
@@ -738,7 +738,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                         "sourceType":  "Public Domain / High-Res Archival Cover",
                         "retrievedDate":  "2026-10-04",
                         "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                        "licenseStatus":  "Public Domain (Published 1910 â€¢ Verified Legal)",
+                        "licenseStatus":  "Public Domain (Published 1910 • Verified Legal)",
                         "rightsVerified":  true,
                         "confidence":  "99%",
                         "alternatives":  [
@@ -776,7 +776,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                     },
     "book-paid-10":  {
                          "id":  "book-paid-10",
-                         "isbn":  "OL-ARCHIVE-1901",
+                         "isbn":  "LIR-1901",
                          "title":  "Up from Slavery",
                          "author":  "Booker T. Washington",
                          "edition":  "1901 Edition",
@@ -787,7 +787,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "600 x 936 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1901 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1901 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -819,7 +819,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-10":  {
                          "id":  "book-free-10",
-                         "isbn":  "OL-ARCHIVE-1791",
+                         "isbn":  "LIR-1791",
                          "title":  "The Autobiography of Benjamin Franklin",
                          "author":  "Benjamin Franklin",
                          "edition":  "1791 Edition",
@@ -830,7 +830,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "600 Ã— 900 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1791 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1791 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -868,7 +868,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-11":  {
                          "id":  "book-paid-11",
-                         "isbn":  "OL-ARCHIVE-1859",
+                         "isbn":  "LIR-1859",
                          "title":  "A Tale of Two Cities",
                          "author":  "Charles Dickens",
                          "edition":  "1859 Edition",
@@ -879,7 +879,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "1000 x 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1859 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1859 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -911,7 +911,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-11":  {
                          "id":  "book-free-11",
-                         "isbn":  "OL-ARCHIVE-1844",
+                         "isbn":  "LIR-1844",
                          "title":  "The Count of Monte Cristo",
                          "author":  "Alexandre Dumas",
                          "edition":  "1844 Edition",
@@ -922,7 +922,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1844 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1844 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -960,7 +960,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-12":  {
                          "id":  "book-paid-12",
-                         "isbn":  "OL-ARCHIVE-1870",
+                         "isbn":  "LIR-1870",
                          "title":  "Twenty Thousand Leagues Under the Seas",
                          "author":  "Jules Verne",
                          "edition":  "1870 Edition",
@@ -971,7 +971,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "940 x 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1870 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1870 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1028,7 +1028,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-13":  {
                          "id":  "book-paid-13",
-                         "isbn":  "OL-ARCHIVE-1913",
+                         "isbn":  "LIR-1913",
                          "title":  "The Interpretation of Dreams",
                          "author":  "Sigmund Freud",
                          "edition":  "1913 Edition",
@@ -1039,7 +1039,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "600 x 900 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1913 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1913 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1059,7 +1059,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-13":  {
                          "id":  "book-free-13",
-                         "isbn":  "OL-ARCHIVE-1886",
+                         "isbn":  "LIR-1886",
                          "title":  "Beyond Good and Evil",
                          "author":  "Friedrich Nietzsche",
                          "edition":  "1886 Edition",
@@ -1070,7 +1070,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1333 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1886 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1886 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1084,7 +1084,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-14":  {
                          "id":  "book-paid-14",
-                         "isbn":  "OL-ARCHIVE-1847",
+                         "isbn":  "LIR-1847",
                          "title":  "Jane Eyre",
                          "author":  "Charlotte Bronte",
                          "edition":  "1847 Edition",
@@ -1095,7 +1095,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "961 x 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1847 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1847 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1127,7 +1127,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-14":  {
                          "id":  "book-free-14",
-                         "isbn":  "OL-ARCHIVE-1847",
+                         "isbn":  "LIR-1847",
                          "title":  "Wuthering Heights",
                          "author":  "Emily Bronte",
                          "edition":  "1847 Edition",
@@ -1138,7 +1138,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1847 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1847 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1176,7 +1176,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-15":  {
                          "id":  "book-paid-15",
-                         "isbn":  "OL-ARCHIVE-1645",
+                         "isbn":  "LIR-1645",
                          "title":  "The Book of Five Rings",
                          "author":  "Miyamoto Musashi",
                          "edition":  "1645 Edition",
@@ -1187,7 +1187,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "1000 x 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1645 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1645 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1225,7 +1225,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-15":  {
                          "id":  "book-free-15",
-                         "isbn":  "OL-ARCHIVE-1900",
+                         "isbn":  "LIR-1900",
                          "title":  "Bushido: The Soul of Japan",
                          "author":  "Inazo Nitobe",
                          "edition":  "1900 Edition",
@@ -1236,7 +1236,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "525 Ã— 700 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1900 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1900 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1250,7 +1250,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-16":  {
                          "id":  "book-paid-16",
-                         "isbn":  "OL-ARCHIVE-1532",
+                         "isbn":  "LIR-1532",
                          "title":  "The Prince",
                          "author":  "Niccolo Machiavelli",
                          "edition":  "1532 Edition",
@@ -1261,7 +1261,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "1000 x 1333 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1532 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1532 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1293,7 +1293,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-16":  {
                          "id":  "book-free-16",
-                         "isbn":  "OL-ARCHIVE-1888",
+                         "isbn":  "LIR-1888",
                          "title":  "The Republic",
                          "author":  "Plato",
                          "edition":  "1888 Edition",
@@ -1304,7 +1304,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "977 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1888 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1888 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1318,7 +1318,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-17":  {
                          "id":  "book-paid-17",
-                         "isbn":  "OL-ARCHIVE-1868",
+                         "isbn":  "LIR-1868",
                          "title":  "Little Women",
                          "author":  "Louisa May Alcott",
                          "edition":  "1868 Edition",
@@ -1329,7 +1329,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "961 x 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1868 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1868 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1361,7 +1361,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-17":  {
                          "id":  "book-free-17",
-                         "isbn":  "OL-ARCHIVE-1908",
+                         "isbn":  "LIR-1908",
                          "title":  "Anne of Green Gables",
                          "author":  "L. M. Montgomery",
                          "edition":  "1908 Edition",
@@ -1372,7 +1372,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1908 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1908 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1410,7 +1410,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-18":  {
                          "id":  "book-paid-18",
-                         "isbn":  "OL-ARCHIVE-1910",
+                         "isbn":  "LIR-1910",
                          "title":  "The Science of Being Well",
                          "author":  "Wallace D. Wattles",
                          "edition":  "1910 Edition",
@@ -1421,7 +1421,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "938 x 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1910 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1910 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1435,7 +1435,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-18":  {
                          "id":  "book-free-18",
-                         "isbn":  "OL-ARCHIVE-1859",
+                         "isbn":  "LIR-1859",
                          "title":  "Notes on Nursing",
                          "author":  "Florence Nightingale",
                          "edition":  "1859 Edition",
@@ -1446,7 +1446,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1363 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1859 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1859 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1460,7 +1460,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-19":  {
                          "id":  "book-paid-19",
-                         "isbn":  "OL-ARCHIVE-1890",
+                         "isbn":  "LIR-1890",
                          "title":  "Acres of Diamonds",
                          "author":  "Russell H. Conwell",
                          "edition":  "1890 Edition",
@@ -1471,7 +1471,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "600 x 900 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1890 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1890 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1503,7 +1503,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-19":  {
                          "id":  "book-free-19",
-                         "isbn":  "OL-ARCHIVE-1841",
+                         "isbn":  "LIR-1841",
                          "title":  "Self-Reliance and Other Essays",
                          "author":  "Ralph Waldo Emerson",
                          "edition":  "1841 Edition",
@@ -1514,7 +1514,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "993 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1841 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1841 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1552,7 +1552,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-20":  {
                          "id":  "book-paid-20",
-                         "isbn":  "OL-ARCHIVE-1897",
+                         "isbn":  "LIR-1897",
                          "title":  "Dracula",
                          "author":  "Bram Stoker",
                          "edition":  "1897 Edition",
@@ -1563,7 +1563,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "961 x 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1897 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1897 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1595,7 +1595,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-20":  {
                          "id":  "book-free-20",
-                         "isbn":  "OL-ARCHIVE-1818",
+                         "isbn":  "LIR-1818",
                          "title":  "Frankenstein",
                          "author":  "Mary Shelley",
                          "edition":  "1818 Edition",
@@ -1606,7 +1606,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1333 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1818 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1818 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1644,7 +1644,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-21":  {
                          "id":  "book-paid-21",
-                         "isbn":  "OL-ARCHIVE-1890",
+                         "isbn":  "LIR-1890",
                          "title":  "Letters from a Stoic",
                          "author":  "Seneca",
                          "edition":  "1890 Edition",
@@ -1655,7 +1655,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "938 x 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1890 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1890 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1687,7 +1687,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-21":  {
                          "id":  "book-free-21",
-                         "isbn":  "OL-ARCHIVE-1862",
+                         "isbn":  "LIR-1862",
                          "title":  "Meditations",
                          "author":  "Marcus Aurelius",
                          "edition":  "1862 Edition",
@@ -1698,7 +1698,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1862 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1862 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1712,7 +1712,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-22":  {
                          "id":  "book-paid-22",
-                         "isbn":  "OL-ARCHIVE-1916",
+                         "isbn":  "LIR-1916",
                          "title":  "The Home and the World",
                          "author":  "Rabindranath Tagore",
                          "edition":  "1916 Edition",
@@ -1723,7 +1723,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "756 x 1168 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1916 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1916 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1737,7 +1737,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-22":  {
                          "id":  "book-free-22",
-                         "isbn":  "OL-ARCHIVE-1916",
+                         "isbn":  "LIR-1916",
                          "title":  "The Hungry Stones and Other Stories",
                          "author":  "Rabindranath Tagore",
                          "edition":  "1916 Edition",
@@ -1748,7 +1748,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1916 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1916 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1762,7 +1762,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-23":  {
                          "id":  "book-paid-23",
-                         "isbn":  "OL-ARCHIVE-1881",
+                         "isbn":  "LIR-1881",
                          "title":  "The Common Law",
                          "author":  "Oliver Wendell Holmes",
                          "edition":  "1881 Edition",
@@ -1773,7 +1773,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "1000 x 1499 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1881 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1881 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1805,7 +1805,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-23":  {
                          "id":  "book-free-23",
-                         "isbn":  "OL-ARCHIVE-1859",
+                         "isbn":  "LIR-1859",
                          "title":  "On Liberty",
                          "author":  "John Stuart Mill",
                          "edition":  "1859 Edition",
@@ -1816,7 +1816,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "984 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1859 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1859 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1854,7 +1854,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-24":  {
                          "id":  "book-paid-24",
-                         "isbn":  "OL-ARCHIVE-1855",
+                         "isbn":  "LIR-1855",
                          "title":  "Leaves of Grass",
                          "author":  "Walt Whitman",
                          "edition":  "1855 Edition",
@@ -1865,7 +1865,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "1000 x 1333 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1855 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1855 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1903,7 +1903,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-24":  {
                          "id":  "book-free-24",
-                         "isbn":  "OL-ARCHIVE-1912",
+                         "isbn":  "LIR-1912",
                          "title":  "Gitanjali",
                          "author":  "Rabindranath Tagore",
                          "edition":  "1912 Edition",
@@ -1914,7 +1914,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1199 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1912 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1912 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1952,7 +1952,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-25":  {
                          "id":  "book-paid-25",
-                         "isbn":  "OL-ARCHIVE-1914",
+                         "isbn":  "LIR-1914",
                          "title":  "The Ten Books on Architecture",
                          "author":  "Vitruvius",
                          "edition":  "1914 Edition",
@@ -1963,7 +1963,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "1000 x 1334 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1914 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1914 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -1977,7 +1977,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-25":  {
                          "id":  "book-free-25",
-                         "isbn":  "OL-ARCHIVE-1849",
+                         "isbn":  "LIR-1849",
                          "title":  "The Seven Lamps of Architecture",
                          "author":  "John Ruskin",
                          "edition":  "1849 Edition",
@@ -1988,7 +1988,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1849 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1849 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2002,7 +2002,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-26":  {
                          "id":  "book-paid-26",
-                         "isbn":  "OL-ARCHIVE-1912",
+                         "isbn":  "LIR-1912",
                          "title":  "The Montessori Method",
                          "author":  "Maria Montessori",
                          "edition":  "1912 Edition",
@@ -2013,7 +2013,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "1000 x 1499 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1912 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1912 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2045,7 +2045,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-26":  {
                          "id":  "book-free-26",
-                         "isbn":  "OL-ARCHIVE-1762",
+                         "isbn":  "LIR-1762",
                          "title":  "Emile, or On Education",
                          "author":  "Jean-Jacques Rousseau",
                          "edition":  "1762 Edition",
@@ -2056,7 +2056,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "525 Ã— 700 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1762 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1762 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2094,7 +2094,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-27":  {
                          "id":  "book-paid-27",
-                         "isbn":  "OL-ARCHIVE-1920",
+                         "isbn":  "LIR-1920",
                          "title":  "Relativity: The Special and General Theory",
                          "author":  "Albert Einstein",
                          "edition":  "1920 Edition",
@@ -2105,7 +2105,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "600 x 900 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1920 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1920 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2131,7 +2131,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-27":  {
                          "id":  "book-free-27",
-                         "isbn":  "OL-ARCHIVE-1859",
+                         "isbn":  "LIR-1859",
                          "title":  "On the Origin of Species",
                          "author":  "Charles Darwin",
                          "edition":  "1859 Edition",
@@ -2142,7 +2142,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "984 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1859 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1859 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2156,7 +2156,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-28":  {
                          "id":  "book-paid-28",
-                         "isbn":  "OL-ARCHIVE-1903",
+                         "isbn":  "LIR-1903",
                          "title":  "The Travels of Marco Polo",
                          "author":  "Marco Polo",
                          "edition":  "1903 Edition",
@@ -2167,7 +2167,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "930 x 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1903 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1903 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2199,7 +2199,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-28":  {
                          "id":  "book-free-28",
-                         "isbn":  "OL-ARCHIVE-1872",
+                         "isbn":  "LIR-1872",
                          "title":  "Around the World in Eighty Days",
                          "author":  "Jules Verne",
                          "edition":  "1872 Edition",
@@ -2210,7 +2210,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1333 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1872 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1872 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2248,7 +2248,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-29":  {
                          "id":  "book-paid-29",
-                         "isbn":  "OL-ARCHIVE-1894",
+                         "isbn":  "LIR-1894",
                          "title":  "The Jungle Book",
                          "author":  "Rudyard Kipling",
                          "edition":  "1894 Edition",
@@ -2259,7 +2259,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "961 x 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1894 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1894 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2291,7 +2291,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-29":  {
                          "id":  "book-free-29",
-                         "isbn":  "OL-ARCHIVE-1865",
+                         "isbn":  "LIR-1865",
                          "title":  "Alice\u0027s Adventures in Wonderland",
                          "author":  "Lewis Carroll",
                          "edition":  "1865 Edition",
@@ -2302,7 +2302,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1865 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1865 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2340,7 +2340,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-30":  {
                          "id":  "book-paid-30",
-                         "isbn":  "OL-ARCHIVE-1623",
+                         "isbn":  "LIR-1623",
                          "title":  "Hamlet",
                          "author":  "William Shakespeare",
                          "edition":  "1623 Edition",
@@ -2351,7 +2351,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-06",
                          "resolution":  "1000 x 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1623 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1623 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2383,7 +2383,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-30":  {
                          "id":  "book-free-30",
-                         "isbn":  "OL-ARCHIVE-1895",
+                         "isbn":  "LIR-1895",
                          "title":  "The Importance of Being Earnest",
                          "author":  "Oscar Wilde",
                          "edition":  "1895 Edition",
@@ -2394,7 +2394,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1895 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1895 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2432,7 +2432,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-31":  {
                          "id":  "book-free-31",
-                         "isbn":  "OL-ARCHIVE-1890",
+                         "isbn":  "LIR-1890",
                          "title":  "The Picture of Dorian Gray",
                          "author":  "Oscar Wilde",
                          "edition":  "1890 Edition",
@@ -2443,7 +2443,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1333 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1890 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1890 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2481,7 +2481,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-32":  {
                          "id":  "book-free-32",
-                         "isbn":  "OL-ARCHIVE-1866",
+                         "isbn":  "LIR-1866",
                          "title":  "Crime and Punishment",
                          "author":  "Fyodor Dostoevsky",
                          "edition":  "1866 Edition",
@@ -2492,7 +2492,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1866 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1866 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2530,7 +2530,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-33":  {
                          "id":  "book-free-33",
-                         "isbn":  "OL-ARCHIVE-1880",
+                         "isbn":  "LIR-1880",
                          "title":  "The Brothers Karamazov",
                          "author":  "Fyodor Dostoevsky",
                          "edition":  "1880 Edition",
@@ -2541,7 +2541,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "600 Ã— 937 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1880 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1880 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2579,7 +2579,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-34":  {
                          "id":  "book-free-34",
-                         "isbn":  "OL-ARCHIVE-1915",
+                         "isbn":  "LIR-1915",
                          "title":  "The Metamorphosis",
                          "author":  "Franz Kafka",
                          "edition":  "1915 Edition",
@@ -2590,7 +2590,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1915 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1915 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2628,7 +2628,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-35":  {
                          "id":  "book-free-35",
-                         "isbn":  "OL-ARCHIVE-1851",
+                         "isbn":  "LIR-1851",
                          "title":  "Moby-Dick; or, The Whale",
                          "author":  "Herman Melville",
                          "edition":  "1851 Edition",
@@ -2639,7 +2639,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1851 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1851 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2677,7 +2677,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-36":  {
                          "id":  "book-free-36",
-                         "isbn":  "OL-ARCHIVE-1898",
+                         "isbn":  "LIR-1898",
                          "title":  "The Odyssey",
                          "author":  "Homer",
                          "edition":  "1898 Edition",
@@ -2688,7 +2688,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1898 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1898 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2726,7 +2726,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-37":  {
                          "id":  "book-free-37",
-                         "isbn":  "OL-ARCHIVE-1898",
+                         "isbn":  "LIR-1898",
                          "title":  "The Iliad",
                          "author":  "Homer",
                          "edition":  "1898 Edition",
@@ -2737,7 +2737,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1898 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1898 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2751,7 +2751,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-38":  {
                          "id":  "book-free-38",
-                         "isbn":  "OL-ARCHIVE-1902",
+                         "isbn":  "LIR-1902",
                          "title":  "The Hound of the Baskervilles",
                          "author":  "Sir Arthur Conan Doyle",
                          "edition":  "1902 Edition",
@@ -2762,7 +2762,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1902 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1902 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2800,7 +2800,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-39":  {
                          "id":  "book-free-39",
-                         "isbn":  "OL-ARCHIVE-1887",
+                         "isbn":  "LIR-1887",
                          "title":  "A Study in Scarlet",
                          "author":  "Sir Arthur Conan Doyle",
                          "edition":  "1887 Edition",
@@ -2811,7 +2811,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1887 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1887 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2849,7 +2849,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-40":  {
                          "id":  "book-free-40",
-                         "isbn":  "OL-ARCHIVE-1890",
+                         "isbn":  "LIR-1890",
                          "title":  "The Sign of the Four",
                          "author":  "Sir Arthur Conan Doyle",
                          "edition":  "1890 Edition",
@@ -2860,7 +2860,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1890 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1890 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2898,7 +2898,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-41":  {
                          "id":  "book-free-41",
-                         "isbn":  "OL-ARCHIVE-1886",
+                         "isbn":  "LIR-1886",
                          "title":  "The Strange Case of Dr. Jekyll and Mr. Hyde",
                          "author":  "Robert Louis Stevenson",
                          "edition":  "1886 Edition",
@@ -2909,7 +2909,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "600 Ã— 936 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1886 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1886 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2947,7 +2947,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-42":  {
                          "id":  "book-free-42",
-                         "isbn":  "OL-ARCHIVE-1883",
+                         "isbn":  "LIR-1883",
                          "title":  "Treasure Island",
                          "author":  "Robert Louis Stevenson",
                          "edition":  "1883 Edition",
@@ -2958,7 +2958,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "984 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1883 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1883 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -2972,7 +2972,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-43":  {
                          "id":  "book-free-43",
-                         "isbn":  "OL-ARCHIVE-1898",
+                         "isbn":  "LIR-1898",
                          "title":  "The War of the Worlds",
                          "author":  "H. G. Wells",
                          "edition":  "1898 Edition",
@@ -2983,7 +2983,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "600 Ã— 860 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1898 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1898 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3021,7 +3021,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-44":  {
                          "id":  "book-free-44",
-                         "isbn":  "OL-ARCHIVE-1897",
+                         "isbn":  "LIR-1897",
                          "title":  "The Invisible Man",
                          "author":  "H. G. Wells",
                          "edition":  "1897 Edition",
@@ -3032,7 +3032,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1897 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1897 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3070,7 +3070,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-45":  {
                          "id":  "book-free-45",
-                         "isbn":  "OL-ARCHIVE-1896",
+                         "isbn":  "LIR-1896",
                          "title":  "The Island of Doctor Moreau",
                          "author":  "H. G. Wells",
                          "edition":  "1896 Edition",
@@ -3081,7 +3081,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1896 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1896 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3119,7 +3119,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-46":  {
                          "id":  "book-free-46",
-                         "isbn":  "OL-ARCHIVE-1923",
+                         "isbn":  "LIR-1923",
                          "title":  "The Prophet",
                          "author":  "Kahlil Gibran",
                          "edition":  "1923 Edition",
@@ -3130,7 +3130,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "940 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1923 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1923 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3168,7 +3168,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-47":  {
                          "id":  "book-free-47",
-                         "isbn":  "OL-ARCHIVE-1861",
+                         "isbn":  "LIR-1861",
                          "title":  "Great Expectations",
                          "author":  "Charles Dickens",
                          "edition":  "1861 Edition",
@@ -3179,7 +3179,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1861 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1861 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3217,7 +3217,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-48":  {
                          "id":  "book-free-48",
-                         "isbn":  "OL-ARCHIVE-1838",
+                         "isbn":  "LIR-1838",
                          "title":  "Oliver Twist",
                          "author":  "Charles Dickens",
                          "edition":  "1838 Edition",
@@ -3228,7 +3228,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1838 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1838 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3266,7 +3266,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-49":  {
                          "id":  "book-free-49",
-                         "isbn":  "OL-ARCHIVE-1850",
+                         "isbn":  "LIR-1850",
                          "title":  "David Copperfield",
                          "author":  "Charles Dickens",
                          "edition":  "1850 Edition",
@@ -3277,7 +3277,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1850 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1850 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3315,7 +3315,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-50":  {
                          "id":  "book-free-50",
-                         "isbn":  "OL-ARCHIVE-1843",
+                         "isbn":  "LIR-1843",
                          "title":  "A Christmas Carol",
                          "author":  "Charles Dickens",
                          "edition":  "1843 Edition",
@@ -3326,7 +3326,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1843 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1843 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3364,7 +3364,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-51":  {
                          "id":  "book-free-51",
-                         "isbn":  "OL-ARCHIVE-1811",
+                         "isbn":  "LIR-1811",
                          "title":  "Sense and Sensibility",
                          "author":  "Jane Austen",
                          "edition":  "1811 Edition",
@@ -3375,7 +3375,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1811 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1811 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3413,7 +3413,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-52":  {
                          "id":  "book-free-52",
-                         "isbn":  "OL-ARCHIVE-1815",
+                         "isbn":  "LIR-1815",
                          "title":  "Emma",
                          "author":  "Jane Austen",
                          "edition":  "1815 Edition",
@@ -3424,7 +3424,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1815 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1815 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3462,7 +3462,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-53":  {
                          "id":  "book-free-53",
-                         "isbn":  "OL-ARCHIVE-1817",
+                         "isbn":  "LIR-1817",
                          "title":  "Persuasion",
                          "author":  "Jane Austen",
                          "edition":  "1817 Edition",
@@ -3473,7 +3473,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1817 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1817 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3511,7 +3511,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-54":  {
                          "id":  "book-free-54",
-                         "isbn":  "OL-ARCHIVE-1817",
+                         "isbn":  "LIR-1817",
                          "title":  "Northanger Abbey",
                          "author":  "Jane Austen",
                          "edition":  "1817 Edition",
@@ -3522,7 +3522,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1817 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1817 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3560,7 +3560,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-55":  {
                          "id":  "book-free-55",
-                         "isbn":  "OL-ARCHIVE-1862",
+                         "isbn":  "LIR-1862",
                          "title":  "Les Miserables",
                          "author":  "Victor Hugo",
                          "edition":  "1862 Edition",
@@ -3571,7 +3571,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1333 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1862 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1862 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3609,7 +3609,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-56":  {
                          "id":  "book-free-56",
-                         "isbn":  "OL-ARCHIVE-1831",
+                         "isbn":  "LIR-1831",
                          "title":  "The Hunchback of Notre-Dame",
                          "author":  "Victor Hugo",
                          "edition":  "1831 Edition",
@@ -3620,7 +3620,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "500 Ã— 585 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1831 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1831 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3634,7 +3634,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-57":  {
                          "id":  "book-free-57",
-                         "isbn":  "OL-ARCHIVE-1844",
+                         "isbn":  "LIR-1844",
                          "title":  "The Three Musketeers",
                          "author":  "Alexandre Dumas",
                          "edition":  "1844 Edition",
@@ -3645,7 +3645,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1844 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1844 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3683,7 +3683,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-58":  {
                          "id":  "book-free-58",
-                         "isbn":  "OL-ARCHIVE-1869",
+                         "isbn":  "LIR-1869",
                          "title":  "War and Peace",
                          "author":  "Leo Tolstoy",
                          "edition":  "1869 Edition",
@@ -3694,7 +3694,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "600 Ã— 937 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1869 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1869 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3732,7 +3732,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-59":  {
                          "id":  "book-free-59",
-                         "isbn":  "OL-ARCHIVE-1878",
+                         "isbn":  "LIR-1878",
                          "title":  "Anna Karenina",
                          "author":  "Leo Tolstoy",
                          "edition":  "1878 Edition",
@@ -3743,7 +3743,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "965 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1878 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1878 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3781,7 +3781,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-60":  {
                          "id":  "book-free-60",
-                         "isbn":  "OL-ARCHIVE-1899",
+                         "isbn":  "LIR-1899",
                          "title":  "Heart of Darkness",
                          "author":  "Joseph Conrad",
                          "edition":  "1899 Edition",
@@ -3792,7 +3792,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1467 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1899 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1899 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3830,7 +3830,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-61":  {
                          "id":  "book-free-61",
-                         "isbn":  "OL-ARCHIVE-1903",
+                         "isbn":  "LIR-1903",
                          "title":  "The Call of the Wild",
                          "author":  "Jack London",
                          "edition":  "1903 Edition",
@@ -3841,7 +3841,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1903 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1903 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3879,7 +3879,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-62":  {
                          "id":  "book-free-62",
-                         "isbn":  "OL-ARCHIVE-1906",
+                         "isbn":  "LIR-1906",
                          "title":  "White Fang",
                          "author":  "Jack London",
                          "edition":  "1906 Edition",
@@ -3890,7 +3890,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "600 Ã— 860 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1906 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1906 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3928,7 +3928,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-63":  {
                          "id":  "book-free-63",
-                         "isbn":  "OL-ARCHIVE-1850",
+                         "isbn":  "LIR-1850",
                          "title":  "The Scarlet Letter",
                          "author":  "Nathaniel Hawthorne",
                          "edition":  "1850 Edition",
@@ -3939,7 +3939,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1850 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1850 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -3977,7 +3977,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-64":  {
                          "id":  "book-free-64",
-                         "isbn":  "OL-ARCHIVE-1884",
+                         "isbn":  "LIR-1884",
                          "title":  "Adventures of Huckleberry Finn",
                          "author":  "Mark Twain",
                          "edition":  "1884 Edition",
@@ -3988,7 +3988,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1884 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1884 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4026,7 +4026,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-65":  {
                          "id":  "book-free-65",
-                         "isbn":  "OL-ARCHIVE-1876",
+                         "isbn":  "LIR-1876",
                          "title":  "The Adventures of Tom Sawyer",
                          "author":  "Mark Twain",
                          "edition":  "1876 Edition",
@@ -4037,7 +4037,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "964 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1876 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1876 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4075,7 +4075,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-66":  {
                          "id":  "book-free-66",
-                         "isbn":  "OL-ARCHIVE-1881",
+                         "isbn":  "LIR-1881",
                          "title":  "The Prince and the Pauper",
                          "author":  "Mark Twain",
                          "edition":  "1881 Edition",
@@ -4086,7 +4086,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1881 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1881 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4124,7 +4124,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-67":  {
                          "id":  "book-free-67",
-                         "isbn":  "OL-ARCHIVE-1889",
+                         "isbn":  "LIR-1889",
                          "title":  "A Connecticut Yankee in King Arthur\u0027s Court",
                          "author":  "Mark Twain",
                          "edition":  "1889 Edition",
@@ -4135,7 +4135,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "600 Ã— 860 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1889 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1889 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4173,7 +4173,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-68":  {
                          "id":  "book-free-68",
-                         "isbn":  "OL-ARCHIVE-1854",
+                         "isbn":  "LIR-1854",
                          "title":  "Walden, and On The Duty Of Civil Disobedience",
                          "author":  "Henry David Thoreau",
                          "edition":  "1854 Edition",
@@ -4184,7 +4184,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1333 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1854 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1854 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4222,7 +4222,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-69":  {
                          "id":  "book-free-69",
-                         "isbn":  "OL-ARCHIVE-1883",
+                         "isbn":  "LIR-1883",
                          "title":  "Thus Spake Zarathustra",
                          "author":  "Friedrich Nietzsche",
                          "edition":  "1883 Edition",
@@ -4233,7 +4233,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1883 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1883 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4271,7 +4271,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-70":  {
                          "id":  "book-free-70",
-                         "isbn":  "OL-ARCHIVE-1895",
+                         "isbn":  "LIR-1895",
                          "title":  "The Antichrist",
                          "author":  "Friedrich Nietzsche",
                          "edition":  "1895 Edition",
@@ -4282,7 +4282,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "940 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1895 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1895 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4296,7 +4296,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-71":  {
                          "id":  "book-free-71",
-                         "isbn":  "OL-ARCHIVE-1759",
+                         "isbn":  "LIR-1759",
                          "title":  "Candide",
                          "author":  "Voltaire",
                          "edition":  "1759 Edition",
@@ -4307,7 +4307,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "916 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1759 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1759 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4321,7 +4321,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-72":  {
                          "id":  "book-free-72",
-                         "isbn":  "OL-ARCHIVE-1605",
+                         "isbn":  "LIR-1605",
                          "title":  "Don Quixote",
                          "author":  "Miguel de Cervantes",
                          "edition":  "1605 Edition",
@@ -4332,7 +4332,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1605 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1605 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4346,7 +4346,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-73":  {
                          "id":  "book-free-73",
-                         "isbn":  "OL-ARCHIVE-1867",
+                         "isbn":  "LIR-1867",
                          "title":  "The Divine Comedy",
                          "author":  "Dante Alighieri",
                          "edition":  "1867 Edition",
@@ -4357,7 +4357,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "797 Ã— 1200 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1867 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1867 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4371,7 +4371,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-74":  {
                          "id":  "book-free-74",
-                         "isbn":  "OL-ARCHIVE-1667",
+                         "isbn":  "LIR-1667",
                          "title":  "Paradise Lost",
                          "author":  "John Milton",
                          "edition":  "1667 Edition",
@@ -4382,7 +4382,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "916 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1667 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1667 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4396,7 +4396,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-75":  {
                          "id":  "book-free-75",
-                         "isbn":  "OL-ARCHIVE-1910",
+                         "isbn":  "LIR-1910",
                          "title":  "Beowulf",
                          "author":  "Francis Barton Gummere",
                          "edition":  "1910 Edition",
@@ -4407,7 +4407,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "975 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1910 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1910 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4445,7 +4445,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-76":  {
                          "id":  "book-free-76",
-                         "isbn":  "OL-ARCHIVE-1697",
+                         "isbn":  "LIR-1697",
                          "title":  "The Aeneid",
                          "author":  "Virgil",
                          "edition":  "1697 Edition",
@@ -4456,7 +4456,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1486 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1697 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1697 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4494,7 +4494,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-77":  {
                          "id":  "book-free-77",
-                         "isbn":  "OL-ARCHIVE-1717",
+                         "isbn":  "LIR-1717",
                          "title":  "Metamorphoses",
                          "author":  "Ovid",
                          "edition":  "1717 Edition",
@@ -4505,7 +4505,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1717 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1717 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4519,7 +4519,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-78":  {
                          "id":  "book-free-78",
-                         "isbn":  "OL-ARCHIVE-1900",
+                         "isbn":  "LIR-1900",
                          "title":  "The Wonderful Wizard of Oz",
                          "author":  "L. Frank Baum",
                          "edition":  "1900 Edition",
@@ -4530,7 +4530,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "600 Ã— 860 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1900 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1900 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4568,7 +4568,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-79":  {
                          "id":  "book-free-79",
-                         "isbn":  "OL-ARCHIVE-1911",
+                         "isbn":  "LIR-1911",
                          "title":  "Peter Pan",
                          "author":  "J. M. Barrie",
                          "edition":  "1911 Edition",
@@ -4579,7 +4579,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1911 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1911 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4617,7 +4617,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-80":  {
                          "id":  "book-free-80",
-                         "isbn":  "OL-ARCHIVE-1911",
+                         "isbn":  "LIR-1911",
                          "title":  "The Secret Garden",
                          "author":  "Frances Hodgson Burnett",
                          "edition":  "1911 Edition",
@@ -4628,7 +4628,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1911 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1911 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4666,7 +4666,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-81":  {
                          "id":  "book-free-81",
-                         "isbn":  "OL-ARCHIVE-1905",
+                         "isbn":  "LIR-1905",
                          "title":  "A Little Princess",
                          "author":  "Frances Hodgson Burnett",
                          "edition":  "1905 Edition",
@@ -4677,7 +4677,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1905 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1905 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4715,7 +4715,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-82":  {
                          "id":  "book-free-82",
-                         "isbn":  "OL-ARCHIVE-1908",
+                         "isbn":  "LIR-1908",
                          "title":  "The Wind in the Willows",
                          "author":  "Kenneth Grahame",
                          "edition":  "1908 Edition",
@@ -4726,7 +4726,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1908 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1908 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4764,7 +4764,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-83":  {
                          "id":  "book-free-83",
-                         "isbn":  "OL-ARCHIVE-1871",
+                         "isbn":  "LIR-1871",
                          "title":  "Through the Looking-Glass",
                          "author":  "Lewis Carroll",
                          "edition":  "1871 Edition",
@@ -4775,7 +4775,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1871 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1871 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4813,7 +4813,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-84":  {
                          "id":  "book-free-84",
-                         "isbn":  "OL-ARCHIVE-1877",
+                         "isbn":  "LIR-1877",
                          "title":  "Black Beauty",
                          "author":  "Anna Sewell",
                          "edition":  "1877 Edition",
@@ -4824,7 +4824,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1877 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1877 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4862,7 +4862,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-85":  {
                          "id":  "book-free-85",
-                         "isbn":  "OL-ARCHIVE-1812",
+                         "isbn":  "LIR-1812",
                          "title":  "Grimms\u0027 Fairy Tales",
                          "author":  "Jacob and Wilhelm Grimm",
                          "edition":  "1812 Edition",
@@ -4873,7 +4873,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "938 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1812 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1812 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4911,7 +4911,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-86":  {
                          "id":  "book-free-86",
-                         "isbn":  "OL-ARCHIVE-1884",
+                         "isbn":  "LIR-1884",
                          "title":  "Aesop\u0027s Fables",
                          "author":  "Aesop",
                          "edition":  "1884 Edition",
@@ -4922,7 +4922,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1884 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1884 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4936,7 +4936,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-87":  {
                          "id":  "book-free-87",
-                         "isbn":  "OL-ARCHIVE-1597",
+                         "isbn":  "LIR-1597",
                          "title":  "Romeo and Juliet",
                          "author":  "William Shakespeare",
                          "edition":  "1597 Edition",
@@ -4947,7 +4947,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1597 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1597 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -4985,7 +4985,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-88":  {
                          "id":  "book-free-88",
-                         "isbn":  "OL-ARCHIVE-1623",
+                         "isbn":  "LIR-1623",
                          "title":  "Macbeth",
                          "author":  "William Shakespeare",
                          "edition":  "1623 Edition",
@@ -4996,7 +4996,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1623 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1623 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -5034,7 +5034,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-89":  {
                          "id":  "book-free-89",
-                         "isbn":  "OL-ARCHIVE-1622",
+                         "isbn":  "LIR-1622",
                          "title":  "Othello",
                          "author":  "William Shakespeare",
                          "edition":  "1622 Edition",
@@ -5045,7 +5045,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1622 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1622 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -5083,7 +5083,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-90":  {
                          "id":  "book-free-90",
-                         "isbn":  "OL-ARCHIVE-1608",
+                         "isbn":  "LIR-1608",
                          "title":  "King Lear",
                          "author":  "William Shakespeare",
                          "edition":  "1608 Edition",
@@ -5094,7 +5094,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1608 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1608 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -5132,7 +5132,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-91":  {
                          "id":  "book-free-91",
-                         "isbn":  "OL-ARCHIVE-1600",
+                         "isbn":  "LIR-1600",
                          "title":  "A Midsummer Night\u0027s Dream",
                          "author":  "William Shakespeare",
                          "edition":  "1600 Edition",
@@ -5143,7 +5143,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "919 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1600 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1600 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -5181,7 +5181,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-92":  {
                          "id":  "book-free-92",
-                         "isbn":  "OL-ARCHIVE-1623",
+                         "isbn":  "LIR-1623",
                          "title":  "The Tempest",
                          "author":  "William Shakespeare",
                          "edition":  "1623 Edition",
@@ -5192,7 +5192,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "917 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1623 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1623 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -5230,7 +5230,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-93":  {
                          "id":  "book-free-93",
-                         "isbn":  "OL-ARCHIVE-1913",
+                         "isbn":  "LIR-1913",
                          "title":  "Pygmalion",
                          "author":  "George Bernard Shaw",
                          "edition":  "1913 Edition",
@@ -5241,7 +5241,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1913 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1913 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -5255,7 +5255,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-94":  {
                          "id":  "book-free-94",
-                         "isbn":  "OL-ARCHIVE-1879",
+                         "isbn":  "LIR-1879",
                          "title":  "A Doll\u0027s House",
                          "author":  "Henrik Ibsen",
                          "edition":  "1879 Edition",
@@ -5266,7 +5266,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "965 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1879 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1879 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -5304,7 +5304,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-95":  {
                          "id":  "book-free-95",
-                         "isbn":  "OL-ARCHIVE-1864",
+                         "isbn":  "LIR-1864",
                          "title":  "Journey to the Center of the Earth",
                          "author":  "Jules Verne",
                          "edition":  "1864 Edition",
@@ -5315,7 +5315,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "600 Ã— 936 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1864 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1864 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -5353,7 +5353,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-96":  {
                          "id":  "book-free-96",
-                         "isbn":  "OL-ARCHIVE-1874",
+                         "isbn":  "LIR-1874",
                          "title":  "The Mysterious Island",
                          "author":  "Jules Verne",
                          "edition":  "1874 Edition",
@@ -5364,7 +5364,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1874 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1874 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -5402,7 +5402,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-97":  {
                          "id":  "book-free-97",
-                         "isbn":  "OL-ARCHIVE-1865",
+                         "isbn":  "LIR-1865",
                          "title":  "From the Earth to the Moon",
                          "author":  "Jules Verne",
                          "edition":  "1865 Edition",
@@ -5413,7 +5413,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1865 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1865 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -5427,7 +5427,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-98":  {
                          "id":  "book-free-98",
-                         "isbn":  "OL-ARCHIVE-1912",
+                         "isbn":  "LIR-1912",
                          "title":  "A Princess of Mars",
                          "author":  "Edgar Rice Burroughs",
                          "edition":  "1912 Edition",
@@ -5438,7 +5438,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "600 Ã— 860 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1912 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1912 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -5476,7 +5476,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-99":  {
                          "id":  "book-free-99",
-                         "isbn":  "OL-ARCHIVE-1912",
+                         "isbn":  "LIR-1912",
                          "title":  "Tarzan of the Apes",
                          "author":  "Edgar Rice Burroughs",
                          "edition":  "1912 Edition",
@@ -5487,7 +5487,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "sourceType":  "Public Domain / High-Res Archival Cover",
                          "retrievedDate":  "2026-10-04",
                          "resolution":  "600 Ã— 860 px (Ultra-HD)",
-                         "licenseStatus":  "Public Domain (Published 1912 â€¢ Verified Legal)",
+                         "licenseStatus":  "Public Domain (Published 1912 • Verified Legal)",
                          "rightsVerified":  true,
                          "confidence":  "99%",
                          "alternatives":  [
@@ -5525,7 +5525,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-free-100":  {
                           "id":  "book-free-100",
-                          "isbn":  "OL-ARCHIVE-1912",
+                          "isbn":  "LIR-1912",
                           "title":  "The Lost World",
                           "author":  "Sir Arthur Conan Doyle",
                           "edition":  "1912 Edition",
@@ -5536,7 +5536,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "600 Ã— 936 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1912 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1912 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -5574,7 +5574,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-101":  {
                           "id":  "book-free-101",
-                          "isbn":  "OL-ARCHIVE-1922",
+                          "isbn":  "LIR-1922",
                           "title":  "The Secret Adversary",
                           "author":  "Agatha Christie",
                           "edition":  "1922 Edition",
@@ -5585,7 +5585,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "1000 Ã— 1333 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1922 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1922 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -5623,7 +5623,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-102":  {
                           "id":  "book-free-102",
-                          "isbn":  "OL-ARCHIVE-1923",
+                          "isbn":  "LIR-1923",
                           "title":  "The Murder on the Links",
                           "author":  "Agatha Christie",
                           "edition":  "1923 Edition",
@@ -5634,7 +5634,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "1000 Ã— 1463 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1923 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1923 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -5672,7 +5672,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-103":  {
                           "id":  "book-free-103",
-                          "isbn":  "OL-ARCHIVE-1915",
+                          "isbn":  "LIR-1915",
                           "title":  "The Thirty-Nine Steps",
                           "author":  "John Buchan",
                           "edition":  "1915 Edition",
@@ -5683,7 +5683,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "961 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1915 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1915 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -5721,7 +5721,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-104":  {
                           "id":  "book-free-104",
-                          "isbn":  "OL-ARCHIVE-1868",
+                          "isbn":  "LIR-1868",
                           "title":  "The Moonstone",
                           "author":  "Wilkie Collins",
                           "edition":  "1868 Edition",
@@ -5732,7 +5732,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1868 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1868 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -5746,7 +5746,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-105":  {
                           "id":  "book-free-105",
-                          "isbn":  "OL-ARCHIVE-1859",
+                          "isbn":  "LIR-1859",
                           "title":  "The Woman in White",
                           "author":  "Wilkie Collins",
                           "edition":  "1859 Edition",
@@ -5757,7 +5757,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "457 Ã— 750 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1859 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1859 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -5795,7 +5795,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-106":  {
                           "id":  "book-free-106",
-                          "isbn":  "OL-ARCHIVE-1898",
+                          "isbn":  "LIR-1898",
                           "title":  "The Turn of the Screw",
                           "author":  "Henry James",
                           "edition":  "1898 Edition",
@@ -5806,7 +5806,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "600 Ã— 860 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1898 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1898 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -5844,7 +5844,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-107":  {
                           "id":  "book-free-107",
-                          "isbn":  "OL-ARCHIVE-1820",
+                          "isbn":  "LIR-1820",
                           "title":  "The Legend of Sleepy Hollow",
                           "author":  "Washington Irving",
                           "edition":  "1820 Edition",
@@ -5855,7 +5855,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "1000 Ã— 1333 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1820 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1820 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -5893,7 +5893,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-108":  {
                           "id":  "book-free-108",
-                          "isbn":  "OL-ARCHIVE-1845",
+                          "isbn":  "LIR-1845",
                           "title":  "The Works of Edgar Allan Poe",
                           "author":  "Edgar Allan Poe",
                           "edition":  "1845 Edition",
@@ -5904,7 +5904,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "938 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1845 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1845 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -5918,7 +5918,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-109":  {
                           "id":  "book-free-109",
-                          "isbn":  "OL-ARCHIVE-1910",
+                          "isbn":  "LIR-1910",
                           "title":  "The Phantom of the Opera",
                           "author":  "Gaston Leroux",
                           "edition":  "1910 Edition",
@@ -5929,7 +5929,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "965 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1910 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1910 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -5967,7 +5967,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-110":  {
                           "id":  "book-free-110",
-                          "isbn":  "OL-ARCHIVE-1872",
+                          "isbn":  "LIR-1872",
                           "title":  "Carmilla",
                           "author":  "J. Sheridan Le Fanu",
                           "edition":  "1872 Edition",
@@ -5978,7 +5978,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "600 Ã— 800 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1872 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1872 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -5992,7 +5992,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-111":  {
                           "id":  "book-free-111",
-                          "isbn":  "OL-ARCHIVE-1892",
+                          "isbn":  "LIR-1892",
                           "title":  "The Yellow Wallpaper",
                           "author":  "Charlotte Perkins Gilman",
                           "edition":  "1892 Edition",
@@ -6003,7 +6003,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "965 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1892 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1892 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6017,7 +6017,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-112":  {
                           "id":  "book-free-112",
-                          "isbn":  "OL-ARCHIVE-1864",
+                          "isbn":  "LIR-1864",
                           "title":  "Notes from the Underground",
                           "author":  "Fyodor Dostoevsky",
                           "edition":  "1864 Edition",
@@ -6028,7 +6028,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1864 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1864 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6066,7 +6066,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-113":  {
                           "id":  "book-free-113",
-                          "isbn":  "OL-ARCHIVE-1869",
+                          "isbn":  "LIR-1869",
                           "title":  "The Idiot",
                           "author":  "Fyodor Dostoevsky",
                           "edition":  "1869 Edition",
@@ -6077,7 +6077,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1869 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1869 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6115,7 +6115,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-114":  {
                           "id":  "book-free-114",
-                          "isbn":  "OL-ARCHIVE-1916",
+                          "isbn":  "LIR-1916",
                           "title":  "The Master Key System",
                           "author":  "Charles F. Haanel",
                           "edition":  "1916 Edition",
@@ -6126,7 +6126,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "1000 Ã— 1499 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1916 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1916 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6164,7 +6164,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-115":  {
                           "id":  "book-free-115",
-                          "isbn":  "OL-ARCHIVE-1921",
+                          "isbn":  "LIR-1921",
                           "title":  "Your Invisible Power",
                           "author":  "Genevieve Behrend",
                           "edition":  "1921 Edition",
@@ -6175,7 +6175,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "949 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1921 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1921 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6213,7 +6213,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-116":  {
                           "id":  "book-free-116",
-                          "isbn":  "OL-ARCHIVE-1910",
+                          "isbn":  "LIR-1910",
                           "title":  "How to Live on 24 Hours a Day",
                           "author":  "Arnold Bennett",
                           "edition":  "1910 Edition",
@@ -6224,7 +6224,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1910 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1910 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6238,7 +6238,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-117":  {
                           "id":  "book-free-117",
-                          "isbn":  "OL-ARCHIVE-1758",
+                          "isbn":  "LIR-1758",
                           "title":  "The Way to Wealth",
                           "author":  "Benjamin Franklin",
                           "edition":  "1758 Edition",
@@ -6249,7 +6249,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "525 Ã— 700 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1758 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1758 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6287,7 +6287,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-118":  {
                           "id":  "book-free-118",
-                          "isbn":  "OL-ARCHIVE-1873",
+                          "isbn":  "LIR-1873",
                           "title":  "Lombard Street: A Description of the Money Market",
                           "author":  "Walter Bagehot",
                           "edition":  "1873 Edition",
@@ -6298,7 +6298,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "984 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1873 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1873 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6312,7 +6312,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-119":  {
                           "id":  "book-free-119",
-                          "isbn":  "OL-ARCHIVE-1890",
+                          "isbn":  "LIR-1890",
                           "title":  "Principles of Economics",
                           "author":  "Alfred Marshall",
                           "edition":  "1890 Edition",
@@ -6323,7 +6323,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "1000 Ã— 1303 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1890 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1890 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6361,7 +6361,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-120":  {
                           "id":  "book-free-120",
-                          "isbn":  "OL-ARCHIVE-1899",
+                          "isbn":  "LIR-1899",
                           "title":  "The Theory of the Leisure Class",
                           "author":  "Thorstein Veblen",
                           "edition":  "1899 Edition",
@@ -6372,7 +6372,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "985 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1899 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1899 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6410,7 +6410,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-121":  {
                           "id":  "book-free-121",
-                          "isbn":  "OL-ARCHIVE-1651",
+                          "isbn":  "LIR-1651",
                           "title":  "Leviathan",
                           "author":  "Thomas Hobbes",
                           "edition":  "1651 Edition",
@@ -6421,7 +6421,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "1000 Ã— 1333 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1651 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1651 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6459,7 +6459,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-122":  {
                           "id":  "book-free-122",
-                          "isbn":  "OL-ARCHIVE-1689",
+                          "isbn":  "LIR-1689",
                           "title":  "Second Treatise of Government",
                           "author":  "John Locke",
                           "edition":  "1689 Edition",
@@ -6470,7 +6470,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "1000 Ã— 1333 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1689 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1689 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6484,7 +6484,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-123":  {
                           "id":  "book-free-123",
-                          "isbn":  "OL-ARCHIVE-1762",
+                          "isbn":  "LIR-1762",
                           "title":  "The Social Contract",
                           "author":  "Jean-Jacques Rousseau",
                           "edition":  "1762 Edition",
@@ -6495,7 +6495,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1762 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1762 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6533,7 +6533,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-124":  {
                           "id":  "book-free-124",
-                          "isbn":  "OL-ARCHIVE-1863",
+                          "isbn":  "LIR-1863",
                           "title":  "Utilitarianism",
                           "author":  "John Stuart Mill",
                           "edition":  "1863 Edition",
@@ -6544,7 +6544,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "525 Ã— 700 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1863 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1863 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6558,7 +6558,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-125":  {
                           "id":  "book-free-125",
-                          "isbn":  "OL-ARCHIVE-1788",
+                          "isbn":  "LIR-1788",
                           "title":  "The Federalist Papers",
                           "author":  "Alexander Hamilton, James Madison \u0026 John Jay",
                           "edition":  "1788 Edition",
@@ -6569,7 +6569,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "1000 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1788 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1788 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6607,7 +6607,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-126":  {
                           "id":  "book-free-126",
-                          "isbn":  "OL-ARCHIVE-1845",
+                          "isbn":  "LIR-1845",
                           "title":  "Narrative of the Life of Frederick Douglass",
                           "author":  "Frederick Douglass",
                           "edition":  "1845 Edition",
@@ -6618,7 +6618,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "938 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1845 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1845 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6656,7 +6656,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-127":  {
                           "id":  "book-free-127",
-                          "isbn":  "OL-ARCHIVE-1853",
+                          "isbn":  "LIR-1853",
                           "title":  "Twelve Years a Slave",
                           "author":  "Solomon Northup",
                           "edition":  "1853 Edition",
@@ -6667,7 +6667,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "938 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1853 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1853 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6705,7 +6705,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-128":  {
                           "id":  "book-free-128",
-                          "isbn":  "OL-ARCHIVE-1909",
+                          "isbn":  "LIR-1909",
                           "title":  "The Confessions of St. Augustine",
                           "author":  "Saint Augustine",
                           "edition":  "1909 Edition",
@@ -6716,7 +6716,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "420 Ã— 636 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1909 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1909 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6730,7 +6730,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-129":  {
                           "id":  "book-free-129",
-                          "isbn":  "OL-ARCHIVE-1913",
+                          "isbn":  "LIR-1913",
                           "title":  "The Canon of Reason and Virtue (Tao Te Ching)",
                           "author":  "Laozi",
                           "edition":  "1913 Edition",
@@ -6741,7 +6741,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "940 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1913 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1913 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6755,7 +6755,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-130":  {
                           "id":  "book-free-130",
-                          "isbn":  "OL-ARCHIVE-1881",
+                          "isbn":  "LIR-1881",
                           "title":  "The Dhammapada",
                           "author":  "Gautama Buddha (Max Muller trans.)",
                           "edition":  "1881 Edition",
@@ -6766,7 +6766,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                           "sourceType":  "Public Domain / High-Res Archival Cover",
                           "retrievedDate":  "2026-10-04",
                           "resolution":  "938 Ã— 1500 px (Ultra-HD)",
-                          "licenseStatus":  "Public Domain (Published 1881 â€¢ Verified Legal)",
+                          "licenseStatus":  "Public Domain (Published 1881 • Verified Legal)",
                           "rightsVerified":  true,
                           "confidence":  "99%",
                           "alternatives":  [
@@ -6804,7 +6804,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-131":  {
                           "id":  "book-free-131",
-                          "isbn":  "OL-ARCHIVE-1919",
+                          "isbn":  "LIR-1919",
                           "title":  "Mind Power: The Secret of Mental Magic",
                           "author":  "William Walker Atkinson",
                           "edition":  "1919 Edition",
@@ -6841,7 +6841,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-132":  {
                           "id":  "book-free-132",
-                          "isbn":  "OL-ARCHIVE-1908",
+                          "isbn":  "LIR-1908",
                           "title":  "The Kybalion: Hermetic Philosophy",
                           "author":  "Three Initiates",
                           "edition":  "1908 Edition",
@@ -6884,7 +6884,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-133":  {
                           "id":  "book-free-133",
-                          "isbn":  "OL-ARCHIVE-1899",
+                          "isbn":  "LIR-1899",
                           "title":  "Talks to Teachers on Psychology and Life\u0027s Ideals",
                           "author":  "William James",
                           "edition":  "1899 Edition",
@@ -6921,7 +6921,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-134":  {
                           "id":  "book-free-134",
-                          "isbn":  "OL-ARCHIVE-1917",
+                          "isbn":  "LIR-1917",
                           "title":  "How to Get What You Want",
                           "author":  "Orison Swett Marden",
                           "edition":  "1917 Edition",
@@ -6964,7 +6964,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-135":  {
                           "id":  "book-free-135",
-                          "isbn":  "OL-ARCHIVE-1907",
+                          "isbn":  "LIR-1907",
                           "title":  "From Poverty to Power",
                           "author":  "James Allen",
                           "edition":  "1907 Edition",
@@ -7007,7 +7007,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-136":  {
                           "id":  "book-free-136",
-                          "isbn":  "OL-ARCHIVE-1901",
+                          "isbn":  "LIR-1901",
                           "title":  "Psychopathology of Everyday Life",
                           "author":  "Sigmund Freud",
                           "edition":  "1901 Edition",
@@ -7050,7 +7050,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-137":  {
                           "id":  "book-free-137",
-                          "isbn":  "OL-ARCHIVE-1909",
+                          "isbn":  "LIR-1909",
                           "title":  "The Mastery of Destiny",
                           "author":  "James Allen",
                           "edition":  "1909 Edition",
@@ -7093,7 +7093,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-138":  {
                           "id":  "book-free-138",
-                          "isbn":  "OL-ARCHIVE-1901",
+                          "isbn":  "LIR-1901",
                           "title":  "Cosmic Consciousness: A Study in the Evolution of the Human Mind",
                           "author":  "Richard Maurice Bucke",
                           "edition":  "1901 Edition",
@@ -7136,7 +7136,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-139":  {
                           "id":  "book-free-139",
-                          "isbn":  "OL-ARCHIVE-1901",
+                          "isbn":  "LIR-1901",
                           "title":  "Poise and Power",
                           "author":  "Christian D. Larson",
                           "edition":  "1901 Edition",
@@ -7173,7 +7173,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-140":  {
                           "id":  "book-free-140",
-                          "isbn":  "OL-ARCHIVE-1912",
+                          "isbn":  "LIR-1912",
                           "title":  "Your Forces and How to Use Them",
                           "author":  "Christian D. Larson",
                           "edition":  "1912 Edition",
@@ -7216,7 +7216,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-141":  {
                           "id":  "book-free-141",
-                          "isbn":  "OL-ARCHIVE-1903",
+                          "isbn":  "LIR-1903",
                           "title":  "The Hindu-Yogi Science of Breath",
                           "author":  "Yogi Ramacharaka",
                           "edition":  "1903 Edition",
@@ -7259,7 +7259,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-142":  {
                           "id":  "book-free-142",
-                          "isbn":  "OL-ARCHIVE-1879",
+                          "isbn":  "LIR-1879",
                           "title":  "The Light of Asia",
                           "author":  "Sir Edwin Arnold",
                           "edition":  "1879 Edition",
@@ -7302,7 +7302,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-143":  {
                           "id":  "book-free-143",
-                          "isbn":  "OL-ARCHIVE-1906",
+                          "isbn":  "LIR-1906",
                           "title":  "The Book of Tea",
                           "author":  "Okakura Kakuzo",
                           "edition":  "1906 Edition",
@@ -7345,7 +7345,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-144":  {
                           "id":  "book-free-144",
-                          "isbn":  "OL-ARCHIVE-1909",
+                          "isbn":  "LIR-1909",
                           "title":  "Principles of War",
                           "author":  "General Carl von Clausewitz",
                           "edition":  "1909 Edition",
@@ -7388,7 +7388,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-145":  {
                           "id":  "book-free-145",
-                          "isbn":  "OL-ARCHIVE-1918",
+                          "isbn":  "LIR-1918",
                           "title":  "The Power of Concentration",
                           "author":  "Theron Q. Dumont",
                           "edition":  "1918 Edition",
@@ -7431,7 +7431,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-146":  {
                           "id":  "book-free-146",
-                          "isbn":  "OL-ARCHIVE-1889",
+                          "isbn":  "LIR-1889",
                           "title":  "The Gospel of Wealth and Other Timely Essays",
                           "author":  "Andrew Carnegie",
                           "edition":  "1889 Edition",
@@ -7468,7 +7468,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-147":  {
                           "id":  "book-free-147",
-                          "isbn":  "OL-ARCHIVE-1916",
+                          "isbn":  "LIR-1916",
                           "title":  "The Hidden Power and Other Papers upon Mental Science",
                           "author":  "Thomas Troward",
                           "edition":  "1916 Edition",
@@ -7511,7 +7511,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-148":  {
                           "id":  "book-free-148",
-                          "isbn":  "OL-ARCHIVE-1909",
+                          "isbn":  "LIR-1909",
                           "title":  "Random Reminiscences of Men and Events",
                           "author":  "John D. Rockefeller",
                           "edition":  "1909 Edition",
@@ -7554,7 +7554,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-149":  {
                           "id":  "book-free-149",
-                          "isbn":  "OL-ARCHIVE-1909",
+                          "isbn":  "LIR-1909",
                           "title":  "The Dore Lectures on Mental Science",
                           "author":  "Thomas Troward",
                           "edition":  "1909 Edition",
@@ -7597,7 +7597,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-150":  {
                           "id":  "book-free-150",
-                          "isbn":  "OL-ARCHIVE-1903",
+                          "isbn":  "LIR-1903",
                           "title":  "Lessons in Truth",
                           "author":  "H. Emilie Cady",
                           "edition":  "1903 Edition",
@@ -7640,7 +7640,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-151":  {
                           "id":  "book-free-151",
-                          "isbn":  "OL-ARCHIVE-1923",
+                          "isbn":  "LIR-1923",
                           "title":  "New Hampshire: A Poem with Notes and Grace Notes",
                           "author":  "Robert Frost",
                           "edition":  "1923 Edition",
@@ -7683,7 +7683,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-152":  {
                           "id":  "book-free-152",
-                          "isbn":  "OL-ARCHIVE-1914",
+                          "isbn":  "LIR-1914",
                           "title":  "North of Boston",
                           "author":  "Robert Frost",
                           "edition":  "1914 Edition",
@@ -7726,7 +7726,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-153":  {
                           "id":  "book-free-153",
-                          "isbn":  "OL-ARCHIVE-1875",
+                          "isbn":  "LIR-1875",
                           "title":  "Thrift",
                           "author":  "Samuel Smiles",
                           "edition":  "1875 Edition",
@@ -7757,7 +7757,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-154":  {
                           "id":  "book-free-154",
-                          "isbn":  "OL-ARCHIVE-1922",
+                          "isbn":  "LIR-1922",
                           "title":  "The Waste Land",
                           "author":  "T. S. Eliot",
                           "edition":  "1922 Edition",
@@ -7800,7 +7800,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-155":  {
                           "id":  "book-free-155",
-                          "isbn":  "OL-ARCHIVE-1859",
+                          "isbn":  "LIR-1859",
                           "title":  "The Rubaiyat of Omar Khayyam",
                           "author":  "Omar Khayyam",
                           "edition":  "1859 Edition",
@@ -7843,7 +7843,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-156":  {
                           "id":  "book-free-156",
-                          "isbn":  "OL-ARCHIVE-1789",
+                          "isbn":  "LIR-1789",
                           "title":  "Songs of Innocence and of Experience",
                           "author":  "William Blake",
                           "edition":  "1789 Edition",
@@ -7886,7 +7886,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-157":  {
                           "id":  "book-free-157",
-                          "isbn":  "OL-ARCHIVE-1841",
+                          "isbn":  "LIR-1841",
                           "title":  "Extraordinary Popular Delusions and the Madness of Crowds",
                           "author":  "Charles Mackay",
                           "edition":  "1841 Edition",
@@ -7929,7 +7929,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-158":  {
                           "id":  "book-free-158",
-                          "isbn":  "OL-ARCHIVE-1848",
+                          "isbn":  "LIR-1848",
                           "title":  "Vanity Fair",
                           "author":  "William Makepeace Thackeray",
                           "edition":  "1848 Edition",
@@ -7972,7 +7972,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-159":  {
                           "id":  "book-free-159",
-                          "isbn":  "OL-ARCHIVE-1871",
+                          "isbn":  "LIR-1871",
                           "title":  "Middlemarch",
                           "author":  "George Eliot",
                           "edition":  "1871 Edition",
@@ -8015,7 +8015,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-160":  {
                           "id":  "book-free-160",
-                          "isbn":  "OL-ARCHIVE-1861",
+                          "isbn":  "LIR-1861",
                           "title":  "Silas Marner",
                           "author":  "George Eliot",
                           "edition":  "1861 Edition",
@@ -8058,7 +8058,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-161":  {
                           "id":  "book-free-161",
-                          "isbn":  "OL-ARCHIVE-1860",
+                          "isbn":  "LIR-1860",
                           "title":  "The Mill on the Floss",
                           "author":  "George Eliot",
                           "edition":  "1860 Edition",
@@ -8101,7 +8101,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-162":  {
                           "id":  "book-free-162",
-                          "isbn":  "OL-ARCHIVE-1891",
+                          "isbn":  "LIR-1891",
                           "title":  "Tess of the d\u0027Urbervilles",
                           "author":  "Thomas Hardy",
                           "edition":  "1891 Edition",
@@ -8144,7 +8144,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-163":  {
                           "id":  "book-free-163",
-                          "isbn":  "OL-ARCHIVE-1874",
+                          "isbn":  "LIR-1874",
                           "title":  "Far from the Madding Crowd",
                           "author":  "Thomas Hardy",
                           "edition":  "1874 Edition",
@@ -8187,7 +8187,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-164":  {
                           "id":  "book-free-164",
-                          "isbn":  "OL-ARCHIVE-1886",
+                          "isbn":  "LIR-1886",
                           "title":  "The Mayor of Casterbridge",
                           "author":  "Thomas Hardy",
                           "edition":  "1886 Edition",
@@ -8230,7 +8230,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-165":  {
                           "id":  "book-free-165",
-                          "isbn":  "OL-ARCHIVE-1895",
+                          "isbn":  "LIR-1895",
                           "title":  "Jude the Obscure",
                           "author":  "Thomas Hardy",
                           "edition":  "1895 Edition",
@@ -8273,7 +8273,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-166":  {
                           "id":  "book-free-166",
-                          "isbn":  "OL-ARCHIVE-1814",
+                          "isbn":  "LIR-1814",
                           "title":  "Mansfield Park",
                           "author":  "Jane Austen",
                           "edition":  "1814 Edition",
@@ -8316,7 +8316,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-167":  {
                           "id":  "book-free-167",
-                          "isbn":  "OL-ARCHIVE-1848",
+                          "isbn":  "LIR-1848",
                           "title":  "The Tenant of Wildfell Hall",
                           "author":  "Anne Bronte",
                           "edition":  "1848 Edition",
@@ -8359,7 +8359,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-168":  {
                           "id":  "book-free-168",
-                          "isbn":  "OL-ARCHIVE-1853",
+                          "isbn":  "LIR-1853",
                           "title":  "Villette",
                           "author":  "Charlotte Bronte",
                           "edition":  "1853 Edition",
@@ -8402,7 +8402,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-169":  {
                           "id":  "book-free-169",
-                          "isbn":  "OL-ARCHIVE-1855",
+                          "isbn":  "LIR-1855",
                           "title":  "North and South",
                           "author":  "Elizabeth Gaskell",
                           "edition":  "1855 Edition",
@@ -8445,7 +8445,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-170":  {
                           "id":  "book-free-170",
-                          "isbn":  "OL-ARCHIVE-1853",
+                          "isbn":  "LIR-1853",
                           "title":  "Cranford",
                           "author":  "Elizabeth Gaskell",
                           "edition":  "1853 Edition",
@@ -8488,7 +8488,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-171":  {
                           "id":  "book-free-171",
-                          "isbn":  "OL-ARCHIVE-1853",
+                          "isbn":  "LIR-1853",
                           "title":  "Bleak House",
                           "author":  "Charles Dickens",
                           "edition":  "1853 Edition",
@@ -8519,7 +8519,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-172":  {
                           "id":  "book-free-172",
-                          "isbn":  "OL-ARCHIVE-1854",
+                          "isbn":  "LIR-1854",
                           "title":  "Hard Times",
                           "author":  "Charles Dickens",
                           "edition":  "1854 Edition",
@@ -8556,7 +8556,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-173":  {
                           "id":  "book-free-173",
-                          "isbn":  "OL-ARCHIVE-1837",
+                          "isbn":  "LIR-1837",
                           "title":  "The Pickwick Papers",
                           "author":  "Charles Dickens",
                           "edition":  "1837 Edition",
@@ -8599,7 +8599,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-174":  {
                           "id":  "book-free-174",
-                          "isbn":  "OL-ARCHIVE-1839",
+                          "isbn":  "LIR-1839",
                           "title":  "Nicholas Nickleby",
                           "author":  "Charles Dickens",
                           "edition":  "1839 Edition",
@@ -8642,7 +8642,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-175":  {
                           "id":  "book-free-175",
-                          "isbn":  "OL-ARCHIVE-1865",
+                          "isbn":  "LIR-1865",
                           "title":  "Our Mutual Friend",
                           "author":  "Charles Dickens",
                           "edition":  "1865 Edition",
@@ -8685,7 +8685,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-176":  {
                           "id":  "book-free-176",
-                          "isbn":  "OL-ARCHIVE-1881",
+                          "isbn":  "LIR-1881",
                           "title":  "The Portrait of a Lady",
                           "author":  "Henry James",
                           "edition":  "1881 Edition",
@@ -8728,7 +8728,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-177":  {
                           "id":  "book-free-177",
-                          "isbn":  "OL-ARCHIVE-1903",
+                          "isbn":  "LIR-1903",
                           "title":  "The Ambassadors",
                           "author":  "Henry James",
                           "edition":  "1903 Edition",
@@ -8771,7 +8771,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-178":  {
                           "id":  "book-free-178",
-                          "isbn":  "OL-ARCHIVE-1878",
+                          "isbn":  "LIR-1878",
                           "title":  "Daisy Miller",
                           "author":  "Henry James",
                           "edition":  "1878 Edition",
@@ -8814,7 +8814,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-179":  {
                           "id":  "book-free-179",
-                          "isbn":  "OL-ARCHIVE-1851",
+                          "isbn":  "LIR-1851",
                           "title":  "Studies in Pessimism",
                           "author":  "Arthur Schopenhauer",
                           "edition":  "1851 Edition",
@@ -8857,7 +8857,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-180":  {
                           "id":  "book-free-180",
-                          "isbn":  "OL-ARCHIVE-1905",
+                          "isbn":  "LIR-1905",
                           "title":  "The House of Mirth",
                           "author":  "Edith Wharton",
                           "edition":  "1905 Edition",
@@ -8900,7 +8900,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-181":  {
                           "id":  "book-free-181",
-                          "isbn":  "OL-ARCHIVE-1911",
+                          "isbn":  "LIR-1911",
                           "title":  "Ethan Frome",
                           "author":  "Edith Wharton",
                           "edition":  "1911 Edition",
@@ -8937,7 +8937,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-182":  {
                           "id":  "book-free-182",
-                          "isbn":  "OL-ARCHIVE-1918",
+                          "isbn":  "LIR-1918",
                           "title":  "My Antonia",
                           "author":  "Willa Cather",
                           "edition":  "1918 Edition",
@@ -8980,7 +8980,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-183":  {
                           "id":  "book-free-183",
-                          "isbn":  "OL-ARCHIVE-1913",
+                          "isbn":  "LIR-1913",
                           "title":  "O Pioneers!",
                           "author":  "Willa Cather",
                           "edition":  "1913 Edition",
@@ -9023,7 +9023,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-184":  {
                           "id":  "book-free-184",
-                          "isbn":  "OL-ARCHIVE-1899",
+                          "isbn":  "LIR-1899",
                           "title":  "The Awakening",
                           "author":  "Kate Chopin",
                           "edition":  "1899 Edition",
@@ -9066,7 +9066,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-185":  {
                           "id":  "book-free-185",
-                          "isbn":  "OL-ARCHIVE-1895",
+                          "isbn":  "LIR-1895",
                           "title":  "The Red Badge of Courage",
                           "author":  "Stephen Crane",
                           "edition":  "1895 Edition",
@@ -9109,7 +9109,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-186":  {
                           "id":  "book-free-186",
-                          "isbn":  "OL-ARCHIVE-1883",
+                          "isbn":  "LIR-1883",
                           "title":  "Life on the Mississippi",
                           "author":  "Mark Twain",
                           "edition":  "1883 Edition",
@@ -9152,7 +9152,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-187":  {
                           "id":  "book-free-187",
-                          "isbn":  "OL-ARCHIVE-1869",
+                          "isbn":  "LIR-1869",
                           "title":  "The Innocents Abroad",
                           "author":  "Mark Twain",
                           "edition":  "1869 Edition",
@@ -9195,7 +9195,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-188":  {
                           "id":  "book-free-188",
-                          "isbn":  "OL-ARCHIVE-1729",
+                          "isbn":  "LIR-1729",
                           "title":  "A Modest Proposal",
                           "author":  "Jonathan Swift",
                           "edition":  "1729 Edition",
@@ -9226,7 +9226,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-189":  {
                           "id":  "book-free-189",
-                          "isbn":  "OL-ARCHIVE-1726",
+                          "isbn":  "LIR-1726",
                           "title":  "Gulliver\u0027s Travels",
                           "author":  "Jonathan Swift",
                           "edition":  "1726 Edition",
@@ -9269,7 +9269,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-190":  {
                           "id":  "book-free-190",
-                          "isbn":  "OL-ARCHIVE-1719",
+                          "isbn":  "LIR-1719",
                           "title":  "Robinson Crusoe",
                           "author":  "Daniel Defoe",
                           "edition":  "1719 Edition",
@@ -9312,7 +9312,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-191":  {
                           "id":  "book-free-191",
-                          "isbn":  "OL-ARCHIVE-1722",
+                          "isbn":  "LIR-1722",
                           "title":  "Moll Flanders",
                           "author":  "Daniel Defoe",
                           "edition":  "1722 Edition",
@@ -9355,7 +9355,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-192":  {
                           "id":  "book-free-192",
-                          "isbn":  "OL-ARCHIVE-1722",
+                          "isbn":  "LIR-1722",
                           "title":  "A Journal of the Plague Year",
                           "author":  "Daniel Defoe",
                           "edition":  "1722 Edition",
@@ -9398,7 +9398,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-193":  {
                           "id":  "book-free-193",
-                          "isbn":  "OL-ARCHIVE-1749",
+                          "isbn":  "LIR-1749",
                           "title":  "The History of Tom Jones, a Foundling",
                           "author":  "Henry Fielding",
                           "edition":  "1749 Edition",
@@ -9441,7 +9441,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-194":  {
                           "id":  "book-free-194",
-                          "isbn":  "OL-ARCHIVE-1759",
+                          "isbn":  "LIR-1759",
                           "title":  "The Life and Opinions of Tristram Shandy, Gentleman",
                           "author":  "Laurence Sterne",
                           "edition":  "1759 Edition",
@@ -9484,7 +9484,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-195":  {
                           "id":  "book-free-195",
-                          "isbn":  "OL-ARCHIVE-1778",
+                          "isbn":  "LIR-1778",
                           "title":  "Evelina",
                           "author":  "Fanny Burney",
                           "edition":  "1778 Edition",
@@ -9527,7 +9527,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-196":  {
                           "id":  "book-free-196",
-                          "isbn":  "OL-ARCHIVE-1764",
+                          "isbn":  "LIR-1764",
                           "title":  "The Castle of Otranto",
                           "author":  "Horace Walpole",
                           "edition":  "1764 Edition",
@@ -9570,7 +9570,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-197":  {
                           "id":  "book-free-197",
-                          "isbn":  "OL-ARCHIVE-1794",
+                          "isbn":  "LIR-1794",
                           "title":  "The Mysteries of Udolpho",
                           "author":  "Ann Radcliffe",
                           "edition":  "1794 Edition",
@@ -9613,7 +9613,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-198":  {
                           "id":  "book-free-198",
-                          "isbn":  "OL-ARCHIVE-1796",
+                          "isbn":  "LIR-1796",
                           "title":  "The Monk: A Romance",
                           "author":  "Matthew Gregory Lewis",
                           "edition":  "1796 Edition",
@@ -9644,7 +9644,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-199":  {
                           "id":  "book-free-199",
-                          "isbn":  "OL-ARCHIVE-1678",
+                          "isbn":  "LIR-1678",
                           "title":  "The Pilgrim\u0027s Progress",
                           "author":  "John Bunyan",
                           "edition":  "1678 Edition",
@@ -9687,7 +9687,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-200":  {
                           "id":  "book-free-200",
-                          "isbn":  "OL-ARCHIVE-1819",
+                          "isbn":  "LIR-1819",
                           "title":  "Ivanhoe",
                           "author":  "Sir Walter Scott",
                           "edition":  "1819 Edition",
@@ -9730,7 +9730,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-201":  {
                           "id":  "book-free-201",
-                          "isbn":  "OL-ARCHIVE-1817",
+                          "isbn":  "LIR-1817",
                           "title":  "Rob Roy",
                           "author":  "Sir Walter Scott",
                           "edition":  "1817 Edition",
@@ -9773,7 +9773,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-202":  {
                           "id":  "book-free-202",
-                          "isbn":  "OL-ARCHIVE-1826",
+                          "isbn":  "LIR-1826",
                           "title":  "The Last of the Mohicans",
                           "author":  "James Fenimore Cooper",
                           "edition":  "1826 Edition",
@@ -9816,7 +9816,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-203":  {
                           "id":  "book-free-203",
-                          "isbn":  "OL-ARCHIVE-1841",
+                          "isbn":  "LIR-1841",
                           "title":  "The Deerslayer",
                           "author":  "James Fenimore Cooper",
                           "edition":  "1841 Edition",
@@ -9859,7 +9859,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-204":  {
                           "id":  "book-free-204",
-                          "isbn":  "OL-ARCHIVE-1852",
+                          "isbn":  "LIR-1852",
                           "title":  "The Blithedale Romance",
                           "author":  "Nathaniel Hawthorne",
                           "edition":  "1852 Edition",
@@ -9902,7 +9902,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-205":  {
                           "id":  "book-free-205",
-                          "isbn":  "OL-ARCHIVE-1851",
+                          "isbn":  "LIR-1851",
                           "title":  "The House of the Seven Gables",
                           "author":  "Nathaniel Hawthorne",
                           "edition":  "1851 Edition",
@@ -9945,7 +9945,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-206":  {
                           "id":  "book-free-206",
-                          "isbn":  "OL-ARCHIVE-1852",
+                          "isbn":  "LIR-1852",
                           "title":  "Uncle Tom\u0027s Cabin",
                           "author":  "Harriet Beecher Stowe",
                           "edition":  "1852 Edition",
@@ -9988,7 +9988,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-207":  {
                           "id":  "book-free-207",
-                          "isbn":  "OL-ARCHIVE-1853",
+                          "isbn":  "LIR-1853",
                           "title":  "Bartleby, the Scrivener",
                           "author":  "Herman Melville",
                           "edition":  "1853 Edition",
@@ -10031,7 +10031,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-208":  {
                           "id":  "book-free-208",
-                          "isbn":  "OL-ARCHIVE-1856",
+                          "isbn":  "LIR-1856",
                           "title":  "The Piazza Tales",
                           "author":  "Herman Melville",
                           "edition":  "1856 Edition",
@@ -10074,7 +10074,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-209":  {
                           "id":  "book-free-209",
-                          "isbn":  "OL-ARCHIVE-1846",
+                          "isbn":  "LIR-1846",
                           "title":  "Typee: A Peep at Polynesian Life",
                           "author":  "Herman Melville",
                           "edition":  "1846 Edition",
@@ -10117,7 +10117,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-210":  {
                           "id":  "book-free-210",
-                          "isbn":  "OL-ARCHIVE-1900",
+                          "isbn":  "LIR-1900",
                           "title":  "Lord Jim",
                           "author":  "Joseph Conrad",
                           "edition":  "1900 Edition",
@@ -10160,7 +10160,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-211":  {
                           "id":  "book-free-211",
-                          "isbn":  "OL-ARCHIVE-1907",
+                          "isbn":  "LIR-1907",
                           "title":  "The Secret Agent",
                           "author":  "Joseph Conrad",
                           "edition":  "1907 Edition",
@@ -10203,7 +10203,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-212":  {
                           "id":  "book-free-212",
-                          "isbn":  "OL-ARCHIVE-1890",
+                          "isbn":  "LIR-1890",
                           "title":  "Poems by Emily Dickinson",
                           "author":  "Emily Dickinson",
                           "edition":  "1890 Edition",
@@ -10246,7 +10246,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-213":  {
                           "id":  "book-free-213",
-                          "isbn":  "OL-ARCHIVE-1609",
+                          "isbn":  "LIR-1609",
                           "title":  "Shakespeare\u0027s Sonnets",
                           "author":  "William Shakespeare",
                           "edition":  "1609 Edition",
@@ -10289,7 +10289,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-214":  {
                           "id":  "book-free-214",
-                          "isbn":  "OL-ARCHIVE-1914",
+                          "isbn":  "LIR-1914",
                           "title":  "Dubliners",
                           "author":  "James Joyce",
                           "edition":  "1914 Edition",
@@ -10332,7 +10332,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-215":  {
                           "id":  "book-free-215",
-                          "isbn":  "OL-ARCHIVE-1916",
+                          "isbn":  "LIR-1916",
                           "title":  "A Portrait of the Artist as a Young Man",
                           "author":  "James Joyce",
                           "edition":  "1916 Edition",
@@ -10375,7 +10375,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-216":  {
                           "id":  "book-free-216",
-                          "isbn":  "OL-ARCHIVE-1516",
+                          "isbn":  "LIR-1516",
                           "title":  "Utopia",
                           "author":  "Sir Thomas More",
                           "edition":  "1516 Edition",
@@ -10418,7 +10418,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-217":  {
                           "id":  "book-free-217",
-                          "isbn":  "OL-ARCHIVE-1920",
+                          "isbn":  "LIR-1920",
                           "title":  "Women in Love",
                           "author":  "D. H. Lawrence",
                           "edition":  "1920 Edition",
@@ -10461,7 +10461,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-218":  {
                           "id":  "book-free-218",
-                          "isbn":  "OL-ARCHIVE-1913",
+                          "isbn":  "LIR-1913",
                           "title":  "Sons and Lovers",
                           "author":  "D. H. Lawrence",
                           "edition":  "1913 Edition",
@@ -10504,7 +10504,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-219":  {
                           "id":  "book-free-219",
-                          "isbn":  "OL-ARCHIVE-1910",
+                          "isbn":  "LIR-1910",
                           "title":  "Howard\u0027s End",
                           "author":  "E. M. Forster",
                           "edition":  "1910 Edition",
@@ -10547,7 +10547,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-220":  {
                           "id":  "book-free-220",
-                          "isbn":  "OL-ARCHIVE-1908",
+                          "isbn":  "LIR-1908",
                           "title":  "A Room with a View",
                           "author":  "E. M. Forster",
                           "edition":  "1908 Edition",
@@ -10590,7 +10590,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-221":  {
                           "id":  "book-free-221",
-                          "isbn":  "OL-ARCHIVE-1915",
+                          "isbn":  "LIR-1915",
                           "title":  "Of Human Bondage",
                           "author":  "W. Somerset Maugham",
                           "edition":  "1915 Edition",
@@ -10633,7 +10633,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-222":  {
                           "id":  "book-free-222",
-                          "isbn":  "OL-ARCHIVE-1919",
+                          "isbn":  "LIR-1919",
                           "title":  "The Moon and Sixpence",
                           "author":  "W. Somerset Maugham",
                           "edition":  "1919 Edition",
@@ -10676,7 +10676,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-223":  {
                           "id":  "book-free-223",
-                          "isbn":  "OL-ARCHIVE-1908",
+                          "isbn":  "LIR-1908",
                           "title":  "The Man Who Was Thursday",
                           "author":  "G. K. Chesterton",
                           "edition":  "1908 Edition",
@@ -10719,7 +10719,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-224":  {
                           "id":  "book-free-224",
-                          "isbn":  "OL-ARCHIVE-1911",
+                          "isbn":  "LIR-1911",
                           "title":  "The Innocence of Father Brown",
                           "author":  "G. K. Chesterton",
                           "edition":  "1911 Edition",
@@ -10762,7 +10762,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-225":  {
                           "id":  "book-free-225",
-                          "isbn":  "OL-ARCHIVE-1914",
+                          "isbn":  "LIR-1914",
                           "title":  "The Wisdom of Father Brown",
                           "author":  "G. K. Chesterton",
                           "edition":  "1914 Edition",
@@ -10805,7 +10805,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-226":  {
                           "id":  "book-free-226",
-                          "isbn":  "OL-ARCHIVE-1904",
+                          "isbn":  "LIR-1904",
                           "title":  "The Sea-Wolf",
                           "author":  "Jack London",
                           "edition":  "1904 Edition",
@@ -10848,7 +10848,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-227":  {
                           "id":  "book-free-227",
-                          "isbn":  "OL-ARCHIVE-1641",
+                          "isbn":  "LIR-1641",
                           "title":  "Discourse on the Method of Rightly Conducting One\u0027s Reason",
                           "author":  "Rene Descartes",
                           "edition":  "1641 Edition",
@@ -10891,7 +10891,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-228":  {
                           "id":  "book-free-228",
-                          "isbn":  "OL-ARCHIVE-1908",
+                          "isbn":  "LIR-1908",
                           "title":  "The Iron Heel",
                           "author":  "Jack London",
                           "edition":  "1908 Edition",
@@ -10934,7 +10934,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-229":  {
                           "id":  "book-free-229",
-                          "isbn":  "OL-ARCHIVE-1915",
+                          "isbn":  "LIR-1915",
                           "title":  "Herland",
                           "author":  "Charlotte Perkins Gilman",
                           "edition":  "1915 Edition",
@@ -10977,7 +10977,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-free-230":  {
                           "id":  "book-free-230",
-                          "isbn":  "OL-ARCHIVE-1888",
+                          "isbn":  "LIR-1888",
                           "title":  "Looking Backward: 2000 to 1887",
                           "author":  "Edward Bellamy",
                           "edition":  "1888 Edition",
@@ -11020,7 +11020,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                       },
     "book-paid-31":  {
                          "id":  "book-paid-31",
-                         "isbn":  "OL-ARCHIVE-1908",
+                         "isbn":  "LIR-1908",
                          "title":  "He Can Who Thinks He Can",
                          "author":  "Orison Swett Marden",
                          "edition":  "1908 Edition",
@@ -11063,7 +11063,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-32":  {
                          "id":  "book-paid-32",
-                         "isbn":  "OL-ARCHIVE-1910",
+                         "isbn":  "LIR-1910",
                          "title":  "The Science of Being Great",
                          "author":  "Wallace D. Wattles",
                          "edition":  "1910 Edition",
@@ -11106,7 +11106,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-33":  {
                          "id":  "book-paid-33",
-                         "isbn":  "OL-ARCHIVE-1894",
+                         "isbn":  "LIR-1894",
                          "title":  "Pushing to the Front",
                          "author":  "Orison Swett Marden",
                          "edition":  "1894 Edition",
@@ -11149,7 +11149,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-34":  {
                          "id":  "book-paid-34",
-                         "isbn":  "OL-ARCHIVE-1902",
+                         "isbn":  "LIR-1902",
                          "title":  "The Varieties of Religious Experience",
                          "author":  "William James",
                          "edition":  "1902 Edition",
@@ -11192,7 +11192,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-35":  {
                          "id":  "book-paid-35",
-                         "isbn":  "OL-ARCHIVE-1890",
+                         "isbn":  "LIR-1890",
                          "title":  "The Principles of Psychology",
                          "author":  "William James",
                          "edition":  "1890 Edition",
@@ -11235,7 +11235,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-36":  {
                          "id":  "book-paid-36",
-                         "isbn":  "OL-ARCHIVE-1920",
+                         "isbn":  "LIR-1920",
                          "title":  "A General Introduction to Psychoanalysis",
                          "author":  "Sigmund Freud",
                          "edition":  "1920 Edition",
@@ -11278,7 +11278,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-37":  {
                          "id":  "book-paid-37",
-                         "isbn":  "OL-ARCHIVE-1913",
+                         "isbn":  "LIR-1913",
                          "title":  "Totem and Taboo",
                          "author":  "Sigmund Freud",
                          "edition":  "1913 Edition",
@@ -11321,7 +11321,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-38":  {
                          "id":  "book-paid-38",
-                         "isbn":  "OL-ARCHIVE-1913",
+                         "isbn":  "LIR-1913",
                          "title":  "Foundation Stones to Happiness and Success",
                          "author":  "James Allen",
                          "edition":  "1913 Edition",
@@ -11358,7 +11358,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-39":  {
                          "id":  "book-paid-39",
-                         "isbn":  "OL-ARCHIVE-1916",
+                         "isbn":  "LIR-1916",
                          "title":  "Psychology of the Unconscious",
                          "author":  "Carl Gustav Jung",
                          "edition":  "1916 Edition",
@@ -11401,7 +11401,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-40":  {
                          "id":  "book-paid-40",
-                         "isbn":  "OL-ARCHIVE-1910",
+                         "isbn":  "LIR-1910",
                          "title":  "Above Life\u0027s Turmoil",
                          "author":  "James Allen",
                          "edition":  "1910 Edition",
@@ -11444,7 +11444,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-41":  {
                          "id":  "book-paid-41",
-                         "isbn":  "OL-ARCHIVE-1904",
+                         "isbn":  "LIR-1904",
                          "title":  "Fourteen Lessons in Yogi Philosophy and Oriental Occultism",
                          "author":  "Yogi Ramacharaka",
                          "edition":  "1904 Edition",
@@ -11487,7 +11487,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-42":  {
                          "id":  "book-paid-42",
-                         "isbn":  "OL-ARCHIVE-1897",
+                         "isbn":  "LIR-1897",
                          "title":  "In Tune with the Infinite",
                          "author":  "Ralph Waldo Trine",
                          "edition":  "1897 Edition",
@@ -11530,7 +11530,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-43":  {
                          "id":  "book-paid-43",
-                         "isbn":  "OL-ARCHIVE-1894",
+                         "isbn":  "LIR-1894",
                          "title":  "The Holy Science",
                          "author":  "Swami Yukteswar Giri",
                          "edition":  "1894 Edition",
@@ -11573,7 +11573,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-44":  {
                          "id":  "book-paid-44",
-                         "isbn":  "OL-ARCHIVE-1918",
+                         "isbn":  "LIR-1918",
                          "title":  "Thoughts Are Things",
                          "author":  "Prentice Mulford",
                          "edition":  "1918 Edition",
@@ -11616,7 +11616,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-45":  {
                          "id":  "book-paid-45",
-                         "isbn":  "OL-ARCHIVE-1908",
+                         "isbn":  "LIR-1908",
                          "title":  "Thought Vibration or the Law of Attraction in the Thought World",
                          "author":  "William Walker Atkinson",
                          "edition":  "1908 Edition",
@@ -11659,7 +11659,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-46":  {
                          "id":  "book-paid-46",
-                         "isbn":  "OL-ARCHIVE-1905",
+                         "isbn":  "LIR-1905",
                          "title":  "Kwaidan: Stories and Studies of Strange Things",
                          "author":  "Lafcadio Hearn",
                          "edition":  "1905 Edition",
@@ -11702,7 +11702,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-47":  {
                          "id":  "book-paid-47",
-                         "isbn":  "OL-ARCHIVE-1894",
+                         "isbn":  "LIR-1894",
                          "title":  "Glimpses of Unfamiliar Japan",
                          "author":  "Lafcadio Hearn",
                          "edition":  "1894 Edition",
@@ -11745,7 +11745,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-48":  {
                          "id":  "book-paid-48",
-                         "isbn":  "OL-ARCHIVE-1832",
+                         "isbn":  "LIR-1832",
                          "title":  "On War",
                          "author":  "Carl von Clausewitz",
                          "edition":  "1832 Edition",
@@ -11788,7 +11788,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-49":  {
                          "id":  "book-paid-49",
-                         "isbn":  "OL-ARCHIVE-1909",
+                         "isbn":  "LIR-1909",
                          "title":  "Memory: How to Develop, Train and Use It",
                          "author":  "William Walker Atkinson",
                          "edition":  "1909 Edition",
@@ -11831,7 +11831,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-50":  {
                          "id":  "book-paid-50",
-                         "isbn":  "OL-ARCHIVE-1890",
+                         "isbn":  "LIR-1890",
                          "title":  "The Influence of Sea Power Upon History",
                          "author":  "Alfred Thayer Mahan",
                          "edition":  "1890 Edition",
@@ -11874,7 +11874,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-51":  {
                          "id":  "book-paid-51",
-                         "isbn":  "OL-ARCHIVE-1835",
+                         "isbn":  "LIR-1835",
                          "title":  "Democracy in America",
                          "author":  "Alexis de Tocqueville",
                          "edition":  "1835 Edition",
@@ -11917,7 +11917,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-52":  {
                          "id":  "book-paid-52",
-                         "isbn":  "OL-ARCHIVE-1817",
+                         "isbn":  "LIR-1817",
                          "title":  "On the Principles of Political Economy and Taxation",
                          "author":  "David Ricardo",
                          "edition":  "1817 Edition",
@@ -11960,7 +11960,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-53":  {
                          "id":  "book-paid-53",
-                         "isbn":  "OL-ARCHIVE-1919",
+                         "isbn":  "LIR-1919",
                          "title":  "The Economic Consequences of the Peace",
                          "author":  "John Maynard Keynes",
                          "edition":  "1919 Edition",
@@ -12003,7 +12003,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-54":  {
                          "id":  "book-paid-54",
-                         "isbn":  "OL-ARCHIVE-1879",
+                         "isbn":  "LIR-1879",
                          "title":  "Progress and Poverty",
                          "author":  "Henry George",
                          "edition":  "1879 Edition",
@@ -12046,7 +12046,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-55":  {
                          "id":  "book-paid-55",
-                         "isbn":  "OL-ARCHIVE-1914",
+                         "isbn":  "LIR-1914",
                          "title":  "Other People\u0027s Money and How the Bankers Use It",
                          "author":  "Brandeis Louis D.",
                          "edition":  "1914 Edition",
@@ -12089,7 +12089,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-56":  {
                          "id":  "book-paid-56",
-                         "isbn":  "OL-ARCHIVE-1913",
+                         "isbn":  "LIR-1913",
                          "title":  "The Art and Science of Personal Magnetism",
                          "author":  "Theron Q. Dumont",
                          "edition":  "1913 Edition",
@@ -12132,7 +12132,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-57":  {
                          "id":  "book-paid-57",
-                         "isbn":  "OL-ARCHIVE-1902",
+                         "isbn":  "LIR-1902",
                          "title":  "The Empire of Business",
                          "author":  "Andrew Carnegie",
                          "edition":  "1902 Edition",
@@ -12175,7 +12175,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-58":  {
                          "id":  "book-paid-58",
-                         "isbn":  "OL-ARCHIVE-1922",
+                         "isbn":  "LIR-1922",
                          "title":  "My Life and Work",
                          "author":  "Henry Ford",
                          "edition":  "1922 Edition",
@@ -12218,7 +12218,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-59":  {
                          "id":  "book-paid-59",
-                         "isbn":  "OL-ARCHIVE-1909",
+                         "isbn":  "LIR-1909",
                          "title":  "The Edinburgh Lectures on Mental Science",
                          "author":  "Thomas Troward",
                          "edition":  "1909 Edition",
@@ -12261,7 +12261,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-60":  {
                          "id":  "book-paid-60",
-                         "isbn":  "OL-ARCHIVE-1920",
+                         "isbn":  "LIR-1920",
                          "title":  "This Side of Paradise",
                          "author":  "F. Scott Fitzgerald",
                          "edition":  "1920 Edition",
@@ -12304,7 +12304,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-61":  {
                          "id":  "book-paid-61",
-                         "isbn":  "OL-ARCHIVE-1922",
+                         "isbn":  "LIR-1922",
                          "title":  "The Beautiful and Damned",
                          "author":  "F. Scott Fitzgerald",
                          "edition":  "1922 Edition",
@@ -12347,7 +12347,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-62":  {
                          "id":  "book-paid-62",
-                         "isbn":  "OL-ARCHIVE-1906",
+                         "isbn":  "LIR-1906",
                          "title":  "Letters from a Self-Made Merchant to His Son",
                          "author":  "George H. Lorimer",
                          "edition":  "1906 Edition",
@@ -12378,7 +12378,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-63":  {
                          "id":  "book-paid-63",
-                         "isbn":  "OL-ARCHIVE-1859",
+                         "isbn":  "LIR-1859",
                          "title":  "Self-Help; with Illustrations of Conduct and Perseverance",
                          "author":  "Samuel Smiles",
                          "edition":  "1859 Edition",
@@ -12415,7 +12415,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-64":  {
                          "id":  "book-paid-64",
-                         "isbn":  "OL-ARCHIVE-1871",
+                         "isbn":  "LIR-1871",
                          "title":  "Character",
                          "author":  "Samuel Smiles",
                          "edition":  "1871 Edition",
@@ -12458,7 +12458,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-65":  {
                          "id":  "book-paid-65",
-                         "isbn":  "OL-ARCHIVE-1880",
+                         "isbn":  "LIR-1880",
                          "title":  "The Art of Money Getting; or, Golden Rules for Making Money",
                          "author":  "P. T. Barnum",
                          "edition":  "1880 Edition",
@@ -12501,7 +12501,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-66":  {
                          "id":  "book-paid-66",
-                         "isbn":  "OL-ARCHIVE-1911",
+                         "isbn":  "LIR-1911",
                          "title":  "The Principles of Scientific Management",
                          "author":  "Frederick Winslow Taylor",
                          "edition":  "1911 Edition",
@@ -12538,7 +12538,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-67":  {
                          "id":  "book-paid-67",
-                         "isbn":  "OL-ARCHIVE-1904",
+                         "isbn":  "LIR-1904",
                          "title":  "Nostromo: A Tale of the Seaboard",
                          "author":  "Joseph Conrad",
                          "edition":  "1904 Edition",
@@ -12581,7 +12581,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-68":  {
                          "id":  "book-paid-68",
-                         "isbn":  "OL-ARCHIVE-1911",
+                         "isbn":  "LIR-1911",
                          "title":  "Under Western Eyes",
                          "author":  "Joseph Conrad",
                          "edition":  "1911 Edition",
@@ -12624,7 +12624,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-69":  {
                          "id":  "book-paid-69",
-                         "isbn":  "OL-ARCHIVE-1511",
+                         "isbn":  "LIR-1511",
                          "title":  "The Praise of Folly",
                          "author":  "Desiderius Erasmus",
                          "edition":  "1511 Edition",
@@ -12667,7 +12667,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-70":  {
                          "id":  "book-paid-70",
-                         "isbn":  "OL-ARCHIVE-1922",
+                         "isbn":  "LIR-1922",
                          "title":  "Ulysses",
                          "author":  "James Joyce",
                          "edition":  "1922 Edition",
@@ -12710,7 +12710,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-71":  {
                          "id":  "book-paid-71",
-                         "isbn":  "OL-ARCHIVE-1912",
+                         "isbn":  "LIR-1912",
                          "title":  "The Problems of Philosophy",
                          "author":  "Bertrand Russell",
                          "edition":  "1912 Edition",
@@ -12753,7 +12753,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-72":  {
                          "id":  "book-paid-72",
-                         "isbn":  "OL-ARCHIVE-1921",
+                         "isbn":  "LIR-1921",
                          "title":  "The Analysis of Mind",
                          "author":  "Bertrand Russell",
                          "edition":  "1921 Edition",
@@ -12796,7 +12796,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-73":  {
                          "id":  "book-paid-73",
-                         "isbn":  "OL-ARCHIVE-1922",
+                         "isbn":  "LIR-1922",
                          "title":  "Tractatus Logico-Philosophicus",
                          "author":  "Ludwig Wittgenstein",
                          "edition":  "1922 Edition",
@@ -12833,7 +12833,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-74":  {
                          "id":  "book-paid-74",
-                         "isbn":  "OL-ARCHIVE-1920",
+                         "isbn":  "LIR-1920",
                          "title":  "The Age of Innocence",
                          "author":  "Edith Wharton",
                          "edition":  "1920 Edition",
@@ -12876,7 +12876,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-75":  {
                          "id":  "book-paid-75",
-                         "isbn":  "OL-ARCHIVE-1781",
+                         "isbn":  "LIR-1781",
                          "title":  "The Critique of Pure Reason",
                          "author":  "Immanuel Kant",
                          "edition":  "1781 Edition",
@@ -12919,7 +12919,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-76":  {
                          "id":  "book-paid-76",
-                         "isbn":  "OL-ARCHIVE-1909",
+                         "isbn":  "LIR-1909",
                          "title":  "Martin Eden",
                          "author":  "Jack London",
                          "edition":  "1909 Edition",
@@ -12962,7 +12962,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-77":  {
                          "id":  "book-paid-77",
-                         "isbn":  "OL-ARCHIVE-1677",
+                         "isbn":  "LIR-1677",
                          "title":  "Ethics",
                          "author":  "Benedict de Spinoza",
                          "edition":  "1677 Edition",
@@ -13005,7 +13005,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-78":  {
                          "id":  "book-paid-78",
-                         "isbn":  "OL-ARCHIVE-1689",
+                         "isbn":  "LIR-1689",
                          "title":  "An Essay Concerning Human Understanding",
                          "author":  "John Locke",
                          "edition":  "1689 Edition",
@@ -13048,7 +13048,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-79":  {
                          "id":  "book-paid-79",
-                         "isbn":  "OL-ARCHIVE-1739",
+                         "isbn":  "LIR-1739",
                          "title":  "A Treatise of Human Nature",
                          "author":  "David Hume",
                          "edition":  "1739 Edition",
@@ -13091,7 +13091,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                      },
     "book-paid-80":  {
                          "id":  "book-paid-80",
-                         "isbn":  "OL-ARCHIVE-1872",
+                         "isbn":  "LIR-1872",
                          "title":  "The Expression of the Emotions in Man and Animals",
                          "author":  "Charles Darwin",
                          "edition":  "1872 Edition",

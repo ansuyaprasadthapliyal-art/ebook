@@ -341,7 +341,7 @@
           ${renderCleanAuthenticCoverHTML(book)}
           ${book.isImported
             ? '<span class="price-badge gpb-uploaded-badge kindle-personal-badge">Uploaded</span>'
-            : `<span class="price-badge ${owned ? 'owned kindle-owned-badge' : (isPaid ? 'paid kindle-edition-badge' : 'free kindle-ku-badge')}">${owned ? 'Owned ✓' : (isPaid ? 'Liréa Edition' : 'Liréa Unlimited')}</span>`
+            : `<span class="price-badge ${owned ? 'owned kindle-owned-badge' : (isPaid ? 'paid kindle-edition-badge' : 'free kindle-ku-badge')}">${owned ? 'Owned ✓' : (isPaid ? 'Liréa Edition' : 'Free Sanctuary Reading')}</span>`
           }
           <button type="button" class="gpb-card-overflow-btn" data-action="card-menu" data-book-id="${escapeHTML(book.id)}" aria-label="More options for ${escapeHTML(rec.title)}" title="More options">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -357,15 +357,14 @@
           <h3 class="book-title" title="${escapeHTML(rec.title)}">${escapeHTML(rec.title)}</h3>
           <p class="book-author">${escapeHTML(rec.author)}</p>
 
-          <div class="book-card-rating-row kindle-rating-row" style="margin-top:2px;">
-            <span class="kindle-stars" style="color:#ffa41c; font-size:12px; letter-spacing:1px;">★★★★★</span>
-            <span class="kindle-review-count" style="color:#007185; font-size:11px; font-weight:600;">(4,821)</span>
+          <div class="book-card-rating-row lirea-edition-row" style="margin-top:2px;">
+            <span class="lirea-curated-badge" style="color:#0d9488; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em;">Unabridged Digital Edition</span>
           </div>
 
           <div class="book-meta-row" style="margin-top:4px;">
             <span class="book-category-tag">${book.isImported ? 'Personal Document' : `${escapeHTML(book.category)} • ${escapeHTML(rec.edition.replace(' Edition', ''))}`}</span>
             <span class="book-tier-tag ${book.isImported ? 'is-owned' : (owned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free'))}">
-              ${book.isImported ? 'Personal Doc' : (owned ? 'Owned ✓' : (isPaid ? `Liréa • ${escapeHTML(localizedPrice)}` : 'Liréa Unlimited'))}
+              ${book.isImported ? 'Personal Doc' : (owned ? 'Owned ✓' : (isPaid ? `Liréa • ${escapeHTML(localizedPrice)}` : 'Free Sanctuary Reading'))}
             </span>
           </div>
 

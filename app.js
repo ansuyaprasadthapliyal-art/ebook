@@ -278,8 +278,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   // Categories Mapped to 100% Legal Public Domain & CC-BY Kindle/Gutenberg Bestsellers (PDF Extracted Editions)
   {
     id: 'Self-Help', rank: '#1', name: 'Self-Help', badge: '13.8% • 5.6h/wk', swatch: 'linear-gradient(135deg, #0f766e, #115e59)',
-    paidTitle: 'Think and Grow Rich (1937 Original PDF)', paidAuthor: 'Napoleon Hill', paidPrice: '$11.99',
-    freeTitle: 'As a Man Thinketh (PDF)', freeAuthor: 'James Allen (1903)',
+    paidTitle: 'Think and Grow Rich', paidAuthor: 'Napoleon Hill', paidPrice: '$11.99',
+    freeTitle: 'As a Man Thinketh', freeAuthor: 'James Allen (1903)',
     paidChapters: [
       {
         title: 'Chapter I · Thoughts Are Things',
@@ -319,8 +319,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Mythology', rank: '#2', name: 'Mythology', badge: '9.4% • 4.8h/wk', swatch: 'linear-gradient(135deg, #b45309, #78350f)',
-    paidTitle: 'The Ramayana & Mahabharata (PDF)', paidAuthor: 'Romesh Chunder Dutt (1899)', paidPrice: '$12.50',
-    freeTitle: 'The Bhagavad Gita · Song Celestial (PDF)', freeAuthor: 'Sir Edwin Arnold (1885)',
+    paidTitle: 'The Ramayana & Mahabharata', paidAuthor: 'Romesh Chunder Dutt (1899)', paidPrice: '$12.50',
+    freeTitle: 'The Bhagavad Gita · Song Celestial', freeAuthor: 'Sir Edwin Arnold (1885)',
     paidChapters: [
       {
         title: 'Book I · Ayodhya and the Royal Sacrifice',
@@ -345,8 +345,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Finance', rank: '#3', name: 'Finance', badge: '8.1% • 5.1h/wk', swatch: 'linear-gradient(135deg, #15803d, #14532d)',
-    paidTitle: 'The Richest Man in Babylon (1926 PDF)', paidAuthor: 'George S. Clason', paidPrice: '$10.99',
-    freeTitle: 'The Science of Getting Rich (PDF)', freeAuthor: 'Wallace D. Wattles (1910)',
+    paidTitle: 'The Richest Man in Babylon', paidAuthor: 'George S. Clason', paidPrice: '$10.99',
+    freeTitle: 'The Science of Getting Rich', freeAuthor: 'Wallace D. Wattles (1910)',
     paidChapters: [
       {
         title: 'Chapter I · Seven Cures for a Lean Purse',
@@ -371,8 +371,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Romance', rank: '#4', name: 'Romance', badge: '7.3% • 7.8h/wk', swatch: 'linear-gradient(135deg, #be185d, #831843)',
-    paidTitle: 'The Great Gatsby (1925 Original PDF)', paidAuthor: 'F. Scott Fitzgerald', paidPrice: '$10.50',
-    freeTitle: 'Pride and Prejudice (PDF)', freeAuthor: 'Jane Austen (1813)',
+    paidTitle: 'The Great Gatsby', paidAuthor: 'F. Scott Fitzgerald', paidPrice: '$10.50',
+    freeTitle: 'Pride and Prejudice', freeAuthor: 'Jane Austen (1813)',
     paidChapters: [
       {
         title: 'Chapter I · West Egg & The Green Light',
@@ -397,8 +397,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Thriller', rank: '#5', name: 'Thriller', badge: '6.2% • 6.8h/wk', swatch: 'linear-gradient(135deg, #374151, #111827)',
-    paidTitle: 'The Mysterious Affair at Styles (PDF)', paidAuthor: 'Agatha Christie (1920)', paidPrice: '$11.50',
-    freeTitle: 'The Adventures of Sherlock Holmes (PDF)', freeAuthor: 'Sir Arthur Conan Doyle (1892)',
+    paidTitle: 'The Mysterious Affair at Styles', paidAuthor: 'Agatha Christie (1920)', paidPrice: '$11.50',
+    freeTitle: 'The Adventures of Sherlock Holmes', freeAuthor: 'Sir Arthur Conan Doyle (1892)',
     paidChapters: [
       {
         title: 'Chapter I · I Go to Styles',
@@ -422,8 +422,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Coding', rank: '#6', name: 'Coding', badge: '5.5% • 5.4h/wk', swatch: 'linear-gradient(135deg, #2563eb, #1e3a8a)',
-    paidTitle: 'Eloquent JavaScript (CC-BY Edition PDF)', paidAuthor: 'Marijn Haverbeke', paidPrice: '$14.99',
-    freeTitle: 'Pro Git (Open-Source CC-BY PDF)', freeAuthor: 'Scott Chacon & Ben Straub',
+    paidTitle: 'Eloquent JavaScript', paidAuthor: 'Marijn Haverbeke', paidPrice: '$14.99',
+    freeTitle: 'Pro Git', freeAuthor: 'Scott Chacon & Ben Straub',
     paidChapters: [
       {
         title: 'Chapter I · Values, Types, and Operators',
@@ -446,8 +446,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Spirituality', rank: '#7', name: 'Spirituality', badge: '4.6% • 4.3h/wk', swatch: 'linear-gradient(135deg, #a16207, #713f12)',
-    paidTitle: 'Siddhartha (1922 Classic PDF)', paidAuthor: 'Hermann Hesse', paidPrice: '$10.99',
-    freeTitle: 'Raja Yoga & Karma Yoga (PDF)', freeAuthor: 'Swami Vivekananda (1896)',
+    paidTitle: 'Siddhartha', paidAuthor: 'Hermann Hesse', paidPrice: '$10.99',
+    freeTitle: 'Raja Yoga & Karma Yoga', freeAuthor: 'Swami Vivekananda (1896)',
     paidChapters: [
       {
         title: 'Chapter I · The Son of the Brahman',
@@ -470,8 +470,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Business', rank: '#8', name: 'Business', badge: '3.9% • 4.9h/wk', swatch: 'linear-gradient(135deg, #0369a1, #0c4a6e)',
-    paidTitle: 'The Wealth of Nations (Annotated PDF)', paidAuthor: 'Adam Smith (1776)', paidPrice: '$12.99',
-    freeTitle: 'The Art of War (1910 Giles PDF)', freeAuthor: 'Sun Tzu',
+    paidTitle: 'The Wealth of Nations', paidAuthor: 'Adam Smith (1776)', paidPrice: '$12.99',
+    freeTitle: 'The Art of War', freeAuthor: 'Sun Tzu',
     paidChapters: [
       {
         title: 'Book I · Of the Division of Labour',
@@ -494,8 +494,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Biography', rank: '#9', name: 'Biography', badge: '3.2% • 4.5h/wk', swatch: 'linear-gradient(135deg, #6d28d9, #4c1d95)',
-    paidTitle: 'Up from Slavery (1901 PDF)', paidAuthor: 'Booker T. Washington', paidPrice: '$9.99',
-    freeTitle: 'The Autobiography of Benjamin Franklin (PDF)', freeAuthor: 'Benjamin Franklin (1791)',
+    paidTitle: 'Up from Slavery', paidAuthor: 'Booker T. Washington', paidPrice: '$9.99',
+    freeTitle: 'The Autobiography of Benjamin Franklin', freeAuthor: 'Benjamin Franklin (1791)',
     paidChapters: [
       {
         title: 'Chapter I · A Slave Among Slaves',
@@ -517,8 +517,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Historical', rank: '#10', name: 'Historical', badge: '2.7% • 5.2h/wk', swatch: 'linear-gradient(135deg, #99222c, #44111b)',
-    paidTitle: 'A Tale of Two Cities (PDF)', paidAuthor: 'Charles Dickens (1859)', paidPrice: '$10.99',
-    freeTitle: 'The Count of Monte Cristo (PDF)', freeAuthor: 'Alexandre Dumas (1844)',
+    paidTitle: 'A Tale of Two Cities', paidAuthor: 'Charles Dickens (1859)', paidPrice: '$10.99',
+    freeTitle: 'The Count of Monte Cristo', freeAuthor: 'Alexandre Dumas (1844)',
     paidChapters: [
       {
         title: 'Book the First · Recalled to Life',
@@ -540,8 +540,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Sci-Fi', rank: '#11', name: 'Sci-Fi', badge: '2.5% • 7.4h/wk', swatch: 'linear-gradient(135deg, #4338ca, #312e81)',
-    paidTitle: 'Twenty Thousand Leagues Under the Seas (PDF)', paidAuthor: 'Jules Verne (1870)', paidPrice: '$11.99',
-    freeTitle: 'The Time Machine (PDF)', freeAuthor: 'H. G. Wells (1895)',
+    paidTitle: 'Twenty Thousand Leagues Under the Seas', paidAuthor: 'Jules Verne (1870)', paidPrice: '$11.99',
+    freeTitle: 'The Time Machine', freeAuthor: 'H. G. Wells (1895)',
     paidChapters: [
       {
         title: 'Part I · A Shifting Reef & The Nautilus',
@@ -563,7 +563,7 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Psychology', rank: '#12', name: 'Psychology', badge: '2.1% • 4.7h/wk', swatch: 'linear-gradient(135deg, #7e22ce, #581c87)',
-    paidTitle: 'The Interpretation of Dreams (1913 PDF)', paidAuthor: 'Sigmund Freud', paidPrice: '$12.50',
+    paidTitle: 'The Interpretation of Dreams', paidAuthor: 'Sigmund Freud', paidPrice: '$12.50',
     freeTitle: 'Beyond Good and Evil (PDF)', freeAuthor: 'Friedrich Nietzsche (1886)',
     paidChapters: [
       {
@@ -585,8 +585,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Classics', rank: '#13', name: 'Classics', badge: '1.8% • 4.1h/wk', swatch: 'linear-gradient(135deg, #78350f, #451a03)',
-    paidTitle: 'Jane Eyre (1847 Collector PDF)', paidAuthor: 'Charlotte Brontë', paidPrice: '$10.99',
-    freeTitle: 'Wuthering Heights (PDF)', freeAuthor: 'Emily Brontë (1847)',
+    paidTitle: 'Jane Eyre', paidAuthor: 'Charlotte Brontë', paidPrice: '$10.99',
+    freeTitle: 'Wuthering Heights', freeAuthor: 'Emily Brontë (1847)',
     paidChapters: [
       {
         title: 'Chapter I · Gateshead Hall',
@@ -606,9 +606,9 @@ const TOP_30_CATEGORIES_CATALOG = [
     ]
   },
   {
-    id: 'Manga', rank: '#14', name: 'Manga', badge: '1.6% • 6.9h/wk', swatch: 'linear-gradient(135deg, #e11d48, #881337)',
-    paidTitle: 'The Book of Five Rings · Gorin No Sho (PDF)', paidAuthor: 'Miyamoto Musashi (1645)', paidPrice: '$9.99',
-    freeTitle: 'Bushido: The Soul of Japan (PDF)', freeAuthor: 'Inazo Nitobe (1900)',
+    id: 'World Literature', rank: '#14', name: 'World Literature', badge: '1.6% • 6.9h/wk', swatch: 'linear-gradient(135deg, #e11d48, #881337)',
+    paidTitle: 'The Book of Five Rings', paidAuthor: 'Miyamoto Musashi (1645)', paidPrice: '$9.99',
+    freeTitle: 'Bushido: The Soul of Japan', freeAuthor: 'Inazo Nitobe (1900)',
     paidChapters: [
       {
         title: 'The Book of Earth · Way of the Sword',
@@ -629,8 +629,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Geopolitics', rank: '#15', name: 'Geopolitics', badge: '1.4% • 4.2h/wk', swatch: 'linear-gradient(135deg, #9a3412, #431407)',
-    paidTitle: 'The Prince (1532 Annotated PDF)', paidAuthor: 'Niccolò Machiavelli', paidPrice: '$10.99',
-    freeTitle: 'The Republic (Jowett Translation PDF)', freeAuthor: 'Plato',
+    paidTitle: 'The Prince', paidAuthor: 'Niccolò Machiavelli', paidPrice: '$10.99',
+    freeTitle: 'The Republic', freeAuthor: 'Plato',
     paidChapters: [
       {
         title: 'Chapter I · How Many Kinds of Principalities There Are',
@@ -651,8 +651,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Young Adult', rank: '#16', name: 'Young Adult', badge: '1.2% • 5.5h/wk', swatch: 'linear-gradient(135deg, #db2777, #831843)',
-    paidTitle: 'Little Women (1868 Complete PDF)', paidAuthor: 'Louisa May Alcott', paidPrice: '$9.99',
-    freeTitle: 'Anne of Green Gables (PDF)', freeAuthor: 'L. M. Montgomery (1908)',
+    paidTitle: 'Little Women', paidAuthor: 'Louisa May Alcott', paidPrice: '$9.99',
+    freeTitle: 'Anne of Green Gables', freeAuthor: 'L. M. Montgomery (1908)',
     paidChapters: [
       {
         title: 'Chapter I · Playing Pilgrims',
@@ -672,8 +672,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Health', rank: '#17', name: 'Health', badge: '1.0% • 3.6h/wk', swatch: 'linear-gradient(135deg, #166534, #052e16)',
-    paidTitle: 'The Science of Being Well (1910 PDF)', paidAuthor: 'Wallace D. Wattles', paidPrice: '$9.99',
-    freeTitle: 'Notes on Nursing & Health (PDF)', freeAuthor: 'Florence Nightingale (1859)',
+    paidTitle: 'The Science of Being Well', paidAuthor: 'Wallace D. Wattles', paidPrice: '$9.99',
+    freeTitle: 'Notes on Nursing & Health', freeAuthor: 'Florence Nightingale (1859)',
     paidChapters: [
       {
         title: 'Chapter I · The Principle of Health',
@@ -693,8 +693,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Career', rank: '#18', name: 'Career', badge: '0.9% • 3.9h/wk', swatch: 'linear-gradient(135deg, #0284c7, #075985)',
-    paidTitle: 'Acres of Diamonds (1890 PDF)', paidAuthor: 'Russell H. Conwell', paidPrice: '$8.99',
-    freeTitle: 'Self-Reliance & Essays (PDF)', freeAuthor: 'Ralph Waldo Emerson (1841)',
+    paidTitle: 'Acres of Diamonds', paidAuthor: 'Russell H. Conwell', paidPrice: '$8.99',
+    freeTitle: 'Self-Reliance & Essays', freeAuthor: 'Ralph Waldo Emerson (1841)',
     paidChapters: [
       {
         title: 'Part I · Opportunity Where You Stand',
@@ -715,8 +715,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Horror', rank: '#19', name: 'Horror', badge: '0.8% • 5.0h/wk', swatch: 'linear-gradient(135deg, #4c0519, #1f2937)',
-    paidTitle: 'Dracula (1897 Unabridged PDF)', paidAuthor: 'Bram Stoker', paidPrice: '$10.99',
-    freeTitle: 'Frankenstein; or, The Modern Prometheus (PDF)', freeAuthor: 'Mary Shelley (1818)',
+    paidTitle: 'Dracula', paidAuthor: 'Bram Stoker', paidPrice: '$10.99',
+    freeTitle: 'Frankenstein; or, The Modern Prometheus', freeAuthor: 'Mary Shelley (1818)',
     paidChapters: [
       {
         title: 'Chapter I · Jonathan Harker’s Journal',
@@ -736,8 +736,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Philosophy', rank: '#20', name: 'Philosophy', badge: '0.7% • 3.8h/wk', swatch: 'linear-gradient(135deg, #78552b, #1a1209)',
-    paidTitle: 'Letters from a Stoic (Epistulae PDF)', paidAuthor: 'Seneca', paidPrice: '$11.50',
-    freeTitle: 'Meditations (George Long Translation PDF)', freeAuthor: 'Marcus Aurelius',
+    paidTitle: 'Letters from a Stoic', paidAuthor: 'Seneca', paidPrice: '$11.50',
+    freeTitle: 'Meditations', freeAuthor: 'Marcus Aurelius',
     paidChapters: [
       {
         title: 'Letter I · On Saving Time',
@@ -760,8 +760,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Regional', rank: '#21', name: 'Regional', badge: '0.7% • 4.6h/wk', swatch: 'linear-gradient(135deg, #b91c1c, #7f1d1d)',
-    paidTitle: 'The Home and the World · Ghare Baire (PDF)', paidAuthor: 'Rabindranath Tagore (1916)', paidPrice: '$10.50',
-    freeTitle: 'The Hungry Stones & Kabuliwala (PDF)', freeAuthor: 'Rabindranath Tagore (1916)',
+    paidTitle: 'The Home and the World', paidAuthor: 'Rabindranath Tagore (1916)', paidPrice: '$10.50',
+    freeTitle: 'The Hungry Stones & Kabuliwala', freeAuthor: 'Rabindranath Tagore (1916)',
     paidChapters: [
       {
         title: 'Chapter I · Bimala’s Story',
@@ -781,8 +781,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Law', rank: '#22', name: 'Law', badge: '0.6% • 4.4h/wk', swatch: 'linear-gradient(135deg, #1e293b, #0f172a)',
-    paidTitle: 'The Common Law (1881 Classic PDF)', paidAuthor: 'Oliver Wendell Holmes Jr.', paidPrice: '$12.99',
-    freeTitle: 'On Liberty (PDF)', freeAuthor: 'John Stuart Mill (1859)',
+    paidTitle: 'The Common Law', paidAuthor: 'Oliver Wendell Holmes Jr.', paidPrice: '$12.99',
+    freeTitle: 'On Liberty', freeAuthor: 'John Stuart Mill (1859)',
     paidChapters: [
       {
         title: 'Lecture I · Early Forms of Liability',
@@ -802,8 +802,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Poetry', rank: '#23', name: 'Poetry', badge: '0.5% • 2.8h/wk', swatch: 'linear-gradient(135deg, #86198f, #4a044e)',
-    paidTitle: 'Leaves of Grass (1855 Original PDF)', paidAuthor: 'Walt Whitman', paidPrice: '$9.50',
-    freeTitle: 'Gitanjali · Song Offerings (1912 Nobel PDF)', freeAuthor: 'Rabindranath Tagore',
+    paidTitle: 'Leaves of Grass', paidAuthor: 'Walt Whitman', paidPrice: '$9.50',
+    freeTitle: 'Gitanjali · Song Offerings', freeAuthor: 'Rabindranath Tagore',
     paidChapters: [
       {
         title: 'Song of Myself',
@@ -823,8 +823,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Design', rank: '#24', name: 'Design', badge: '0.4% • 3.5h/wk', swatch: 'linear-gradient(135deg, #3b3166, #0e0c1a)',
-    paidTitle: 'The Ten Books on Architecture (PDF)', paidAuthor: 'Vitruvius', paidPrice: '$12.00',
-    freeTitle: 'The Seven Lamps of Architecture (PDF)', freeAuthor: 'John Ruskin (1849)',
+    paidTitle: 'The Ten Books on Architecture', paidAuthor: 'Vitruvius', paidPrice: '$12.00',
+    freeTitle: 'The Seven Lamps of Architecture', freeAuthor: 'John Ruskin (1849)',
     paidChapters: [
       {
         title: 'Book I · The Fundamental Principles of Architecture',
@@ -844,8 +844,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Parenting', rank: '#25', name: 'Parenting', badge: '0.3% • 3.2h/wk', swatch: 'linear-gradient(135deg, #0d9488, #134e4a)',
-    paidTitle: 'The Montessori Method (1912 PDF)', paidAuthor: 'Dr. Maria Montessori', paidPrice: '$11.00',
-    freeTitle: 'Emile, or On Education (PDF)', freeAuthor: 'Jean-Jacques Rousseau (1762)',
+    paidTitle: 'The Montessori Method', paidAuthor: 'Dr. Maria Montessori', paidPrice: '$11.00',
+    freeTitle: 'Emile, or On Education', freeAuthor: 'Jean-Jacques Rousseau (1762)',
     paidChapters: [
       {
         title: 'Chapter I · A Critical Consideration of the New Pedagogy',
@@ -865,8 +865,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Science', rank: '#26', name: 'Science', badge: '0.3% • 4.0h/wk', swatch: 'linear-gradient(135deg, #1e40af, #172554)',
-    paidTitle: 'Relativity: The Special and General Theory (PDF)', paidAuthor: 'Albert Einstein (1916)', paidPrice: '$12.99',
-    freeTitle: 'On the Origin of Species (PDF)', freeAuthor: 'Charles Darwin (1859)',
+    paidTitle: 'Relativity: The Special and General Theory', paidAuthor: 'Albert Einstein (1916)', paidPrice: '$12.99',
+    freeTitle: 'On the Origin of Species', freeAuthor: 'Charles Darwin (1859)',
     paidChapters: [
       {
         title: 'Part I · The Special Theory of Relativity',
@@ -886,8 +886,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Travel', rank: '#27', name: 'Travel', badge: '0.2% • 2.9h/wk', swatch: 'linear-gradient(135deg, #ca8a04, #713f12)',
-    paidTitle: 'The Travels of Marco Polo (PDF)', paidAuthor: 'Marco Polo & Rustichello', paidPrice: '$10.99',
-    freeTitle: 'Around the World in Eighty Days (PDF)', freeAuthor: 'Jules Verne (1872)',
+    paidTitle: 'The Travels of Marco Polo', paidAuthor: 'Marco Polo & Rustichello', paidPrice: '$10.99',
+    freeTitle: 'Around the World in Eighty Days', freeAuthor: 'Jules Verne (1872)',
     paidChapters: [
       {
         title: 'Prologue · Emperors and Kings of the East',
@@ -907,8 +907,8 @@ const TOP_30_CATEGORIES_CATALOG = [
   },
   {
     id: 'Children', rank: '#28', name: 'Children', badge: '0.2% • 3.4h/wk', swatch: 'linear-gradient(135deg, #ea580c, #9a3412)',
-    paidTitle: 'The Jungle Book (1894 Complete PDF)', paidAuthor: 'Rudyard Kipling', paidPrice: '$9.50',
-    freeTitle: 'Alice’s Adventures in Wonderland (PDF)', freeAuthor: 'Lewis Carroll (1865)',
+    paidTitle: 'The Jungle Book', paidAuthor: 'Rudyard Kipling', paidPrice: '$9.50',
+    freeTitle: 'Alice’s Adventures in Wonderland', freeAuthor: 'Lewis Carroll (1865)',
     paidChapters: [
       {
         title: 'Chapter I · Mowgli’s Brothers',
@@ -927,9 +927,9 @@ const TOP_30_CATEGORIES_CATALOG = [
     ]
   },
   {
-    id: 'Cinema', rank: '#29', name: 'Cinema', badge: '0.1% • 3.1h/wk', swatch: 'linear-gradient(135deg, #52525b, #18181b)',
-    paidTitle: 'Hamlet & Macbeth · Folio Plays (PDF)', paidAuthor: 'William Shakespeare', paidPrice: '$9.99',
-    freeTitle: 'The Importance of Being Earnest (PDF)', freeAuthor: 'Oscar Wilde (1895)',
+    id: 'Plays & Drama', rank: '#29', name: 'Plays & Drama', badge: '0.1% • 3.1h/wk', swatch: 'linear-gradient(135deg, #52525b, #18181b)',
+    paidTitle: 'Hamlet & Macbeth', paidAuthor: 'William Shakespeare', paidPrice: '$9.99',
+    freeTitle: 'The Importance of Being Earnest', freeAuthor: 'Oscar Wilde (1895)',
     paidChapters: [
       {
         title: 'Act III · Elsinore Castle',
@@ -954,6 +954,7 @@ const TOP_30_CATEGORIES_CATALOG = [
 // Hidden from shelves, search, and direct opening until re-ingested / reviewed.
 // ============================================================================
 const QUARANTINED_BOOK_REASONS = {
+  'book-paid-55':   'duplicate-edition: Superseded by Adam Smith Wealth of Nations (book-paid-9)',
   // 3 Licensing-Risk Books (held for rights review)
   'book-paid-2':   'licensing-review: Think and Grow Rich (1937 copyright status review)',
   'book-paid-7':   'licensing-review: Eloquent JavaScript (CC BY-NC-SA 3.0 commercial tier review)',
@@ -1094,7 +1095,7 @@ function buildCompleteLibraryCatalog() {
   catalog.push({
     id: 'book-focus-architecture',
     title: 'The Attention Advantage: Reclaim Your Focus • Master Your Mind • Build a Better You',
-    author: 'Shivam Thapliyal (Inspired by Dr. Sahar Yousef)',
+    author: 'Shivam Thapliyal',
     format: 'Interactive Master Edition',
     category: 'Psychology',
     rankBadge: '★ PREMIER EDITION',
@@ -1111,7 +1112,7 @@ function buildCompleteLibraryCatalog() {
 
   catalog.push({
     id: 'book-paid-1',
-    title: 'The Art of Public Speaking (Annotated PDF)',
+    title: 'The Art of Public Speaking',
     author: 'Dale Carnegie (1915)',
     format: 'PDF',
     category: 'Career',
@@ -1127,7 +1128,7 @@ function buildCompleteLibraryCatalog() {
 
   catalog.push({
     id: 'book-free-1',
-    title: 'How to Analyze People on Sight (PDF)',
+    title: 'How to Analyze People on Sight',
     author: 'Elsie Lincoln Benedict (1921)',
     format: 'PDF',
     category: 'Psychology',
@@ -1317,9 +1318,12 @@ function normalizeEmail(email) {
   return clean;
 }
 
-function isGmailAddress(email) {
+function isValidEmail(email) {
   const clean = String(email || '').trim().toLowerCase();
-  return /^[a-zA-Z0-9._%+-]+@(gmail|googlemail)\.com$/i.test(clean);
+  return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/i.test(clean);
+}
+function isGmailAddress(email) {
+  return isValidEmail(email);
 }
 
 function sanitizeAccountsDbOnLoad() {
@@ -1764,7 +1768,7 @@ function handleDirectGmailSubmit() {
   }
   const cleanEmail = normalizeEmail(rawEmail);
   if (!isGmailAddress(cleanEmail)) {
-    showAuthFeedback('Access restricted: Only genuine Gmail accounts (@gmail.com) are valid for Liréa.');
+    showAuthFeedback('Please enter a valid email address.');
     input.focus();
     return;
   }
@@ -1794,7 +1798,7 @@ function handleGoogleCredentialResponse(response) {
 
   const userEmail = normalizeEmail(payload.email);
   if (!isGmailAddress(userEmail)) {
-    showAuthFeedback('Access restricted: Only personal Gmail accounts (@gmail.com) are valid for Liréa. Please sign in with an @gmail.com account.');
+    showAuthFeedback('Please sign in with a valid email address.');
     return;
   }
 
@@ -1851,7 +1855,7 @@ async function handleGoogleAccessTokenResponse(tokenResponse) {
 
     const userEmail = normalizeEmail(profile.email);
     if (!isGmailAddress(userEmail)) {
-      showAuthFeedback('Access restricted: Only personal Gmail accounts (@gmail.com) are valid for Liréa. Please sign in with an @gmail.com account.');
+      showAuthFeedback('Please sign in with a valid email address.');
       return;
     }
 
@@ -2061,7 +2065,7 @@ function completeGoogleSignIn(name, email, phone = '', countryCode = '', phoneNu
   const cleanEmail = normalizeEmail(email);
 
   if (!cleanEmail || !isGmailAddress(cleanEmail)) {
-    showAuthFeedback('Only personal Gmail accounts (@gmail.com) are valid for Liréa.');
+    showAuthFeedback('Please enter a valid email address.');
     return false;
   }
 
@@ -2349,7 +2353,7 @@ function createBookCardHTML(book) {
     <article class="book-card ${isImported ? 'is-imported-card' : ''} kindle-book-card" data-book-id="${book.id}">
       <div class="book-cover-art" style="${coverBg}">
         <div class="cover-top-badges">
-          ${isImported ? '<span class="price-badge gpb-uploaded-badge kindle-personal-badge">Uploaded</span>' : `<span class="price-badge ${owned ? 'owned kindle-owned-badge' : (isPaid ? 'paid kindle-edition-badge' : 'free kindle-ku-badge')}">${owned ? 'Owned ✓' : (isPaid ? 'Liréa Edition' : 'Liréa Unlimited')}</span>`}
+          ${isImported ? '<span class="price-badge gpb-uploaded-badge kindle-personal-badge">Uploaded</span>' : `<span class="price-badge ${owned ? 'owned kindle-owned-badge' : (isPaid ? 'paid kindle-edition-badge' : 'free kindle-ku-badge')}">${owned ? 'Owned ✓' : (isPaid ? 'Liréa Edition' : 'Free Sanctuary Reading')}</span>`}
           <span class="format-badge">${escapeHTML(book.format || 'PDF')}</span>
         </div>
         <button type="button" class="gpb-card-overflow-btn" data-action="card-menu" data-book-id="" aria-label="More options for " title="More options">
@@ -2365,11 +2369,10 @@ function createBookCardHTML(book) {
       <div class="book-info">
         <div class="book-meta-row">
           <span class="book-category-tag">${escapeHTML(isImported ? 'Personal Document' : rankPrefix + book.category)}</span>
-          <span class="book-tier-tag ${owned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free')}">${isImported ? 'Personal Doc' : (owned ? 'Owned ✓' : (isPaid ? `Liréa • ${escapeHTML(priceLabel)}` : 'Liréa Unlimited'))}</span>
+          <span class="book-tier-tag ${owned ? 'is-owned' : (isPaid ? 'is-paid' : 'is-free')}">${isImported ? 'Personal Doc' : (owned ? 'Owned ✓' : (isPaid ? `Liréa • ${escapeHTML(priceLabel)}` : 'Free Sanctuary Reading'))}</span>
         </div>
-        <div class="book-card-rating-row kindle-rating-row">
-          <span class="kindle-stars" style="color: #ffa41c; font-size: 0.85rem; letter-spacing: 1px;">★★★★★</span>
-          <span class="kindle-review-count" style="color:#565959; font-size:0.75rem; font-weight:500;">(4,821)</span>
+        <div class="book-card-rating-row lirea-edition-row">
+          <span class="lirea-curated-badge" style="color:#0d9488; font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.04em;">Unabridged Digital Edition</span>
         </div>
         <h3 class="book-title">${escapeHTML(book.title)}</h3>
         <p class="book-author">${escapeHTML(book.author)}</p>
@@ -2405,7 +2408,7 @@ const CATEGORY_SUBHEADING_MAP = {
   'Sci-Fi': 'Futuristic Worlds, Time Travel & Speculative Visions',
   'Psychology': 'Human Behavior, Deep Mind & Cognitive Insight',
   'Classics': 'Enduring Literary Masterpieces of World Literature',
-  'Manga': 'Samurai Strategy, Eastern Martial Arts & Graphic Lore',
+  'World Literature': 'Eastern Philosophy, Martial Strategy & Timeless Classics',
   'Geopolitics': 'Statecraft, Diplomacy & Global Power Dynamics',
   'Young Adult': 'Coming-of-Age Journeys, Courage & Imagination',
   'Health': 'Holistic Vitality, Longevity & Restorative Living',
@@ -2911,31 +2914,28 @@ function renderPersonalVaultHomeSection(container, vaultStats, q = '') {
             <div class="lirea-vault-badges-line">
               <span class="lirea-vault-pill-gold">OFFICIAL LIRÉA DIGITAL SANCTUARY</span>
             </div>
-            <h2 class="lirea-vault-heading">310 Unabridged Collector Editions</h2>
+            <h2 class="lirea-vault-heading">311 Unabridged Digital Editions</h2>
             <p class="lirea-vault-sub">
-              Explore 260 Free Editions and 50 Full-Length Paid Collector Editions (200+ pages each) with real-time 2-page curl physics, 33 paper themes, and personal study highlights.
+              Explore 311 Master Editions across 30 literary categories with authentic 2-page curl physics, curated reader themes, and personal study annotations — 100% Free Sanctuary Access.
             </p>
             <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:16px;">
-              <button type="button" id="home-goto-paid-btn" class="lirea-primary-btn lirea-vault-upload-btn">
-                Browse 50 Paid Books (200+ Pages)
-              </button>
-              <button type="button" id="home-goto-free-btn" class="lirea-primary-btn lirea-vault-upload-btn" style="background:rgba(255,255,255,0.12); color:inherit; border:1px solid rgba(120,140,125,0.35);">
-                Explore 260 Free Books
+              <button type="button" id="home-goto-free-btn" class="lirea-primary-btn lirea-vault-upload-btn">
+                Explore All 311 Books
               </button>
             </div>
           </div>
 
           <div class="lirea-vault-quota-box">
             <div class="lirea-vault-quota-header">
-              <span>Liréa Official Catalog</span>
-              <strong>310 Books</strong>
+              <span>Liréa Master Catalog</span>
+              <strong>311 Editions</strong>
             </div>
             <div class="lirea-vault-quota-track">
               <div class="lirea-vault-quota-fill" style="width: 100%;"></div>
             </div>
             <div class="lirea-vault-quota-foot">
-              <span>50 Paid (200+ Pages)</span>
-              <span>260 Free Editions</span>
+              <span>311 Digital Editions</span>
+              <span>Free Sanctuary Mode</span>
             </div>
           </div>
         </div>
@@ -12227,7 +12227,7 @@ function renderKindleRecommendations() {
     const priceText = book.isImported ? 'UPLOADED' : (book.isOwned ? 'OWNED ✓' : (book.price || (book.isPaid ? '$12.99' : 'FREE')));
     const coverUrl = book.coverImage || book.customCoverUrl;
     const coverImgSrc = coverUrl || 'covers/cover-fallback.svg';
-    const badgeText = book.isOwned ? 'Owned ✓' : (book.isPaid ? 'Liréa Edition' : 'Liréa Unlimited');
+    const badgeText = book.isOwned ? 'Owned ✓' : (book.isPaid ? 'Liréa Edition' : 'Free Sanctuary Reading');
     const badgeClass = book.isPaid ? '' : 'ku';
 
     return `
@@ -13085,3 +13085,70 @@ if (window.__pendingFinishIntro) {
 }
 
 
+
+
+function openGpbBookDetails(book) {
+  if (!book) return;
+  const modal = document.getElementById('gpb-book-details-modal');
+  if (!modal) return;
+
+  const titleEl = document.getElementById('gpb-details-title');
+  const authorEl = document.getElementById('gpb-details-author');
+  const catEl = document.getElementById('gpb-details-cat');
+  const pagesEl = document.getElementById('gpb-details-pages');
+  const priceEl = document.getElementById('gpb-details-price');
+  const descEl = document.getElementById('gpb-details-desc');
+  const coverBox = document.getElementById('gpb-details-cover-box');
+  const buyBtn = document.getElementById('gpb-details-buy-btn');
+
+  if (titleEl) titleEl.textContent = book.title || 'Digital Edition';
+  if (authorEl) authorEl.textContent = book.author || 'Author';
+  if (catEl) catEl.textContent = book.category || 'Classics';
+  
+  // Calculate exact page count
+  let exactPages = 240;
+  if (Array.isArray(book.pages) && book.pages.length > 0) {
+    exactPages = book.pages.length;
+  } else if (Array.isArray(book.chapters) && book.chapters.length > 0) {
+    let wordCount = 0;
+    book.chapters.forEach(c => {
+      (c.paragraphs || []).forEach(p => { wordCount += String(p).split(/\s+/).length; });
+    });
+    exactPages = Math.max(12, Math.round(wordCount / 220));
+  }
+  if (pagesEl) pagesEl.textContent = `${exactPages} Pages`;
+
+  if (priceEl) priceEl.textContent = 'Free Reading Sanctuary';
+  if (descEl) {
+    descEl.textContent = book.excerpt || `Experience ${book.title} by ${book.author} — complete unabridged edition with authentic 2-page curl physics, curated typography, and Liréa Cloud Sync.`;
+  }
+
+  if (coverBox) {
+    const coverUrl = book.customCoverUrl || book.coverUrl || `covers/${book.id}.jpg?v=prev1`;
+    coverBox.innerHTML = `<img src="${escapeHTML(coverUrl)}" alt="${escapeHTML(book.title)}" style="width:100%; height:100%; object-fit:cover; border-radius:6px;" onerror="this.src='logo-seal.png?v=3'">`;
+  }
+
+  if (buyBtn) {
+    buyBtn.textContent = 'Read Book (Free)';
+    buyBtn.onclick = () => {
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+      openBookInReader(book.id);
+    };
+  }
+
+  modal.style.display = 'flex';
+  modal.removeAttribute('aria-hidden');
+}
+window.openGpbBookDetails = openGpbBookDetails;
+
+const closeDetailsBtn = document.getElementById('close-gpb-details-btn');
+if (closeDetailsBtn) {
+  closeDetailsBtn.addEventListener('click', () => {
+    const modal = document.getElementById('gpb-book-details-modal');
+    if (modal) {
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  });
+}
