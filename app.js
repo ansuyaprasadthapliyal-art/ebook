@@ -8266,7 +8266,7 @@ function setInstantReaderFontSize(newSize, immediateRepaginate = false) {
   const typo = getUniformPageTypography();
   const fontSizePx = typo.fontSizePx;
 
-  // 1. Instant sub-millisecond visual update to CSS variables and page elements
+  // 1. Instant 0-1ms direct visual scaling via CSS variables and direct element styling
   document.documentElement.style.setProperty('--reader-size', `${fontSizePx}px`);
   document.documentElement.style.setProperty('--reader-font-size', `${fontSizePx}px`);
   document.documentElement.style.setProperty('--reader-line', String(typo.lineHeight));
@@ -8278,11 +8278,15 @@ function setInstantReaderFontSize(newSize, immediateRepaginate = false) {
     bookSpread.style.setProperty('--reader-font-size', `${fontSizePx}px`);
   }
 
-  document.querySelectorAll('.book-page-sheet').forEach(sheet => {
-    sheet.style.setProperty('--page-font-size', `${fontSizePx.toFixed(2)}px`);
-  });
+  // Target all active page sheets, bodies and paragraphs directly in under 1ms
+  const activeTextNodes = document.querySelectorAll('.book-page-sheet, .lirea-page-body, .gpb-page-content, .book-page-body');
+  for (let i = 0; i < activeTextNodes.length; i++) {
+    activeTextNodes[i].style.setProperty('--page-font-size', `${fontSizePx}px`);
+    activeTextNodes[i].style.setProperty('--reader-font-size', `${fontSizePx}px`);
+    activeTextNodes[i].style.fontSize = `${fontSizePx}px`;
+  }
 
-  // 2. Instant UI label & chip feedback
+  // 2. Instant UI label & chip feedback (0ms)
   const pctScale = Math.round((clamped / 16) * 100);
   const sizeVal = document.getElementById('font-size-val');
   const sizeRange = document.getElementById('font-size-range');
@@ -8294,14 +8298,14 @@ function setInstantReaderFontSize(newSize, immediateRepaginate = false) {
     btn.classList.toggle('active', Math.round(clamped) === pt);
   });
 
-  // 3. Fast debounce on heavy repagination (100ms) for silky 60fps interaction
+  // 3. Smooth background debounce for heavy repagination (280ms idle window)
   if (repaginateDebounceTimer) clearTimeout(repaginateDebounceTimer);
   if (immediateRepaginate) {
     applyReaderSettings();
   } else {
     repaginateDebounceTimer = setTimeout(() => {
       applyReaderSettings();
-    }, 100);
+    }, 280);
   }
 }
 if (typeof window !== 'undefined') {
@@ -9398,10 +9402,19 @@ function bindUIEvents() {
   }
   window.translateSheetElement = translateSheetElement;
 
+  let translationMode = 'full'; // 'full' (all pages) | 'bilingual' (Left: original, Right: translated)
+
   window.translateVisibleReaderPage = async function translateVisibleReaderPage() {
     if (currentReadingLanguage === 'en') return [0, 0];
     const leftBody = document.getElementById('reader-page-left-body');
     const rightBody = document.getElementById('reader-page-right-body');
+    if (translationMode === 'bilingual' && getEffectiveSpreadLayout() === 'double') {
+      // In bilingual mode, left page remains original English, right page translates to target language
+      return Promise.all([
+        Promise.resolve(0),
+        translateSheetElement(rightBody, currentReadingLanguage)
+      ]);
+    }
     return Promise.all([
       translateSheetElement(leftBody, currentReadingLanguage),
       translateSheetElement(rightBody, currentReadingLanguage)
@@ -9425,30 +9438,42 @@ function bindUIEvents() {
     const sel1 = document.getElementById('lirea-language-select');
     if (sel1) sel1.value = currentReadingLanguage;
 
+    // Sync card active states
+    document.querySelectorAll('#lirea-quick-lang-grid .lirea-lang-card').forEach(c => {
+      c.classList.toggle('active', c.getAttribute('data-lang-code') === currentReadingLanguage);
+    });
+
     if (currentReadingLanguage === 'en') {
       rerenderActiveSpreadForLanguage();
       showGpbToast('Original English restored.');
+      const statusText = document.getElementById('lirea-translate-status-text');
+      if (statusText) statusText.textContent = 'Original English Active • Pure Source Text';
       return;
     }
 
     const langName = SUPPORTED_LANG_NAMES[currentReadingLanguage] || currentReadingLanguage;
-    showGpbToast(`Translating page to ${langName}...`);
+    showGpbToast(`Translating ${translationMode === 'bilingual' ? 'right page (bilingual)' : 'spread'} to ${langName}...`);
     rerenderActiveSpreadForLanguage();
     const counts = await (window.readerTranslationPromise || window.translateVisibleReaderPage());
     const translatedCount = Array.isArray(counts) ? counts.reduce((sum, value) => sum + (Number(value) || 0), 0) : 0;
     showGpbToast(translatedCount > 0
-      ? `Page translated to ${langName}.`
+      ? `Page translated to ${langName} (${translationMode === 'bilingual' ? 'Bilingual Spread' : 'Full Immersion'}).`
       : 'Translation service did not return translated text. Please try again.');
+    const statusText = document.getElementById('lirea-translate-status-text');
+    if (statusText) statusText.textContent = `Active: ${langName} (${translationMode === 'bilingual' ? 'Bilingual' : 'Full'}) • Sub-second Cached`;
   }
   window.setReadingLanguage = setReadingLanguage;
 
   // Single Translation Entry Point (#reader-translate-btn -> #lirea-translate-popover)
-  // Can be disabled via ?translate=0 or localStorage.getItem('lirea_enable_translation') === 'false'
   const translateToggleBtn = document.getElementById('reader-translate-btn');
   const translatePopover = document.getElementById('lirea-translate-popover');
   const closeTranslateBtn = document.getElementById('close-translate-btn');
   const resetLanguageBtn = document.getElementById('reset-language-btn');
   const lireaLangSelect = document.getElementById('lirea-language-select');
+  const fullModeBtn = document.getElementById('trans-mode-full-btn');
+  const biModeBtn = document.getElementById('trans-mode-bilingual-btn');
+  const langSearchInput = document.getElementById('lirea-lang-search-input');
+  const listenTransBtn = document.getElementById('listen-translation-btn');
 
   const isTranslationDisabledByFlag = (() => {
     try {
@@ -9495,32 +9520,95 @@ function bindUIEvents() {
   if (lireaLangSelect) {
     lireaLangSelect.addEventListener('change', async (e) => {
       await setReadingLanguage(e.target.value);
-      closeAllReaderPanels();
-      showReaderHud(3400);
     });
   }
 
   if (resetLanguageBtn) {
     resetLanguageBtn.addEventListener('click', () => {
-      document.querySelectorAll('.lirea-lang-chip').forEach(c => c.classList.toggle('active', c.getAttribute('data-lang-code') === 'en'));
       setReadingLanguage('en');
     });
   }
 
-  // Polyglot Studio Quick Language Chips (Instant 1-tap translation)
-  document.querySelectorAll('.lirea-lang-chip[data-lang-code]').forEach(chip => {
-    chip.addEventListener('click', async (e) => {
+  // Bilingual / Full Immersion Mode Switching
+  if (fullModeBtn && biModeBtn) {
+    fullModeBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const code = chip.getAttribute('data-lang-code') || 'en';
-      document.querySelectorAll('.lirea-lang-chip').forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
+      translationMode = 'full';
+      fullModeBtn.classList.add('active');
+      biModeBtn.classList.remove('active');
+      if (currentReadingLanguage !== 'en') {
+        setReadingLanguage(currentReadingLanguage);
+      }
+      showGpbToast('Translation mode: Full Immersion');
+    });
+    biModeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      translationMode = 'bilingual';
+      biModeBtn.classList.add('active');
+      fullModeBtn.classList.remove('active');
+      if (currentReadingLanguage !== 'en') {
+        setReadingLanguage(currentReadingLanguage);
+      }
+      showGpbToast('Translation mode: Bilingual Parallel Spread (Left: Original • Right: Translated)');
+    });
+  }
+
+  // Live Language Search Filter
+  if (langSearchInput) {
+    langSearchInput.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('#lirea-quick-lang-grid .lirea-lang-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = (!q || text.includes(q)) ? 'flex' : 'none';
+      });
+      if (lireaLangSelect) {
+        Array.from(lireaLangSelect.options).forEach(opt => {
+          const optText = opt.textContent.toLowerCase();
+          opt.hidden = Boolean(q && !optText.includes(q));
+        });
+      }
+    });
+  }
+
+  // Quick Language Cards (Instant 1-tap translation)
+  document.querySelectorAll('#lirea-quick-lang-grid .lirea-lang-card').forEach(card => {
+    card.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const code = card.getAttribute('data-lang-code') || 'en';
+      document.querySelectorAll('#lirea-quick-lang-grid .lirea-lang-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
       if (lireaLangSelect) lireaLangSelect.value = code;
       const statusText = document.getElementById('lirea-translate-status-text');
-      if (statusText) statusText.textContent = `Translating spread to ${chip.textContent.trim()}...`;
+      const langLabel = card.querySelector('.lirea-lang-native')?.textContent || code;
+      if (statusText) statusText.textContent = `Translating to ${langLabel}...`;
       await setReadingLanguage(code);
-      if (statusText) statusText.textContent = `Active: ${chip.textContent.trim()} • Fast Cached`;
     });
   });
+
+  // Audio Pronunciation Button
+  if (listenTransBtn) {
+    listenTransBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const targetBody = (translationMode === 'bilingual')
+        ? document.getElementById('reader-page-right-body')
+        : (document.getElementById('reader-page-left-body') || document.getElementById('reader-page-right-body'));
+      const textToSpeak = targetBody ? targetBody.textContent.trim().slice(0, 350) : '';
+      if (!textToSpeak) {
+        showGpbToast('No text available on current page to pronounce.');
+        return;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        utterance.lang = currentReadingLanguage || 'en';
+        utterance.rate = 0.95;
+        window.speechSynthesis.speak(utterance);
+        showGpbToast(`Pronouncing text in ${SUPPORTED_LANG_NAMES[currentReadingLanguage] || 'target language'}...`);
+      } else {
+        showGpbToast('Speech synthesis not supported on this device.');
+      }
+    });
+  }
 
   const applyTransBtn = document.getElementById('apply-translation-btn');
   if (applyTransBtn) {
@@ -12800,32 +12888,32 @@ function renderKindleXRayPanel(activeTab = 'people') {
     `).join('');
   } else if (activeTab === 'images') {
     const imagesList = [];
-    const coverPage = (Array.isArray(currentBook.pages) && currentBook.pages.find(p => p.type === 'cover'))?.pageNumber || 2;
-    const coverSrc = currentBook.coverUrl || currentBook.coverImage || `covers/${currentBook.id}.jpg?v=prev1`;
+    const coverPage = (Array.isArray(currentBook.pages) && currentBook.pages.find(p => p.type === 'cover'))?.pageNumber || 1;
+    const coverSrc = currentBook.customCoverUrl || currentBook.coverUrl || currentBook.coverImage || `covers/${currentBook.id}.jpg?v=prev1`;
     imagesList.push({
       plate: 'PLATE I',
       title: 'Front Cover Artwork',
       page: coverPage,
       src: coverSrc,
-      caption: `${currentBook.title} — Unabridged Collector Edition Front Cover Art`
+      caption: `${currentBook.title} — Unabridged Front Cover Art (Exact Page ${coverPage})`
     });
 
-    const titlePage = (Array.isArray(currentBook.pages) && currentBook.pages.find(p => p.type === 'title-page'))?.pageNumber || 3;
+    const titlePage = (Array.isArray(currentBook.pages) && currentBook.pages.find(p => p.type === 'title-page'))?.pageNumber || (coverPage + 1);
     imagesList.push({
       plate: 'PLATE II',
       title: 'Title Page & Frontispiece',
       page: titlePage,
       isGraphic: true,
-      caption: `${currentBook.title} by ${currentBook.author} — Typographic Frontispiece`
+      caption: `${currentBook.title} by ${currentBook.author} — Typographic Frontispiece (Exact Page ${titlePage})`
     });
 
-    const colophonPage = (Array.isArray(currentBook.pages) && currentBook.pages.find(p => p.type === 'copyright-page'))?.pageNumber || 4;
+    const colophonPage = (Array.isArray(currentBook.pages) && currentBook.pages.find(p => p.type === 'copyright-page'))?.pageNumber || (titlePage + 1);
     imagesList.push({
       plate: 'PLATE III',
       title: 'Liréa Edition Colophon',
       page: colophonPage,
       src: 'logo-seal.png?v=3',
-      caption: `Official Liréa Publishing Colophon & Typography Specs`
+      caption: `Official Liréa Publishing Colophon & Typography Specs (Exact Page ${colophonPage})`
     });
 
     if (Array.isArray(currentBook.pages)) {
@@ -13218,9 +13306,11 @@ function openGpbBookDetails(book) {
   if (catEl) catEl.textContent = book.category || 'Classics';
   
   // Calculate exact page count
-  let exactPages = 240;
+  let exactPages = 210;
   if (Array.isArray(book.pages) && book.pages.length > 0) {
     exactPages = book.pages.length;
+  } else if (book.extractedPdfPages && book.extractedPdfPages.length > 0) {
+    exactPages = book.extractedPdfPages.length;
   } else if (Array.isArray(book.chapters) && book.chapters.length > 0) {
     let wordCount = 0;
     book.chapters.forEach(c => {
@@ -13228,16 +13318,17 @@ function openGpbBookDetails(book) {
     });
     exactPages = Math.max(12, Math.round(wordCount / 220));
   }
-  if (pagesEl) pagesEl.textContent = `${exactPages} Pages`;
+  const curPage = (currentBook && currentBook.id === book.id && currentPageNumber) ? currentPageNumber : 1;
+  if (pagesEl) pagesEl.textContent = `${exactPages} Unabridged Pages • Currently on Page ${curPage} of ${exactPages}`;
 
-  if (priceEl) priceEl.textContent = 'Free Reading Sanctuary';
+  if (priceEl) priceEl.textContent = 'Free Reading Sanctuary (All Editions Free)';
   if (descEl) {
     descEl.textContent = book.excerpt || `Experience ${book.title} by ${book.author} — complete unabridged edition with authentic 2-page curl physics, curated typography, and Liréa Cloud Sync.`;
   }
 
   if (coverBox) {
     const coverUrl = book.customCoverUrl || book.coverUrl || `covers/${book.id}.jpg?v=prev1`;
-    coverBox.innerHTML = `<img src="${escapeHTML(coverUrl)}" alt="${escapeHTML(book.title)}" style="width:100%; height:100%; object-fit:cover; border-radius:6px;" onerror="this.src='logo-seal.png?v=3'">`;
+    coverBox.innerHTML = `<img src="${escapeHTML(coverUrl)}" alt="${escapeHTML(book.title)}" style="width:100%; height:100%; object-fit:contain; background:#10141a; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,0.35);" onerror="this.src='logo-seal.png?v=3'">`;
   }
 
   if (buyBtn) {

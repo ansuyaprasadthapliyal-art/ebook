@@ -5777,7 +5777,7 @@ body.reader-active::-webkit-scrollbar,
 .lirea-real-cover-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill !important;
   display: block;
 }
 
@@ -6464,7 +6464,7 @@ body.reader-active::-webkit-scrollbar,
 }
 
 .reader-modal[data-view-mode="original"] .lirea-reader-canonical-cover .lirea-real-cover-img {
-  object-fit: cover !important;
+  object-fit: contain !important;
 }
 
 /* Running Headers & Bottom Corner Labels ("4 pages left in chapter" & "5%") */
@@ -10798,45 +10798,160 @@ body.nav-drawer-open .nav-drawer-backdrop {
 /* ========================================================
    LIRÉA POLYGLOT TRANSLATION STUDIO & QUICK LANGUAGE CHIPS
    ======================================================== */
-.lirea-polyglot-studio {
-  width: 360px !important;
-  background: rgba(11, 26, 25, 0.96) !important;
-  backdrop-filter: blur(24px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
-  border: 1px solid rgba(20, 184, 166, 0.3) !important;
-  border-radius: 14px !important;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(13, 148, 136, 0.22) !important;
-  padding: 18px 20px !important;
+.lirea-polyglot-studio,
+.lirea-polyglot-sanctum {
+  width: 380px !important;
+  max-width: calc(100vw - 20px) !important;
+  background: rgba(9, 24, 27, 0.94) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  border: 1px solid rgba(20, 184, 166, 0.35) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88), 0 0 36px rgba(13, 148, 136, 0.28) !important;
+  padding: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
   gap: 12px !important;
-  z-index: 290 !important;
+  z-index: 310 !important;
+}
+
+.lirea-polyglot-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.lirea-polyglot-brand-tag {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.lirea-polyglot-seal {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+}
+
+.lirea-polyglot-close {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #cbd5e1 !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  font-size: 14px !important;
+  transition: all 0.16s ease !important;
+}
+
+.lirea-polyglot-close:hover {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #ef4444 !important;
 }
 
 .lirea-polyglot-pill {
   display: inline-block;
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
   color: #14b8a6;
-  background: rgba(20, 184, 166, 0.14);
-  border: 1px solid rgba(20, 184, 166, 0.28);
+  background: rgba(20, 184, 166, 0.15);
+  border: 1px solid rgba(20, 184, 166, 0.3);
   border-radius: 20px;
   padding: 2px 8px;
   margin-bottom: 2px;
 }
 
-.lirea-polyglot-heading {
+.lirea-polyglot-title {
   font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 700;
   color: #f8fafc;
   margin: 0;
+}
+
+/* Bilingual Mode Selector Tabs */
+.lirea-translate-mode-selector {
+  display: flex !important;
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 10px !important;
+  padding: 3px !important;
+  gap: 4px !important;
+}
+
+.lirea-mode-tab {
+  flex: 1 !important;
+  background: transparent !important;
+  border: none !important;
+  color: #94a3b8 !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  transition: all 0.18s ease !important;
+  text-align: center !important;
+}
+
+.lirea-mode-tab.active {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.7), rgba(20, 184, 166, 0.8)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.4) !important;
+}
+
+/* Language Search Wrap */
+.lirea-lang-search-wrap {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.lirea-lang-search-wrap .lirea-search-icon {
+  position: absolute !important;
+  left: 10px !important;
+  color: #14b8a6 !important;
+  pointer-events: none !important;
+}
+
+.lirea-lang-search-input {
+  width: 100% !important;
+  background: rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid rgba(20, 184, 166, 0.25) !important;
+  border-radius: 8px !important;
+  padding: 7px 10px 7px 32px !important;
+  font-size: 0.82rem !important;
+  color: #f1f5f9 !important;
+  outline: none !important;
+  transition: border-color 0.18s ease !important;
+}
+
+.lirea-lang-search-input:focus {
+  border-color: #14b8a6 !important;
+  box-shadow: 0 0 10px rgba(20, 184, 166, 0.25) !important;
 }
 
 .lirea-quick-lang-section {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.lirea-quick-lang-section::-webkit-scrollbar {
+  width: 4px;
+}
+.lirea-quick-lang-section::-webkit-scrollbar-thumb {
+  background: rgba(20, 184, 166, 0.3);
+  border-radius: 4px;
 }
 
 .lirea-quick-lang-grid {
@@ -10845,46 +10960,92 @@ body.nav-drawer-open .nav-drawer-backdrop {
   gap: 6px;
 }
 
-.lirea-lang-chip {
+.lirea-lang-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  padding: 6px 9px !important;
+  cursor: pointer !important;
+  transition: all 0.16s ease !important;
+  text-align: left !important;
+}
+
+.lirea-lang-card:hover {
+  background: rgba(20, 184, 166, 0.14) !important;
+  border-color: rgba(20, 184, 166, 0.4) !important;
+  transform: translateY(-1px) !important;
+}
+
+.lirea-lang-card.active {
+  background: rgba(20, 184, 166, 0.22) !important;
+  border-color: #14b8a6 !important;
+  box-shadow: 0 0 12px rgba(20, 184, 166, 0.3) !important;
+}
+
+.lirea-lang-flag {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.lirea-lang-meta {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #e2e8f0;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.lirea-lang-native {
   font-size: 0.82rem;
-  font-weight: 500;
-  padding: 7px 10px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.16s ease;
-  user-select: none;
+  font-weight: 700;
+  color: #f1f5f9;
 }
 
-.lirea-lang-chip:hover {
-  background: rgba(20, 184, 166, 0.12);
-  border-color: rgba(20, 184, 166, 0.35);
-  color: #ffffff;
-  transform: translateY(-1px);
+.lirea-lang-en {
+  font-size: 0.68rem;
+  color: #94a3b8;
 }
 
-.lirea-lang-chip.active {
-  background: rgba(20, 184, 166, 0.22);
-  border-color: #14b8a6;
-  color: #2dd4bf;
-  box-shadow: 0 0 12px rgba(20, 184, 166, 0.3);
+.lirea-translate-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lirea-dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lirea-translate-label {
+  font-size: 0.76rem;
   font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.lirea-language-dropdown {
+  background: rgba(0, 0, 0, 0.45) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 8px !important;
+  padding: 8px 10px !important;
+  font-size: 0.82rem !important;
+  outline: none !important;
 }
 
 .lirea-translate-status-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
-  background: rgba(0, 0, 0, 0.3);
+  padding: 7px 10px;
+  background: rgba(0, 0, 0, 0.35);
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.06);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: #94a3b8;
 }
 
@@ -10898,37 +11059,73 @@ body.nav-drawer-open .nav-drawer-backdrop {
   animation: lireaPulseDot 2s infinite ease-in-out;
 }
 
-@keyframes lireaPulseDot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.85); }
-}
-
 .lirea-translate-actions-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 4px;
+  gap: 8px;
+  margin-top: 2px;
 }
 
 .lirea-polyglot-primary-btn {
-  flex: 1;
-  background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 0.86rem;
-  font-weight: 600;
-  padding: 9px 14px;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.18s ease;
-  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35);
+  flex: 1.5 !important;
+  background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%) !important;
+  color: #ffffff !important;
+  font-family: inherit !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  padding: 9px 12px !important;
+  border-radius: 8px !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: all 0.18s ease !important;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
 }
 
 .lirea-polyglot-primary-btn:hover {
-  filter: brightness(1.1);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.5);
+  filter: brightness(1.1) !important;
+  transform: translateY(-1px) !important;
+}
+
+.lirea-polyglot-audio-btn {
+  flex: 1 !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #e2e8f0 !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  padding: 9px 8px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  transition: all 0.16s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.lirea-polyglot-audio-btn:hover {
+  background: rgba(20, 184, 166, 0.15) !important;
+  color: #14b8a6 !important;
+  border-color: rgba(20, 184, 166, 0.3) !important;
+}
+
+.lirea-reset-lang-btn {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #cbd5e1 !important;
+  font-size: 0.78rem !important;
+  padding: 9px 10px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  transition: all 0.16s ease !important;
+}
+
+.lirea-reset-lang-btn:hover {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: #ef4444 !important;
 }
 
 /* ========================================================
@@ -12409,7 +12606,7 @@ body {
 .lirea-real-cover-img {
   width: 100% !important;
   height: 100% !important;
-  object-fit: cover !important;
+  object-fit: fill !important;
   display: block !important;
 }
 

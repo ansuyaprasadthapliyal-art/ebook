@@ -1233,40 +1233,124 @@
     </div>
 
     <!-- ========================================================
-         GOOGLE TRANSLATE READER POPOVER (Single Entry Point)
-         Translates visible reader pages into the selected language
+         LIRÉA NEURAL POLYGLOT SANCTUM (Creative Rebuild)
+         Translates visible reader pages into 35+ global literary languages
+         Supports Full Immersion & Bilingual Parallel Spread
          ======================================================== -->
-    <div id="lirea-translate-popover" class="lirea-translate-popover lirea-polyglot-studio" hidden>
-      <div class="lirea-translate-header">
-        <div class="lirea-translate-title-row">
-          <span class="lirea-polyglot-pill">POLYGLOT STUDIO</span>
-          <h3 class="lirea-polyglot-heading">Translate Reading Text</h3>
+    <div id="lirea-translate-popover" class="lirea-translate-popover lirea-polyglot-sanctum" hidden>
+      <div class="lirea-polyglot-head">
+        <div class="lirea-polyglot-brand-tag">
+          <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="lirea-polyglot-seal">
+          <div>
+            <div class="lirea-polyglot-pill">POLYGLOT SANCTUM</div>
+            <h3 class="lirea-polyglot-title">Neural Literature Translation</h3>
+          </div>
         </div>
-        <button id="close-translate-btn" class="lirea-panel-close gpb-close-btn" type="button" aria-label="Close Translate">✕</button>
+        <button id="close-translate-btn" class="lirea-polyglot-close" type="button" aria-label="Close Translate">✕</button>
       </div>
-      <p class="lirea-translate-desc">Read unabridged editions in your preferred language with instant neural translation.</p>
 
-      <!-- Quick Language Chips Grid (Top Global Literary Languages) -->
+      <!-- Mode Selector: Full Immersion vs Bilingual Parallel -->
+      <div class="lirea-translate-mode-selector">
+        <button type="button" class="lirea-mode-tab active" data-trans-mode="full" id="trans-mode-full-btn">
+          <span>⚡ Full Immersion</span>
+        </button>
+        <button type="button" class="lirea-mode-tab" data-trans-mode="bilingual" id="trans-mode-bilingual-btn" title="Left page Original • Right page Translated">
+          <span>📖 Bilingual Spread</span>
+        </button>
+      </div>
+
+      <!-- Real-Time Language Filter / Search -->
+      <div class="lirea-lang-search-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="lirea-search-icon">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="lirea-lang-search-input" class="lirea-lang-search-input" placeholder="Search language (e.g. Hindi, French, Japanese)..." autocomplete="off">
+      </div>
+
+      <!-- Curated Premier Global Literary Languages Grid -->
       <div class="lirea-quick-lang-section">
-        <span class="lirea-translate-label">Quick Select:</span>
         <div class="lirea-quick-lang-grid" id="lirea-quick-lang-grid">
-          <button type="button" class="lirea-lang-chip active" data-lang-code="en"><span>🇬🇧</span> English</button>
-          <button type="button" class="lirea-lang-chip" data-lang-code="hi"><span>🇮🇳</span> हिन्दी</button>
-          <button type="button" class="lirea-lang-chip" data-lang-code="es"><span>🇪🇸</span> Español</button>
-          <button type="button" class="lirea-lang-chip" data-lang-code="fr"><span>🇫🇷</span> Français</button>
-          <button type="button" class="lirea-lang-chip" data-lang-code="de"><span>🇩🇪</span> Deutsch</button>
-          <button type="button" class="lirea-lang-chip" data-lang-code="ja"><span>🇯🇵</span> 日本語</button>
-          <button type="button" class="lirea-lang-chip" data-lang-code="sa"><span>🕉️</span> संस्कृतम्</button>
-          <button type="button" class="lirea-lang-chip" data-lang-code="ar"><span>🇸🇦</span> العربية</button>
-          <button type="button" class="lirea-lang-chip" data-lang-code="zh-CN"><span>🇨🇳</span> 中文</button>
-          <button type="button" class="lirea-lang-chip" data-lang-code="ru"><span>🇷🇺</span> Русский</button>
+          <button type="button" class="lirea-lang-card active" data-lang-code="en">
+            <span class="lirea-lang-flag">🇬🇧</span>
+            <div class="lirea-lang-meta">
+              <span class="lirea-lang-native">English</span>
+              <span class="lirea-lang-en">Original Text</span>
+            </div>
+          </button>
+          <button type="button" class="lirea-lang-card" data-lang-code="hi">
+            <span class="lirea-lang-flag">🇮🇳</span>
+            <div class="lirea-lang-meta">
+              <span class="lirea-lang-native">हिन्दी</span>
+              <span class="lirea-lang-en">Hindi</span>
+            </div>
+          </button>
+          <button type="button" class="lirea-lang-card" data-lang-code="es">
+            <span class="lirea-lang-flag">🇪🇸</span>
+            <div class="lirea-lang-meta">
+              <span class="lirea-lang-native">Español</span>
+              <span class="lirea-lang-en">Spanish</span>
+            </div>
+          </button>
+          <button type="button" class="lirea-lang-card" data-lang-code="fr">
+            <span class="lirea-lang-flag">🇫🇷</span>
+            <div class="lirea-lang-meta">
+              <span class="lirea-lang-native">Français</span>
+              <span class="lirea-lang-en">French</span>
+            </div>
+          </button>
+          <button type="button" class="lirea-lang-card" data-lang-code="de">
+            <span class="lirea-lang-flag">🇩🇪</span>
+            <div class="lirea-lang-meta">
+              <span class="lirea-lang-native">Deutsch</span>
+              <span class="lirea-lang-en">German</span>
+            </div>
+          </button>
+          <button type="button" class="lirea-lang-card" data-lang-code="ja">
+            <span class="lirea-lang-flag">🇯🇵</span>
+            <div class="lirea-lang-meta">
+              <span class="lirea-lang-native">日本語</span>
+              <span class="lirea-lang-en">Japanese</span>
+            </div>
+          </button>
+          <button type="button" class="lirea-lang-card" data-lang-code="sa">
+            <span class="lirea-lang-flag">🕉️</span>
+            <div class="lirea-lang-meta">
+              <span class="lirea-lang-native">संस्कृतम्</span>
+              <span class="lirea-lang-en">Sanskrit</span>
+            </div>
+          </button>
+          <button type="button" class="lirea-lang-card" data-lang-code="ar">
+            <span class="lirea-lang-flag">🇸🇦</span>
+            <div class="lirea-lang-meta">
+              <span class="lirea-lang-native">العربية</span>
+              <span class="lirea-lang-en">Arabic</span>
+            </div>
+          </button>
+          <button type="button" class="lirea-lang-card" data-lang-code="zh-CN">
+            <span class="lirea-lang-flag">🇨🇳</span>
+            <div class="lirea-lang-meta">
+              <span class="lirea-lang-native">简体中文</span>
+              <span class="lirea-lang-en">Chinese</span>
+            </div>
+          </button>
+          <button type="button" class="lirea-lang-card" data-lang-code="ru">
+            <span class="lirea-lang-flag">🇷🇺</span>
+            <div class="lirea-lang-meta">
+              <span class="lirea-lang-native">Русский</span>
+              <span class="lirea-lang-en">Russian</span>
+            </div>
+          </button>
         </div>
       </div>
-      
-      <div class="lirea-translate-field" style="margin-top:14px;">
-        <label for="lirea-language-select" class="lirea-translate-label">All 35+ Languages:</label>
+
+      <!-- Full Dropdown (All 35+ Languages) -->
+      <div class="lirea-translate-field">
+        <div class="lirea-dropdown-header">
+          <label for="lirea-language-select" class="lirea-translate-label">All Available Dialects &amp; Scripts:</label>
+        </div>
         <select id="lirea-language-select" class="lirea-language-dropdown">
-          <option value="en">English (Default Original)</option>
+          <option value="en">English (Default Master Original)</option>
           <option value="hi">Hindi (हिन्दी)</option>
           <option value="es">Spanish (Español)</option>
           <option value="fr">French (Français)</option>
@@ -1304,14 +1388,23 @@
         </select>
       </div>
 
+      <!-- Real-Time AI Neural Indicator -->
       <div class="lirea-translate-status-row">
         <span class="lirea-translate-status-dot"></span>
-        <span id="lirea-translate-status-text">Neural translation ready • Fast memory cached</span>
+        <span id="lirea-translate-status-text">Neural Edge Engine Ready • Sub-second Live Translation</span>
       </div>
 
+      <!-- Quick Action Controls -->
       <div class="lirea-translate-actions-row">
-        <button type="button" id="apply-translation-btn" class="lirea-polyglot-primary-btn">Translate Spread</button>
-        <button type="button" id="reset-language-btn" class="lirea-reset-lang-btn">Restore Original</button>
+        <button type="button" id="apply-translation-btn" class="lirea-polyglot-primary-btn">
+          <span>✨ Translate Current Spread</span>
+        </button>
+        <button type="button" id="listen-translation-btn" class="lirea-polyglot-audio-btn" title="Listen aloud in target language">
+          <span>🔊 Pronounce</span>
+        </button>
+        <button type="button" id="reset-language-btn" class="lirea-reset-lang-btn" title="Restore original text">
+          <span>↺ Original</span>
+        </button>
       </div>
     </div>
 
@@ -1595,7 +1688,7 @@
              ==================================================== -->
         <div id="gpb-aa-pane-text" class="gpb-aa-pane">
           <!-- 1. Amazon Kindle & Literary Font Family Palette -->
-          <div class="gpb-section-header-compact">
+          <div class="gpb-section-header">
             <span class="gpb-section-title">Font style (Amazon Kindle &amp; Classic Editions)</span>
           </div>
           <div class="gpb-font-circles-strip">
@@ -1666,7 +1759,7 @@
           </div>
 
           <!-- 2. Font Size Stepper & Quick-Select MS Word Chips -->
-          <div class="gpb-section-header-compact" style="margin-top:14px;">
+          <div class="gpb-section-header" style="margin-top:14px;">
             <span class="gpb-section-title">Font size (Instant Adjust)</span>
           </div>
           <div class="gpb-stepper-pill-row">
