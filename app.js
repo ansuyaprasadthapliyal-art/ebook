@@ -1948,8 +1948,16 @@ function triggerGoogleAccountChooserPopup() {
 
 function maybeShowGoogleAuthAfterIntro() {
   renderGoogleAuthUI();
-  // Homepage remains freely accessible for users and review crawlers without being blocked by a login wall
+  enforceMandatoryAuthCheck();
 }
+
+function enforceMandatoryAuthCheck() {
+  const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
+  if (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isValidEmail(activeUser.email)) {
+    openGoogleAuthGate();
+  }
+}
+window.enforceMandatoryAuthCheck = enforceMandatoryAuthCheck;
 
 function openGoogleAuthGate() {
   const authGate = document.getElementById('google-auth-gate');
@@ -1975,6 +1983,11 @@ function closeGoogleAuthGate() {
 }
 
 function dismissGoogleAuthGate() {
+  const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
+  if (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isValidEmail(activeUser.email)) {
+    showAuthFeedback('Sign-in required: Please sign in to enter your Liréa library.');
+    return;
+  }
   closeGoogleAuthGate();
 }
 window.dismissGoogleAuthGate = dismissGoogleAuthGate;
