@@ -18421,3 +18421,118 @@ body {
   transition: transform 0.03s ease !important;
 }
 
+/* ==========================================================================
+   OFFLINE-FIRST PWA CONNECTIVITY PILL & APP INSTALL BUTTON
+   ========================================================================== */
+.lirea-connectivity-pill,
+.reader-connectivity-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  white-space: nowrap;
+}
+
+.lirea-connectivity-pill .conn-dot,
+.reader-connectivity-pill .conn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Online / Synced State */
+.lirea-connectivity-pill.online,
+.reader-connectivity-pill.online {
+  background: rgba(0, 214, 143, 0.12);
+  border: 1px solid rgba(0, 214, 143, 0.3);
+  color: #00d68f;
+}
+
+.lirea-connectivity-pill.online .conn-dot,
+.reader-connectivity-pill.online .conn-dot {
+  background: #00d68f;
+  box-shadow: 0 0 8px rgba(0, 214, 143, 0.6);
+}
+
+/* Offline Vault Active State */
+.lirea-connectivity-pill.offline,
+.reader-connectivity-pill.offline {
+  background: rgba(214, 173, 106, 0.15);
+  border: 1px solid rgba(214, 173, 106, 0.4);
+  color: #d6ad6a;
+}
+
+.lirea-connectivity-pill.offline .conn-dot,
+.reader-connectivity-pill.offline .conn-dot {
+  background: #d6ad6a;
+  box-shadow: 0 0 8px rgba(214, 173, 106, 0.6);
+}
+
+/* Syncing In-Progress State */
+.lirea-connectivity-pill.syncing,
+.reader-connectivity-pill.syncing {
+  background: rgba(96, 165, 250, 0.15);
+  border: 1px solid rgba(96, 165, 250, 0.4);
+  color: #60a5fa;
+}
+
+.lirea-connectivity-pill.syncing .conn-dot,
+.reader-connectivity-pill.syncing .conn-dot {
+  background: #60a5fa;
+  animation: lireaConnPulse 1s infinite alternate;
+}
+
+@keyframes lireaConnPulse {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  100% { transform: scale(1.25); opacity: 1; box-shadow: 0 0 10px rgba(96, 165, 250, 0.8); }
+}
+
+/* Topbar 1-Click PWA Install Button */
+.topbar-pwa-install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #d6ad6a 0%, #b89047 100%);
+  color: #0d1117 !important;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(214, 173, 106, 0.25);
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.topbar-pwa-install-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 4px 14px rgba(214, 173, 106, 0.4);
+}
+
+.topbar-pwa-install-btn:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 680px) {
+  .topbar-pwa-install-btn span {
+    display: none;
+  }
+  .topbar-pwa-install-btn {
+    padding: 6px;
+    border-radius: 50%;
+  }
+}
+
+

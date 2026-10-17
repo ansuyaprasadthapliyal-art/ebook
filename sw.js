@@ -2,7 +2,7 @@
 // Liréa Service Worker (v5) — Vite Hashed Assets, Whispersync Background Sync & Web Share Target
 // ========================================================
 
-const CACHE_NAME = 'lirea-sanctuary-v8';
+const CACHE_NAME = 'lirea-sanctuary-v9';
 const WHISPERSYNC_DB = 'lirea_whispersync_db';
 const WHISPERSYNC_STORE = 'lirea_sync_queue';
 const WHISPERSYNC_TAG = 'lirea-whispersync-queue';
@@ -12,9 +12,15 @@ const SHARE_IMPORT_STORE = 'shared_files';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
+  '/style.css',
+  '/app.js',
   '/manifest.json',
   '/favicon.ico',
-  '/logo-seal.png'
+  '/logo-seal.png',
+  '/icon-seal-192.png',
+  '/icon-seal-512.png',
+  '/icon-seal-maskable-192.png',
+  '/icon-seal-maskable-512.png'
 ];
 
 function openIndexedDB(name, storeName) {
@@ -187,11 +193,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation requests (HTML pages): Network-first with offline fallback to /index.html
+  // Navigation requests (HTML pages): Network-first with fast fallback to cached /index.html
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
-        .catch(() => caches.match('/index.html'))
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match('/index.html').then((cached) => cached || caches.match('/')))
     );
     return;
   }
@@ -215,18 +228,39 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // General static assets: Network-first, fallback to cache
+  // General static assets (CSS, JS, images, icons, manifest): Stale-While-Revalidate for 0ms loads
   event.respondWith(
-    fetch(event.request)
-      .then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
+    caches.match(event.request).then((cachedResponse) => {
+      const fetchPromise = fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const responseToCache = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, responseToCache);
+            });
+          }
+          return networkResponse;
+        })
+        .catch(() => null);
+
+      // Return cached copy instantly if present; otherwise await network response
+      return cachedResponse || fetchPromise.then((networkResponse) => {
+        if (networkResponse) return networkResponse;
+        if (url.pathname.endsWith('.html') || event.request.mode === 'navigate') {
+          return caches.match('/index.html');
         }
-        return networkResponse;
-      })
-      .catch(() => caches.match(event.request))
+        return new Response('Offline: Resource not in local cache', { status: 503, statusText: 'Offline' });
+      });
+    })
   );
+});
+
+// 5. Message Event: Allow window to request skipWaiting or manual sync drain
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+  if (event.data && event.data.type === 'TRIGGER_DRAIN_SYNC') {
+    event.waitUntil(drainWhispersyncQueueInSW());
+  }
 });

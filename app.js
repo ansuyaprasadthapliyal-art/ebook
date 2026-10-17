@@ -5309,6 +5309,9 @@ const debouncedSaveReadingProgress = debounce((bookId, chapterIndex, pageNumber,
     });
     saveJSON(`lirea_progress_map_${activeAuthUser.id}`, readingProgress);
   }
+  if (typeof enqueueOfflineSyncAction === 'function') {
+    enqueueOfflineSyncAction('save_progress', { bookId, chapterIndex, pageNumber, pct });
+  }
 }, 250);
 
 window.addEventListener('visibilitychange', () => {
@@ -12972,46 +12975,246 @@ function renderKindleXRayPanel(activeTab = 'people') {
 }
 
 // ========================================================
-// 14. PROGRESSIVE WEB APP (OFFLINE & INSTALL PROMPT)
+// 14. PROGRESSIVE WEB APP (OFFLINE-FIRST ENGINE, QUEUE & INSTALL PROMPT)
 // ========================================================
+const WHISPERSYNC_DB = 'lirea_whispersync_db';
+const WHISPERSYNC_STORE = 'lirea_sync_queue';
 let deferredPwaPrompt = null;
+let isDrainingSyncQueue = false;
+
+function openWhispersyncDB() {
+  return new Promise((resolve) => {
+    try {
+      const req = indexedDB.open(WHISPERSYNC_DB, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(WHISPERSYNC_STORE)) {
+          db.createObjectStore(WHISPERSYNC_STORE, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch (e) {
+      resolve(null);
+    }
+  });
+}
+
+async function enqueueOfflineSyncAction(actionType, payload) {
+  try {
+    const db = await openWhispersyncDB();
+    if (!db) return;
+    const item = {
+      id: `sync_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+      action: actionType,
+      payload,
+      status: 'pending',
+      createdAt: Date.now()
+    };
+    await new Promise((resolve) => {
+      try {
+        const tx = db.transaction(WHISPERSYNC_STORE, 'readwrite');
+        tx.objectStore(WHISPERSYNC_STORE).put(item);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (err) {
+        resolve(false);
+      }
+    });
+
+    if (navigator.onLine) {
+      flushOfflineSyncQueue();
+    } else {
+      updateConnectivityPills(false, true);
+    }
+  } catch (e) {
+    // Non-fatal offline catch
+  }
+}
+
+async function flushOfflineSyncQueue() {
+  if (isDrainingSyncQueue || !navigator.onLine) return;
+  isDrainingSyncQueue = true;
+  updateConnectivityPills(true, false, true);
+
+  try {
+    const db = await openWhispersyncDB();
+    if (!db) {
+      isDrainingSyncQueue = false;
+      updateConnectivityPills(navigator.onLine);
+      return;
+    }
+
+    const items = await new Promise((resolve) => {
+      try {
+        const tx = db.transaction(WHISPERSYNC_STORE, 'readonly');
+        const req = tx.objectStore(WHISPERSYNC_STORE).getAll();
+        req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+        req.onerror = () => resolve([]);
+      } catch (err) {
+        resolve([]);
+      }
+    });
+
+    const pending = items.filter((i) => i && i.status === 'pending');
+    if (pending.length > 0) {
+      const activeAuthUser = window.__lireaGoogleAuth?.currentUser || currentUser;
+      
+      for (const item of pending) {
+        if (item.action === 'save_progress' && item.payload) {
+          const { bookId, chapterIndex, pageNumber, pct } = item.payload;
+          if (activeAuthUser && activeAuthUser.id) {
+            saveJSON(`lirea_progress_${activeAuthUser.id}_${bookId}`, {
+              bookId,
+              userId: activeAuthUser.id,
+              chapterIndex,
+              paragraphIndex: 0,
+              charOffset: 0,
+              pageNumber,
+              pct,
+              timestamp: Date.now()
+            });
+            saveJSON(`lirea_progress_map_${activeAuthUser.id}`, readingProgress);
+          }
+        }
+      }
+
+      await new Promise((resolve) => {
+        try {
+          const tx = db.transaction(WHISPERSYNC_STORE, 'readwrite');
+          const store = tx.objectStore(WHISPERSYNC_STORE);
+          for (const item of pending) {
+            store.put({ ...item, status: 'synced', syncedAt: Date.now() });
+          }
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (err) {
+          resolve(false);
+        }
+      });
+
+      if (typeof showGpbToast === 'function') {
+        showGpbToast(`✓ Whispersync: Synced ${pending.length} reading update${pending.length > 1 ? 's' : ''}`);
+      }
+    }
+
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage({ type: 'TRIGGER_DRAIN_SYNC' });
+    }
+  } catch (err) {
+    // Non-fatal
+  } finally {
+    isDrainingSyncQueue = false;
+    updateConnectivityPills(navigator.onLine);
+  }
+}
+
+function updateConnectivityPills(isOnline, hasQueued = false, isSyncing = false) {
+  const pills = [
+    document.getElementById('lirea-connectivity-pill'),
+    document.getElementById('reader-connectivity-pill')
+  ];
+
+  pills.forEach((pill) => {
+    if (!pill) return;
+    pill.classList.remove('online', 'offline', 'syncing');
+    const label = pill.querySelector('.conn-label');
+
+    if (isSyncing) {
+      pill.classList.add('syncing');
+      if (label) label.textContent = 'Syncing...';
+      pill.title = 'Whispersync: Synchronizing reading state with cloud...';
+    } else if (isOnline) {
+      pill.classList.add('online');
+      if (label) label.textContent = 'Synced';
+      pill.title = 'Whispersync: Online & synchronized';
+    } else {
+      pill.classList.add('offline');
+      if (label) label.textContent = hasQueued ? 'Offline (Queued)' : 'Offline Vault';
+      pill.title = 'Offline Mode: Changes saved locally in Vault; will sync automatically when online.';
+    }
+  });
+}
 
 function initPwaOfflineInstallation() {
-  // Register Service Worker
+  // Register Service Worker with auto-update
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker.register('/sw.js').then((reg) => {
+      reg.addEventListener('updatefound', () => {
+        const newWorker = reg.installing;
+        if (newWorker) {
+          newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              newWorker.postMessage({ type: 'SKIP_WAITING' });
+            }
+          });
+        }
+      });
+    }).catch(() => {});
   }
 
+  // Setup Connectivity Listeners
+  window.addEventListener('online', () => {
+    updateConnectivityPills(true);
+    flushOfflineSyncQueue();
+  });
+  window.addEventListener('offline', () => {
+    updateConnectivityPills(false);
+  });
+  updateConnectivityPills(navigator.onLine);
+
+  // Setup Install Prompt Listeners
   const banner = document.getElementById('pwa-install-banner');
   const installBtn = document.getElementById('pwa-install-btn');
+  const topbarInstallBtn = document.getElementById('topbar-pwa-install-btn');
   const dismissBtn = document.getElementById('pwa-dismiss-btn');
+
+  const triggerInstall = async () => {
+    if (deferredPwaPrompt) {
+      deferredPwaPrompt.prompt();
+      const { outcome } = await deferredPwaPrompt.userChoice;
+      if (outcome === 'accepted') {
+        if (typeof showGpbToast === 'function') {
+          showGpbToast('Liréa installed to Home Screen!');
+        }
+        if (topbarInstallBtn) topbarInstallBtn.style.display = 'none';
+        if (banner) banner.style.display = 'none';
+      }
+      deferredPwaPrompt = null;
+    }
+  };
 
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPwaPrompt = e;
-    if (banner) {
-      banner.style.display = 'flex';
+    if (topbarInstallBtn) topbarInstallBtn.style.display = 'inline-flex';
+    if (banner) banner.style.display = 'flex';
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPwaPrompt = null;
+    if (topbarInstallBtn) topbarInstallBtn.style.display = 'none';
+    if (banner) banner.style.display = 'none';
+    if (typeof showGpbToast === 'function') {
+      showGpbToast('Liréa Sanctuary is running as an installed App.');
     }
   });
 
-  if (installBtn) {
-    installBtn.addEventListener('click', async () => {
-      if (banner) banner.style.display = 'none';
-      if (deferredPwaPrompt) {
-        deferredPwaPrompt.prompt();
-        const { outcome } = await deferredPwaPrompt.userChoice;
-        if (outcome === 'accepted') {
-          showGpbToast('Liréa installed to Home Screen!');
-        }
-        deferredPwaPrompt = null;
-      }
-    });
+  if (topbarInstallBtn) {
+    topbarInstallBtn.addEventListener('click', triggerInstall);
   }
-
+  if (installBtn) {
+    installBtn.addEventListener('click', triggerInstall);
+  }
   if (dismissBtn && banner) {
     dismissBtn.addEventListener('click', () => {
       banner.style.display = 'none';
     });
+  }
+
+  // Initial check: if online, drain any pending offline items from a prior session
+  if (navigator.onLine) {
+    setTimeout(() => flushOfflineSyncQueue(), 1200);
   }
 }
 
