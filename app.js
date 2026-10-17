@@ -1313,12 +1313,117 @@ const STORAGE_KEYS = {
   deviceSavedPasswords: 'lirea_device_saved_passwords_v1',
   deviceId: 'lirea_device_id_v1',
   purchasedBooks: 'lirea_purchased_books_v1',
-  websiteTheme: 'lirea_website_theme_v1'
+  websiteTheme: 'lirea_website_theme_v1',
+  bookOverrides: 'lirea_book_overrides_v1'
 };
 
+function getBookOverrides() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEYS.bookOverrides || 'lirea_book_overrides_v1')) || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function applySavedBookOverrides() {
+  const overrides = getBookOverrides();
+  Object.keys(overrides).forEach(id => {
+    const override = overrides[id];
+    const b = libraryBooks.find(item => item.id === id);
+    if (b && override) {
+      if (override.title) b.title = override.title;
+      if (override.price) b.price = override.price;
+    }
+  });
+}
+
+function saveBookOverride(bookId, { title, price }) {
+  const overrides = getBookOverrides();
+  const trimmedTitle = (title || '').trim();
+  const trimmedPrice = (price || '').trim();
+  overrides[bookId] = {
+    title: trimmedTitle,
+    price: trimmedPrice,
+    updatedAt: new Date().toISOString()
+  };
+  try {
+    localStorage.setItem(STORAGE_KEYS.bookOverrides || 'lirea_book_overrides_v1', JSON.stringify(overrides));
+  } catch (e) {}
+
+  const book = libraryBooks.find(b => b.id === bookId);
+  if (book) {
+    if (trimmedTitle) book.title = trimmedTitle;
+    if (trimmedPrice) book.price = trimmedPrice;
+  }
+  if (typeof renderBookshelf === 'function') renderBookshelf();
+  if (typeof updateCartUI === 'function') updateCartUI();
+  return book;
+}
+
+function revertBookOverride(bookId) {
+  const overrides = getBookOverrides();
+  if (overrides[bookId]) {
+    delete overrides[bookId];
+    try {
+      localStorage.setItem(STORAGE_KEYS.bookOverrides || 'lirea_book_overrides_v1', JSON.stringify(overrides));
+    } catch (e) {}
+  }
+  const freshCatalog = buildCompleteLibraryCatalog();
+  const freshBook = freshCatalog.find(b => b.id === bookId);
+  const target = libraryBooks.find(b => b.id === bookId);
+  if (freshBook && target) {
+    target.title = freshBook.title;
+    target.price = freshBook.price;
+  }
+  if (typeof renderBookshelf === 'function') renderBookshelf();
+  if (typeof updateCartUI === 'function') updateCartUI();
+}
+
+function resetAllBookOverrides() {
+  try {
+    localStorage.removeItem(STORAGE_KEYS.bookOverrides || 'lirea_book_overrides_v1');
+  } catch (e) {}
+  const fresh = buildCompleteLibraryCatalog();
+  libraryBooks.forEach(b => {
+    const f = fresh.find(item => item.id === b.id);
+    if (f) {
+      b.title = f.title;
+      b.price = f.price;
+    }
+  });
+  if (typeof renderBookshelf === 'function') renderBookshelf();
+  if (typeof updateCartUI === 'function') updateCartUI();
+}
+
+function exportCatalogJSON() {
+  const exportData = libraryBooks.map(b => ({
+    id: b.id,
+    title: b.title,
+    author: b.author,
+    category: b.category,
+    tier: b.tier,
+    price: b.price || (b.tier === 'paid' ? '$11.99' : 'FREE'),
+    pages: b.pages ? b.pages.length : (b.pageCount || 200)
+  }));
+  const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `lirea_catalog_export_${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
 let libraryBooks = buildCompleteLibraryCatalog();
+applySavedBookOverrides();
 if (typeof window !== 'undefined') {
   window.libraryBooks = libraryBooks;
+  window.saveBookOverride = saveBookOverride;
+  window.revertBookOverride = revertBookOverride;
+  window.resetAllBookOverrides = resetAllBookOverrides;
+  window.exportCatalogJSON = exportCatalogJSON;
 }
 let readingProgress = loadJSON(STORAGE_KEYS.progress, {});
 let recentBookIds = loadJSON(STORAGE_KEYS.recentBooks, [
@@ -2761,9 +2866,13 @@ function renderBookshelf() {
   if (libraryMasterHeader) {
     libraryMasterHeader.style.display = 'flex';
   }
+  const heroCarouselSection = document.getElementById('lirea-hero-carousel-section');
+  if (heroCarouselSection) {
+    heroCarouselSection.style.display = (isHome && !q) ? 'block' : 'none';
+  }
   const spotlightCard = document.getElementById('gpb-spotlight-card');
   if (spotlightCard) {
-    spotlightCard.style.display = isHome ? 'flex' : 'none';
+    spotlightCard.style.display = 'none';
   }
   if (libraryMasterHeader) {
     libraryMasterHeader.style.display = isHome ? 'none' : 'flex';
@@ -2838,13 +2947,8 @@ function renderBookshelf() {
     }
   }
 
-  if (isHome) {
-    paidGrid.classList.add('gpb-carousel-track');
-    paidGrid.classList.remove('bookshelf-grid');
-  } else {
-    paidGrid.classList.remove('gpb-carousel-track');
-    paidGrid.classList.add('bookshelf-grid');
-  }
+  paidGrid.classList.remove('gpb-carousel-track');
+  paidGrid.classList.add('bookshelf-grid');
   paidGrid.innerHTML = paidBooks.length > 0
     ? paidBooks.map(cardRenderer).join('')
     : `<div class="empty-state">No matching paid collector editions found in this category.</div>`;
@@ -8893,21 +8997,46 @@ function bindUIEvents() {
     }
   });
 
-  // Sidebar / Drawer & Subnav Navigation Sections
-  document.querySelectorAll('.nav-item[data-nav-mode], .gpb-subnav-tab[data-nav-mode], .amazon-subnav-tab[data-nav-mode]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      activeNavMode = btn.getAttribute('data-nav-mode') || 'home';
-      document.querySelectorAll('.nav-item[data-nav-mode]').forEach(b => {
-        b.classList.toggle('active', b.getAttribute('data-nav-mode') === activeNavMode);
-      });
-      document.querySelectorAll('.gpb-subnav-tab[data-nav-mode], .amazon-subnav-tab[data-nav-mode]').forEach(b => {
-        b.classList.toggle('active', b.getAttribute('data-nav-mode') === activeNavMode);
-      });
-      closeNavDrawer();
-      renderBookshelf();
-      if (window.innerWidth <= 920) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Unified Navigation Mode Switcher (Home, Shop, Admin, Free, Recent, Account)
+  function switchNavMode(mode) {
+    activeNavMode = mode || 'home';
+    document.querySelectorAll('[data-nav-mode]').forEach(b => {
+      const isMatch = b.getAttribute('data-nav-mode') === activeNavMode;
+      b.classList.toggle('active', isMatch);
+    });
+
+    const viewLibrary = document.getElementById('view-library');
+    const adminSection = document.getElementById('admin-dashboard-section');
+
+    if (activeNavMode === 'admin') {
+      if (viewLibrary) viewLibrary.style.display = 'none';
+      if (adminSection) {
+        adminSection.style.display = 'block';
+        renderAdminDashboard();
       }
+    } else if (activeNavMode === 'account') {
+      const accountBtn = document.getElementById('google-topbar-btn');
+      if (accountBtn) accountBtn.click();
+    } else {
+      if (adminSection) adminSection.style.display = 'none';
+      if (viewLibrary) viewLibrary.style.display = 'block';
+      renderBookshelf();
+    }
+
+    closeNavDrawer();
+    if (window.innerWidth <= 920) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+  window.switchNavMode = switchNavMode;
+  window.setActiveNavMode = switchNavMode;
+
+  // Bind all nav-mode triggers (Top Navigation Links, Centered Logo, Sidebar Nav, and Subnav Tabs)
+  document.querySelectorAll('[data-nav-mode]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const mode = btn.getAttribute('data-nav-mode') || 'home';
+      switchNavMode(mode);
     });
   });
 
@@ -13219,6 +13348,368 @@ function initPwaOfflineInstallation() {
 }
 
 // ========================================================
+// 14B. HERO CAROUSEL CONTROLLER
+// ========================================================
+let heroCarouselTimer = null;
+let currentHeroSlideIndex = 0;
+
+function initHeroCarousel() {
+  const section = document.getElementById('lirea-hero-carousel-section');
+  const track = document.getElementById('lirea-hero-carousel-track');
+  const prevBtn = document.getElementById('hero-carousel-prev-btn');
+  const nextBtn = document.getElementById('hero-carousel-next-btn');
+  const dots = document.querySelectorAll('.hero-dot[data-slide-index]');
+  if (!section || !track) return;
+
+  const slides = track.querySelectorAll('.hero-carousel-slide');
+  const totalSlides = slides.length;
+  if (!totalSlides) return;
+
+  function updateHeroSlide(index, smooth = true) {
+    currentHeroSlideIndex = (index + totalSlides) % totalSlides;
+    const targetSlide = slides[currentHeroSlideIndex];
+    if (targetSlide) {
+      track.scrollTo({
+        left: targetSlide.offsetLeft,
+        behavior: smooth ? 'smooth' : 'auto'
+      });
+    }
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === currentHeroSlideIndex);
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentHeroSlideIndex);
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      stopHeroAutoRotate();
+      updateHeroSlide(currentHeroSlideIndex - 1);
+      startHeroAutoRotate();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      stopHeroAutoRotate();
+      updateHeroSlide(currentHeroSlideIndex + 1);
+      startHeroAutoRotate();
+    });
+  }
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', (e) => {
+      e.preventDefault();
+      stopHeroAutoRotate();
+      const idx = parseInt(dot.getAttribute('data-slide-index'), 10) || 0;
+      updateHeroSlide(idx);
+      startHeroAutoRotate();
+    });
+  });
+
+  track.addEventListener('scroll', debounce(() => {
+    const scrollLeft = track.scrollLeft;
+    const slideWidth = track.clientWidth || 1;
+    const activeIdx = Math.round(scrollLeft / slideWidth);
+    if (activeIdx !== currentHeroSlideIndex && activeIdx >= 0 && activeIdx < totalSlides) {
+      currentHeroSlideIndex = activeIdx;
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === currentHeroSlideIndex));
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === currentHeroSlideIndex));
+    }
+  }, 90), { passive: true });
+
+  function startHeroAutoRotate() {
+    stopHeroAutoRotate();
+    heroCarouselTimer = setInterval(() => {
+      updateHeroSlide(currentHeroSlideIndex + 1);
+    }, 6000);
+  }
+
+  function stopHeroAutoRotate() {
+    if (heroCarouselTimer) {
+      clearInterval(heroCarouselTimer);
+      heroCarouselTimer = null;
+    }
+  }
+
+  section.addEventListener('mouseenter', stopHeroAutoRotate);
+  section.addEventListener('mouseleave', startHeroAutoRotate);
+  section.addEventListener('touchstart', stopHeroAutoRotate, { passive: true });
+  section.addEventListener('touchend', startHeroAutoRotate, { passive: true });
+
+  startHeroAutoRotate();
+}
+
+// ========================================================
+// 14C. ADMIN DASHBOARD CONTROLLER (TITLES & PRICES)
+// ========================================================
+let adminCurrentPage = 1;
+let adminItemsPerPage = 30;
+let adminSearchQuery = '';
+let adminTierFilter = 'all';
+let adminCategoryFilter = 'all';
+
+function showAdminToast(msg) {
+  const toast = document.getElementById('admin-toast-banner');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  setTimeout(() => {
+    toast.style.display = 'none';
+  }, 4000);
+}
+
+function renderAdminDashboard() {
+  const section = document.getElementById('admin-dashboard-section');
+  if (!section) return;
+
+  const totalEl = document.getElementById('admin-kpi-total');
+  const paidEl = document.getElementById('admin-kpi-paid');
+  const freeEl = document.getElementById('admin-kpi-free');
+  const overridesEl = document.getElementById('admin-kpi-overrides');
+  const overridesSubEl = document.getElementById('admin-kpi-overrides-sub');
+  const catSelect = document.getElementById('admin-category-filter');
+  const tbody = document.getElementById('admin-table-tbody');
+  const paginationInfo = document.getElementById('admin-pagination-info');
+  const pageIndicator = document.getElementById('admin-page-indicator');
+  const prevBtn = document.getElementById('admin-page-prev-btn');
+  const nextBtn = document.getElementById('admin-page-next-btn');
+
+  const overrides = getBookOverrides();
+  const overrideCount = Object.keys(overrides).length;
+
+  const allBooks = libraryBooks.filter(b => !isBookQuarantined(b));
+  const paidCount = allBooks.filter(b => b.tier === 'paid').length;
+  const freeCount = allBooks.length - paidCount;
+
+  if (totalEl) totalEl.textContent = String(allBooks.length);
+  if (paidEl) paidEl.textContent = String(paidCount);
+  if (freeEl) freeEl.textContent = String(freeCount);
+  if (overridesEl) overridesEl.textContent = String(overrideCount);
+  if (overridesSubEl) {
+    overridesSubEl.textContent = overrideCount > 0 ? `${overrideCount} custom price/title changes active` : 'Stored in Local Sync Engine';
+  }
+
+  // Populate category filter if empty
+  if (catSelect && catSelect.options.length <= 1) {
+    TOP_30_CATEGORIES_CATALOG.forEach(cat => {
+      if (cat.id === 'all') return;
+      const opt = document.createElement('option');
+      opt.value = cat.id;
+      opt.textContent = `${cat.name} (${cat.rank})`;
+      catSelect.appendChild(opt);
+    });
+  }
+
+  // Filter books
+  const q = adminSearchQuery.trim().toLowerCase();
+  const filtered = allBooks.filter(b => {
+    const matchesTier =
+      adminTierFilter === 'all' ||
+      (adminTierFilter === 'paid' && b.tier === 'paid') ||
+      (adminTierFilter === 'free' && b.tier !== 'paid') ||
+      (adminTierFilter === 'modified' && Boolean(overrides[b.id]));
+
+    const matchesCat = adminCategoryFilter === 'all' || b.category === adminCategoryFilter;
+    const matchesQ =
+      !q ||
+      b.title.toLowerCase().includes(q) ||
+      b.author.toLowerCase().includes(q) ||
+      b.id.toLowerCase().includes(q);
+
+    return matchesTier && matchesCat && matchesQ;
+  });
+
+  const totalFiltered = filtered.length;
+  const pageSize = adminItemsPerPage === 'all' ? totalFiltered : (parseInt(adminItemsPerPage, 10) || 30);
+  const totalPages = Math.max(1, Math.ceil(totalFiltered / pageSize));
+  if (adminCurrentPage > totalPages) adminCurrentPage = totalPages;
+  if (adminCurrentPage < 1) adminCurrentPage = 1;
+
+  const startIdx = (adminCurrentPage - 1) * pageSize;
+  const endIdx = adminItemsPerPage === 'all' ? totalFiltered : Math.min(startIdx + pageSize, totalFiltered);
+  const pagedBooks = filtered.slice(startIdx, endIdx);
+
+  if (paginationInfo) {
+    paginationInfo.textContent = totalFiltered > 0
+      ? `Showing ${startIdx + 1}–${endIdx} of ${totalFiltered} books`
+      : 'No books match filters';
+  }
+  if (pageIndicator) pageIndicator.textContent = `Page ${adminCurrentPage} of ${totalPages}`;
+  if (prevBtn) prevBtn.disabled = adminCurrentPage <= 1;
+  if (nextBtn) nextBtn.disabled = adminCurrentPage >= totalPages;
+
+  if (tbody) {
+    if (pagedBooks.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:32px; color:#94a3b8;">No matching books found in the catalog.</td></tr>`;
+    } else {
+      tbody.innerHTML = pagedBooks.map(b => {
+        const isModified = Boolean(overrides[b.id]);
+        const priceVal = b.price || (b.tier === 'paid' ? '$11.99' : 'FREE');
+        return `
+          <tr data-book-id="${escapeHTML(b.id)}">
+            <td>
+              <img src="covers/${escapeHTML(b.id)}.jpg?v=prev1" alt="" class="admin-row-thumb" onerror="this.src='covers/cover-fallback.svg'">
+            </td>
+            <td>
+              <code style="font-size:0.8rem; color:#94a3b8;">${escapeHTML(b.id)}</code>
+            </td>
+            <td>
+              <input type="text" class="admin-inline-input admin-title-input" value="${escapeHTML(b.title)}" data-book-id="${escapeHTML(b.id)}" aria-label="Book Title">
+            </td>
+            <td style="color:#cbd5e1; font-size:0.85rem;">
+              ${escapeHTML(b.author)}
+            </td>
+            <td>
+              <span class="admin-cat-chip">${escapeHTML(b.category)}</span>
+            </td>
+            <td>
+              <span class="admin-tier-badge ${b.tier === 'paid' ? 'paid' : 'free'}">${b.tier === 'paid' ? 'Paid' : 'Free'}</span>
+            </td>
+            <td>
+              <input type="text" class="admin-inline-input admin-price-input" value="${escapeHTML(priceVal)}" data-book-id="${escapeHTML(b.id)}" aria-label="Book Price">
+            </td>
+            <td>
+              <div class="admin-row-actions">
+                <button type="button" class="admin-row-save-btn" data-admin-action="save" data-book-id="${escapeHTML(b.id)}" title="Save changes">Save</button>
+                <button type="button" class="admin-row-preview-btn" data-admin-action="preview" data-book-id="${escapeHTML(b.id)}" title="Open reader">Read</button>
+                ${isModified ? `<button type="button" class="admin-row-revert-btn" data-admin-action="revert" data-book-id="${escapeHTML(b.id)}" title="Revert to original">↺</button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+  }
+}
+
+function initAdminDashboardEvents() {
+  const returnBtn = document.getElementById('admin-return-store-btn');
+  const resetAllBtn = document.getElementById('admin-reset-all-btn');
+  const exportBtn = document.getElementById('admin-export-json-btn');
+  const searchInput = document.getElementById('admin-search-input');
+  const tierFilter = document.getElementById('admin-tier-filter');
+  const catFilter = document.getElementById('admin-category-filter');
+  const pageSizeFilter = document.getElementById('admin-pagesize-filter');
+  const prevBtn = document.getElementById('admin-page-prev-btn');
+  const nextBtn = document.getElementById('admin-page-next-btn');
+  const table = document.getElementById('admin-books-table');
+
+  if (returnBtn) {
+    returnBtn.addEventListener('click', () => {
+      if (typeof window.switchNavMode === 'function') {
+        window.switchNavMode('home');
+      }
+    });
+  }
+
+  if (resetAllBtn) {
+    resetAllBtn.addEventListener('click', () => {
+      if (confirm('Revert all custom book titles and prices back to default catalog settings?')) {
+        resetAllBookOverrides();
+        renderAdminDashboard();
+        showAdminToast('All book titles and prices have been restored to catalog defaults.');
+      }
+    });
+  }
+
+  if (exportBtn) {
+    exportBtn.addEventListener('click', () => {
+      exportCatalogJSON();
+      showAdminToast('Catalog exported as JSON.');
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', debounce((e) => {
+      adminSearchQuery = e.target.value || '';
+      adminCurrentPage = 1;
+      renderAdminDashboard();
+    }, 180));
+  }
+
+  if (tierFilter) {
+    tierFilter.addEventListener('change', (e) => {
+      adminTierFilter = e.target.value;
+      adminCurrentPage = 1;
+      renderAdminDashboard();
+    });
+  }
+
+  if (catFilter) {
+    catFilter.addEventListener('change', (e) => {
+      adminCategoryFilter = e.target.value;
+      adminCurrentPage = 1;
+      renderAdminDashboard();
+    });
+  }
+
+  if (pageSizeFilter) {
+    pageSizeFilter.addEventListener('change', (e) => {
+      adminItemsPerPage = e.target.value;
+      adminCurrentPage = 1;
+      renderAdminDashboard();
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      if (adminCurrentPage > 1) {
+        adminCurrentPage--;
+        renderAdminDashboard();
+      }
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      adminCurrentPage++;
+      renderAdminDashboard();
+    });
+  }
+
+  if (table) {
+    table.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-admin-action]');
+      if (!btn) return;
+      const action = btn.getAttribute('data-admin-action');
+      const bookId = btn.getAttribute('data-book-id');
+      const row = btn.closest('tr');
+      if (!bookId || !row) return;
+
+      if (action === 'save') {
+        const titleInput = row.querySelector('.admin-title-input');
+        const priceInput = row.querySelector('.admin-price-input');
+        const newTitle = titleInput ? titleInput.value : '';
+        const newPrice = priceInput ? priceInput.value : '';
+        saveBookOverride(bookId, { title: newTitle, price: newPrice });
+        renderAdminDashboard();
+        showAdminToast(`✓ Saved: "${newTitle}" (${newPrice})`);
+      } else if (action === 'preview') {
+        openBookInReader(bookId);
+      } else if (action === 'revert') {
+        revertBookOverride(bookId);
+        renderAdminDashboard();
+        showAdminToast(`Reverted book to default catalog values.`);
+      }
+    });
+
+    table.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const row = e.target.closest('tr');
+        if (!row) return;
+        const saveBtn = row.querySelector('[data-admin-action="save"]');
+        if (saveBtn) saveBtn.click();
+      }
+    });
+  }
+}
+window.renderAdminDashboard = renderAdminDashboard;
+
+// ========================================================
 // 15. INITIALIZE APPLICATION
 // ========================================================
 window.addEventListener('DOMContentLoaded', () => {
@@ -13256,6 +13747,8 @@ window.addEventListener('DOMContentLoaded', () => {
   renderNotesView();
   bindUIEvents();
   initKindleReaderFeatures();
+  initHeroCarousel();
+  initAdminDashboardEvents();
 
   // Auto-open book if URL contains ?book= or ?open=
   try {
