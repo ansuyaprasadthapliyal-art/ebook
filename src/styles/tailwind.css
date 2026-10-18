@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ph-bg: #FAF7F2;
+    --ph-surface: #FFFFFF;
+    --ph-surface-soft: #F5EFE6;
+    --ph-text: #2C2723;
+    --ph-text-muted: #7A7269;
+    --ph-caramel: #B37D44;
+    --ph-caramel-hover: #9E6A34;
+    --ph-caramel-light: #F7EFE4;
+    --ph-border: #E8E1D5;
+  }
+
+  body {
+    @apply bg-paper-bg text-paper-text font-sans antialiased;
+    background-color: #FAF7F2;
+    color: #2C2723;
+  }
+}
+
+@layer components {
+  /* Tactile physical book spine lighting effect */
+  .book-spine-effect {
+    position: relative;
+  }
+  .book-spine-effect::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 14px;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.22) 0%, rgba(255, 255, 255, 0.28) 22%, rgba(0, 0, 0, 0.05) 60%, transparent 100%);
+    pointer-events: none;
+    border-top-left-radius: inherit;
+    border-bottom-left-radius: inherit;
+    z-index: 2;
+  }
+
+  /* Shadcn-inspired Bookstore Card Component */
+  .ph-book-card-shadcn {
+    @apply relative bg-white border border-paper-border rounded-2xl p-4 flex flex-col justify-between transition-all duration-300 ease-out cursor-pointer;
+    box-shadow: 0 4px 20px -2px rgba(44, 39, 35, 0.05);
+  }
+  .ph-book-card-shadcn:hover {
+    @apply -translate-y-1.5 border-paper-caramel/50;
+    box-shadow: 0 16px 36px -4px rgba(44, 39, 35, 0.12), 0 4px 12px -2px rgba(44, 39, 35, 0.06);
+  }
+
+  /* Cover frame with strict aspect ratio 1 / 1.48 */
+  .ph-cover-frame {
+    @apply relative w-full rounded-xl overflow-hidden bg-paper-soft book-spine-effect mb-3.5;
+    aspect-ratio: 1 / 1.48;
+  }
+  .ph-cover-frame img {
+    @apply w-full h-full object-cover transition-transform duration-500 ease-out;
+  }
+  .ph-book-card-shadcn:hover .ph-cover-frame img {
+    @apply scale-105;
+  }
+
+  /* Arched Hero Card Top Curve */
+  .hero-arch-card {
+    border-top-left-radius: 96px;
+    border-top-right-radius: 96px;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    overflow: hidden;
+  }
+
+  /* Pill Navigation Tab */
+  .ph-filter-pill {
+    @apply px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer text-paper-muted hover:text-paper-text;
+  }
+  .ph-filter-pill.active {
+    @apply bg-paper-caramel text-white font-semibold shadow-sm;
+  }
+
+  /* Caramel Accent Button */
+  .ph-caramel-btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-paper-caramel text-white transition-all duration-200 hover:bg-paper-caramel-hover shadow-sm active:scale-95;
+  }
+}

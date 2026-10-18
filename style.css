@@ -94,15 +94,15 @@ body,
   --reader-brightness: 1;
   --transition-fast: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Blocksy Bookstore Design Tokens */
-  --blocksy-primary: #f25c05;
-  --blocksy-primary-hover: #d84f00;
-  --blocksy-dark-nav: #11161e;
-  --blocksy-dark-card: #161c24;
-  --blocksy-text-main: #111827;
-  --blocksy-text-muted: #6b7280;
-  --blocksy-border: #e5e7eb;
-  --blocksy-surface-bg: #f8f9fa;
+  /* Blocksy Bookstore Design Tokens harmonized with Paper Haven */
+  --blocksy-primary: #B37D44;
+  --blocksy-primary-hover: #9E6A34;
+  --blocksy-dark-nav: #1F1B18;
+  --blocksy-dark-card: #28231F;
+  --blocksy-text-main: #2C2723;
+  --blocksy-text-muted: #7A7269;
+  --blocksy-border: #E8E1D5;
+  --blocksy-surface-bg: #FAF7F2;
   --blocksy-card-bg: #ffffff;
 }
 

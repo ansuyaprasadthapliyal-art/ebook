@@ -1,5 +1,5 @@
 // Liréa Books — Main Application Entry Point
-// Phase 0 Vite Baseline + Phase 1 Modular Reader + Phase 2 Kindle/Play Books Ecosystem & Google Auth Switcher
+import './styles/tailwind.css';
 import './billing/regional-cart.js';
 import '../app.js';
 import './lib/supabase.js';
