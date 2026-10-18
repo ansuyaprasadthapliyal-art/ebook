@@ -19014,52 +19014,48 @@ body, .app-shell, #view-library {
 }
 
 /* ========================================================
-   CHOICE 3: THE SPACIOUS 2-COLUMN LUXURY HORIZONTAL CARD (BOUTIQUE SALON SUITE)
-   Spacious 2-Column Architecture (600px per book), Large 1/1.48 Left Cover,
-   Expansive Editorial Studio on Right, Un-cramped Price & Caramel Button
+   CHOICE 4: THE MINIMALIST MUSEUM PLINTH
+   Unified 4-Column Grand Collection, 3D Book on Pedestal Plinth Shadow,
+   Ultra-Refined Minimalist Gallery Curation Typography & Sculptural Baseline
    ======================================================== */
 .ph-recommended-grid {
   display: grid !important;
-  grid-template-columns: repeat(2, 1fr) !important;
-  gap: 28px !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 36px 24px !important;
 }
 
 .ph-book-card {
   display: flex !important;
-  flex-direction: row !important;
-  align-items: stretch !important;
-  gap: 20px !important;
+  flex-direction: column !important;
   background: #FFFFFF !important;
-  border: 1px solid rgba(229, 222, 212, 0.85) !important;
-  border-radius: 20px !important;
-  padding: 18px !important;
-  box-shadow: 0 4px 20px rgba(44, 39, 35, 0.04), 0 1px 3px rgba(44, 39, 35, 0.02) !important;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease !important;
+  border: 1px solid rgba(229, 222, 212, 0.7) !important;
+  border-radius: 18px !important;
+  padding: 16px !important;
+  box-shadow: 0 4px 18px rgba(44, 39, 35, 0.04), 0 1px 3px rgba(44, 39, 35, 0.02) !important;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease, border-color 0.32s ease !important;
   cursor: pointer !important;
+  height: 100% !important;
   position: relative !important;
-  min-height: 250px !important;
 }
 
 .ph-book-card:hover {
-  transform: translateY(-6px) !important;
+  transform: translateY(-8px) !important;
   border-color: #B37D44 !important;
-  box-shadow: 0 20px 42px rgba(44, 39, 35, 0.1), 0 6px 16px rgba(179, 125, 68, 0.15) !important;
+  box-shadow: 0 24px 48px rgba(44, 39, 35, 0.12), 0 6px 18px rgba(179, 125, 68, 0.15) !important;
 }
 
-/* Substantial 1 / 1.48 Golden Ratio Cover on Left */
+/* 3D Museum Cover Resting on Pedestal Plinth Shadow */
 .ph-cover-frame {
   position: relative !important;
-  width: 155px !important;
-  min-width: 155px !important;
-  max-width: 155px !important;
+  width: 100% !important;
   aspect-ratio: 1 / 1.48 !important;
   border-radius: 12px !important;
   overflow: hidden !important;
   background: #FAF7F2 !important;
-  box-shadow: 0 8px 22px rgba(44, 39, 35, 0.1), 0 2px 6px rgba(44, 39, 35, 0.05) !important;
-  margin-bottom: 0 !important;
-  flex-shrink: 0 !important;
+  box-shadow: 0 12px 26px -4px rgba(44, 39, 35, 0.14), 0 4px 8px -2px rgba(44, 39, 35, 0.06) !important;
+  margin-bottom: 14px !important;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease !important;
+  flex-shrink: 0 !important;
 }
 
 /* Realistic tactile book spine reflection */
@@ -19094,35 +19090,35 @@ body, .app-shell, #view-library {
 }
 
 .ph-book-card:hover .ph-cover-frame {
-  transform: translateY(-3px) scale(1.02) !important;
-  box-shadow: 0 14px 28px rgba(44, 39, 35, 0.15), 0 4px 12px rgba(179, 125, 68, 0.18) !important;
+  transform: translateY(-4px) scale(1.02) !important;
+  box-shadow: 0 20px 36px -4px rgba(44, 39, 35, 0.22), 0 6px 14px rgba(179, 125, 68, 0.18) !important;
 }
 
 .ph-book-card:hover .ph-cover-frame img.ph-book-img {
-  transform: scale(1.04) !important;
+  transform: scale(1.035) !important;
 }
 
-/* Right Side: Spacious Literary Studio */
+/* Museum Curation Typography */
 .ph-book-card .flex-1 {
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
   flex: 1 1 auto !important;
-  min-width: 0 !important;
-  padding: 4px 0 !important;
+  width: 100% !important;
 }
 
 .ph-book-title {
   font-family: 'Playfair Display', Georgia, serif !important;
-  font-size: 1.18rem !important;
+  font-size: 1.05rem !important;
   font-weight: 700 !important;
   color: #2C2723 !important;
-  line-height: 1.32 !important;
-  margin: 6px 0 4px 0 !important;
+  line-height: 1.34 !important;
+  margin: 4px 0 3px 0 !important;
   display: -webkit-box !important;
   -webkit-line-clamp: 2 !important;
   -webkit-box-orient: vertical !important;
   overflow: hidden !important;
+  min-height: 2.7em !important;
   transition: color 0.2s ease !important;
 }
 
@@ -19131,29 +19127,29 @@ body, .app-shell, #view-library {
 }
 
 .ph-book-author {
-  font-size: 0.85rem !important;
+  font-size: 0.8rem !important;
   color: #7A7269 !important;
-  margin: 0 0 14px 0 !important;
+  margin: 0 0 12px 0 !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   font-style: italic !important;
 }
 
-/* Footer Purchase Row */
+/* Plinth Base Purchase Row */
 .ph-book-footer {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding-top: 12px !important;
-  border-top: 1px solid rgba(229, 222, 212, 0.8) !important;
+  padding-top: 10px !important;
+  border-top: 1px solid rgba(229, 222, 212, 0.75) !important;
   margin-top: auto !important;
-  gap: 12px !important;
+  gap: 8px !important;
 }
 
 .ph-book-price {
   font-family: 'Playfair Display', Georgia, serif !important;
-  font-size: 1.35rem !important;
+  font-size: 1.25rem !important;
   font-weight: 700 !important;
   color: #2C2723 !important;
   letter-spacing: -0.01em !important;
@@ -19164,13 +19160,13 @@ body, .app-shell, #view-library {
   color: #FFFFFF !important;
   border: 1px solid #B37D44 !important;
   border-radius: 9999px !important;
-  padding: 8px 20px !important;
+  padding: 6px 16px !important;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
-  font-size: 0.82rem !important;
+  font-size: 0.78rem !important;
   font-weight: 600 !important;
   cursor: pointer !important;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  box-shadow: 0 2px 8px rgba(179, 125, 68, 0.22) !important;
+  transition: all 0.22s ease !important;
+  box-shadow: 0 2px 6px rgba(179, 125, 68, 0.22) !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -19182,56 +19178,25 @@ body, .app-shell, #view-library {
   border-color: #966432 !important;
   color: #FFFFFF !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 4px 14px rgba(179, 125, 68, 0.32) !important;
+  box-shadow: 0 4px 12px rgba(179, 125, 68, 0.32) !important;
 }
 
 .ph-btn-add-cart:active {
   transform: translateY(0) !important;
 }
 
-/* Category Filter Pills */
-.ph-filter-pill {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
-  font-size: 0.82rem !important;
-  font-weight: 600 !important;
-  padding: 6px 16px !important;
-  border-radius: 9999px !important;
-  border: none !important;
-  background: transparent !important;
-  color: #7A7269 !important;
-  cursor: pointer !important;
-  transition: all 0.2s ease !important;
-  white-space: nowrap !important;
+/* Responsive Grid Breakpoints */
+@media (max-width: 1024px) {
+  .ph-recommended-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px !important;
+  }
 }
 
-.ph-filter-pill:hover {
-  color: #2C2723 !important;
-}
-
-.ph-filter-pill.active {
-  background: #B37D44 !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 2px 8px rgba(179, 125, 68, 0.28) !important;
-}
-
-/* Responsive Breakpoints */
-@media (max-width: 900px) {
+@media (max-width: 600px) {
   .ph-recommended-grid {
     grid-template-columns: 1fr !important;
     gap: 20px !important;
-  }
-}
-
-@media (max-width: 520px) {
-  .ph-book-card {
-    flex-direction: column !important;
-    padding: 14px !important;
-    gap: 14px !important;
-  }
-  .ph-cover-frame {
-    width: 100% !important;
-    min-width: 100% !important;
-    max-width: 100% !important;
   }
 }
 
