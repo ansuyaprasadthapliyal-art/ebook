@@ -19014,54 +19014,50 @@ body, .app-shell, #view-library {
 }
 
 /* ========================================================
-   CHOICE 6: THE ANTIQUE ARCHIVAL HARDCOVER (OXFORD & DAUNT BOOKS)
-   Warm Vintage Parchment Surface, Inset Gold-Leaf Filigree Framing,
-   Authentic Hardcover Cloth Binding Spine Sheen & Embossed Caramel Seal Button
+   CHOICE 7: THE BORDERLESS ART GALLERY (AESOP & KINFOLK EDITORIAL)
+   Zero Card Box Container, Pure Floating Book Art on Cream Canvas,
+   Organic Drop Shadow, Minimalist Typography & Understated Pill Button
    ======================================================== */
 .ph-recommended-grid {
   display: grid !important;
   grid-template-columns: repeat(4, 1fr) !important;
-  gap: 34px 24px !important;
+  gap: 40px 28px !important;
 }
 
 .ph-book-card {
   display: flex !important;
   flex-direction: column !important;
-  background: #FCF9F4 !important;
-  border: 1px solid #DFD6C7 !important;
-  outline: 1px solid rgba(179, 125, 68, 0.22) !important;
-  outline-offset: -5px !important;
-  border-radius: 16px !important;
-  padding: 16px !important;
-  box-shadow: 0 6px 20px rgba(44, 39, 35, 0.05), inset 0 0 16px rgba(237, 227, 212, 0.3) !important;
-  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease, border-color 0.32s ease !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
   cursor: pointer !important;
   height: 100% !important;
   position: relative !important;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .ph-book-card:hover {
-  transform: translateY(-8px) !important;
-  border-color: #B37D44 !important;
-  outline-color: rgba(179, 125, 68, 0.5) !important;
-  box-shadow: 0 24px 48px rgba(44, 39, 35, 0.12), 0 6px 18px rgba(179, 125, 68, 0.2) !important;
+  transform: translateY(-6px) !important;
 }
 
-/* Antique Book Inlaid Frame with Tactile Hardcover Binding Sheen */
+/* Organic Floating Cover with Natural Drop Shadow */
 .ph-cover-frame {
   position: relative !important;
   width: 100% !important;
   aspect-ratio: 1 / 1.48 !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
   overflow: hidden !important;
   background: #FAF7F2 !important;
-  box-shadow: 0 12px 26px -2px rgba(44, 39, 35, 0.16), 0 3px 8px rgba(44, 39, 35, 0.06), inset 0 0 0 1px rgba(179, 125, 68, 0.2) !important;
-  margin-bottom: 14px !important;
+  box-shadow: 0 16px 32px -4px rgba(44, 39, 35, 0.12), 0 4px 10px rgba(44, 39, 35, 0.05) !important;
+  margin-bottom: 16px !important;
   transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease !important;
   flex-shrink: 0 !important;
 }
 
-/* Realistic tactile book spine reflection with antique gold highlight */
+/* Realistic tactile book spine reflection */
 .ph-cover-frame::before {
   content: '' !important;
   position: absolute !important;
@@ -19069,7 +19065,7 @@ body, .app-shell, #view-library {
   left: 0 !important;
   bottom: 0 !important;
   width: 14% !important;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.08) 28%, rgba(255, 235, 190, 0.3) 55%, rgba(0, 0, 0, 0.03) 80%, transparent 100%) !important;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.06) 28%, rgba(255, 255, 255, 0.22) 55%, rgba(0, 0, 0, 0.02) 80%, transparent 100%) !important;
   pointer-events: none !important;
   z-index: 3 !important;
 }
@@ -19078,8 +19074,8 @@ body, .app-shell, #view-library {
   content: '' !important;
   position: absolute !important;
   inset: 0 !important;
-  border-radius: 10px !important;
-  border: 1px solid rgba(44, 39, 35, 0.12) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(44, 39, 35, 0.08) !important;
   pointer-events: none !important;
   z-index: 3 !important;
 }
@@ -19093,21 +19089,22 @@ body, .app-shell, #view-library {
 }
 
 .ph-book-card:hover .ph-cover-frame {
-  transform: translateY(-4px) scale(1.02) !important;
-  box-shadow: 0 20px 38px rgba(44, 39, 35, 0.2), 0 6px 16px rgba(179, 125, 68, 0.24) !important;
+  transform: translateY(-4px) scale(1.025) !important;
+  box-shadow: 0 24px 45px -4px rgba(44, 39, 35, 0.2), 0 8px 18px rgba(179, 125, 68, 0.2) !important;
 }
 
 .ph-book-card:hover .ph-cover-frame img.ph-book-img {
   transform: scale(1.04) !important;
 }
 
-/* Renaissance Classical Typographic Styling */
+/* Editorial Monograph Typographic Layout */
 .ph-book-card .flex-1 {
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
   flex: 1 1 auto !important;
   width: 100% !important;
+  padding: 0 4px !important;
 }
 
 .ph-book-title {
@@ -19131,49 +19128,46 @@ body, .app-shell, #view-library {
 }
 
 .ph-book-author {
-  font-family: 'Bookerly', Georgia, serif !important;
-  font-size: 0.82rem !important;
-  color: #6E665C !important;
-  margin: 0 0 12px 0 !important;
+  font-size: 0.8rem !important;
+  color: #7A7269 !important;
+  margin: 0 0 14px 0 !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   font-style: italic !important;
-  letter-spacing: 0.02em !important;
 }
 
-/* Archival Purchase Row */
+/* Minimalist Editorial Purchase Baseline */
 .ph-book-footer {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding-top: 12px !important;
-  border-top: 1px dashed rgba(179, 125, 68, 0.3) !important;
+  padding-top: 10px !important;
+  border-top: 1px solid rgba(229, 222, 212, 0.7) !important;
   margin-top: auto !important;
   gap: 8px !important;
 }
 
 .ph-book-price {
   font-family: 'Playfair Display', Georgia, serif !important;
-  font-size: 1.3rem !important;
+  font-size: 1.28rem !important;
   font-weight: 700 !important;
   color: #2C2723 !important;
   letter-spacing: -0.01em !important;
 }
 
-/* Embossed Wax-Seal Caramel Button */
+/* Minimalist Outlined Caramel Pill */
 .ph-btn-add-cart {
-  background: #B37D44 !important;
-  color: #FFFFFF !important;
-  border: 1px solid #8C5E2D !important;
+  background: transparent !important;
+  color: #B37D44 !important;
+  border: 1.5px solid #B37D44 !important;
   border-radius: 9999px !important;
   padding: 6px 16px !important;
-  font-family: 'Playfair Display', Georgia, serif !important;
-  font-size: 0.82rem !important;
-  font-weight: 700 !important;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
   cursor: pointer !important;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  box-shadow: 0 2px 6px rgba(140, 94, 45, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  transition: all 0.22s ease !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -19181,11 +19175,10 @@ body, .app-shell, #view-library {
 }
 
 .ph-btn-add-cart:hover {
-  background: #966432 !important;
-  border-color: #7A4F23 !important;
+  background: #B37D44 !important;
   color: #FFFFFF !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 5px 14px rgba(140, 94, 45, 0.38) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(179, 125, 68, 0.3) !important;
 }
 
 .ph-btn-add-cart:active {
@@ -19196,14 +19189,14 @@ body, .app-shell, #view-library {
 @media (max-width: 1024px) {
   .ph-recommended-grid {
     grid-template-columns: repeat(2, 1fr) !important;
-    gap: 24px !important;
+    gap: 32px 20px !important;
   }
 }
 
 @media (max-width: 600px) {
   .ph-recommended-grid {
     grid-template-columns: 1fr !important;
-    gap: 20px !important;
+    gap: 24px !important;
   }
 }
 
