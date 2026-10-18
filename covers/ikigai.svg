@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7eb5d6"/>
+      <stop offset="100%" stop-color="#b5d9ec"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#skyGrad)"/>
+  <circle cx="260" cy="45" r="12" fill="#ffffff" opacity="0.85"/>
+  <path d="M0,80 Q90,70 140,110 T250,90" fill="none" stroke="#3d312a" stroke-width="3.5"/>
+  <path d="M50,75 Q90,30 110,20" fill="none" stroke="#3d312a" stroke-width="2"/>
+  <path d="M140,110 Q190,140 220,160" fill="none" stroke="#3d312a" stroke-width="2"/>
+  <circle cx="80" cy="65" r="8" fill="#fff" opacity="0.9"/>
+  <circle cx="105" cy="75" r="9" fill="#fff" opacity="0.95"/>
+  <circle cx="125" cy="105" r="10" fill="#fff" opacity="0.95"/>
+  <circle cx="155" cy="115" r="8" fill="#fff" opacity="0.9"/>
+  <circle cx="210" cy="100" r="9" fill="#fff" opacity="0.95"/>
+  <circle cx="100" cy="25" r="7" fill="#fff" opacity="0.85"/>
+  
+  <text x="150" y="210" font-family="'Playfair Display', Georgia, serif" font-size="42" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#1b3b5a">IKIGAI</text>
+  <line x1="90" y1="225" x2="210" y2="225" stroke="#1b3b5a" stroke-width="1.5"/>
+  <text x="150" y="265" font-family="'Playfair Display', Georgia, serif" font-size="13" font-style="italic" text-anchor="middle" fill="#1b3b5a">The Japanese Secret</text>
+  <text x="150" y="285" font-family="'Playfair Display', Georgia, serif" font-size="13" font-style="italic" text-anchor="middle" fill="#1b3b5a">to a Long and Happy Life</text>
+  
+  <text x="150" y="410" font-family="'Inter', sans-serif" font-size="10" letter-spacing="1.5" text-anchor="middle" fill="#1b3b5a">HÉCTOR GARCÍA &amp; FRANCESC MIRALLES</text>
+</svg>

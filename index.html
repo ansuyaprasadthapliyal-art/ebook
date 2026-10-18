@@ -437,230 +437,104 @@
     <!-- Main Workspace Area -->
     <main class="app-main">
 
-      <!-- Top Bar: Top-Left Hamburger & Logo (Mobile/Tablet), Full-Width Search, Category Selector, Theme & Effects Selector & Google Profile -->
-      <!-- Top Bar: Amazon Kindle Storefront Header -->
-      <!-- Top Bar: Redesigned Responsive Top Navigation with Centered Logo & Links (Home, Shop, My Account) -->
-      <header class="topbar amazon-topbar lirea-redesigned-topbar">
-        <!-- LEFT: Mobile Menu Button & Navigation Links (Home, Shop, Admin) -->
-        <div class="topbar-nav-left">
-          <button id="nav-drawer-toggle-btn" class="nav-drawer-toggle-btn amazon-menu-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false" title="Menu">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-          </button>
+      
+      <!-- ========================================================
+           PAPER HAVEN MINIMALIST SINGLE-TIER NAVBAR
+           Warm Caramel Serif Brand + Navigation Links + Utility Actions
+           ======================================================== -->
+      <header class="ph-navbar">
+        <div class="ph-navbar-inner">
+          <!-- Brand -->
+          <a href="#" class="ph-brand" data-nav-mode="home" aria-label="Paper Haven Home">
+            <span class="ph-brand-text">Paper Haven</span>
+          </a>
 
-          <nav class="topbar-desktop-links" aria-label="Primary Site Navigation">
-            <button type="button" class="topbar-nav-link active" data-nav-mode="home" id="topnav-home-btn">
-              <span>Home</span>
+          <!-- Primary Navigation Links -->
+          <nav class="ph-nav-menu" aria-label="Main Navigation">
+            <button type="button" class="ph-nav-link active" data-nav-mode="home">Home</button>
+            <button type="button" class="ph-nav-link" data-nav-mode="paid">Shop</button>
+            <button type="button" class="ph-nav-link" data-nav-mode="free">E-book</button>
+            <button type="button" class="ph-nav-link" id="ph-nav-about-btn">About</button>
+            <button type="button" class="ph-nav-link" id="blocksy-wishlist-btn" title="Wishlist">
+              <span>Wishlist</span>
+              <span class="ph-nav-badge" id="blocksy-wishlist-badge">0</span>
             </button>
-            <button type="button" class="topbar-nav-link" data-nav-mode="paid" id="topnav-shop-btn">
-              <span>Shop</span>
-            </button>
-            <button type="button" class="topbar-nav-link" data-nav-mode="admin" id="topnav-admin-btn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
-              <span>Admin</span>
+            <button type="button" class="ph-nav-link" id="topbar-cart-btn" title="My Cart">
+              <span>My cart</span>
+              <span class="ph-nav-badge" id="cart-badge-count">1</span>
             </button>
           </nav>
-        </div>
 
-        <!-- CENTER: Centered Logo & Brand -->
-        <div class="topbar-centered-brand" id="topbar-centered-brand">
-          <button type="button" class="topbar-brand-action-btn" data-nav-mode="home" aria-label="Liréa Books Home">
-            <img src="logo-seal.png?v=3" alt="Liréa Books Wax Seal" class="wax-logo-img topbar-center-seal">
-            <span class="topbar-brand-name amazon-brand-name">Liréa <span class="kindle-accent-logo">Books</span></span>
-          </button>
-        </div>
-
-        <!-- Legacy Delivery & Upload elements for test & Whispersync compatibility -->
-        <div class="topbar-legacy-hidden-group" style="display:none;">
-          <div class="amazon-deliver-pill" id="amazon-deliver-pill" title="Deliver to: Your Liréa Cloud Reader">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            <div class="deliver-text">
-              <span class="deliver-sub">Deliver to</span>
-              <span class="deliver-target" id="amazon-deliver-target-label">Liréa Cloud Reader</span>
-            </div>
-          </div>
-          <button id="gpb-upload-files-btn" class="gpb-upload-files-btn amazon-send-to-kindle-btn" type="button" title="Send to Liréa">
-            <span>Send to Liréa</span>
-          </button>
-        </div>
-
-        <!-- RIGHT: Search, Currency, Cart & My Account -->
-        <div class="topbar-nav-right">
-          <!-- Compact Search Box -->
-          <div class="search-box amazon-search-box">
-            <div class="amazon-search-cat-select" id="amazon-search-cat-pill">
-              <span>Liréa Store</span>
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="12,16 6,8 18,8"/>
-              </svg>
-            </div>
-            <input type="search" id="library-search" placeholder="Search books, authors, titles..." autocomplete="off">
-            <button type="button" id="amazon-search-submit-btn" class="amazon-search-btn" aria-label="Search">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <!-- Right Utility Actions -->
+          <div class="ph-nav-actions">
+            <!-- Search Omnibox -->
+            <div class="ph-search-wrap">
+              <svg class="ph-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <circle cx="11" cy="11" r="8"></circle>
-                <path d="m21 21-4.3-4.3"></path>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-            </button>
-            <!-- Predictive Search Dropdown -->
-            <div id="gpb-search-autocomplete" class="gpb-search-autocomplete" style="display:none;" aria-hidden="true">
-              <div id="gpb-search-suggest-list" class="gpb-search-suggest-list"></div>
-            </div>
-          </div>
-
-          <!-- Sanctuary Connectivity Pill -->
-          <div id="lirea-connectivity-pill" class="lirea-connectivity-pill online" title="Whispersync Status: Online &amp; Synchronized">
-            <span class="conn-dot"></span>
-            <span class="conn-label">Synced</span>
-          </div>
-
-          <button id="topbar-pwa-install-btn" class="topbar-pwa-install-btn" type="button" title="Install Liréa Sanctuary App" style="display:none;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            <span>Install App</span>
-          </button>
-
-          <!-- Regional Currency Selector Pill -->
-          <button id="topbar-region-btn" class="topbar-region-btn amazon-region-btn" type="button" title="Select Country &amp; Billing Currency">
-            <span id="topbar-region-flag" class="topbar-region-flag">&#x1F1EE;&#x1F1F3;</span>
-            <span id="topbar-region-code" class="topbar-region-code">INR (&#x20B9;)</span>
-          </button>
-
-          <!-- Shopping Cart Pill Button -->
-          <button id="topbar-cart-btn" class="topbar-cart-btn amazon-cart-btn" type="button" aria-label="Shopping Cart" title="View Cart">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <path d="M16 10a4 4 0 0 1-8 0"></path>
-            </svg>
-            <span id="cart-badge-count" class="cart-badge amazon-cart-badge" style="display:none;">0</span>
-          </button>
-
-          <!-- My Account Pill Button & Switcher -->
-          <div class="google-account-wrap">
-            <button id="google-topbar-btn" class="google-topbar-btn amazon-account-btn topbar-my-account-btn" type="button" title="Your Account &amp; Lists">
-              <span id="google-user-avatar" class="google-user-avatar amazon-user-avatar" style="background:#f08804; color:#111111; font-weight:700;">K</span>
-              <span class="theme-btn-text">
-                <span id="google-user-kicker" class="theme-btn-kicker" style="color: #cccccc;">Hello, sign in</span>
-                <span id="google-user-name" class="theme-btn-current" style="color: #ffffff; font-weight: 700;">My Account</span>
-              </span>
-            </button>
-
-            <!-- Google Material 3 Multi-Account Switcher Card (Excludes "Manage your Google Account" & storage quota) -->
-            <div id="account-dropdown-panel" class="account-dropdown-panel g-account-switcher-popover" role="dialog" aria-label="Google Accounts" hidden>
-              <div class="g-switcher-top-row">
-                <button type="button" id="account-switcher-close-btn" class="g-switcher-close-btn" aria-label="Close account menu" title="Close">✕</button>
+              <input type="search" id="library-search" class="ph-search-input" placeholder="Search" autocomplete="off" aria-label="Search books">
+              <div id="gpb-search-autocomplete" class="gpb-search-autocomplete" style="display:none;" aria-hidden="true">
+                <div id="gpb-search-suggest-list" class="gpb-search-suggest-list"></div>
               </div>
+            </div>
 
-              <div class="g-switcher-inner-card">
-                <!-- Primary Active Account Row -->
-                <div id="account-switcher-active-card" class="g-switcher-active-header">
-                  <div class="g-avatar-rainbow-ring">
-                    <span id="dropdown-avatar" class="google-user-avatar xl">G</span>
-                  </div>
-                  <div class="account-dropdown-meta g-switcher-active-meta">
-                    <div id="dropdown-user-name" class="account-dropdown-name">Not signed in</div>
-                    <div id="dropdown-user-email" class="account-dropdown-email">Choose or add a Google account</div>
-                  </div>
-                  <button type="button" id="account-list-toggle-btn" class="g-switcher-chevron-btn" aria-expanded="true" aria-label="Toggle account list" title="Hide or show accounts">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="18 15 12 9 6 15"></polyline>
-                    </svg>
-                  </button>
+            <!-- Language Dropdown -->
+            <div class="ph-lang-selector" title="Language: English">
+              <span>EN</span>
+              <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 1L5 5L9 1"></path>
+              </svg>
+            </div>
+
+            <!-- Profile Avatar / Account & Theme Dropdown -->
+            <div class="ph-account-wrap">
+              <button id="google-topbar-btn" class="ph-avatar-btn" type="button" aria-label="Account and Theme Settings" title="Account Menu">
+                <img src="covers/profile-avatar.svg" alt="User Profile" class="ph-avatar-img">
+              </button>
+
+              <!-- Multi-Account & Theme Switcher Card -->
+              <div id="account-dropdown-panel" class="account-dropdown-panel g-account-switcher-popover" role="dialog" aria-label="Google Accounts" hidden>
+                <div class="g-switcher-top-row">
+                  <span class="ph-dropdown-heading">My Profile</span>
+                  <button type="button" id="account-switcher-close-btn" class="g-switcher-close-btn" aria-label="Close menu" title="Close">✕</button>
                 </div>
+                <div class="g-switcher-inner-card">
+                  <div id="account-switcher-active-card" class="g-switcher-active-header">
+                    <div class="g-avatar-rainbow-ring">
+                      <span id="dropdown-avatar" class="google-user-avatar xl">G</span>
+                    </div>
+                    <div class="account-dropdown-meta g-switcher-active-meta">
+                      <div id="dropdown-user-name" class="account-dropdown-name">Not signed in</div>
+                      <div id="dropdown-user-email" class="account-dropdown-email">Choose or add a Google account</div>
+                    </div>
+                  </div>
 
-                <!-- Collapsible Multi-Account List & Actions -->
-                <div id="account-switcher-list-wrap" class="g-switcher-list-wrap">
-                  <div id="account-switcher-auth-error" class="google-auth-error" hidden></div>
+                  <!-- Quick Settings Row: Theme Switcher & Dashboard -->
+                  <div class="ph-dropdown-settings-row">
+                    <button type="button" id="ph-theme-toggle-btn" class="ph-theme-toggle-btn" title="Toggle Theme">
+                      <svg class="ph-sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                      <span id="ph-theme-toggle-label">Warm Cream</span>
+                    </button>
+                  </div>
 
-                  <button type="button" id="google-continue-oauth-btn" class="google-continue-btn" style="width:100%; margin: 6px 0 4px;">
-                    <svg class="google-g-icon" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-                      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-                    </svg>
-                    <span class="google-continue-btn-label">Continue with Google</span>
-                  </button>
-
-                  <div id="account-switcher-other-list" class="g-switcher-other-list" hidden></div>
-
-                  <button type="button" id="account-add-another-btn" class="g-switcher-action-row">
-                    <span class="g-switcher-action-icon add-icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="12" y1="5" x2="12" y2="19"></line>
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                      </svg>
-                    </span>
-                    <span class="g-switcher-action-label">Add another account</span>
-                  </button>
-
-                  <button type="button" id="account-manage-devices-btn" class="g-switcher-action-row devices-row" style="display:none;">
-                    <span class="g-switcher-action-icon devices-icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
-                        <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                      </svg>
-                    </span>
-                    <span class="g-switcher-action-label">Manage Your Content &amp; Devices</span>
-                  </button>
-
-                  <button type="button" id="account-open-admin-btn" class="g-switcher-action-row admin-row" data-nav-mode="admin">
-                    <span class="g-switcher-action-icon admin-icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="3" y1="9" x2="21" y2="9"></line>
-                        <line x1="9" y1="21" x2="9" y2="9"></line>
-                      </svg>
-                    </span>
-                    <span class="g-switcher-action-label">Admin Dashboard (Manage Books)</span>
-                  </button>
-
-                  <button type="button" id="account-signout-all-btn" class="g-switcher-action-row signout-row">
-                    <span class="g-switcher-action-icon signout-icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                        <polyline points="16 17 21 12 16 7"></polyline>
-                        <line x1="21" y1="12" x2="9" y2="12"></line>
-                      </svg>
-                    </span>
-                    <span id="account-signout-label" class="g-switcher-action-label">Sign out of all accounts</span>
-                  </button>
+                  <div id="account-switcher-list-wrap" class="g-switcher-list-wrap">
+                    <button type="button" id="google-continue-oauth-btn" class="google-continue-btn" style="width:100%; margin: 6px 0 4px;">
+                      <span class="google-continue-btn-label">Continue with Google</span>
+                    </button>
+                    <button type="button" id="account-open-admin-btn" class="g-switcher-action-row admin-row" data-nav-mode="admin">
+                      <span class="g-switcher-action-label">Admin Dashboard</span>
+                    </button>
+                    <button type="button" id="account-signout-all-btn" class="g-switcher-action-row signout-row">
+                      <span id="account-signout-label" class="g-switcher-action-label">Sign out of all accounts</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </header>
-      <!-- Liréa Sub-Navigation Tabs Bar -->
-      <nav class="gpb-subnav-bar amazon-subnav-bar" id="gpb-subnav-bar" aria-label="Liréa Store Navigation">
-        <button type="button" class="gpb-subnav-tab amazon-subnav-tab active" data-nav-mode="home">Liréa Books</button>
-        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="paid">Liréa Bestsellers</button>
-        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="free">Curated Free</button>
-        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="recent">Your Liréa Library</button>
-        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" data-nav-mode="uploads" id="gpb-uploads-tab-btn" style="display:none;">Personal Documents</button>
-        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" id="amazon-subnav-devices-btn" style="display:none;" title="Manage Registered Liréa Devices &amp; Default Delivery"><span style="margin-right:4px;">📱</span>Manage Devices</button>
-        <button type="button" class="gpb-subnav-tab amazon-subnav-tab" id="gpb-genres-tab-btn">Liréa Genres ▾</button>
-        <button type="button" class="gpb-subnav-tab amazon-subnav-tab kindle-insights-subnav-tab" id="amazon-subnav-insights-btn" title="View Reading Insights &amp; Streaks"><span style="color:#ff9900; margin-right:4px;">🔥</span>Reading Insights</button>
-      </nav>
-
-      <!-- Google Play Genre Filter Chips Bar -->
-      <div class="gpb-genre-chips-container" id="gpb-genre-chips">
-        <button type="button" class="gpb-genre-chip active" data-genre-chip="all">All</button>
-        <button type="button" class="gpb-genre-chip" data-genre-chip="Self-Help">Self-Help</button>
-        <button type="button" class="gpb-genre-chip" data-genre-chip="Finance">Finance</button>
-        <button type="button" class="gpb-genre-chip" data-genre-chip="Philosophy">Philosophy</button>
-        <button type="button" class="gpb-genre-chip" data-genre-chip="Psychology">Psychology</button>
-        <button type="button" class="gpb-genre-chip" data-genre-chip="Classics">Classics</button>
-        <button type="button" class="gpb-genre-chip" data-genre-chip="Fiction">Fiction</button>
-        <button type="button" class="gpb-genre-chip" data-genre-chip="Coding">Coding &amp; Tech</button>
-        <button type="button" class="gpb-genre-chip" data-genre-chip="Romance">Romance</button>
-        <button type="button" class="gpb-genre-chip" data-genre-chip="Sci-Fi">Sci-Fi</button>
-        <button type="button" class="gpb-genre-chip" data-genre-chip="History">History</button>
-        <button type="button" class="gpb-genre-chip" data-genre-chip="Biography">Biography</button>
-      </div>
-
 
     <!-- Slide-out Cart Drawer -->
     <div id="cart-drawer-backdrop" class="cart-drawer-backdrop" aria-hidden="true"></div>
@@ -744,193 +618,663 @@
            ==================================================== -->
       <section id="view-library" class="view-section active">
 
-        <!-- HERO BANNER: 4-Slide Interactive Scrollable Carousel -->
-        <section id="lirea-hero-carousel-section" class="lirea-hero-carousel-section" aria-label="Featured Books Showcase">
-          <div class="lirea-hero-carousel-viewport">
-            <div class="lirea-hero-carousel-track" id="lirea-hero-carousel-track">
-              <!-- Slide 1: The Attention Advantage (Premier Bestseller) -->
-              <article class="hero-carousel-slide active" data-slide-index="0" data-book-id="book-focus-architecture">
-                <div class="hero-slide-backdrop" style="background: radial-gradient(circle at 75% 30%, rgba(20, 184, 166, 0.28), transparent 70%), linear-gradient(135deg, #041a18 0%, #0d2e2b 50%, #031311 100%);"></div>
-                <div class="hero-slide-content">
-                  <div class="hero-slide-meta">
-                    <div class="hero-slide-badge-row">
-                      <span class="hero-badge-tag gold">⭐ PREMIER BESTSELLER • UNABRIDGED</span>
-                      <span class="hero-badge-tag teal">Sovereign Mind Edition</span>
-                    </div>
-                    <h2 class="hero-slide-title">The Attention Advantage</h2>
-                    <p class="hero-slide-author">By <strong style="color:#ffffff;">Shivam Thapliyal</strong> • Cognitive Sovereignty &amp; Deep Focus</p>
-                    <p class="hero-slide-desc">
-                      Reclaim Your Focus • Master Your Mind • Build a Better You. A rigorous codex for deliberate attention, cognitive endurance, and deep flow in an era of boundless distraction.
-                    </p>
-                    <div class="hero-slide-highlights">
-                      <span class="hero-spec">📖 210 Pages</span>
-                      <span class="hero-spec-dot">•</span>
-                      <span class="hero-spec">🏛️ Sovereign Edition</span>
-                      <span class="hero-spec-dot">•</span>
-                      <span class="hero-spec price-free">100% Free Sanctuary Access</span>
-                    </div>
-                    <div class="hero-slide-actions">
-                      <button type="button" class="hero-primary-btn" data-action="read" data-book-id="book-focus-architecture">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                        <span>Read Free Edition</span>
-                      </button>
-                      <button type="button" class="hero-secondary-btn" data-action="details" data-book-id="book-focus-architecture">
-                        <span>Book Details</span>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="hero-slide-art">
-                    <div class="hero-slide-cover-card">
-                      <img src="covers/book-focus-architecture.jpg?v=prev1" alt="The Attention Advantage Cover" class="hero-cover-img" loading="eager">
-                      <div class="hero-cover-glow"></div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Slide 2: Think and Grow Rich -->
-              <article class="hero-carousel-slide" data-slide-index="1" data-book-id="book-paid-2">
-                <div class="hero-slide-backdrop" style="background: radial-gradient(circle at 75% 30%, rgba(245, 158, 11, 0.25), transparent 70%), linear-gradient(135deg, #181206 0%, #2b1f0a 50%, #120d04 100%);"></div>
-                <div class="hero-slide-content">
-                  <div class="hero-slide-meta">
-                    <div class="hero-slide-badge-row">
-                      <span class="hero-badge-tag amber">🏛️ CLASSIC WISDOM • COLLECTOR EDITION</span>
-                      <span class="hero-badge-tag gold">#1 Self-Help Landmark</span>
-                    </div>
-                    <h2 class="hero-slide-title">Think and Grow Rich</h2>
-                    <p class="hero-slide-author">By <strong style="color:#ffffff;">Napoleon Hill (1937)</strong> • Master Edition</p>
-                    <p class="hero-slide-desc">
-                      The monumental philosophy of individual achievement that transformed millions across generations. Contains Hill’s full 13 steps toward definite purpose and boundless resilience.
-                    </p>
-                    <div class="hero-slide-highlights">
-                      <span class="hero-spec">📖 238 Pages</span>
-                      <span class="hero-spec-dot">•</span>
-                      <span class="hero-spec">💎 Collector Masterwork</span>
-                      <span class="hero-spec-dot">•</span>
-                      <span class="hero-spec price-free">$11.99 • Free in Sanctuary</span>
-                    </div>
-                    <div class="hero-slide-actions">
-                      <button type="button" class="hero-primary-btn btn-hero-primary amber-glow" data-action="read" data-book-id="book-paid-2">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                        <span>Read Free Sample</span>
-                      </button>
-                      <button type="button" class="hero-secondary-btn" data-action="details" data-book-id="book-paid-2">
-                        <span>Book Details</span>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="hero-slide-art">
-                    <div class="hero-slide-cover-card">
-                      <img src="covers/book-paid-2.jpg?v=prev1" alt="Think and Grow Rich Cover" class="hero-cover-img" loading="lazy">
-                      <div class="hero-cover-glow amber"></div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Slide 3: The Ramayana & Mahabharata -->
-              <article class="hero-carousel-slide" data-slide-index="2" data-book-id="book-paid-3">
-                <div class="hero-slide-backdrop" style="background: radial-gradient(circle at 75% 30%, rgba(217, 119, 6, 0.25), transparent 70%), linear-gradient(135deg, #1c0e05 0%, #301809 50%, #140903 100%);"></div>
-                <div class="hero-slide-content">
-                  <div class="hero-slide-meta">
-                    <div class="hero-slide-badge-row">
-                      <span class="hero-badge-tag amber">📜 SACRED EPICS • BILINGUAL SPREAD</span>
-                      <span class="hero-badge-tag gold">Immortal Vedic Lore</span>
-                    </div>
-                    <h2 class="hero-slide-title">The Ramayana &amp; Mahabharata</h2>
-                    <p class="hero-slide-author">By <strong style="color:#ffffff;">Romesh Chunder Dutt (1899)</strong> • Verse Translation</p>
-                    <p class="hero-slide-desc">
-                      The grand poetic epics of antiquity rendered into rhythmic English verse. Experience the righteous exile of Rama and the profound doctrines of the Bhagavad Gita on Kurukshetra.
-                    </p>
-                    <div class="hero-slide-highlights">
-                      <span class="hero-spec">📖 320 Pages</span>
-                      <span class="hero-spec-dot">•</span>
-                      <span class="hero-spec">🇮🇳 Sanskrit / Hindi Supported</span>
-                      <span class="hero-spec-dot">•</span>
-                      <span class="hero-spec price-free">$12.50 • Free in Sanctuary</span>
-                    </div>
-                    <div class="hero-slide-actions">
-                      <button type="button" class="hero-primary-btn btn-hero-primary amber-glow" data-action="read" data-book-id="book-paid-3">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                        <span>Read Free Sample</span>
-                      </button>
-                      <button type="button" class="hero-secondary-btn" data-action="details" data-book-id="book-paid-3">
-                        <span>Book Details</span>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="hero-slide-art">
-                    <div class="hero-slide-cover-card">
-                      <img src="covers/book-paid-3.jpg?v=prev1" alt="The Ramayana & Mahabharata Cover" class="hero-cover-img" loading="lazy">
-                      <div class="hero-cover-glow amber"></div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Slide 4: The Richest Man in Babylon -->
-              <article class="hero-carousel-slide" data-slide-index="3" data-book-id="book-paid-4">
-                <div class="hero-slide-backdrop" style="background: radial-gradient(circle at 75% 30%, rgba(16, 185, 129, 0.25), transparent 70%), linear-gradient(135deg, #051a11 0%, #0c3322 50%, #03140c 100%);"></div>
-                <div class="hero-slide-content">
-                  <div class="hero-slide-meta">
-                    <div class="hero-slide-badge-row">
-                      <span class="hero-badge-tag emerald">💰 WEALTH &amp; SOVEREIGNTY</span>
-                      <span class="hero-badge-tag gold">Financial Masterclass</span>
-                    </div>
-                    <h2 class="hero-slide-title">The Richest Man in Babylon</h2>
-                    <p class="hero-slide-author">By <strong style="color:#ffffff;">George S. Clason</strong> • Babylon Parables</p>
-                    <p class="hero-slide-desc">
-                      The celebrated secrets of the ancients on accumulating gold, prudent investment, and building generational wealth that remains sovereign through financial upheavals.
-                    </p>
-                    <div class="hero-slide-highlights">
-                      <span class="hero-spec">📖 204 Pages</span>
-                      <span class="hero-spec-dot">•</span>
-                      <span class="hero-spec">🏛️ Collector Edition</span>
-                      <span class="hero-spec-dot">•</span>
-                      <span class="hero-spec price-free">$10.99 • Free in Sanctuary</span>
-                    </div>
-                    <div class="hero-slide-actions">
-                      <button type="button" class="hero-primary-btn btn-hero-primary emerald-glow" data-action="read" data-book-id="book-paid-4">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                        <span>Read Free Sample</span>
-                      </button>
-                      <button type="button" class="hero-secondary-btn" data-action="details" data-book-id="book-paid-4">
-                        <span>Book Details</span>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="hero-slide-art">
-                    <div class="hero-slide-cover-card">
-                      <img src="covers/book-paid-4.jpg?v=prev1" alt="The Richest Man in Babylon Cover" class="hero-cover-img" loading="lazy">
-                      <div class="hero-cover-glow emerald"></div>
-                    </div>
-                  </div>
-                </div>
-              </article>
+        
+        <!-- ========================================================
+             1. PAPER HAVEN EDITORIAL HERO SECTION
+             Arched Book Display + Warm Editorial Showcase
+             ======================================================== -->
+        <section class="ph-hero-section">
+          <div class="ph-hero-container">
+            <div class="ph-hero-content">
+              <h1 class="ph-hero-title">Find Your<br>Next Book</h1>
+              <p class="ph-hero-desc">Discover a world where every page brings a new adventure. At Paper Haven, we curate a diverse collection of books.</p>
+              <button type="button" class="ph-btn-primary" id="ph-hero-explore-btn" data-nav-mode="paid">
+                <span>Explore Now</span>
+                <span class="ph-arrow">&rarr;</span>
+              </button>
             </div>
 
-            <!-- Carousel Bottom-Right Controls Cluster (Prev/Next Arrows & Dots) -->
-            <div class="hero-carousel-controls">
-              <button type="button" class="carousel-nav-btn hero-carousel-arrow is-prev" id="hero-carousel-prev-btn" aria-label="Previous Featured Slide" title="Previous Slide">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="15 18 9 12 15 6"></polyline></svg>
-              </button>
-
-              <!-- Carousel Indicators (4 Dots) -->
-              <div class="hero-carousel-dots" id="hero-carousel-dots">
-                <button type="button" class="hero-dot active" data-slide-index="0" aria-label="Slide 1: The Attention Advantage"></button>
-                <button type="button" class="hero-dot" data-slide-index="1" aria-label="Slide 2: Think and Grow Rich"></button>
-                <button type="button" class="hero-dot" data-slide-index="2" aria-label="Slide 3: The Ramayana &amp; Mahabharata"></button>
-                <button type="button" class="hero-dot" data-slide-index="3" aria-label="Slide 4: The Richest Man in Babylon"></button>
+            <!-- Arched Showcase Display -->
+            <div class="ph-hero-showcase">
+              <div class="ph-arches-row">
+                <!-- Arch 1: Atomic Habits -->
+                <div class="ph-arch-card card-left" data-book-slug="atomic-habits">
+                  <img src="covers/atomic-habits.svg" alt="Atomic Habits by James Clear" class="ph-arch-img">
+                </div>
+                <!-- Arch 2: Ikigai (Featured Center) -->
+                <div class="ph-arch-card card-center" data-book-slug="ikigai">
+                  <img src="covers/ikigai.svg" alt="Ikigai by Héctor García" class="ph-arch-img">
+                </div>
+                <!-- Arch 3: The Almanack of Naval Ravikant -->
+                <div class="ph-arch-card card-right" data-book-slug="naval-almanack">
+                  <img src="covers/naval-almanack.svg" alt="The Almanack of Naval Ravikant" class="ph-arch-img">
+                </div>
               </div>
-
-              <button type="button" class="carousel-nav-btn hero-carousel-arrow is-next" id="hero-carousel-next-btn" aria-label="Next Featured Slide" title="Next Slide">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </button>
+              <div class="ph-hero-dots">
+                <span class="ph-dot active" aria-label="Slide 1"></span>
+                <span class="ph-dot" aria-label="Slide 2"></span>
+                <span class="ph-dot" aria-label="Slide 3"></span>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- Legacy compatibility spotlight container -->
+        <!-- ========================================================
+             2. AUTHOR HIGHLIGHTS STRIP
+             4 Circular Avatar Pills
+             ======================================================== -->
+        <section class="ph-author-strip">
+          <button type="button" class="ph-author-pill" data-author="James Clear">
+            <img src="covers/author-james-clear.svg" alt="James Clear" class="ph-author-avatar">
+            <span class="ph-author-text">Latest from James Clear &gt;</span>
+          </button>
+          <button type="button" class="ph-author-pill" data-author="Napoleon Hill">
+            <img src="covers/author-napoleon-hill.svg" alt="Napoleon Hill" class="ph-author-avatar">
+            <span class="ph-author-text">Latest from Napoleon Hill &gt;</span>
+          </button>
+          <button type="button" class="ph-author-pill" data-author="Robert Kiyosaki">
+            <img src="covers/author-robert-kiyosaki.svg" alt="Robert Kiyosaki" class="ph-author-avatar">
+            <span class="ph-author-text">Latest from Robert Kiyosaki &gt;</span>
+          </button>
+          <button type="button" class="ph-author-pill" data-author="Brian Tracy">
+            <img src="covers/author-brian-tracy.svg" alt="Brian Tracy" class="ph-author-avatar">
+            <span class="ph-author-text">Latest from Brian Tracy &gt;</span>
+          </button>
+        </section>
+
+        <!-- ========================================================
+             3. RECOMMENDED FOR YOU (EDITORIAL CAROUSEL / GRID)
+             4 Curated Best-in-Class Books with Star Rating & Cart Action
+             ======================================================== -->
+        <section class="ph-recommended-section">
+          <div class="ph-section-header">
+            <h2 class="ph-section-title">Recommended For You</h2>
+            <button type="button" class="ph-see-all" data-nav-mode="paid">See all &gt;</button>
+          </div>
+
+          <div class="ph-recommended-grid">
+            <!-- Book 1: Emotional Intelligence -->
+            <article class="ph-book-card" data-book-slug="emotional-intelligence">
+              <div class="ph-book-media">
+                <img src="covers/emotional-intelligence.svg" alt="Emotional Intelligence" class="ph-book-img">
+              </div>
+              <div class="ph-book-rating">★ 5.0</div>
+              <h3 class="ph-book-title" title="Emotional intelligence">Emotional intelligence</h3>
+              <p class="ph-book-author">Daniel Goleman</p>
+              <div class="ph-book-footer">
+                <span class="ph-book-price">$32</span>
+                <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart" data-title="Emotional Intelligence" data-price="32.00">Add to cart</button>
+              </div>
+            </article>
+
+            <!-- Book 2: How to talk to anyone -->
+            <article class="ph-book-card" data-book-slug="how-to-talk-to-anyone">
+              <div class="ph-book-media">
+                <img src="covers/how-to-talk-to-anyone.svg" alt="How to talk to anyone" class="ph-book-img">
+              </div>
+              <div class="ph-book-rating">★ 5.0</div>
+              <h3 class="ph-book-title" title="How to talk to anyone">How to talk to anyone</h3>
+              <p class="ph-book-author">Leil Lowndes</p>
+              <div class="ph-book-footer">
+                <span class="ph-book-price">$32</span>
+                <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart" data-title="How to talk to anyone" data-price="32.00">Add to cart</button>
+              </div>
+            </article>
+
+            <!-- Book 3: Who Moved My Cheese -->
+            <article class="ph-book-card" data-book-slug="who-moved-my-cheese">
+              <div class="ph-book-media">
+                <img src="covers/who-moved-my-cheese.svg" alt="Who Moved My Cheese" class="ph-book-img">
+              </div>
+              <div class="ph-book-rating">★ 4.9</div>
+              <h3 class="ph-book-title" title="Who Moved My Cheese">Who Moved My Cheese</h3>
+              <p class="ph-book-author">Spencer Johnson</p>
+              <div class="ph-book-footer">
+                <span class="ph-book-price">$32</span>
+                <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart" data-title="Who Moved My Cheese" data-price="32.00">Add to cart</button>
+              </div>
+            </article>
+
+            <!-- Book 4: The Psychology of Money -->
+            <article class="ph-book-card" data-book-slug="psychology-of-money">
+              <div class="ph-book-media">
+                <img src="covers/psychology-of-money.svg" alt="The Psychology of Money" class="ph-book-img">
+              </div>
+              <div class="ph-book-rating">★ 5.0</div>
+              <h3 class="ph-book-title" title="The Psychology of Money">The Psychology of Money</h3>
+              <p class="ph-book-author">Morgan Housel</p>
+              <div class="ph-book-footer">
+                <span class="ph-book-price">$32</span>
+                <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart" data-title="The Psychology of Money" data-price="32.00">Add to cart</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             4. CATEGORY SECTION
+             Warm Editorial Category Cards
+             ======================================================== -->
+        <section class="ph-category-section">
+          <div class="ph-section-header">
+            <h2 class="ph-section-title">Category</h2>
+            <button type="button" class="ph-see-all" id="ph-cat-see-all-btn" data-nav-mode="paid">See all &gt;</button>
+          </div>
+
+          <div class="ph-category-grid">
+            <button type="button" class="ph-category-card" data-category="Self-Help">
+              <span class="ph-category-icon">🧠</span>
+              <span class="ph-category-name">Self-Help</span>
+              <span class="ph-category-count">65 books</span>
+            </button>
+            <button type="button" class="ph-category-card" data-category="Finance">
+              <span class="ph-category-icon">📈</span>
+              <span class="ph-category-name">Finance &amp; Money</span>
+              <span class="ph-category-count">48 books</span>
+            </button>
+            <button type="button" class="ph-category-card" data-category="Psychology">
+              <span class="ph-category-icon">✨</span>
+              <span class="ph-category-name">Psychology</span>
+              <span class="ph-category-count">54 books</span>
+            </button>
+            <button type="button" class="ph-category-card" data-category="Philosophy">
+              <span class="ph-category-icon">🏛️</span>
+              <span class="ph-category-name">Philosophy</span>
+              <span class="ph-category-count">39 books</span>
+            </button>
+            <button type="button" class="ph-category-card" data-category="Classics">
+              <span class="ph-category-icon">📜</span>
+              <span class="ph-category-name">Classics</span>
+              <span class="ph-category-count">82 books</span>
+            </button>
+            <button type="button" class="ph-category-card" data-category="Fiction">
+              <span class="ph-category-icon">📚</span>
+              <span class="ph-category-name">Fiction</span>
+              <span class="ph-category-count">94 books</span>
+            </button>
+            <button type="button" class="ph-category-card" data-category="Coding">
+              <span class="ph-category-icon">💻</span>
+              <span class="ph-category-name">Tech &amp; Coding</span>
+              <span class="ph-category-count">31 books</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             3. BESTSELLERS OF THE WEEK (4x2 GRID WITH EXACT REAL COVERS)
+             ======================================================== -->
+        <section class="blocksy-bestsellers-section">
+          <div class="blocksy-section-header">
+            <div class="blocksy-section-title-wrap">
+              <span class="blocksy-section-kicker">EXPLORE OUR BESTSELLERS</span>
+              <h2 class="blocksy-section-title">Bestsellers of the Week</h2>
+            </div>
+            <div class="blocksy-filter-tabs">
+              <button type="button" class="blocksy-filter-tab active" data-tab="all">All Books</button>
+              <button type="button" class="blocksy-filter-tab" data-tab="fiction">Fiction</button>
+              <button type="button" class="blocksy-filter-tab" data-tab="non-fiction">Non-Fiction</button>
+              <button type="button" class="blocksy-filter-tab" data-tab="science">Science</button>
+              <button type="button" class="blocksy-filter-tab" data-tab="biography">Biography</button>
+            </div>
+          </div>
+
+          <div class="blocksy-book-grid">
+            <!-- Book 1: Anxiety Unmasked -->
+            <article class="blocksy-book-card" data-book-slug="anxiety-unmasked">
+              <div class="blocksy-card-media">
+                <img src="covers/blocksy-anxiety-unmasked.png" alt="Anxiety Unmasked" class="blocksy-card-img" loading="eager">
+                <div class="blocksy-card-actions">
+                  <button type="button" class="blocksy-card-action-btn" title="Add to Wishlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+                  <button type="button" class="blocksy-card-action-btn" title="Compare"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg></button>
+                  <button type="button" class="blocksy-card-action-btn quick-view-trigger" data-slug="anxiety-unmasked" title="Quick View"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                </div>
+              </div>
+              <span class="blocksy-card-cat">Psychology</span>
+              <h3 class="blocksy-card-title">Anxiety Unmasked</h3>
+              <span class="blocksy-card-author">Dr. Laura Vance</span>
+              <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(18)</span></div>
+              <div class="blocksy-card-footer">
+                <span class="blocksy-card-price">$14.00</span>
+                <button type="button" class="blocksy-btn-add-cart" data-title="Anxiety Unmasked" data-price="14.00">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                  <span>Add to cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Book 2: Astral Journey -->
+            <article class="blocksy-book-card" data-book-slug="astral-journey">
+              <div class="blocksy-card-media">
+                <img src="covers/blocksy-astral-journey.png" alt="Astral Journey" class="blocksy-card-img" loading="eager">
+                <div class="blocksy-card-actions">
+                  <button type="button" class="blocksy-card-action-btn" title="Add to Wishlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+                  <button type="button" class="blocksy-card-action-btn" title="Compare"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg></button>
+                  <button type="button" class="blocksy-card-action-btn quick-view-trigger" data-slug="astral-journey" title="Quick View"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                </div>
+              </div>
+              <span class="blocksy-card-cat">Fantasy</span>
+              <h3 class="blocksy-card-title">Astral Journey</h3>
+              <span class="blocksy-card-author">K. R. Thorne</span>
+              <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(24)</span></div>
+              <div class="blocksy-card-footer">
+                <span class="blocksy-card-price">$28.00</span>
+                <button type="button" class="blocksy-btn-add-cart" data-title="Astral Journey" data-price="28.00">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                  <span>Add to cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Book 3: Autumn Journey -->
+            <article class="blocksy-book-card" data-book-slug="autumn-journey">
+              <div class="blocksy-card-media">
+                <img src="covers/blocksy-autumn-journey.png" alt="Autumn Journey" class="blocksy-card-img" loading="eager">
+                <div class="blocksy-card-actions">
+                  <button type="button" class="blocksy-card-action-btn" title="Add to Wishlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+                  <button type="button" class="blocksy-card-action-btn" title="Compare"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg></button>
+                  <button type="button" class="blocksy-card-action-btn quick-view-trigger" data-slug="autumn-journey" title="Quick View"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                </div>
+              </div>
+              <span class="blocksy-card-cat">Romance</span>
+              <h3 class="blocksy-card-title">Autumn Journey</h3>
+              <span class="blocksy-card-author">Clara Bennett</span>
+              <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(15)</span></div>
+              <div class="blocksy-card-footer">
+                <span class="blocksy-card-price">$16.00</span>
+                <button type="button" class="blocksy-btn-add-cart" data-title="Autumn Journey" data-price="16.00">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                  <span>Add to cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Book 4: Best Italian Cuisines -->
+            <article class="blocksy-book-card" data-book-slug="italian-cuisines">
+              <div class="blocksy-card-media">
+                <img src="covers/blocksy-italian-cuisines.png" alt="Best Italian Cuisines" class="blocksy-card-img" loading="eager">
+                <div class="blocksy-card-actions">
+                  <button type="button" class="blocksy-card-action-btn" title="Add to Wishlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+                  <button type="button" class="blocksy-card-action-btn" title="Compare"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg></button>
+                  <button type="button" class="blocksy-card-action-btn quick-view-trigger" data-slug="italian-cuisines" title="Quick View"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                </div>
+              </div>
+              <span class="blocksy-card-cat">Cooking</span>
+              <h3 class="blocksy-card-title">Best Italian Cuisines</h3>
+              <span class="blocksy-card-author">Chef Marco Bellini</span>
+              <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(32)</span></div>
+              <div class="blocksy-card-footer">
+                <span class="blocksy-card-price">$22.00</span>
+                <button type="button" class="blocksy-btn-add-cart" data-title="Best Italian Cuisines" data-price="22.00">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                  <span>Add to cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Book 5: Catering Service -->
+            <article class="blocksy-book-card" data-book-slug="catering-service">
+              <div class="blocksy-card-media">
+                <img src="covers/blocksy-catering-service.png" alt="Catering Service" class="blocksy-card-img" loading="lazy">
+                <div class="blocksy-card-actions">
+                  <button type="button" class="blocksy-card-action-btn" title="Add to Wishlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+                  <button type="button" class="blocksy-card-action-btn" title="Compare"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg></button>
+                  <button type="button" class="blocksy-card-action-btn quick-view-trigger" data-slug="catering-service" title="Quick View"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                </div>
+              </div>
+              <span class="blocksy-card-cat">Gastronomy</span>
+              <h3 class="blocksy-card-title">Catering Service</h3>
+              <span class="blocksy-card-author">Elena Rostova</span>
+              <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(11)</span></div>
+              <div class="blocksy-card-footer">
+                <span class="blocksy-card-price">$19.00</span>
+                <button type="button" class="blocksy-btn-add-cart" data-title="Catering Service" data-price="19.00">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                  <span>Add to cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Book 6: Delicious Food -->
+            <article class="blocksy-book-card" data-book-slug="delicious-food">
+              <div class="blocksy-card-media">
+                <img src="covers/blocksy-delicious-food.png" alt="Delicious Food" class="blocksy-card-img" loading="lazy">
+                <div class="blocksy-card-actions">
+                  <button type="button" class="blocksy-card-action-btn" title="Add to Wishlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+                  <button type="button" class="blocksy-card-action-btn" title="Compare"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg></button>
+                  <button type="button" class="blocksy-card-action-btn quick-view-trigger" data-slug="delicious-food" title="Quick View"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                </div>
+              </div>
+              <span class="blocksy-card-cat">Cooking</span>
+              <h3 class="blocksy-card-title">Delicious Food</h3>
+              <span class="blocksy-card-author">Gourmet Guild</span>
+              <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(29)</span></div>
+              <div class="blocksy-card-footer">
+                <span class="blocksy-card-price">$24.00</span>
+                <button type="button" class="blocksy-btn-add-cart" data-title="Delicious Food" data-price="24.00">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                  <span>Add to cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Book 7: Discover -->
+            <article class="blocksy-book-card" data-book-slug="discover">
+              <div class="blocksy-card-media">
+                <img src="covers/blocksy-discover.png" alt="Discover" class="blocksy-card-img" loading="lazy">
+                <div class="blocksy-card-actions">
+                  <button type="button" class="blocksy-card-action-btn" title="Add to Wishlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+                  <button type="button" class="blocksy-card-action-btn" title="Compare"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg></button>
+                  <button type="button" class="blocksy-card-action-btn quick-view-trigger" data-slug="discover" title="Quick View"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                </div>
+              </div>
+              <span class="blocksy-card-cat">Science</span>
+              <h3 class="blocksy-card-title">Discover</h3>
+              <span class="blocksy-card-author">Dr. Neil Mercer</span>
+              <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(41)</span></div>
+              <div class="blocksy-card-footer">
+                <span class="blocksy-card-price">$18.00</span>
+                <button type="button" class="blocksy-btn-add-cart" data-title="Discover" data-price="18.00">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                  <span>Add to cart</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Book 8: Economic Opportunity -->
+            <article class="blocksy-book-card" data-book-slug="economic-opportunity">
+              <div class="blocksy-card-media">
+                <img src="covers/blocksy-economic-opportunity.png" alt="Economic Opportunity" class="blocksy-card-img" loading="lazy">
+                <div class="blocksy-card-actions">
+                  <button type="button" class="blocksy-card-action-btn" title="Add to Wishlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+                  <button type="button" class="blocksy-card-action-btn" title="Compare"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg></button>
+                  <button type="button" class="blocksy-card-action-btn quick-view-trigger" data-slug="economic-opportunity" title="Quick View"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                </div>
+              </div>
+              <span class="blocksy-card-cat">Business</span>
+              <h3 class="blocksy-card-title">Economic Opportunity</h3>
+              <span class="blocksy-card-author">Prof. Raymond Scott</span>
+              <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(37)</span></div>
+              <div class="blocksy-card-footer">
+                <span class="blocksy-card-price">$25.00</span>
+                <button type="button" class="blocksy-btn-add-cart" data-title="Economic Opportunity" data-price="25.00">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                  <span>Add to cart</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             4. AUTHOR OF THE MONTH BANNER (STEPHEN KING WITH REAL PORTRAIT)
+             ======================================================== -->
+        <section class="blocksy-author-section">
+          <div class="blocksy-author-banner">
+            <div class="blocksy-author-meta">
+              <div class="blocksy-author-kicker-row">
+                <span class="blocksy-author-kicker-pill">AUTHOR OF THE MONTH</span>
+              </div>
+              <h2 class="blocksy-author-name">Stephen King</h2>
+              <span class="blocksy-author-accolades">Master of Contemporary Suspense • Over 350M Copies Sold</span>
+              <blockquote class="blocksy-author-quote">
+                "Books are a uniquely portable magic. They let you travel without moving your feet and explore countless human souls across all of eternity."
+              </blockquote>
+              <div>
+                <button type="button" class="blocksy-btn-primary" id="author-spotlight-btn">
+                  <span>Discover Author's Books</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 7"></polyline></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="blocksy-author-art">
+              <div class="blocksy-author-frame">
+                <img src="covers/blocksy-author-stephen-king.png" alt="Stephen King Portrait" class="blocksy-author-portrait">
+                <div class="blocksy-author-wreath-badge">👑 Featured Laureate</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             5. VALUE PROPOSITIONS STRIP
+             ======================================================== -->
+        <section class="blocksy-values-section">
+          <div class="blocksy-values-container">
+            <div class="blocksy-val-item">
+              <div class="blocksy-val-icon-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+              </div>
+              <div class="blocksy-val-info">
+                <strong class="blocksy-val-title">Free Delivery</strong>
+                <span class="blocksy-val-desc">On orders over $50</span>
+              </div>
+            </div>
+
+            <div class="blocksy-val-item">
+              <div class="blocksy-val-icon-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <div class="blocksy-val-info">
+                <strong class="blocksy-val-title">Buyer Protection</strong>
+                <span class="blocksy-val-desc">30-day money back</span>
+              </div>
+            </div>
+
+            <div class="blocksy-val-item">
+              <div class="blocksy-val-icon-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <div class="blocksy-val-info">
+                <strong class="blocksy-val-title">24/7 Support</strong>
+                <span class="blocksy-val-desc">Friendly customer care</span>
+              </div>
+            </div>
+
+            <div class="blocksy-val-item">
+              <div class="blocksy-val-icon-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+              </div>
+              <div class="blocksy-val-info">
+                <strong class="blocksy-val-title">Secure Payment</strong>
+                <span class="blocksy-val-desc">100% Encrypted checkout</span>
+              </div>
+            </div>
+
+            <div class="blocksy-val-item">
+              <div class="blocksy-val-icon-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
+              </div>
+              <div class="blocksy-val-info">
+                <strong class="blocksy-val-title">Daily Deals</strong>
+                <span class="blocksy-val-desc">Save up to 40% off</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             6. BLOCKSY MEGA FOOTER (#11161e)
+             ======================================================== -->
+        <footer class="blocksy-mega-footer">
+          <div class="blocksy-footer-container">
+            <div class="blocksy-footer-col">
+              <div class="blocksy-footer-brand">
+                <span>BOOKSTORE<span class="blocksy-brand-dot">•</span></span>
+              </div>
+              <p class="blocksy-footer-desc">Your ultimate digital book sanctuary. Curated literary editions, legal public domain treasures, and immersive reading physics tailored for passionate readers worldwide.</p>
+              <div class="blocksy-footer-phone-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f25c05" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>+(84) - 5557 - 8912</span>
+              </div>
+            </div>
+
+            <div class="blocksy-footer-col">
+              <h4 class="blocksy-footer-heading">Quick Links</h4>
+              <ul class="blocksy-footer-links">
+                <li><a class="blocksy-footer-link" data-nav-mode="home">Home</a></li>
+                <li><a class="blocksy-footer-link" data-nav-mode="paid">Shop</a></li>
+                <li><a class="blocksy-footer-link" id="footer-authors-link">Authors</a></li>
+                <li><a class="blocksy-footer-link" id="footer-about-link">About Us</a></li>
+                <li><a class="blocksy-footer-link" id="footer-news-link">Latest News</a></li>
+                <li><a class="blocksy-footer-link" id="footer-contact-link">Contact Us</a></li>
+              </ul>
+            </div>
+
+            <div class="blocksy-footer-col">
+              <h4 class="blocksy-footer-heading">Top Categories</h4>
+              <ul class="blocksy-footer-links">
+                <li><a class="blocksy-footer-link" data-category="Art">Art &amp; Design</a></li>
+                <li><a class="blocksy-footer-link" data-category="Self-Help">Self-Help</a></li>
+                <li><a class="blocksy-footer-link" data-category="Science">Science &amp; Nature</a></li>
+                <li><a class="blocksy-footer-link" data-category="Fiction">Fiction &amp; Literature</a></li>
+                <li><a class="blocksy-footer-link" data-category="Romance">Romance</a></li>
+                <li><a class="blocksy-footer-link" data-category="Cooking">Cooking &amp; Recipes</a></li>
+              </ul>
+            </div>
+
+            <div class="blocksy-footer-col">
+              <h4 class="blocksy-footer-heading">Customer Care</h4>
+              <ul class="blocksy-footer-links">
+                <li><a class="blocksy-footer-link" id="footer-order-track-link">Order Tracking</a></li>
+                <li><a class="blocksy-footer-link" id="footer-wishlist-link">Wishlist</a></li>
+                <li><a class="blocksy-footer-link" id="footer-account-link">My Account</a></li>
+                <li><a class="blocksy-footer-link" href="/privacy.html">Privacy Policy</a></li>
+                <li><a class="blocksy-footer-link" href="/terms.html">Terms &amp; Conditions</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="blocksy-footer-bottom">
+            <span>&copy; 2026 BOOKSTORE. All Rights Reserved. Built with Blocksy standard design.</span>
+            <span>🔒 Guaranteed Safe &amp; Secure Checkout</span>
+          </div>
+        </footer>
+
+        <!-- ========================================================
+             7. SINGLE PRODUCT MODAL (ASTRAL JOURNEY & QUICK VIEW)
+             ======================================================== -->
+        <div id="blocksy-product-modal" class="blocksy-product-modal" role="dialog" aria-modal="true" aria-hidden="true">
+          <div class="blocksy-modal-content">
+            <button type="button" class="blocksy-modal-close-btn" id="close-product-modal-btn" aria-label="Close">✕</button>
+            <div class="blocksy-product-grid">
+              <div class="blocksy-product-gallery">
+                <img id="product-modal-img" src="covers/blocksy-astral-journey-large.png" alt="Astral Journey" class="blocksy-product-main-img">
+              </div>
+              <div class="blocksy-product-info">
+                <span class="blocksy-product-crumb" id="product-modal-crumb">Home / Fantasy / Astral Journey</span>
+                <h2 class="blocksy-product-title" id="product-modal-title">Astral Journey</h2>
+                <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(12 customer reviews)</span></div>
+                <div class="blocksy-product-price" id="product-modal-price">$28.00</div>
+                <p class="blocksy-product-desc" id="product-modal-desc">
+                  Astral Journey plunges the reader into an evocative exploration of realms beyond the physical senses. Featuring profound character architecture, metaphysical mystery, and lush narrative pacing, this unabridged edition is a pinnacle of modern imaginative fiction.
+                </p>
+                <div class="blocksy-product-cart-row">
+                  <div class="blocksy-qty-picker">
+                    <button type="button" class="blocksy-qty-btn" id="product-qty-minus">-</button>
+                    <input type="text" class="blocksy-qty-input" id="product-qty-input" value="1" readonly>
+                    <button type="button" class="blocksy-qty-btn" id="product-qty-plus">+</button>
+                  </div>
+                  <button type="button" class="blocksy-btn-primary" id="product-add-to-cart-btn" style="padding:12px 24px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                    <span>Add to cart</span>
+                  </button>
+                </div>
+                <div class="blocksy-safe-checkout-box">
+                  <span class="blocksy-safe-checkout-title">Guaranteed Safe Checkout</span>
+                  <div style="font-size:18px; letter-spacing: 4px;">💳 🛡️ 🔒 ⚡</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================
+             8. POPULATED CART FLOW MODAL (/cart/)
+             ======================================================== -->
+        <div id="blocksy-cart-modal" class="blocksy-cart-modal" role="dialog" aria-modal="true" aria-hidden="true">
+          <div class="blocksy-modal-content" style="max-width: 1000px;">
+            <button type="button" class="blocksy-modal-close-btn" id="close-cart-modal-btn" aria-label="Close">✕</button>
+
+            <!-- 10-Minute Urgency Reservation Banner -->
+            <div class="blocksy-cart-urgency-banner" id="cart-urgency-banner">
+              <span>🔥</span>
+              <span>Hurry up! Your selected items are in high demand! Your cart will be reserved for <strong id="cart-urgency-timer">09:57</strong> minutes.</span>
+            </div>
+
+            <!-- Free Shipping Progress -->
+            <div class="blocksy-cart-progress-box">
+              <div class="blocksy-cart-progress-label">Add <strong>$22.00</strong> more to get free shipping!</div>
+              <div class="blocksy-cart-progress-bar">
+                <div class="blocksy-cart-progress-fill" style="width: 56%;"></div>
+              </div>
+            </div>
+
+            <div class="blocksy-cart-layout">
+              <div>
+                <table class="blocksy-cart-table">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Price</th>
+                      <th>Quantity</th>
+                      <th>Subtotal</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="blocksy-cart-tbody">
+                    <tr>
+                      <td>
+                        <div class="blocksy-cart-item-row">
+                          <img src="covers/blocksy-astral-journey.png" alt="Astral Journey" class="blocksy-cart-item-thumb">
+                          <div>
+                            <strong style="color:#111827; font-size:14px;">Astral Journey</strong>
+                            <div style="font-size:12px; color:#6b7280;">Hardcover Edition</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td style="font-weight:700;">$28.00</td>
+                      <td>
+                        <div class="blocksy-qty-picker">
+                          <button type="button" class="blocksy-qty-btn" id="cart-qty-minus">-</button>
+                          <input type="text" class="blocksy-qty-input" id="cart-qty-input" value="1" readonly>
+                          <button type="button" class="blocksy-qty-btn" id="cart-qty-plus">+</button>
+                        </div>
+                      </td>
+                      <td style="font-weight:800; color:#111827;" id="cart-item-subtotal">$28.00</td>
+                      <td>
+                        <button type="button" id="cart-item-remove-btn" style="background:transparent; border:none; cursor:pointer; color:#9ca3af; font-size:16px;">✕</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Cart Totals Card -->
+              <div class="blocksy-cart-totals-card">
+                <h3 class="blocksy-cart-totals-title">Cart totals</h3>
+                <div class="blocksy-cart-totals-row">
+                  <span>Subtotal</span>
+                  <strong id="cart-totals-sub">$28.00</strong>
+                </div>
+                <div class="blocksy-cart-totals-row">
+                  <span>Shipping</span>
+                  <span>Flat rate: $5.00</span>
+                </div>
+                <div class="blocksy-cart-totals-row total">
+                  <span>Total</span>
+                  <strong style="color:var(--blocksy-primary, #f25c05);" id="cart-totals-grand">$33.00</strong>
+                </div>
+                <button type="button" class="blocksy-btn-primary" id="cart-proceed-checkout-btn" style="width:100%; justify-content:center; margin-top:18px;">
+                  <span>Proceed to checkout</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+<!-- Legacy compatibility spotlight container -->
         <section id="gpb-spotlight-card" class="gpb-spotlight-card" style="display:none;" aria-hidden="true">
           <div class="gpb-spotlight-meta">
             <span class="gpb-spotlight-badge">⭐ PREMIER EDITION • UNABRIDGED</span>
@@ -979,38 +1323,6 @@
           </div>
           <div id="recent-books-grid" class="bookshelf-grid">
             <!-- Populated dynamically by app.js -->
-          </div>
-        </div>
-
-        <!-- SECTION RC: LIREA RECOMMENDATIONS & CUSTOMERS ALSO BOUGHT CAROUSEL -->
-        <div id="kindle-recommendations-section" class="kindle-recommendations-section shelf-tier-block" style="display: none;">
-          <div class="kindle-rec-header">
-            <div class="kindle-rec-header-left">
-              <div class="kindle-rec-tag-row">
-                <span class="kindle-rec-badge">LIRÉA ALGORITHM</span>
-                <span class="kindle-rec-affinity-pill" id="kindle-rec-affinity-pill">High Reader Affinity</span>
-              </div>
-              <h3 class="kindle-rec-title" id="kindle-rec-heading">Customers who read <span id="kindle-rec-seed-book">The Architecture of Focus</span> also bought</h3>
-              <p class="kindle-rec-sub" id="kindle-rec-subheading">Curated based on your Liréa reading history in Self-Help &amp; Mindset Mastery</p>
-            </div>
-            <div class="kindle-rec-controls">
-              <button type="button" class="kindle-rec-arrow-btn" id="kindle-rec-prev-btn" aria-label="Previous recommendations" title="Previous page">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-              </button>
-              <span class="kindle-rec-counter" id="kindle-rec-counter">1 of 3</span>
-              <button type="button" class="kindle-rec-arrow-btn" id="kindle-rec-next-btn" aria-label="Next recommendations" title="Next page">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </button>
-            </div>
-          </div>
-          <div class="kindle-rec-carousel-container">
-            <div id="kindle-rec-track" class="kindle-rec-track" role="region" aria-label="Recommended Books">
-              <!-- Rendered dynamically by app.js -->
-            </div>
           </div>
         </div>
 

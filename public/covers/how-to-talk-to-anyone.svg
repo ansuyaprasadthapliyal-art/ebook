@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450">
+  <rect width="100%" height="100%" fill="#ffdd00"/>
+  <text x="150" y="55" font-family="'Inter', sans-serif" font-size="15" font-weight="800" letter-spacing="2" text-anchor="middle" fill="#d81b60">LEIL LOWNDES</text>
+  <text x="150" y="125" font-family="'Inter', sans-serif" font-size="36" font-weight="900" letter-spacing="1" text-anchor="middle" fill="#0077b6">HOW TO</text>
+  <text x="150" y="175" font-family="'Inter', sans-serif" font-size="36" font-weight="900" letter-spacing="1" text-anchor="middle" fill="#0077b6">TALK TO</text>
+  <text x="150" y="225" font-family="'Inter', sans-serif" font-size="34" font-weight="900" letter-spacing="1" text-anchor="middle" fill="#0077b6">ANYONE</text>
+  
+  <rect x="25" y="265" width="250" height="140" fill="#ffffff" rx="8"/>
+  <text x="70" y="335" font-family="'Inter', sans-serif" font-size="56" font-weight="900" fill="#e63946">92</text>
+  <text x="140" y="305" font-family="'Inter', sans-serif" font-size="14" font-weight="800" fill="#111">Little</text>
+  <text x="140" y="325" font-family="'Inter', sans-serif" font-size="14" font-weight="800" fill="#111">Tricks</text>
+  <text x="45" y="375" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#222">for Big Success in Relationships</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <rect x="0" y="270" width="300" height="180" fill="#0f141a"/>
+  <text x="30" y="60" font-family="'Inter', sans-serif" font-size="9" letter-spacing="1.5" fill="#d32f2f" font-weight="700">THE NUMBER ONE BESTSELLER</text>
+  <text x="30" y="95" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" fill="#c62828">Daniel Goleman</text>
+  <text x="30" y="145" font-family="'Playfair Display', Georgia, serif" font-size="32" font-weight="800" fill="#111827">Emotional</text>
+  <text x="30" y="185" font-family="'Playfair Display', Georgia, serif" font-size="32" font-weight="800" fill="#111827">Intelligence</text>
+  <text x="30" y="225" font-family="'Inter', sans-serif" font-size="11" fill="#4b5563">Why it can matter</text>
+  <text x="30" y="242" font-family="'Inter', sans-serif" font-size="11" fill="#4b5563">more than IQ</text>
+  <circle cx="110" cy="360" r="38" fill="#1a2332"/>
+  <path d="M80,390 Q110,330 140,390" fill="none" stroke="#ef4444" stroke-width="2"/>
+  <circle cx="110" cy="360" r="14" fill="#ef4444" opacity="0.75"/>
+</svg>

@@ -14074,3 +14074,82 @@ if (closeDetailsBtn) {
     }
   });
 }
+
+
+// ========================================================
+// PAPER HAVEN INTERACTIVE CONTROLLER
+// Theme switcher, Author filter, and Navigation routing
+// ========================================================
+(function initPaperHavenUI() {
+  function setupPH() {
+    // 1. Theme toggle button in profile dropdown
+    const themeBtn = document.getElementById('ph-theme-toggle-btn');
+    const themeLabel = document.getElementById('ph-theme-toggle-label');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const currentTheme = document.documentElement.getAttribute('data-app-theme');
+        const nextTheme = (currentTheme === 'dark') ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-app-theme', nextTheme);
+        try { localStorage.setItem('lirea_theme', nextTheme); } catch(err) {}
+        if (themeLabel) {
+          themeLabel.textContent = nextTheme === 'dark' ? 'Obsidian Dark' : 'Warm Cream';
+        }
+      });
+    }
+
+    // 2. Author Pills Filter
+    document.querySelectorAll('.ph-author-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const author = pill.getAttribute('data-author');
+        const searchInput = document.getElementById('library-search');
+        if (searchInput) {
+          searchInput.value = author;
+          searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+          searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    });
+
+    // 3. Category cards filter
+    document.querySelectorAll('.ph-category-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const cat = card.getAttribute('data-category');
+        const searchInput = document.getElementById('library-search');
+        if (searchInput) {
+          searchInput.value = cat;
+          searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+          searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    });
+
+    // 4. Hero Arch Book Clicks (open book info / preview)
+    document.querySelectorAll('.ph-arch-card, .ph-book-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        // If clicked on add-to-cart button, don't trigger book open
+        if (e.target.closest('.ph-btn-add-cart')) return;
+        const slug = card.getAttribute('data-book-slug');
+        if (slug) {
+          const quickBtn = document.querySelector(`.quick-view-trigger[data-slug="${slug}"]`);
+          if (quickBtn) {
+            quickBtn.click();
+          } else {
+            const searchInput = document.getElementById('library-search');
+            if (searchInput) {
+              const title = card.querySelector('.ph-book-title')?.textContent || slug;
+              searchInput.value = title;
+              searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+          }
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupPH);
+  } else {
+    setupPH();
+  }
+})();

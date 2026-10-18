@@ -11,11 +11,16 @@ import './reader/xray.js';
 import './search/library-search.js';
 import './reader/index.js';
 import { initBookImporter } from './importer/book-importer.js';
+import { initBlocksyStore } from './blocksy/blocksy-store.js';
 
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => initBookImporter());
+    document.addEventListener('DOMContentLoaded', () => {
+      initBookImporter();
+      initBlocksyStore();
+    });
   } else {
     initBookImporter();
+    initBlocksyStore();
   }
 }
