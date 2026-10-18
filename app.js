@@ -14139,6 +14139,30 @@ if (closeDetailsBtn) {
         }
       });
     });
+
+    // 5. Popular Books Filter Tabs (All Books, Fiction, Non-Fiction, Science, Biography)
+    const filterTabs = document.querySelectorAll('.ph-filter-tab');
+    const popularCards = document.querySelectorAll('.ph-collection-section .ph-book-card');
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.getAttribute('data-tab') || 'all';
+        popularCards.forEach(card => {
+          if (filter === 'all') {
+            card.style.display = '';
+          } else {
+            const cat = (card.querySelector('.blocksy-card-cat')?.textContent || '').toLowerCase();
+            const text = (card.textContent || '').toLowerCase();
+            if (cat.includes(filter) || text.includes(filter)) {
+              card.style.display = '';
+            } else {
+              card.style.display = 'none';
+            }
+          }
+        });
+      });
+    });
   }
 
   if (document.readyState === 'loading') {
