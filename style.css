@@ -19151,12 +19151,17 @@ body, .app-shell, #view-library {
   }
 }
 
-/* User preference: Completely remove paid books, free books, and footer sections */
+/* User preference: Completely remove paid books, free books, footer, values section, continue reading banner, and category chips */
 #paid-books-section,
 #free-books-section,
 #library-master-header,
 .blocksy-mega-footer,
-footer.blocksy-mega-footer {
+footer.blocksy-mega-footer,
+.blocksy-values-section,
+#continue-reading-card,
+.continue-banner,
+#mobile-categories,
+.mobile-categories {
   display: none !important;
   visibility: hidden !important;
   height: 0 !important;

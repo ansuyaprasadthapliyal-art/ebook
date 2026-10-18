@@ -2872,13 +2872,13 @@ function renderBookshelf() {
     homeEmptySection.style.display = 'none';
   }
   if (continueBanner) {
-    continueBanner.style.display = (activeNavMode === 'recent' || isHome) ? 'flex' : 'none';
+    continueBanner.style.display = 'none';
   }
   if (mobileCategories) {
-    mobileCategories.style.display = 'flex';
+    mobileCategories.style.display = 'none';
   }
   if (libraryMasterHeader) {
-    libraryMasterHeader.style.display = 'flex';
+    libraryMasterHeader.style.display = 'none';
   }
   const heroCarouselSection = document.getElementById('lirea-hero-carousel-section');
   if (heroCarouselSection) {
@@ -2889,7 +2889,7 @@ function renderBookshelf() {
     spotlightCard.style.display = 'none';
   }
   if (libraryMasterHeader) {
-    libraryMasterHeader.style.display = isHome ? 'none' : 'flex';
+    libraryMasterHeader.style.display = 'none';
   }
   if (recentSection) {
     recentSection.style.display = (activeNavMode === 'recent' || isWishlist || isUploads) ? 'block' : 'none';
