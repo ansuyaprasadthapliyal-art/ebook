@@ -2465,40 +2465,55 @@ function renderContinueBanner() {
   if (!book) return;
 
   const totalPages = (book.pages && book.pages.length) ? book.pages.length : (book.pageCount || 120);
-  const prog = readingProgress[book.id] || { chapterIndex: 0, pageNumber: 1, pct: 8 };
+  const prog = readingProgress[book.id] || { chapterIndex: 0, pageNumber: 1, pct: 15 };
   const savedPage = Math.max(1, Math.min(totalPages, prog.pageNumber || 1));
   const chapTitle = getChapterTitleForPage(book, savedPage);
+  const coverUrl = book.customCoverUrl || book.coverUrl || book.coverImage || `covers/${book.id}.jpg?v=prev1`;
+  const wordsPerMinute = 220;
+  const pagesLeftInChapter = Math.max(1, Math.min(15, totalPages - savedPage));
+  const minsLeft = Math.max(1, Math.round((pagesLeftInChapter * 250) / wordsPerMinute));
+  const percent = Math.max(5, Math.min(100, prog.pct || Math.round((savedPage / totalPages) * 100)));
 
+  container.className = 'continue-reading-card continue-banner';
   container.innerHTML = `
-    <div class="continue-left">
-      <div class="mini-cover" style="background: ${book.coverGradient};">
-        <span>${escapeHTML(book.format)}</span>
-        <span>LIRÉA</span>
-      </div>
-      <div class="continue-meta">
-        <span class="continue-tag">Continue Reading • Page ${savedPage} of ${totalPages} (${escapeHTML(book.format)})</span>
-        <div class="continue-title">${escapeHTML(book.title)}</div>
-        <div class="continue-author">${escapeHTML(book.author)} — ${escapeHTML(chapTitle)}</div>
-        <div class="continue-progress-row">
-          <div class="mini-progress-track">
-            <div class="mini-progress-fill" style="width: ${prog.pct}%;"></div>
+    <div style="display:flex; align-items:center; gap:18px;">
+      <img src="${coverUrl}" alt="${escapeHTML(book.title)}" class="continue-reading-cover" loading="eager" onerror="this.onerror=null; this.src='covers/cover-fallback.svg';" />
+      <div>
+        <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.06em; color:#6B7280; text-transform:uppercase;">
+          CONTINUE READING • PAGE ${savedPage} OF ${totalPages} (${escapeHTML(book.format || 'PDF')})
+        </div>
+        <h3 style="margin:4px 0 2px; font-size:1.15rem; color:#111827; font-weight:700;">${escapeHTML(book.title)}</h3>
+        <div style="font-size:0.85rem; color:#4B5563;">
+          ${escapeHTML(book.author)} — ${escapeHTML(chapTitle)}
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; margin-top:8px;">
+          <div style="width:140px; height:6px; background:#E5E7EB; border-radius:99px; overflow:hidden;">
+            <div style="width:${percent}%; height:100%; background:#D97706; border-radius:99px;"></div>
           </div>
-          <span class="mini-progress-label">${prog.pct}% • Page ${savedPage}</span>
+          <span style="font-size:0.78rem; font-weight:600; color:#059669;">
+            ${percent}% • ~${minsLeft} mins left in Chapter
+          </span>
         </div>
       </div>
     </div>
-    <button class="resume-btn" type="button" data-open-book="${book.id}">
+    <button class="btn-continue-cta resume-btn" type="button" data-open-book="${book.id}" style="padding:10px 20px; border-radius:99px; border:1px solid #D1D5DB; background:#FFF; font-weight:700; cursor:pointer; color:#111827; display:inline-flex; align-items:center; gap:6px;">
       <span>Continue reading</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-        <path d="M5 12h14"></path>
-        <path d="m12 5 7 7-7 7"></path>
-      </svg>
+      <span aria-hidden="true">&rarr;</span>
     </button>
   `;
 
+  container.onclick = (e) => {
+    if (!e.target.closest('button')) {
+      handleBookCardClick(book.id);
+    }
+  };
+
   const btn = container.querySelector('[data-open-book]');
   if (btn) {
-    btn.addEventListener('click', () => handleBookCardClick(book.id));
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      handleBookCardClick(book.id);
+    });
   }
 }
 
@@ -2507,32 +2522,29 @@ function createBookCardHTML(book) {
     return window.createEditorialBookCardHTML(book);
   }
   const isImported = Boolean(book.isImported);
-  const prog = readingProgress[book.id] || { chapterIndex: 0, pageNumber: 1, pct: 0 };
   const isPaid = book.tier === 'paid' && !isImported;
   const owned = isImported || (isPaid && isBookOwned(book.id));
   const priceLabel = isImported ? 'UPLOADED' : (owned ? 'OWNED ✓' : (book.price || (isPaid ? '$12.99' : 'FREE')));
   const rankPrefix = book.rankBadge ? `${book.rankBadge} • ` : '';
-  const coverUrl = book.coverImage || book.customCoverUrl;
-  const coverBg = coverUrl
-    ? `background-image: url('${coverUrl}'); background-size: cover; background-position: center;`
-    : `background: ${book.coverGradient || '#19322c'};`;
+  const coverUrl = book.customCoverUrl || book.coverUrl || book.coverImage || `covers/${book.id}.jpg?v=prev1`;
 
   return `
-    <article class="book-card ${isImported ? 'is-imported-card' : ''} kindle-book-card" data-book-id="${book.id}">
-      <div class="book-cover-art" style="${coverBg}">
+    <article class="book-card lirea-marketplace-card ${isImported ? 'is-imported-card' : ''} kindle-book-card" data-book-id="${book.id}">
+      <div class="book-cover-art lirea-marketplace-cover-box" style="position:relative;">
+        <div class="book-card-cover-wrap lirea-clean-cover-wrap">
+          <img class="book-card-cover lirea-real-cover-img" src="${coverUrl}" alt="${escapeHTML(book.title)}" loading="lazy" onerror="this.onerror=null; this.src='covers/cover-fallback.svg';">
+        </div>
         <div class="cover-top-badges">
           ${isImported ? '<span class="price-badge gpb-uploaded-badge kindle-personal-badge">Uploaded</span>' : `<span class="price-badge ${owned ? 'owned kindle-owned-badge' : (isPaid ? 'paid kindle-edition-badge' : 'free kindle-ku-badge')}">${owned ? 'Owned ✓' : (isPaid ? 'Liréa Edition' : 'Free Sanctuary Reading')}</span>`}
           <span class="format-badge">${escapeHTML(book.format || 'PDF')}</span>
         </div>
-        <button type="button" class="gpb-card-overflow-btn" data-action="card-menu" data-book-id="" aria-label="More options for " title="More options">
+        <button type="button" class="gpb-card-overflow-btn" data-action="card-menu" data-book-id="${book.id}" aria-label="More options" title="More options">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
             <circle cx="12" cy="5" r="2"></circle>
             <circle cx="12" cy="12" r="2"></circle>
             <circle cx="12" cy="19" r="2"></circle>
           </svg>
         </button>
-        <div class="cover-center-title">${escapeHTML(book.title)}</div>
-        <div class="cover-seal-footer">Liréa Edition</div>
       </div>
       <div class="book-info">
         <div class="book-meta-row">
@@ -2542,18 +2554,18 @@ function createBookCardHTML(book) {
         <div class="book-card-rating-row lirea-edition-row">
           <span class="lirea-curated-badge" style="color:#0d9488; font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.04em;">Unabridged Digital Edition</span>
         </div>
-        <h3 class="book-title">${escapeHTML(book.title)}</h3>
+        <h3 class="book-title book-card-title">${escapeHTML(book.title)}</h3>
         <p class="book-author">${escapeHTML(book.author)}</p>
-        <div class="book-card-actions">
-          <span class="book-card-price-tag ${!isPaid || owned ? 'free' : ''}">${escapeHTML(priceLabel)}</span>
+        <div class="book-card-actions book-card-footer">
+          <span class="book-card-price-tag book-card-price ${!isPaid || owned ? 'free' : ''}">${escapeHTML(priceLabel)}</span>
           <div class="book-card-action-group">
             ${isPaid && !owned
               ? `
-                <button type="button" class="book-card-sample-btn kindle-sample-btn" data-action="sample" title="Read Free Sample">Read Sample</button>
+                <button type="button" class="book-card-sample-btn kindle-sample-btn btn-read-sample" data-action="sample" title="Read Free Sample">Read Sample</button>
                 <button type="button" class="book-card-cart-btn kindle-cart-btn" data-action="cart">Add to Cart</button>
                 <button type="button" class="book-card-buy-btn kindle-buy-1click-btn" data-action="buy" title="Buy now with 1-Click">Buy now with 1-Click</button>
               `
-              : `<button type="button" class="book-card-cart-btn kindle-read-now-btn" data-action="read">Read Now</button>`
+              : `<button type="button" class="book-card-cart-btn kindle-read-now-btn btn-read-sample" data-action="read">Read Now</button>`
             }
           </div>
         </div>
@@ -12557,40 +12569,42 @@ function renderKindleRecommendations() {
 
   track.innerHTML = recs.map(book => {
     const priceText = book.isImported ? 'UPLOADED' : (book.isOwned ? 'OWNED ✓' : (book.price || (book.isPaid ? '$12.99' : 'FREE')));
-    const coverUrl = book.coverImage || book.customCoverUrl;
+    const coverUrl = book.customCoverUrl || book.coverUrl || book.coverImage || `covers/${book.id}.jpg?v=prev1`;
     const coverImgSrc = coverUrl || 'covers/cover-fallback.svg';
     const badgeText = book.isOwned ? 'Owned ✓' : (book.isPaid ? 'Liréa Edition' : 'Free Sanctuary Reading');
     const badgeClass = book.isPaid ? '' : 'ku';
 
     return `
-      <article class="kindle-rec-card kindle-book-card" data-book-id="${escapeHTML(book.id)}">
-        <div class="kindle-rec-card-affinity">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00d68f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-          <span>${book.affinityPct}% Match</span>
+      <article class="kindle-rec-card algo-card kindle-book-card" data-book-id="${escapeHTML(book.id)}">
+        <div class="kindle-rec-card-affinity" style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:0.75rem; font-weight:700; color:#10B981; display:flex; align-items:center; gap:4px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            ${book.affinityPct || 98}% Match
+          </span>
+          <span class="kindle-rec-card-badge ${badgeClass}" style="position:static !important; font-size:0.68rem; padding:2px 8px; border-radius:4px; border:1px solid rgba(16,185,129,0.4); color:#34D399; background:transparent;">
+            ${escapeHTML(badgeText)}
+          </span>
         </div>
-        <div class="kindle-rec-card-cover-wrap">
-          <img class="kindle-rec-card-cover-img" src="${escapeHTML(coverImgSrc)}" alt="${escapeHTML(book.title)}" onerror="this.src='covers/cover-fallback.svg'" loading="lazy">
-          <span class="kindle-rec-card-badge ${badgeClass}">${escapeHTML(badgeText)}</span>
+        <div class="kindle-rec-card-cover-wrap algo-card-cover">
+          <img class="kindle-rec-card-cover-img" src="${escapeHTML(coverImgSrc)}" alt="${escapeHTML(book.title)}" onerror="this.onerror=null; this.src='covers/cover-fallback.svg';" loading="lazy">
         </div>
-        <div class="kindle-rec-card-info">
+        <div class="kindle-rec-card-info" style="display:flex; flex-direction:column; gap:4px; margin-top:6px;">
           <div class="kindle-rec-card-stars">
-            <span class="stars">★★★★★</span>
-            <span class="count">(${book.reviewCount})</span>
+            <span class="stars" style="color:#ffa41c;">★★★★★</span>
+            <span class="count" style="color:#9ca3af; font-size:0.75rem;">(${book.reviewCount})</span>
           </div>
-          <h4 class="kindle-rec-card-title" title="${escapeHTML(book.title)}">${escapeHTML(book.title)}</h4>
-          <p class="kindle-rec-card-author">${escapeHTML(book.author)}</p>
-          <div class="kindle-rec-card-price-row">
-            <span class="kindle-rec-card-price ${!book.isPaid || book.isOwned ? 'free' : ''}">${escapeHTML(priceText)}</span>
+          <h4 class="kindle-rec-card-title book-card-title" title="${escapeHTML(book.title)}" style="color:#F9FAFB !important; font-size:0.92rem; font-weight:700; margin:2px 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(book.title)}</h4>
+          <p class="kindle-rec-card-author" style="color:#9CA3AF !important; font-size:0.78rem; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(book.author)}</p>
+          <div class="kindle-rec-card-price-row" style="margin-top:4px;">
+            <span class="kindle-rec-card-price ${!book.isPaid || book.isOwned ? 'free' : ''}" style="color:#34D399; font-weight:700; font-size:0.85rem;">${escapeHTML(priceText)}</span>
           </div>
-          <div class="kindle-rec-actions">
+          <div class="kindle-rec-actions" style="margin-top:6px;">
             ${book.isPaid && !book.isOwned
               ? `
-                <button type="button" class="kindle-rec-buy-btn kindle-buy-1click-btn" data-action="buy" data-book-id="${escapeHTML(book.id)}" title="Buy now with 1-Click">Buy now with 1-Click</button>
-                <button type="button" class="kindle-rec-sample-btn kindle-sample-btn" data-action="sample" data-book-id="${escapeHTML(book.id)}">Read Sample</button>
+                <button type="button" class="kindle-rec-buy-btn kindle-buy-1click-btn btn-read-sample" data-action="buy" data-book-id="${escapeHTML(book.id)}" title="Buy now with 1-Click">Buy 1-Click</button>
+                <button type="button" class="kindle-rec-sample-btn kindle-sample-btn btn-read-sample" data-action="sample" data-book-id="${escapeHTML(book.id)}">Read Sample</button>
               `
-              : `<button type="button" class="kindle-rec-read-now-btn kindle-read-now-btn" data-action="read" data-book-id="${escapeHTML(book.id)}">Read Now</button>`
+              : `<button type="button" class="kindle-rec-read-now-btn kindle-read-now-btn btn-read-sample" data-action="read" data-book-id="${escapeHTML(book.id)}" style="width:100%; text-align:center;">Read Now</button>`
             }
           </div>
         </div>
@@ -14019,12 +14033,21 @@ function openGpbBookDetails(book) {
 
   if (priceEl) priceEl.textContent = 'Free Reading Sanctuary (All Editions Free)';
   if (descEl) {
-    descEl.textContent = book.excerpt || `Experience ${book.title} by ${book.author} — complete unabridged edition with authentic 2-page curl physics, curated typography, and Liréa Cloud Sync.`;
+    const rawExcerpt = book.excerpt || (Array.isArray(book.chapters) && book.chapters[0] && book.chapters[0].paragraphs && book.chapters[0].paragraphs[0]) || `Experience the complete unabridged edition of ${book.title} with high-fidelity typography, authentic page spreads, and Liréa Cloud Sync.`;
+    descEl.innerHTML = `
+      <div style="color:#4B5563; font-size:0.95rem; line-height:1.6; margin-bottom:12px;">
+        ${escapeHTML(book.synopsis || `Immerse yourself in "${book.title}" by ${book.author}. An unabridged collector edition with authentic page spreads, customizable reading typography, and Google sync.`)}
+      </div>
+      <div class="modal-excerpt-preview">
+        <em style="color:#111827; font-weight:600; display:block; margin-bottom:4px; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.04em; font-family:sans-serif;">Opening Passage:</em>
+        &ldquo;${escapeHTML(rawExcerpt)}&rdquo;
+      </div>
+    `;
   }
 
   if (coverBox) {
     const coverUrl = book.customCoverUrl || book.coverUrl || `covers/${book.id}.jpg?v=prev1`;
-    coverBox.innerHTML = `<img src="${escapeHTML(coverUrl)}" alt="${escapeHTML(book.title)}" style="width:100%; height:100%; object-fit:contain; background:#10141a; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,0.35);" onerror="this.src='logo-seal.png?v=3'">`;
+    coverBox.innerHTML = `<img src="${escapeHTML(coverUrl)}" alt="${escapeHTML(book.title)}" style="width:100%; height:100%; object-fit:contain; background:#10141a; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,0.35);" onerror="this.onerror=null; this.src='logo-seal.png?v=3';">`;
   }
 
   if (buyBtn) {
