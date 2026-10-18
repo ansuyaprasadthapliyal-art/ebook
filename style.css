@@ -19014,24 +19014,26 @@ body, .app-shell, #view-library {
 }
 
 /* ========================================================
-   CHOICE 4: THE MINIMALIST MUSEUM PLINTH
-   Unified 4-Column Grand Collection, 3D Book on Pedestal Plinth Shadow,
-   Ultra-Refined Minimalist Gallery Curation Typography & Sculptural Baseline
+   CHOICE 5: THE GLASSMORPHIC FROSTED STUDIO (APPLE & VERCEL LUXURY TECH)
+   Translucent Frosted Layering (backdrop-filter: blur), Inner White Sheen,
+   Elevated Floating Cover with Ambient Aura, Glassmorphic Caramel Action Pill
    ======================================================== */
 .ph-recommended-grid {
   display: grid !important;
   grid-template-columns: repeat(4, 1fr) !important;
-  gap: 36px 24px !important;
+  gap: 32px 24px !important;
 }
 
 .ph-book-card {
   display: flex !important;
   flex-direction: column !important;
-  background: #FFFFFF !important;
-  border: 1px solid rgba(229, 222, 212, 0.7) !important;
-  border-radius: 18px !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 22px !important;
   padding: 16px !important;
-  box-shadow: 0 4px 18px rgba(44, 39, 35, 0.04), 0 1px 3px rgba(44, 39, 35, 0.02) !important;
+  box-shadow: 0 8px 24px rgba(44, 39, 35, 0.04), 0 1px 3px rgba(44, 39, 35, 0.02), inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
   transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease, border-color 0.32s ease !important;
   cursor: pointer !important;
   height: 100% !important;
@@ -19039,22 +19041,22 @@ body, .app-shell, #view-library {
 }
 
 .ph-book-card:hover {
-  transform: translateY(-8px) !important;
-  border-color: #B37D44 !important;
-  box-shadow: 0 24px 48px rgba(44, 39, 35, 0.12), 0 6px 18px rgba(179, 125, 68, 0.15) !important;
+  transform: translateY(-8px) scale(1.008) !important;
+  border-color: rgba(179, 125, 68, 0.45) !important;
+  box-shadow: 0 22px 48px rgba(44, 39, 35, 0.1), 0 8px 22px rgba(179, 125, 68, 0.16), inset 0 1px 2px rgba(255, 255, 255, 1) !important;
 }
 
-/* 3D Museum Cover Resting on Pedestal Plinth Shadow */
+/* 3D Floating Cover Frame with Ambient Halo */
 .ph-cover-frame {
   position: relative !important;
   width: 100% !important;
   aspect-ratio: 1 / 1.48 !important;
-  border-radius: 12px !important;
+  border-radius: 14px !important;
   overflow: hidden !important;
   background: #FAF7F2 !important;
-  box-shadow: 0 12px 26px -4px rgba(44, 39, 35, 0.14), 0 4px 8px -2px rgba(44, 39, 35, 0.06) !important;
+  box-shadow: 0 12px 28px rgba(44, 39, 35, 0.08), 0 2px 6px rgba(44, 39, 35, 0.04) !important;
   margin-bottom: 14px !important;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease !important;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease !important;
   flex-shrink: 0 !important;
 }
 
@@ -19075,7 +19077,7 @@ body, .app-shell, #view-library {
   content: '' !important;
   position: absolute !important;
   inset: 0 !important;
-  border-radius: 12px !important;
+  border-radius: 14px !important;
   border: 1px solid rgba(44, 39, 35, 0.08) !important;
   pointer-events: none !important;
   z-index: 3 !important;
@@ -19086,19 +19088,19 @@ body, .app-shell, #view-library {
   height: 100% !important;
   object-fit: cover !important;
   display: block !important;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .ph-book-card:hover .ph-cover-frame {
   transform: translateY(-4px) scale(1.02) !important;
-  box-shadow: 0 20px 36px -4px rgba(44, 39, 35, 0.22), 0 6px 14px rgba(179, 125, 68, 0.18) !important;
+  box-shadow: 0 18px 36px rgba(44, 39, 35, 0.14), 0 6px 16px rgba(179, 125, 68, 0.22) !important;
 }
 
 .ph-book-card:hover .ph-cover-frame img.ph-book-img {
-  transform: scale(1.035) !important;
+  transform: scale(1.045) !important;
 }
 
-/* Museum Curation Typography */
+/* Metadata & Luminous Typography */
 .ph-book-card .flex-1 {
   display: flex !important;
   flex-direction: column !important;
@@ -19113,7 +19115,7 @@ body, .app-shell, #view-library {
   font-weight: 700 !important;
   color: #2C2723 !important;
   line-height: 1.34 !important;
-  margin: 4px 0 3px 0 !important;
+  margin: 3px 0 3px 0 !important;
   display: -webkit-box !important;
   -webkit-line-clamp: 2 !important;
   -webkit-box-orient: vertical !important;
@@ -19136,37 +19138,40 @@ body, .app-shell, #view-library {
   font-style: italic !important;
 }
 
-/* Plinth Base Purchase Row */
+/* Glassmorphic Purchase Baseline */
 .ph-book-footer {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding-top: 10px !important;
-  border-top: 1px solid rgba(229, 222, 212, 0.75) !important;
+  padding-top: 11px !important;
+  border-top: 1px solid rgba(229, 222, 212, 0.6) !important;
   margin-top: auto !important;
   gap: 8px !important;
 }
 
 .ph-book-price {
   font-family: 'Playfair Display', Georgia, serif !important;
-  font-size: 1.25rem !important;
+  font-size: 1.28rem !important;
   font-weight: 700 !important;
   color: #2C2723 !important;
   letter-spacing: -0.01em !important;
 }
 
+/* Frosted Glass Caramel Action Button */
 .ph-btn-add-cart {
-  background: #B37D44 !important;
-  color: #FFFFFF !important;
-  border: 1px solid #B37D44 !important;
+  background: rgba(179, 125, 68, 0.12) !important;
+  color: #966432 !important;
+  border: 1.5px solid #B37D44 !important;
   border-radius: 9999px !important;
   padding: 6px 16px !important;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
   font-size: 0.78rem !important;
   font-weight: 600 !important;
   cursor: pointer !important;
-  transition: all 0.22s ease !important;
-  box-shadow: 0 2px 6px rgba(179, 125, 68, 0.22) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 2px 6px rgba(179, 125, 68, 0.12) !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -19174,15 +19179,15 @@ body, .app-shell, #view-library {
 }
 
 .ph-btn-add-cart:hover {
-  background: #966432 !important;
-  border-color: #966432 !important;
+  background: #B37D44 !important;
+  border-color: #B37D44 !important;
   color: #FFFFFF !important;
-  transform: translateY(-1px) !important;
-  box-shadow: 0 4px 12px rgba(179, 125, 68, 0.32) !important;
+  transform: translateY(-2px) scale(1.03) !important;
+  box-shadow: 0 6px 16px rgba(179, 125, 68, 0.32) !important;
 }
 
 .ph-btn-add-cart:active {
-  transform: translateY(0) !important;
+  transform: translateY(0) scale(0.98) !important;
 }
 
 /* Responsive Grid Breakpoints */
