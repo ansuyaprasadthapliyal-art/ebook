@@ -1452,8 +1452,8 @@ let readerSettings = loadJSON(STORAGE_KEYS.settings, {
   lighting: 'daylight',
   brightness: 100
 });
-let websiteTheme = 'teal';
-try { localStorage.setItem(STORAGE_KEYS.websiteTheme, 'teal'); } catch (e) {}
+let websiteTheme = 'paper-haven';
+try { localStorage.setItem(STORAGE_KEYS.websiteTheme, 'paper-haven'); } catch (e) {}
 
 let deviceId = getOrCreateDeviceId();
 let accountsDb = loadJSON(STORAGE_KEYS.accountsDb, {});
@@ -8432,12 +8432,10 @@ if (typeof window !== 'undefined') {
 }
 
 function applyWebsiteTheme() {
-  websiteTheme = 'teal';
-  document.documentElement.setAttribute('data-app-theme', 'teal');
-  const activeSwatch = document.getElementById('active-theme-swatch');
-  const activeName = document.getElementById('active-theme-name');
-  if (activeSwatch) activeSwatch.style.background = 'linear-gradient(135deg, #0d9488, #14b8a6)';
-  if (activeName) activeName.textContent = 'Spatial Teal';
+  websiteTheme = 'paper-haven';
+  document.documentElement.setAttribute('data-app-theme', 'paper-haven');
+  try { localStorage.setItem('lirea_website_theme_v1', 'paper-haven'); } catch(e) {}
+  try { localStorage.setItem('lirea_theme', 'paper-haven'); } catch(e) {}
 }
 
 function escapeHTML(str) {
@@ -14082,22 +14080,6 @@ if (closeDetailsBtn) {
 // ========================================================
 (function initPaperHavenUI() {
   function setupPH() {
-    // 1. Theme toggle button in profile dropdown
-    const themeBtn = document.getElementById('ph-theme-toggle-btn');
-    const themeLabel = document.getElementById('ph-theme-toggle-label');
-    if (themeBtn) {
-      themeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const currentTheme = document.documentElement.getAttribute('data-app-theme');
-        const nextTheme = (currentTheme === 'dark') ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-app-theme', nextTheme);
-        try { localStorage.setItem('lirea_theme', nextTheme); } catch(err) {}
-        if (themeLabel) {
-          themeLabel.textContent = nextTheme === 'dark' ? 'Obsidian Dark' : 'Warm Cream';
-        }
-      });
-    }
-
     // 2. Author Pills Filter
     document.querySelectorAll('.ph-author-pill').forEach(pill => {
       pill.addEventListener('click', () => {

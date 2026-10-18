@@ -4,31 +4,46 @@
    Ultra-High Performance Unified Spatial Theme Architecture
    ======================================================== */
 :root,
+html,
+body,
+[data-app-theme="paper-haven"],
 [data-app-theme="teal"],
 [data-app-theme="eyecare"],
 [data-app-theme="wooden"],
 [data-app-theme="sepia"],
 [data-app-theme="light"],
 [data-app-theme="dark"] {
-  --bg-app: #f8f7f4;
-  --bg-sidebar: #f2efe9;
-  --bg-surface: #ffffff;
-  --bg-elevated: #ffffff;
-  --bg-reader: #fdfcf9;
-  --text-primary: #19322c;
-  --text-secondary: #4a5d58;
-  --text-muted: #72847f;
-  --border-color: rgba(25, 50, 44, 0.09);
-  --border-strong: rgba(25, 50, 44, 0.18);
-  --accent-crimson: #19322c;
-  --accent-teal: #19322c;
-  --accent-cyan: #264a41;
-  --accent-gold: #d97706;
-  --accent-soft: rgba(25, 50, 44, 0.05);
-  --shadow-card: 0 4px 20px -2px rgba(25, 50, 44, 0.06), 0 2px 6px -1px rgba(25, 50, 44, 0.04);
-  --shadow-spatial: 0 12px 32px -4px rgba(25, 50, 44, 0.1);
+  --bg-app: #FAF7F2;
+  --bg-sidebar: #F5EFE6;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-reader: #FAF7F2;
+  --text-primary: #2C2723;
+  --text-secondary: #5A534B;
+  --text-muted: #7A7269;
+  --border-color: #E8E1D5;
+  --border-strong: #D5CBBF;
+  --accent-crimson: #B37D44;
+  --accent-teal: #B37D44;
+  --accent-cyan: #9E6A34;
+  --accent-gold: #B37D44;
+  --accent-soft: rgba(179, 125, 68, 0.08);
+  --shadow-card: 0 4px 20px -2px rgba(44, 39, 35, 0.06), 0 2px 6px -1px rgba(44, 39, 35, 0.04);
+  --shadow-spatial: 0 12px 32px -4px rgba(44, 39, 35, 0.1);
   --glass-blur: none;
   --bg-pattern: none;
+
+  --ph-bg: #FAF7F2;
+  --ph-surface: #FFFFFF;
+  --ph-surface-soft: #F5EFE6;
+  --ph-text: #2C2723;
+  --ph-text-muted: #7A7269;
+  --ph-caramel: #B37D44;
+  --ph-caramel-hover: #9E6A34;
+  --ph-caramel-light: #F7EFE4;
+  --ph-border: #E8E1D5;
+  --ph-shadow: 0 10px 30px rgba(44, 39, 35, 0.06);
+  --ph-shadow-hover: 0 16px 36px rgba(44, 39, 35, 0.12);
 }
 
 @font-face {
