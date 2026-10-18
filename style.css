@@ -114,6 +114,7 @@ body {
    1. OPENING VIDEO OVERLAY (16:9 Laptop/Tablet & 9:16 Mobile)
    ======================================================== */
 .intro-container {
+  display: none !important;
   position: fixed;
   top: 0;
   left: 0;
