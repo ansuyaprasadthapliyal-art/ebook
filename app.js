@@ -2754,7 +2754,9 @@ function renderBookshelf() {
   const freeBadge = document.getElementById('free-count-badge');
   const countLabel = document.getElementById('shelf-count-label');
   const shelfHeading = document.getElementById('shelf-heading');
-  if (!paidGrid || !freeGrid) return;
+  if (paidSection) paidSection.style.display = 'none';
+  if (freeSection) freeSection.style.display = 'none';
+  if (libraryMasterHeader) libraryMasterHeader.style.display = 'none';
 
   const activeCatObj = TOP_30_CATEGORIES_CATALOG.find(c => c.id === activeCategoryFilter) || TOP_30_CATEGORIES_CATALOG[0];
   const modeTitleMap = {
@@ -2917,14 +2919,15 @@ function renderBookshelf() {
   }
 
   if (paidSection) {
-    paidSection.style.display = (activeNavMode === 'paid' || isHome) && !isWishlist && !isUploads ? 'block' : 'none';
+    paidSection.style.display = 'none';
     const paidTitle = paidSection.querySelector('.shelf-tier-title');
     const paidSub = paidSection.querySelector('.shelf-tier-sub');
     if (paidTitle) paidTitle.textContent = isHome ? 'Top-selling ebooks' : 'Paid Editions';
     if (paidSub) paidSub.textContent = isHome ? 'Popular collector editions on Google Play' : '50 Full-Length Collector Editions (200+ Pages Each)';
   }
   if (freeSection) {
-    freeSection.style.display = (activeNavMode === 'free' || isHome) && !isWishlist && !isUploads ? 'block' : 'none';
+    freeSection.style.display = 'none';
+    if (libraryMasterHeader) libraryMasterHeader.style.display = 'none';
   }
 
   const cardRenderer = (typeof window.createBookCardHTML === 'function') ? window.createBookCardHTML : createBookCardHTML;
@@ -9030,6 +9033,15 @@ function bindUIEvents() {
     } else {
       if (adminSection) adminSection.style.display = 'none';
       if (viewLibrary) viewLibrary.style.display = 'block';
+      if (activeNavMode === 'paid' || activeNavMode === 'free') {
+        const target = activeNavMode === 'paid'
+          ? (document.querySelector('.ph-collection-section') || document.querySelector('.ph-recommended-section'))
+          : document.querySelector('.ph-recommended-section');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        activeNavMode = 'home';
+      }
       renderBookshelf();
     }
 
