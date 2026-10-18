@@ -2,7 +2,7 @@
 // Liréa Service Worker (v5) — Vite Hashed Assets, Whispersync Background Sync & Web Share Target
 // ========================================================
 
-const CACHE_NAME = 'paper-haven-exclusive-v14';
+const CACHE_NAME = 'paper-haven-collection-v15';
 const WHISPERSYNC_DB = 'lirea_whispersync_db';
 const WHISPERSYNC_STORE = 'lirea_sync_queue';
 const WHISPERSYNC_TAG = 'lirea-whispersync-queue';

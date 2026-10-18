@@ -18898,3 +18898,43 @@ body, .app-shell, #view-library {
     height: 220px;
   }
 }
+
+
+/* --- Popular Collection & Filter Tabs --- */
+.ph-collection-section {
+  max-width: 1320px;
+  margin: 0 auto 64px;
+  padding: 0 28px;
+}
+
+.ph-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ph-filter-tab {
+  background: #ffffff;
+  border: 1px solid var(--ph-border);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ph-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ph-filter-tab:hover {
+  border-color: var(--ph-caramel);
+  color: var(--ph-caramel);
+}
+
+.ph-filter-tab.active {
+  background-color: var(--ph-caramel);
+  border-color: var(--ph-caramel);
+  color: #ffffff;
+  font-weight: 600;
+}

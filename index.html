@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="icon-seal-512.png">
   <link rel="apple-touch-icon" href="icon-seal-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-seal-192.png">
-  <link rel="stylesheet" href="style.css?v=v130_paperhaven_only">
+  <link rel="stylesheet" href="style.css?v=v131_popular_books">
 
   <!-- Google Play Books Structured Data Schema -->
   <script type="application/ld+json">
@@ -746,254 +746,140 @@
         </section>
 
         <!-- ========================================================
-             4. CATEGORY SECTION
-             Warm Editorial Category Cards
+             4. POPULAR BOOKS COLLECTION (ALIGNED CARDS IN PAPER HAVEN RATIO)
              ======================================================== -->
-        <section class="ph-category-section">
+        <section class="ph-collection-section">
           <div class="ph-section-header">
-            <h2 class="ph-section-title">Category</h2>
-            <button type="button" class="ph-see-all" id="ph-cat-see-all-btn" data-nav-mode="paid">See all &gt;</button>
-          </div>
-
-          <div class="ph-category-grid">
-            <button type="button" class="ph-category-card" data-category="Self-Help">
-              <span class="ph-category-icon">🧠</span>
-              <span class="ph-category-name">Self-Help</span>
-              <span class="ph-category-count">65 books</span>
-            </button>
-            <button type="button" class="ph-category-card" data-category="Finance">
-              <span class="ph-category-icon">📈</span>
-              <span class="ph-category-name">Finance &amp; Money</span>
-              <span class="ph-category-count">48 books</span>
-            </button>
-            <button type="button" class="ph-category-card" data-category="Psychology">
-              <span class="ph-category-icon">✨</span>
-              <span class="ph-category-name">Psychology</span>
-              <span class="ph-category-count">54 books</span>
-            </button>
-            <button type="button" class="ph-category-card" data-category="Philosophy">
-              <span class="ph-category-icon">🏛️</span>
-              <span class="ph-category-name">Philosophy</span>
-              <span class="ph-category-count">39 books</span>
-            </button>
-            <button type="button" class="ph-category-card" data-category="Classics">
-              <span class="ph-category-icon">📜</span>
-              <span class="ph-category-name">Classics</span>
-              <span class="ph-category-count">82 books</span>
-            </button>
-            <button type="button" class="ph-category-card" data-category="Fiction">
-              <span class="ph-category-icon">📚</span>
-              <span class="ph-category-name">Fiction</span>
-              <span class="ph-category-count">94 books</span>
-            </button>
-            <button type="button" class="ph-category-card" data-category="Coding">
-              <span class="ph-category-icon">💻</span>
-              <span class="ph-category-name">Tech &amp; Coding</span>
-              <span class="ph-category-count">31 books</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- ========================================================
-             3. BESTSELLERS OF THE WEEK (4x2 GRID WITH EXACT REAL COVERS)
-             ======================================================== -->
-        <section class="blocksy-bestsellers-section">
-          <div class="blocksy-section-header">
-            <div class="blocksy-section-title-wrap">
-              <span class="blocksy-section-kicker">EXPLORE OUR BESTSELLERS</span>
-              <h2 class="blocksy-section-title">Bestsellers of the Week</h2>
+            <div>
+              <h2 class="ph-section-title">Popular Books</h2>
             </div>
-            <div class="blocksy-filter-tabs">
-              <button type="button" class="blocksy-filter-tab active" data-tab="all">All Books</button>
-              <button type="button" class="blocksy-filter-tab" data-tab="fiction">Fiction</button>
-              <button type="button" class="blocksy-filter-tab" data-tab="non-fiction">Non-Fiction</button>
-              <button type="button" class="blocksy-filter-tab" data-tab="science">Science</button>
-              <button type="button" class="blocksy-filter-tab" data-tab="biography">Biography</button>
+            <div class="ph-filter-tabs">
+              <button type="button" class="ph-filter-tab blocksy-filter-tab active" data-tab="all">All Books</button>
+              <button type="button" class="ph-filter-tab blocksy-filter-tab" data-tab="fiction">Fiction</button>
+              <button type="button" class="ph-filter-tab blocksy-filter-tab" data-tab="non-fiction">Non-Fiction</button>
+              <button type="button" class="ph-filter-tab blocksy-filter-tab" data-tab="science">Science</button>
+              <button type="button" class="ph-filter-tab blocksy-filter-tab" data-tab="biography">Biography</button>
             </div>
           </div>
 
-          <div class="blocksy-book-grid">
+          <div class="ph-recommended-grid">
             <!-- Book 1: Anxiety Unmasked -->
-            <article class="blocksy-book-card" data-book-slug="anxiety-unmasked">
-              <div class="blocksy-card-media">
-                <img src="covers/blocksy-anxiety-unmasked.png" alt="Anxiety Unmasked" class="blocksy-card-img" loading="eager">
-                <div class="blocksy-card-actions">
-                  <button type="button" class="blocksy-card-action-btn" title="Add to Wishlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
-                  <button type="button" class="blocksy-card-action-btn" title="Compare"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg></button>
-                  <button type="button" class="blocksy-card-action-btn quick-view-trigger" data-slug="anxiety-unmasked" title="Quick View"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
-                </div>
+            <article class="ph-book-card blocksy-book-card" data-book-slug="anxiety-unmasked">
+              <div class="ph-book-media">
+                <img src="covers/blocksy-anxiety-unmasked.png" alt="Anxiety Unmasked" class="ph-book-img" loading="eager">
               </div>
-              <span class="blocksy-card-cat">Psychology</span>
-              <h3 class="blocksy-card-title">Anxiety Unmasked</h3>
-              <span class="blocksy-card-author">Dr. Laura Vance</span>
-              <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(18)</span></div>
-              <div class="blocksy-card-footer">
-                <span class="blocksy-card-price">$14.00</span>
-                <button type="button" class="blocksy-btn-add-cart" data-title="Anxiety Unmasked" data-price="14.00">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
-                  <span>Add to cart</span>
-                </button>
+              <span class="blocksy-card-cat" style="display:none;">psychology science</span>
+              <div class="ph-book-rating">★ 4.9 (18)</div>
+              <h3 class="ph-book-title blocksy-card-title" title="Anxiety Unmasked">Anxiety Unmasked</h3>
+              <p class="ph-book-author">Dr. Laura Vance</p>
+              <div class="ph-book-footer">
+                <span class="ph-book-price">$14.00</span>
+                <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart" data-title="Anxiety Unmasked" data-price="14.00">Add to cart</button>
               </div>
             </article>
 
             <!-- Book 2: Astral Journey -->
-            <article class="blocksy-book-card" data-book-slug="astral-journey">
-              <div class="blocksy-card-media">
-                <img src="covers/blocksy-astral-journey.png" alt="Astral Journey" class="blocksy-card-img" loading="eager">
-                <div class="blocksy-card-actions">
-                  <button type="button" class="blocksy-card-action-btn" title="Add to Wishlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
-                  <button type="button" class="blocksy-card-action-btn" title="Compare"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg></button>
-                  <button type="button" class="blocksy-card-action-btn quick-view-trigger" data-slug="astral-journey" title="Quick View"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
-                </div>
+            <article class="ph-book-card blocksy-book-card" data-book-slug="astral-journey">
+              <div class="ph-book-media">
+                <img src="covers/blocksy-astral-journey.png" alt="Astral Journey" class="ph-book-img" loading="eager">
               </div>
-              <span class="blocksy-card-cat">Fantasy</span>
-              <h3 class="blocksy-card-title">Astral Journey</h3>
-              <span class="blocksy-card-author">K. R. Thorne</span>
-              <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(24)</span></div>
-              <div class="blocksy-card-footer">
-                <span class="blocksy-card-price">$28.00</span>
-                <button type="button" class="blocksy-btn-add-cart" data-title="Astral Journey" data-price="28.00">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
-                  <span>Add to cart</span>
-                </button>
+              <span class="blocksy-card-cat" style="display:none;">fantasy fiction</span>
+              <div class="ph-book-rating">★ 5.0 (24)</div>
+              <h3 class="ph-book-title blocksy-card-title" title="Astral Journey">Astral Journey</h3>
+              <p class="ph-book-author">K. R. Thorne</p>
+              <div class="ph-book-footer">
+                <span class="ph-book-price">$28.00</span>
+                <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart" data-title="Astral Journey" data-price="28.00">Add to cart</button>
               </div>
             </article>
 
             <!-- Book 3: Autumn Journey -->
-            <article class="blocksy-book-card" data-book-slug="autumn-journey">
-              <div class="blocksy-card-media">
-                <img src="covers/blocksy-autumn-journey.png" alt="Autumn Journey" class="blocksy-card-img" loading="eager">
-                <div class="blocksy-card-actions">
-                  <button type="button" class="blocksy-card-action-btn" title="Add to Wishlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
-                  <button type="button" class="blocksy-card-action-btn" title="Compare"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg></button>
-                  <button type="button" class="blocksy-card-action-btn quick-view-trigger" data-slug="autumn-journey" title="Quick View"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
-                </div>
+            <article class="ph-book-card blocksy-book-card" data-book-slug="autumn-journey">
+              <div class="ph-book-media">
+                <img src="covers/blocksy-autumn-journey.png" alt="Autumn Journey" class="ph-book-img" loading="eager">
               </div>
-              <span class="blocksy-card-cat">Romance</span>
-              <h3 class="blocksy-card-title">Autumn Journey</h3>
-              <span class="blocksy-card-author">Clara Bennett</span>
-              <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(15)</span></div>
-              <div class="blocksy-card-footer">
-                <span class="blocksy-card-price">$16.00</span>
-                <button type="button" class="blocksy-btn-add-cart" data-title="Autumn Journey" data-price="16.00">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
-                  <span>Add to cart</span>
-                </button>
+              <span class="blocksy-card-cat" style="display:none;">romance fiction</span>
+              <div class="ph-book-rating">★ 4.8 (15)</div>
+              <h3 class="ph-book-title blocksy-card-title" title="Autumn Journey">Autumn Journey</h3>
+              <p class="ph-book-author">Clara Bennett</p>
+              <div class="ph-book-footer">
+                <span class="ph-book-price">$16.00</span>
+                <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart" data-title="Autumn Journey" data-price="16.00">Add to cart</button>
               </div>
             </article>
 
             <!-- Book 4: Best Italian Cuisines -->
-            <article class="blocksy-book-card" data-book-slug="italian-cuisines">
-              <div class="blocksy-card-media">
-                <img src="covers/blocksy-italian-cuisines.png" alt="Best Italian Cuisines" class="blocksy-card-img" loading="eager">
-                <div class="blocksy-card-actions">
-                  <button type="button" class="blocksy-card-action-btn" title="Add to Wishlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
-                  <button type="button" class="blocksy-card-action-btn" title="Compare"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg></button>
-                  <button type="button" class="blocksy-card-action-btn quick-view-trigger" data-slug="italian-cuisines" title="Quick View"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
-                </div>
+            <article class="ph-book-card blocksy-book-card" data-book-slug="italian-cuisines">
+              <div class="ph-book-media">
+                <img src="covers/blocksy-italian-cuisines.png" alt="Best Italian Cuisines" class="ph-book-img" loading="eager">
               </div>
-              <span class="blocksy-card-cat">Cooking</span>
-              <h3 class="blocksy-card-title">Best Italian Cuisines</h3>
-              <span class="blocksy-card-author">Chef Marco Bellini</span>
-              <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(32)</span></div>
-              <div class="blocksy-card-footer">
-                <span class="blocksy-card-price">$22.00</span>
-                <button type="button" class="blocksy-btn-add-cart" data-title="Best Italian Cuisines" data-price="22.00">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
-                  <span>Add to cart</span>
-                </button>
+              <span class="blocksy-card-cat" style="display:none;">cooking non-fiction gastronomy</span>
+              <div class="ph-book-rating">★ 5.0 (32)</div>
+              <h3 class="ph-book-title blocksy-card-title" title="Best Italian Cuisines">Best Italian Cuisines</h3>
+              <p class="ph-book-author">Chef Marco Bellini</p>
+              <div class="ph-book-footer">
+                <span class="ph-book-price">$22.00</span>
+                <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart" data-title="Best Italian Cuisines" data-price="22.00">Add to cart</button>
               </div>
             </article>
 
             <!-- Book 5: Catering Service -->
-            <article class="blocksy-book-card" data-book-slug="catering-service">
-              <div class="blocksy-card-media">
-                <img src="covers/blocksy-catering-service.png" alt="Catering Service" class="blocksy-card-img" loading="lazy">
-                <div class="blocksy-card-actions">
-                  <button type="button" class="blocksy-card-action-btn" title="Add to Wishlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
-                  <button type="button" class="blocksy-card-action-btn" title="Compare"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg></button>
-                  <button type="button" class="blocksy-card-action-btn quick-view-trigger" data-slug="catering-service" title="Quick View"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
-                </div>
+            <article class="ph-book-card blocksy-book-card" data-book-slug="catering-service">
+              <div class="ph-book-media">
+                <img src="covers/blocksy-catering-service.png" alt="Catering Service" class="ph-book-img" loading="lazy">
               </div>
-              <span class="blocksy-card-cat">Gastronomy</span>
-              <h3 class="blocksy-card-title">Catering Service</h3>
-              <span class="blocksy-card-author">Elena Rostova</span>
-              <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(11)</span></div>
-              <div class="blocksy-card-footer">
-                <span class="blocksy-card-price">$19.00</span>
-                <button type="button" class="blocksy-btn-add-cart" data-title="Catering Service" data-price="19.00">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
-                  <span>Add to cart</span>
-                </button>
+              <span class="blocksy-card-cat" style="display:none;">gastronomy non-fiction cooking</span>
+              <div class="ph-book-rating">★ 4.7 (11)</div>
+              <h3 class="ph-book-title blocksy-card-title" title="Catering Service">Catering Service</h3>
+              <p class="ph-book-author">Elena Rostova</p>
+              <div class="ph-book-footer">
+                <span class="ph-book-price">$19.00</span>
+                <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart" data-title="Catering Service" data-price="19.00">Add to cart</button>
               </div>
             </article>
 
             <!-- Book 6: Delicious Food -->
-            <article class="blocksy-book-card" data-book-slug="delicious-food">
-              <div class="blocksy-card-media">
-                <img src="covers/blocksy-delicious-food.png" alt="Delicious Food" class="blocksy-card-img" loading="lazy">
-                <div class="blocksy-card-actions">
-                  <button type="button" class="blocksy-card-action-btn" title="Add to Wishlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
-                  <button type="button" class="blocksy-card-action-btn" title="Compare"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg></button>
-                  <button type="button" class="blocksy-card-action-btn quick-view-trigger" data-slug="delicious-food" title="Quick View"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
-                </div>
+            <article class="ph-book-card blocksy-book-card" data-book-slug="delicious-food">
+              <div class="ph-book-media">
+                <img src="covers/blocksy-delicious-food.png" alt="Delicious Food" class="ph-book-img" loading="lazy">
               </div>
-              <span class="blocksy-card-cat">Cooking</span>
-              <h3 class="blocksy-card-title">Delicious Food</h3>
-              <span class="blocksy-card-author">Gourmet Guild</span>
-              <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(29)</span></div>
-              <div class="blocksy-card-footer">
-                <span class="blocksy-card-price">$24.00</span>
-                <button type="button" class="blocksy-btn-add-cart" data-title="Delicious Food" data-price="24.00">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
-                  <span>Add to cart</span>
-                </button>
+              <span class="blocksy-card-cat" style="display:none;">cooking non-fiction gastronomy</span>
+              <div class="ph-book-rating">★ 4.9 (29)</div>
+              <h3 class="ph-book-title blocksy-card-title" title="Delicious Food">Delicious Food</h3>
+              <p class="ph-book-author">Gourmet Guild</p>
+              <div class="ph-book-footer">
+                <span class="ph-book-price">$24.00</span>
+                <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart" data-title="Delicious Food" data-price="24.00">Add to cart</button>
               </div>
             </article>
 
             <!-- Book 7: Discover -->
-            <article class="blocksy-book-card" data-book-slug="discover">
-              <div class="blocksy-card-media">
-                <img src="covers/blocksy-discover.png" alt="Discover" class="blocksy-card-img" loading="lazy">
-                <div class="blocksy-card-actions">
-                  <button type="button" class="blocksy-card-action-btn" title="Add to Wishlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
-                  <button type="button" class="blocksy-card-action-btn" title="Compare"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg></button>
-                  <button type="button" class="blocksy-card-action-btn quick-view-trigger" data-slug="discover" title="Quick View"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
-                </div>
+            <article class="ph-book-card blocksy-book-card" data-book-slug="discover">
+              <div class="ph-book-media">
+                <img src="covers/blocksy-discover.png" alt="Discover" class="ph-book-img" loading="lazy">
               </div>
-              <span class="blocksy-card-cat">Science</span>
-              <h3 class="blocksy-card-title">Discover</h3>
-              <span class="blocksy-card-author">Dr. Neil Mercer</span>
-              <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(41)</span></div>
-              <div class="blocksy-card-footer">
-                <span class="blocksy-card-price">$18.00</span>
-                <button type="button" class="blocksy-btn-add-cart" data-title="Discover" data-price="18.00">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
-                  <span>Add to cart</span>
-                </button>
+              <span class="blocksy-card-cat" style="display:none;">science</span>
+              <div class="ph-book-rating">★ 5.0 (41)</div>
+              <h3 class="ph-book-title blocksy-card-title" title="Discover">Discover</h3>
+              <p class="ph-book-author">Dr. Neil Mercer</p>
+              <div class="ph-book-footer">
+                <span class="ph-book-price">$18.00</span>
+                <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart" data-title="Discover" data-price="18.00">Add to cart</button>
               </div>
             </article>
 
             <!-- Book 8: Economic Opportunity -->
-            <article class="blocksy-book-card" data-book-slug="economic-opportunity">
-              <div class="blocksy-card-media">
-                <img src="covers/blocksy-economic-opportunity.png" alt="Economic Opportunity" class="blocksy-card-img" loading="lazy">
-                <div class="blocksy-card-actions">
-                  <button type="button" class="blocksy-card-action-btn" title="Add to Wishlist"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
-                  <button type="button" class="blocksy-card-action-btn" title="Compare"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg></button>
-                  <button type="button" class="blocksy-card-action-btn quick-view-trigger" data-slug="economic-opportunity" title="Quick View"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
-                </div>
+            <article class="ph-book-card blocksy-book-card" data-book-slug="economic-opportunity">
+              <div class="ph-book-media">
+                <img src="covers/blocksy-economic-opportunity.png" alt="Economic Opportunity" class="ph-book-img" loading="lazy">
               </div>
-              <span class="blocksy-card-cat">Business</span>
-              <h3 class="blocksy-card-title">Economic Opportunity</h3>
-              <span class="blocksy-card-author">Prof. Raymond Scott</span>
-              <div class="blocksy-card-stars">★★★★★<span class="blocksy-card-review-count">(37)</span></div>
-              <div class="blocksy-card-footer">
-                <span class="blocksy-card-price">$25.00</span>
-                <button type="button" class="blocksy-btn-add-cart" data-title="Economic Opportunity" data-price="25.00">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
-                  <span>Add to cart</span>
-                </button>
+              <span class="blocksy-card-cat" style="display:none;">business non-fiction biography</span>
+              <div class="ph-book-rating">★ 4.8 (37)</div>
+              <h3 class="ph-book-title blocksy-card-title" title="Economic Opportunity">Economic Opportunity</h3>
+              <p class="ph-book-author">Prof. Raymond Scott</p>
+              <div class="ph-book-footer">
+                <span class="ph-book-price">$25.00</span>
+                <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart" data-title="Economic Opportunity" data-price="25.00">Add to cart</button>
               </div>
             </article>
           </div>
