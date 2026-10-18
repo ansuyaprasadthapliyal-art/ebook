@@ -19014,70 +19014,77 @@ body, .app-shell, #view-library {
 }
 
 /* ========================================================
-   CHOICE 7: THE BORDERLESS ART GALLERY (AESOP & KINFOLK EDITORIAL)
-   Zero Card Box Container, Pure Floating Book Art on Cream Canvas,
-   Organic Drop Shadow, Minimalist Typography & Understated Pill Button
+   CHOICE 8: DYNAMIC 3D PERSPECTIVE SHELF (LIVING HARDCOVER ATELIER)
+   Ivory Plinth Card, 3D Isometric Book Pivot on Hover,
+   Spine Hinge Reflection, Dimensional Shadow & Polished Caramel Pill
    ======================================================== */
 .ph-recommended-grid {
   display: grid !important;
   grid-template-columns: repeat(4, 1fr) !important;
-  gap: 40px 28px !important;
+  gap: 32px 24px !important;
+  perspective: 1200px !important;
 }
 
 .ph-book-card {
   display: flex !important;
   flex-direction: column !important;
-  background: transparent !important;
-  border: none !important;
-  outline: none !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-  box-shadow: none !important;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(179, 125, 68, 0.16) !important;
+  border-radius: 18px !important;
+  padding: 18px 18px 20px 18px !important;
+  box-shadow: 0 6px 20px -4px rgba(44, 39, 35, 0.06), 0 2px 6px rgba(44, 39, 35, 0.02) !important;
   cursor: pointer !important;
   height: 100% !important;
   position: relative !important;
-  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease !important;
 }
 
 .ph-book-card:hover {
-  transform: translateY(-6px) !important;
+  transform: translateY(-7px) !important;
+  border-color: rgba(179, 125, 68, 0.38) !important;
+  box-shadow: 0 22px 42px -6px rgba(44, 39, 35, 0.13), 0 6px 14px rgba(179, 125, 68, 0.14) !important;
 }
 
-/* Organic Floating Cover with Natural Drop Shadow */
+/* 3D Isometric Book Stage */
 .ph-cover-frame {
   position: relative !important;
   width: 100% !important;
-  aspect-ratio: 1 / 1.48 !important;
-  border-radius: 12px !important;
-  overflow: hidden !important;
+  aspect-ratio: 1 / 1.46 !important;
+  border-radius: 10px !important;
   background: #FAF7F2 !important;
-  box-shadow: 0 16px 32px -4px rgba(44, 39, 35, 0.12), 0 4px 10px rgba(44, 39, 35, 0.05) !important;
   margin-bottom: 16px !important;
-  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease !important;
   flex-shrink: 0 !important;
+  perspective: 1000px !important;
+  transform-style: preserve-3d !important;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease !important;
+  box-shadow: 0 10px 24px -4px rgba(44, 39, 35, 0.16), 0 2px 6px rgba(44, 39, 35, 0.06) !important;
 }
 
-/* Realistic tactile book spine reflection */
+/* 3D Spine and Book Crease Hinge */
 .ph-cover-frame::before {
   content: '' !important;
   position: absolute !important;
   top: 0 !important;
   left: 0 !important;
   bottom: 0 !important;
-  width: 14% !important;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.06) 28%, rgba(255, 255, 255, 0.22) 55%, rgba(0, 0, 0, 0.02) 80%, transparent 100%) !important;
+  width: 16% !important;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.08) 30%, rgba(255, 255, 255, 0.28) 55%, rgba(0, 0, 0, 0.04) 75%, transparent 100%) !important;
   pointer-events: none !important;
-  z-index: 3 !important;
+  z-index: 4 !important;
+  border-top-left-radius: 10px !important;
+  border-bottom-left-radius: 10px !important;
 }
 
+/* Outer Book Border & Lustre */
 .ph-cover-frame::after {
   content: '' !important;
   position: absolute !important;
   inset: 0 !important;
-  border-radius: 12px !important;
-  border: 1px solid rgba(44, 39, 35, 0.08) !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06) !important;
   pointer-events: none !important;
-  z-index: 3 !important;
+  z-index: 4 !important;
 }
 
 .ph-cover-frame img.ph-book-img {
@@ -19085,35 +19092,37 @@ body, .app-shell, #view-library {
   height: 100% !important;
   object-fit: cover !important;
   display: block !important;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  border-radius: 10px !important;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease !important;
 }
 
+/* Dynamic 3D Isometric Pivot on Hover */
 .ph-book-card:hover .ph-cover-frame {
-  transform: translateY(-4px) scale(1.025) !important;
-  box-shadow: 0 24px 45px -4px rgba(44, 39, 35, 0.2), 0 8px 18px rgba(179, 125, 68, 0.2) !important;
+  transform: perspective(800px) rotateY(-8deg) rotateX(4deg) translateZ(8px) !important;
+  transform-origin: left center !important;
+  box-shadow: -14px 20px 32px -4px rgba(44, 39, 35, 0.24), 2px 8px 16px rgba(179, 125, 68, 0.18) !important;
 }
 
 .ph-book-card:hover .ph-cover-frame img.ph-book-img {
-  transform: scale(1.04) !important;
+  filter: brightness(1.02) contrast(1.02) !important;
 }
 
-/* Editorial Monograph Typographic Layout */
+/* Editorial Studio Typography */
 .ph-book-card .flex-1 {
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
   flex: 1 1 auto !important;
   width: 100% !important;
-  padding: 0 4px !important;
 }
 
 .ph-book-title {
   font-family: 'Playfair Display', Georgia, serif !important;
-  font-size: 1.08rem !important;
+  font-size: 1.05rem !important;
   font-weight: 700 !important;
   color: #2C2723 !important;
   line-height: 1.34 !important;
-  margin: 3px 0 4px 0 !important;
+  margin: 4px 0 6px 0 !important;
   display: -webkit-box !important;
   -webkit-line-clamp: 2 !important;
   -webkit-box-orient: vertical !important;
@@ -19128,75 +19137,78 @@ body, .app-shell, #view-library {
 }
 
 .ph-book-author {
-  font-size: 0.8rem !important;
-  color: #7A7269 !important;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.07em !important;
+  color: #8C827A !important;
   margin: 0 0 14px 0 !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
-  font-style: italic !important;
 }
 
-/* Minimalist Editorial Purchase Baseline */
+/* Action Baseline */
 .ph-book-footer {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding-top: 10px !important;
-  border-top: 1px solid rgba(229, 222, 212, 0.7) !important;
+  padding-top: 12px !important;
+  border-top: 1px solid rgba(229, 222, 212, 0.6) !important;
   margin-top: auto !important;
   gap: 8px !important;
 }
 
 .ph-book-price {
   font-family: 'Playfair Display', Georgia, serif !important;
-  font-size: 1.28rem !important;
+  font-size: 1.32rem !important;
   font-weight: 700 !important;
   color: #2C2723 !important;
   letter-spacing: -0.01em !important;
 }
 
-/* Minimalist Outlined Caramel Pill */
+/* Polished Caramel Action Button */
 .ph-btn-add-cart {
-  background: transparent !important;
-  color: #B37D44 !important;
-  border: 1.5px solid #B37D44 !important;
+  background: linear-gradient(135deg, #C28B52 0%, #A36F39 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
   border-radius: 9999px !important;
-  padding: 6px 16px !important;
+  padding: 8px 18px !important;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
-  font-size: 0.78rem !important;
-  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
   cursor: pointer !important;
-  transition: all 0.22s ease !important;
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1) !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   white-space: nowrap !important;
-}
-
-.ph-btn-add-cart:hover {
-  background: #B37D44 !important;
-  color: #FFFFFF !important;
-  transform: translateY(-1px) !important;
   box-shadow: 0 4px 12px rgba(179, 125, 68, 0.3) !important;
 }
 
+.ph-btn-add-cart:hover {
+  background: linear-gradient(135deg, #D49B60 0%, #B37D44 100%) !important;
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 8px 20px rgba(179, 125, 68, 0.45) !important;
+}
+
 .ph-btn-add-cart:active {
-  transform: translateY(0) !important;
+  transform: translateY(0) scale(0.98) !important;
 }
 
 /* Responsive Grid Breakpoints */
 @media (max-width: 1024px) {
   .ph-recommended-grid {
     grid-template-columns: repeat(2, 1fr) !important;
-    gap: 32px 20px !important;
+    gap: 26px 18px !important;
   }
 }
 
 @media (max-width: 600px) {
   .ph-recommended-grid {
     grid-template-columns: 1fr !important;
-    gap: 24px !important;
+    gap: 20px !important;
   }
 }
 
