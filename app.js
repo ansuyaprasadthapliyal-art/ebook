@@ -14163,6 +14163,28 @@ if (closeDetailsBtn) {
         });
       });
     });
+
+    // 6. Direct Add-to-Cart Feedback on Book Cards
+    document.querySelectorAll('.ph-btn-add-cart').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        const title = btn.getAttribute('data-title') || 'Book';
+        const price = btn.getAttribute('data-price') || '0.00';
+        if (typeof showGpbToast === 'function') {
+          showGpbToast(`Added "${title}" to cart ($${price})`);
+        }
+        const origHtml = btn.innerHTML;
+        btn.innerHTML = '<span>Added ✓</span>';
+        btn.style.background = '#2e7d32';
+        btn.style.borderColor = '#2e7d32';
+        setTimeout(() => {
+          btn.innerHTML = origHtml;
+          btn.style.background = '';
+          btn.style.borderColor = '';
+        }, 1800);
+      });
+    });
   }
 
   if (document.readyState === 'loading') {

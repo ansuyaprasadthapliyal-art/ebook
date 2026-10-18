@@ -19014,47 +19014,47 @@ body, .app-shell, #view-library {
 }
 
 /* ========================================================
-   CHOICE 1: THE CLASSIC VERTICAL EDITORIAL CARD (BOUTIQUE POSTER SHELF)
-   Precision 1 / 1.48 Golden Ratio Cover on Top, Hardcover Spine Sheen,
-   Un-squeezed Editorial Serif Typography, Balanced Price & Caramel Action Row
+   CHOICE 2: THE FLOATING QUICK-ACTION CARD (MODERN MINIMALIST POSTER)
+   Curved 20px Luxury Silhouette, Deep 3D Floating Cover Elevation,
+   Obsidian-to-Caramel Quick-Add Pill with Micro-Scale Elevation
    ======================================================== */
 .ph-recommended-grid {
   display: grid !important;
   grid-template-columns: repeat(4, 1fr) !important;
-  gap: 28px 24px !important;
+  gap: 32px 24px !important;
 }
 
 .ph-book-card {
   display: flex !important;
   flex-direction: column !important;
   background: #FFFFFF !important;
-  border: 1px solid rgba(229, 222, 212, 0.95) !important;
-  border-radius: 18px !important;
+  border: 1px solid rgba(229, 222, 212, 0.75) !important;
+  border-radius: 20px !important;
   padding: 16px !important;
-  box-shadow: 0 4px 18px rgba(44, 39, 35, 0.05), 0 1px 3px rgba(44, 39, 35, 0.02) !important;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease !important;
+  box-shadow: 0 4px 20px rgba(44, 39, 35, 0.04), 0 1px 3px rgba(44, 39, 35, 0.02) !important;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease, border-color 0.32s ease !important;
   cursor: pointer !important;
   height: 100% !important;
   position: relative !important;
 }
 
 .ph-book-card:hover {
-  transform: translateY(-6px) !important;
+  transform: translateY(-8px) !important;
   border-color: #B37D44 !important;
-  box-shadow: 0 18px 38px rgba(44, 39, 35, 0.1), 0 6px 14px rgba(179, 125, 68, 0.14) !important;
+  box-shadow: 0 22px 45px rgba(44, 39, 35, 0.12), 0 8px 20px rgba(179, 125, 68, 0.16) !important;
 }
 
-/* Precision 1 / 1.48 Aspect Ratio Cover Frame with Hardcover Spine Highlight */
+/* Precision 1 / 1.48 Aspect Ratio Cover Frame with Floating Elevation */
 .ph-cover-frame {
   position: relative !important;
   width: 100% !important;
   aspect-ratio: 1 / 1.48 !important;
-  border-radius: 12px !important;
+  border-radius: 14px !important;
   overflow: hidden !important;
   background: #FAF7F2 !important;
-  box-shadow: 0 8px 20px rgba(44, 39, 35, 0.1), 0 2px 6px rgba(44, 39, 35, 0.04) !important;
+  box-shadow: 0 10px 24px rgba(44, 39, 35, 0.08), 0 2px 6px rgba(44, 39, 35, 0.04) !important;
   margin-bottom: 14px !important;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease !important;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease !important;
   flex-shrink: 0 !important;
 }
 
@@ -19075,7 +19075,7 @@ body, .app-shell, #view-library {
   content: '' !important;
   position: absolute !important;
   inset: 0 !important;
-  border-radius: 12px !important;
+  border-radius: 14px !important;
   border: 1px solid rgba(44, 39, 35, 0.08) !important;
   pointer-events: none !important;
   z-index: 3 !important;
@@ -19086,11 +19086,16 @@ body, .app-shell, #view-library {
   height: 100% !important;
   object-fit: cover !important;
   display: block !important;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.ph-book-card:hover .ph-cover-frame {
+  transform: translateY(-4px) scale(1.015) !important;
+  box-shadow: 0 16px 32px rgba(44, 39, 35, 0.14), 0 4px 12px rgba(179, 125, 68, 0.18) !important;
 }
 
 .ph-book-card:hover .ph-cover-frame img.ph-book-img {
-  transform: scale(1.035) !important;
+  transform: scale(1.045) !important;
 }
 
 /* Card Content / Metadata */
@@ -19108,7 +19113,7 @@ body, .app-shell, #view-library {
   font-weight: 700 !important;
   color: #2C2723 !important;
   line-height: 1.32 !important;
-  margin: 4px 0 3px 0 !important;
+  margin: 3px 0 3px 0 !important;
   display: -webkit-box !important;
   -webkit-line-clamp: 2 !important;
   -webkit-box-orient: vertical !important;
@@ -19128,55 +19133,59 @@ body, .app-shell, #view-library {
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
+  font-style: italic !important;
 }
 
-/* Footer Purchase Row */
+/* Choice 2: Floating Action Purchase Row */
 .ph-book-footer {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding-top: 10px !important;
-  border-top: 1px solid rgba(229, 222, 212, 0.8) !important;
+  padding-top: 12px !important;
+  border-top: 1px solid rgba(229, 222, 212, 0.7) !important;
   margin-top: auto !important;
   gap: 8px !important;
 }
 
 .ph-book-price {
   font-family: 'Playfair Display', Georgia, serif !important;
-  font-size: 1.25rem !important;
+  font-size: 1.28rem !important;
   font-weight: 700 !important;
   color: #2C2723 !important;
   letter-spacing: -0.01em !important;
 }
 
+/* Choice 2: Obsidian-to-Caramel Floating Quick-Action Button */
 .ph-btn-add-cart {
-  background: #B37D44 !important;
-  color: #FFFFFF !important;
-  border: 1px solid #B37D44 !important;
+  background: #2C2723 !important;
+  color: #FAF7F2 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: 9999px !important;
-  padding: 6px 15px !important;
+  padding: 7px 16px !important;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
-  font-size: 0.78rem !important;
+  font-size: 0.8rem !important;
   font-weight: 600 !important;
   cursor: pointer !important;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  box-shadow: 0 2px 6px rgba(179, 125, 68, 0.22) !important;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 3px 10px rgba(44, 39, 35, 0.12) !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
+  gap: 6px !important;
   white-space: nowrap !important;
+  letter-spacing: 0.01em !important;
 }
 
-.ph-btn-add-cart:hover {
-  background: #966432 !important;
-  border-color: #966432 !important;
+.ph-book-card:hover .ph-btn-add-cart {
+  background: #B37D44 !important;
+  border-color: #B37D44 !important;
   color: #FFFFFF !important;
-  transform: translateY(-1px) !important;
-  box-shadow: 0 4px 12px rgba(179, 125, 68, 0.32) !important;
+  transform: translateY(-2px) scale(1.04) !important;
+  box-shadow: 0 6px 16px rgba(179, 125, 68, 0.35) !important;
 }
 
 .ph-btn-add-cart:active {
-  transform: translateY(0) !important;
+  transform: translateY(0) scale(0.98) !important;
 }
 
 /* Category Filter Pills */
@@ -19208,7 +19217,7 @@ body, .app-shell, #view-library {
 @media (max-width: 1024px) {
   .ph-recommended-grid {
     grid-template-columns: repeat(2, 1fr) !important;
-    gap: 22px !important;
+    gap: 24px !important;
   }
 }
 
