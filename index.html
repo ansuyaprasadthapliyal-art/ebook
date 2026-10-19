@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="icon-seal-512.png">
   <link rel="apple-touch-icon" href="icon-seal-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-seal-192.png">
-  <link rel="stylesheet" href="style.css?v=v154_lirea_brand">
+  <link rel="stylesheet" href="style.css?v=v155_academy_banner">
 
   <!-- Google Play Books Structured Data Schema -->
   <script type="application/ld+json">
@@ -670,46 +670,60 @@
              1. PAPER HAVEN EDITORIAL HERO SECTION
              Arched Book Display + Warm Editorial Showcase
              ======================================================== -->
-        <section class="ph-hero-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-          <div class="ph-hero-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div class="ph-hero-content lg:col-span-7 flex flex-col items-start">
-              <span class="inline-flex items-center gap-2 bg-paper-caramel/10 border border-paper-caramel/20 px-3.5 py-1 rounded-full text-xs font-bold text-paper-caramel tracking-wider uppercase mb-4">
-                Curated Literary Editions
-              </span>
-              <h1 class="ph-hero-title font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-paper-text tracking-tight leading-[1.1] mb-5">
-                Find Your<br><span class="text-paper-caramel italic">Next Book</span>
-              </h1>
-              <p class="ph-hero-desc text-base sm:text-lg text-paper-muted leading-relaxed max-w-lg mb-8">
-                Discover a world where every page brings a new adventure. At Liréa Books, we curate a diverse collection of collectible masterpieces, timeless philosophies, and contemporary bestsellers.
-              </p>
-              <div class="flex flex-wrap items-center gap-4">
-                <button type="button" class="ph-btn-primary ph-caramel-btn !py-3.5 !px-8 text-sm sm:text-base" id="ph-hero-explore-btn" data-nav-mode="paid">
-                  <span>Explore Collection</span>
-                  <span class="ph-arrow text-lg leading-none">&rarr;</span>
-                </button>
-              </div>
-            </div>
+        <section class="ia-hero-wrapper max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+          <div class="ia-hero-banner">
+            <!-- Background Image with Ambient Vignette & Gradient Overlays -->
+            <div class="ia-hero-backdrop" aria-hidden="true"></div>
 
-            <!-- Arched Showcase Display -->
-            <div class="ph-hero-showcase lg:col-span-5 flex flex-col items-center justify-center">
-              <div class="ph-arches-row flex items-end justify-center gap-4 sm:gap-6">
-                <!-- Arch 1: Atomic Habits -->
-                <div class="ph-arch-card card-left hero-arch-card book-spine-effect w-32 sm:w-40 h-48 sm:h-60 bg-white shadow-book hover:-translate-y-2 hover:shadow-book-hover transition-all duration-300 cursor-pointer" data-book-slug="atomic-habits" title="Atomic Habits by James Clear">
-                  <img src="covers/atomic-habits.svg" alt="Atomic Habits by James Clear" class="ph-arch-img w-full h-full object-cover">
+            <div class="ia-hero-grid">
+              <!-- Left: Brand, Heading, Subtitle & CTAs -->
+              <div class="ia-hero-content">
+                <div class="ia-hero-badge">
+                  <span class="ia-badge-sparkle">✨</span>
+                  <span class="ia-badge-text">DIGITAL SANCTUARY SINCE 2026</span>
                 </div>
-                <!-- Arch 2: Ikigai (Featured Center) -->
-                <div class="ph-arch-card card-center hero-arch-card book-spine-effect w-40 sm:w-48 h-60 sm:h-72 bg-white shadow-2xl -translate-y-4 hover:-translate-y-6 hover:shadow-book-hover transition-all duration-300 cursor-pointer z-10" data-book-slug="ikigai" title="Ikigai by Héctor García">
-                  <img src="covers/ikigai.svg" alt="Ikigai by Héctor García" class="ph-arch-img w-full h-full object-cover">
-                </div>
-                <!-- Arch 3: The Almanack of Naval Ravikant -->
-                <div class="ph-arch-card card-right hero-arch-card book-spine-effect w-32 sm:w-40 h-48 sm:h-60 bg-white shadow-book hover:-translate-y-2 hover:shadow-book-hover transition-all duration-300 cursor-pointer" data-book-slug="naval-almanack" title="The Almanack of Naval Ravikant">
-                  <img src="covers/naval-almanack.svg" alt="The Almanack of Naval Ravikant" class="ph-arch-img w-full h-full object-cover">
+
+                <h1 class="ia-hero-title">
+                  LIRÉA BOOKS
+                </h1>
+
+                <p class="ia-hero-subtitle">
+                  Knowledge &amp; Wisdom
+                </p>
+
+                <div class="ia-hero-actions">
+                  <button type="button" class="ia-btn-primary" id="ph-hero-explore-btn" data-nav-mode="paid">
+                    <span>Begin Reading</span>
+                    <span class="ia-btn-arrow">&rarr;</span>
+                  </button>
+                  <button type="button" class="ia-btn-secondary" data-nav-mode="free">
+                    <span>Explore Collection</span>
+                  </button>
                 </div>
               </div>
-              <div class="ph-hero-dots flex items-center gap-2 mt-6">
-                <span class="ph-dot active w-6 h-2 rounded-full bg-paper-caramel" aria-label="Slide 1"></span>
-                <span class="ph-dot w-2 h-2 rounded-full bg-paper-border hover:bg-paper-caramel/50 transition-colors" aria-label="Slide 2"></span>
-                <span class="ph-dot w-2 h-2 rounded-full bg-paper-border hover:bg-paper-caramel/50 transition-colors" aria-label="Slide 3"></span>
+
+              <!-- Right: Floating Glassmorphic Feature Card (Matches Indian Academy Card) -->
+              <div class="ia-hero-card-col">
+                <div class="ia-glass-card">
+                  <div class="ia-glass-card-header">
+                    <div class="ia-glass-icon-box" aria-hidden="true">
+                      <!-- Open Book / Academy Graduation Seal SVG -->
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        <path d="M8 7h8"></path>
+                        <path d="M8 11h6"></path>
+                      </svg>
+                    </div>
+                    <div class="ia-glass-header-text">
+                      <div class="ia-glass-badge-title">310+ CURATED EDITIONS</div>
+                      <div class="ia-glass-badge-kicker">UNABRIDGED LITERARY SANCTUARY</div>
+                    </div>
+                  </div>
+                  <p class="ia-glass-card-desc">
+                    Full-length legal classics, bespoke typography, 3D cylindrical reading physics, and cross-device Whispersync synchronization.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
