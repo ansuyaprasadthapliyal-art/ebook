@@ -308,22 +308,57 @@ function activateHomeTabAfterIntro() {
   }
 }
 
+function isUserAuthenticated() {
+  const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
+  return Boolean(activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local' && isValidEmail(activeUser.email));
+}
+window.isUserAuthenticated = isUserAuthenticated;
+
 function finishIntro(instant = false) {
   if (!isIntroActive) return;
   isIntroActive = false;
 
   activateHomeTabAfterIntro();
 
+  const isAuth = isUserAuthenticated();
+
   if (instant) {
     if (introContainer) introContainer.style.display = 'none';
-    if (mainSite) mainSite.classList.add('active');
-    maybeShowGoogleAuthAfterIntro();
+    if (isAuth) {
+      document.documentElement.classList.remove('unauthenticated');
+      if (mainSite) {
+        mainSite.classList.add('authenticated-active');
+        mainSite.style.removeProperty('display');
+        mainSite.style.display = 'grid';
+      }
+    } else {
+      document.documentElement.classList.add('unauthenticated');
+      if (mainSite) {
+        mainSite.classList.remove('authenticated-active');
+        mainSite.style.display = 'none';
+      }
+      openGoogleAuthGate();
+    }
     return;
   }
 
   if (introContainer) introContainer.classList.add('fade-out');
-  if (mainSite) mainSite.classList.add('active');
-  maybeShowGoogleAuthAfterIntro();
+
+  if (isAuth) {
+    document.documentElement.classList.remove('unauthenticated');
+    if (mainSite) {
+      mainSite.classList.add('authenticated-active');
+      mainSite.style.removeProperty('display');
+      mainSite.style.display = 'grid';
+    }
+  } else {
+    document.documentElement.classList.add('unauthenticated');
+    if (mainSite) {
+      mainSite.classList.remove('authenticated-active');
+      mainSite.style.display = 'none';
+    }
+    openGoogleAuthGate();
+  }
 
   setTimeout(() => {
     if (introContainer) introContainer.style.display = 'none';
@@ -2121,9 +2156,20 @@ function maybeShowGoogleAuthAfterIntro() {
 }
 
 function enforceMandatoryAuthCheck() {
-  const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
-  if (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isValidEmail(activeUser.email)) {
+  if (!isUserAuthenticated()) {
+    document.documentElement.classList.add('unauthenticated');
+    if (mainSite) {
+      mainSite.classList.remove('authenticated-active');
+      mainSite.style.display = 'none';
+    }
     openGoogleAuthGate();
+  } else {
+    document.documentElement.classList.remove('unauthenticated');
+    if (mainSite) {
+      mainSite.classList.add('authenticated-active');
+      mainSite.style.removeProperty('display');
+      mainSite.style.display = 'grid';
+    }
   }
 }
 window.enforceMandatoryAuthCheck = enforceMandatoryAuthCheck;
@@ -2131,6 +2177,13 @@ window.enforceMandatoryAuthCheck = enforceMandatoryAuthCheck;
 function openGoogleAuthGate() {
   const authGate = document.getElementById('google-auth-gate');
   if (!authGate) return;
+  if (!isUserAuthenticated()) {
+    document.documentElement.classList.add('unauthenticated');
+    if (mainSite) {
+      mainSite.classList.remove('authenticated-active');
+      mainSite.style.display = 'none';
+    }
+  }
   authGate.style.removeProperty('display');
   authGate.style.display = 'flex';
   authGate.classList.add('open');
@@ -2318,6 +2371,12 @@ function completeGoogleSignIn(name, email, phone = '', countryCode = '', phoneNu
 
   showAuthFeedback('');
   showProfileFeedback('');
+  document.documentElement.classList.remove('unauthenticated');
+  if (mainSite) {
+    mainSite.classList.add('authenticated-active');
+    mainSite.style.removeProperty('display');
+    mainSite.style.display = 'grid';
+  }
   renderGoogleAuthUI();
   renderBookshelf();
   closeGoogleAuthGate();
@@ -11116,8 +11175,16 @@ function bindUIEvents() {
   if (signoutGoogleBtn) {
     signoutGoogleBtn.addEventListener('click', () => {
       if (accountDropdown) accountDropdown.setAttribute('hidden', '');
+      currentUser = null;
+      try { localStorage.removeItem(STORAGE_KEYS.currentUser); } catch (e) {}
+      document.documentElement.classList.add('unauthenticated');
+      if (mainSite) {
+        mainSite.classList.remove('authenticated-active');
+        mainSite.style.display = 'none';
+      }
       renderGoogleAuthUI();
       renderBookshelf();
+      openGoogleAuthGate();
     });
   }
 

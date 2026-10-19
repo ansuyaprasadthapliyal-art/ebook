@@ -14298,6 +14298,10 @@ body {
 }
 
 /* Material Context Popover Menu */
+.gpb-card-menu-popover[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+}
 .gpb-card-menu-popover {
   position: fixed !important;
   z-index: 99999 !important;
@@ -19763,4 +19767,30 @@ footer.blocksy-mega-footer,
   .lirea-auth-visual-col {
     display: none;
   }
+}
+
+
+/* ========================================================
+   MANDATORY AUTH LOCKDOWN
+   Main screen is 100% hidden until authenticated
+   ======================================================== */
+html.unauthenticated #main-site,
+.app-shell:not(.authenticated-active),
+#main-site:not(.authenticated-active) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.app-shell.authenticated-active,
+#main-site.authenticated-active {
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.lirea-auth-overlay {
+  background: radial-gradient(circle at center, #1b2230 0%, #0c1017 100%) !important;
 }

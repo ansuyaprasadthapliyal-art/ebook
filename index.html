@@ -51,6 +51,18 @@
   }
   </script>
 
+  <!-- Mandatory Auth Check: Prevents main screen from rendering before login -->
+  <script>
+    (function() {
+      var u = null;
+      try { u = JSON.parse(localStorage.getItem('lirea_google_user_v1')); } catch (e) {}
+      var isAuth = Boolean(u && u.email && u.email.indexOf('@') !== -1 && u.email !== 'reader@lirea.local');
+      window.__lireaInitialIsAuth = isAuth;
+      if (!isAuth) {
+        document.documentElement.classList.add('unauthenticated');
+      }
+    })();
+  </script>
 </head>
 <body>
 
@@ -338,7 +350,7 @@
   <!-- ========================================================
        BOOXREADER-INSPIRED APPLICATION SHELL (LIRÉA READER)
        ======================================================== -->
-  <div id="main-site" class="app-shell">
+  <div id="main-site" class="app-shell" style="display:none;">
 
     <!-- Mobile Navigation Drawer Backdrop -->
     <div id="nav-drawer-backdrop" class="nav-drawer-backdrop" aria-hidden="true"></div>
@@ -3298,7 +3310,7 @@
 
 
   <!-- Google Play Books Book Card Overflow Context Menu Popover -->
-  <div id="gpb-card-menu-popover" class="gpb-card-menu-popover" role="menu" aria-label="Book options" hidden>
+  <div id="gpb-card-menu-popover" class="gpb-card-menu-popover" role="menu" aria-label="Book options" hidden style="display:none;">
     <button type="button" class="gpb-card-menu-item" data-card-menu-action="wishlist" role="menuitem">
       <svg class="gpb-cmi-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
