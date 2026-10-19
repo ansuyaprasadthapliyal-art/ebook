@@ -19340,294 +19340,46 @@ footer.blocksy-mega-footer,
 
 /* ========================================================
    ACADEMY-STYLE ARCHITECTURAL HERO BANNER
-   Full-width / Framed Photographic Sanctuary Banner
+   Full Photographic Sanctuary Banner (Clean, Full Image, No Overlays)
    ======================================================== */
 .ia-hero-wrapper {
   width: 100%;
-  padding-top: 12px !important;
-  padding-bottom: 24px !important;
+  padding-top: 10px !important;
+  padding-bottom: 20px !important;
 }
 
 .ia-hero-banner {
   position: relative;
   width: 100%;
-  min-height: 480px;
-  border-radius: 24px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  background-color: #0c101a;
-  box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.45);
-}
-
-.ia-hero-backdrop {
-  position: absolute;
-  inset: 0;
-  background-image: 
-    linear-gradient(90deg, 
-      rgba(7, 10, 18, 0.94) 0%, 
-      rgba(7, 10, 18, 0.85) 36%, 
-      rgba(7, 10, 18, 0.58) 65%, 
-      rgba(7, 10, 18, 0.32) 100%),
-    linear-gradient(180deg, 
-      rgba(7, 10, 18, 0.2) 0%, 
-      transparent 50%, 
-      rgba(7, 10, 18, 0.6) 100%),
-    url('hero-sanctuary.jpg');
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  z-index: 1;
-}
-
-.ia-hero-grid {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  padding: 56px 48px;
-  display: grid;
-  grid-template-columns: 1.25fr 0.95fr;
-  align-items: center;
-  gap: 40px;
-}
-
-.ia-hero-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-}
-
-.ia-hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  background: rgba(20, 24, 36, 0.75);
-  border: 1px solid rgba(245, 158, 11, 0.45);
-  border-radius: 9999px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  margin-bottom: 18px;
-}
-
-.ia-badge-sparkle {
-  font-size: 0.85rem;
-  line-height: 1;
-}
-
-.ia-badge-text {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #F59E0B;
-}
-
-.ia-hero-title {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
-  font-weight: 900;
-  color: #FFFFFF;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  margin: 0 0 10px 0;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
-}
-
-.ia-hero-subtitle {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.88);
-  margin: 0 0 32px 0;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-}
-
-.ia-hero-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.ia-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
-  color: #0A0D14;
-  border: none;
-  border-radius: 12px;
-  padding: 14px 28px;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 0.95rem;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ia-btn-primary:hover {
-  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(245, 158, 11, 0.48);
-}
-
-.ia-btn-primary:active {
-  transform: translateY(0);
-}
-
-.ia-btn-arrow {
-  font-size: 1.15rem;
-  line-height: 1;
-  transition: transform 0.2s ease;
-}
-
-.ia-btn-primary:hover .ia-btn-arrow {
-  transform: translateX(4px);
-}
-
-.ia-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.12);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 12px;
-  padding: 14px 26px;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: all 0.25s ease;
-}
-
-.ia-btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.45);
-  transform: translateY(-2px);
-}
-
-/* Right Glassmorphic Card */
-.ia-hero-card-col {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.ia-glass-card {
-  width: 100%;
-  max-width: 440px;
-  background: rgba(18, 25, 38, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
   border-radius: 20px;
-  padding: 26px 28px;
-  box-shadow: 0 20px 48px -10px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.1);
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  overflow: hidden;
+  display: block;
+  background-color: #0c101a;
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.ia-glass-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(245, 158, 11, 0.35);
+.ia-hero-full-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1024 / 559;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.ia-glass-card-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 12px;
-}
-
-.ia-glass-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: #F59E0B;
-  color: #0A0D14;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
-}
-
-.ia-glass-badge-title {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 0.96rem;
-  font-weight: 800;
-  color: #FFFFFF;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
-}
-
-.ia-glass-badge-kicker {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 0.68rem;
-  font-weight: 800;
-  color: #F59E0B;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-top: 3px;
-}
-
-.ia-glass-card-desc {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 0.88rem;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.82);
-  margin: 0;
-}
-
-/* Mobile & Tablet Responsive Rules */
-@media (max-width: 1024px) {
-  .ia-hero-grid {
-    grid-template-columns: 1fr;
-    padding: 44px 32px;
-    gap: 32px;
-  }
-  .ia-hero-card-col {
-    justify-content: flex-start;
-  }
-  .ia-glass-card {
-    max-width: 100%;
-  }
+.ia-hero-banner:hover .ia-hero-full-img {
+  transform: scale(1.015);
 }
 
 @media (max-width: 640px) {
   .ia-hero-wrapper {
     padding-left: 12px !important;
     padding-right: 12px !important;
+    padding-top: 8px !important;
+    padding-bottom: 16px !important;
   }
   .ia-hero-banner {
-    border-radius: 18px;
-    min-height: auto;
-  }
-  .ia-hero-grid {
-    padding: 32px 20px;
-    gap: 26px;
-  }
-  .ia-hero-title {
-    font-size: 2.1rem;
-  }
-  .ia-hero-subtitle {
-    font-size: 1.05rem;
-    margin-bottom: 22px;
-  }
-  .ia-hero-actions {
-    width: 100%;
-    flex-direction: column;
-  }
-  .ia-btn-primary, .ia-btn-secondary {
-    width: 100%;
-    justify-content: center;
-  }
-  .ia-glass-card {
-    padding: 20px;
+    border-radius: 14px;
   }
 }
