@@ -19337,3 +19337,430 @@ footer.blocksy-mega-footer,
     height: 30px !important;
   }
 }
+
+/* ========================================================
+   LIRÉA LUXURY MANDATORY AUTHENTICATION GATE
+   Dual-Column Modal Matching Reference UI with Library Visual
+   ======================================================== */
+.lirea-auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999 !important;
+  background: rgba(14, 18, 26, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lirea-auth-overlay.open {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.lirea-auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  min-height: 590px;
+  background: #FAF8F5;
+  border-radius: 36px;
+  border: 1px solid rgba(226, 221, 211, 0.85);
+  box-shadow: 0 32px 80px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  overflow: hidden;
+  transform: translateY(12px) scale(0.985);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.lirea-auth-overlay.open .lirea-auth-card {
+  transform: translateY(0) scale(1);
+}
+
+/* Left Form Column */
+.lirea-auth-form-col {
+  padding: 40px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #FAF8F5;
+  box-sizing: border-box;
+}
+
+.lirea-auth-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #E2DED4;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  margin-bottom: 16px;
+}
+
+.lirea-brand-pill-seal {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.lirea-brand-pill-title {
+  font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1F2937;
+  letter-spacing: 0.02em;
+}
+
+.lirea-auth-header {
+  margin-bottom: 16px;
+}
+
+.lirea-auth-title {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #1A1F26;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.lirea-auth-subtitle {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.88rem;
+  color: #6B7280;
+  margin: 0;
+  font-weight: 400;
+}
+
+.lirea-auth-feedback {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  background: rgba(220, 38, 38, 0.08);
+  color: #DC2626;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.lirea-auth-feedback.info {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563EB;
+}
+
+.lirea-auth-feedback[hidden] {
+  display: none !important;
+}
+
+.lirea-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-bottom: 14px;
+}
+
+.lirea-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.lirea-form-label {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #4B5563;
+}
+
+.lirea-form-input {
+  width: 100%;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #E5E2DA;
+  background: #FFFFFF;
+  color: #111827;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.lirea-form-input:focus {
+  border-color: #F59E0B;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+}
+
+.lirea-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.lirea-password-wrap .lirea-form-input {
+  padding-right: 48px;
+}
+
+.lirea-password-toggle {
+  position: absolute;
+  right: 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #9CA3AF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.2s ease;
+}
+
+.lirea-password-toggle:hover {
+  color: #1F2937;
+}
+
+/* Submit Pill Button (Warm Golden Yellow like Reference) */
+.lirea-btn-submit {
+  width: 100%;
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: none;
+  background: #F6C85F;
+  color: #1F2937;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(246, 200, 95, 0.35);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 2px;
+}
+
+.lirea-btn-submit:hover {
+  background: #F8D279;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(246, 200, 95, 0.45);
+}
+
+.lirea-btn-submit:active {
+  transform: translateY(0);
+}
+
+/* Centralized Google Sign-In */
+.lirea-social-section {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.lirea-btn-google {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1.5px solid #E5E2DA;
+  background: #FFFFFF;
+  color: #374151;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
+.lirea-btn-google:hover {
+  background: #F9F8F5;
+  border-color: #D6D2C4;
+  transform: translateY(-1px);
+}
+
+.lirea-btn-google .google-g-icon {
+  flex-shrink: 0;
+}
+
+/* Bottom Footer Links */
+.lirea-auth-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 6px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: #6B7280;
+}
+
+.lirea-auth-toggle-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lirea-auth-toggle-btn {
+  background: transparent;
+  border: none;
+  color: #111827;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lirea-auth-toggle-btn:hover {
+  color: #D97706;
+}
+
+.lirea-terms-text {
+  color: #6B7280;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Right Column: Library Photo & Frosted Widgets */
+.lirea-auth-visual-col {
+  padding: 16px 16px 16px 0;
+  display: flex;
+  box-sizing: border-box;
+}
+
+.lirea-auth-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.lirea-auth-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lirea-auth-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.45) 100%);
+  pointer-events: none;
+}
+
+/* Top Floating Pill Widget */
+.lirea-float-pill-top {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 2;
+}
+
+.lirea-pill-yellow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(246, 200, 95, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #1F2937;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.lirea-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1F2937;
+}
+
+/* Bottom Floating Glass Card Widget */
+.lirea-float-card-bottom {
+  position: absolute;
+  bottom: 24px;
+  left: 20px;
+  right: 20px;
+  z-index: 2;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+}
+
+.lirea-float-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.lirea-float-card-badge {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #111827;
+}
+
+.lirea-float-card-time {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #D97706;
+}
+
+.lirea-float-card-sub {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: #4B5563;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Mobile & Tablet Responsiveness */
+@media (max-width: 900px) {
+  .lirea-auth-card {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    border-radius: 28px;
+    min-height: auto;
+  }
+  .lirea-auth-form-col {
+    padding: 32px 24px;
+  }
+  .lirea-auth-visual-col {
+    display: none;
+  }
+}

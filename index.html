@@ -224,48 +224,69 @@
   </script>
 
 <!-- ========================================================
-       GOOGLE SIGN-IN SCREEN (Placed Right After Loading Screen)
-       Auto-Detects Active Gmail Accounts on Phone & Browser via Google OAuth
+       LIRÉA LUXURY MANDATORY AUTHENTICATION GATE
+       Dual-Column Layout with Email/Password & Centralized Google Login
        ======================================================== -->
-  <div id="google-auth-gate" class="google-auth-gate" aria-hidden="true" style="display:none;">
-    <div class="google-auth-card">
-      <button type="button" id="close-auth-gate-btn" class="auth-gate-close-btn" aria-label="Close" title="Sign in required" style="display:none !important;">✕</button>
-      <div class="google-auth-brand">
-        <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="wax-logo-img">
-        <span class="google-auth-brand-title">Liréa</span>
-      </div>
-
-      <!-- STEP 1: GMAIL SIGN-IN -->
-      <div id="auth-step-gmail" class="auth-step-panel">
-        <div class="google-badge-row">
-          <svg class="google-g-icon" width="20" height="20" viewBox="0 0 48 48">
-            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-          </svg>
-          <span>Verified Gmail Sign-In</span>
+  <div id="google-auth-gate" class="lirea-auth-overlay" aria-hidden="true" style="display:none;">
+    <div class="lirea-auth-card">
+      <!-- LEFT COLUMN: AUTHENTICATION FORM -->
+      <div class="lirea-auth-form-col">
+        <!-- Top Brand Pill (Matching Reference "Crextio" pill) -->
+        <div class="lirea-auth-brand-pill">
+          <img src="logo-seal.png?v=3" alt="Liréa Seal" class="lirea-brand-pill-seal">
+          <span class="lirea-brand-pill-title">Liréa</span>
         </div>
 
-        <h2 class="google-auth-heading">Sign In to Liréa Sanctuary</h2>
-        <p class="google-auth-sub">Sign-in is required to access your library, read editions, and synchronize your purchases &amp; bookmarks across devices.</p>
-
-        <!-- Previously Registered Gmail Accounts on This Device -->
-        <div id="saved-google-accounts-wrap" class="saved-accounts-wrap" hidden>
-          <div class="saved-accounts-label">Registered Accounts on This Device</div>
-          <div id="saved-google-accounts-list" class="saved-accounts-list"></div>
-          <div class="auth-divider"><span>or sign in with another Gmail account</span></div>
+        <!-- Heading & Subtitle -->
+        <div class="lirea-auth-header">
+          <h2 id="lirea-auth-title" class="lirea-auth-title">Create an account</h2>
+          <p id="lirea-auth-subtitle" class="lirea-auth-subtitle">Sign up and explore Liréa literary sanctuary</p>
         </div>
 
         <!-- Status / Error Banner -->
-        <div id="google-auth-error" class="google-auth-error" hidden></div>
+        <div id="google-auth-error" class="lirea-auth-feedback" hidden></div>
 
-        <!-- Official Google Identity Services Button -->
-        <div class="google-gsi-section">
-          <div id="google-gsi-btn-container" class="google-gsi-btn-container"></div>
+        <!-- Form: Name, Email & Password -->
+        <form id="lirea-email-auth-form" class="lirea-auth-form" onsubmit="return false;" novalidate>
+          <!-- Full Name Field (visible in sign-up mode) -->
+          <div class="lirea-form-group" id="lirea-field-name-group">
+            <label for="lirea-auth-name" class="lirea-form-label">Full name</label>
+            <input type="text" id="lirea-auth-name" class="lirea-form-input" placeholder="Your full name" autocomplete="name">
+          </div>
 
-          <!-- Direct Google Account Chooser Popup Trigger -->
-          <button type="button" id="google-oauth-popup-btn" class="google-continue-btn">
+          <!-- Email Field -->
+          <div class="lirea-form-group">
+            <label for="lirea-auth-email" class="lirea-form-label">Email</label>
+            <input type="email" id="lirea-auth-email" class="lirea-form-input" placeholder="yourname@gmail.com" required autocomplete="email" inputmode="email">
+          </div>
+
+          <!-- Password Field with Show/Hide Eye Toggle -->
+          <div class="lirea-form-group">
+            <label for="lirea-auth-password" class="lirea-form-label">Password</label>
+            <div class="lirea-password-wrap">
+              <input type="password" id="lirea-auth-password" class="lirea-form-input" placeholder="••••••••••••••••" required autocomplete="current-password">
+              <button type="button" id="lirea-toggle-password-btn" class="lirea-password-toggle" aria-label="Toggle password visibility">
+                <svg id="eye-open-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg id="eye-closed-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Submit Button (Warm Golden Yellow Pill) -->
+          <button type="submit" id="lirea-auth-submit-btn" class="lirea-btn-submit">
+            Submit
+          </button>
+        </form>
+
+        <!-- Centralized Google Login (Fills space of Apple login) -->
+        <div class="lirea-social-section">
+          <button type="button" id="google-oauth-popup-btn" class="lirea-btn-google">
             <svg class="google-g-icon" width="20" height="20" viewBox="0 0 48 48">
               <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
               <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
@@ -274,112 +295,41 @@
             </svg>
             <span id="google-submit-btn-text">Continue with Google</span>
           </button>
+          <div id="google-gsi-btn-container" class="google-gsi-btn-container" style="display:none;"></div>
         </div>
 
-        </div>
-
-      <!-- STEP 2: PROFILE SETUP (COMPULSORY NAME & MOBILE NUMBER, NO OTP) -->
-      <div id="auth-step-profile" class="auth-step-panel" hidden>
-        <div class="google-badge-row">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-          <span>Step 2 &bull; Create Lir&eacute;a Account</span>
-        </div>
-
-        <h2 class="google-auth-heading">Complete Your Profile</h2>
-        <p class="google-auth-sub">Enter your compulsory name and mobile number to activate your personal Lir&eacute;a account. Instant setup &bull; No OTP needed.</p>
-
-        <!-- Verified Gmail Chip -->
-        <div class="verified-gmail-box">
-          <div id="profile-verified-avatar" class="google-user-avatar">G</div>
-          <div class="verified-gmail-meta">
-            <span id="profile-verified-email" class="verified-gmail-addr">reader@gmail.com</span>
-            <span class="verified-gmail-tag">Gmail Verified &check;</span>
+        <!-- Footer: Toggle Mode & Terms -->
+        <div class="lirea-auth-footer">
+          <div class="lirea-auth-toggle-wrap">
+            <span id="lirea-auth-toggle-prompt">Have an account?</span>
+            <button type="button" id="lirea-auth-toggle-mode-btn" class="lirea-auth-toggle-btn">Sign in</button>
           </div>
+          <span class="lirea-terms-text">Terms &amp; Conditions</span>
         </div>
+      </div>
 
-        <!-- Compulsory Profile Fields -->
-        <div class="profile-setup-form">
-          <div class="auth-field">
-            <div class="auth-label-row">
-              <label for="profile-name-input">Full Name <span class="field-compulsory">* Compulsory</span></label>
-            </div>
-            <input type="text" id="profile-name-input" class="auth-text-input" placeholder="Enter your full name" required autocomplete="name">
-          </div>
+      <!-- RIGHT COLUMN: USER UPLOADED LIBRARY SANCTUARY IMAGE -->
+      <div class="lirea-auth-visual-col">
+        <div class="lirea-auth-img-wrapper">
+          <img src="login-library-sanctuary.jpg" alt="Liréa Books Library Sanctuary" class="lirea-auth-bg-img" loading="eager">
+          <div class="lirea-auth-img-overlay"></div>
 
-          <div class="auth-field">
-            <div class="auth-label-row">
-              <label for="profile-phone-input">Mobile Number <span class="field-compulsory">* Compulsory</span></label>
-            </div>
-            <div class="phone-input-group">
-              <select id="profile-country-code" class="phone-country-select" aria-label="Country Code">
-                <option value="+91" selected>&#x1F1EE;&#x1F1F3; India (+91)</option>
-                <option value="+1">&#x1F1FA;&#x1F1F8; USA / Canada (+1)</option>
-                <option value="+44">&#x1F1EC;&#x1F1E7; UK (+44)</option>
-                <option value="+61">&#x1F1E6;&#x1F1FA; Australia (+61)</option>
-                <option value="+971">&#x1F1E6;&#x1F1EA; UAE (+971)</option>
-                <option value="+966">&#x1F1F8;&#x1F1E6; Saudi Arabia (+966)</option>
-                <option value="+49">&#x1F1E9;&#x1F1EA; Germany (+49)</option>
-                <option value="+33">&#x1F1EB;&#x1F1F7; France (+33)</option>
-                <option value="+39">&#x1F1EE;&#x1F1F9; Italy (+39)</option>
-                <option value="+34">&#x1F1EA;&#x1F1F8; Spain (+34)</option>
-                <option value="+31">&#x1F1F3;&#x1F1F1; Netherlands (+31)</option>
-                <option value="+41">&#x1F1E8;&#x1F1ED; Switzerland (+41)</option>
-                <option value="+46">&#x1F1F8;&#x1F1EA; Sweden (+46)</option>
-                <option value="+47">&#x1F1F3;&#x1F1F4; Norway (+47)</option>
-                <option value="+45">&#x1F1E9;&#x1F1F0; Denmark (+45)</option>
-                <option value="+353">&#x1F1EE;&#x1F1EA; Ireland (+353)</option>
-                <option value="+351">&#x1F1F5;&#x1F1F9; Portugal (+351)</option>
-                <option value="+48">&#x1F1F5;&#x1F1F1; Poland (+48)</option>
-                <option value="+7">&#x1F1F7;&#x1F1FA; Russia (+7)</option>
-                <option value="+90">&#x1F1F9;&#x1F1F7; Turkey (+90)</option>
-                <option value="+81">&#x1F1EF;&#x1F1F5; Japan (+81)</option>
-                <option value="+82">&#x1F1F0;&#x1F1F7; South Korea (+82)</option>
-                <option value="+86">&#x1F1E8;&#x1F1F3; China (+86)</option>
-                <option value="+852">&#x1F1ED;&#x1F1F0; Hong Kong (+852)</option>
-                <option value="+65">&#x1F1F8;&#x1F1EC; Singapore (+65)</option>
-                <option value="+60">&#x1F1F2;&#x1F1FE; Malaysia (+60)</option>
-                <option value="+62">&#x1F1EE;&#x1F1E9; Indonesia (+62)</option>
-                <option value="+63">&#x1F1F5;&#x1F1ED; Philippines (+63)</option>
-                <option value="+66">&#x1F1F9;&#x1F1ED; Thailand (+66)</option>
-                <option value="+84">&#x1F1FB;&#x1F1F3; Vietnam (+84)</option>
-                <option value="+64">&#x1F1F3;&#x1F1FF; New Zealand (+64)</option>
-                <option value="+55">&#x1F1E7;&#x1F1F7; Brazil (+55)</option>
-                <option value="+52">&#x1F1F2;&#x1F1FD; Mexico (+52)</option>
-                <option value="+54">&#x1F1E6;&#x1F1F7; Argentina (+54)</option>
-                <option value="+56">&#x1F1E8;&#x1F1F1; Chile (+56)</option>
-                <option value="+57">&#x1F1E8;&#x1F1F4; Colombia (+57)</option>
-                <option value="+27">&#x1F1FF;&#x1F1E6; South Africa (+27)</option>
-                <option value="+234">&#x1F1F3;&#x1F1EC; Nigeria (+234)</option>
-                <option value="+20">&#x1F1EA;&#x1F1EC; Egypt (+20)</option>
-                <option value="+254">&#x1F1F0;&#x1F1EA; Kenya (+254)</option>
-                <option value="+92">&#x1F1F5;&#x1F1F0; Pakistan (+92)</option>
-                <option value="+880">&#x1F1E7;&#x1F1E9; Bangladesh (+880)</option>
-                <option value="+977">&#x1F1F3;&#x1F1F5; Nepal (+977)</option>
-                <option value="+94">&#x1F1F1;&#x1F1F0; Sri Lanka (+94)</option>
-                <option value="+974">&#x1F1F6;&#x1F1E6; Qatar (+974)</option>
-                <option value="+965">&#x1F1F0;&#x1F1FC; Kuwait (+965)</option>
-                <option value="+968">&#x1F1F4;&#x1F1F2; Oman (+968)</option>
-                <option value="+973">&#x1F1E7;&#x1F1ED; Bahrain (+973)</option>
-              </select>
-              <input type="tel" id="profile-phone-input" class="phone-number-input" placeholder="Mobile number" required inputmode="tel" autocomplete="tel">
+          <!-- Top Floating Pill Widget -->
+          <div class="lirea-float-pill-top">
+            <div class="lirea-pill-yellow">
+              <span class="lirea-pill-dot"></span>
+              <span>Liréa Reading Sanctuary</span>
             </div>
           </div>
 
-          <div class="no-otp-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            <span>Direct Account Creation &bull; No OTP Required</span>
+          <!-- Bottom Floating Glass Card Widget -->
+          <div class="lirea-float-card-bottom">
+            <div class="lirea-float-card-head">
+              <span class="lirea-float-card-badge">Daily Reading Sync</span>
+              <span class="lirea-float-card-time">310+ Curated Editions</span>
+            </div>
+            <p class="lirea-float-card-sub">Unabridged legal masterpieces with custom typography &amp; cloud sync.</p>
           </div>
-
-          <!-- Profile Error Banner -->
-          <div id="profile-step-error" class="google-auth-error" hidden></div>
-
-          <button type="button" id="create-lirea-account-btn" class="google-continue-btn primary-glow">
-            Create Lir&eacute;a Account &amp; Enter Sanctuary
-          </button>
-
-          <button type="button" id="profile-back-to-gmail-btn" class="profile-back-btn">
-            &larr; Sign in with a different Gmail
-          </button>
         </div>
       </div>
     </div>

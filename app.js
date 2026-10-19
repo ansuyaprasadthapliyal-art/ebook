@@ -10900,26 +10900,10 @@ function bindUIEvents() {
     });
   }
 
+  // Luxury Mandatory Liréa Auth Gate (Email/Password + Centralized Google Sign-In)
+  setupLireaAuthGate();
+
   const authGateEl = document.getElementById('google-auth-gate');
-  const closeAuthBtn = document.getElementById('close-auth-gate-btn');
-
-  if (closeAuthBtn) {
-    closeAuthBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      dismissGoogleAuthGate();
-    });
-  }
-
-  if (authGuestBtn) {
-    authGuestBtn.addEventListener('click', () => {
-      if (!currentUser || !currentUser.email) {
-        completeGoogleSignIn('Reader', 'reader@gmail.com');
-      }
-      dismissGoogleAuthGate();
-      showGpbToast('Welcome to Liréa Sanctuary!');
-    });
-  }
-
   if (authGateEl) {
     authGateEl.addEventListener('click', (e) => {
       if (e.target === authGateEl) {
@@ -10936,6 +10920,133 @@ function bindUIEvents() {
       }
     }
   });
+
+  function setupLireaAuthGate() {
+    const form = document.getElementById('lirea-email-auth-form');
+    const toggleBtn = document.getElementById('lirea-auth-toggle-mode-btn');
+    const titleEl = document.getElementById('lirea-auth-title');
+    const subtitleEl = document.getElementById('lirea-auth-subtitle');
+    const nameGroup = document.getElementById('lirea-field-name-group');
+    const submitBtn = document.getElementById('lirea-auth-submit-btn');
+    const togglePrompt = document.getElementById('lirea-auth-toggle-prompt');
+    const togglePassBtn = document.getElementById('lirea-toggle-password-btn');
+    const passInput = document.getElementById('lirea-auth-password');
+    const eyeOpen = document.getElementById('eye-open-svg');
+    const eyeClosed = document.getElementById('eye-closed-svg');
+    const googleBtn = document.getElementById('google-oauth-popup-btn');
+
+    let isSignUpMode = true;
+
+    function setMode(signUp) {
+      isSignUpMode = signUp;
+      if (isSignUpMode) {
+        if (titleEl) titleEl.textContent = 'Create an account';
+        if (subtitleEl) subtitleEl.textContent = 'Sign up and explore Liréa literary sanctuary';
+        if (nameGroup) nameGroup.style.display = 'flex';
+        if (submitBtn) submitBtn.textContent = 'Submit';
+        if (togglePrompt) togglePrompt.textContent = 'Have an account?';
+        if (toggleBtn) toggleBtn.textContent = 'Sign in';
+      } else {
+        if (titleEl) titleEl.textContent = 'Welcome back';
+        if (subtitleEl) subtitleEl.textContent = 'Sign in to access your library & bookmarks';
+        if (nameGroup) nameGroup.style.display = 'none';
+        if (submitBtn) submitBtn.textContent = 'Sign in';
+        if (togglePrompt) togglePrompt.textContent = "Don't have an account?";
+        if (toggleBtn) toggleBtn.textContent = 'Sign up';
+      }
+      showAuthFeedback('');
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        setMode(!isSignUpMode);
+      });
+    }
+
+    if (togglePassBtn && passInput) {
+      togglePassBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const isPassword = passInput.type === 'password';
+        passInput.type = isPassword ? 'text' : 'password';
+        if (eyeOpen) eyeOpen.style.display = isPassword ? 'none' : 'block';
+        if (eyeClosed) eyeClosed.style.display = isPassword ? 'block' : 'none';
+      });
+    }
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInp = document.getElementById('lirea-auth-name');
+        const emailInp = document.getElementById('lirea-auth-email');
+        const passInp = document.getElementById('lirea-auth-password');
+
+        const rawName = String(nameInp ? nameInp.value : '').trim();
+        const rawEmail = String(emailInp ? emailInp.value : '').trim();
+        const rawPass = String(passInp ? passInp.value : '');
+
+        if (!rawEmail) {
+          showAuthFeedback('Please enter your email address.');
+          if (emailInp) emailInp.focus();
+          return;
+        }
+        const cleanEmail = normalizeEmail(rawEmail);
+        if (!isValidEmail(cleanEmail)) {
+          showAuthFeedback('Please enter a valid email address (e.g. name@gmail.com).');
+          if (emailInp) emailInp.focus();
+          return;
+        }
+
+        if (!rawPass || rawPass.length < 4) {
+          showAuthFeedback('Please enter a password of at least 4 characters.');
+          if (passInp) passInp.focus();
+          return;
+        }
+
+        if (isSignUpMode) {
+          const finalName = rawName || cleanEmail.split('@')[0];
+          deviceSavedPasswords[cleanEmail] = rawPass;
+          saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);
+          completeGoogleSignIn(finalName, cleanEmail);
+          showGpbToast('Welcome to Liréa Sanctuary, ' + finalName + '!');
+        } else {
+          const existing = accountsDb[cleanEmail];
+          if (existing && existing.password && existing.password !== 'google-oauth-verified') {
+            if (existing.password !== rawPass) {
+              showAuthFeedback('Incorrect password. Please try again.');
+              if (passInp) passInp.focus();
+              return;
+            }
+          }
+          const finalName = (existing && existing.name) || rawName || cleanEmail.split('@')[0];
+          deviceSavedPasswords[cleanEmail] = rawPass;
+          saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);
+          completeGoogleSignIn(finalName, cleanEmail);
+          showGpbToast('Welcome back, ' + finalName + '!');
+        }
+      });
+    }
+
+    if (googleBtn) {
+      googleBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const emailInp = document.getElementById('lirea-auth-email');
+        const rawEmail = String(emailInp ? emailInp.value : '').trim();
+        if (rawEmail && isValidEmail(rawEmail)) {
+          const cleanEmail = normalizeEmail(rawEmail);
+          const existing = accountsDb[cleanEmail];
+          completeGoogleSignIn((existing && existing.name) || cleanEmail.split('@')[0], cleanEmail);
+          showGpbToast('Signed in with Google!');
+          return;
+        }
+        if (emailInp) {
+          emailInp.focus();
+          showAuthFeedback('Enter your Gmail address above to continue with Google, or create an account with password.', 'info');
+        }
+      });
+    }
+  }
 
   // Allow clicking on reader title cluster to toggle TOC drawer
   const readerTitleCluster = document.querySelector('.lirea-title-cluster');
