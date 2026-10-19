@@ -19755,25 +19755,68 @@ footer.blocksy-mega-footer,
 
 /* Mobile & Tablet Responsiveness */
 @media (max-width: 900px) {
+  .lirea-auth-overlay {
+    padding: 12px;
+    align-items: flex-start;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
   .lirea-auth-card {
     grid-template-columns: 1fr;
-    max-width: 480px;
-    border-radius: 28px;
+    max-width: 440px;
+    width: 100%;
+    border-radius: 24px;
     min-height: auto;
-  }
-  .lirea-auth-form-col {
-    padding: 32px 24px;
+    margin: 12px auto;
+    overflow: hidden;
   }
   .lirea-auth-visual-col {
-    display: none;
+    display: flex !important;
+    order: -1;
+    padding: 0;
+    height: 180px;
+    min-height: 180px;
+    width: 100%;
+  }
+  .lirea-auth-img-wrapper {
+    min-height: 180px;
+    height: 180px;
+    border-radius: 24px 24px 0 0;
+  }
+  .lirea-float-pill-top {
+    top: 14px;
+    left: 14px;
+  }
+  .lirea-float-card-bottom {
+    display: none !important;
+  }
+  .lirea-auth-form-col {
+    padding: 24px 20px 24px;
+    gap: 14px;
+    border-radius: 0 0 24px 24px;
+  }
+  .lirea-auth-title {
+    font-size: 1.45rem;
+  }
+  .lirea-auth-subtitle {
+    font-size: 0.82rem;
+  }
+  .lirea-form-group {
+    margin-bottom: 12px;
   }
 }
 
-
 /* ========================================================
    MANDATORY AUTH LOCKDOWN
-   Main screen is 100% hidden until authenticated
+   Main screen and intro are 100% hidden until authenticated
    ======================================================== */
+html.unauthenticated #intro-container {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 html.unauthenticated #main-site,
 .app-shell:not(.authenticated-active),
 #main-site:not(.authenticated-active) {
@@ -19781,6 +19824,17 @@ html.unauthenticated #main-site,
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
+}
+
+html.unauthenticated #google-auth-gate {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+html.unauthenticated #google-auth-gate .lirea-auth-card {
+  transform: translateY(0) scale(1) !important;
 }
 
 .app-shell.authenticated-active,

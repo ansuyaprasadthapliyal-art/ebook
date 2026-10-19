@@ -236,6 +236,16 @@ function initVideoPlayer() {
     window.visualViewport.addEventListener('scroll', syncBrowserViewportSize, { passive: true });
   }
 
+  if (!isUserAuthenticated()) {
+    isIntroActive = false;
+    if (introContainer) introContainer.style.display = 'none';
+    if (introVideo) {
+      try { introVideo.pause(); } catch (e) {}
+    }
+    openGoogleAuthGate();
+    return;
+  }
+
   if (!introVideo) {
     finishIntro(true);
     return;
@@ -10907,18 +10917,11 @@ function bindUIEvents() {
       });
     }
 
-  // Google OAuth Account Picker Button & Profile Setup Form Listeners
-  const googleOauthPopupBtn = document.getElementById('google-oauth-popup-btn');
+  // Profile Setup Form Listeners (Legacy fallback)
   const createLireaAccountBtn = document.getElementById('create-lirea-account-btn');
   const profileBackToGmailBtn = document.getElementById('profile-back-to-gmail-btn');
   const profileNameInput = document.getElementById('profile-name-input');
   const profilePhoneInput = document.getElementById('profile-phone-input');
-
-  if (googleOauthPopupBtn) {
-    googleOauthPopupBtn.addEventListener('click', () => {
-      triggerGoogleAccountChooserPopup();
-    });
-  }
 
   if (createLireaAccountBtn) {
     createLireaAccountBtn.addEventListener('click', () => {
@@ -11086,6 +11089,14 @@ function bindUIEvents() {
       });
     }
 
+    if (submitBtn) {
+      submitBtn.addEventListener('click', (e) => {
+        if (form && typeof form.requestSubmit === 'function') {
+          form.requestSubmit();
+        }
+      });
+    }
+
     if (googleBtn) {
       googleBtn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -11095,13 +11106,56 @@ function bindUIEvents() {
         if (rawEmail && isValidEmail(rawEmail)) {
           const cleanEmail = normalizeEmail(rawEmail);
           const existing = accountsDb[cleanEmail];
-          completeGoogleSignIn((existing && existing.name) || cleanEmail.split('@')[0], cleanEmail);
-          showGpbToast('Signed in with Google!');
+          const userName = (existing && existing.name) || cleanEmail.split('@')[0];
+          completeGoogleSignIn(userName, cleanEmail);
+          showGpbToast('Welcome to Liréa Sanctuary, ' + userName + '!');
           return;
         }
+
+        // Trigger real Google Identity Services OAuth popup if available
+        if (window.google && window.google.accounts && window.google.accounts.oauth2) {
+          try {
+            const tokenClient = window.google.accounts.oauth2.initTokenClient({
+              client_id: GOOGLE_OAUTH_CLIENT_ID,
+              scope: 'email profile openid',
+              callback: async (tokenResponse) => {
+                if (tokenResponse && tokenResponse.access_token) {
+                  try {
+                    const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                      headers: { Authorization: `Bearer ${tokenResponse.access_token}` }
+                    });
+                    if (res.ok) {
+                      const profile = await res.json();
+                      if (profile && profile.email) {
+                        const userEmail = normalizeEmail(profile.email);
+                        const userName = profile.name || profile.given_name || userEmail.split('@')[0];
+                        completeGoogleSignIn(userName, userEmail, '', '', '', profile.picture || '');
+                        showGpbToast('Welcome to Liréa Sanctuary, ' + userName + '!');
+                        return;
+                      }
+                    }
+                  } catch (err) {
+                    console.warn('Google profile fetch error:', err);
+                  }
+                }
+              }
+            });
+            tokenClient.requestAccessToken({ prompt: 'select_account' });
+            return;
+          } catch (e) {
+            console.warn('Google OAuth2 error:', e);
+          }
+        }
+
+        if (window.google && window.google.accounts && window.google.accounts.id) {
+          try {
+            window.google.accounts.id.prompt();
+          } catch (e) {}
+        }
+
         if (emailInp) {
           emailInp.focus();
-          showAuthFeedback('Enter your Gmail address above to continue with Google, or create an account with password.', 'info');
+          showAuthFeedback('Please enter your Gmail address above to continue with Google, or create an account with password.', 'info');
         }
       });
     }

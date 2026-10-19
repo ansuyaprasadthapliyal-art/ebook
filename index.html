@@ -60,9 +60,12 @@
       window.__lireaInitialIsAuth = isAuth;
       if (!isAuth) {
         document.documentElement.classList.add('unauthenticated');
+      } else {
+        document.documentElement.classList.remove('unauthenticated');
       }
     })();
   </script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 
@@ -98,6 +101,11 @@
       var speakerBtn = document.getElementById('intro-speaker-toggle-btn');
       var speakerIcon = document.getElementById('intro-speaker-icon');
       var skipBtn = document.getElementById('intro-skip-corner-btn');
+      if (!window.__lireaInitialIsAuth) {
+        if (container) container.style.display = 'none';
+        if (v) { try { v.pause(); v.src = ''; } catch (e) {} }
+        return;
+      }
       if (!v) return;
 
       var hashStr = window.location.hash || '';
@@ -172,7 +180,7 @@
           window.__pendingFinishIntro = true;
           if (container) container.classList.add('fade-out');
           var main = document.getElementById('main-site');
-          if (main) main.classList.add('active');
+          if (main && window.__lireaInitialIsAuth) main.classList.add('active');
           setTimeout(function() {
             if (container) container.style.display = 'none';
             try { v.pause(); } catch (e) {}
@@ -239,7 +247,7 @@
        LIRÉA LUXURY MANDATORY AUTHENTICATION GATE
        Dual-Column Layout with Email/Password & Centralized Google Login
        ======================================================== -->
-  <div id="google-auth-gate" class="lirea-auth-overlay" aria-hidden="true" style="display:none;">
+  <div id="google-auth-gate" class="lirea-auth-overlay" aria-hidden="true">
     <div class="lirea-auth-card">
       <!-- LEFT COLUMN: AUTHENTICATION FORM -->
       <div class="lirea-auth-form-col">
