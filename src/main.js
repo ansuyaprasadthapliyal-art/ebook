@@ -12,15 +12,18 @@ import './search/library-search.js';
 import './reader/index.js';
 import { initBookImporter } from './importer/book-importer.js';
 import { initBlocksyStore } from './blocksy/blocksy-store.js';
+import { initDesktopHero } from './hero/desktop-hero.js';
 
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       initBookImporter();
       initBlocksyStore();
+      initDesktopHero();
     });
   } else {
     initBookImporter();
     initBlocksyStore();
+    initDesktopHero();
   }
 }

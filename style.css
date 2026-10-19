@@ -19848,3 +19848,264 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
 .lirea-auth-overlay {
   background: radial-gradient(circle at center, #1b2230 0%, #0c1017 100%) !important;
 }
+
+/* ========================================================
+   LIRÉA DESKTOP 16:9 HERO SECTION
+   Strictly for Desktop, Tablet, and Foldable Landscape Viewports
+   Hidden / Disabled on Mobile Portrait
+   ======================================================== */
+.lirea-desktop-hero-16-9 {
+  display: none;
+}
+
+@media (min-width: 768px), ((orientation: landscape) and (min-width: 600px)) {
+  .lirea-desktop-hero-16-9 {
+    display: block;
+    width: 100%;
+    max-width: 1360px;
+    margin: 1.5rem auto 2.5rem;
+    padding: 0 1.5rem;
+    box-sizing: border-box;
+  }
+  /* Hide the older generic hero on desktop/tablet/landscape so only 16:9 hero displays */
+  .ph-hero-section {
+    display: none !important;
+  }
+}
+
+/* Strictly hide or disable on mobile portrait */
+@media (max-width: 767px) and (orientation: portrait) {
+  .lirea-desktop-hero-16-9 {
+    display: none !important;
+  }
+  .ph-hero-section {
+    display: block !important;
+  }
+}
+
+.lirea-hero-stage-16-9 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 480px;
+  max-height: 680px;
+  background: radial-gradient(circle at 45% 50%, #f6f8fb 0%, #edf0f5 60%, #e2e6ed 100%);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 16px 45px -12px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: flex-end;
+  box-sizing: border-box;
+}
+
+/* LEFT COLUMN: Character Image */
+.lirea-hero-col-left {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding-left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lirea-hero-character-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.lirea-hero-character-img {
+  width: 100%;
+  height: auto;
+  max-height: 98%;
+  object-fit: contain;
+  object-position: bottom left;
+  display: block;
+  transform: translate(-120px, 80px);
+  opacity: 0;
+  animation: lireaCharArise 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.12));
+}
+
+@keyframes lireaCharArise {
+  0% {
+    transform: translate(-120px, 80px);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+/* RIGHT COLUMN: Typography and Search Bar */
+.lirea-hero-col-right {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 4rem 3.5rem 1.5rem;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+/* Tag */
+.lirea-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.lirea-hero-tag-rule {
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background-color: #1a2434;
+  border-radius: 2px;
+}
+
+.lirea-hero-tag-text {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #1a2434;
+  opacity: 0.9;
+}
+
+/* Headline */
+.lirea-hero-headline {
+  font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
+  font-size: clamp(1.85rem, 3.2vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: 0.02em;
+  margin: 0 0 2rem 0;
+  color: #1a2434;
+}
+
+.lirea-headline-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.lirea-word {
+  display: inline-block;
+  margin-right: 0.32em;
+}
+
+.lirea-word.gold .scatter-char {
+  background: linear-gradient(135deg, #c59b27 0%, #e8c75d 40%, #bf9221 70%, #9e7414 100%);
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+.lirea-word.navy .scatter-char {
+  color: #1a2434;
+  -webkit-text-fill-color: #1a2434;
+}
+
+/* Scatter characters */
+.scatter-char {
+  display: inline-block;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+/* Search Bar */
+.lirea-hero-search-bar {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 9999px;
+  padding: 6px 8px 6px 18px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-sizing: border-box;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translateY(15px);
+  animation: lireaSearchFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+}
+
+@keyframes lireaSearchFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lirea-hero-search-bar:focus-within {
+  border-color: #c9a33b;
+  box-shadow: 0 12px 35px rgba(201, 163, 59, 0.16), 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.lirea-search-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.lirea-hero-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+.lirea-hero-search-input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.lirea-hero-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #d4a34b 0%, #be892d 100%);
+  color: #ffffff;
+  border: none;
+  outline: none;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(190, 137, 45, 0.35);
+  transition: all 0.25s ease;
+}
+
+.lirea-hero-search-btn:hover {
+  background: linear-gradient(135deg, #deb259 0%, #c99333 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(190, 137, 45, 0.45);
+}
+
+.lirea-hero-search-btn:active {
+  transform: translateY(0);
+}
+

@@ -66,6 +66,7 @@
     })();
   </script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 </head>
 <body>
 
@@ -618,6 +619,57 @@
            MAIN LIBRARY WORKSPACE (HOME, RECENT, PAID BOOK, FREE BOOK)
            ==================================================== -->
       <section id="view-library" class="view-section active">
+
+        <!-- ========================================================
+             16:9 RESPONSIVE HERO SECTION (DESKTOP, TABLET & FOLDABLE LANDSCAPE)
+             Anime/Webtoon Reader Arising + Scattered Letter Assembly
+             ======================================================== -->
+        <section class="lirea-desktop-hero-16-9" id="lirea-desktop-hero-16-9" aria-label="Featured Hero Showcase">
+          <div class="lirea-hero-stage-16-9">
+            <!-- Left Column: Character holding tablet entering from bottom-left -->
+            <div class="lirea-hero-col-left">
+              <div class="lirea-hero-character-wrap">
+                <img src="assets/hero-character-tablet.png" alt="Reader holding tablet" class="lirea-hero-character-img" />
+              </div>
+            </div>
+
+            <!-- Right Column: Recreated Typography & Interactive Search Bar -->
+            <div class="lirea-hero-col-right">
+              <!-- Tag -->
+              <div class="lirea-hero-tag">
+                <span class="lirea-hero-tag-rule"></span>
+                <span class="lirea-hero-tag-text">EBOOK ECOMMERCE</span>
+              </div>
+
+              <!-- Staggered Scattered Typography -->
+              <h1 class="lirea-hero-headline" id="lirea-hero-headline" aria-label="MODERN STORIES FOR MODERN LIVES">
+                <div class="lirea-headline-line line-1">
+                  <span class="lirea-word gold">MODERN</span>
+                  <span class="lirea-word navy">STORIES</span>
+                  <span class="lirea-word navy">FOR</span>
+                </div>
+                <div class="lirea-headline-line line-2">
+                  <span class="lirea-word gold">MODERN</span>
+                  <span class="lirea-word navy">LIVES</span>
+                </div>
+              </h1>
+
+              <!-- Interactive Search Bar -->
+              <form class="lirea-hero-search-bar" id="lirea-hero-search-form" onsubmit="event.preventDefault(); window.__lireaHeroSearchSubmit &amp;&amp; window.__lireaHeroSearchSubmit();">
+                <div class="lirea-search-icon-wrap" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </div>
+                <input type="text" id="lirea-hero-search-input" class="lirea-hero-search-input" placeholder="I am looking for..." autocomplete="off" aria-label="Search catalog" />
+                <button type="submit" id="lirea-hero-search-btn" class="lirea-hero-search-btn">
+                  READ NOW
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
 
         
         <!-- ========================================================
