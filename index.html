@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="google-site-verification" content="do2qvKvnQQjkXM51Itsg0Hy2E__UBALdckmWtafluRU">
-  <title>Paper Haven — Curated Boutique Books &amp; Interactive Reader</title>
+  <title>Liréa Books — Curated Boutique Books &amp; Interactive Reader</title>
   <meta name="description" content="Liréa Books is a digital book sanctuary featuring 310 full-length legal editions, bespoke book covers, interactive reading physics, and study tools.">
   <meta property="og:site_name" content="Liréa Books">
   <meta property="og:title" content="Liréa Books — Digital Sanctuary &amp; Interactive Ebook Reader">
@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="icon-seal-512.png">
   <link rel="apple-touch-icon" href="icon-seal-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-seal-192.png">
-  <link rel="stylesheet" href="style.css?v=v152_compact_books">
+  <link rel="stylesheet" href="style.css?v=v154_lirea_brand">
 
   <!-- Google Play Books Structured Data Schema -->
   <script type="application/ld+json">
@@ -58,23 +58,34 @@
        INTRO VIDEO (Responsive 16:9 Laptop/Tablet & 9:16 Mobile)
        Starts immediately with sound at 0ms before book bundle loads
        ======================================================== -->
-  <div id="intro-container" class="intro-container" style="display: none !important;">
+    <div id="intro-container" class="intro-container">
     <video 
       id="intro-video" 
       class="intro-video" 
-      muted
       playsinline 
       webkit-playsinline
       autoplay 
+      allow="autoplay"
       fetchpriority="high"
       preload="metadata">
       Your browser does not support HTML5 video.
     </video>
+    <div class="intro-controls-corner">
+      <button type="button" id="intro-speaker-toggle-btn" class="intro-speaker-toggle-btn" aria-label="Unmute audio" aria-pressed="false" title="Toggle sound" hidden>
+        <span id="intro-speaker-icon" aria-hidden="true">🔇</span>
+      </button>
+      <button type="button" id="intro-skip-corner-btn" class="intro-skip-corner-btn" aria-label="Skip intro">
+        <span>Skip</span>
+      </button>
+    </div>
   </div>
   <script>
     (function () {
       var v = document.getElementById('intro-video');
       var container = document.getElementById('intro-container');
+      var speakerBtn = document.getElementById('intro-speaker-toggle-btn');
+      var speakerIcon = document.getElementById('intro-speaker-icon');
+      var skipBtn = document.getElementById('intro-skip-corner-btn');
       if (!v) return;
 
       var hashStr = window.location.hash || '';
@@ -83,10 +94,7 @@
       try {
         hasOAuthReturn = Boolean(sessionStorage.getItem('lirea_oauth_return_state_v1'));
       } catch (e) {}
-      var ua = (navigator.userAgent || '').toLowerCase();
-      var isBot = /bot|google|crawler|spider|robot|crawling|lighthouse|headless|inspection/i.test(ua);
       if (
-        isBot ||
         hasOAuthReturn ||
         hashStr.indexOf('access_token=') !== -1 ||
         hashStr.indexOf('error=') !== -1 ||
@@ -131,11 +139,19 @@
       try { localStorage.setItem(lastKey, chosen); } catch (e) {}
 
       window.__lireaIntroBootstrapped = chosen;
-      window.__lireaIntroAutoplayState = 'muted';
-      v.defaultMuted = true;
-      v.muted = true;
-      v.volume = 0;
+      window.__lireaIntroAutoplayState = 'pending';
+      v.defaultMuted = false;
+      v.muted = false;
+      v.volume = 1.0;
       v.src = chosen;
+
+      function syncSpeakerUI() {
+        if (!speakerBtn) return;
+        var isMuted = Boolean(v.muted);
+        speakerBtn.setAttribute('aria-pressed', isMuted ? 'false' : 'true');
+        speakerBtn.setAttribute('aria-label', isMuted ? 'Unmute audio' : 'Mute audio');
+        if (speakerIcon) speakerIcon.textContent = isMuted ? '🔇' : '🔊';
+      }
 
       function triggerEnter() {
         if (window.finishIntro) {
@@ -152,9 +168,33 @@
         }
       }
 
+      // Video runs to natural completion, then goes straight to Home
       v.addEventListener('ended', triggerEnter);
       v.addEventListener('error', function() { triggerEnter(); });
 
+      // Clear Skip button goes straight to Home
+      if (skipBtn) {
+        skipBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          triggerEnter();
+        });
+      }
+
+      // Small unobtrusive speaker toggle button
+      if (speakerBtn) {
+        speakerBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          v.muted = !v.muted;
+          if (!v.muted) {
+            v.volume = 1.0;
+            var playP = v.play();
+            if (playP && typeof playP.catch === 'function') playP.catch(function () {});
+          }
+          syncSpeakerUI();
+        });
+      }
+
+      // Safety watchdog: only triggers if video genuinely fails to play (25s fallback)
       setTimeout(function() {
         var c = document.getElementById('intro-container');
         if (c && c.style.display !== 'none' && (!v.currentTime || v.paused)) {
@@ -162,16 +202,28 @@
         }
       }, 25000);
 
+      // Attempt immediate unmuted playback first; if blocked by browser policy, fall back to muted
       var p = v.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(function () {
-          triggerEnter();
+      if (p && typeof p.then === 'function') {
+        p.then(function () {
+          window.__lireaIntroAutoplayState = 'unmuted';
+          if (speakerBtn) speakerBtn.removeAttribute('hidden');
+          syncSpeakerUI();
+        }).catch(function () {
+          window.__lireaIntroAutoplayState = 'muted-fallback';
+          v.muted = true;
+          if (speakerBtn) speakerBtn.removeAttribute('hidden');
+          syncSpeakerUI();
+          v.play().catch(function () {
+            window.__lireaIntroAutoplayState = 'blocked';
+            triggerEnter();
+          });
         });
       }
     })();
   </script>
 
-  <!-- ========================================================
+<!-- ========================================================
        GOOGLE SIGN-IN SCREEN (Placed Right After Loading Screen)
        Auto-Detects Active Gmail Accounts on Phone & Browser via Google OAuth
        ======================================================== -->
@@ -336,7 +388,7 @@
   <!-- ========================================================
        BOOXREADER-INSPIRED APPLICATION SHELL (LIRÉA READER)
        ======================================================== -->
-  <div id="main-site" class="app-shell active">
+  <div id="main-site" class="app-shell">
 
     <!-- Mobile Navigation Drawer Backdrop -->
     <div id="nav-drawer-backdrop" class="nav-drawer-backdrop" aria-hidden="true"></div>
@@ -445,8 +497,9 @@
       <header class="ph-navbar">
         <div class="ph-navbar-inner">
           <!-- Brand -->
-          <a href="#" class="ph-brand" data-nav-mode="home" aria-label="Paper Haven Home">
-            <span class="ph-brand-text">Paper Haven</span>
+          <a href="#" class="ph-brand" data-nav-mode="home" aria-label="Liréa Books Home">
+            <img src="logo-seal.png?v=3" alt="Liréa Books Logo" class="ph-brand-logo">
+            <span class="ph-brand-text">Liréa Books</span>
           </a>
 
           <!-- Primary Navigation Links -->
@@ -627,7 +680,7 @@
                 Find Your<br><span class="text-paper-caramel italic">Next Book</span>
               </h1>
               <p class="ph-hero-desc text-base sm:text-lg text-paper-muted leading-relaxed max-w-lg mb-8">
-                Discover a world where every page brings a new adventure. At Paper Haven, we curate a diverse collection of collectible masterpieces, timeless philosophies, and contemporary bestsellers.
+                Discover a world where every page brings a new adventure. At Liréa Books, we curate a diverse collection of collectible masterpieces, timeless philosophies, and contemporary bestsellers.
               </p>
               <div class="flex flex-wrap items-center gap-4">
                 <button type="button" class="ph-btn-primary ph-caramel-btn !py-3.5 !px-8 text-sm sm:text-base" id="ph-hero-explore-btn" data-nav-mode="paid">

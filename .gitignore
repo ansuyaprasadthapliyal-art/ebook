@@ -54,3 +54,4 @@ node_modules/
 dist/
 .vite/
 *_Report.html
+artifacts/

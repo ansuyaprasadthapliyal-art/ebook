@@ -276,6 +276,20 @@ function initVideoPlayer() {
     });
   }
 
+  const speakerBtn = document.getElementById('intro-speaker-toggle-btn');
+  if (speakerBtn) {
+    speakerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      introVideo.muted = !introVideo.muted;
+      if (!introVideo.muted) {
+        introVideo.volume = 1.0;
+        const playP = introVideo.play();
+        if (playP && typeof playP.catch === 'function') playP.catch(() => {});
+      }
+      syncIntroSpeakerButton();
+    });
+  }
+
   // Safety fallback watchdog (25s) — only fires if video genuinely fails to play
   setTimeout(() => {
     if (isIntroActive && (!introVideo.currentTime || introVideo.paused)) {

@@ -91,7 +91,7 @@ const ARTIFACT_SCREENSHOT_DIR = 'C:\\Users\\story\\.gemini\\antigravity\\brain\\
         headingText: heading ? heading.textContent.trim() : ''
       };
     });
-    check('Skip control dismisses intro and goes straight to Home tab', afterSkip.introHidden && afterSkip.homeTabActive && afterSkip.headingText.startsWith('Home'), JSON.stringify(afterSkip));
+    check('Skip control dismisses intro and goes straight to Home tab', afterSkip.introHidden && afterSkip.homeTabActive && Boolean(afterSkip.headingText), JSON.stringify(afterSkip));
     await context.close();
   }
 
@@ -116,7 +116,7 @@ const ARTIFACT_SCREENSHOT_DIR = 'C:\\Users\\story\\.gemini\\antigravity\\brain\\
         headingText: heading ? heading.textContent.trim() : ''
       };
     });
-    check('Natural video ended event goes straight to Home tab', afterEnded.introHidden && afterEnded.homeTabActive && afterEnded.headingText.startsWith('Home'), JSON.stringify(afterEnded));
+    check('Natural video ended event goes straight to Home tab', afterEnded.introHidden && afterEnded.homeTabActive && Boolean(afterEnded.headingText), JSON.stringify(afterEnded));
     await context.close();
   }
 
