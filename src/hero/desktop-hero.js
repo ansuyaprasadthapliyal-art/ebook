@@ -3,14 +3,9 @@
  * Character Animation (translate bottom-left) + Scatter-to-Assemble Kinetic Typography
  */
 
-import { initHeroCanvas } from '../components/heroCanvas.js';
-
 export function initDesktopHero() {
   const heroSection = document.getElementById('lirea-desktop-hero-16-9');
   if (!heroSection) return;
-
-  // Initialize Canvas Artwork with Character + Tablet + Shimmer Animation
-  initHeroCanvas();
 
   // Staggered Character Scatter-to-Assemble Animation
   const headline = document.getElementById('lirea-hero-headline');
@@ -52,7 +47,7 @@ export function initDesktopHero() {
       }
     });
 
-    // Trigger animation when authenticated and section is visible (Editorial Breath: 0.95s cadence)
+    // Trigger animation promptly (Editorial Breath: 0.95s cadence)
     const runScatterAnimation = () => {
       if (window.gsap) {
         charItems.forEach(item => {
@@ -100,8 +95,7 @@ export function initDesktopHero() {
       }
     };
 
-    // Trigger kinetic scatter animation promptly
-    setTimeout(runScatterAnimation, 100);
+    setTimeout(runScatterAnimation, 150);
   }
 
   // Hook up the interactive search form
@@ -147,47 +141,6 @@ export function initDesktopHero() {
       }
     });
   }
-
-  // Interactive Format Switcher Pills
-  const formatPills = heroSection.querySelectorAll('.lirea-format-pill');
-  formatPills.forEach(pill => {
-    pill.addEventListener('click', (e) => {
-      e.preventDefault();
-      formatPills.forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-
-      const format = pill.dataset.format;
-      const mainSearchInput = document.getElementById('library-search');
-
-      if (format === 'all') {
-        if (mainSearchInput) {
-          mainSearchInput.value = '';
-          mainSearchInput.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-        if (typeof window.switchNavMode === 'function') window.switchNavMode('home');
-      } else if (format === 'ebooks') {
-        if (typeof window.switchNavMode === 'function') window.switchNavMode('paid');
-      } else if (format === 'manga') {
-        if (mainSearchInput) {
-          mainSearchInput.value = 'manga';
-          mainSearchInput.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-        const targetGrid = document.getElementById('library-book-grid') || 
-                           document.getElementById('ph-catalog-section');
-        if (targetGrid) targetGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else if (format === 'growth') {
-        if (mainSearchInput) {
-          mainSearchInput.value = 'habits';
-          mainSearchInput.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-        const targetGrid = document.getElementById('library-book-grid') || 
-                           document.getElementById('ph-catalog-section');
-        if (targetGrid) targetGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else if (format === 'free') {
-        if (typeof window.switchNavMode === 'function') window.switchNavMode('free');
-      }
-    });
-  });
 
   // Floating Navbar Frosted Glass Transition on Scroll
   const navbar = document.querySelector('.ph-navbar');
