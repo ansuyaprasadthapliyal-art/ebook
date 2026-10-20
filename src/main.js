@@ -13,6 +13,7 @@ import './reader/index.js';
 import { initBookImporter } from './importer/book-importer.js';
 import { initBlocksyStore } from './blocksy/blocksy-store.js';
 import { initDesktopHero } from './hero/desktop-hero.js';
+import { initMasterAdmin } from './admin/index.js';
 
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') {
@@ -20,10 +21,12 @@ if (typeof document !== 'undefined') {
       initBookImporter();
       initBlocksyStore();
       initDesktopHero();
+      initMasterAdmin();
     });
   } else {
     initBookImporter();
     initBlocksyStore();
     initDesktopHero();
+    initMasterAdmin();
   }
 }
