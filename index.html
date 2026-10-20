@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="icon-seal-512.png">
   <link rel="apple-touch-icon" href="icon-seal-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-seal-192.png">
-  <link rel="stylesheet" href="style.css?v=v159_tablet_reading_effect">
+  <link rel="stylesheet" href="style.css?v=v160_dual_format_sections">
 
   <!-- Google Play Books Structured Data Schema -->
   <script type="application/ld+json">
@@ -442,15 +442,16 @@
           <!-- Primary Navigation Links -->
           <nav class="ph-nav-menu" aria-label="Main Navigation">
             <button type="button" class="ph-nav-link active" data-nav-mode="home">Home</button>
-            <button type="button" class="ph-nav-link" data-nav-mode="paid">Shop</button>
-            <button type="button" class="ph-nav-link" data-nav-mode="free">E-book</button>
+            <button type="button" class="ph-nav-link" data-nav-mode="paid">eBooks</button>
+            <button type="button" class="ph-nav-link" data-nav-mode="manga">Manga &amp; Comics</button>
+            <button type="button" class="ph-nav-link" data-nav-mode="free">Free Reads</button>
             <button type="button" class="ph-nav-link" id="ph-nav-about-btn">About</button>
             <button type="button" class="ph-nav-link" id="blocksy-wishlist-btn" title="Wishlist">
               <span>Wishlist</span>
               <span class="ph-nav-badge" id="blocksy-wishlist-badge">0</span>
             </button>
-            <button type="button" class="ph-nav-link" id="topbar-cart-btn" title="My Cart">
-              <span>My cart</span>
+            <button type="button" class="ph-nav-link" id="topbar-cart-btn" data-nav-mode="recent" title="My Library">
+              <span>My Library</span>
               <span class="ph-nav-badge" id="cart-badge-count">1</span>
             </button>
           </nav>
@@ -606,28 +607,21 @@
              16:9 RESPONSIVE HERO SECTION (DESKTOP, TABLET & FOLDABLE LANDSCAPE)
              Anime/Webtoon Reader Arising + Scattered Letter Assembly
              ======================================================== -->
-                <section class="lirea-desktop-hero-16-9" id="lirea-desktop-hero-16-9" aria-label="Featured Hero Showcase">
+                        <section class="lirea-desktop-hero-16-9" id="lirea-desktop-hero-16-9" aria-label="Featured Hero Showcase">
           <div class="lirea-hero-stage-16-9">
-            <!-- Left Column: Character holding tablet entering from bottom-left -->
+            <!-- Left Column: Character holding tablet entering from bottom-left (clean manga reader, no artificial line) -->
             <div class="lirea-hero-col-left">
               <div class="lirea-hero-character-wrap">
                 <img src="assets/hero-character-tablet.png" alt="Reader holding tablet" class="lirea-hero-character-img" id="lirea-hero-character-img" />
-                <div class="lirea-tablet-screen-overlay" aria-hidden="true">
-                  <div class="lirea-tablet-color-glow"></div>
-                  <div class="lirea-read-line line-top"></div>
-                  <div class="lirea-read-line line-mid"></div>
-                  <div class="lirea-read-line line-bot"></div>
-                  <div class="lirea-tablet-reading-beam"></div>
-                </div>
               </div>
             </div>
 
-            <!-- Right Column: Recreated Typography & Interactive Search Bar -->
+            <!-- Right Column: Recreated Typography, Search Bar & Format Switcher -->
             <div class="lirea-hero-col-right">
               <!-- Tag -->
               <div class="lirea-hero-tag">
                 <span class="lirea-hero-tag-rule"></span>
-                <span class="lirea-hero-tag-text">EBOOK ECOMMERCE</span>
+                <span class="lirea-hero-tag-text">— EBOOKS, MANGA &amp; MODERN STORIES • INSTANT CLOUD ACCESS</span>
               </div>
 
               <!-- Staggered Scattered Typography -->
@@ -656,6 +650,30 @@
                   READ NOW
                 </button>
               </form>
+
+              <!-- Quick Format Switcher Pills -->
+              <div class="lirea-hero-format-switcher" id="lirea-hero-format-switcher" role="tablist" aria-label="Reading Formats">
+                <button type="button" class="lirea-format-pill active" data-format="all">
+                  <span class="lirea-pill-icon">📖</span>
+                  <span>All Formats</span>
+                </button>
+                <button type="button" class="lirea-format-pill" data-format="ebooks">
+                  <span class="lirea-pill-icon">📚</span>
+                  <span>Text eBooks</span>
+                </button>
+                <button type="button" class="lirea-format-pill" data-format="manga">
+                  <span class="lirea-pill-icon">🗯️</span>
+                  <span>Manga &amp; Webtoons</span>
+                </button>
+                <button type="button" class="lirea-format-pill" data-format="growth">
+                  <span class="lirea-pill-icon">⚡</span>
+                  <span>Self-Growth</span>
+                </button>
+                <button type="button" class="lirea-format-pill" data-format="free">
+                  <span class="lirea-pill-icon">🎁</span>
+                  <span>Free Samples</span>
+                </button>
+              </div>
             </div>
           </div>
         </section>
