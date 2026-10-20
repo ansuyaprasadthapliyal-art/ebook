@@ -2364,6 +2364,10 @@ function completeGoogleSignIn(name, email, phone = '', countryCode = '', phoneNu
   renderBookshelf();
   closeGoogleAuthGate();
 
+  if (typeof window !== 'undefined' && window.__lireaAvatarManager) {
+    window.__lireaAvatarManager.checkLoginOnboarding(currentUser);
+  }
+
   // If the user was in the middle of buying/unlocking a Paid Book, refresh its modal state
   if (pendingPurchaseBookId) {
     const pendingBook = libraryBooks.find(b => b.id === pendingPurchaseBookId);
@@ -14091,6 +14095,9 @@ window.__lireaSyncHostUser = (userObj) => {
     };
     saveJSON(STORAGE_KEYS.accountsDb, accountsDb);
     closeGoogleAuthGate();
+    if (typeof window !== 'undefined' && window.__lireaAvatarManager) {
+      window.__lireaAvatarManager.checkLoginOnboarding(userObj);
+    }
   }
   renderBookshelf();
   renderContinueBanner();

@@ -503,6 +503,10 @@ export class LireaGoogleAuthManager {
     await this.ensureSupabaseProfileRow(user);
     this.restoreReturnStateAfterOAuth();
 
+    if (typeof window !== 'undefined' && window.__lireaAvatarManager) {
+      window.__lireaAvatarManager.checkLoginOnboarding(account);
+    }
+
     if (typeof window !== 'undefined' && typeof window.dismissGoogleAuthGate === 'function') {
       window.dismissGoogleAuthGate();
     }
@@ -958,15 +962,9 @@ export class LireaGoogleAuthManager {
   }
 
   renderAvatarMarkup(acc, sizeClass = '') {
-    if (!acc) {
-      return `<span class="google-user-avatar ${sizeClass}" style="background:#5c6bc0; color:#fff;">G</span>`;
-    }
-    const initial = String(acc.name || acc.email || 'G').trim().charAt(0).toUpperCase();
-    const bg = acc.avatarColor || pickAvatarColor(acc.email || acc.name);
-    if (acc.picture) {
-      return `<img src="${escapeHtmlSafe(acc.picture)}" alt="${escapeHtmlSafe(acc.name)}" class="google-user-avatar-img ${sizeClass}" referrerpolicy="no-referrer">`;
-    }
-    return `<span class="google-user-avatar ${sizeClass}" style="background:${bg}; color:#fff; font-weight:600;">${escapeHtmlSafe(initial)}</span>`;
+    const pic = (acc && acc.picture) || 'assets/avatars/avatar-scholar.svg';
+    const altName = (acc && (acc.name || acc.email)) || 'Reader Avatar';
+    return `<img src="${escapeHtmlSafe(pic)}" alt="${escapeHtmlSafe(altName)}" class="google-user-avatar-img ${sizeClass}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" referrerpolicy="no-referrer">`;
   }
 
   /**
@@ -1002,15 +1000,9 @@ export class LireaGoogleAuthManager {
       const initial = String(active.name || active.email || 'G').trim().charAt(0).toUpperCase();
       const bg = active.avatarColor || pickAvatarColor(active.email);
       if (avatarEl) {
-        if (active.picture) {
-          avatarEl.innerHTML = `<img src="${escapeHtmlSafe(active.picture)}" alt="${escapeHtmlSafe(active.name)}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" referrerpolicy="no-referrer">`;
-          avatarEl.style.background = 'transparent';
-        } else {
-          avatarEl.textContent = initial;
-          avatarEl.style.background = bg;
-          avatarEl.style.color = '#ffffff';
-          avatarEl.style.fontWeight = '600';
-        }
+        const picSrc = active.picture || 'assets/avatars/avatar-scholar.svg';
+        avatarEl.innerHTML = `<img id="google-topbar-avatar-img" src="${escapeHtmlSafe(picSrc)}" alt="${escapeHtmlSafe(active.name)}" class="ph-avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" referrerpolicy="no-referrer">`;
+        avatarEl.style.background = 'transparent';
       }
       if (kickerEl) kickerEl.textContent = 'Google Account';
       if (nameEl) nameEl.textContent = active.name.split(' ')[0] || active.name;

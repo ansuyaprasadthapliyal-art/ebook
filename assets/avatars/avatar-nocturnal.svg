@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="bgNocturnal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141936"/>
+      <stop offset="100%" stop-color="#070914"/>
+    </linearGradient>
+    <linearGradient id="lunarGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="60%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="url(#bgNocturnal)" stroke="#6366f1" stroke-width="2.5"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(99, 102, 241, 0.25)" stroke-width="1" stroke-dasharray="3,3"/>
+  <!-- Shimmering Crescent Moon -->
+  <path d="M68 22 C50 24 38 40 38 58 C38 76 52 90 70 90 C78 90 85 87 90 82 C72 82 58 68 58 50 C58 37 65 26 76 22 C73 21 70 21 68 22 Z" fill="url(#lunarGold)" filter="drop-shadow(0 0 8px rgba(251, 191, 36, 0.4))"/>
+  <!-- Floating Star cluster -->
+  <path d="M30 36 L32 40 L36 42 L32 44 L30 48 L28 44 L24 42 L28 40 Z" fill="#e0e7ff"/>
+  <path d="M84 32 L85 35 L88 36 L85 37 L84 40 L83 37 L80 36 L83 35 Z" fill="#e0e7ff"/>
+  <path d="M42 78 L43 80 L45 81 L43 82 L42 84 L41 82 L39 81 L41 80 Z" fill="#e0e7ff"/>
+  <circle cx="86" cy="64" r="1.5" fill="#c7d2fe"/>
+  <circle cx="34" cy="58" r="1.2" fill="#c7d2fe"/>
+  <!-- Open Starlit Book in foreground -->
+  <path d="M38 88 Q60 94 60 84 Q60 94 82 88 L80 72 Q60 78 60 68 Q60 78 40 72 Z" fill="#1e1b4b" stroke="url(#lunarGold)" stroke-width="1.5"/>
+  <path d="M60 69 L60 84" stroke="url(#lunarGold)" stroke-width="1.2"/>
+</svg>

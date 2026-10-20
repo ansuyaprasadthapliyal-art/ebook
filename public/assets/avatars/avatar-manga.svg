@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="bgManga" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4c0519"/>
+      <stop offset="100%" stop-color="#1f0208"/>
+    </linearGradient>
+    <linearGradient id="rubyFlame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fecdd3"/>
+      <stop offset="50%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="url(#bgManga)" stroke="#f43f5e" stroke-width="2.5"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(244, 63, 94, 0.25)" stroke-width="1" stroke-dasharray="3,3"/>
+  <!-- Dynamic Speed Action Lines -->
+  <line x1="20" y1="24" x2="38" y2="36" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+  <line x1="100" y1="24" x2="82" y2="36" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+  <line x1="16" y1="60" x2="34" y2="60" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+  <line x1="104" y1="60" x2="86" y2="60" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+  <!-- Stylized Manga Spiky Hair Silhouette -->
+  <path d="M38 64 C34 50 38 36 46 26 C48 34 54 30 58 22 C64 30 72 26 76 34 C82 32 86 44 82 64 C76 72 70 78 60 78 C50 78 44 72 38 64 Z" fill="#ffffff"/>
+  <!-- Manga Headband / Visor -->
+  <rect x="36" y="52" width="48" height="11" rx="3" fill="#18181b" stroke="#f43f5e" stroke-width="1.8"/>
+  <circle cx="60" cy="57.5" r="3.5" fill="#f43f5e"/>
+  <!-- Determined Eyes Hint -->
+  <path d="M46 68 L52 68" stroke="#18181b" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M68 68 L74 68" stroke="#18181b" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Comic Manga Speech / Tome bubble base -->
+  <path d="M42 86 Q60 96 78 86 L76 80 Q60 88 44 80 Z" fill="url(#rubyFlame)"/>
+</svg>

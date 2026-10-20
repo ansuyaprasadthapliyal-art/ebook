@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="bgPhilosopher" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#242b35"/>
+      <stop offset="100%" stop-color="#0f1217"/>
+    </linearGradient>
+    <linearGradient id="marbleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="goldLaurel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="url(#bgPhilosopher)" stroke="#94a3b8" stroke-width="2.5"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(148, 163, 184, 0.25)" stroke-width="1" stroke-dasharray="3,3"/>
+  <!-- Classical Bust Silhouette Profile -->
+  <path d="M64 26 C54 26 46 34 46 44 C46 48 48 52 50 55 C48 58 45 61 42 66 C40 70 38 78 38 88 L82 88 C82 82 80 75 76 70 C74 67 72 65 72 61 C76 58 78 52 78 44 C78 34 72 26 64 26 Z" fill="url(#marbleGrad)"/>
+  <!-- Classical Golden Laurel Wreath -->
+  <path d="M48 38 Q42 32 46 28 Q50 32 48 38 Z" fill="url(#goldLaurel)"/>
+  <path d="M54 32 Q50 26 55 23 Q58 28 54 32 Z" fill="url(#goldLaurel)"/>
+  <path d="M62 29 Q60 22 66 21 Q67 27 62 29 Z" fill="url(#goldLaurel)"/>
+  <path d="M70 32 Q74 26 78 28 Q75 33 70 32 Z" fill="url(#goldLaurel)"/>
+  <path d="M74 38 Q80 34 82 38 Q78 41 74 38 Z" fill="url(#goldLaurel)"/>
+  <!-- Papyrus Scroll below -->
+  <rect x="36" y="86" width="48" height="12" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <line x1="42" y1="92" x2="78" y2="92" stroke="#ca8a04" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

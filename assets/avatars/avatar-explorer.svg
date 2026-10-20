@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="bgExplorer" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#362208"/>
+      <stop offset="100%" stop-color="#140b02"/>
+    </linearGradient>
+    <linearGradient id="brassGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="url(#bgExplorer)" stroke="url(#brassGold)" stroke-width="2.5"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(245, 158, 11, 0.25)" stroke-width="1" stroke-dasharray="3,3"/>
+  <!-- Outer Compass Dial Ring -->
+  <circle cx="60" cy="60" r="38" fill="rgba(245, 158, 11, 0.08)" stroke="url(#brassGold)" stroke-width="2"/>
+  <circle cx="60" cy="60" r="32" fill="none" stroke="rgba(245, 158, 11, 0.3)" stroke-width="1" stroke-dasharray="2,2"/>
+  <!-- 8-Pointed Mariner Compass Rose -->
+  <polygon points="60,22 64,54 60,50 56,54" fill="#ef4444"/>
+  <polygon points="60,98 64,66 60,70 56,66" fill="url(#brassGold)"/>
+  <polygon points="22,60 54,56 50,60 54,64" fill="url(#brassGold)"/>
+  <polygon points="98,60 66,56 70,60 66,64" fill="url(#brassGold)"/>
+  <!-- Diagonal subtle points -->
+  <polygon points="34,34 56,54 53,57 48,52" fill="#d97706" opacity="0.8"/>
+  <polygon points="86,34 58,52 63,55 68,50" fill="#d97706" opacity="0.8"/>
+  <polygon points="34,86 52,68 55,63 50,58" fill="#d97706" opacity="0.8"/>
+  <polygon points="86,86 64,68 67,63 72,58" fill="#d97706" opacity="0.8"/>
+  <!-- Central Brass Pivot Cap -->
+  <circle cx="60" cy="60" r="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <circle cx="60" cy="60" r="2.5" fill="#b45309"/>
+  <!-- Cardinal Marks N, S, E, W -->
+  <text x="60" y="34" font-family="sans-serif" font-size="8" font-weight="bold" fill="#ef4444" text-anchor="middle">N</text>
+</svg>

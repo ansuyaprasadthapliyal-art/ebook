@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="bgScholar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#342018"/>
+      <stop offset="100%" stop-color="#190e0a"/>
+    </linearGradient>
+    <linearGradient id="goldGleam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="url(#bgScholar)" stroke="url(#goldGleam)" stroke-width="2.5"/>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(217, 119, 6, 0.25)" stroke-width="1" stroke-dasharray="3,3"/>
+  <!-- Open Book Base -->
+  <path d="M26 80 Q60 88 60 76 Q60 88 94 80 L92 56 Q60 64 60 52 Q60 64 28 56 Z" fill="#fdfbf7" stroke="#d97706" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M60 53 L60 76" stroke="#b45309" stroke-width="1.5"/>
+  <!-- Text lines on book -->
+  <line x1="36" y1="62" x2="52" y2="64" stroke="#d4c3ad" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="36" y1="68" x2="50" y2="70" stroke="#d4c3ad" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="68" y1="64" x2="84" y2="62" stroke="#d4c3ad" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="70" y1="70" x2="84" y2="68" stroke="#d4c3ad" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Tortoiseshell round spectacles -->
+  <circle cx="46" cy="42" r="12" fill="rgba(217, 119, 6, 0.15)" stroke="url(#goldGleam)" stroke-width="2.2"/>
+  <circle cx="74" cy="42" r="12" fill="rgba(217, 119, 6, 0.15)" stroke="url(#goldGleam)" stroke-width="2.2"/>
+  <path d="M58 42 Q60 40 62 42" stroke="url(#goldGleam)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M34 42 L24 39" stroke="url(#goldGleam)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M86 42 L96 39" stroke="url(#goldGleam)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Antique Quill -->
+  <path d="M78 20 Q70 32 62 50 Q67 44 76 34 Q82 26 86 16 C84 18 80 19 78 20 Z" fill="url(#goldGleam)"/>
+  <path d="M86 16 L61 52" stroke="#78350f" stroke-width="0.8"/>
+</svg>

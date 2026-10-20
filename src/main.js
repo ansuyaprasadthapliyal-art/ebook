@@ -4,6 +4,7 @@ import './billing/regional-cart.js';
 import '../app.js';
 import './lib/supabase.js';
 import './auth/index.js';
+import './auth/avatar-modal.js';
 import './tracking/index.js';
 import './sync/whispersync.js';
 import './pwa/os-integration.js';
