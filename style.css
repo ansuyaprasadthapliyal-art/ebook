@@ -19878,13 +19878,127 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
     display: block;
     width: 100%;
     max-width: 100%;
-    margin: 0 0 2.5rem 0;
+    margin: 0 0 3rem 0;
     padding: 0;
     box-sizing: border-box;
   }
   /* Hide the older generic hero on desktop/tablet/landscape so only 16:9 hero displays */
   .ph-hero-section {
     display: none !important;
+  }
+
+  /* ========================================================
+     UNIFIED FLOATING NAVBAR OVER HERO CANVAS
+     Seamless transparent state, zero border, cool slate palette
+     ======================================================== */
+  .ph-navbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    z-index: 1000 !important;
+    background-color: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), backdrop-filter 0.4s ease, -webkit-backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .ph-navbar.ph-navbar-scrolled {
+    background-color: rgba(246, 248, 251, 0.92) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05) !important;
+    border-bottom: none !important;
+  }
+
+  .ph-navbar-inner {
+    max-width: 100% !important;
+    padding: 16px clamp(24px, 4vw, 54px) !important;
+    box-sizing: border-box;
+  }
+
+  /* Matching Cool Slate Hero Theme */
+  .ph-brand-text {
+    color: #1a2434 !important;
+    font-family: 'Playfair Display', 'Cinzel', Georgia, serif !important;
+    font-size: 1.85rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.4px !important;
+    transition: color 0.2s ease;
+  }
+  .ph-brand:hover .ph-brand-text {
+    color: #c59b27 !important;
+  }
+
+  .ph-nav-link {
+    color: #1a2434 !important;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+    font-size: 0.96rem !important;
+    font-weight: 600 !important;
+    transition: color 0.2s ease;
+  }
+  .ph-nav-link:hover {
+    color: #c59b27 !important;
+  }
+  .ph-nav-link.active {
+    color: #c59b27 !important;
+  }
+  .ph-nav-link.active::after {
+    background-color: #c59b27 !important;
+    height: 2px !important;
+  }
+
+  .ph-nav-badge {
+    background: linear-gradient(135deg, #c59b27 0%, #a87919 100%) !important;
+    color: #ffffff !important;
+  }
+
+  .ph-search-wrap {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  }
+  .ph-search-wrap:focus-within {
+    border-color: #c59b27 !important;
+    box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.15) !important;
+    background: #ffffff !important;
+  }
+  .ph-search-input {
+    color: #1a2434 !important;
+  }
+  .ph-lang-selector {
+    color: #1a2434 !important;
+    font-weight: 600 !important;
+  }
+
+  /* Navbar Staggered Top-Down Entrance Animation */
+  @keyframes lireaNavFadeDown {
+    0% {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .ph-brand {
+    opacity: 0;
+    animation: lireaNavFadeDown 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+  }
+  .ph-nav-menu .ph-nav-link:nth-child(1) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards; }
+  .ph-nav-menu .ph-nav-link:nth-child(2) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.26s forwards; }
+  .ph-nav-menu .ph-nav-link:nth-child(3) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.30s forwards; }
+  .ph-nav-menu .ph-nav-link:nth-child(4) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.34s forwards; }
+  .ph-nav-menu .ph-nav-link:nth-child(5) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards; }
+  .ph-nav-menu .ph-nav-link:nth-child(6) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards; }
+  .ph-nav-actions {
+    opacity: 0;
+    animation: lireaNavFadeDown 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.48s forwards;
   }
 }
 
@@ -19901,18 +20015,19 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
 .lirea-hero-stage-16-9 {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  min-height: 520px;
-  max-height: 820px;
+  height: 100vh;
+  min-height: 580px;
+  max-height: 100vh;
   background: radial-gradient(circle at 45% 50%, #f6f8fb 0%, #edf0f5 60%, #e2e6ed 100%);
   border-radius: 0;
-  border: none;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+  border: none !important;
+  border-bottom: none !important;
   display: grid;
-  grid-template-columns: 0.98fr 1.02fr;
+  grid-template-columns: 0.95fr 1.05fr;
   align-items: flex-end;
   box-sizing: border-box;
   overflow: hidden;
+  padding-top: 76px;
 }
 
 /* LEFT COLUMN: Character Image */
@@ -19930,14 +20045,15 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
 .lirea-hero-character-wrap {
   position: relative;
   width: 100%;
-  max-width: 650px;
+  max-width: 680px;
   height: 100%;
   display: flex;
   align-items: flex-end;
 }
 
 .lirea-hero-character-img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
   max-height: 100%;
   object-fit: contain;
@@ -19968,7 +20084,7 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: 3rem 6vw 3.5rem 2vw;
+  padding: 1.5rem clamp(24px, 5vw, 64px) 2.5rem clamp(16px, 2vw, 32px);
   z-index: 2;
   box-sizing: border-box;
 }
@@ -19978,7 +20094,7 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 1.5rem;
+  margin-bottom: clamp(1rem, 1.8vh, 1.5rem);
   opacity: 0;
   transform: translateY(12px);
   animation: lireaTagFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
@@ -20016,7 +20132,7 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
   font-weight: 700;
   line-height: 1.14;
   letter-spacing: 0.02em;
-  margin: 0 0 2rem 0;
+  margin: 0 0 clamp(1.2rem, 2.5vh, 2rem) 0;
   color: #1a2434;
 }
 
