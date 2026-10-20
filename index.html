@@ -230,94 +230,190 @@
        LIRÉA LUXURY MANDATORY AUTHENTICATION GATE
        Dual-Column Layout with Email/Password & Centralized Google Login
        ======================================================== -->
-  <div id="google-auth-gate" class="lirea-auth-overlay" aria-hidden="true">
-    <div class="lirea-auth-card">
-      <!-- LEFT COLUMN: AUTHENTICATION FORM -->
-      <div class="lirea-auth-form-col">
-        <!-- Top Brand Pill (Matching Reference "Crextio" pill) -->
-        <div class="lirea-auth-brand-pill">
-          <img src="logo-seal.png?v=3" alt="Liréa Seal" class="lirea-brand-pill-seal">
-          <span class="lirea-brand-pill-title">Liréa</span>
+  <!-- ========================================================
+       MODERN IMMERSIVE FROSTED GLASS LOGIN OVERLAY
+       Dark Immersive Theme with Ambient Scaling Video & Conic Button
+       ======================================================== -->
+  <div id="google-auth-gate" class="fixed inset-0 z-[99999] flex items-center justify-center bg-black overflow-y-auto p-4 sm:p-6 lg:p-8" aria-hidden="true" style="display: none;">
+    
+    <!-- 1. Global Background Video & Frosted Dim Overlay -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+      <video
+        class="w-full h-full object-cover scale-105"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+        src="https://cdn.midjourney.com/video/71048e88-d8e6-470e-88ef-555c01eacb12/0.mp4">
+      </video>
+      <div class="absolute inset-0 bg-black/10 backdrop-blur-sm"></div>
+    </div>
+
+    <!-- 2. Main Center Card -->
+    <div class="relative z-10 w-full max-w-[1040px] min-h-[650px] bg-white border border-gray-200/80 rounded-[2.5rem] shadow-[0_25px_70px_rgba(0,0,0,0.45)] overflow-hidden flex flex-col md:flex-row my-auto">
+      
+      <!-- 3. Left Side: Video Mask Area (45% Width) with Sanctuary Image Background -->
+      <div class="w-full md:w-[45%] min-h-[280px] md:min-h-full bg-[#0c0c0e] rounded-[2rem] m-2.5 overflow-hidden relative flex-shrink-0">
+        <!-- Exact background video covering container -->
+        <video
+          class="absolute inset-0 w-full h-full object-cover"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+          src="https://cdn.midjourney.com/video/71048e88-d8e6-470e-88ef-555c01eacb12/0.mp4">
+        </video>
+        <!-- Sanctuary Library fallback image layer as requested: 'with the image which is there keep it same' -->
+        <img
+          src="login-library-sanctuary.jpg"
+          alt="Liréa Books Sanctuary"
+          class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay pointer-events-none"
+          loading="eager">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+        <div class="absolute bottom-6 left-6 right-6 z-10 text-white">
+          <div class="flex items-center gap-2 mb-1.5">
+            <img src="logo-seal.png?v=3" alt="Liréa Seal" class="w-6 h-6 object-contain">
+            <span class="font-bold text-sm tracking-wide text-amber-200">Liréa Books</span>
+          </div>
+          <p class="text-xs text-gray-300 font-serif italic">"A curated digital sanctuary for discerning readers."</p>
         </div>
+      </div>
 
-        <!-- Heading & Subtitle -->
-        <div class="lirea-auth-header">
-          <h2 id="lirea-auth-title" class="lirea-auth-title">Create an account</h2>
-          <p id="lirea-auth-subtitle" class="lirea-auth-subtitle">Sign up and explore Liréa literary sanctuary</p>
-        </div>
+      <!-- 4. Right Side: Form Area (55% Width) -->
+      <div class="w-full md:w-[55%] p-8 sm:p-12 lg:p-14 flex flex-col justify-between relative bg-white overflow-hidden">
+        
+        <!-- Decorative blurred sunset gradient circle in top-left -->
+        <div class="absolute -top-12 -left-12 w-64 h-64 rounded-full blur-[80px] bg-gradient-to-br from-[#FF512F] to-[#F09819] opacity-20 pointer-events-none z-0"></div>
 
-        <!-- Status / Error Banner -->
-        <div id="google-auth-error" class="lirea-auth-feedback" hidden></div>
-
-        <!-- Form: Name, Email & Password -->
-        <form id="lirea-email-auth-form" class="lirea-auth-form" onsubmit="return false;" novalidate>
-          <!-- Full Name Field (visible in sign-up mode) -->
-          <div class="lirea-form-group" id="lirea-field-name-group">
-            <label for="lirea-auth-name" class="lirea-form-label">Full name</label>
-            <input type="text" id="lirea-auth-name" class="lirea-form-input" placeholder="Your full name" autocomplete="name">
+        <!-- Form Top & Header -->
+        <div class="relative z-10 w-full">
+          <!-- Header -->
+          <div class="text-center mb-8">
+            <h2 id="lirea-auth-title" class="text-[40px] font-semibold text-gray-900 tracking-tight leading-tight mb-2">
+              Welcome back
+            </h2>
+            <p id="lirea-auth-subtitle" class="text-sm text-gray-500 font-normal">
+              Sign in to your account
+            </p>
           </div>
 
-          <!-- Email Field -->
-          <div class="lirea-form-group">
-            <label for="lirea-auth-email" class="lirea-form-label">Email</label>
-            <input type="email" id="lirea-auth-email" class="lirea-form-input" placeholder="yourname@gmail.com" required autocomplete="email" inputmode="email">
+          <!-- Status / Error Banner -->
+          <div id="google-auth-error" class="w-full p-3 rounded-xl border border-red-200 bg-red-50 text-red-600 text-xs font-semibold mb-4 text-center" hidden></div>
+
+          <!-- Social Button: Continue with Google -->
+          <div class="mb-5">
+            <button
+              type="button"
+              id="google-oauth-popup-btn"
+              class="w-full flex items-center justify-between bg-gray-50 hover:bg-gray-100/80 border border-gray-200 hover:border-gray-300 rounded-[1.25rem] p-4 text-gray-800 transition-all duration-200 group shadow-sm">
+              <div class="flex items-center gap-3">
+                <svg class="w-5 h-5" viewBox="0 0 48 48">
+                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                </svg>
+                <span id="google-submit-btn-text" class="text-sm font-semibold text-gray-800">Continue with Google</span>
+              </div>
+              <svg class="w-5 h-5 text-gray-400 group-hover:text-gray-800 transition-colors duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+            <div id="google-gsi-btn-container" class="google-gsi-btn-container" style="display:none;"></div>
           </div>
 
-          <!-- Password Field with Show/Hide Eye Toggle -->
-          <div class="lirea-form-group">
-            <label for="lirea-auth-password" class="lirea-form-label">Password</label>
-            <div class="lirea-password-wrap">
-              <input type="password" id="lirea-auth-password" class="lirea-form-input" placeholder="••••••••••••••••" required autocomplete="current-password">
-              <button type="button" id="lirea-toggle-password-btn" class="lirea-password-toggle" aria-label="Toggle password visibility">
-                <svg id="eye-open-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Divider -->
+          <div class="relative flex py-2 items-center mb-5">
+            <div class="flex-grow border-t border-gray-200"></div>
+            <span class="flex-shrink mx-4 text-xs uppercase tracking-wider text-gray-400 font-semibold">Or continue with email</span>
+            <div class="flex-grow border-t border-gray-200"></div>
+          </div>
+
+          <!-- Form: Email Input Group + Rotating Conic Submit Button -->
+          <form id="lirea-email-auth-form" class="space-y-4" onsubmit="return false;" novalidate>
+            
+            <!-- Optional Full Name Field (In Sign-Up Mode) -->
+            <div id="lirea-field-name-group" class="bg-gray-50 focus-within:bg-white border border-gray-200 focus-within:border-gray-900 rounded-[1.25rem] p-3 px-4 transition-all duration-200 shadow-sm" style="display: none;">
+              <label for="lirea-auth-name" class="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-0.5">Full Name</label>
+              <input
+                type="text"
+                id="lirea-auth-name"
+                class="w-full bg-transparent text-gray-900 placeholder-gray-400 text-sm font-medium outline-none"
+                placeholder="Enter your full name"
+                autocomplete="name">
+            </div>
+
+            <!-- Email Input Group with Rotating Conic-Gradient Circular Button -->
+            <div class="bg-gray-50 focus-within:bg-white border border-gray-200 focus-within:border-gray-900 rounded-[1.25rem] p-2 pl-4 flex items-center justify-between transition-all duration-200 shadow-sm">
+              <div class="flex-1 mr-2">
+                <label for="lirea-auth-email" class="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-0.5">Email</label>
+                <input
+                  type="email"
+                  id="lirea-auth-email"
+                  class="w-full bg-transparent text-gray-900 placeholder-gray-400 text-sm font-medium outline-none"
+                  placeholder="Enter your email"
+                  required
+                  autocomplete="email"
+                  inputmode="email">
+              </div>
+
+              <!-- Submit Button with Rotating Conic Gradient Border & Outer Glow -->
+              <div class="conic-border-btn-wrap" id="conic-submit-wrapper">
+                <div class="conic-glow"></div>
+                <div class="conic-border-ring">
+                  <button
+                    type="submit"
+                    id="lirea-auth-submit-btn"
+                    class="conic-inner-btn"
+                    aria-label="Submit">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="bg-gray-50 focus-within:bg-white border border-gray-200 focus-within:border-gray-900 rounded-[1.25rem] p-3 px-4 transition-all duration-200 shadow-sm flex items-center justify-between">
+              <div class="flex-1 mr-2">
+                <label for="lirea-auth-password" class="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-0.5">Password</label>
+                <input
+                  type="password"
+                  id="lirea-auth-password"
+                  class="w-full bg-transparent text-gray-900 placeholder-gray-400 text-sm font-medium outline-none"
+                  placeholder="••••••••••••••••"
+                  required
+                  autocomplete="current-password">
+              </div>
+              <button type="button" id="lirea-toggle-password-btn" class="text-gray-400 hover:text-gray-800 p-1.5 transition-colors" aria-label="Toggle password visibility">
+                <svg id="eye-open-svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                   <circle cx="12" cy="12" r="3"></circle>
                 </svg>
-                <svg id="eye-closed-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                <svg id="eye-closed-svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
                   <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
                   <line x1="1" y1="1" x2="23" y2="23"></line>
                 </svg>
               </button>
             </div>
-          </div>
-
-          <!-- Primary Submit Button (Warm Golden Yellow Pill) -->
-          <button type="submit" id="lirea-auth-submit-btn" class="lirea-btn-submit">
-            Submit
-          </button>
-        </form>
-
-        <!-- Centralized Google Login (Fills space of Apple login) -->
-        <div class="lirea-social-section">
-          <button type="button" id="google-oauth-popup-btn" class="lirea-btn-google">
-            <svg class="google-g-icon" width="20" height="20" viewBox="0 0 48 48">
-              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-            </svg>
-            <span id="google-submit-btn-text">Continue with Google</span>
-          </button>
-          <div id="google-gsi-btn-container" class="google-gsi-btn-container" style="display:none;"></div>
+          </form>
         </div>
 
-        <!-- Footer: Toggle Mode & Terms -->
-        <div class="lirea-auth-footer">
-          <div class="lirea-auth-toggle-wrap">
-            <span id="lirea-auth-toggle-prompt">Have an account?</span>
-            <button type="button" id="lirea-auth-toggle-mode-btn" class="lirea-auth-toggle-btn">Sign in</button>
-          </div>
-          <span class="lirea-terms-text">Terms &amp; Conditions</span>
+        <!-- 4. Footer: Don't have an account? Sign up with Sunset Gradient Text -->
+        <div class="relative z-10 text-center pt-6 mt-4 border-t border-gray-100 flex items-center justify-center gap-1.5 text-sm">
+          <span id="lirea-auth-toggle-prompt" class="text-gray-500 font-normal">Don't have an account?</span>
+          <button
+            type="button"
+            id="lirea-auth-toggle-mode-btn"
+            class="sunset-gradient-text hover:opacity-90 font-bold transition-opacity outline-none cursor-pointer">
+            Sign up
+          </button>
         </div>
-      </div>
-
-      <!-- RIGHT COLUMN: USER UPLOADED LIBRARY SANCTUARY IMAGE -->
-      <div class="lirea-auth-visual-col">
-        <div class="lirea-auth-img-wrapper">
-          <img src="login-library-sanctuary.jpg" alt="Liréa Books Library Sanctuary" class="lirea-auth-bg-img" loading="eager">
-          <div class="lirea-auth-img-overlay"></div>
-
-          </div>
       </div>
     </div>
   </div>
@@ -486,7 +582,9 @@
             <!-- Profile Avatar / Account & Theme Dropdown -->
             <div class="ph-account-wrap">
               <button id="google-topbar-btn" class="ph-avatar-btn" type="button" aria-label="Account and Theme Settings" title="Account Menu">
-                <img src="covers/profile-avatar.svg" alt="User Profile" class="ph-avatar-img">
+                <span id="google-user-avatar" class="ph-avatar-wrap">
+                  <img id="google-topbar-avatar-img" src="assets/avatars/avatar-scholar.svg" alt="User Profile" class="ph-avatar-img">
+                </span>
               </button>
 
               <!-- Multi-Account & Theme Switcher Card -->
@@ -499,10 +597,17 @@
                   <div id="account-switcher-active-card" class="g-switcher-active-header">
                     <div class="g-avatar-rainbow-ring">
                       <span id="dropdown-avatar" class="google-user-avatar xl">G</span>
+                      <button type="button" id="dropdown-avatar-edit-badge" class="dropdown-avatar-badge-btn" aria-label="Change Avatar" title="Change Avatar">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                      </button>
                     </div>
                     <div class="account-dropdown-meta g-switcher-active-meta">
                       <div id="dropdown-user-name" class="account-dropdown-name">Not signed in</div>
                       <div id="dropdown-user-email" class="account-dropdown-email">Choose or add a Google account</div>
+                      <button type="button" id="change-avatar-trigger-btn" class="g-change-avatar-pill-btn">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        <span>Change Avatar</span>
+                      </button>
                     </div>
                   </div>
 
@@ -3468,6 +3573,87 @@
           <span class="gpb-upload-status-text" id="gpb-upload-status-text">Extracting typography &amp; high-res cover...</span>
           <span class="gpb-upload-pct" id="gpb-upload-pct">0%</span>
         </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================
+       LIRÉA LUXURY AVATAR PICKER MODAL
+       Curated literary & aesthetic avatars + Custom upload
+       Prompted on login / first session or profile edit
+       ======================================================== -->
+  <div id="lirea-avatar-modal" class="lirea-avatar-modal-overlay" aria-hidden="true" style="display:none;">
+    <div class="lirea-avatar-backdrop" id="lirea-avatar-backdrop"></div>
+    <div class="lirea-avatar-dialog" role="dialog" aria-modal="true" aria-labelledby="lirea-avatar-title">
+      <button type="button" id="lirea-avatar-close-btn" class="lirea-avatar-close-btn" aria-label="Close Avatar Picker">✕</button>
+      
+      <!-- Modal Header -->
+      <div class="lirea-avatar-header">
+        <span class="lirea-avatar-badge" id="lirea-avatar-badge">READER IDENTITY</span>
+        <h2 id="lirea-avatar-title" class="lirea-avatar-title">Choose Your Avatar</h2>
+        <p id="lirea-avatar-subtitle" class="lirea-avatar-subtitle">
+          Personalize your profile across your private bookshelf, bookmarks, and reading sessions.
+        </p>
+      </div>
+
+      <!-- Live Preview Hero -->
+      <div class="lirea-avatar-preview-hero">
+        <div class="lirea-avatar-preview-ring">
+          <img id="lirea-avatar-preview-img" src="assets/avatars/avatar-scholar.svg" alt="Selected Avatar Preview" class="lirea-avatar-preview-img">
+        </div>
+        <div class="lirea-avatar-preview-info">
+          <div id="lirea-avatar-preview-title" class="lirea-avatar-preview-name">The Scholar</div>
+          <div id="lirea-avatar-preview-desc" class="lirea-avatar-preview-role">Classic Wisdom &amp; Quill</div>
+        </div>
+      </div>
+
+      <!-- Avatar Selection Tabs -->
+      <div class="lirea-avatar-tabs">
+        <button type="button" class="lirea-avatar-tab active" data-tab="presets">Curated Avatars</button>
+        <button type="button" class="lirea-avatar-tab" data-tab="custom">Custom Photo / URL</button>
+      </div>
+
+      <!-- Tab 1: Presets Grid -->
+      <div id="lirea-avatar-presets-pane" class="lirea-avatar-tab-pane active">
+        <div class="lirea-avatar-grid" id="lirea-avatar-presets-grid">
+          <!-- Populated dynamically by avatar-modal.js -->
+        </div>
+      </div>
+
+      <!-- Tab 2: Custom Avatar Pane -->
+      <div id="lirea-avatar-custom-pane" class="lirea-avatar-tab-pane" style="display:none;">
+        <div class="lirea-avatar-custom-wrap">
+          <div class="lirea-avatar-upload-box" id="lirea-avatar-dropzone">
+            <input type="file" id="lirea-avatar-file-input" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="lirea-file-input-hidden">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <div class="lirea-avatar-upload-text">
+              <strong>Click to upload an image</strong> or drag and drop
+            </div>
+            <span class="lirea-avatar-upload-hint">PNG, JPG, SVG or WEBP (Max 2.5MB)</span>
+          </div>
+
+          <div class="lirea-avatar-url-row">
+            <div class="lirea-avatar-or-divider"><span>OR PASTE IMAGE URL</span></div>
+            <div class="lirea-avatar-input-group">
+              <input type="url" id="lirea-avatar-url-input" placeholder="https://example.com/your-avatar.jpg" class="lirea-avatar-text-input">
+              <button type="button" id="lirea-avatar-apply-url-btn" class="lirea-avatar-apply-btn">Preview</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="lirea-avatar-footer">
+        <button type="button" id="lirea-avatar-skip-btn" class="lirea-avatar-skip-btn">Skip for now</button>
+        <button type="button" id="lirea-avatar-save-btn" class="lirea-avatar-save-btn">
+          <span>Save &amp; Continue</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
       </div>
     </div>
   </div>
