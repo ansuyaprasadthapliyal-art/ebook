@@ -11181,18 +11181,37 @@ function bindUIEvents() {
   if (googleTopbarBtn && accountDropdown) {
     googleTopbarBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
+      const isAuthed = Boolean(activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local');
+
+      if (!isAuthed) {
+        // Guest user clicking the Login pill opens the luxury auth gate modal
+        const authGate = document.getElementById('google-auth-gate');
+        if (authGate) {
+          authGate.classList.add('open', 'active');
+          authGate.style.removeProperty('display');
+          authGate.style.display = 'flex';
+          authGate.setAttribute('aria-hidden', 'false');
+          return;
+        }
+      }
+
+      // Signed-in user clicking pill toggles the account dropdown panel
       const isHidden = accountDropdown.hasAttribute('hidden');
       if (isHidden) {
         renderGoogleAuthUI();
         accountDropdown.removeAttribute('hidden');
+        googleTopbarBtn.setAttribute('aria-expanded', 'true');
       } else {
         accountDropdown.setAttribute('hidden', '');
+        googleTopbarBtn.setAttribute('aria-expanded', 'false');
       }
     });
 
     document.addEventListener('click', (e) => {
-      if (!accountDropdown.hasAttribute('hidden') && !accountDropdown.contains(e.target) && e.target !== googleTopbarBtn) {
+      if (!accountDropdown.hasAttribute('hidden') && !accountDropdown.contains(e.target) && !googleTopbarBtn.contains(e.target)) {
         accountDropdown.setAttribute('hidden', '');
+        googleTopbarBtn.setAttribute('aria-expanded', 'false');
       }
     });
   }

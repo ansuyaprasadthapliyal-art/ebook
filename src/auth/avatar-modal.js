@@ -419,6 +419,21 @@ class LireaAvatarManager {
   refreshAvatarUI(avatarSrc = null) {
     const user = this.getCurrentUser();
     const pic = avatarSrc || (user && user.picture) || DEFAULT_AVATAR;
+    const isAuthed = Boolean(user && user.email && user.email !== 'reader@lirea.local');
+
+    const guestView = document.getElementById('ph-auth-pill-guest');
+    const userView = document.getElementById('ph-auth-pill-user');
+    const topbarPill = document.getElementById('google-topbar-btn');
+    const nameEl = document.getElementById('google-user-name');
+
+    if (topbarPill) {
+      topbarPill.classList.toggle('is-authenticated', isAuthed);
+    }
+    if (guestView) guestView.style.display = isAuthed ? 'none' : 'inline-flex';
+    if (userView) userView.style.display = isAuthed ? 'inline-flex' : 'none';
+    if (nameEl && user) {
+      nameEl.textContent = (user.name && user.name.split(' ')[0]) || user.name || 'Reader';
+    }
 
     // Navbar Profile Button Avatar
     const topbarImg = document.getElementById('google-topbar-avatar-img');

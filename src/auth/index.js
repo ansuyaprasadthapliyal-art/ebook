@@ -995,27 +995,35 @@ export class LireaGoogleAuthManager {
       continueGoogleBtn.style.display = 'inline-flex';
     }
 
-    // 1. Update Topbar Profile Pill
-    if (active && active.email) {
-      const initial = String(active.name || active.email || 'G').trim().charAt(0).toUpperCase();
-      const bg = active.avatarColor || pickAvatarColor(active.email);
+    // 1. Update Unified Dynamic Topbar Pill
+    const guestView = document.getElementById('ph-auth-pill-guest');
+    const userView = document.getElementById('ph-auth-pill-user');
+    const topbarPill = document.getElementById('google-topbar-btn');
+    const isAuthed = Boolean(active && active.email && active.email !== 'reader@lirea.local');
+
+    if (topbarPill) {
+      topbarPill.classList.toggle('is-authenticated', isAuthed);
+      topbarPill.setAttribute('aria-label', isAuthed ? `Account menu for ${active.name || 'Reader'}` : 'Sign in to Liréa');
+    }
+    if (guestView) guestView.style.display = isAuthed ? 'none' : 'inline-flex';
+    if (userView) userView.style.display = isAuthed ? 'inline-flex' : 'none';
+
+    if (isAuthed) {
       if (avatarEl) {
         const picSrc = active.picture || 'assets/avatars/avatar-scholar.svg';
         avatarEl.innerHTML = `<img id="google-topbar-avatar-img" src="${escapeHtmlSafe(picSrc)}" alt="${escapeHtmlSafe(active.name)}" class="ph-avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" referrerpolicy="no-referrer">`;
         avatarEl.style.background = 'transparent';
       }
+      if (nameEl) nameEl.textContent = (active.name && active.name.split(' ')[0]) || active.name || 'Reader';
       if (kickerEl) kickerEl.textContent = 'Google Account';
-      if (nameEl) nameEl.textContent = active.name.split(' ')[0] || active.name;
       if (sidebarStatus) sidebarStatus.textContent = 'Private Library';
     } else {
       if (avatarEl) {
-        avatarEl.textContent = 'G';
-        avatarEl.style.background = '#4285F4';
-        avatarEl.style.color = '#ffffff';
-        avatarEl.style.fontWeight = '700';
+        avatarEl.innerHTML = `<img id="google-topbar-avatar-img" src="assets/avatars/avatar-scholar.svg" alt="Reader Profile" class="ph-avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" referrerpolicy="no-referrer">`;
+        avatarEl.style.background = 'transparent';
       }
-      if (kickerEl) kickerEl.textContent = 'Google';
       if (nameEl) nameEl.textContent = 'Sign in';
+      if (kickerEl) kickerEl.textContent = 'Google';
       if (sidebarStatus) sidebarStatus.textContent = 'Private Library';
     }
 

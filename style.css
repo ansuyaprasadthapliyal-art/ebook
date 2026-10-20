@@ -20952,3 +20952,92 @@ footer.blocksy-mega-footer,
   -webkit-text-fill-color: transparent;
   font-weight: 700;
 }
+
+
+/* ========================================================
+   UNIFIED DYNAMIC AUTH & PROFILE PILL
+   Merges separate Login button & Avatar circle into 1 sleek capsule
+   ======================================================== */
+
+.ph-unified-auth-pill {
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  text-decoration: none;
+  position: relative;
+}
+
+.ph-auth-pill-guest-view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.ph-auth-pill-login-text {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.ph-auth-pill-user-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.ph-unified-auth-pill.is-authenticated {
+  padding: 4px 14px 4px 6px !important;
+  background: rgba(248, 245, 239, 0.92) !important;
+  border: 1px solid rgba(214, 206, 194, 0.95) !important;
+  box-shadow: 0 2px 8px rgba(35, 24, 18, 0.08) !important;
+}
+
+.ph-unified-auth-pill.is-authenticated:hover {
+  background: #fdfbf7 !important;
+  border-color: #b45309 !important;
+  color: #78350f !important;
+  box-shadow: 0 4px 14px rgba(180, 83, 9, 0.18) !important;
+  transform: translateY(-1px) scale(1.02) !important;
+}
+
+.ph-unified-auth-pill .ph-avatar-wrap {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  background: #fdfbf7 !important;
+}
+
+.ph-unified-auth-pill .ph-avatar-wrap img {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  border: 1.5px solid rgba(214, 206, 194, 0.9) !important;
+  object-fit: cover !important;
+}
+
+.ph-auth-pill-username {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #2b1810;
+  max-width: 110px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ph-auth-pill-chevron {
+  color: #78350f;
+  opacity: 0.65;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.ph-unified-auth-pill[aria-expanded="true"] .ph-auth-pill-chevron,
+.ph-account-wrap.dropdown-open .ph-auth-pill-chevron {
+  transform: rotate(180deg);
+}

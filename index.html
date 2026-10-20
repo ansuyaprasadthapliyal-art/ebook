@@ -478,16 +478,23 @@
               </svg>
             </div>
 
-            <!-- Glassy CTA Login Button -->
-            <button type="button" id="ph-nav-login-btn" class="ph-nav-login-glass-btn" aria-label="Login">
-              Login
-            </button>
+            <!-- Unified Dynamic Auth & Profile Pill (Morphed Login / Profile Capsule) -->
+            <div class="ph-account-wrap" id="ph-auth-pill-container">
+              <button id="google-topbar-btn" class="ph-nav-login-glass-btn ph-unified-auth-pill" type="button" aria-label="Login or Account Menu" title="Account">
+                <!-- State A: Signed Out (Default) -->
+                <span class="ph-auth-pill-guest-view" id="ph-auth-pill-guest">
+                  <span class="ph-auth-pill-login-text" id="ph-nav-login-btn">Login</span>
+                </span>
 
-            <!-- Profile Avatar / Account & Theme Dropdown -->
-            <div class="ph-account-wrap">
-              <button id="google-topbar-btn" class="ph-avatar-btn" type="button" aria-label="Account and Theme Settings" title="Account Menu">
-                <span id="google-user-avatar" class="ph-avatar-wrap">
-                  <img id="google-topbar-avatar-img" src="assets/avatars/avatar-scholar.svg" alt="User Profile" class="ph-avatar-img">
+                <!-- State B: Signed In (Dynamic morph) -->
+                <span class="ph-auth-pill-user-view" id="ph-auth-pill-user" style="display:none;">
+                  <span id="google-user-avatar" class="ph-avatar-wrap">
+                    <img id="google-topbar-avatar-img" src="assets/avatars/avatar-scholar.svg" alt="User Profile" class="ph-avatar-img">
+                  </span>
+                  <span id="google-user-name" class="ph-auth-pill-username">Reader</span>
+                  <svg class="ph-auth-pill-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
                 </span>
               </button>
 
