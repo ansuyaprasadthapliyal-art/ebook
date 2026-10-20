@@ -47,7 +47,7 @@ export function initDesktopHero() {
       }
     });
 
-    // Trigger animation when authenticated and section is visible
+    // Trigger animation when authenticated and section is visible (Editorial Breath: 0.95s cadence)
     const runScatterAnimation = () => {
       if (window.gsap) {
         charItems.forEach(item => {
@@ -65,7 +65,7 @@ export function initDesktopHero() {
               rotation: 0,
               opacity: 1,
               duration: 1.4,
-              delay: item.index * 0.02 + 0.2,
+              delay: item.index * 0.025 + 0.95,
               ease: 'power3.out'
             }
           );
@@ -86,7 +86,7 @@ export function initDesktopHero() {
             ],
             {
               duration: 1400,
-              delay: item.index * 20 + 200,
+              delay: item.index * 25 + 950,
               easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
               fill: 'forwards'
             }

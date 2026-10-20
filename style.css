@@ -19945,7 +19945,7 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
   display: block;
   transform: translate(-120px, 80px);
   opacity: 0;
-  animation: lireaCharArise 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  animation: lireaCharArise 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
   filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.12));
 }
 
@@ -19979,6 +19979,16 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
   align-items: center;
   gap: 12px;
   margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: lireaTagFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
+}
+
+@keyframes lireaTagFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .lirea-hero-tag-rule {
@@ -20053,8 +20063,8 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
   box-sizing: border-box;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   opacity: 0;
-  transform: translateY(15px);
-  animation: lireaSearchFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+  transform: translateY(18px);
+  animation: lireaSearchFadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.65s forwards;
 }
 
 @keyframes lireaSearchFadeIn {
