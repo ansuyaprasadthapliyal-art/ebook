@@ -19807,46 +19807,17 @@ footer.blocksy-mega-footer,
 }
 
 /* ========================================================
-   MANDATORY AUTH LOCKDOWN
-   Main screen and intro are 100% hidden until authenticated
+   AUTH OVERLAY & MODAL STYLES
+   Main site remains accessible; Auth Gate opens as focused modal overlay
    ======================================================== */
-html.unauthenticated #intro-container {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
-html.unauthenticated #main-site,
-.app-shell:not(.authenticated-active),
-#main-site:not(.authenticated-active) {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
-html.unauthenticated #google-auth-gate {
-  display: flex !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
-}
-
-html.unauthenticated #google-auth-gate .lirea-auth-card {
-  transform: translateY(0) scale(1) !important;
-}
-
-.app-shell.authenticated-active,
-#main-site.authenticated-active {
-  display: grid !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
+.app-shell {
+  display: grid;
+  visibility: visible;
+  opacity: 1;
 }
 
 .lirea-auth-overlay {
-  background: radial-gradient(circle at center, #1b2230 0%, #0c1017 100%) !important;
+  background: radial-gradient(circle at center, rgba(27, 34, 48, 0.85) 0%, rgba(12, 16, 23, 0.95) 100%) !important;
 }
 
 /* ========================================================
@@ -19987,19 +19958,17 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
   }
 
   .ph-brand {
-    opacity: 0;
-    animation: lireaNavFadeDown 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    animation: lireaNavFadeDown 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
   }
-  .ph-nav-menu .ph-nav-link:nth-child(1) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards; }
-  .ph-nav-menu .ph-nav-link:nth-child(2) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.26s forwards; }
-  .ph-nav-menu .ph-nav-link:nth-child(3) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.30s forwards; }
-  .ph-nav-menu .ph-nav-link:nth-child(4) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.34s forwards; }
-  .ph-nav-menu .ph-nav-link:nth-child(5) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards; }
-  .ph-nav-menu .ph-nav-link:nth-child(6) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards; }
-  .ph-nav-menu .ph-nav-link:nth-child(7) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.44s forwards; }
+  .ph-nav-menu .ph-nav-link:nth-child(1) { animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.22s backwards; }
+  .ph-nav-menu .ph-nav-link:nth-child(2) { animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.26s backwards; }
+  .ph-nav-menu .ph-nav-link:nth-child(3) { animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.30s backwards; }
+  .ph-nav-menu .ph-nav-link:nth-child(4) { animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.34s backwards; }
+  .ph-nav-menu .ph-nav-link:nth-child(5) { animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.38s backwards; }
+  .ph-nav-menu .ph-nav-link:nth-child(6) { animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.42s backwards; }
+  .ph-nav-menu .ph-nav-link:nth-child(7) { animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.44s backwards; }
   .ph-nav-actions {
-    opacity: 0;
-    animation: lireaNavFadeDown 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.48s forwards;
+    animation: lireaNavFadeDown 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.48s backwards;
   }
 }
 
@@ -20045,11 +20014,11 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
 
 .lirea-hero-character-wrap {
   position: relative;
-  width: 100%;
-  max-width: 680px;
-  height: 100%;
-  display: flex;
+  display: inline-flex;
   align-items: flex-end;
+  justify-content: flex-start;
+  max-width: 100%;
+  max-height: 100%;
 }
 
 .lirea-hero-canvas,
@@ -20061,10 +20030,55 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
   object-fit: contain;
   object-position: bottom left;
   display: block;
-  transform: translate(-120px, 80px);
-  opacity: 0;
-  animation: lireaCharArise 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+  animation: lireaCharArise 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
   filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.12));
+}
+
+/* Golden Shimmer Overlay on Tablet Screen Highlighted Quote */
+.lirea-tablet-shimmer-highlight {
+  position: absolute;
+  left: 35.06%;
+  top: 72.02%;
+  width: 19.82%;
+  height: 4.80%;
+  border-radius: 3px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.lirea-tablet-shimmer-highlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 230, 100, 0) 0%,
+    rgba(255, 235, 140, 0.4) 30%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 215, 0, 0.4) 70%,
+    rgba(255, 230, 100, 0) 100%
+  );
+  transform: translateX(-100%);
+  animation: lireaQuoteShimmerSweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes lireaQuoteShimmerSweep {
+  0%, 15% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(100%);
+    opacity: 1;
+  }
+  55%, 100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
 }
 
 @keyframes lireaCharArise {
@@ -20099,7 +20113,7 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
   margin-bottom: clamp(1rem, 1.8vh, 1.5rem);
   opacity: 0;
   transform: translateY(12px);
-  animation: lireaTagFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
+  animation: lireaTagFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards;
 }
 
 @keyframes lireaTagFadeIn {
@@ -20182,7 +20196,7 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   opacity: 0;
   transform: translateY(18px);
-  animation: lireaSearchFadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.65s forwards;
+  animation: lireaSearchFadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.85s backwards;
 }
 
 @keyframes lireaSearchFadeIn {
@@ -20265,7 +20279,7 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
   margin-top: clamp(0.9rem, 1.8vh, 1.4rem);
   opacity: 0;
   transform: translateY(14px);
-  animation: lireaSearchSettle 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.85s forwards;
+  animation: lireaSearchSettle 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.05s backwards;
 }
 
 .lirea-format-pill {
@@ -20309,4 +20323,16 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
   font-size: 0.92rem;
   line-height: 1;
   transition: transform 0.2s ease;
+}
+
+
+@keyframes lireaSearchSettle {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

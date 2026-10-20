@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="icon-seal-512.png">
   <link rel="apple-touch-icon" href="icon-seal-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-seal-192.png">
-  <link rel="stylesheet" href="style.css?v=v156_hero_canvas_chapter_one">
+  <link rel="stylesheet" href="style.css?v=v157_hero_clean_sync">
 
   <!-- Google Play Books Structured Data Schema -->
   <script type="application/ld+json">
@@ -51,21 +51,7 @@
   }
   </script>
 
-  <!-- Mandatory Auth Check: Prevents main screen from rendering before login -->
-  <script>
-    (function() {
-      var u = null;
-      try { u = JSON.parse(localStorage.getItem('lirea_google_user_v1')); } catch (e) {}
-      var isAuth = Boolean(u && u.email && u.email.indexOf('@') !== -1 && u.email !== 'reader@lirea.local');
-      window.__lireaInitialIsAuth = isAuth;
-      if (!isAuth) {
-        document.documentElement.classList.add('unauthenticated');
-      } else {
-        document.documentElement.classList.remove('unauthenticated');
-      }
-    })();
-  </script>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 </head>
 <body>
@@ -102,11 +88,7 @@
       var speakerBtn = document.getElementById('intro-speaker-toggle-btn');
       var speakerIcon = document.getElementById('intro-speaker-icon');
       var skipBtn = document.getElementById('intro-skip-corner-btn');
-      if (!window.__lireaInitialIsAuth) {
-        if (container) container.style.display = 'none';
-        if (v) { try { v.pause(); v.src = ''; } catch (e) {} }
-        return;
-      }
+      
       if (!v) return;
 
       var hashStr = window.location.hash || '';
@@ -343,7 +325,7 @@
   <!-- ========================================================
        BOOXREADER-INSPIRED APPLICATION SHELL (LIRÉA READER)
        ======================================================== -->
-  <div id="main-site" class="app-shell" style="display:none;">
+  <div id="main-site" class="app-shell">
 
     <!-- Mobile Navigation Drawer Backdrop -->
     <div id="nav-drawer-backdrop" class="nav-drawer-backdrop" aria-hidden="true"></div>
@@ -630,7 +612,9 @@
             <!-- Left Column: Character holding tablet entering from bottom-left -->
             <div class="lirea-hero-col-left">
               <div class="lirea-hero-character-wrap">
-                <canvas id="lirea-hero-canvas" class="lirea-hero-canvas" width="1024" height="604" aria-label="Interactive character holding eBook tablet"></canvas>
+                <img src="assets/hero-character-clean.png" alt="Reader holding eBook tablet" class="lirea-hero-character-img" id="lirea-hero-character-img" width="1024" height="604" />
+                <div class="lirea-tablet-shimmer-highlight" aria-hidden="true"></div>
+                <canvas id="lirea-hero-canvas" class="lirea-hero-canvas" width="1024" height="604" aria-hidden="true" style="display:none;"></canvas>
               </div>
             </div>
 

@@ -236,13 +236,14 @@ function initVideoPlayer() {
     window.visualViewport.addEventListener('scroll', syncBrowserViewportSize, { passive: true });
   }
 
+  // Allow visitor guest exploration of the digital bookstore
   if (!isUserAuthenticated()) {
     isIntroActive = false;
     if (introContainer) introContainer.style.display = 'none';
     if (introVideo) {
       try { introVideo.pause(); } catch (e) {}
     }
-    openGoogleAuthGate();
+    finishIntro(true);
     return;
   }
 
@@ -330,25 +331,14 @@ function finishIntro(instant = false) {
 
   activateHomeTabAfterIntro();
 
-  const isAuth = isUserAuthenticated();
+  if (mainSite) {
+    mainSite.classList.add('authenticated-active');
+    mainSite.style.removeProperty('display');
+    mainSite.style.display = 'grid';
+  }
 
   if (instant) {
     if (introContainer) introContainer.style.display = 'none';
-    if (isAuth) {
-      document.documentElement.classList.remove('unauthenticated');
-      if (mainSite) {
-        mainSite.classList.add('authenticated-active');
-        mainSite.style.removeProperty('display');
-        mainSite.style.display = 'grid';
-      }
-    } else {
-      document.documentElement.classList.add('unauthenticated');
-      if (mainSite) {
-        mainSite.classList.remove('authenticated-active');
-        mainSite.style.display = 'none';
-      }
-      openGoogleAuthGate();
-    }
     return;
   }
 
@@ -2166,20 +2156,10 @@ function maybeShowGoogleAuthAfterIntro() {
 }
 
 function enforceMandatoryAuthCheck() {
-  if (!isUserAuthenticated()) {
-    document.documentElement.classList.add('unauthenticated');
-    if (mainSite) {
-      mainSite.classList.remove('authenticated-active');
-      mainSite.style.display = 'none';
-    }
-    openGoogleAuthGate();
-  } else {
-    document.documentElement.classList.remove('unauthenticated');
-    if (mainSite) {
-      mainSite.classList.add('authenticated-active');
-      mainSite.style.removeProperty('display');
-      mainSite.style.display = 'grid';
-    }
+  if (mainSite) {
+    mainSite.classList.add('authenticated-active');
+    mainSite.style.removeProperty('display');
+    mainSite.style.display = 'grid';
   }
 }
 window.enforceMandatoryAuthCheck = enforceMandatoryAuthCheck;
@@ -2187,13 +2167,6 @@ window.enforceMandatoryAuthCheck = enforceMandatoryAuthCheck;
 function openGoogleAuthGate() {
   const authGate = document.getElementById('google-auth-gate');
   if (!authGate) return;
-  if (!isUserAuthenticated()) {
-    document.documentElement.classList.add('unauthenticated');
-    if (mainSite) {
-      mainSite.classList.remove('authenticated-active');
-      mainSite.style.display = 'none';
-    }
-  }
   authGate.style.removeProperty('display');
   authGate.style.display = 'flex';
   authGate.classList.add('open');

@@ -100,18 +100,8 @@ export function initDesktopHero() {
       }
     };
 
-    // If main site is active, start immediately; otherwise wait for authentication event
-    if (document.documentElement.classList.contains('unauthenticated')) {
-      const observer = new MutationObserver(() => {
-        if (!document.documentElement.classList.contains('unauthenticated')) {
-          observer.disconnect();
-          setTimeout(runScatterAnimation, 150);
-        }
-      });
-      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    } else {
-      setTimeout(runScatterAnimation, 200);
-    }
+    // Trigger kinetic scatter animation promptly
+    setTimeout(runScatterAnimation, 100);
   }
 
   // Hook up the interactive search form
