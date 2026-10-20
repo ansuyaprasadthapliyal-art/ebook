@@ -19996,6 +19996,7 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
   .ph-nav-menu .ph-nav-link:nth-child(4) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.34s forwards; }
   .ph-nav-menu .ph-nav-link:nth-child(5) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards; }
   .ph-nav-menu .ph-nav-link:nth-child(6) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards; }
+  .ph-nav-menu .ph-nav-link:nth-child(7) { opacity: 0; animation: lireaNavFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.44s forwards; }
   .ph-nav-actions {
     opacity: 0;
     animation: lireaNavFadeDown 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.48s forwards;
@@ -20051,6 +20052,7 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
   align-items: flex-end;
 }
 
+.lirea-hero-canvas,
 .lirea-hero-character-img {
   width: auto;
   max-width: 100%;
@@ -20250,3 +20252,61 @@ html.unauthenticated #google-auth-gate .lirea-auth-card {
   transform: translateY(0);
 }
 
+
+/* ========================================================
+   QUICK FORMAT SWITCHER PILLS (Under Hero Search Bar)
+   eBooks, Manga, Self-Growth, Free Samples
+   ======================================================== */
+.lirea-hero-format-switcher {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(0.9rem, 1.8vh, 1.4rem);
+  opacity: 0;
+  transform: translateY(14px);
+  animation: lireaSearchSettle 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.85s forwards;
+}
+
+.lirea-format-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  color: #1a2434;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  user-select: none;
+}
+
+.lirea-format-pill:hover {
+  background: #ffffff;
+  border-color: #c59b27;
+  color: #c59b27;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(197, 155, 39, 0.16);
+}
+
+.lirea-format-pill.active {
+  background: #1a2434;
+  border-color: #1a2434;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(26, 36, 52, 0.22);
+}
+
+.lirea-format-pill.active .lirea-pill-icon {
+  transform: scale(1.1);
+}
+
+.lirea-pill-icon {
+  font-size: 0.92rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}

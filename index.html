@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="icon-seal-512.png">
   <link rel="apple-touch-icon" href="icon-seal-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-seal-192.png">
-  <link rel="stylesheet" href="style.css?v=v155_lirea_hero_merge">
+  <link rel="stylesheet" href="style.css?v=v156_hero_canvas_chapter_one">
 
   <!-- Google Play Books Structured Data Schema -->
   <script type="application/ld+json">
@@ -460,15 +460,16 @@
           <!-- Primary Navigation Links -->
           <nav class="ph-nav-menu" aria-label="Main Navigation">
             <button type="button" class="ph-nav-link active" data-nav-mode="home">Home</button>
-            <button type="button" class="ph-nav-link" data-nav-mode="paid">Shop</button>
-            <button type="button" class="ph-nav-link" data-nav-mode="free">E-book</button>
+            <button type="button" class="ph-nav-link" data-nav-mode="paid">eBooks</button>
+            <button type="button" class="ph-nav-link" data-nav-mode="manga">Manga &amp; Comics</button>
+            <button type="button" class="ph-nav-link" data-nav-mode="free">Free Reads</button>
             <button type="button" class="ph-nav-link" id="ph-nav-about-btn">About</button>
             <button type="button" class="ph-nav-link" id="blocksy-wishlist-btn" title="Wishlist">
               <span>Wishlist</span>
               <span class="ph-nav-badge" id="blocksy-wishlist-badge">0</span>
             </button>
-            <button type="button" class="ph-nav-link" id="topbar-cart-btn" title="My Cart">
-              <span>My cart</span>
+            <button type="button" class="ph-nav-link" id="topbar-cart-btn" data-nav-mode="recent" title="My Library">
+              <span>My Library</span>
               <span class="ph-nav-badge" id="cart-badge-count">1</span>
             </button>
           </nav>
@@ -629,7 +630,7 @@
             <!-- Left Column: Character holding tablet entering from bottom-left -->
             <div class="lirea-hero-col-left">
               <div class="lirea-hero-character-wrap">
-                <img src="assets/hero-character-tablet.png" alt="Reader holding tablet" class="lirea-hero-character-img" />
+                <canvas id="lirea-hero-canvas" class="lirea-hero-canvas" width="1024" height="604" aria-label="Interactive character holding eBook tablet"></canvas>
               </div>
             </div>
 
@@ -638,7 +639,7 @@
               <!-- Tag -->
               <div class="lirea-hero-tag">
                 <span class="lirea-hero-tag-rule"></span>
-                <span class="lirea-hero-tag-text">EBOOK ECOMMERCE</span>
+                <span class="lirea-hero-tag-text">— EBOOKS, MANGA &amp; MODERN STORIES • INSTANT CLOUD ACCESS</span>
               </div>
 
               <!-- Staggered Scattered Typography -->
@@ -667,6 +668,30 @@
                   READ NOW
                 </button>
               </form>
+
+              <!-- Quick Format Switcher Pills -->
+              <div class="lirea-hero-format-switcher" id="lirea-hero-format-switcher" role="tablist" aria-label="Reading Formats">
+                <button type="button" class="lirea-format-pill active" data-format="all">
+                  <span class="lirea-pill-icon">📖</span>
+                  <span>All Formats</span>
+                </button>
+                <button type="button" class="lirea-format-pill" data-format="ebooks">
+                  <span class="lirea-pill-icon">📚</span>
+                  <span>Text eBooks</span>
+                </button>
+                <button type="button" class="lirea-format-pill" data-format="manga">
+                  <span class="lirea-pill-icon">🗯️</span>
+                  <span>Manga &amp; Webtoons</span>
+                </button>
+                <button type="button" class="lirea-format-pill" data-format="growth">
+                  <span class="lirea-pill-icon">⚡</span>
+                  <span>Self-Growth</span>
+                </button>
+                <button type="button" class="lirea-format-pill" data-format="free">
+                  <span class="lirea-pill-icon">🎁</span>
+                  <span>Free Samples</span>
+                </button>
+              </div>
             </div>
           </div>
         </section>
