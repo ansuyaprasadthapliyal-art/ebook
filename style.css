@@ -20030,56 +20030,10 @@ footer.blocksy-mega-footer,
   object-fit: contain;
   object-position: bottom left;
   display: block;
-  animation: lireaCharArise 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+  animation: lireaCharArise 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
   filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.12));
 }
 
-/* Golden Shimmer Overlay on Tablet Screen Highlighted Quote */
-.lirea-tablet-shimmer-highlight {
-  position: absolute;
-  left: 35.06%;
-  top: 72.02%;
-  width: 19.82%;
-  height: 4.80%;
-  border-radius: 3px;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 5;
-}
-
-.lirea-tablet-shimmer-highlight::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 230, 100, 0) 0%,
-    rgba(255, 235, 140, 0.4) 30%,
-    rgba(255, 255, 255, 0.95) 50%,
-    rgba(255, 215, 0, 0.4) 70%,
-    rgba(255, 230, 100, 0) 100%
-  );
-  transform: translateX(-100%);
-  animation: lireaQuoteShimmerSweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-@keyframes lireaQuoteShimmerSweep {
-  0%, 15% {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  50% {
-    transform: translateX(100%);
-    opacity: 1;
-  }
-  55%, 100% {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-}
 
 @keyframes lireaCharArise {
   0% {
@@ -20266,69 +20220,4 @@ footer.blocksy-mega-footer,
   transform: translateY(0);
 }
 
-/* ========================================================
-   QUICK FORMAT SWITCHER PILLS (Under Hero Search Bar)
-   eBooks, Manga & Webtoons, Self-Growth, Free Samples
-   ======================================================== */
-.lirea-hero-format-switcher {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: clamp(0.9rem, 1.8vh, 1.4rem);
-  animation: lireaSearchSettle 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.05s backwards;
-}
 
-.lirea-format-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  color: #1a2434;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-  user-select: none;
-}
-
-.lirea-format-pill:hover {
-  background: #ffffff;
-  border-color: #c59b27;
-  color: #c59b27;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(197, 155, 39, 0.16);
-}
-
-.lirea-format-pill.active {
-  background: #1a2434;
-  border-color: #1a2434;
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(26, 36, 52, 0.22);
-}
-
-.lirea-format-pill.active .lirea-pill-icon {
-  transform: scale(1.1);
-}
-
-.lirea-pill-icon {
-  font-size: 0.92rem;
-  line-height: 1;
-  transition: transform 0.2s ease;
-}
-
-@keyframes lireaSearchSettle {
-  0% {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
