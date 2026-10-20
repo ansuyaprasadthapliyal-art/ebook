@@ -18306,7 +18306,7 @@ body, .app-shell, #view-library {
   }
 }
 
-/* --- Floating Glass Pill Navbar (Default) --- */
+/* --- Floating Glass Pill Navbar (Theme 3: Warm Parchment & Espresso Ink) --- */
 .ph-navbar {
   position: fixed;
   top: 18px;
@@ -18315,12 +18315,12 @@ body, .app-shell, #view-library {
   width: calc(100% - 32px);
   max-width: 1220px;
   z-index: 1000;
-  background: rgba(0, 0, 0, 0.40);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(248, 245, 239, 0.88);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(214, 206, 194, 0.85);
   border-radius: 9999px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 34px rgba(44, 39, 35, 0.08), 0 2px 8px rgba(44, 39, 35, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.90);
   transition: all 0.35s ease;
 }
 
@@ -19864,10 +19864,10 @@ footer.blocksy-mega-footer,
   }
 
   /* ========================================================
-     FLOATING PILL-SHAPED GLASS NAVBAR (CENTERED AT TOP)
-     - Style: Floating, pill-shaped nav bar centered at top
-     - Glass Effect: bg-black/40, backdrop-blur-xl, subtle border-white/10
-     - CTA Button: Glassy Login button (bg-white/15, backdrop-blur-2xl, border-white/40)
+     FLOATING PILL-SHAPED GLASS NAVBAR (THEME 3: WARM PARCHMENT & ESPRESSO INK)
+     - Style: Floating pill-shaped nav bar centered at top
+     - Glass Effect: Frosted warm parchment glass, subtle warm stone border
+     - Palette: Warm linen rgba(248, 245, 239, 0.88), Espresso Ink #1C1917, Caramel #B45309
      ======================================================== */
   .ph-navbar {
     position: fixed !important;
@@ -19877,19 +19877,19 @@ footer.blocksy-mega-footer,
     width: calc(100% - 48px) !important;
     max-width: 1220px !important;
     z-index: 1000 !important;
-    background: rgba(0, 0, 0, 0.40) !important; /* bg-black/40 */
-    backdrop-filter: blur(24px) saturate(180%) !important; /* backdrop-blur-xl */
-    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.10) !important; /* border-white/10 */
-    border-radius: 9999px !important; /* floating pill */
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), 0 2px 10px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    background: rgba(248, 245, 239, 0.88) !important; /* Warm Parchment Glass */
+    backdrop-filter: blur(24px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+    border: 1px solid rgba(214, 206, 194, 0.85) !important; /* Fine Linen Border */
+    border-radius: 9999px !important; /* Floating Pill */
+    box-shadow: 0 14px 34px rgba(44, 39, 35, 0.08), 0 2px 8px rgba(44, 39, 35, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.90) !important;
     transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease !important;
   }
 
   .ph-navbar.ph-navbar-scrolled {
-    background: rgba(0, 0, 0, 0.65) !important;
-    border-color: rgba(255, 255, 255, 0.16) !important;
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+    background: rgba(246, 242, 234, 0.96) !important;
+    border-color: rgba(200, 190, 175, 0.95) !important;
+    box-shadow: 0 16px 40px rgba(44, 39, 35, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
   }
 
   .ph-navbar-inner {
@@ -19902,9 +19902,9 @@ footer.blocksy-mega-footer,
     gap: 16px !important;
   }
 
-  /* Brand in Glass Pill */
+  /* Brand in Warm Parchment Pill */
   .ph-brand-text {
-    color: #ffffff !important;
+    color: #1c1917 !important; /* Deep Espresso Ink */
     font-family: 'Playfair Display', 'Cinzel', Georgia, serif !important;
     font-size: 1.45rem !important;
     font-weight: 700 !important;
@@ -19912,7 +19912,7 @@ footer.blocksy-mega-footer,
     transition: color 0.2s ease;
   }
   .ph-brand:hover .ph-brand-text {
-    color: #facc15 !important;
+    color: #b45309 !important; /* Warm Caramel */
   }
 
   /* Navigation Links */
@@ -19923,30 +19923,30 @@ footer.blocksy-mega-footer,
   }
 
   .ph-nav-link {
-    color: rgba(255, 255, 255, 0.82) !important;
+    color: #3f3934 !important; /* Warm Charcoal Ink */
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
     font-size: 0.86rem !important;
-    font-weight: 500 !important;
+    font-weight: 600 !important;
     padding: 6px 13px !important;
     border-radius: 9999px !important;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
   }
   .ph-nav-link:hover {
-    color: #ffffff !important;
-    background: rgba(255, 255, 255, 0.10) !important;
+    color: #b45309 !important;
+    background: rgba(180, 83, 9, 0.08) !important;
   }
   .ph-nav-link.active {
-    color: #ffffff !important;
-    background: rgba(255, 255, 255, 0.16) !important;
-    font-weight: 600 !important;
+    color: #b45309 !important;
+    background: rgba(180, 83, 9, 0.12) !important;
+    font-weight: 700 !important;
   }
   .ph-nav-link.active::after {
     display: none !important;
   }
 
   .ph-nav-badge {
-    background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%) !important;
-    color: #0f172a !important;
+    background: linear-gradient(135deg, #b45309 0%, #92400e 100%) !important;
+    color: #ffffff !important;
     font-weight: 700 !important;
     font-size: 0.72rem !important;
     padding: 2px 7px !important;
@@ -19954,72 +19954,73 @@ footer.blocksy-mega-footer,
     margin-left: 4px !important;
   }
 
-  /* Search Wrap in Glass Navbar */
+  /* Search Wrap in Warm Parchment Navbar */
   .ph-search-wrap {
-    background: rgba(255, 255, 255, 0.08) !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    background: rgba(255, 255, 255, 0.90) !important;
+    border: 1px solid rgba(214, 206, 194, 0.90) !important;
     border-radius: 9999px !important;
-    box-shadow: none !important;
+    box-shadow: 0 1px 4px rgba(44, 39, 35, 0.04) !important;
     padding: 6px 12px !important;
   }
   .ph-search-wrap:focus-within {
-    border-color: rgba(255, 255, 255, 0.45) !important;
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15) !important;
-    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: #b45309 !important;
+    box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.15) !important;
+    background: #ffffff !important;
   }
   .ph-search-icon {
-    color: rgba(255, 255, 255, 0.6) !important;
+    color: #78716c !important;
   }
   .ph-search-input {
-    color: #ffffff !important;
+    color: #1c1917 !important;
     font-size: 0.86rem !important;
   }
   .ph-search-input::placeholder {
-    color: rgba(255, 255, 255, 0.5) !important;
+    color: #8c827a !important;
   }
 
   .ph-lang-selector {
-    color: rgba(255, 255, 255, 0.82) !important;
+    color: #3f3934 !important;
     font-size: 0.80rem !important;
     font-weight: 600 !important;
   }
 
   /* ========================================================
-     CTA BUTTON: Glassy Login Button
-     bg-white/15, backdrop-blur-2xl, border-white/40 stroke
+     CTA BUTTON: Warm Parchment Glassy Login Button
+     bg: amber/10, border: amber/35, text: espresso/caramel
      ======================================================== */
   .ph-nav-login-glass-btn {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    background: rgba(255, 255, 255, 0.15) !important; /* bg-white/15 */
-    backdrop-filter: blur(40px) !important; /* backdrop-blur-2xl */
+    background: rgba(180, 83, 9, 0.10) !important;
+    backdrop-filter: blur(40px) !important;
     -webkit-backdrop-filter: blur(40px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.40) !important; /* border-white/40 */
-    color: #ffffff !important;
+    border: 1px solid rgba(180, 83, 9, 0.35) !important;
+    color: #78350f !important; /* Rich Leather / Warm Amber */
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
     font-size: 0.86rem !important;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
     letter-spacing: 0.02em !important;
     padding: 7px 20px !important;
     border-radius: 9999px !important;
     cursor: pointer !important;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+    box-shadow: 0 2px 8px rgba(180, 83, 9, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.80) !important;
     outline: none !important;
     user-select: none !important;
   }
 
   .ph-nav-login-glass-btn:hover {
-    background: rgba(255, 255, 255, 0.25) !important;
-    border-color: rgba(255, 255, 255, 0.70) !important;
+    background: #b45309 !important;
+    color: #ffffff !important;
+    border-color: #b45309 !important;
     transform: translateY(-1px) scale(1.02) !important;
-    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.20), 0 4px 14px rgba(0, 0, 0, 0.30) !important;
+    box-shadow: 0 4px 18px rgba(180, 83, 9, 0.35) !important;
   }
 
   .ph-nav-login-glass-btn:active {
     transform: translateY(0) scale(0.98) !important;
-    background: rgba(255, 255, 255, 0.18) !important;
+    background: #92400e !important;
   }
 
   /* Navbar Staggered Top-Down Entrance Animation */
