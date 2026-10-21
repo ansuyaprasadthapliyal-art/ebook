@@ -227,8 +227,12 @@ class LireaAvatarManager {
         const dropdown = document.getElementById('account-dropdown-panel');
         if (dropdown) dropdown.setAttribute('hidden', '');
 
-        const active = this.getCurrentUser();
-        this.open(active, false);
+        if (typeof window.switchNavMode === 'function') {
+          window.switchNavMode('profile');
+        } else {
+          const active = this.getCurrentUser();
+          this.open(active, false);
+        }
       }
     });
 
