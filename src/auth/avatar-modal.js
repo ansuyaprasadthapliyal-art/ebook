@@ -121,7 +121,6 @@ class LireaAvatarManager {
     if (!this.modalEl) return;
 
     this.renderPresetsGrid();
-    this.renderMonogramPalettes();
 
     // Close button & backdrop
     const closeBtn = document.getElementById('lirea-avatar-close-btn');
@@ -134,91 +133,9 @@ class LireaAvatarManager {
     if (skipBtn) skipBtn.addEventListener('click', () => this.handleSkip());
     if (saveBtn) saveBtn.addEventListener('click', () => this.handleSave());
 
-    // Reader Name Input Listener
-    const nameInput = document.getElementById('lirea-identity-name-input');
-    if (nameInput) {
-      nameInput.addEventListener('input', () => {
-        const val = nameInput.value.trim() || 'Reader';
-        const titleEl = document.getElementById('lirea-avatar-preview-title');
-        if (titleEl) titleEl.textContent = val;
-
-        // If in monogram mode, automatically update monogram letters
-        if (this.selectedMode === 'monogram') {
-          const monoInput = document.getElementById('lirea-monogram-custom-text');
-          if (monoInput && !monoInput.getAttribute('data-user-overridden')) {
-            monoInput.value = val.charAt(0).toUpperCase();
-            this.updateMonogramAvatar();
-          }
-        }
-      });
-    }
-
-    // Monogram Custom Text Input Listener
-    const monoInput = document.getElementById('lirea-monogram-custom-text');
-    if (monoInput) {
-      monoInput.addEventListener('input', () => {
-        monoInput.setAttribute('data-user-overridden', 'true');
-        this.updateMonogramAvatar();
-      });
-    }
-
-    // Tabs toggle (Presets, Monogram, Upload, URL)
-    const tabs = this.modalEl.querySelectorAll('.lirea-avatar-tab');
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const targetTab = tab.getAttribute('data-tab');
-        this.switchTab(targetTab);
-      });
-    });
-
-    // File Upload Handler with Drag & Drop
-    const fileInput = document.getElementById('lirea-avatar-file-input');
-    const dropzone = document.getElementById('lirea-avatar-dropzone');
-    if (dropzone && fileInput) {
-      dropzone.addEventListener('click', () => fileInput.click());
-      dropzone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropzone.classList.add('drag-hover');
-      });
-      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-hover'));
-      dropzone.addEventListener('drop', async (e) => {
-        e.preventDefault();
-        dropzone.classList.remove('drag-hover');
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-          await this.handleFileSelected(e.dataTransfer.files[0]);
-        }
-      });
-      fileInput.addEventListener('change', async () => {
-        if (fileInput.files && fileInput.files[0]) {
-          await this.handleFileSelected(fileInput.files[0]);
-        }
-      });
-    }
-
-    // Direct Image URL Handler
-    const urlInput = document.getElementById('lirea-avatar-url-input');
-    const applyUrlBtn = document.getElementById('lirea-avatar-apply-url-btn');
-    if (applyUrlBtn && urlInput) {
-      applyUrlBtn.addEventListener('click', () => {
-        const url = urlInput.value.trim();
-        if (url) {
-          this.selectAvatar(url, 'Custom Web Image', 'Direct Image URL', 'url');
-          if (typeof window !== 'undefined' && typeof window.showGpbToast === 'function') {
-            window.showGpbToast('Image URL applied to preview!');
-          }
-        }
-      });
-      urlInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          applyUrlBtn.click();
-        }
-      });
-    }
-
     // Global Document-level Event Delegation for Change Avatar triggers
     document.addEventListener('click', (e) => {
-      const trigger = e.target.closest('#change-avatar-trigger-btn, #dropdown-avatar-edit-badge, [data-action="open-avatar-picker"]');
+      const trigger = e.target.closest('#change-avatar-trigger-btn, #dropdown-avatar-edit-badge, #profile-open-avatar-picker-btn, [data-action="open-avatar-picker"]');
       if (trigger) {
         e.preventDefault();
         e.stopPropagation();
@@ -227,12 +144,8 @@ class LireaAvatarManager {
         const dropdown = document.getElementById('account-dropdown-panel');
         if (dropdown) dropdown.setAttribute('hidden', '');
 
-        if (typeof window.switchNavMode === 'function') {
-          window.switchNavMode('profile');
-        } else {
-          const active = this.getCurrentUser();
-          this.open(active, false);
-        }
+        const active = this.getCurrentUser();
+        this.open(active, false);
       }
     });
 
@@ -245,26 +158,6 @@ class LireaAvatarManager {
 
     // Sync navbar and dropdown avatar on init
     this.refreshAvatarUI();
-  }
-
-  switchTab(tabName) {
-    this.selectedMode = tabName;
-    const tabs = this.modalEl.querySelectorAll('.lirea-avatar-tab');
-    tabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-tab') === tabName));
-
-    const presetsPane = document.getElementById('lirea-avatar-presets-pane');
-    const monoPane = document.getElementById('lirea-avatar-monogram-pane');
-    const uploadPane = document.getElementById('lirea-avatar-upload-pane');
-    const urlPane = document.getElementById('lirea-avatar-url-pane');
-
-    if (presetsPane) presetsPane.style.display = tabName === 'presets' ? 'block' : 'none';
-    if (monoPane) monoPane.style.display = tabName === 'monogram' ? 'block' : 'none';
-    if (uploadPane) uploadPane.style.display = tabName === 'upload' ? 'block' : 'none';
-    if (urlPane) urlPane.style.display = tabName === 'url' ? 'block' : 'none';
-
-    if (tabName === 'monogram') {
-      this.updateMonogramAvatar();
-    }
   }
 
   renderPresetsGrid() {
@@ -288,81 +181,37 @@ class LireaAvatarManager {
         const subtitle = btn.getAttribute('data-subtitle');
         this.selectAvatar(src, title, subtitle, 'presets');
       });
-    });
-  }
-
-  renderMonogramPalettes() {
-    const paletteGrid = document.getElementById('lirea-monogram-palette-grid');
-    if (!paletteGrid) return;
-
-    paletteGrid.innerHTML = MONOGRAM_PALETTES.map((pal, idx) => `
-      <button type="button" class="lirea-monogram-palette-card ${idx === 0 ? 'selected' : ''}" data-palette-id="${pal.id}" title="${pal.name}">
-        <span class="lirea-monogram-swatch-circle" style="background: linear-gradient(135deg, ${pal.bgStart}, ${pal.bgEnd});"></span>
-        <span class="lirea-monogram-palette-name">${pal.name}</span>
-      </button>
-    `).join('');
-
-    paletteGrid.querySelectorAll('.lirea-monogram-palette-card').forEach(btn => {
-      btn.addEventListener('click', () => {
-        paletteGrid.querySelectorAll('.lirea-monogram-palette-card').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        const palId = btn.getAttribute('data-palette-id');
-        this.activePalette = MONOGRAM_PALETTES.find(p => p.id === palId) || MONOGRAM_PALETTES[0];
-        this.updateMonogramAvatar();
+      btn.addEventListener('dblclick', () => {
+        this.handleSave();
       });
     });
   }
 
-  updateMonogramAvatar() {
-    const nameInput = document.getElementById('lirea-identity-name-input');
-    const monoInput = document.getElementById('lirea-monogram-custom-text');
-
-    const nameVal = (nameInput && nameInput.value.trim()) || (this.activeUser && this.activeUser.name) || 'Reader';
-    let initials = (monoInput && monoInput.value.trim().toUpperCase()) || nameVal.charAt(0).toUpperCase() || 'R';
-    initials = initials.slice(0, 2);
-
-    const pal = this.activePalette || MONOGRAM_PALETTES[0];
-    const dataUrl = createMonogramDataUrl(initials, pal.bgStart, pal.bgEnd, pal.text);
-
-    this.selectAvatar(dataUrl, `${nameVal} Monogram`, `${pal.name} Gradient`, 'monogram');
-  }
-
-  selectAvatar(src, title = 'Reader Avatar', subtitle = 'Custom Avatar', mode = 'presets') {
+  selectAvatar(src, title = 'Reader Avatar', subtitle = 'Classic Persona', mode = 'presets') {
     this.selectedAvatarSrc = src;
     this.selectedMode = mode;
 
     // Update Live Preview Hero
     const previewImg = document.getElementById('lirea-avatar-preview-img');
+    const previewTitle = document.getElementById('lirea-avatar-preview-title');
     const previewDesc = document.getElementById('lirea-avatar-preview-desc');
 
     if (previewImg) {
       previewImg.src = src;
     }
+    if (previewTitle) {
+      previewTitle.textContent = title;
+    }
     if (previewDesc) {
       previewDesc.textContent = subtitle;
     }
 
-    // Update preset card highlights if in preset mode
+    // Highlight card in grid
     const cards = document.querySelectorAll('.lirea-avatar-preset-card');
     cards.forEach(card => {
-      const isMatch = mode === 'presets' && card.getAttribute('data-src') === src;
+      const isMatch = card.getAttribute('data-src') === src;
       card.classList.toggle('selected', isMatch);
     });
-  }
-
-  async handleFileSelected(file) {
-    try {
-      if (typeof window !== 'undefined' && typeof window.showGpbToast === 'function') {
-        window.showGpbToast('Optimizing and loading photo...');
-      }
-      const compressedDataUrl = await compressImageFile(file, 160, 160, 0.85);
-      this.selectAvatar(compressedDataUrl, 'Custom Photo Upload', file.name || 'Uploaded Photo', 'upload');
-      if (typeof window !== 'undefined' && typeof window.showGpbToast === 'function') {
-        window.showGpbToast('Photo loaded into preview!');
-      }
-    } catch (err) {
-      alert(err.message || 'Failed to process image. Please choose another file.');
-    }
   }
 
   open(user = null, isLoginOnboarding = false) {
@@ -377,36 +226,16 @@ class LireaAvatarManager {
     const badgeEl = document.getElementById('lirea-avatar-badge');
     const skipBtn = document.getElementById('lirea-avatar-skip-btn');
     const saveBtn = document.getElementById('lirea-avatar-save-btn');
-    const nameInput = document.getElementById('lirea-identity-name-input');
-    const previewTitle = document.getElementById('lirea-avatar-preview-title');
 
-    // Populate Reader Name Input
-    const currentName = (this.activeUser && this.activeUser.name) || 'Reader';
-    if (nameInput) nameInput.value = currentName;
-    if (previewTitle) previewTitle.textContent = currentName;
-
-    if (this.isLoginOnboarding) {
-      if (badgeEl) badgeEl.textContent = 'READER ONBOARDING';
-      if (titleEl) titleEl.textContent = 'Choose Your Identity';
-      if (subtitleEl) subtitleEl.textContent = 'Select your literary avatar and reading persona for your library sanctuary.';
-      if (skipBtn) {
-        skipBtn.textContent = 'Skip for now';
-        skipBtn.style.display = 'inline-flex';
-      }
-      if (saveBtn) {
-        saveBtn.innerHTML = `<span>Save &amp; Enter Library</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
-      }
-    } else {
-      if (badgeEl) badgeEl.textContent = 'READER IDENTITY';
-      if (titleEl) titleEl.textContent = 'Personalize Your Identity';
-      if (subtitleEl) subtitleEl.textContent = 'Update your reading alias and profile avatar across your private bookshelf.';
-      if (skipBtn) {
-        skipBtn.textContent = 'Cancel';
-        skipBtn.style.display = 'inline-flex';
-      }
-      if (saveBtn) {
-        saveBtn.innerHTML = `<span>Save Identity</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
-      }
+    if (badgeEl) badgeEl.textContent = this.isLoginOnboarding ? 'READER ONBOARDING' : 'READER AVATAR';
+    if (titleEl) titleEl.textContent = 'Choose Your Avatar';
+    if (subtitleEl) subtitleEl.textContent = 'Select your literary avatar and reading persona for your library sanctuary.';
+    if (skipBtn) {
+      skipBtn.textContent = this.isLoginOnboarding ? 'Skip for now' : 'Cancel';
+      skipBtn.style.display = 'inline-flex';
+    }
+    if (saveBtn) {
+      saveBtn.innerHTML = `<span>Save Avatar</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
     }
 
     // Determine current avatar design
@@ -417,19 +246,9 @@ class LireaAvatarManager {
 
     const matchingPreset = PRESET_AVATARS.find(a => a.src === currentAvatar);
     if (matchingPreset) {
-      this.switchTab('presets');
       this.selectAvatar(matchingPreset.src, matchingPreset.title, matchingPreset.subtitle, 'presets');
-    } else if (typeof currentAvatar === 'string' && currentAvatar.startsWith('data:image/svg+xml')) {
-      this.switchTab('monogram');
-      this.selectAvatar(currentAvatar, `${currentName} Monogram`, 'Minimalist Typography', 'monogram');
-    } else if (typeof currentAvatar === 'string' && currentAvatar.startsWith('data:image/')) {
-      this.switchTab('upload');
-      this.selectAvatar(currentAvatar, 'Custom Photo Upload', 'Uploaded Photo', 'upload');
     } else {
-      this.switchTab('url');
-      this.selectAvatar(currentAvatar, 'Custom Web Image', 'Direct Image URL', 'url');
-      const urlInput = document.getElementById('lirea-avatar-url-input');
-      if (urlInput && currentAvatar.startsWith('http')) urlInput.value = currentAvatar;
+      this.selectAvatar(currentAvatar, 'Selected Avatar', 'Classic Persona', 'presets');
     }
 
     // Close any floating account dropdown popover
@@ -459,14 +278,13 @@ class LireaAvatarManager {
 
   async handleSave() {
     const chosenSrc = this.selectedAvatarSrc || DEFAULT_AVATAR;
-    const nameInput = document.getElementById('lirea-identity-name-input');
-    const chosenName = (nameInput && nameInput.value.trim()) || (this.activeUser && this.activeUser.name) || 'Reader';
+    const chosenName = (this.activeUser && this.activeUser.name) || 'Reader';
 
     await this.applyAvatarToUser(chosenSrc, chosenName);
     this.close();
 
     if (typeof window !== 'undefined' && typeof window.showGpbToast === 'function') {
-      window.showGpbToast('Identity & avatar updated successfully!');
+      window.showGpbToast('Avatar updated successfully!');
     }
   }
 

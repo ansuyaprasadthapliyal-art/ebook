@@ -20502,45 +20502,17 @@ footer.blocksy-mega-footer,
   font-weight: 600;
 }
 
-/* Tabs */
-.lirea-avatar-tabs {
-  display: flex;
-  gap: 8px;
-  border-bottom: 1px solid rgba(214, 206, 194, 0.7);
-  margin-bottom: 18px;
+/* Tabs & Extra Panes (Removed for Direct Avatars Experience) */
+.lirea-avatar-tabs,
+.lirea-identity-input-box,
+#lirea-avatar-monogram-pane,
+#lirea-avatar-upload-pane,
+#lirea-avatar-url-pane {
+  display: none !important;
 }
 
-.lirea-avatar-tab {
-  background: none;
-  border: none;
-  padding: 8px 14px 10px;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: #786960;
-  cursor: pointer;
-  position: relative;
-  transition: all 0.2s ease;
-}
-
-.lirea-avatar-tab:hover {
-  color: #1f1610;
-}
-
-.lirea-avatar-tab.active {
-  color: #b45309;
-  font-weight: 700;
-}
-
-.lirea-avatar-tab.active::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: #b45309;
-  border-radius: 2px 2px 0 0;
+#lirea-avatar-presets-pane {
+  display: block !important;
 }
 
 /* Preset Avatars Grid */

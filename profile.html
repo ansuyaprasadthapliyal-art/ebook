@@ -216,6 +216,50 @@
     </div>
   </div>
 
+  <!-- Direct Avatar Selection Modal (No Tabs) -->
+  <div id="lirea-avatar-modal" class="lirea-avatar-modal-overlay" aria-hidden="true" style="display:none;">
+    <div class="lirea-avatar-backdrop" id="lirea-avatar-backdrop"></div>
+    <div class="lirea-avatar-dialog" role="dialog" aria-modal="true" aria-labelledby="lirea-avatar-title">
+      <button type="button" id="lirea-avatar-close-btn" class="lirea-avatar-close-btn" aria-label="Close Avatar Picker">✕</button>
+      
+      <!-- Modal Header -->
+      <div class="lirea-avatar-header">
+        <span class="lirea-avatar-badge" id="lirea-avatar-badge">READER AVATAR</span>
+        <h2 id="lirea-avatar-title" class="lirea-avatar-title">Choose Your Avatar</h2>
+        <p id="lirea-avatar-subtitle" class="lirea-avatar-subtitle">
+          Personalize your profile across your private bookshelf, bookmarks, and reading sessions.
+        </p>
+      </div>
+
+      <!-- Live Preview Hero -->
+      <div class="lirea-avatar-preview-hero">
+        <div class="lirea-avatar-preview-ring" id="lirea-avatar-preview-ring">
+          <img id="lirea-avatar-preview-img" src="assets/avatars/avatar-02.png" alt="Selected Avatar Preview" class="lirea-avatar-preview-img">
+        </div>
+        <div class="lirea-avatar-preview-info">
+          <div id="lirea-avatar-preview-title" class="lirea-avatar-preview-name">The Modern Scholar</div>
+          <div id="lirea-avatar-preview-desc" class="lirea-avatar-preview-role">Tech, Digital Lore &amp; Future Reads</div>
+        </div>
+      </div>
+
+      <!-- Direct Curated Avatars Grid (No Tabs) -->
+      <div id="lirea-avatar-presets-pane" class="lirea-avatar-tab-pane active" style="display:block;">
+        <div class="lirea-avatar-grid" id="lirea-avatar-presets-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="lirea-avatar-footer">
+        <button type="button" id="lirea-avatar-skip-btn" class="lirea-avatar-skip-btn">Cancel</button>
+        <button type="button" id="lirea-avatar-save-btn" class="lirea-avatar-save-btn">
+          <span>Save Avatar</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // Hydrate state from localStorage
     function loadProfile() {
@@ -317,18 +361,126 @@
         alert('Profile updated successfully!');
       });
 
-      // Choose Avatar / Upload trigger
+      // 20 Curated Avatars
+      const PRESET_AVATARS = [
+        { id: "avatar-01", title: "Golden Hijab Scholar", subtitle: "Wisdom, Grace & Classical Thought", src: "assets/avatars/avatar-01.png" },
+        { id: "avatar-02", title: "The Modern Scholar", subtitle: "Tech, Digital Lore & Future Reads", src: "assets/avatars/avatar-02.png" },
+        { id: "avatar-03", title: "Sakura Dreamer", subtitle: "Manga, Webtoons & Graphic Novels", src: "assets/avatars/avatar-03.png" },
+        { id: "avatar-04", title: "Urban Chronicler", subtitle: "Street Poetry & Culture Reads", src: "assets/avatars/avatar-04.png" },
+        { id: "avatar-05", title: "Auburn Bookworm", subtitle: "Cozy Firesides & Warm Coffee", src: "assets/avatars/avatar-05.png" },
+        { id: "avatar-06", title: "The Corsair Captain", subtitle: "High Seas Adventure & Odyssey", src: "assets/avatars/avatar-06.png" },
+        { id: "avatar-07", title: "The Storyteller", subtitle: "Silver Wisdom & Timeless Tales", src: "assets/avatars/avatar-07.png" },
+        { id: "avatar-08", title: "Cyberpunk Gamer", subtitle: "Sci-Fi, VR Worlds & Neon Thrillers", src: "assets/avatars/avatar-08.png" },
+        { id: "avatar-09", title: "Starlight Philosopher", subtitle: "Cosmic Mysteries & Stargazing", src: "assets/avatars/avatar-09.png" },
+        { id: "avatar-10", title: "The Expeditioner", subtitle: "Wilderness Survival & Exploration", src: "assets/avatars/avatar-10.png" },
+        { id: "avatar-11", title: "The Parisian Artist", subtitle: "Renaissance Art, Louvre & Café Life", src: "assets/avatars/avatar-11.png" },
+        { id: "avatar-12", title: "The Fedora Detective", subtitle: "Noir Crime, Shadows & Enigmas", src: "assets/avatars/avatar-12.png" },
+        { id: "avatar-13", title: "The Master Architect", subtitle: "Blueprint Design & Clean Geometry", src: "assets/avatars/avatar-13.png" },
+        { id: "avatar-14", title: "The Neo-Soul Poet", subtitle: "Rhythm, Vinyl Beats & Lyricism", src: "assets/avatars/avatar-14.png" },
+        { id: "avatar-15", title: "The Rebel Protagonist", subtitle: "Dystopian Epics & Daring Escapes", src: "assets/avatars/avatar-15.png" },
+        { id: "avatar-16", title: "Jasmine Classicist", subtitle: "Ancient Epics & Silk Route Lore", src: "assets/avatars/avatar-16.png" },
+        { id: "avatar-17", title: "Woodland Craftsman", subtitle: "Nordic Fables & Forest Lore", src: "assets/avatars/avatar-17.png" },
+        { id: "avatar-18", title: "The Cozy Cat Reader", subtitle: "Warm Blankets & Purring Companions", src: "assets/avatars/avatar-18.png" },
+        { id: "avatar-19", title: "The Plains Wanderer", subtitle: "Desert Dunes & Nomadic Wisdom", src: "assets/avatars/avatar-19.png" },
+        { id: "avatar-20", title: "The Pop Vanguard", subtitle: "Vibrant Color & Street Fashion", src: "assets/avatars/avatar-20.png" }
+      ];
+
+      // Avatar Modal Elements
+      const avatarModal = document.getElementById('lirea-avatar-modal');
+      const closeAvatarModalBtn = document.getElementById('lirea-avatar-close-btn');
+      const skipAvatarModalBtn = document.getElementById('lirea-avatar-skip-btn');
+      const saveAvatarModalBtn = document.getElementById('lirea-avatar-save-btn');
+      const avatarGridEl = document.getElementById('lirea-avatar-presets-grid');
+      let selectedAvatarSrc = 'assets/avatars/avatar-02.png';
+
+      function renderAvatarModalGrid() {
+        if (!avatarGridEl) return;
+        avatarGridEl.innerHTML = PRESET_AVATARS.map(av => `
+          <button type="button" class="lirea-avatar-preset-card" data-src="${av.src}" data-title="${av.title}" data-subtitle="${av.subtitle}" title="${av.title}">
+            <div class="lirea-avatar-preset-circle">
+              <img src="${av.src}" alt="${av.title}" loading="lazy">
+              <span class="lirea-avatar-check-badge">✓</span>
+            </div>
+            <span class="lirea-avatar-preset-label">${av.title}</span>
+          </button>
+        `).join('');
+
+        avatarGridEl.querySelectorAll('.lirea-avatar-preset-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const src = btn.getAttribute('data-src');
+            const title = btn.getAttribute('data-title');
+            const subtitle = btn.getAttribute('data-subtitle');
+            selectedAvatarSrc = src;
+            document.getElementById('lirea-avatar-preview-img').src = src;
+            document.getElementById('lirea-avatar-preview-title').textContent = title;
+            document.getElementById('lirea-avatar-preview-desc').textContent = subtitle;
+            avatarGridEl.querySelectorAll('.lirea-avatar-preset-card').forEach(c => c.classList.toggle('selected', c.getAttribute('data-src') === src));
+          });
+          btn.addEventListener('dblclick', () => {
+            saveAvatarSelection();
+          });
+        });
+      }
+
+      function openAvatarModal() {
+        if (!avatarModal) return;
+        renderAvatarModalGrid();
+        let user = null;
+        try {
+          const stored = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
+          if (stored) user = JSON.parse(stored);
+        } catch (e) {}
+        const curPic = (user && user.picture) || 'assets/avatars/avatar-02.png';
+        selectedAvatarSrc = curPic;
+        const matching = PRESET_AVATARS.find(a => a.src === curPic) || PRESET_AVATARS[1];
+        document.getElementById('lirea-avatar-preview-img').src = matching.src;
+        document.getElementById('lirea-avatar-preview-title').textContent = matching.title;
+        document.getElementById('lirea-avatar-preview-desc').textContent = matching.subtitle;
+        avatarGridEl.querySelectorAll('.lirea-avatar-preset-card').forEach(c => c.classList.toggle('selected', c.getAttribute('data-src') === matching.src));
+
+        avatarModal.style.setProperty('display', 'flex', 'important');
+        avatarModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeAvatarModal() {
+        if (!avatarModal) return;
+        avatarModal.style.setProperty('display', 'none', 'important');
+        avatarModal.setAttribute('aria-hidden', 'true');
+      }
+
+      function saveAvatarSelection() {
+        let user = {};
+        try {
+          const stored = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
+          if (stored) user = JSON.parse(stored);
+        } catch (e) {}
+
+        user.picture = selectedAvatarSrc;
+        user.avatarChosen = true;
+        localStorage.setItem('lirea_google_user_v1', JSON.stringify(user));
+        localStorage.setItem('lirea_active_google_account_v1', JSON.stringify(user));
+        localStorage.setItem('lirea_user', JSON.stringify(user));
+
+        document.getElementById('profile-card-avatar-img').src = selectedAvatarSrc;
+        document.getElementById('profile-topbar-avatar-preview').src = selectedAvatarSrc;
+        closeAvatarModal();
+        alert('Avatar updated successfully!');
+      }
+
+      if (closeAvatarModalBtn) closeAvatarModalBtn.addEventListener('click', closeAvatarModal);
+      if (skipAvatarModalBtn) skipAvatarModalBtn.addEventListener('click', closeAvatarModal);
+      if (saveAvatarModalBtn) saveAvatarModalBtn.addEventListener('click', saveAvatarSelection);
+      const backdropEl = document.getElementById('lirea-avatar-backdrop');
+      if (backdropEl) backdropEl.addEventListener('click', closeAvatarModal);
+
+      // Choose Avatar button opens the direct avatars modal
       const openAvatarBtn = document.getElementById('profile-open-avatar-picker-btn');
       const avatarOverlayBtn = document.getElementById('profile-avatar-overlay-btn');
       const avatarCircle = document.getElementById('profile-avatar-trigger-circle');
-      const fileInp = document.getElementById('profile-avatar-file-upload');
 
-      const triggerAvatarSelect = () => {
-        if (fileInp) fileInp.click();
-      };
-      if (openAvatarBtn) openAvatarBtn.addEventListener('click', triggerAvatarSelect);
-      if (avatarOverlayBtn) avatarOverlayBtn.addEventListener('click', triggerAvatarSelect);
-      if (avatarCircle) avatarCircle.addEventListener('click', triggerAvatarSelect);
+      if (openAvatarBtn) openAvatarBtn.addEventListener('click', openAvatarModal);
+      if (avatarOverlayBtn) avatarOverlayBtn.addEventListener('click', openAvatarModal);
+      if (avatarCircle) avatarCircle.addEventListener('click', openAvatarModal);
 
       // Photo upload
       document.getElementById('profile-avatar-file-upload').addEventListener('change', (e) => {
