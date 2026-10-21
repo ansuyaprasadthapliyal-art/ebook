@@ -14533,68 +14533,114 @@ function renderProfileSettingsView() {
   if (countrySelect && user && user.country) countrySelect.value = user.country;
   if (langSelect && user && user.language) langSelect.value = user.language;
   if (tzSelect && user && user.timezone) tzSelect.value = user.timezone;
+
+  // Form inputs are disabled by default until user clicks "Edit"
+  const formFields = document.querySelectorAll('#profile-settings-form input, #profile-settings-form select');
+  formFields.forEach(field => field.setAttribute('disabled', ''));
+
+  const editBtn = document.getElementById('profile-edit-toggle-btn');
+  const actionsGroup = document.getElementById('profile-edit-actions-group');
+  if (editBtn) editBtn.style.display = 'inline-flex';
+  if (actionsGroup) actionsGroup.style.display = 'none';
 }
 
 function initProfileSettingsModule() {
   const editBtn = document.getElementById('profile-edit-toggle-btn');
-  const btnText = document.getElementById('profile-edit-btn-text');
-  let isEditing = false;
+  const actionsGroup = document.getElementById('profile-edit-actions-group');
+  const saveBtn = document.getElementById('profile-save-btn');
+  const cancelBtn = document.getElementById('profile-cancel-btn');
 
+  // 1. Enter Edit Mode
   if (editBtn) {
     editBtn.addEventListener('click', () => {
-      if (!isEditing) {
-        isEditing = true;
-        if (btnText) btnText.textContent = 'Save Changes';
-        editBtn.style.background = '#059669';
-        const fullNameInp = document.getElementById('profile-field-fullname');
-        if (fullNameInp) fullNameInp.focus();
-      } else {
-        const fullName = document.getElementById('profile-field-fullname')?.value?.trim();
-        const nickname = document.getElementById('profile-field-nickname')?.value?.trim();
-        const gender = document.getElementById('profile-field-gender')?.value;
-        const country = document.getElementById('profile-field-country')?.value;
-        const language = document.getElementById('profile-field-language')?.value;
-        const timezone = document.getElementById('profile-field-timezone')?.value;
+      const formFields = document.querySelectorAll('#profile-settings-form input, #profile-settings-form select');
+      formFields.forEach(field => field.removeAttribute('disabled'));
 
-        let u = window.currentUser || (window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser);
-        if (!u) {
-          u = { id: 'reader_' + Date.now(), email: 'alexarawles@gmail.com', name: fullName || 'Alexa Rawles' };
-        }
+      editBtn.style.display = 'none';
+      if (actionsGroup) actionsGroup.style.display = 'inline-flex';
 
-        if (fullName) u.name = fullName;
-        if (nickname) u.nickname = nickname;
-        if (gender) u.gender = gender;
-        if (country) u.country = country;
-        if (language) u.language = language;
-        if (timezone) u.timezone = timezone;
+      const fullNameInp = document.getElementById('profile-field-fullname');
+      if (fullNameInp) fullNameInp.focus();
+    });
+  }
 
-        localStorage.setItem('lirea_google_user_v1', JSON.stringify(u));
-        localStorage.setItem('lirea_active_google_account_v1', JSON.stringify(u));
-        localStorage.setItem('lirea_user', JSON.stringify(u));
-        window.currentUser = u;
-
-        if (window.__lireaGoogleAuth) {
-          window.__lireaGoogleAuth.currentUser = u;
-          window.__lireaGoogleAuth._saveActiveAccount(u);
-          window.__lireaGoogleAuth.renderSwitcherUI();
-        }
-        if (typeof window.renderGoogleAuthUI === 'function') {
-          window.renderGoogleAuthUI();
-        }
-
-        renderProfileSettingsView();
-        isEditing = false;
-        if (btnText) btnText.textContent = 'Edit';
-        editBtn.style.background = '#3b82f6';
-
-        if (typeof window.showGpbToast === 'function') {
-          window.showGpbToast('Profile updated successfully!');
-        }
+  // 2. Cancel Edit Mode
+  if (cancelBtn) {
+    cancelBtn.addEventListener('click', () => {
+      renderProfileSettingsView();
+      if (typeof window.showGpbToast === 'function') {
+        window.showGpbToast('Changes cancelled');
       }
     });
   }
 
-  // Avatar Upload Handler
+  // 3. Save Edit Mode
+  if (saveBtn) {
+    saveBtn.addEventListener('click', () => {
+      const fullName = document.getElementById('profile-field-fullname')?.value?.trim();
+      const nickname = document.getElementById('profile-field-nickname')?.value?.trim();
+      const gender = document.getElementById('profile-field-gender')?.value;
+      const country = document.getElementById('profile-field-country')?.value;
+      const language = document.getElementById('profile-field-language')?.value;
+      const timezone = document.getElementById('profile-field-timezone')?.value;
+
+      let u = window.currentUser || (window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser);
+      if (!u) {
+        u = { id: 'reader_' + Date.now(), email: 'alexarawles@gmail.com', name: fullName || 'Alexa Rawles' };
+      }
+
+      if (fullName) u.name = fullName;
+      if (nickname) u.nickname = nickname;
+      if (gender) u.gender = gender;
+      if (country) u.country = country;
+      if (language) u.language = language;
+      if (timezone) u.timezone = timezone;
+
+      localStorage.setItem('lirea_google_user_v1', JSON.stringify(u));
+      localStorage.setItem('lirea_active_google_account_v1', JSON.stringify(u));
+      localStorage.setItem('lirea_user', JSON.stringify(u));
+      window.currentUser = u;
+
+      if (window.__lireaGoogleAuth) {
+        window.__lireaGoogleAuth.currentUser = u;
+        window.__lireaGoogleAuth._saveActiveAccount(u);
+        window.__lireaGoogleAuth.renderSwitcherUI();
+      }
+      if (typeof window.renderGoogleAuthUI === 'function') {
+        window.renderGoogleAuthUI();
+      }
+      if (window.__lireaAvatarManager && typeof window.__lireaAvatarManager.refreshAvatarUI === 'function') {
+        window.__lireaAvatarManager.refreshAvatarUI(u.picture, u.name);
+      }
+
+      renderProfileSettingsView();
+
+      if (typeof window.showGpbToast === 'function') {
+        window.showGpbToast('Profile updated successfully!');
+      }
+    });
+  }
+
+  // 4. Avatar Picker Modal Launcher
+  const openAvatarPickerBtn = document.getElementById('profile-open-avatar-picker-btn');
+  const avatarOverlayBtn = document.getElementById('profile-avatar-overlay-btn');
+  const avatarTriggerCircle = document.getElementById('profile-avatar-trigger-circle');
+
+  const openPickerHandler = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof window.openAvatarPickerModal === 'function') {
+      window.openAvatarPickerModal(window.currentUser, { isLoginOnboarding: false });
+    } else if (window.__lireaAvatarManager && typeof window.__lireaAvatarManager.open === 'function') {
+      window.__lireaAvatarManager.open(window.currentUser, false);
+    }
+  };
+
+  if (openAvatarPickerBtn) openAvatarPickerBtn.addEventListener('click', openPickerHandler);
+  if (avatarOverlayBtn) avatarOverlayBtn.addEventListener('click', openPickerHandler);
+  if (avatarTriggerCircle) avatarTriggerCircle.addEventListener('click', openPickerHandler);
+
+  // 5. Direct Avatar Photo Upload Handler
   const avatarUpload = document.getElementById('profile-avatar-file-upload');
   if (avatarUpload) {
     avatarUpload.addEventListener('change', (e) => {
@@ -14644,6 +14690,9 @@ function initProfileSettingsModule() {
           if (typeof window.renderGoogleAuthUI === 'function') {
             window.renderGoogleAuthUI();
           }
+          if (window.__lireaAvatarManager && typeof window.__lireaAvatarManager.refreshAvatarUI === 'function') {
+            window.__lireaAvatarManager.refreshAvatarUI(u.picture, u.name);
+          }
           if (typeof window.showGpbToast === 'function') {
             window.showGpbToast('Profile photo updated!');
           }
@@ -14654,7 +14703,7 @@ function initProfileSettingsModule() {
     });
   }
 
-  // Return to Library
+  // 6. Return to Library
   const returnBtn = document.getElementById('profile-return-library-btn');
   if (returnBtn) {
     returnBtn.addEventListener('click', () => {
@@ -14664,7 +14713,7 @@ function initProfileSettingsModule() {
     });
   }
 
-  // Add Email Address Button
+  // 7. Add Email Address Button
   const addEmailBtn = document.getElementById('profile-add-email-btn');
   if (addEmailBtn) {
     addEmailBtn.addEventListener('click', () => {

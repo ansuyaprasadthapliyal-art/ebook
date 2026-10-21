@@ -613,6 +613,14 @@ class LireaAvatarManager {
       dropAvatar.innerHTML = `<img src="${pic}" alt="${name}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" referrerpolicy="no-referrer">`;
       dropAvatar.style.background = 'transparent';
     }
+
+    // Profile Settings Screen Avatars & Name
+    const profileCardAvatar = document.getElementById('profile-card-avatar-img');
+    const profileTopAvatar = document.getElementById('profile-topbar-avatar-preview');
+    if (profileCardAvatar) profileCardAvatar.src = pic;
+    if (profileTopAvatar) profileTopAvatar.src = pic;
+    const profileCardName = document.getElementById('profile-card-user-name');
+    if (profileCardName) profileCardName.textContent = name;
   }
 
   checkLoginOnboarding(user) {
