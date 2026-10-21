@@ -21230,3 +21230,60 @@ footer.blocksy-mega-footer,
   border-color: #fca5a5;
   color: #b91c1c;
 }
+
+/* ========================================================
+   MINIMAL LUXURY PURE-IMAGE AVATAR BUTTON
+   ======================================================== */
+.ph-unified-auth-pill.is-authenticated {
+  padding: 0 !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: 2px solid rgba(214, 206, 194, 0.95) !important;
+  box-shadow: 0 2px 8px rgba(35, 24, 18, 0.08) !important;
+  overflow: hidden !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.ph-unified-auth-pill.is-authenticated:hover {
+  border-color: #b45309 !important;
+  box-shadow: 0 4px 14px rgba(180, 83, 9, 0.22) !important;
+  transform: scale(1.06) !important;
+}
+
+.ph-unified-auth-pill.is-authenticated .ph-auth-pill-user-view {
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 0 !important;
+}
+
+.ph-unified-auth-pill.is-authenticated .ph-avatar-wrap {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+.ph-unified-auth-pill.is-authenticated .ph-avatar-wrap img {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  border: none !important;
+  object-fit: cover !important;
+}
+
+.ph-unified-auth-pill.is-authenticated .ph-auth-pill-username,
+.ph-unified-auth-pill.is-authenticated .ph-auth-pill-chevron {
+  display: none !important;
+}
