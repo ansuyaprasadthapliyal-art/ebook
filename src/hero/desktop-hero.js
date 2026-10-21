@@ -114,8 +114,7 @@ export function initDesktopHero() {
 
     // Scroll smoothly to book grid
     const targetGrid = document.getElementById('library-book-grid') || 
-                       document.getElementById('ph-catalog-section') ||
-                       document.querySelector('.ph-author-strip');
+                       document.getElementById('ph-catalog-section');
 
     if (targetGrid) {
       targetGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });

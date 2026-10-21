@@ -18698,53 +18698,6 @@ body, .app-shell, #view-library {
 }
 
 /* --- Author Highlights Strip --- */
-.ph-author-strip {
-  max-width: 1320px;
-  margin: 0 auto 56px;
-  padding: 0 28px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-}
-
-.ph-author-pill {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: #ffffff;
-  border: 1px solid var(--ph-border);
-  border-radius: 44px;
-  padding: 8px 20px 8px 8px;
-  box-shadow: 0 4px 14px rgba(44, 39, 35, 0.04);
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.22s ease;
-  text-align: left;
-}
-
-.ph-author-pill:hover {
-  border-color: var(--ph-caramel);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(44, 39, 35, 0.08);
-}
-
-.ph-author-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.ph-author-text {
-  font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--ph-text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 
 /* --- Section Headings --- */
 .ph-section-header {

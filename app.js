@@ -14337,18 +14337,6 @@ if (closeDetailsBtn) {
 // ========================================================
 (function initPaperHavenUI() {
   function setupPH() {
-    // 2. Author Pills Filter
-    document.querySelectorAll('.ph-author-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        const author = pill.getAttribute('data-author');
-        const searchInput = document.getElementById('library-search');
-        if (searchInput) {
-          searchInput.value = author;
-          searchInput.dispatchEvent(new Event('input', { bubbles: true }));
-          searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      });
-    });
 
     // 3. Category cards filter
     document.querySelectorAll('.ph-category-card').forEach(card => {
