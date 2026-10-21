@@ -9124,18 +9124,29 @@ function bindUIEvents() {
 
     const viewLibrary = document.getElementById('view-library');
     const adminSection = document.getElementById('admin-dashboard-section');
+    const profileSection = document.getElementById('profile-settings-section');
 
     if (activeNavMode === 'admin') {
       if (viewLibrary) viewLibrary.style.display = 'none';
+      if (profileSection) profileSection.style.display = 'none';
       if (adminSection) {
         adminSection.style.display = 'block';
         renderAdminDashboard();
       }
+    } else if (activeNavMode === 'profile') {
+      if (viewLibrary) viewLibrary.style.display = 'none';
+      if (adminSection) adminSection.style.display = 'none';
+      if (profileSection) {
+        profileSection.style.display = 'block';
+        if (typeof renderProfileSettingsView === 'function') {
+          renderProfileSettingsView();
+        }
+      }
     } else if (activeNavMode === 'account') {
-      const accountBtn = document.getElementById('google-topbar-btn');
-      if (accountBtn) accountBtn.click();
+      switchNavMode('profile');
     } else {
       if (adminSection) adminSection.style.display = 'none';
+      if (profileSection) profileSection.style.display = 'none';
       if (viewLibrary) viewLibrary.style.display = 'block';
       if (activeNavMode === 'paid' || activeNavMode === 'free') {
         const target = activeNavMode === 'paid'
@@ -14469,3 +14480,224 @@ if (closeDetailsBtn) {
     setupPH();
   }
 })();
+
+
+// ========================================================
+// USER PROFILE & ACCOUNT SETTINGS CONTROLLER (Reference Design)
+// ========================================================
+function renderProfileSettingsView() {
+  const user = (typeof window !== 'undefined' && window.currentUser)
+    || (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser)
+    || null;
+
+  const currentEmail = (user && user.email) || 'alexarawles@gmail.com';
+  const currentName = (user && user.name) || 'Alexa Rawles';
+  const firstName = currentName.split(' ')[0] || currentName;
+  const currentPic = (user && user.picture) || 'assets/avatars/avatar-02.png';
+
+  // Format dynamic date (e.g. "Tue, 07 June 2022")
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-US', { weekday: 'short', day: '2-digit', month: 'long', year: 'numeric' });
+
+  // Update Greeting & Date
+  const welcomeTitle = document.getElementById('profile-welcome-title');
+  const dateEl = document.getElementById('profile-current-date');
+  if (welcomeTitle) welcomeTitle.textContent = `Welcome, ${firstName}`;
+  if (dateEl) dateEl.textContent = dateStr;
+
+  // Update Avatars
+  const topbarAvatar = document.getElementById('profile-topbar-avatar-preview');
+  const cardAvatar = document.getElementById('profile-card-avatar-img');
+  if (topbarAvatar) topbarAvatar.src = currentPic;
+  if (cardAvatar) cardAvatar.src = currentPic;
+
+  // Update Card Text
+  const cardName = document.getElementById('profile-card-user-name');
+  const cardEmail = document.getElementById('profile-card-user-email');
+  const primaryEmail = document.getElementById('profile-primary-email');
+  if (cardName) cardName.textContent = currentName;
+  if (cardEmail) cardEmail.textContent = currentEmail;
+  if (primaryEmail) primaryEmail.textContent = currentEmail;
+
+  // Update Form Inputs
+  const fullNameInp = document.getElementById('profile-field-fullname');
+  const nickNameInp = document.getElementById('profile-field-nickname');
+  const genderSelect = document.getElementById('profile-field-gender');
+  const countrySelect = document.getElementById('profile-field-country');
+  const langSelect = document.getElementById('profile-field-language');
+  const tzSelect = document.getElementById('profile-field-timezone');
+
+  if (fullNameInp) fullNameInp.value = currentName;
+  if (nickNameInp) nickNameInp.value = (user && user.nickname) || firstName;
+  if (genderSelect && user && user.gender) genderSelect.value = user.gender;
+  if (countrySelect && user && user.country) countrySelect.value = user.country;
+  if (langSelect && user && user.language) langSelect.value = user.language;
+  if (tzSelect && user && user.timezone) tzSelect.value = user.timezone;
+}
+
+function initProfileSettingsModule() {
+  const editBtn = document.getElementById('profile-edit-toggle-btn');
+  const btnText = document.getElementById('profile-edit-btn-text');
+  let isEditing = false;
+
+  if (editBtn) {
+    editBtn.addEventListener('click', () => {
+      if (!isEditing) {
+        isEditing = true;
+        if (btnText) btnText.textContent = 'Save Changes';
+        editBtn.style.background = '#059669';
+        const fullNameInp = document.getElementById('profile-field-fullname');
+        if (fullNameInp) fullNameInp.focus();
+      } else {
+        const fullName = document.getElementById('profile-field-fullname')?.value?.trim();
+        const nickname = document.getElementById('profile-field-nickname')?.value?.trim();
+        const gender = document.getElementById('profile-field-gender')?.value;
+        const country = document.getElementById('profile-field-country')?.value;
+        const language = document.getElementById('profile-field-language')?.value;
+        const timezone = document.getElementById('profile-field-timezone')?.value;
+
+        let u = window.currentUser || (window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser);
+        if (!u) {
+          u = { id: 'reader_' + Date.now(), email: 'alexarawles@gmail.com', name: fullName || 'Alexa Rawles' };
+        }
+
+        if (fullName) u.name = fullName;
+        if (nickname) u.nickname = nickname;
+        if (gender) u.gender = gender;
+        if (country) u.country = country;
+        if (language) u.language = language;
+        if (timezone) u.timezone = timezone;
+
+        localStorage.setItem('lirea_google_user_v1', JSON.stringify(u));
+        localStorage.setItem('lirea_active_google_account_v1', JSON.stringify(u));
+        localStorage.setItem('lirea_user', JSON.stringify(u));
+        window.currentUser = u;
+
+        if (window.__lireaGoogleAuth) {
+          window.__lireaGoogleAuth.currentUser = u;
+          window.__lireaGoogleAuth._saveActiveAccount(u);
+          window.__lireaGoogleAuth.renderSwitcherUI();
+        }
+        if (typeof window.renderGoogleAuthUI === 'function') {
+          window.renderGoogleAuthUI();
+        }
+
+        renderProfileSettingsView();
+        isEditing = false;
+        if (btnText) btnText.textContent = 'Edit';
+        editBtn.style.background = '#3b82f6';
+
+        if (typeof window.showGpbToast === 'function') {
+          window.showGpbToast('Profile updated successfully!');
+        }
+      }
+    });
+  }
+
+  // Avatar Upload Handler
+  const avatarUpload = document.getElementById('profile-avatar-file-upload');
+  if (avatarUpload) {
+    avatarUpload.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 160;
+          canvas.height = 160;
+          const ctx = canvas.getContext('2d');
+          const scale = Math.max(160 / img.width, 160 / img.height);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          ctx.drawImage(img, (160 - w) / 2, (160 - h) / 2, w, h);
+
+          let dataUrl;
+          try {
+            dataUrl = canvas.toDataURL('image/webp', 0.88);
+          } catch (err) {
+            dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+          }
+
+          let u = window.currentUser || (window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser);
+          if (!u) u = { id: 'reader_' + Date.now(), name: 'Alexa Rawles', email: 'alexarawles@gmail.com' };
+          u.picture = dataUrl;
+          u.avatarChosen = true;
+
+          localStorage.setItem('lirea_google_user_v1', JSON.stringify(u));
+          localStorage.setItem('lirea_active_google_account_v1', JSON.stringify(u));
+          localStorage.setItem('lirea_user', JSON.stringify(u));
+          window.currentUser = u;
+
+          const cardAvatar = document.getElementById('profile-card-avatar-img');
+          const topbarAvatar = document.getElementById('profile-topbar-avatar-preview');
+          if (cardAvatar) cardAvatar.src = dataUrl;
+          if (topbarAvatar) topbarAvatar.src = dataUrl;
+
+          if (window.__lireaGoogleAuth) {
+            window.__lireaGoogleAuth.currentUser = u;
+            window.__lireaGoogleAuth._saveActiveAccount(u);
+            window.__lireaGoogleAuth.renderSwitcherUI();
+          }
+          if (typeof window.renderGoogleAuthUI === 'function') {
+            window.renderGoogleAuthUI();
+          }
+          if (typeof window.showGpbToast === 'function') {
+            window.showGpbToast('Profile photo updated!');
+          }
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Return to Library
+  const returnBtn = document.getElementById('profile-return-library-btn');
+  if (returnBtn) {
+    returnBtn.addEventListener('click', () => {
+      if (typeof window.switchNavMode === 'function') {
+        window.switchNavMode('home');
+      }
+    });
+  }
+
+  // Add Email Address Button
+  const addEmailBtn = document.getElementById('profile-add-email-btn');
+  if (addEmailBtn) {
+    addEmailBtn.addEventListener('click', () => {
+      const newEmail = window.prompt('Enter new email address:', '');
+      if (newEmail && newEmail.includes('@')) {
+        const list = document.getElementById('profile-emails-list');
+        if (list) {
+          const item = document.createElement('div');
+          item.className = 'profile-email-item';
+          item.innerHTML = `
+            <div class="profile-email-icon-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </div>
+            <div class="profile-email-info">
+              <div class="profile-email-text">${newEmail}</div>
+              <div class="profile-email-date">Added just now • Verified</div>
+            </div>
+          `;
+          list.appendChild(item);
+          if (typeof window.showGpbToast === 'function') {
+            window.showGpbToast('Email added successfully!');
+          }
+        }
+      }
+    });
+  }
+}
+
+window.renderProfileSettingsView = renderProfileSettingsView;
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initProfileSettingsModule);
+} else {
+  initProfileSettingsModule();
+}

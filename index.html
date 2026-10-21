@@ -516,7 +516,7 @@
                 <div class="lirea-popover-actions">
                   <button type="button" id="change-avatar-trigger-btn" class="lirea-popover-action-btn">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                    <span>Change Avatar</span>
+                    <span>Account Settings</span>
                   </button>
                   <button type="button" id="account-signout-all-btn" class="lirea-popover-signout-btn">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1383,6 +1383,181 @@
               <button type="button" id="admin-page-next-btn" class="admin-page-btn" aria-label="Next Page">
                 <span>Next</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           USER PROFILE & ACCOUNT SETTINGS VIEW (Matches Reference UI)
+           ==================================================== -->
+      <section id="profile-settings-section" class="view-section profile-settings-section" style="display:none;" aria-label="Profile Settings">
+        <div class="profile-settings-container">
+          <!-- Top Header: Greeting, Date, Search, Notifications, Avatar -->
+          <header class="profile-page-header">
+            <div class="profile-greeting-group">
+              <h1 class="profile-greeting-title" id="profile-welcome-title">Welcome, Amanda</h1>
+              <span class="profile-greeting-date" id="profile-current-date">Tue, 07 June 2022</span>
+            </div>
+            <div class="profile-header-actions">
+              <div class="profile-search-bar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="profile-header-search" placeholder="Search" aria-label="Search">
+              </div>
+              <button type="button" class="profile-icon-btn profile-notif-btn" id="profile-notif-btn" aria-label="Notifications" title="Notifications">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="profile-notif-dot"></span>
+              </button>
+              <div class="profile-topbar-avatar-wrap" id="profile-topbar-avatar-btn" title="Your Account">
+                <img id="profile-topbar-avatar-preview" src="assets/avatars/avatar-02.png" alt="Profile Avatar" class="profile-topbar-avatar-img">
+              </div>
+            </div>
+          </header>
+
+          <!-- Main White Profile Card -->
+          <div class="profile-main-card">
+            <!-- Pastel Gradient Banner Header -->
+            <div class="profile-card-cover-banner"></div>
+
+            <!-- Profile Info Row (Overlapping Banner) -->
+            <div class="profile-card-header-row">
+              <div class="profile-avatar-group">
+                <div class="profile-card-avatar-wrap">
+                  <img id="profile-card-avatar-img" src="assets/avatars/avatar-02.png" alt="User Profile" class="profile-card-avatar-img">
+                  <label for="profile-avatar-file-upload" class="profile-avatar-upload-overlay" title="Click to change profile picture">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  </label>
+                  <input type="file" id="profile-avatar-file-upload" accept="image/*" class="profile-file-hidden">
+                </div>
+                <div class="profile-card-meta">
+                  <h2 class="profile-card-user-name" id="profile-card-user-name">Alexa Rawles</h2>
+                  <span class="profile-card-user-email" id="profile-card-user-email">alexarawles@gmail.com</span>
+                </div>
+              </div>
+
+              <div class="profile-card-actions">
+                <button type="button" class="profile-edit-btn" id="profile-edit-toggle-btn">
+                  <span id="profile-edit-btn-text">Edit</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Two-Column Profile Form Fields -->
+            <form id="profile-settings-form" class="profile-form-grid" onsubmit="return false;">
+              <!-- Row 1: Full Name & Nick Name -->
+              <div class="profile-field-group">
+                <label for="profile-field-fullname" class="profile-field-label">Full Name</label>
+                <input type="text" id="profile-field-fullname" class="profile-field-input" placeholder="Your First Name" value="Alexa Rawles">
+              </div>
+
+              <div class="profile-field-group">
+                <label for="profile-field-nickname" class="profile-field-label">Nick Name</label>
+                <input type="text" id="profile-field-nickname" class="profile-field-input" placeholder="Your First Name" value="Alexa">
+              </div>
+
+              <!-- Row 2: Gender & Country -->
+              <div class="profile-field-group">
+                <label for="profile-field-gender" class="profile-field-label">Gender</label>
+                <div class="profile-select-wrap">
+                  <select id="profile-field-gender" class="profile-field-select">
+                    <option value="" disabled selected>Your First Name</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Non-binary">Non-binary</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                  <svg class="profile-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+              </div>
+
+              <div class="profile-field-group">
+                <label for="profile-field-country" class="profile-field-label">Country</label>
+                <div class="profile-select-wrap">
+                  <select id="profile-field-country" class="profile-field-select">
+                    <option value="" disabled selected>Your First Name</option>
+                    <option value="United States">United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                    <option value="India">India</option>
+                    <option value="Germany">Germany</option>
+                    <option value="France">France</option>
+                    <option value="Japan">Japan</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <svg class="profile-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+              </div>
+
+              <!-- Row 3: Language & Time Zone -->
+              <div class="profile-field-group">
+                <label for="profile-field-language" class="profile-field-label">Language</label>
+                <div class="profile-select-wrap">
+                  <select id="profile-field-language" class="profile-field-select">
+                    <option value="" disabled selected>Your First Name</option>
+                    <option value="English">English</option>
+                    <option value="Spanish">Spanish</option>
+                    <option value="French">French</option>
+                    <option value="German">German</option>
+                    <option value="Japanese">Japanese</option>
+                    <option value="Hindi">Hindi</option>
+                  </select>
+                  <svg class="profile-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+              </div>
+
+              <div class="profile-field-group">
+                <label for="profile-field-timezone" class="profile-field-label">Time Zone</label>
+                <div class="profile-select-wrap">
+                  <select id="profile-field-timezone" class="profile-field-select">
+                    <option value="" disabled selected>Your First Name</option>
+                    <option value="GMT-05:00 Eastern Time">(GMT-05:00) Eastern Time</option>
+                    <option value="GMT-08:00 Pacific Time">(GMT-08:00) Pacific Time</option>
+                    <option value="GMT+00:00 UTC">(GMT+00:00) UTC</option>
+                    <option value="GMT+01:00 Central European Time">(GMT+01:00) Central European Time</option>
+                    <option value="GMT+05:30 IST">(GMT+05:30) India Standard Time</option>
+                    <option value="GMT+09:00 JST">(GMT+09:00) Japan Standard Time</option>
+                  </select>
+                  <svg class="profile-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+              </div>
+            </form>
+
+            <!-- My email Address Section -->
+            <div class="profile-emails-section">
+              <h3 class="profile-emails-title">My email Address</h3>
+              
+              <div class="profile-emails-list" id="profile-emails-list">
+                <div class="profile-email-item">
+                  <div class="profile-email-icon-circle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                  </div>
+                  <div class="profile-email-info">
+                    <div class="profile-email-text" id="profile-primary-email">alexarawles@gmail.com</div>
+                    <div class="profile-email-date" id="profile-primary-email-date">1 month ago</div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="profile-add-email-btn" id="profile-add-email-btn">
+                +Add Email Address
+              </button>
+            </div>
+
+            <!-- Return Navigation Bar -->
+            <div class="profile-card-footer-nav">
+              <button type="button" class="profile-back-store-btn" id="profile-return-library-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+                <span>Back to Library Bookshelf</span>
               </button>
             </div>
           </div>
