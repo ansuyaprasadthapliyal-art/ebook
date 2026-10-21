@@ -13,58 +13,9 @@
 
 import { supabase } from '../lib/supabase.js';
 
-export const PRESET_AVATARS = [
-  {
-    id: 'avatar-scholar',
-    title: 'The Scholar',
-    subtitle: 'Classic Wisdom & Quill',
-    src: 'assets/avatars/avatar-scholar.svg'
-  },
-  {
-    id: 'avatar-bookworm',
-    title: 'Cozy Bookworm',
-    subtitle: 'Warm Brew & Good Reads',
-    src: 'assets/avatars/avatar-bookworm.svg'
-  },
-  {
-    id: 'avatar-nocturnal',
-    title: 'Midnight Reader',
-    subtitle: 'Moonlit Night Owls',
-    src: 'assets/avatars/avatar-nocturnal.svg'
-  },
-  {
-    id: 'avatar-philosopher',
-    title: 'The Philosopher',
-    subtitle: 'Stoic Marble & Laurel',
-    src: 'assets/avatars/avatar-philosopher.svg'
-  },
-  {
-    id: 'avatar-zen',
-    title: 'Zen Reader',
-    subtitle: 'Botanic Harmony & Sakura',
-    src: 'assets/avatars/avatar-zen.svg'
-  },
-  {
-    id: 'avatar-arcane',
-    title: 'Arcane Mage',
-    subtitle: 'Spellbound Grimoire & Lore',
-    src: 'assets/avatars/avatar-arcane.svg'
-  },
-  {
-    id: 'avatar-manga',
-    title: 'Manga Hero',
-    subtitle: 'Epic Shonen Spirit',
-    src: 'assets/avatars/avatar-manga.svg'
-  },
-  {
-    id: 'avatar-explorer',
-    title: 'The Explorer',
-    subtitle: 'Compass & Cartography',
-    src: 'assets/avatars/avatar-explorer.svg'
-  }
-];
+import { PRESET_AVATARS, DEFAULT_AVATAR } from './avatars-data.js';
 
-export const DEFAULT_AVATAR = 'assets/avatars/avatar-scholar.svg';
+export { PRESET_AVATARS, DEFAULT_AVATAR };
 
 class LireaAvatarManager {
   constructor() {
@@ -288,7 +239,10 @@ class LireaAvatarManager {
     }
 
     // Determine currently active avatar
-    const currentAvatar = (this.activeUser && this.activeUser.picture) || DEFAULT_AVATAR;
+    let currentAvatar = (this.activeUser && this.activeUser.picture) || DEFAULT_AVATAR;
+    if (typeof currentAvatar === 'string' && (currentAvatar.endsWith('.svg') || currentAvatar.includes('profile-avatar') || currentAvatar.includes('avatar-scholar'))) {
+      currentAvatar = DEFAULT_AVATAR;
+    }
     const matchingPreset = PRESET_AVATARS.find(a => a.src === currentAvatar);
     if (matchingPreset) {
       this.selectAvatar(matchingPreset.src, matchingPreset.title, matchingPreset.subtitle);
@@ -418,7 +372,10 @@ class LireaAvatarManager {
 
   refreshAvatarUI(avatarSrc = null) {
     const user = this.getCurrentUser();
-    const pic = avatarSrc || (user && user.picture) || DEFAULT_AVATAR;
+    let pic = avatarSrc || (user && user.picture) || DEFAULT_AVATAR;
+    if (typeof pic === 'string' && (pic.endsWith('.svg') || pic.includes('profile-avatar') || pic.includes('avatar-scholar'))) {
+      pic = DEFAULT_AVATAR;
+    }
     const isAuthed = Boolean(user && user.email && user.email !== 'reader@lirea.local');
 
     const guestView = document.getElementById('ph-auth-pill-guest');

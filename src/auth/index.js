@@ -962,7 +962,7 @@ export class LireaGoogleAuthManager {
   }
 
   renderAvatarMarkup(acc, sizeClass = '') {
-    const pic = (acc && acc.picture) || 'assets/avatars/avatar-scholar.svg';
+    const pic = (acc && acc.picture) || 'assets/avatars/avatar-02.png';
     const altName = (acc && (acc.name || acc.email)) || 'Reader Avatar';
     return `<img src="${escapeHtmlSafe(pic)}" alt="${escapeHtmlSafe(altName)}" class="google-user-avatar-img ${sizeClass}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" referrerpolicy="no-referrer">`;
   }
@@ -1010,7 +1010,7 @@ export class LireaGoogleAuthManager {
 
     if (isAuthed) {
       if (avatarEl) {
-        const picSrc = active.picture || 'assets/avatars/avatar-scholar.svg';
+        const picSrc = active.picture || 'assets/avatars/avatar-02.png';
         avatarEl.innerHTML = `<img id="google-topbar-avatar-img" src="${escapeHtmlSafe(picSrc)}" alt="${escapeHtmlSafe(active.name)}" class="ph-avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" referrerpolicy="no-referrer">`;
         avatarEl.style.background = 'transparent';
       }
@@ -1019,7 +1019,7 @@ export class LireaGoogleAuthManager {
       if (sidebarStatus) sidebarStatus.textContent = 'Private Library';
     } else {
       if (avatarEl) {
-        avatarEl.innerHTML = `<img id="google-topbar-avatar-img" src="assets/avatars/avatar-scholar.svg" alt="Reader Profile" class="ph-avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" referrerpolicy="no-referrer">`;
+        avatarEl.innerHTML = `<img id="google-topbar-avatar-img" src="assets/avatars/avatar-02.png" alt="Reader Profile" class="ph-avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" referrerpolicy="no-referrer">`;
         avatarEl.style.background = 'transparent';
       }
       if (nameEl) nameEl.textContent = 'Sign in';
