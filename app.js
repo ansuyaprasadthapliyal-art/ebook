@@ -2336,7 +2336,9 @@ function completeGoogleSignIn(name, email, phone = '', countryCode = '', phoneNu
     updatedAt: new Date().toISOString()
   };
 
+  const generatedId = (existingAcc && existingAcc.id) || ('user_' + btoa(cleanEmail).replace(/=/g, ''));
   currentUser = {
+    id: generatedId,
     name: finalName,
     email: cleanEmail,
     phone: finalPhone,
@@ -2349,6 +2351,15 @@ function completeGoogleSignIn(name, email, phone = '', countryCode = '', phoneNu
   };
 
   saveJSON(STORAGE_KEYS.currentUser, currentUser);
+  saveJSON('lirea_active_google_account_v1', currentUser);
+  if (typeof window !== 'undefined') {
+    window.currentUser = currentUser;
+    if (window.__lireaGoogleAuth) {
+      window.__lireaGoogleAuth.currentUser = currentUser;
+      window.__lireaGoogleAuth._saveActiveAccount(currentUser);
+      window.__lireaGoogleAuth.renderSwitcherUI();
+    }
+  }
   saveUserPurchasedBooks();
   syncAccountsToServer();
 
@@ -2365,7 +2376,8 @@ function completeGoogleSignIn(name, email, phone = '', countryCode = '', phoneNu
   closeGoogleAuthGate();
 
   if (typeof window !== 'undefined' && window.__lireaAvatarManager) {
-    window.__lireaAvatarManager.checkLoginOnboarding(currentUser);
+    // Automatically trigger avatar selection right after login
+    window.__lireaAvatarManager.open(currentUser, true);
   }
 
   // If the user was in the middle of buying/unlocking a Paid Book, refresh its modal state
@@ -11181,7 +11193,13 @@ function bindUIEvents() {
   if (googleTopbarBtn && accountDropdown) {
     googleTopbarBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
+      let activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || (typeof window !== 'undefined' && window.currentUser);
+      if (!activeUser) {
+        try {
+          const stored = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
+          if (stored) activeUser = JSON.parse(stored);
+        } catch (e) {}
+      }
       const isAuthed = Boolean(activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local');
 
       if (!isAuthed) {

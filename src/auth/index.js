@@ -93,14 +93,28 @@ export class LireaGoogleAuthManager {
   _loadActiveAccount() {
     if (typeof window === 'undefined') return null;
     try {
-      const raw = localStorage.getItem(ACTIVE_ACCOUNT_KEY);
+      let raw = localStorage.getItem(ACTIVE_ACCOUNT_KEY);
+      if (!raw) {
+        raw = localStorage.getItem('lirea_google_user_v1');
+      }
+      if (!raw) {
+        raw = localStorage.getItem('lirea_current_user');
+      }
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.email && parsed.id) {
+        if (parsed && parsed.email && parsed.email !== 'reader@lirea.local') {
+          if (!parsed.id) {
+            parsed.id = parsed.deviceId || ('user_' + btoa(parsed.email).replace(/=/g, ''));
+          }
           return parsed;
         }
       }
     } catch (e) {}
+    if (typeof window !== 'undefined' && window.currentUser && window.currentUser.email && window.currentUser.email !== 'reader@lirea.local') {
+      const u = window.currentUser;
+      if (!u.id) u.id = u.deviceId || ('user_' + btoa(u.email).replace(/=/g, ''));
+      return u;
+    }
     return null;
   }
 
@@ -989,7 +1003,11 @@ export class LireaGoogleAuthManager {
     const signoutLabel = document.getElementById('account-signout-label');
     const continueGoogleBtn = document.getElementById('google-continue-oauth-btn');
 
-    const active = this.currentUser;
+    const active = this.currentUser || this._loadActiveAccount() || (typeof window !== 'undefined' && window.currentUser) || null;
+    if (!this.currentUser && active && active.email && active.email !== 'reader@lirea.local') {
+      this.currentUser = active;
+      this._saveActiveAccount(active);
+    }
 
     if (continueGoogleBtn) {
       continueGoogleBtn.style.display = 'inline-flex';

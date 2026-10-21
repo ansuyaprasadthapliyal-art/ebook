@@ -498,43 +498,43 @@
                 </span>
               </button>
 
-              <!-- Multi-Account & Theme Switcher Card -->
-              <div id="account-dropdown-panel" class="account-dropdown-panel g-account-switcher-popover" role="dialog" aria-label="Google Accounts" hidden>
-                <div class="g-switcher-top-row">
-                  <span class="ph-dropdown-heading">My Profile</span>
-                  <button type="button" id="account-switcher-close-btn" class="g-switcher-close-btn" aria-label="Close menu" title="Close">✕</button>
+              <!-- Minimal Luxury Micro-Popover -->
+              <div id="account-dropdown-panel" class="account-dropdown-panel lirea-micro-popover" role="dialog" aria-label="Account Menu" hidden>
+                <div class="lirea-popover-header">
+                  <div class="lirea-popover-user-row">
+                    <div class="lirea-popover-avatar-wrap">
+                      <span id="dropdown-avatar" class="lirea-popover-avatar">G</span>
+                      <button type="button" id="dropdown-avatar-edit-badge" class="lirea-popover-edit-badge" aria-label="Change Avatar" title="Change Avatar">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                      </button>
+                    </div>
+                    <div class="lirea-popover-meta">
+                      <div id="dropdown-user-name" class="lirea-popover-name">Reader</div>
+                      <div id="dropdown-user-email" class="lirea-popover-email">reader@lirea.local</div>
+                    </div>
+                  </div>
+                  <button type="button" id="account-switcher-close-btn" class="lirea-popover-close-btn" aria-label="Close menu" title="Close">✕</button>
                 </div>
-                <div class="g-switcher-inner-card">
-                  <div id="account-switcher-active-card" class="g-switcher-active-header">
-                    <div class="g-avatar-rainbow-ring">
-                      <span id="dropdown-avatar" class="google-user-avatar xl">G</span>
-                      <button type="button" id="dropdown-avatar-edit-badge" class="dropdown-avatar-badge-btn" aria-label="Change Avatar" title="Change Avatar">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                      </button>
-                    </div>
-                    <div class="account-dropdown-meta g-switcher-active-meta">
-                      <div id="dropdown-user-name" class="account-dropdown-name">Not signed in</div>
-                      <div id="dropdown-user-email" class="account-dropdown-email">Choose or add a Google account</div>
-                      <button type="button" id="change-avatar-trigger-btn" class="g-change-avatar-pill-btn">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                        <span>Change Avatar</span>
-                      </button>
-                    </div>
-                  </div>
 
+                <div class="lirea-popover-actions">
+                  <button type="button" id="change-avatar-trigger-btn" class="lirea-popover-action-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    <span>Change Avatar</span>
+                  </button>
+                  <button type="button" id="account-signout-all-btn" class="lirea-popover-signout-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                      <polyline points="16 17 21 12 16 7"></polyline>
+                      <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span id="account-signout-label">Sign out</span>
+                  </button>
+                </div>
 
-
-                  <div id="account-switcher-list-wrap" class="g-switcher-list-wrap">
-                    <button type="button" id="google-continue-oauth-btn" class="google-continue-btn" style="width:100%; margin: 6px 0 4px;">
-                      <span class="google-continue-btn-label">Continue with Google</span>
-                    </button>
-                    <button type="button" id="account-open-admin-btn" class="g-switcher-action-row admin-row" data-nav-mode="admin">
-                      <span class="g-switcher-action-label">Admin Dashboard</span>
-                    </button>
-                    <button type="button" id="account-signout-all-btn" class="g-switcher-action-row signout-row">
-                      <span id="account-signout-label" class="g-switcher-action-label">Sign out of all accounts</span>
-                    </button>
-                  </div>
+                <!-- Hidden elements preserved for compatibility -->
+                <div id="account-switcher-list-wrap" style="display:none;" aria-hidden="true">
+                  <button type="button" id="google-continue-oauth-btn" style="display:none;"></button>
+                  <button type="button" id="account-open-admin-btn" style="display:none;" data-nav-mode="admin"></button>
                 </div>
               </div>
             </div>

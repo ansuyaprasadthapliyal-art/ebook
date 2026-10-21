@@ -368,6 +368,14 @@ class LireaAvatarManager {
 
     // 5. Update DOM UI elements directly
     this.refreshAvatarUI(avatarSrc);
+    if (typeof window !== 'undefined') {
+      if (window.__lireaGoogleAuth) {
+        window.__lireaGoogleAuth.renderSwitcherUI();
+      }
+      if (window.renderGoogleAuthUI) {
+        window.renderGoogleAuthUI();
+      }
+    }
   }
 
   refreshAvatarUI(avatarSrc = null) {
