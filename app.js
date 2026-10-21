@@ -2396,36 +2396,67 @@ function completeGoogleSignIn(name, email, phone = '', countryCode = '', phoneNu
 }
 
 function renderGoogleAuthUI() {
-  if (typeof window !== 'undefined' && window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.renderSwitcherUI === 'function') {
-    window.__lireaGoogleAuth.renderSwitcherUI();
-    return;
-  }
-
+  const guestView = document.getElementById('ph-auth-pill-guest');
+  const userView = document.getElementById('ph-auth-pill-user');
+  const topbarPill = document.getElementById('google-topbar-btn');
   const avatarEl = document.getElementById('google-user-avatar');
-  const kickerEl = document.getElementById('google-user-kicker');
   const nameEl = document.getElementById('google-user-name');
-  const sidebarStatus = document.getElementById('sidebar-device-status');
   const dropAvatar = document.getElementById('dropdown-avatar');
   const dropName = document.getElementById('dropdown-user-name');
   const dropEmail = document.getElementById('dropdown-user-email');
 
-  if (currentUser && currentUser.email && currentUser.email !== 'reader@lirea.local') {
-    const initial = String(currentUser.name || currentUser.email || 'G').trim().charAt(0).toUpperCase();
-    if (avatarEl) avatarEl.textContent = initial;
-    if (kickerEl) kickerEl.textContent = 'Google Account';
-    if (nameEl) nameEl.textContent = currentUser.name || 'Reader';
-    if (sidebarStatus) sidebarStatus.textContent = 'Private Library';
-    if (dropAvatar) dropAvatar.textContent = initial;
-    if (dropName) dropName.textContent = currentUser.name || 'Reader';
-    if (dropEmail) dropEmail.textContent = currentUser.email;
+  let activeUser = currentUser || (typeof window !== 'undefined' && window.currentUser) || (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser);
+  if (!activeUser) {
+    try {
+      const stored = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
+      if (stored) activeUser = JSON.parse(stored);
+    } catch (e) {}
+  }
+
+  const isAuthed = Boolean(activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local' && activeUser.email !== 'null');
+
+  if (topbarPill) {
+    topbarPill.classList.toggle('is-authenticated', isAuthed);
+    topbarPill.setAttribute('aria-label', isAuthed ? `Account menu for ${activeUser.name || 'Reader'}` : 'Sign in to Liréa');
+  }
+  if (guestView) {
+    guestView.style.setProperty('display', isAuthed ? 'none' : 'inline-flex', 'important');
+  }
+  if (userView) {
+    userView.style.setProperty('display', isAuthed ? 'inline-flex' : 'none', 'important');
+  }
+
+  if (isAuthed) {
+    const picSrc = (activeUser && activeUser.picture) || 'assets/avatars/avatar-02.png';
+    const displayName = (activeUser && activeUser.name) || (activeUser && activeUser.email ? activeUser.email.split('@')[0] : 'Reader');
+    if (avatarEl) {
+      avatarEl.innerHTML = `<img id="google-topbar-avatar-img" src="${picSrc}" alt="${displayName}" class="ph-avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" referrerpolicy="no-referrer">`;
+      avatarEl.style.background = 'transparent';
+    }
+    if (nameEl) {
+      nameEl.textContent = displayName.split(' ')[0] || displayName;
+    }
+    if (dropAvatar) {
+      dropAvatar.innerHTML = `<img src="${picSrc}" alt="${displayName}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" referrerpolicy="no-referrer">`;
+      dropAvatar.style.background = 'transparent';
+    }
+    if (dropName) {
+      dropName.textContent = displayName;
+    }
+    if (dropEmail) {
+      dropEmail.textContent = activeUser.email;
+    }
   } else {
-    if (avatarEl) avatarEl.textContent = 'G';
-    if (kickerEl) kickerEl.textContent = 'Google';
+    if (avatarEl) {
+      avatarEl.innerHTML = `<img id="google-topbar-avatar-img" src="assets/avatars/avatar-02.png" alt="Profile" class="ph-avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+    }
     if (nameEl) nameEl.textContent = 'Sign in';
-    if (sidebarStatus) sidebarStatus.textContent = 'Private Library';
-    if (dropAvatar) dropAvatar.textContent = 'G';
     if (dropName) dropName.textContent = 'Not signed in';
-    if (dropEmail) dropEmail.textContent = 'Choose or add a Google account';
+    if (dropEmail) dropEmail.textContent = 'Choose or add an account';
+  }
+
+  if (typeof window !== 'undefined' && window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.renderSwitcherUI === 'function') {
+    try { window.__lireaGoogleAuth.renderSwitcherUI(); } catch (e) {}
   }
 }
 
@@ -11101,7 +11132,12 @@ function bindUIEvents() {
           return;
         }
 
-        // Trigger real Google Identity Services OAuth popup if available
+        // Direct Supabase OAuth redirect if available!
+        if (typeof window !== 'undefined' && window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.signInWithGoogle === 'function') {
+          window.__lireaGoogleAuth.signInWithGoogle();
+          return;
+        }
+
         if (window.google && window.google.accounts && window.google.accounts.oauth2) {
           try {
             const tokenClient = window.google.accounts.oauth2.initTokenClient({
@@ -11240,21 +11276,33 @@ function bindUIEvents() {
     });
   }
 
-  if (signoutGoogleBtn) {
-    signoutGoogleBtn.addEventListener('click', () => {
+  const allSignoutBtns = [
+    document.getElementById('account-signout-all-btn'),
+    document.getElementById('signout-google-btn')
+  ].filter(Boolean);
+
+  allSignoutBtns.forEach(btn => {
+    btn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       if (accountDropdown) accountDropdown.setAttribute('hidden', '');
-      currentUser = null;
-      try { localStorage.removeItem(STORAGE_KEYS.currentUser); } catch (e) {}
-      document.documentElement.classList.add('unauthenticated');
-      if (mainSite) {
-        mainSite.classList.remove('authenticated-active');
-        mainSite.style.display = 'none';
+      if (typeof window !== 'undefined' && window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.signOutAllAccounts === 'function') {
+        await window.__lireaGoogleAuth.signOutAllAccounts(true);
+      } else {
+        currentUser = null;
+        if (typeof window !== 'undefined') window.currentUser = null;
+        try {
+          localStorage.removeItem('lirea_google_user_v1');
+          localStorage.removeItem('lirea_active_google_account_v1');
+          localStorage.removeItem(STORAGE_KEYS.currentUser);
+        } catch (e) {}
+        renderGoogleAuthUI();
+        if (typeof showGpbToast === 'function') {
+          showGpbToast('You have signed out successfully.');
+        }
       }
-      renderGoogleAuthUI();
-      renderBookshelf();
-      openGoogleAuthGate();
     });
-  }
+  });
 
   // Paid Book Purchase & Ownership Modal Actions
   const confirmPurchaseBtn = document.getElementById('confirm-purchase-btn');

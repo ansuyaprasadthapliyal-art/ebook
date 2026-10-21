@@ -951,9 +951,9 @@ export class LireaGoogleAuthManager {
    * resets in-memory reader state, and calls `supabase.auth.signOut()`.
    */
   async signOutAllAccounts(clearRememberedList = true) {
-    await this.flushAndResetInMemoryReaderState();
+    try { await this.flushAndResetInMemoryReaderState(); } catch (e) {}
 
-    if (supabase) {
+    if (supabase && supabase.auth) {
       try { await supabase.auth.signOut(); } catch (e) {}
     }
 
@@ -965,13 +965,53 @@ export class LireaGoogleAuthManager {
       this._saveRememberedAccounts();
     }
 
-    if (typeof window !== 'undefined' && typeof window.__lireaSyncHostUser === 'function') {
-      window.__lireaSyncHostUser(null);
+    // Force clear all host and global memory references
+    if (typeof window !== 'undefined') {
+      window.currentUser = null;
+      if (typeof window.__lireaSyncHostUser === 'function') {
+        try { window.__lireaSyncHostUser(null); } catch (e) {}
+      }
     }
 
-    // Load clean guest namespace so previous user's library/progress/bookmarks/highlights are not visible
-    await this.loadUserNamespaceIntoMemoryState('guest');
-    this.renderSwitcherUI();
+    // Thoroughly remove all localStorage and sessionStorage keys
+    try {
+      localStorage.removeItem(ACTIVE_ACCOUNT_KEY);
+      localStorage.removeItem('lirea_active_google_account_v1');
+      localStorage.removeItem('lirea_google_user_v1');
+      localStorage.removeItem('lirea_current_user');
+      localStorage.removeItem('lirea_user');
+      sessionStorage.clear();
+    } catch (e) {}
+
+    // Close micro-popover immediately
+    const dropdown = document.getElementById('account-dropdown-panel');
+    if (dropdown) dropdown.setAttribute('hidden', '');
+
+    // Reset topbar pill to guest "Login" state
+    const guestView = document.getElementById('ph-auth-pill-guest');
+    const userView = document.getElementById('ph-auth-pill-user');
+    const topbarPill = document.getElementById('google-topbar-btn');
+    if (topbarPill) {
+      topbarPill.classList.remove('is-authenticated');
+      topbarPill.setAttribute('aria-expanded', 'false');
+      topbarPill.setAttribute('aria-label', 'Sign in to Liréa');
+    }
+    if (guestView) guestView.style.setProperty('display', 'inline-flex', 'important');
+    if (userView) userView.style.setProperty('display', 'none', 'important');
+
+    try { await this.loadUserNamespaceIntoMemoryState('guest'); } catch (e) {}
+
+    if (typeof window !== 'undefined') {
+      if (typeof window.renderGoogleAuthUI === 'function') {
+        try { window.renderGoogleAuthUI(); } catch (e) {}
+      }
+      if (typeof window.renderBookshelf === 'function') {
+        try { window.renderBookshelf(); } catch (e) {}
+      }
+      if (typeof window.showGpbToast === 'function') {
+        window.showGpbToast('You have signed out successfully.');
+      }
+    }
     return true;
   }
 
@@ -1023,8 +1063,8 @@ export class LireaGoogleAuthManager {
       topbarPill.classList.toggle('is-authenticated', isAuthed);
       topbarPill.setAttribute('aria-label', isAuthed ? `Account menu for ${active.name || 'Reader'}` : 'Sign in to Liréa');
     }
-    if (guestView) guestView.style.display = isAuthed ? 'none' : 'inline-flex';
-    if (userView) userView.style.display = isAuthed ? 'inline-flex' : 'none';
+    if (guestView) guestView.style.setProperty('display', isAuthed ? 'none' : 'inline-flex', 'important');
+    if (userView) userView.style.setProperty('display', isAuthed ? 'inline-flex' : 'none', 'important');
 
     if (isAuthed) {
       if (avatarEl) {
