@@ -1,28 +1,82 @@
 /**
- * Liréa Books — Reader Avatar Picker & Profile Onboarding System
+ * Liréa Books — Reader Identity & Avatar Picker System
  * 
  * Features:
- * 1. Prompts the user on login / first session when an avatar is not yet chosen.
- * 2. Provides 8 curated literary vector avatars matching the editorial aesthetic.
- * 3. Supports custom photo uploads (FileReader -> Base64) and direct image URLs.
- * 4. Displays real-time live preview before confirmation.
- * 5. Persists chosen avatar across `currentUser`, `accountsDb`, `localStorage`,
- *    `lirea_active_google_account_v1`, `lirea_google_accounts_v1`, and Supabase `public.profiles`.
- * 6. Immediately updates the floating navbar profile avatar and account switcher dropdown.
+ * 1. Prompts user on onboarding or when manually triggered ("Change Avatar" / Edit badge).
+ * 2. 4 Identity Customization Modes:
+ *    - Curated Literary Presets (20 artistic personas)
+ *    - Monogram & Initials ("No Image" mode with 8 editorial gradients)
+ *    - Custom Photo Upload (with automatic HTML5 canvas compression to ~15KB WebP)
+ *    - Direct Web Image URL
+ * 3. Reader Name / Alias Editor: Personalize your display name across your bookshelf.
+ * 4. Real-time Live Preview Hero syncing as the user types or chooses designs.
+ * 5. Universal persistence across memory, localStorage, and Supabase profiles.
  */
 
 import { supabase } from '../lib/supabase.js';
+import { PRESET_AVATARS, DEFAULT_AVATAR, MONOGRAM_PALETTES, createMonogramDataUrl } from './avatars-data.js';
 
-import { PRESET_AVATARS, DEFAULT_AVATAR } from './avatars-data.js';
+export { PRESET_AVATARS, DEFAULT_AVATAR, MONOGRAM_PALETTES, createMonogramDataUrl };
 
-export { PRESET_AVATARS, DEFAULT_AVATAR };
+/**
+ * Resizes and compresses an uploaded image file into a square 160x160 data URL.
+ * Guarantees that custom photo uploads never trigger browser localStorage QuotaExceededError.
+ */
+function compressImageFile(file, maxWidth = 160, maxHeight = 160, quality = 0.85) {
+  return new Promise((resolve, reject) => {
+    if (!file || !file.type.startsWith('image/')) {
+      return reject(new Error('Selected file is not an image.'));
+    }
+
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = maxWidth;
+          canvas.height = maxHeight;
+          const ctx = canvas.getContext('2d');
+
+          // Center and aspect-cover crop
+          const scale = Math.max(maxWidth / img.width, maxHeight / img.height);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          const x = (maxWidth - w) / 2;
+          const y = (maxHeight - h) / 2;
+
+          ctx.clearRect(0, 0, maxWidth, maxHeight);
+          ctx.drawImage(img, x, y, w, h);
+
+          try {
+            const webpUrl = canvas.toDataURL('image/webp', quality);
+            if (webpUrl && webpUrl.startsWith('data:image/webp')) {
+              return resolve(webpUrl);
+            }
+          } catch (err) {}
+
+          // Fallback to jpeg
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        } catch (err) {
+          reject(err);
+        }
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
 class LireaAvatarManager {
   constructor() {
     this.modalEl = null;
     this.selectedAvatarSrc = DEFAULT_AVATAR;
+    this.selectedMode = 'presets'; // 'presets' | 'monogram' | 'upload' | 'url'
     this.activeUser = null;
     this.isLoginOnboarding = false;
+    this.activePalette = MONOGRAM_PALETTES[0];
     this.initialized = false;
   }
 
@@ -30,7 +84,6 @@ class LireaAvatarManager {
     if (this.initialized || typeof document === 'undefined') return;
     this.initialized = true;
 
-    // Wait until DOM is ready
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => this.bindEvents());
     } else {
@@ -38,11 +91,37 @@ class LireaAvatarManager {
     }
   }
 
+  getCurrentUser() {
+    let u = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser)
+      || (typeof window !== 'undefined' && window.currentUser)
+      || null;
+
+    if (!u && typeof localStorage !== 'undefined') {
+      try {
+        const stored = localStorage.getItem('lirea_active_google_account_v1')
+          || localStorage.getItem('lirea_google_user_v1')
+          || localStorage.getItem('lirea_user');
+        if (stored) u = JSON.parse(stored);
+      } catch (e) {}
+    }
+
+    if (!u) {
+      u = {
+        id: 'guest_reader',
+        name: 'Reader',
+        email: 'reader@lirea.local',
+        picture: DEFAULT_AVATAR
+      };
+    }
+    return u;
+  }
+
   bindEvents() {
     this.modalEl = document.getElementById('lirea-avatar-modal');
     if (!this.modalEl) return;
 
     this.renderPresetsGrid();
+    this.renderMonogramPalettes();
 
     // Close button & backdrop
     const closeBtn = document.getElementById('lirea-avatar-close-btn');
@@ -55,20 +134,44 @@ class LireaAvatarManager {
     if (skipBtn) skipBtn.addEventListener('click', () => this.handleSkip());
     if (saveBtn) saveBtn.addEventListener('click', () => this.handleSave());
 
-    // Tabs toggle (Presets vs Custom)
+    // Reader Name Input Listener
+    const nameInput = document.getElementById('lirea-identity-name-input');
+    if (nameInput) {
+      nameInput.addEventListener('input', () => {
+        const val = nameInput.value.trim() || 'Reader';
+        const titleEl = document.getElementById('lirea-avatar-preview-title');
+        if (titleEl) titleEl.textContent = val;
+
+        // If in monogram mode, automatically update monogram letters
+        if (this.selectedMode === 'monogram') {
+          const monoInput = document.getElementById('lirea-monogram-custom-text');
+          if (monoInput && !monoInput.getAttribute('data-user-overridden')) {
+            monoInput.value = val.charAt(0).toUpperCase();
+            this.updateMonogramAvatar();
+          }
+        }
+      });
+    }
+
+    // Monogram Custom Text Input Listener
+    const monoInput = document.getElementById('lirea-monogram-custom-text');
+    if (monoInput) {
+      monoInput.addEventListener('input', () => {
+        monoInput.setAttribute('data-user-overridden', 'true');
+        this.updateMonogramAvatar();
+      });
+    }
+
+    // Tabs toggle (Presets, Monogram, Upload, URL)
     const tabs = this.modalEl.querySelectorAll('.lirea-avatar-tab');
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         const targetTab = tab.getAttribute('data-tab');
-        tabs.forEach(t => t.classList.toggle('active', t === tab));
-        const presetsPane = document.getElementById('lirea-avatar-presets-pane');
-        const customPane = document.getElementById('lirea-avatar-custom-pane');
-        if (presetsPane) presetsPane.style.display = targetTab === 'presets' ? 'block' : 'none';
-        if (customPane) customPane.style.display = targetTab === 'custom' ? 'block' : 'none';
+        this.switchTab(targetTab);
       });
     });
 
-    // File Upload Handler
+    // File Upload Handler with Drag & Drop
     const fileInput = document.getElementById('lirea-avatar-file-input');
     const dropzone = document.getElementById('lirea-avatar-dropzone');
     if (dropzone && fileInput) {
@@ -78,16 +181,16 @@ class LireaAvatarManager {
         dropzone.classList.add('drag-hover');
       });
       dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-hover'));
-      dropzone.addEventListener('drop', (e) => {
+      dropzone.addEventListener('drop', async (e) => {
         e.preventDefault();
         dropzone.classList.remove('drag-hover');
         if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-          this.handleFileSelected(e.dataTransfer.files[0]);
+          await this.handleFileSelected(e.dataTransfer.files[0]);
         }
       });
-      fileInput.addEventListener('change', () => {
+      fileInput.addEventListener('change', async () => {
         if (fileInput.files && fileInput.files[0]) {
-          this.handleFileSelected(fileInput.files[0]);
+          await this.handleFileSelected(fileInput.files[0]);
         }
       });
     }
@@ -99,28 +202,35 @@ class LireaAvatarManager {
       applyUrlBtn.addEventListener('click', () => {
         const url = urlInput.value.trim();
         if (url) {
-          this.selectAvatar(url, 'Custom Photo URL', 'Direct Web Image');
+          this.selectAvatar(url, 'Custom Web Image', 'Direct Image URL', 'url');
+          if (typeof window !== 'undefined' && typeof window.showGpbToast === 'function') {
+            window.showGpbToast('Image URL applied to preview!');
+          }
+        }
+      });
+      urlInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          applyUrlBtn.click();
         }
       });
     }
 
-    // Hook change avatar buttons in profile dropdown
-    const changeBadgeBtn = document.getElementById('dropdown-avatar-edit-badge');
-    const changeTextBtn = document.getElementById('change-avatar-trigger-btn');
-    if (changeBadgeBtn) {
-      changeBadgeBtn.addEventListener('click', (e) => {
+    // Global Document-level Event Delegation for Change Avatar triggers
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('#change-avatar-trigger-btn, #dropdown-avatar-edit-badge, [data-action="open-avatar-picker"]');
+      if (trigger) {
+        e.preventDefault();
         e.stopPropagation();
+
+        // Close dropdown popover if open
+        const dropdown = document.getElementById('account-dropdown-panel');
+        if (dropdown) dropdown.setAttribute('hidden', '');
+
         const active = this.getCurrentUser();
         this.open(active, false);
-      });
-    }
-    if (changeTextBtn) {
-      changeTextBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const active = this.getCurrentUser();
-        this.open(active, false);
-      });
-    }
+      }
+    });
 
     // Escape key closes modal
     document.addEventListener('keydown', (e) => {
@@ -133,10 +243,24 @@ class LireaAvatarManager {
     this.refreshAvatarUI();
   }
 
-  getCurrentUser() {
-    return (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser)
-      || (typeof window !== 'undefined' && window.currentUser)
-      || null;
+  switchTab(tabName) {
+    this.selectedMode = tabName;
+    const tabs = this.modalEl.querySelectorAll('.lirea-avatar-tab');
+    tabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-tab') === tabName));
+
+    const presetsPane = document.getElementById('lirea-avatar-presets-pane');
+    const monoPane = document.getElementById('lirea-avatar-monogram-pane');
+    const uploadPane = document.getElementById('lirea-avatar-upload-pane');
+    const urlPane = document.getElementById('lirea-avatar-url-pane');
+
+    if (presetsPane) presetsPane.style.display = tabName === 'presets' ? 'block' : 'none';
+    if (monoPane) monoPane.style.display = tabName === 'monogram' ? 'block' : 'none';
+    if (uploadPane) uploadPane.style.display = tabName === 'upload' ? 'block' : 'none';
+    if (urlPane) urlPane.style.display = tabName === 'url' ? 'block' : 'none';
+
+    if (tabName === 'monogram') {
+      this.updateMonogramAvatar();
+    }
   }
 
   renderPresetsGrid() {
@@ -158,47 +282,83 @@ class LireaAvatarManager {
         const src = btn.getAttribute('data-src');
         const title = btn.getAttribute('data-title');
         const subtitle = btn.getAttribute('data-subtitle');
-        this.selectAvatar(src, title, subtitle);
+        this.selectAvatar(src, title, subtitle, 'presets');
       });
     });
   }
 
-  selectAvatar(src, title = 'Reader Avatar', subtitle = 'Custom Avatar') {
+  renderMonogramPalettes() {
+    const paletteGrid = document.getElementById('lirea-monogram-palette-grid');
+    if (!paletteGrid) return;
+
+    paletteGrid.innerHTML = MONOGRAM_PALETTES.map((pal, idx) => `
+      <button type="button" class="lirea-monogram-palette-card ${idx === 0 ? 'selected' : ''}" data-palette-id="${pal.id}" title="${pal.name}">
+        <span class="lirea-monogram-swatch-circle" style="background: linear-gradient(135deg, ${pal.bgStart}, ${pal.bgEnd});"></span>
+        <span class="lirea-monogram-palette-name">${pal.name}</span>
+      </button>
+    `).join('');
+
+    paletteGrid.querySelectorAll('.lirea-monogram-palette-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        paletteGrid.querySelectorAll('.lirea-monogram-palette-card').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        const palId = btn.getAttribute('data-palette-id');
+        this.activePalette = MONOGRAM_PALETTES.find(p => p.id === palId) || MONOGRAM_PALETTES[0];
+        this.updateMonogramAvatar();
+      });
+    });
+  }
+
+  updateMonogramAvatar() {
+    const nameInput = document.getElementById('lirea-identity-name-input');
+    const monoInput = document.getElementById('lirea-monogram-custom-text');
+
+    const nameVal = (nameInput && nameInput.value.trim()) || (this.activeUser && this.activeUser.name) || 'Reader';
+    let initials = (monoInput && monoInput.value.trim().toUpperCase()) || nameVal.charAt(0).toUpperCase() || 'R';
+    initials = initials.slice(0, 2);
+
+    const pal = this.activePalette || MONOGRAM_PALETTES[0];
+    const dataUrl = createMonogramDataUrl(initials, pal.bgStart, pal.bgEnd, pal.text);
+
+    this.selectAvatar(dataUrl, `${nameVal} Monogram`, `${pal.name} Gradient`, 'monogram');
+  }
+
+  selectAvatar(src, title = 'Reader Avatar', subtitle = 'Custom Avatar', mode = 'presets') {
     this.selectedAvatarSrc = src;
+    this.selectedMode = mode;
 
     // Update Live Preview Hero
     const previewImg = document.getElementById('lirea-avatar-preview-img');
-    const previewTitle = document.getElementById('lirea-avatar-preview-title');
     const previewDesc = document.getElementById('lirea-avatar-preview-desc');
 
-    if (previewImg) previewImg.src = src;
-    if (previewTitle) previewTitle.textContent = title;
-    if (previewDesc) previewDesc.textContent = subtitle;
+    if (previewImg) {
+      previewImg.src = src;
+    }
+    if (previewDesc) {
+      previewDesc.textContent = subtitle;
+    }
 
-    // Update active highlight in presets grid
+    // Update preset card highlights if in preset mode
     const cards = document.querySelectorAll('.lirea-avatar-preset-card');
     cards.forEach(card => {
-      const isMatch = card.getAttribute('data-src') === src;
+      const isMatch = mode === 'presets' && card.getAttribute('data-src') === src;
       card.classList.toggle('selected', isMatch);
     });
   }
 
-  handleFileSelected(file) {
-    if (!file || !file.type.startsWith('image/')) {
-      alert('Please select an image file (PNG, JPG, SVG, or WEBP).');
-      return;
+  async handleFileSelected(file) {
+    try {
+      if (typeof window !== 'undefined' && typeof window.showGpbToast === 'function') {
+        window.showGpbToast('Optimizing and loading photo...');
+      }
+      const compressedDataUrl = await compressImageFile(file, 160, 160, 0.85);
+      this.selectAvatar(compressedDataUrl, 'Custom Photo Upload', file.name || 'Uploaded Photo', 'upload');
+      if (typeof window !== 'undefined' && typeof window.showGpbToast === 'function') {
+        window.showGpbToast('Photo loaded into preview!');
+      }
+    } catch (err) {
+      alert(err.message || 'Failed to process image. Please choose another file.');
     }
-    if (file.size > 2.5 * 1024 * 1024) {
-      alert('Image size exceeds 2.5MB. Please choose a smaller image.');
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const dataUrl = e.target.result;
-      this.selectAvatar(dataUrl, 'Custom Upload', file.name);
-    };
-    reader.readAsDataURL(file);
   }
 
   open(user = null, isLoginOnboarding = false) {
@@ -213,11 +373,18 @@ class LireaAvatarManager {
     const badgeEl = document.getElementById('lirea-avatar-badge');
     const skipBtn = document.getElementById('lirea-avatar-skip-btn');
     const saveBtn = document.getElementById('lirea-avatar-save-btn');
+    const nameInput = document.getElementById('lirea-identity-name-input');
+    const previewTitle = document.getElementById('lirea-avatar-preview-title');
+
+    // Populate Reader Name Input
+    const currentName = (this.activeUser && this.activeUser.name) || 'Reader';
+    if (nameInput) nameInput.value = currentName;
+    if (previewTitle) previewTitle.textContent = currentName;
 
     if (this.isLoginOnboarding) {
       if (badgeEl) badgeEl.textContent = 'READER ONBOARDING';
-      if (titleEl) titleEl.textContent = 'Choose Your Reader Avatar';
-      if (subtitleEl) subtitleEl.textContent = 'Select your literary identity for your private bookshelf and reading sessions.';
+      if (titleEl) titleEl.textContent = 'Choose Your Identity';
+      if (subtitleEl) subtitleEl.textContent = 'Select your literary avatar and reading persona for your library sanctuary.';
       if (skipBtn) {
         skipBtn.textContent = 'Skip for now';
         skipBtn.style.display = 'inline-flex';
@@ -226,45 +393,59 @@ class LireaAvatarManager {
         saveBtn.innerHTML = `<span>Save &amp; Enter Library</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
       }
     } else {
-      if (badgeEl) badgeEl.textContent = 'PROFILE CUSTOMIZATION';
-      if (titleEl) titleEl.textContent = 'Personalize Your Avatar';
-      if (subtitleEl) subtitleEl.textContent = 'Update your profile avatar across your bookshelf, reading progress, and devices.';
+      if (badgeEl) badgeEl.textContent = 'READER IDENTITY';
+      if (titleEl) titleEl.textContent = 'Personalize Your Identity';
+      if (subtitleEl) subtitleEl.textContent = 'Update your reading alias and profile avatar across your private bookshelf.';
       if (skipBtn) {
         skipBtn.textContent = 'Cancel';
         skipBtn.style.display = 'inline-flex';
       }
       if (saveBtn) {
-        saveBtn.innerHTML = `<span>Save Avatar</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
+        saveBtn.innerHTML = `<span>Save Identity</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
       }
     }
 
-    // Determine currently active avatar
+    // Determine current avatar design
     let currentAvatar = (this.activeUser && this.activeUser.picture) || DEFAULT_AVATAR;
-    if (typeof currentAvatar === 'string' && (currentAvatar.endsWith('.svg') || currentAvatar.includes('profile-avatar') || currentAvatar.includes('avatar-scholar'))) {
+    if (typeof currentAvatar === 'string' && (currentAvatar.endsWith('.svg') && !currentAvatar.startsWith('data:'))) {
       currentAvatar = DEFAULT_AVATAR;
     }
+
     const matchingPreset = PRESET_AVATARS.find(a => a.src === currentAvatar);
     if (matchingPreset) {
-      this.selectAvatar(matchingPreset.src, matchingPreset.title, matchingPreset.subtitle);
+      this.switchTab('presets');
+      this.selectAvatar(matchingPreset.src, matchingPreset.title, matchingPreset.subtitle, 'presets');
+    } else if (typeof currentAvatar === 'string' && currentAvatar.startsWith('data:image/svg+xml')) {
+      this.switchTab('monogram');
+      this.selectAvatar(currentAvatar, `${currentName} Monogram`, 'Minimalist Typography', 'monogram');
+    } else if (typeof currentAvatar === 'string' && currentAvatar.startsWith('data:image/')) {
+      this.switchTab('upload');
+      this.selectAvatar(currentAvatar, 'Custom Photo Upload', 'Uploaded Photo', 'upload');
     } else {
-      this.selectAvatar(currentAvatar, 'Active Profile Avatar', 'Current Avatar');
+      this.switchTab('url');
+      this.selectAvatar(currentAvatar, 'Custom Web Image', 'Direct Image URL', 'url');
+      const urlInput = document.getElementById('lirea-avatar-url-input');
+      if (urlInput && currentAvatar.startsWith('http')) urlInput.value = currentAvatar;
     }
 
-    this.modalEl.style.display = 'flex';
+    // Close any floating account dropdown popover
+    const dropdown = document.getElementById('account-dropdown-panel');
+    if (dropdown) dropdown.setAttribute('hidden', '');
+
+    this.modalEl.style.setProperty('display', 'flex', 'important');
     this.modalEl.setAttribute('aria-hidden', 'false');
     document.body.classList.add('avatar-modal-open');
   }
 
   close() {
     if (!this.modalEl) return;
-    this.modalEl.style.display = 'none';
+    this.modalEl.style.setProperty('display', 'none', 'important');
     this.modalEl.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('avatar-modal-open');
   }
 
   handleSkip() {
     if (this.isLoginOnboarding && this.activeUser && this.activeUser.email) {
-      // Mark as prompted so we don't annoy them repeatedly on every reload
       try {
         localStorage.setItem(`lirea_avatar_prompted_${this.activeUser.email}`, 'true');
       } catch (e) {}
@@ -274,22 +455,28 @@ class LireaAvatarManager {
 
   async handleSave() {
     const chosenSrc = this.selectedAvatarSrc || DEFAULT_AVATAR;
-    await this.applyAvatarToUser(chosenSrc);
+    const nameInput = document.getElementById('lirea-identity-name-input');
+    const chosenName = (nameInput && nameInput.value.trim()) || (this.activeUser && this.activeUser.name) || 'Reader';
+
+    await this.applyAvatarToUser(chosenSrc, chosenName);
     this.close();
 
     if (typeof window !== 'undefined' && typeof window.showGpbToast === 'function') {
-      window.showGpbToast('Avatar updated successfully!');
+      window.showGpbToast('Identity & avatar updated successfully!');
     }
   }
 
-  async applyAvatarToUser(avatarSrc) {
-    const user = this.activeUser || this.getCurrentUser();
-    if (!user) return;
+  async applyAvatarToUser(avatarSrc, displayName = 'Reader') {
+    let user = this.activeUser || this.getCurrentUser();
+    if (!user) {
+      user = { id: 'reader_' + Date.now(), email: 'reader@lirea.local', name: displayName };
+    }
 
     user.picture = avatarSrc;
+    user.name = displayName;
     user.avatarChosen = true;
 
-    // 1. Mark in localStorage so onboarding doesn't re-trigger and state persists
+    // 1. Persist to browser LocalStorage
     try {
       if (user.email) {
         localStorage.setItem(`lirea_avatar_chosen_${user.email}`, 'true');
@@ -298,106 +485,112 @@ class LireaAvatarManager {
       localStorage.setItem('lirea_google_user_v1', JSON.stringify(user));
       localStorage.setItem('lirea_active_google_account_v1', JSON.stringify(user));
       localStorage.setItem('lirea_user', JSON.stringify(user));
-    } catch (e) {}
+    } catch (e) {
+      console.warn('[AvatarManager] LocalStorage update warning:', e);
+    }
 
-    // 2. Persist to host app.js currentUser & accountsDb via host bridge
+    // 2. Persist to host runtime state
     if (typeof window !== 'undefined') {
+      window.currentUser = user;
       if (typeof window.__lireaSyncHostUser === 'function') {
         window.__lireaSyncHostUser(user);
-      }
-      if (window.currentUser) {
-        window.currentUser.picture = avatarSrc;
-        window.currentUser.avatarChosen = true;
       }
 
       if (window.accountsDb && user.email) {
         const cleanEmail = String(user.email).trim().toLowerCase();
         if (window.accountsDb[cleanEmail]) {
           window.accountsDb[cleanEmail].picture = avatarSrc;
+          window.accountsDb[cleanEmail].name = displayName;
           window.accountsDb[cleanEmail].avatarChosen = true;
           try {
             localStorage.setItem('lirea_accounts_db_v1', JSON.stringify(window.accountsDb));
           } catch (e) {}
         }
       }
-    }
 
-    // 3. Persist to LireaGoogleAuthManager
-    if (typeof window !== 'undefined' && window.__lireaGoogleAuth) {
-      const gAuth = window.__lireaGoogleAuth;
-      if (gAuth.currentUser) {
-        gAuth.currentUser.picture = avatarSrc;
-        gAuth.currentUser.avatarChosen = true;
-        gAuth._saveActiveAccount(gAuth.currentUser);
-      }
+      if (window.__lireaGoogleAuth) {
+        const gAuth = window.__lireaGoogleAuth;
+        gAuth.currentUser = user;
+        gAuth._saveActiveAccount(user);
 
-      // Update in remembered accounts
-      if (Array.isArray(gAuth.rememberedAccounts) && user.email) {
-        const cleanEmail = String(user.email).trim().toLowerCase();
-        const existingIdx = gAuth.rememberedAccounts.findIndex(
-          a => a && a.email && a.email.trim().toLowerCase() === cleanEmail
-        );
-        if (existingIdx !== -1) {
-          gAuth.rememberedAccounts[existingIdx].picture = avatarSrc;
-          gAuth.rememberedAccounts[existingIdx].avatarChosen = true;
-          gAuth._saveRememberedAccounts();
+        if (Array.isArray(gAuth.rememberedAccounts) && user.email) {
+          const cleanEmail = String(user.email).trim().toLowerCase();
+          const existingIdx = gAuth.rememberedAccounts.findIndex(
+            a => a && a.email && a.email.trim().toLowerCase() === cleanEmail
+          );
+          if (existingIdx !== -1) {
+            gAuth.rememberedAccounts[existingIdx].picture = avatarSrc;
+            gAuth.rememberedAccounts[existingIdx].name = displayName;
+            gAuth.rememberedAccounts[existingIdx].avatarChosen = true;
+            gAuth._saveRememberedAccounts();
+          }
         }
       }
-
-      // Trigger switcher re-render
-      gAuth.renderSwitcherUI();
     }
 
-    // 4. Update Supabase Profile row if available
+    // 3. Persist to Supabase profiles (asynchronously, non-blocking)
     if (supabase && user.id && typeof supabase.from === 'function') {
       try {
-        await supabase
+        supabase
           .from('profiles')
           .upsert(
             {
               id: user.id,
               avatar_url: avatarSrc,
-              display_name: user.name || (user.email ? user.email.split('@')[0] : 'Reader')
+              display_name: displayName
             },
             { onConflict: 'id' }
-          );
+          )
+          .then(() => {})
+          .catch(err => console.warn('[AvatarManager] Supabase profile sync caught:', err));
       } catch (err) {
-        console.warn('[AvatarManager] Supabase profile sync failed:', err);
+        console.warn('[AvatarManager] Supabase sync skipped:', err);
       }
     }
 
-    // 5. Update DOM UI elements directly
-    this.refreshAvatarUI(avatarSrc);
+    // 4. Update UI DOM Elements
+    this.refreshAvatarUI(avatarSrc, displayName);
+
     if (typeof window !== 'undefined') {
-      if (window.__lireaGoogleAuth) {
+      if (window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.renderSwitcherUI === 'function') {
         window.__lireaGoogleAuth.renderSwitcherUI();
       }
-      if (window.renderGoogleAuthUI) {
+      if (typeof window.renderGoogleAuthUI === 'function') {
         window.renderGoogleAuthUI();
       }
     }
   }
 
-  refreshAvatarUI(avatarSrc = null) {
+  refreshAvatarUI(avatarSrc = null, displayName = null) {
     const user = this.getCurrentUser();
-    let pic = avatarSrc || (user && user.picture) || DEFAULT_AVATAR;
-    if (typeof pic === 'string' && (pic.endsWith('.svg') || pic.includes('profile-avatar') || pic.includes('avatar-scholar'))) {
-      pic = DEFAULT_AVATAR;
-    }
+    const pic = avatarSrc || (user && user.picture) || DEFAULT_AVATAR;
+    const name = displayName || (user && user.name) || 'Reader';
     const isAuthed = Boolean(user && user.email && user.email !== 'reader@lirea.local');
 
     const guestView = document.getElementById('ph-auth-pill-guest');
     const userView = document.getElementById('ph-auth-pill-user');
     const topbarPill = document.getElementById('google-topbar-btn');
     const nameEl = document.getElementById('google-user-name');
+    const dropName = document.getElementById('dropdown-user-name');
+    const dropEmail = document.getElementById('dropdown-user-email');
 
     if (topbarPill) {
       topbarPill.classList.toggle('is-authenticated', isAuthed);
     }
-    if (guestView) guestView.style.display = isAuthed ? 'none' : 'inline-flex';
-    if (userView) userView.style.display = isAuthed ? 'inline-flex' : 'none';
-    if (nameEl && user) {
-      nameEl.textContent = (user.name && user.name.split(' ')[0]) || user.name || 'Reader';
+    if (guestView) {
+      guestView.style.setProperty('display', isAuthed ? 'none' : 'inline-flex', 'important');
+    }
+    if (userView) {
+      userView.style.setProperty('display', isAuthed ? 'inline-flex' : 'none', 'important');
+    }
+    if (nameEl) {
+      nameEl.textContent = (name && name.split(' ')[0]) || name;
+    }
+    if (dropName) {
+      dropName.textContent = name;
+    }
+    if (dropEmail && user && user.email) {
+      dropEmail.textContent = user.email;
     }
 
     // Navbar Profile Button Avatar
@@ -405,22 +598,19 @@ class LireaAvatarManager {
     const topbarWrap = document.getElementById('google-user-avatar');
     if (topbarImg) {
       topbarImg.src = pic;
-      topbarImg.alt = (user && user.name) || 'User Profile';
+      topbarImg.alt = name;
     } else if (topbarWrap) {
-      topbarWrap.innerHTML = `<img id="google-topbar-avatar-img" src="${pic}" alt="${(user && user.name) || 'User Profile'}" class="ph-avatar-img" referrerpolicy="no-referrer">`;
+      topbarWrap.innerHTML = `<img id="google-topbar-avatar-img" src="${pic}" alt="${name}" class="ph-avatar-img" referrerpolicy="no-referrer">`;
     }
 
     // Switcher Dropdown Large Avatar
     const dropAvatar = document.getElementById('dropdown-avatar');
     if (dropAvatar) {
-      dropAvatar.innerHTML = `<img src="${pic}" alt="${(user && user.name) || 'Profile'}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" referrerpolicy="no-referrer">`;
+      dropAvatar.innerHTML = `<img src="${pic}" alt="${name}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" referrerpolicy="no-referrer">`;
       dropAvatar.style.background = 'transparent';
     }
   }
 
-  /**
-   * Evaluates whether an onboarding avatar prompt should trigger for this user upon login.
-   */
   checkLoginOnboarding(user) {
     if (!user || !user.email) return;
     const cleanEmail = String(user.email).trim().toLowerCase();
@@ -430,7 +620,6 @@ class LireaAvatarManager {
       const alreadyChosen = localStorage.getItem(`lirea_avatar_chosen_${cleanEmail}`) === 'true';
       const alreadyPrompted = localStorage.getItem(`lirea_avatar_prompted_${cleanEmail}`) === 'true';
 
-      // If user has not chosen an avatar yet and has not been prompted in this session, trigger modal
       if (!alreadyChosen && !alreadyPrompted && (!user.picture || user.picture.includes('covers/profile-avatar.svg') || !user.avatarChosen)) {
         setTimeout(() => {
           this.open(user, true);
@@ -446,6 +635,6 @@ lireaAvatarManager.init();
 if (typeof window !== 'undefined') {
   window.__lireaAvatarManager = lireaAvatarManager;
   window.openAvatarPickerModal = (user = null, options = {}) => {
-    lireaAvatarManager.open(user, Boolean(options.isLoginOnboarding));
+    lireaAvatarManager.open(user, Boolean(options && options.isLoginOnboarding));
   };
 }

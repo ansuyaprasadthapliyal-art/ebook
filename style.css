@@ -21287,3 +21287,201 @@ footer.blocksy-mega-footer,
 .ph-unified-auth-pill.is-authenticated .ph-auth-pill-chevron {
   display: none !important;
 }
+
+
+/* ========================================================
+   Enhanced Reader Identity & Avatar System CSS
+   ======================================================== */
+.lirea-auth-overlay:not(.open) {
+  display: none !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.lirea-identity-hero-card {
+  background: linear-gradient(135deg, #fbf8f2 0%, #f4eee2 100%);
+  border: 1px solid rgba(214, 206, 194, 0.9);
+  border-radius: 20px;
+  padding: 18px 20px 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 18px rgba(28, 20, 16, 0.05);
+}
+
+.lirea-identity-hero-card .lirea-avatar-preview-hero {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-bottom: 14px;
+}
+
+.lirea-avatar-preview-monogram {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 1.55rem;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  letter-spacing: -0.5px;
+}
+
+.lirea-identity-input-box {
+  border-top: 1px solid rgba(214, 206, 194, 0.7);
+  padding-top: 12px;
+}
+
+.lirea-identity-label {
+  display: block;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #5c4d44;
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+.lirea-identity-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1.5px solid rgba(214, 206, 194, 0.95);
+  border-radius: 12px;
+  padding: 8px 12px;
+  transition: all 0.2s ease;
+}
+
+.lirea-identity-input-wrap:focus-within {
+  border-color: #b45309;
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14);
+}
+
+.lirea-identity-input-wrap svg {
+  color: #b45309;
+  flex-shrink: 0;
+}
+
+.lirea-identity-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1f1610;
+  outline: none;
+}
+
+.lirea-identity-input::placeholder {
+  color: #9c8e85;
+  font-weight: 400;
+}
+
+/* Monogram / Initials Pane */
+.lirea-monogram-pane-content {
+  padding: 12px 4px 18px;
+}
+
+.lirea-monogram-desc {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #6d5d54;
+  margin: 0 0 16px;
+}
+
+.lirea-monogram-text-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.lirea-monogram-text-row label {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #2b201a;
+}
+
+.lirea-monogram-input {
+  width: 70px;
+  padding: 8px 12px;
+  text-align: center;
+  text-transform: uppercase;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1f1610;
+  background: #ffffff;
+  border: 1.5px solid rgba(214, 206, 194, 0.95);
+  border-radius: 10px;
+  outline: none;
+}
+
+.lirea-monogram-input:focus {
+  border-color: #b45309;
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14);
+}
+
+.lirea-monogram-palettes-label {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #2b201a;
+  margin-bottom: 10px;
+}
+
+.lirea-monogram-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.lirea-monogram-palette-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1.5px solid rgba(214, 206, 194, 0.8);
+  border-radius: 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lirea-monogram-palette-card:hover {
+  border-color: #b45309;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.lirea-monogram-palette-card.selected {
+  border-color: #b45309;
+  background: #fdf5ea;
+  box-shadow: 0 0 0 2px #b45309, 0 4px 12px rgba(180, 83, 9, 0.15);
+}
+
+.lirea-monogram-swatch-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.lirea-monogram-palette-name {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #2b201a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

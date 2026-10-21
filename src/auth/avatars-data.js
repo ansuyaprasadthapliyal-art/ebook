@@ -142,3 +142,29 @@ export const PRESET_AVATARS = [
 ];
 
 export const DEFAULT_AVATAR = "assets/avatars/avatar-02.png";
+
+
+export const MONOGRAM_PALETTES = [
+  { id: 'obsidian', name: 'Obsidian Night', bgStart: '#1e293b', bgEnd: '#0f172a', text: '#f8fafc' },
+  { id: 'amber', name: 'Imperial Amber', bgStart: '#f59e0b', bgEnd: '#b45309', text: '#ffffff' },
+  { id: 'sapphire', name: 'Royal Sapphire', bgStart: '#3b82f6', bgEnd: '#1d4ed8', text: '#ffffff' },
+  { id: 'emerald', name: 'Forest Emerald', bgStart: '#10b981', bgEnd: '#047857', text: '#ffffff' },
+  { id: 'violet', name: 'Mystic Violet', bgStart: '#8b5cf6', bgEnd: '#6d28d9', text: '#ffffff' },
+  { id: 'crimson', name: 'Velvet Crimson', bgStart: '#ef4444', bgEnd: '#b91c1c', text: '#ffffff' },
+  { id: 'sunset', name: 'Sunset Coral', bgStart: '#f97316', bgEnd: '#c2410c', text: '#ffffff' },
+  { id: 'rose', name: 'Rose Quartz', bgStart: '#ec4899', bgEnd: '#be185d', text: '#ffffff' }
+];
+
+export function createMonogramDataUrl(initials, bgStart = '#1e293b', bgEnd = '#0f172a', textColor = '#ffffff') {
+  const cleanInitials = String(initials || 'R').trim().toUpperCase().slice(0, 2) || 'R';
+  const fontSize = cleanInitials.length > 1 ? 58 : 70;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">` +
+    `<defs><linearGradient id="mg" x1="0%" y1="0%" x2="100%" y2="100%">` +
+    `<stop offset="0%" stop-color="${bgStart}"/>` +
+    `<stop offset="100%" stop-color="${bgEnd}"/>` +
+    `</linearGradient></defs>` +
+    `<circle cx="80" cy="80" r="80" fill="url(#mg)"/>` +
+    `<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="${textColor}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="${fontSize}" letter-spacing="-1">${cleanInitials}</text>` +
+    `</svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}

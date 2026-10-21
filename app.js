@@ -2182,9 +2182,10 @@ function closeGoogleAuthGate() {
   if (!authGate) return;
   showAuthFeedback('');
   showProfileFeedback('');
-  authGate.classList.remove('open');
+  authGate.classList.remove('open', 'active');
   authGate.setAttribute('aria-hidden', 'true');
-  authGate.style.display = 'none';
+  authGate.style.setProperty('display', 'none', 'important');
+  authGate.style.setProperty('pointer-events', 'none', 'important');
 }
 
 function dismissGoogleAuthGate() {

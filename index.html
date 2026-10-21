@@ -3467,6 +3467,7 @@
        Curated literary & aesthetic avatars + Custom upload
        Prompted on login / first session or profile edit
        ======================================================== -->
+  <!-- Enhanced Liréa Reader Identity & Avatar Modal -->
   <div id="lirea-avatar-modal" class="lirea-avatar-modal-overlay" aria-hidden="true" style="display:none;">
     <div class="lirea-avatar-backdrop" id="lirea-avatar-backdrop"></div>
     <div class="lirea-avatar-dialog" role="dialog" aria-modal="true" aria-labelledby="lirea-avatar-title">
@@ -3475,27 +3476,48 @@
       <!-- Modal Header -->
       <div class="lirea-avatar-header">
         <span class="lirea-avatar-badge" id="lirea-avatar-badge">READER IDENTITY</span>
-        <h2 id="lirea-avatar-title" class="lirea-avatar-title">Choose Your Avatar</h2>
+        <h2 id="lirea-avatar-title" class="lirea-avatar-title">Choose Your Identity</h2>
         <p id="lirea-avatar-subtitle" class="lirea-avatar-subtitle">
-          Personalize your profile across your private bookshelf, bookmarks, and reading sessions.
+          Personalize your profile, reading alias, and avatar for your private bookshelf.
         </p>
       </div>
 
-      <!-- Live Preview Hero -->
-      <div class="lirea-avatar-preview-hero">
-        <div class="lirea-avatar-preview-ring">
-          <img id="lirea-avatar-preview-img" src="assets/avatars/avatar-02.png" alt="Selected Avatar Preview" class="lirea-avatar-preview-img">
+      <!-- Live Identity Hero & Name Field -->
+      <div class="lirea-identity-hero-card">
+        <div class="lirea-avatar-preview-hero">
+          <div class="lirea-avatar-preview-ring" id="lirea-avatar-preview-ring">
+            <img id="lirea-avatar-preview-img" src="assets/avatars/avatar-02.png" alt="Selected Avatar Preview" class="lirea-avatar-preview-img">
+            <div id="lirea-avatar-preview-monogram" class="lirea-avatar-preview-monogram" style="display:none;">R</div>
+          </div>
+          <div class="lirea-avatar-preview-info">
+            <div id="lirea-avatar-preview-title" class="lirea-avatar-preview-name">The Scholar</div>
+            <div id="lirea-avatar-preview-desc" class="lirea-avatar-preview-role">Classic Wisdom &amp; Quill</div>
+          </div>
         </div>
-        <div class="lirea-avatar-preview-info">
-          <div id="lirea-avatar-preview-title" class="lirea-avatar-preview-name">The Scholar</div>
-          <div id="lirea-avatar-preview-desc" class="lirea-avatar-preview-role">Classic Wisdom &amp; Quill</div>
+
+        <div class="lirea-identity-input-box">
+          <label for="lirea-identity-name-input" class="lirea-identity-label">Reader Name / Alias</label>
+          <div class="lirea-identity-input-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="lirea-identity-name-input" class="lirea-identity-input" placeholder="e.g. Reader, The Scholar, Bookworm..." maxlength="40">
+          </div>
         </div>
       </div>
 
-      <!-- Avatar Selection Tabs -->
+      <!-- Avatar Selection Tabs (4 options) -->
       <div class="lirea-avatar-tabs">
-        <button type="button" class="lirea-avatar-tab active" data-tab="presets">Curated Avatars</button>
-        <button type="button" class="lirea-avatar-tab" data-tab="custom">Custom Photo / URL</button>
+        <button type="button" class="lirea-avatar-tab active" data-tab="presets">
+          <span>✨ Curated Avatars</span>
+        </button>
+        <button type="button" class="lirea-avatar-tab" data-tab="monogram">
+          <span>🔤 Initials &amp; Palette</span>
+        </button>
+        <button type="button" class="lirea-avatar-tab" data-tab="upload">
+          <span>📁 Upload Photo</span>
+        </button>
+        <button type="button" class="lirea-avatar-tab" data-tab="url">
+          <span>🔗 Image URL</span>
+        </button>
       </div>
 
       <!-- Tab 1: Presets Grid -->
@@ -3505,37 +3527,55 @@
         </div>
       </div>
 
-      <!-- Tab 2: Custom Avatar Pane -->
-      <div id="lirea-avatar-custom-pane" class="lirea-avatar-tab-pane" style="display:none;">
-        <div class="lirea-avatar-custom-wrap">
-          <div class="lirea-avatar-upload-box" id="lirea-avatar-dropzone">
-            <input type="file" id="lirea-avatar-file-input" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="lirea-file-input-hidden">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="17 8 12 3 7 8"></polyline>
-              <line x1="12" y1="3" x2="12" y2="15"></line>
-            </svg>
-            <div class="lirea-avatar-upload-text">
-              <strong>Click to upload an image</strong> or drag and drop
+      <!-- Tab 2: Monogram / Initials Pane ("or if not too then also") -->
+      <div id="lirea-avatar-monogram-pane" class="lirea-avatar-tab-pane" style="display:none;">
+        <div class="lirea-monogram-pane-content">
+          <p class="lirea-monogram-desc">Prefer a clean, minimalist typography badge instead of a photo? Choose your initials and luxury gradient.</p>
+          <div class="lirea-monogram-controls">
+            <div class="lirea-monogram-text-row">
+              <label for="lirea-monogram-custom-text">Initials / Monogram Letters:</label>
+              <input type="text" id="lirea-monogram-custom-text" maxlength="2" class="lirea-monogram-input" placeholder="R">
             </div>
-            <span class="lirea-avatar-upload-hint">PNG, JPG, SVG or WEBP (Max 2.5MB)</span>
+            <div class="lirea-monogram-palettes-label">Luxury Color Theme:</div>
+            <div class="lirea-monogram-palette-grid" id="lirea-monogram-palette-grid">
+              <!-- Rendered dynamically with 8 luxury palettes -->
+            </div>
           </div>
+        </div>
+      </div>
 
-          <div class="lirea-avatar-url-row">
-            <div class="lirea-avatar-or-divider"><span>OR PASTE IMAGE URL</span></div>
-            <div class="lirea-avatar-input-group">
-              <input type="url" id="lirea-avatar-url-input" placeholder="https://example.com/your-avatar.jpg" class="lirea-avatar-text-input">
-              <button type="button" id="lirea-avatar-apply-url-btn" class="lirea-avatar-apply-btn">Preview</button>
-            </div>
+      <!-- Tab 3: Upload Photo Pane -->
+      <div id="lirea-avatar-upload-pane" class="lirea-avatar-tab-pane" style="display:none;">
+        <div class="lirea-avatar-upload-box" id="lirea-avatar-dropzone">
+          <input type="file" id="lirea-avatar-file-input" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" class="lirea-file-input-hidden">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <div class="lirea-avatar-upload-text">
+            <strong>Click to upload your image</strong> or drag and drop
+          </div>
+          <span class="lirea-avatar-upload-hint">PNG, JPG, WEBP, or SVG (Automatically optimized for fast loading)</span>
+        </div>
+      </div>
+
+      <!-- Tab 4: Direct URL Pane -->
+      <div id="lirea-avatar-url-pane" class="lirea-avatar-tab-pane" style="display:none;">
+        <div class="lirea-avatar-url-row">
+          <label for="lirea-avatar-url-input" class="lirea-avatar-upload-hint" style="display:block;margin-bottom:8px;">Enter direct link to an online image:</label>
+          <div class="lirea-avatar-input-group">
+            <input type="url" id="lirea-avatar-url-input" placeholder="https://example.com/your-avatar.jpg" class="lirea-avatar-text-input">
+            <button type="button" id="lirea-avatar-apply-url-btn" class="lirea-avatar-apply-btn">Apply URL</button>
           </div>
         </div>
       </div>
 
       <!-- Modal Footer Actions -->
       <div class="lirea-avatar-footer">
-        <button type="button" id="lirea-avatar-skip-btn" class="lirea-avatar-skip-btn">Skip for now</button>
+        <button type="button" id="lirea-avatar-skip-btn" class="lirea-avatar-skip-btn">Cancel</button>
         <button type="button" id="lirea-avatar-save-btn" class="lirea-avatar-save-btn">
-          <span>Save &amp; Continue</span>
+          <span>Save Identity</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
         </button>
       </div>
