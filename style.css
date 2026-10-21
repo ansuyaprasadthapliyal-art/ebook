@@ -21492,7 +21492,7 @@ footer.blocksy-mega-footer,
 .profile-settings-section {
   width: 100%;
   max-width: 1040px;
-  margin: 32px auto 80px auto;
+  margin: 100px auto 80px auto;
   padding: 0 20px;
   box-sizing: border-box;
   animation: profileFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
