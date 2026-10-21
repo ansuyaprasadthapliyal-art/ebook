@@ -21041,3 +21041,23 @@ footer.blocksy-mega-footer,
 .ph-account-wrap.dropdown-open .ph-auth-pill-chevron {
   transform: rotate(180deg);
 }
+
+
+/* ========================================================
+   SAFETY: Prevent full-text chapter matches / IndexedDB debug
+   text from displaying on search or touch
+   ======================================================== */
+#library-fulltext-hits-panel,
+.library-fulltext-hits-panel,
+.global-ft-hit-card {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}

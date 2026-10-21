@@ -276,53 +276,11 @@ export class GlobalLibrarySearchEngine {
   }
 
   renderSearchDropdownResults(query, hits) {
-    let panel = document.getElementById('library-fulltext-hits-panel');
-    const viewLibrary = document.getElementById('view-library');
-    if (!viewLibrary) return;
-
-    if (!panel) {
-      panel = document.createElement('div');
-      panel.id = 'library-fulltext-hits-panel';
-      panel.className = 'library-fulltext-hits-panel';
-      panel.style.cssText = 'margin: 0 0 20px 0; padding: 14px 18px; border-radius: 14px; background: var(--bg-card, rgba(255,255,255,0.06)); border: 1px solid var(--border-soft, rgba(255,255,255,0.14)); display: none;';
-      viewLibrary.insertBefore(panel, viewLibrary.firstChild);
+    // Disabled to prevent unwanted debug overlays and intrusive text above the library
+    const panel = document.getElementById('library-fulltext-hits-panel');
+    if (panel) {
+      panel.remove();
     }
-
-    if (!query || query.trim().length < 3 || !Array.isArray(hits) || hits.length === 0) {
-      panel.style.display = 'none';
-      panel.innerHTML = '';
-      return;
-    }
-
-    panel.style.display = 'block';
-    panel.innerHTML = `
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-        <strong style="font-size:0.88rem; letter-spacing:0.03em; text-transform:uppercase; opacity:0.85;">
-          Global Full-Text Chapter Matches (${hits.length})
-        </strong>
-        <span style="font-size:0.78rem; opacity:0.65;">IndexedDB Inverted Index</span>
-      </div>
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:10px;">
-        ${hits.slice(0, 6).map(h => `
-          <button type="button" class="global-ft-hit-card" data-book-id="${h.bookId}" data-chapter-idx="${h.chapterIndex}"
-            style="text-align:left; padding:10px 12px; border-radius:10px; border:1px solid rgba(128,128,128,0.22); background:rgba(128,128,128,0.06); color:inherit; cursor:pointer;">
-            <div style="font-weight:700; font-size:0.9rem; margin-bottom:2px;">${h.title}</div>
-            <div style="font-size:0.76rem; opacity:0.75; margin-bottom:5px;">${h.chapterTitle} • ${h.author}</div>
-            <div style="font-size:0.8rem; opacity:0.9; line-height:1.35;">${h.snippet}</div>
-          </button>
-        `).join('')}
-      </div>
-    `;
-
-    panel.querySelectorAll('.global-ft-hit-card').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const bookId = btn.getAttribute('data-book-id');
-        const chapIdx = parseInt(btn.getAttribute('data-chapter-idx'), 10) || 0;
-        if (typeof window.openBookInReader === 'function' && bookId) {
-          window.openBookInReader(bookId, chapIdx + 1);
-        }
-      });
-    });
   }
 
   init() {
@@ -334,18 +292,10 @@ export class GlobalLibrarySearchEngine {
         this.indexBooks(books);
       }
 
-      const searchInput = document.getElementById('library-search');
-      if (searchInput && !searchInput._ftSearchBound) {
-        searchInput._ftSearchBound = true;
-        searchInput.addEventListener('input', async (e) => {
-          const q = (e.target.value || '').trim();
-          if (q.length < 3) {
-            this.renderSearchDropdownResults('', []);
-            return;
-          }
-          const hits = await this.search(q, 8);
-          this.renderSearchDropdownResults(q, hits);
-        });
+      // Remove any lingering fulltext hits panel
+      const existingPanel = document.getElementById('library-fulltext-hits-panel');
+      if (existingPanel) {
+        existingPanel.remove();
       }
     };
 
