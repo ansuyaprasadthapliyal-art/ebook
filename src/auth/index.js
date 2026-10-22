@@ -1250,11 +1250,10 @@ export class LireaGoogleAuthManager {
         e.stopPropagation();
         const dd = document.getElementById('account-dropdown-panel');
         if (dd) dd.setAttribute('hidden', '');
-        if (typeof window.openLireaAboutModal === 'function') {
-          window.openLireaAboutModal();
+        if (typeof window.switchNavMode === 'function') {
+          window.switchNavMode('about');
         } else {
-          const sec = document.getElementById('lirea-about-section');
-          if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+          window.location.href = '/about.html';
         }
       });
     }
@@ -1267,10 +1266,10 @@ export class LireaGoogleAuthManager {
         e.stopPropagation();
         const dd = document.getElementById('account-dropdown-panel');
         if (dd) dd.setAttribute('hidden', '');
-        if (typeof window.openLireaContactModal === 'function') {
-          window.openLireaContactModal();
+        if (typeof window.switchNavMode === 'function') {
+          window.switchNavMode('contact');
         } else {
-          window.location.href = 'mailto:lireabooks@gmail.com?subject=Inquiry%20regarding%20Lir%C3%A9a%20Books';
+          window.location.href = '/contact.html';
         }
       });
     }

@@ -445,7 +445,8 @@
             <button type="button" class="ph-nav-link" data-nav-mode="paid">eBooks</button>
             <button type="button" class="ph-nav-link" data-nav-mode="manga">Manga &amp; Comics</button>
             <button type="button" class="ph-nav-link" data-nav-mode="free">Free Reads</button>
-            <button type="button" class="ph-nav-link" id="ph-nav-about-btn">About</button>
+            <button type="button" class="ph-nav-link" id="ph-nav-about-btn" data-nav-mode="about">About</button>
+            <button type="button" class="ph-nav-link" id="ph-nav-contact-btn" data-nav-mode="contact">Contact</button>
             <button type="button" class="ph-nav-link" id="blocksy-wishlist-btn" title="Wishlist">
               <span>Wishlist</span>
               <span class="ph-nav-badge" id="blocksy-wishlist-badge">0</span>
@@ -518,7 +519,7 @@
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                     <span>Account Settings</span>
                   </button>
-                  <button type="button" id="popover-about-btn" class="lirea-popover-action-btn">
+                  <button type="button" id="popover-about-btn" class="lirea-popover-action-btn" data-nav-mode="about">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <circle cx="12" cy="12" r="10"></circle>
                       <line x1="12" y1="16" x2="12" y2="12"></line>
@@ -526,7 +527,7 @@
                     </svg>
                     <span>About</span>
                   </button>
-                  <button type="button" id="popover-contact-btn" class="lirea-popover-action-btn">
+                  <button type="button" id="popover-contact-btn" class="lirea-popover-action-btn" data-nav-mode="contact">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                       <polyline points="22,6 12,13 2,6"></polyline>
@@ -1568,6 +1569,171 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- ========================================================
+           FULL-PAGE ABOUT SECTION (EDITORIAL VISION MANIFESTO)
+           ======================================================== -->
+      <section id="about-page-section" class="view-section about-page-section" style="display:none;" aria-label="About Liréa Books">
+        <main class="editorial-container">
+          <header class="editorial-header">
+            <div class="editorial-badge">Founder's Manifesto &bull; Vision</div>
+            <h1 class="editorial-title">The Sacred Art of Deep Reading</h1>
+            <p class="editorial-lead">Why we built an ambient, distraction-free digital sanctuary for literature, contemplation, and human focus.</p>
+          </header>
+
+          <article>
+            <div class="editorial-chapter">
+              <div class="editorial-chapter-num">01 The Lost Art of Deep Reading</div>
+              <p class="editorial-chapter-p">
+                We spend our lives navigating an internet that trades contemplation for stimulation. Every screen is engineered to interrupt, every feed optimized to scatter our attention across fleeting fragments. Rather than cultivating understanding, modern platforms overwhelm you with notifications, intrusive algorithms, and endless noise. Literature, philosophy, and human thought demand space to breathe. We asked ourselves: why should reading a timeless book feel like navigating another chaotic, algorithmic webpage?
+              </p>
+            </div>
+
+            <div class="editorial-chapter">
+              <div class="editorial-chapter-num">02 A Sanctuary for Distraction-Free Thought</div>
+              <p class="editorial-chapter-p">
+                Lir&eacute;a Books is our answer to the digital deluge: an ambient, sensory sanctuary designed with the reverence of traditional bookbinding. From authentic two-page physical spreads and focus-tuned Bookerly typography to private offline vaults and silent sync, every detail exists to protect your focus. Here, technology quietly recedes so that only you and the author&apos;s words remain.
+              </p>
+            </div>
+
+            <div class="editorial-chapter">
+              <div class="editorial-chapter-num">03 Our Enduring Vision</div>
+              <p class="editorial-chapter-p">
+                Our vision is to build an enduring home for literature and knowledge seekers&mdash;free from corporate walled gardens, intrusive trackers, or commercial clutter. A digital sanctuary where you can escape the noise of the world, reflect deeply, and rediscover the sacred joy of uninterrupted immersion.
+              </p>
+            </div>
+
+            <div class="editorial-divider"></div>
+
+            <!-- Founder Signature Block -->
+            <div class="editorial-sig-block">
+              <img src="assets/shivam-signature.png" alt="Shivam Thapliyal Signature" class="editorial-sig-img">
+              <div class="editorial-author-name">Shivam Thapliyal</div>
+              <div class="editorial-author-title">Founder &amp; Curator, Lir&eacute;a Books</div>
+            </div>
+
+            <!-- Atmospheric Call to Action Box -->
+            <div class="editorial-cta-box">
+              <div class="editorial-cta-text">
+                <h3>Your Library Awaits</h3>
+                <p>Over 300 curated masterworks, dual-page reading physics, and distraction-free study notes.</p>
+              </div>
+              <button type="button" class="editorial-cta-btn" data-nav-mode="home">Begin Reading &rarr;</button>
+            </div>
+          </article>
+        </main>
+      </section>
+
+      <!-- ========================================================
+           FULL-PAGE CONTACT SECTION (MATCHES REFERENCE DESIGN)
+           ======================================================== -->
+      <section id="contact-page-section" class="view-section contact-page-section" style="display:none;" aria-label="Contact Us">
+        <main class="contact-container">
+          <div class="contact-grid">
+            <!-- Left Column: Heading & Contact Info -->
+            <div class="contact-left-col">
+              <div class="contact-pill-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>Contact</span>
+              </div>
+
+              <h1 class="contact-hero-heading">How can we help<br>you today?</h1>
+              <p class="contact-hero-sub">Our dedicated customer support team is just a message or call away.</p>
+
+              <div class="contact-info-list">
+                <div class="contact-info-item">
+                  <div class="contact-info-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </div>
+                  <div class="contact-info-meta">
+                    <span class="contact-info-label">Email:</span>
+                    <a href="mailto:lireabooks@gmail.com" class="contact-info-value">lireabooks@gmail.com</a>
+                  </div>
+                </div>
+
+                <div class="contact-info-item">
+                  <div class="contact-info-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                  </div>
+                  <div class="contact-info-meta">
+                    <span class="contact-info-label">Support:</span>
+                    <span class="contact-info-value">Dedicated Reader &amp; Author Support</span>
+                  </div>
+                </div>
+
+                <div class="contact-info-item">
+                  <div class="contact-info-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div class="contact-info-meta">
+                    <span class="contact-info-label">Location:</span>
+                    <span class="contact-info-value">Digital Reading Sanctuary &bull; Global Online Edition</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Interactive Contact Form Card -->
+            <div class="contact-form-card">
+              <form id="contact-inpage-form" class="contact-form" onsubmit="event.preventDefault(); window.handleInpageContactSubmit && window.handleInpageContactSubmit();">
+                <div class="form-row-2col">
+                  <div class="form-group">
+                    <label for="inpage-contact-fname" class="form-label">First name*</label>
+                    <input type="text" id="inpage-contact-fname" class="form-input" placeholder="Billy" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="inpage-contact-lname" class="form-label">Last name*</label>
+                    <input type="text" id="inpage-contact-lname" class="form-input" placeholder="Jhons" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="inpage-contact-email" class="form-label">Work email*</label>
+                  <input type="email" id="inpage-contact-email" class="form-input" placeholder="Enter email" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="inpage-contact-topic" class="form-label">Topic of inquiry*</label>
+                  <select id="inpage-contact-topic" class="form-select">
+                    <option value="General Support">General Support &amp; Inquiries</option>
+                    <option value="Book Request">Book Request or Title Suggestion</option>
+                    <option value="Account / Login">Account or Login Assistance</option>
+                    <option value="Bug / Technical">Technical Issue or Bug Report</option>
+                    <option value="Author Collaboration">Author or Publisher Collaboration</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="inpage-contact-message" class="form-label">Message*</label>
+                  <textarea id="inpage-contact-message" class="form-textarea" placeholder="Enter a question, feedback, or suggestions..." required></textarea>
+                </div>
+
+                <button type="submit" id="inpage-contact-submit-btn" class="contact-submit-btn">
+                  Submit
+                </button>
+
+                <div id="inpage-contact-form-feedback" class="contact-form-feedback"></div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Bottom Trust Tagline -->
+          <div class="contact-trust-bar">
+            Trusted by exceptional readers and knowledge seekers around the world
+          </div>
+        </main>
       </section>
 
       <!-- About Liréa Books & Application Purpose (Google OAuth Compliance) -->
@@ -3692,61 +3858,7 @@
     </div>
   </div>
 
-  <!-- ========================================================
-       LIREA VISION MANIFESTO (FOUNDER'S LETTER)
-       ======================================================== -->
-  <div id="lirea-about-modal" class="lirea-manifesto-backdrop" style="display:none;" aria-hidden="true" role="dialog" aria-labelledby="lirea-manifesto-title">
-    <div class="lirea-manifesto-card">
-      <button type="button" class="lirea-manifesto-close-btn" aria-label="Close" id="lirea-about-close-btn">&times;</button>
-      
-      <div class="lirea-manifesto-content">
-        <!-- Section 01 -->
-        <div class="lirea-manifesto-section">
-          <div class="lirea-manifesto-eyebrow">01 The Lost Art of Deep Reading</div>
-          <p class="lirea-manifesto-para">
-            We spend our time battling with digital spaces that fundamentally miss the mark. Instead of cultivating quiet contemplation, modern platforms overwhelm you with notifications, intrusive algorithms, and fleeting fragments. Literature, philosophy, and human thought demand space to breathe. We asked ourselves: why should reading a timeless book feel like navigating another noisy, distracting webpage?
-          </p>
-        </div>
-
-        <!-- Section 02 -->
-        <div class="lirea-manifesto-section">
-          <div class="lirea-manifesto-eyebrow">02 A Sanctuary for Distraction-Free Thought</div>
-          <p class="lirea-manifesto-para">
-            Lir&eacute;a Books is our answer to the digital deluge: an ambient, sensory sanctuary designed with the reverence of traditional bookbinding. From authentic two-page physical spreads and focus-tuned Bookerly typography to private offline vaults and silent sync, every detail exists to protect your focus. Here, technology quietly recedes so that only you and the author&apos;s words remain.
-          </p>
-        </div>
-
-        <!-- Section 03 -->
-        <div class="lirea-manifesto-section">
-          <div class="lirea-manifesto-eyebrow">03 Our Enduring Vision</div>
-          <p class="lirea-manifesto-para">
-            Our vision is to build an enduring home for literature and knowledge seekers&mdash;free from corporate walled gardens, intrusive trackers, or commercial clutter. A digital sanctuary where you can escape the noise of the world, reflect deeply, and rediscover the sacred joy of uninterrupted immersion.
-          </p>
-        </div>
-
-        <!-- Divider -->
-        <div class="lirea-manifesto-divider"></div>
-
-        <!-- Founder Signature Block -->
-        <div class="lirea-manifesto-signature-block">
-          <div class="lirea-manifesto-signature-wrap">
-            <img src="assets/shivam-signature.png" alt="Shivam Thapliyal Signature" class="lirea-manifesto-sig-img">
-          </div>
-          <div class="lirea-manifesto-author-name">Shivam Thapliyal</div>
-          <div class="lirea-manifesto-author-title">Founder &amp; Curator, Lir&eacute;a Books</div>
-        </div>
-
-        <!-- Subtle Footer Links -->
-        <div class="lirea-manifesto-footer-links">
-          <a href="privacy.html" class="lirea-manifesto-link">Privacy Policy</a>
-          <span>&bull;</span>
-          <a href="terms.html" class="lirea-manifesto-link">Terms of Service</a>
-          <span>&bull;</span>
-          <button type="button" id="lirea-about-contact-btn" class="lirea-manifesto-contact-btn">Get in touch</button>
-        </div>
-      </div>
-    </div>
-  </div>
+  
         <div class="lirea-info-meta-row">
           <span>Version 1.0.0 (Production)</span>
           <div class="lirea-info-links">

@@ -9125,28 +9125,43 @@ function bindUIEvents() {
     const viewLibrary = document.getElementById('view-library');
     const adminSection = document.getElementById('admin-dashboard-section');
     const profileSection = document.getElementById('profile-settings-section');
+    const aboutSection = document.getElementById('about-page-section');
+    const contactSection = document.getElementById('contact-page-section');
+
+    // Hide all view sections first
+    if (viewLibrary) viewLibrary.style.display = 'none';
+    if (adminSection) adminSection.style.display = 'none';
+    if (profileSection) profileSection.style.display = 'none';
+    if (aboutSection) aboutSection.style.display = 'none';
+    if (contactSection) contactSection.style.display = 'none';
 
     if (activeNavMode === 'admin') {
-      if (viewLibrary) viewLibrary.style.display = 'none';
-      if (profileSection) profileSection.style.display = 'none';
       if (adminSection) {
         adminSection.style.display = 'block';
         renderAdminDashboard();
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (activeNavMode === 'profile') {
-      if (viewLibrary) viewLibrary.style.display = 'none';
-      if (adminSection) adminSection.style.display = 'none';
       if (profileSection) {
         profileSection.style.display = 'block';
         if (typeof renderProfileSettingsView === 'function') {
           renderProfileSettingsView();
         }
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (activeNavMode === 'about') {
+      if (aboutSection) {
+        aboutSection.style.display = 'block';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (activeNavMode === 'contact') {
+      if (contactSection) {
+        contactSection.style.display = 'block';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (activeNavMode === 'account') {
       switchNavMode('profile');
     } else {
-      if (adminSection) adminSection.style.display = 'none';
-      if (profileSection) profileSection.style.display = 'none';
       if (viewLibrary) viewLibrary.style.display = 'block';
       if (activeNavMode === 'paid' || activeNavMode === 'free') {
         const target = activeNavMode === 'paid'
@@ -14888,3 +14903,30 @@ if (document.readyState === 'loading') {
 } else {
   initAboutAndContactModals();
 }
+
+
+// ========================================================
+// INPAGE FULL-SCREEN CONTACT FORM HANDLER
+// ========================================================
+window.handleInpageContactSubmit = function() {
+  const fname = document.getElementById('inpage-contact-fname')?.value || '';
+  const lname = document.getElementById('inpage-contact-lname')?.value || '';
+  const email = document.getElementById('inpage-contact-email')?.value || '';
+  const topic = document.getElementById('inpage-contact-topic')?.value || 'Support';
+  const msg = document.getElementById('inpage-contact-message')?.value || '';
+  const feedback = document.getElementById('inpage-contact-form-feedback');
+
+  if (feedback) {
+    feedback.textContent = 'Thank you, ' + fname + '! Preparing your inquiry for lireabooks@gmail.com...';
+    feedback.style.display = 'block';
+  }
+
+  const mailtoUrl = 'mailto:lireabooks@gmail.com?subject=' + encodeURIComponent('[Liréa Books] ' + topic + ' - ' + fname + ' ' + lname) +
+    '&body=' + encodeURIComponent('From: ' + fname + ' ' + lname + ' (' + email + ')\n\n' + msg);
+  
+  window.open(mailtoUrl, '_blank');
+
+  setTimeout(() => {
+    if (feedback) feedback.textContent = 'Inquiry prepared. We typically reply within 24 hours!';
+  }, 2000);
+};
