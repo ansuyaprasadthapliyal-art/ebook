@@ -14750,3 +14750,141 @@ if (document.readyState === 'loading') {
 } else {
   initProfileSettingsModule();
 }
+
+
+// ========================================================
+// LIREA ABOUT & CONTACT MODAL CONTROLLERS
+// ========================================================
+window.openLireaAboutModal = function() {
+  const modal = document.getElementById('lirea-about-modal');
+  if (modal) {
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden', 'false');
+  }
+};
+
+window.closeLireaAboutModal = function() {
+  const modal = document.getElementById('lirea-about-modal');
+  if (modal) {
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden', 'true');
+  }
+};
+
+window.openLireaContactModal = function() {
+  const modal = document.getElementById('lirea-contact-modal');
+  if (modal) {
+    const active = (window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || window.currentUser;
+    if (active) {
+      const nameInp = document.getElementById('lirea-contact-name');
+      const emailInp = document.getElementById('lirea-contact-email');
+      if (nameInp && !nameInp.value) nameInp.value = active.name || '';
+      if (emailInp && !emailInp.value) emailInp.value = active.email || '';
+    }
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden', 'false');
+  }
+};
+
+window.closeLireaContactModal = function() {
+  const modal = document.getElementById('lirea-contact-modal');
+  if (modal) {
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden', 'true');
+  }
+};
+
+function initAboutAndContactModals() {
+  // About Modal triggers
+  const aboutCloseBtn = document.getElementById('lirea-about-close-btn');
+  const aboutDismissBtn = document.getElementById('lirea-about-dismiss-btn');
+  const aboutBackdrop = document.getElementById('lirea-about-modal');
+  const aboutContactBtn = document.getElementById('lirea-about-contact-btn');
+  const topbarAboutBtn = document.getElementById('ph-nav-about-btn');
+
+  if (aboutCloseBtn) aboutCloseBtn.addEventListener('click', window.closeLireaAboutModal);
+  if (aboutDismissBtn) aboutDismissBtn.addEventListener('click', window.closeLireaAboutModal);
+  if (aboutBackdrop) {
+    aboutBackdrop.addEventListener('click', (e) => {
+      if (e.target === aboutBackdrop) window.closeLireaAboutModal();
+    });
+  }
+  if (aboutContactBtn) {
+    aboutContactBtn.addEventListener('click', () => {
+      window.closeLireaAboutModal();
+      window.openLireaContactModal();
+    });
+  }
+  if (topbarAboutBtn) {
+    topbarAboutBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.openLireaAboutModal();
+    });
+  }
+
+  // Contact Modal triggers
+  const contactCloseBtn = document.getElementById('lirea-contact-close-btn');
+  const contactBackdrop = document.getElementById('lirea-contact-modal');
+  const copyEmailBtn = document.getElementById('lirea-contact-copy-email-btn');
+  const contactForm = document.getElementById('lirea-contact-form');
+
+  if (contactCloseBtn) contactCloseBtn.addEventListener('click', window.closeLireaContactModal);
+  if (contactBackdrop) {
+    contactBackdrop.addEventListener('click', (e) => {
+      if (e.target === contactBackdrop) window.closeLireaContactModal();
+    });
+  }
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('lireabooks@gmail.com');
+        const textSpan = document.getElementById('lirea-copy-email-text');
+        if (textSpan) {
+          const original = textSpan.textContent;
+          textSpan.textContent = 'Copied!';
+          setTimeout(() => { textSpan.textContent = original; }, 2000);
+        }
+      } catch (err) {}
+    });
+  }
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('lirea-contact-name')?.value || '';
+      const email = document.getElementById('lirea-contact-email')?.value || '';
+      const subject = document.getElementById('lirea-contact-subject')?.value || 'Inquiry';
+      const message = document.getElementById('lirea-contact-message')?.value || '';
+
+      const feedback = document.getElementById('lirea-contact-form-feedback');
+      if (feedback) {
+        feedback.textContent = 'Thank you, ' + (name.split(' ')[0] || 'Reader') + '! Preparing your inquiry for lireabooks@gmail.com...';
+        feedback.style.display = 'block';
+      }
+
+      const mailtoUrl = 'mailto:lireabooks@gmail.com?subject=' + encodeURIComponent('[Liréa Books] ' + subject + ' - ' + name) + '&body=' + encodeURIComponent('Sender: ' + name + ' (' + email + ')\n\n' + message);
+      window.open(mailtoUrl, '_blank');
+
+      setTimeout(() => {
+        window.closeLireaContactModal();
+        if (feedback) feedback.style.display = 'none';
+        contactForm.reset();
+      }, 2500);
+    });
+  }
+
+  // Escape key closes both modals
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      window.closeLireaAboutModal();
+      window.closeLireaContactModal();
+    }
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initAboutAndContactModals);
+} else {
+  initAboutAndContactModals();
+}

@@ -21944,3 +21944,355 @@ footer.blocksy-mega-footer,
     width: 100%;
   }
 }
+
+
+/* ========================================================
+   LIREA ABOUT & CONTACT MODALS
+   ======================================================== */
+.lirea-info-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: rgba(4, 31, 30, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: lireaModalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes lireaModalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lirea-info-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #0b1f1e;
+  border: 1px solid rgba(20, 184, 166, 0.25);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5), 0 0 30px rgba(20, 184, 166, 0.1);
+  color: #f1f5f9;
+  animation: lireaModalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes lireaModalPop {
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.lirea-info-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #94a3b8;
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lirea-info-modal-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.lirea-info-modal-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.lirea-info-modal-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(20, 184, 166, 0.12);
+  border: 1px solid rgba(20, 184, 166, 0.3);
+  margin-bottom: 12px;
+}
+
+.lirea-info-seal-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.lirea-info-modal-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+  font-family: 'Cinzel', 'Cinzel Decorative', Georgia, serif;
+  letter-spacing: 0.02em;
+}
+
+.lirea-info-modal-subtitle {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.lirea-info-lead {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin: 0 0 16px 0;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+.lirea-info-features-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.lirea-info-feature-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background: rgba(13, 148, 136, 0.08);
+  border: 1px solid rgba(20, 184, 166, 0.15);
+  border-radius: 12px;
+}
+
+.lirea-info-feature-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.lirea-info-feature-item strong {
+  display: block;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+  margin-bottom: 2px;
+}
+
+.lirea-info-feature-item p {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.lirea-info-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: #64748b;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 8px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lirea-info-links {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.lirea-info-link {
+  color: #14b8a6;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.lirea-info-link:hover {
+  text-decoration: underline;
+  color: #2dd4bf;
+}
+
+.lirea-info-modal-footer {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lirea-info-primary-btn {
+  flex: 1;
+  padding: 10px 16px;
+  background: #0d9488;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.lirea-info-primary-btn:hover {
+  background: #14b8a6;
+}
+
+.lirea-info-secondary-btn {
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lirea-info-secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* Contact specific */
+.lirea-contact-quick-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: rgba(20, 184, 166, 0.08);
+  border: 1px solid rgba(20, 184, 166, 0.2);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  gap: 10px;
+}
+
+.lirea-contact-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #14b8a6;
+  font-weight: 600;
+}
+
+.lirea-contact-address {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.lirea-contact-btn-group {
+  display: flex;
+  gap: 6px;
+}
+
+.lirea-contact-copy-btn, .lirea-contact-mail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.lirea-contact-copy-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
+}
+
+.lirea-contact-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.lirea-contact-mail-btn {
+  background: #0d9488;
+  border: 1px solid #14b8a6;
+  color: #ffffff;
+}
+
+.lirea-contact-mail-btn:hover {
+  background: #14b8a6;
+}
+
+.lirea-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lirea-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lirea-form-group label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.lirea-contact-input, .lirea-contact-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  background: rgba(4, 31, 30, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+  box-sizing: border-box;
+}
+
+.lirea-contact-input:focus, .lirea-contact-textarea:focus {
+  border-color: #14b8a6;
+}
+
+.lirea-contact-select {
+  cursor: pointer;
+}
+
+.lirea-contact-textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.lirea-contact-feedback {
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  text-align: center;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #34d399;
+}
