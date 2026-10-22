@@ -22296,3 +22296,187 @@ footer.blocksy-mega-footer,
   border: 1px solid rgba(16, 185, 129, 0.3);
   color: #34d399;
 }
+
+
+/* ========================================================
+   LIREA VISION MANIFESTO (FOUNDER'S LETTER CARD)
+   Inspired by editorial essay & founder manifesto design
+   ======================================================== */
+.lirea-manifesto-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: rgba(3, 19, 18, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  overflow-y: auto;
+  animation: lireaManifestoFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes lireaManifestoFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lirea-manifesto-card {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 44px 44px 32px 44px;
+  box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.55), 0 0 1px 1px rgba(0, 0, 0, 0.08);
+  color: #1e293b;
+  margin: auto;
+  animation: lireaManifestoPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  box-sizing: border-box;
+}
+
+@keyframes lireaManifestoPop {
+  from { opacity: 0; transform: scale(0.95) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.lirea-manifesto-close-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.03);
+  color: #64748b;
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lirea-manifesto-close-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: #0f172a;
+}
+
+.lirea-manifesto-section {
+  margin-bottom: 24px;
+}
+
+.lirea-manifesto-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.lirea-manifesto-para {
+  font-family: 'Bookerly', 'Merriweather', 'Lora', Georgia, serif;
+  font-size: 0.93rem;
+  line-height: 1.78;
+  color: #334155;
+  margin: 0;
+  letter-spacing: 0.005em;
+}
+
+.lirea-manifesto-divider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.08);
+  margin: 28px 0 22px 0;
+}
+
+.lirea-manifesto-signature-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.lirea-manifesto-signature-wrap {
+  margin-bottom: 6px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+}
+
+.lirea-manifesto-sig-img {
+  height: 48px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  display: block;
+  filter: contrast(1.1);
+}
+
+.lirea-manifesto-author-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.lirea-manifesto-author-title {
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 500;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.lirea-manifesto-footer-links {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  margin-top: 12px;
+}
+
+.lirea-manifesto-link {
+  color: #64748b;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.lirea-manifesto-link:hover {
+  color: #0d9488;
+  text-decoration: underline;
+}
+
+.lirea-manifesto-contact-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.75rem;
+  color: #0d9488;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.lirea-manifesto-contact-btn:hover {
+  color: #0f766e;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .lirea-manifesto-card {
+    padding: 32px 20px 24px 20px;
+    border-radius: 16px;
+  }
+  .lirea-manifesto-para {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+}
