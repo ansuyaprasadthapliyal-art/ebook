@@ -1226,6 +1226,21 @@ export class LireaGoogleAuthManager {
         await this.signOutAllAccounts(true);
       });
     }
+
+    const settingsBtn = document.getElementById('change-avatar-trigger-btn');
+    if (settingsBtn && !settingsBtn._gBound) {
+      settingsBtn._gBound = true;
+      settingsBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (dropdown) dropdown.setAttribute('hidden', '');
+        if (typeof window.switchNavMode === 'function') {
+          window.switchNavMode('profile');
+        } else {
+          window.location.href = '/profile.html';
+        }
+      });
+    }
   }
 
   init() {

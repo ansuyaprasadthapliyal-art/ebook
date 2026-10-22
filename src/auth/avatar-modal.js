@@ -133,16 +133,27 @@ class LireaAvatarManager {
     if (skipBtn) skipBtn.addEventListener('click', () => this.handleSkip());
     if (saveBtn) saveBtn.addEventListener('click', () => this.handleSave());
 
-    // Global Document-level Event Delegation for Change Avatar triggers
+    // Global Document-level Event Delegation for Navigation and Avatar triggers
     document.addEventListener('click', (e) => {
-      const trigger = e.target.closest('#change-avatar-trigger-btn, #dropdown-avatar-edit-badge, #profile-open-avatar-picker-btn, [data-action="open-avatar-picker"]');
-      if (trigger) {
-        e.preventDefault();
-        e.stopPropagation();
-
+      // 1. Account Settings Navigation: Opens Settings screen, does NOT open avatar modal
+      const settingsTrigger = e.target.closest('#change-avatar-trigger-btn, #account-settings-trigger-btn, [data-nav-mode="profile"]');
+      if (settingsTrigger) {
         // Close dropdown popover if open
         const dropdown = document.getElementById('account-dropdown-panel');
         if (dropdown) dropdown.setAttribute('hidden', '');
+
+        if (typeof window.switchNavMode === 'function') {
+          e.preventDefault();
+          window.switchNavMode('profile');
+        }
+        return;
+      }
+
+      // 2. Avatar Picker Modal Triggers: ONLY when user explicitly clicks "Choose Avatar" on the Profile card
+      const avatarTrigger = e.target.closest('#profile-open-avatar-picker-btn, #profile-avatar-overlay-btn, #profile-avatar-trigger-circle, [data-action="open-avatar-picker"]');
+      if (avatarTrigger) {
+        e.preventDefault();
+        e.stopPropagation();
 
         const active = this.getCurrentUser();
         this.open(active, false);
