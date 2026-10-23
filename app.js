@@ -98,16 +98,6 @@ function syncBrowserViewportSize() {
 
 window.addEventListener('resize', () => {
   syncBrowserViewportSize();
-  if (isIntroActive) {
-    const newCategory = getDeviceCategory();
-    if (activeDeviceCategory && newCategory !== activeDeviceCategory) {
-      activeDeviceCategory = newCategory;
-      const switchedVideo = selectOpeningVideo(newCategory);
-      if (switchedVideo) {
-        loadAndPlayVideo(switchedVideo);
-      }
-    }
-  }
 });
 
 // ========================================================
@@ -212,20 +202,44 @@ function loadAndPlayVideo(videoUrl) {
     return;
   }
 
+  // If already pointing to this video and playing, do not interrupt
+  if (introVideo.src && (introVideo.src.endsWith(videoUrl) || introVideo.src.includes(videoUrl.split('?')[0]))) {
+    if (introVideo.paused) {
+      const p = introVideo.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
+    return;
+  }
+
   introVideo.pause();
   introVideo.src = videoUrl;
+  introVideo.setAttribute('src', videoUrl);
   introVideo.playsInline = true;
   introVideo.defaultMuted = true;
   introVideo.muted = true;
   introVideo.volume = 0;
   introVideo.setAttribute('muted', '');
+  introVideo.preload = 'auto';
   introVideo.load();
 
-  const playPromise = introVideo.play();
-  if (playPromise !== undefined) {
-    playPromise.catch(() => {
-      finishIntro(true);
-    });
+  function triggerPlay() {
+    if (!introVideo || !isIntroActive) return;
+    const playPromise = introVideo.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        finishIntro(true);
+      });
+    }
+  }
+
+  if (introVideo.readyState >= 3) {
+    triggerPlay();
+  } else {
+    introVideo.addEventListener('canplay', function onCanPlay() {
+      introVideo.removeEventListener('canplay', onCanPlay);
+      triggerPlay();
+    }, { once: true });
+    setTimeout(triggerPlay, 400);
   }
 }
 
@@ -246,12 +260,18 @@ function initVideoPlayer() {
   activeDeviceCategory = getDeviceCategory();
 
   // If the inline 0ms bootstrapper in index.html already started the video, do NOT reset or pause it!
-  if (window.__lireaIntroBootstrapped && introVideo.getAttribute('src')) {
+  const currentSrc = (introVideo && (introVideo.getAttribute('src') || introVideo.src)) || '';
+  if (window.__lireaIntroBootstrapped || currentSrc) {
     if (introVideo.ended) {
       finishIntro(false);
       return;
     }
+    // Video is already running from the 0ms bootstrapper - preserve playback without restarting!
     syncIntroSpeakerButton();
+    if (introVideo.paused) {
+      const p = introVideo.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
   } else {
     const selectedVideo = selectOpeningVideo(activeDeviceCategory);
     if (!selectedVideo) {

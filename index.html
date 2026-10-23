@@ -67,9 +67,9 @@
       playsinline 
       webkit-playsinline
       autoplay 
-      allow="autoplay"
+      muted
       fetchpriority="high"
-      preload="metadata">
+      preload="auto">
       Your browser does not support HTML5 video.
     </video>
     
@@ -136,10 +136,16 @@
 
       window.__lireaIntroBootstrapped = chosen;
       window.__lireaIntroAutoplayState = 'pending';
-      v.defaultMuted = false;
-      v.muted = false;
-      v.volume = 1.0;
+      v.defaultMuted = true;
+      v.muted = true;
+      v.volume = 0;
+      v.preload = 'auto';
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+      v.setAttribute('src', chosen);
       v.src = chosen;
+      v.load();
 
       function syncSpeakerUI() {
         if (!speakerBtn) return;
@@ -199,23 +205,31 @@
         }
       }, 25000);
 
-      // Attempt immediate unmuted playback first; if blocked by browser policy, fall back to muted
-      var p = v.play();
-      if (p && typeof p.then === 'function') {
-        p.then(function () {
-          window.__lireaIntroAutoplayState = 'unmuted';
-          if (speakerBtn) speakerBtn.removeAttribute('hidden');
-          syncSpeakerUI();
-        }).catch(function () {
-          window.__lireaIntroAutoplayState = 'muted-fallback';
-          v.muted = true;
-          if (speakerBtn) speakerBtn.removeAttribute('hidden');
-          syncSpeakerUI();
-          v.play().catch(function () {
-            window.__lireaIntroAutoplayState = 'blocked';
-            triggerEnter();
+      function startSmoothPlay() {
+        if (!v.paused) return;
+        var p = v.play();
+        if (p && typeof p.then === 'function') {
+          p.then(function () {
+            window.__lireaIntroAutoplayState = 'playing';
+            if (speakerBtn) speakerBtn.removeAttribute('hidden');
+            syncSpeakerUI();
+          }).catch(function () {
+            v.muted = true;
+            v.play().catch(function () {
+              triggerEnter();
+            });
           });
-        });
+        }
+      }
+
+      if (v.readyState >= 3) {
+        startSmoothPlay();
+      } else {
+        v.addEventListener('canplay', function onCanPlay() {
+          v.removeEventListener('canplay', onCanPlay);
+          startSmoothPlay();
+        }, { once: true });
+        setTimeout(startSmoothPlay, 350);
       }
     })();
   </script>
