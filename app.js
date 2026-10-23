@@ -11225,7 +11225,7 @@ function bindUIEvents() {
         if (googleSection) googleSection.style.display = 'block';
       } else if (mode === 'forgot') {
         if (titleEl) titleEl.textContent = 'Reset your password';
-        if (subtitleEl) subtitleEl.textContent = 'Enter your email address and we will send a 6-digit OTP code to your Gmail.';
+        if (subtitleEl) subtitleEl.textContent = 'Enter your email address and we will send an 8-digit OTP code to your Gmail.';
         if (nameGroup) nameGroup.style.display = 'none';
         if (emailGroup) emailGroup.style.display = 'flex';
         if (passGroup) passGroup.style.display = 'none';
@@ -11233,7 +11233,7 @@ function bindUIEvents() {
         if (confirmPassGroup) confirmPassGroup.style.display = 'none';
         if (forgotBtn) forgotBtn.style.display = 'none';
         if (tipBanner) tipBanner.style.display = 'flex';
-        if (submitBtn) submitBtn.textContent = 'Send 6-Digit OTP to Gmail';
+        if (submitBtn) submitBtn.textContent = 'Send 8-Digit OTP to Gmail';
         if (togglePrompt) togglePrompt.textContent = 'Remembered your password?';
         if (toggleBtn) toggleBtn.textContent = 'Back to Sign in';
         if (googleSection) googleSection.style.display = 'block';
@@ -11314,7 +11314,7 @@ function bindUIEvents() {
       }
 
       if (submitBtn) submitBtn.disabled = true;
-      showAuthFeedback('Dispatching 6-digit OTP code to your Gmail...', 'info');
+      showAuthFeedback('Dispatching 8-digit OTP code to your Gmail...', 'info');
 
       try {
         if (window.__lireaSupabase && window.__lireaSupabase.auth) {
@@ -11342,7 +11342,7 @@ function bindUIEvents() {
         try {
           sessionStorage.setItem('lirea_otp_email', cleanEmail);
         } catch (_) {}
-        showAuthFeedback('✓ 6-digit OTP code sent! Opening verification page...', 'success');
+        showAuthFeedback('✓ 8-digit OTP code sent! Opening verification page...', 'success');
         setTimeout(() => {
           window.location.href = `/verify-otp.html?email=${encodeURIComponent(cleanEmail)}`;
         }, 500);

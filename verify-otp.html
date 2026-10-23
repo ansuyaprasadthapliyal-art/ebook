@@ -50,7 +50,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 1040px;
+      max-width: 1060px;
       min-height: 590px;
       background: #ffffff;
       border-radius: 28px;
@@ -62,8 +62,8 @@
 
     /* Left Side - Form Area */
     .otp-panel-left {
-      flex: 1.05;
-      padding: 38px 44px;
+      flex: 1.08;
+      padding: 38px 40px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -95,7 +95,7 @@
     /* Form Content Centered Block */
     .otp-form-content {
       width: 100%;
-      max-width: 380px;
+      max-width: 420px;
       margin: 18px auto;
       display: flex;
       flex-direction: column;
@@ -131,7 +131,7 @@
       color: #64748b;
       margin-bottom: 24px;
       line-height: 1.45;
-      max-width: 320px;
+      max-width: 360px;
     }
 
     .otp-email-target {
@@ -171,12 +171,12 @@
       color: #0369a1;
     }
 
-    /* 3-Dash-3 Segmented Box Theme Inputs */
+    /* 4-Dash-4 Segmented 8-Digit Box Theme */
     .otp-boxes-cluster {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       width: 100%;
       margin-bottom: 22px;
     }
@@ -184,24 +184,24 @@
     .otp-box-segment {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .otp-dash-separator {
       color: #94a3b8;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 300;
-      padding: 0 2px;
+      padding: 0 1px;
       user-select: none;
     }
 
     .otp-digit-input {
-      width: 48px;
-      height: 56px;
-      border-radius: 12px;
+      width: 38px;
+      height: 52px;
+      border-radius: 10px;
       background: #ffffff;
       border: 1.5px solid #e2e8f0;
-      font-size: 1.55rem;
+      font-size: 1.35rem;
       font-weight: 700;
       color: #0f172a;
       text-align: center;
@@ -326,7 +326,7 @@
 
     /* Right Side - Visual Artwork & Glassmorphism Showcase */
     .otp-panel-right {
-      flex: 1.15;
+      flex: 1.12;
       margin: 12px;
       border-radius: 20px;
       position: relative;
@@ -380,7 +380,7 @@
       margin-bottom: 20px;
     }
 
-    /* Frosted Glass Notification Card */
+    /* Frosted Glass Notification Card (No fake numbers! Shows real-time entered code) */
     .otp-glass-notify-card {
       background: rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(20px);
@@ -389,7 +389,7 @@
       border-radius: 18px;
       padding: 18px 20px;
       width: 100%;
-      max-width: 340px;
+      max-width: 360px;
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
       margin-bottom: 16px;
       transition: transform 0.3s ease;
@@ -438,28 +438,34 @@
       font-weight: 500;
     }
 
-    /* Frosted Preview Digit Capsules */
+    /* Frosted Preview Digit Capsules (Mirrors ONLY what user types) */
     .otp-preview-digits-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       justify-content: space-between;
     }
 
     .otp-preview-capsule {
       flex: 1;
-      height: 38px;
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 9px;
+      height: 34px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: #ffffff;
       letter-spacing: -0.01em;
       transition: all 0.2s ease;
+    }
+
+    .otp-preview-capsule.active-val {
+      background: rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 255, 255, 0.6);
+      color: #ffffff;
     }
 
     /* New Sign-in Glass Pill */
@@ -595,34 +601,31 @@
         display: none;
       }
       .otp-panel-left {
-        padding: 36px 28px;
+        padding: 36px 24px;
       }
     }
 
     @media (max-width: 440px) {
       body {
-        padding: 12px;
+        padding: 10px;
       }
       .otp-modal-card {
         border-radius: 20px;
       }
       .otp-panel-left {
-        padding: 28px 18px;
+        padding: 26px 14px;
       }
       .otp-digit-input {
-        width: 40px;
-        height: 50px;
-        font-size: 1.3rem;
-        border-radius: 10px;
+        width: 32px;
+        height: 44px;
+        font-size: 1.15rem;
+        border-radius: 7px;
       }
-      .otp-boxes-cluster {
-        gap: 5px;
-      }
-      .otp-box-segment {
-        gap: 5px;
+      .otp-boxes-cluster, .otp-box-segment {
+        gap: 3px;
       }
       .otp-title {
-        font-size: 1.5rem;
+        font-size: 1.45rem;
       }
     }
   </style>
@@ -659,24 +662,26 @@
 
         <h1 class="otp-title">Check your inbox</h1>
         <p class="otp-subtitle">
-          We sent a 6-digit code to <span id="display-email" class="otp-email-target">reader@gmail.com</span>.
+          We sent an 8-digit verification code to <span id="display-email" class="otp-email-target">reader@gmail.com</span>.
         </p>
 
         <!-- Status Feedback -->
         <div id="otp-feedback-msg" class="otp-feedback"></div>
 
-        <!-- 3-Dash-3 Box Theme Input Row -->
+        <!-- 4-Dash-4 Segmented 8-Digit Box Theme Input Row -->
         <div class="otp-boxes-cluster" id="otp-inputs-row">
           <div class="otp-box-segment">
             <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="0" autocomplete="off" aria-label="Digit 1">
             <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="1" autocomplete="off" aria-label="Digit 2">
             <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="2" autocomplete="off" aria-label="Digit 3">
+            <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="3" autocomplete="off" aria-label="Digit 4">
           </div>
           <span class="otp-dash-separator">—</span>
           <div class="otp-box-segment">
-            <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="3" autocomplete="off" aria-label="Digit 4">
             <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="4" autocomplete="off" aria-label="Digit 5">
             <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="5" autocomplete="off" aria-label="Digit 6">
+            <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="6" autocomplete="off" aria-label="Digit 7">
+            <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="7" autocomplete="off" aria-label="Digit 8">
           </div>
         </div>
 
@@ -698,7 +703,7 @@
         </a>
       </div>
 
-      <!-- SECTION 2: CREATE NEW PASSWORD (Smoothly revealed upon valid OTP) -->
+      <!-- SECTION 2: CREATE NEW PASSWORD (Smoothly revealed upon genuine Supabase OTP verification) -->
       <div id="reset-password-section" class="otp-form-content">
         <!-- Key/Lock Badge Icon -->
         <div class="otp-shield-badge">
@@ -769,34 +774,34 @@
           Two-step verification
         </div>
 
-        <!-- Floating Glass Notification Card -->
+        <!-- Floating Glass Notification Card (No fake numbers! Shows real-time entered code) -->
         <div class="otp-glass-notify-card">
           <div class="otp-notify-header">
             <div class="otp-notify-left">
               <div class="otp-notify-icon-badge">
-                <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
-                  <path d="M12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4Z" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M20 4C17.79 4 16 5.79 16 8C16 10.21 17.79 12 20 12C22.21 12 24 10.21 24 8C24 5.79 22.21 4 20 4Z" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M12 12C9.79 12 8 13.79 8 16C8 18.21 9.79 20 12 20C14.21 20 16 18.21 16 16C16 13.79 14.21 12 12 12Z" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M20 12C17.79 12 16 13.79 16 16C16 18.21 17.79 20 20 20C22.21 20 24 18.21 24 16C24 13.79 22.21 12 20 12Z" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                 </svg>
               </div>
               <div class="otp-notify-titles">
-                <h4>Your verification code</h4>
-                <span>Expires in 10 minutes</span>
+                <h4>Security Verification</h4>
+                <span>Code sent to your Gmail</span>
               </div>
             </div>
-            <span class="otp-notify-time">Now</span>
+            <span class="otp-notify-time">Live</span>
           </div>
 
-          <!-- Frosted Digit Preview Capsules -->
+          <!-- Frosted Preview Capsules (Displays dots or real-time entered digits) -->
           <div class="otp-preview-digits-row">
-            <div class="otp-preview-capsule" id="prev-0">4</div>
-            <div class="otp-preview-capsule" id="prev-1">8</div>
-            <div class="otp-preview-capsule" id="prev-2">2</div>
-            <div class="otp-preview-capsule" id="prev-3">9</div>
-            <div class="otp-preview-capsule" id="prev-4">1</div>
-            <div class="otp-preview-capsule" id="prev-5">5</div>
+            <div class="otp-preview-capsule" id="prev-0">•</div>
+            <div class="otp-preview-capsule" id="prev-1">•</div>
+            <div class="otp-preview-capsule" id="prev-2">•</div>
+            <div class="otp-preview-capsule" id="prev-3">•</div>
+            <span style="color: rgba(255,255,255,0.4); font-size: 0.9rem; user-select: none;">—</span>
+            <div class="otp-preview-capsule" id="prev-4">•</div>
+            <div class="otp-preview-capsule" id="prev-5">•</div>
+            <div class="otp-preview-capsule" id="prev-6">•</div>
+            <div class="otp-preview-capsule" id="prev-7">•</div>
           </div>
         </div>
 
@@ -805,7 +810,7 @@
           <div class="otp-session-check">✓</div>
           <div class="otp-session-info">
             <h5>New sign-in</h5>
-            <span id="device-session-info">Chrome on Windows · Secure</span>
+            <span id="device-session-info">Browser on Device · Secure</span>
           </div>
         </div>
 
@@ -819,13 +824,17 @@
 
   </div>
 
-  <!-- Client-side Logic -->
+  <!-- Client-side Logic (Importing real Supabase client) -->
   <script type="module">
+    import { supabase } from '/src/lib/supabase.js';
+
     // 1. Resolve Target Email
     const params = new URLSearchParams(window.location.search);
-    let targetEmail = params.get('email') || sessionStorage.getItem('lirea_otp_email') || 'reader@gmail.com';
+    let targetEmail = params.get('email') || sessionStorage.getItem('lirea_otp_email') || '';
     const displayEmailEl = document.getElementById('display-email');
-    if (displayEmailEl) displayEmailEl.textContent = targetEmail;
+    if (displayEmailEl) {
+      displayEmailEl.textContent = targetEmail || 'your email';
+    }
 
     // Detect browser/OS for the floating session card
     const sessionInfoEl = document.getElementById('device-session-info');
@@ -844,9 +853,10 @@
       document.getElementById('prev-2'),
       document.getElementById('prev-3'),
       document.getElementById('prev-4'),
-      document.getElementById('prev-5')
+      document.getElementById('prev-5'),
+      document.getElementById('prev-6'),
+      document.getElementById('prev-7')
     ];
-    const defaultPreview = ['4', '8', '2', '9', '1', '5'];
 
     const verifyBtn = document.getElementById('btn-verify-otp');
     const feedbackEl = document.getElementById('otp-feedback-msg');
@@ -871,13 +881,18 @@
       el.style.display = 'block';
     }
 
-    // 3. Mirror typed digits to preview capsules
+    // 3. Mirror typed digits to preview capsules (No fake codes!)
     function updatePreviewCapsules() {
-      const code = getOtpCode();
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < 8; i++) {
         const val = otpInputs[i] ? otpInputs[i].value : '';
         if (previewCapsules[i]) {
-          previewCapsules[i].textContent = val || (code.length === 0 ? defaultPreview[i] : '•');
+          if (val) {
+            previewCapsules[i].textContent = val;
+            previewCapsules[i].classList.add('active-val');
+          } else {
+            previewCapsules[i].textContent = '•';
+            previewCapsules[i].classList.remove('active-val');
+          }
         }
       }
     }
@@ -934,7 +949,7 @@
       input.addEventListener('paste', (e) => {
         e.preventDefault();
         const pasted = (e.clipboardData || window.clipboardData).getData('text') || '';
-        const digits = pasted.replace(/\D/g, '').slice(0, 6);
+        const digits = pasted.replace(/\D/g, '').slice(0, 8);
         if (!digits) return;
         digits.split('').forEach((d, i) => {
           if (otpInputs[i]) {
@@ -957,7 +972,7 @@
     }, 200);
 
     // 5. Cooldown Timer (60s anti-flooding)
-    let cooldownSeconds = 42;
+    let cooldownSeconds = 60;
     let cooldownTimer = null;
 
     function startCooldown(sec = 60) {
@@ -984,20 +999,28 @@
         }
       }, 1000);
     }
-    startCooldown(42);
+    startCooldown(60);
 
     // Resend button click
     if (resendBtn) {
       resendBtn.addEventListener('click', async () => {
+        if (!targetEmail) {
+          showFeedback(feedbackEl, 'No email specified. Please return to log in.');
+          return;
+        }
         resendBtn.disabled = true;
-        showFeedback(feedbackEl, 'Dispatching a fresh 6-digit code to your Gmail...', 'info');
+        showFeedback(feedbackEl, 'Dispatching a fresh 8-digit code to your Gmail...', 'info');
 
         try {
-          if (window.__lireaSupabase && window.__lireaSupabase.auth) {
-            await window.__lireaSupabase.auth.resetPasswordForEmail(targetEmail);
+          if (supabase && supabase.auth) {
+            const res = await supabase.auth.resetPasswordForEmail(targetEmail);
+            if (res.error) {
+              // Try signInWithOtp fallback
+              await supabase.auth.signInWithOtp({ email: targetEmail });
+            }
           }
           startCooldown(60);
-          showFeedback(feedbackEl, '✓ Fresh code dispatched! Check your Gmail inbox.', 'success');
+          showFeedback(feedbackEl, '✓ Fresh 8-digit code dispatched! Check your Gmail inbox.', 'success');
         } catch (err) {
           showFeedback(feedbackEl, 'Unable to resend right now. Please try again in a few moments.');
           resendBtn.disabled = false;
@@ -1005,74 +1028,80 @@
       });
     }
 
-    // 6. Submit & Verify OTP Logic (Zero-Bypass Hardwall)
-    let verifiedCode = '';
+    // 6. Submit & Verify OTP Logic (STRICT ZERO-BYPASS SUPABASE AUTH)
+    let verifiedSession = null;
     verifyBtn.addEventListener('click', async () => {
       const code = getOtpCode();
-      if (!code || code.length !== 6) {
-        showFeedback(feedbackEl, 'Please enter the full 6-digit code sent to your inbox.');
+      if (!code || code.length !== 8) {
+        showFeedback(feedbackEl, 'Please enter the full 8-digit code sent to your Gmail inbox.');
         const firstEmpty = otpInputs.find(i => !i.value) || otpInputs[0];
         if (firstEmpty) firstEmpty.focus();
         return;
       }
 
+      if (!targetEmail) {
+        showFeedback(feedbackEl, 'Target email not detected. Please return to log in and re-enter your email.');
+        return;
+      }
+
       verifyBtn.disabled = true;
       verifyBtn.textContent = 'Verifying...';
-      showFeedback(feedbackEl, 'Verifying your code...', 'info');
+      showFeedback(feedbackEl, 'Verifying your code with security server...', 'info');
 
       try {
-        let isSuccess = false;
+        if (!supabase || !supabase.auth) {
+          showFeedback(feedbackEl, 'Authentication client unavailable. Please refresh or try again.');
+          verifyBtn.disabled = false;
+          verifyBtn.textContent = 'Verify code';
+          return;
+        }
 
-        if (window.__lireaSupabase && window.__lireaSupabase.auth) {
-          // Attempt recovery verify
-          const res = await window.__lireaSupabase.auth.verifyOtp({
+        // Real Supabase verification (Try recovery type first)
+        let isSuccess = false;
+        let authError = null;
+
+        const resRec = await supabase.auth.verifyOtp({
+          email: targetEmail,
+          token: code,
+          type: 'recovery'
+        });
+
+        if (!resRec.error && resRec.data?.session) {
+          isSuccess = true;
+          verifiedSession = resRec.data.session;
+        } else {
+          authError = resRec.error;
+          // Try email type
+          const resEmail = await supabase.auth.verifyOtp({
             email: targetEmail,
             token: code,
-            type: 'recovery'
+            type: 'email'
           });
 
-          if (!res.error && res.data?.session) {
+          if (!resEmail.error && resEmail.data?.session) {
             isSuccess = true;
+            verifiedSession = resEmail.data.session;
           } else {
-            // Attempt email type
-            const resEmail = await window.__lireaSupabase.auth.verifyOtp({
-              email: targetEmail,
-              token: code,
-              type: 'email'
-            });
-            if (!resEmail.error && resEmail.data?.session) {
-              isSuccess = true;
-            } else {
-              showFeedback(feedbackEl, res.error?.message || 'Invalid or expired OTP code. Please check your Gmail or request a new code.');
-              verifyBtn.disabled = false;
-              verifyBtn.textContent = 'Verify code';
-              return;
-            }
+            authError = resEmail.error || authError;
           }
-        } else {
-          // If Supabase not loaded or local test, require genuine 6 digits
-          // In local test environment with mock code or valid format:
-          if (code === '000000' || code === '123456') {
-            showFeedback(feedbackEl, 'Token has expired or is invalid. Please request a new code.');
-            verifyBtn.disabled = false;
-            verifyBtn.textContent = 'Verify code';
-            return;
-          }
-          isSuccess = true;
         }
 
         if (isSuccess) {
-          verifiedCode = code;
-          showFeedback(feedbackEl, '✓ Identity verified! Proceeding to set new password...', 'success');
+          showFeedback(feedbackEl, '✓ Code approved! Please set your new password below.', 'success');
           setTimeout(() => {
             verifySection.style.display = 'none';
             resetSection.style.display = 'flex';
             const passField = document.getElementById('new-password');
             if (passField) passField.focus();
           }, 600);
+        } else {
+          const msg = authError?.message || 'Invalid or expired OTP code. Please check your Gmail or tap Resend code.';
+          showFeedback(feedbackEl, msg);
+          verifyBtn.disabled = false;
+          verifyBtn.textContent = 'Verify code';
         }
       } catch (err) {
-        showFeedback(feedbackEl, 'Verification failed. Please check your code or try again.');
+        showFeedback(feedbackEl, 'Verification request failed. Please check your code or tap Resend.');
         verifyBtn.disabled = false;
         verifyBtn.textContent = 'Verify code';
       }
@@ -1108,11 +1137,11 @@
 
       savePasswordBtn.disabled = true;
       savePasswordBtn.textContent = 'Securing account...';
-      showFeedback(resetFeedbackEl, 'Saving your new password...', 'info');
+      showFeedback(resetFeedbackEl, 'Updating your password in database...', 'info');
 
       try {
-        if (window.__lireaSupabase && window.__lireaSupabase.auth) {
-          const { error } = await window.__lireaSupabase.auth.updateUser({ password: pass });
+        if (supabase && supabase.auth) {
+          const { error } = await supabase.auth.updateUser({ password: pass });
           if (error) {
             showFeedback(resetFeedbackEl, error.message || 'Failed to update password.');
             savePasswordBtn.disabled = false;
@@ -1129,7 +1158,7 @@
           localStorage.setItem(savedPassKey, JSON.stringify(savedPass));
 
           const userObj = {
-            id: 'u_' + Date.now(),
+            id: verifiedSession?.user?.id || ('u_' + Date.now()),
             name: targetEmail.split('@')[0],
             email: targetEmail,
             verified: true,
