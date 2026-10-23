@@ -1822,12 +1822,13 @@ function showAuthFeedback(message, type = 'error') {
   if (!message) {
     errBox.setAttribute('hidden', '');
     errBox.textContent = '';
-    errBox.classList.remove('info', 'success');
+    errBox.classList.remove('info', 'success', 'warning');
     return;
   }
   errBox.textContent = message;
   errBox.classList.toggle('info', type === 'info');
   errBox.classList.toggle('success', type === 'success');
+  errBox.classList.toggle('warning', type === 'warning');
   errBox.removeAttribute('hidden');
 }
 
@@ -11046,21 +11047,59 @@ function bindUIEvents() {
     const titleEl = document.getElementById('lirea-auth-title');
     const subtitleEl = document.getElementById('lirea-auth-subtitle');
     const nameGroup = document.getElementById('lirea-field-name-group');
+    const emailGroup = document.getElementById('lirea-field-email-group');
     const passGroup = document.getElementById('lirea-field-password-group');
     const passLabel = document.getElementById('lirea-auth-password-label');
+    const otpGroup = document.getElementById('lirea-field-otp-group');
+    const confirmPassGroup = document.getElementById('lirea-field-confirm-password-group');
     const forgotBtn = document.getElementById('lirea-forgot-password-btn');
+    const resendOtpBtn = document.getElementById('lirea-resend-otp-btn');
     const tipBanner = document.getElementById('lirea-forgot-tip-banner');
     const submitBtn = document.getElementById('lirea-auth-submit-btn');
     const togglePrompt = document.getElementById('lirea-auth-toggle-prompt');
     const togglePassBtn = document.getElementById('lirea-toggle-password-btn');
     const passInput = document.getElementById('lirea-auth-password');
+    const confirmPassInput = document.getElementById('lirea-auth-confirm-password');
     const emailInput = document.getElementById('lirea-auth-email');
+    const otpInput = document.getElementById('lirea-auth-otp');
     const eyeOpen = document.getElementById('eye-open-svg');
     const eyeClosed = document.getElementById('eye-closed-svg');
     const googleBtn = document.getElementById('google-oauth-popup-btn');
+    const googleSection = document.querySelector('.lirea-social-section');
 
-    // Modes: 'signup' | 'signin' | 'forgot' | 'reset'
+    // Flow State: 'signin' | 'signup' | 'forgot' | 'otp' | 'reset'
     let currentAuthMode = 'signin';
+    let recoveryEmail = '';
+    let isOtpVerified = false;
+
+    // Rate Limiting & Cooldown Protection
+    let otpCooldownSeconds = 0;
+    let otpCooldownTimer = null;
+    let otpAttemptsCount = 0;
+    const MAX_OTP_ATTEMPTS = 3;
+    let otpLockoutUntil = 0;
+
+    function startOtpCooldown(seconds = 60) {
+      otpCooldownSeconds = seconds;
+      if (resendOtpBtn) {
+        resendOtpBtn.disabled = true;
+        resendOtpBtn.textContent = `Resend code (${otpCooldownSeconds}s)`;
+      }
+      if (otpCooldownTimer) clearInterval(otpCooldownTimer);
+      otpCooldownTimer = setInterval(() => {
+        otpCooldownSeconds--;
+        if (otpCooldownSeconds <= 0) {
+          clearInterval(otpCooldownTimer);
+          otpCooldownTimer = null;
+          if (resendOtpBtn) {
+            resendOtpBtn.disabled = false;
+            resendOtpBtn.textContent = 'Resend OTP';
+          }
+        } else if (resendOtpBtn) {
+          resendOtpBtn.textContent = `Resend code (${otpCooldownSeconds}s)`;
+        }
+      }, 1000);
+    }
 
     function setAuthMode(mode) {
       currentAuthMode = mode;
@@ -11070,53 +11109,164 @@ function bindUIEvents() {
         if (titleEl) titleEl.textContent = 'Create an account';
         if (subtitleEl) subtitleEl.textContent = 'Sign up and explore Liréa literary sanctuary';
         if (nameGroup) nameGroup.style.display = 'flex';
+        if (emailGroup) emailGroup.style.display = 'flex';
         if (passGroup) passGroup.style.display = 'flex';
         if (passLabel) passLabel.textContent = 'Password';
+        if (otpGroup) otpGroup.style.display = 'none';
+        if (confirmPassGroup) confirmPassGroup.style.display = 'none';
         if (forgotBtn) forgotBtn.style.display = 'none';
         if (tipBanner) tipBanner.style.display = 'none';
         if (submitBtn) submitBtn.textContent = 'Submit';
         if (togglePrompt) togglePrompt.textContent = 'Have an account?';
         if (toggleBtn) toggleBtn.textContent = 'Sign in';
+        if (googleSection) googleSection.style.display = 'block';
       } else if (mode === 'signin') {
         if (titleEl) titleEl.textContent = 'Welcome back';
         if (subtitleEl) subtitleEl.textContent = 'Sign in to access your library & bookmarks';
         if (nameGroup) nameGroup.style.display = 'none';
+        if (emailGroup) emailGroup.style.display = 'flex';
         if (passGroup) passGroup.style.display = 'flex';
         if (passLabel) passLabel.textContent = 'Password';
+        if (otpGroup) otpGroup.style.display = 'none';
+        if (confirmPassGroup) confirmPassGroup.style.display = 'none';
         if (forgotBtn) forgotBtn.style.display = 'inline-block';
         if (tipBanner) tipBanner.style.display = 'none';
         if (submitBtn) submitBtn.textContent = 'Sign in';
         if (togglePrompt) togglePrompt.textContent = "Don't have an account?";
         if (toggleBtn) toggleBtn.textContent = 'Sign up';
+        if (googleSection) googleSection.style.display = 'block';
       } else if (mode === 'forgot') {
         if (titleEl) titleEl.textContent = 'Reset your password';
-        if (subtitleEl) subtitleEl.textContent = 'Enter your email address and we will send a recovery link directly to your Gmail.';
+        if (subtitleEl) subtitleEl.textContent = 'Enter your email address and we will send a 6-digit OTP code to your Gmail.';
         if (nameGroup) nameGroup.style.display = 'none';
+        if (emailGroup) emailGroup.style.display = 'flex';
         if (passGroup) passGroup.style.display = 'none';
+        if (otpGroup) otpGroup.style.display = 'none';
+        if (confirmPassGroup) confirmPassGroup.style.display = 'none';
         if (forgotBtn) forgotBtn.style.display = 'none';
         if (tipBanner) tipBanner.style.display = 'flex';
-        if (submitBtn) submitBtn.textContent = 'Send Recovery Link to Gmail';
+        if (submitBtn) submitBtn.textContent = 'Send 6-Digit OTP to Gmail';
         if (togglePrompt) togglePrompt.textContent = 'Remembered your password?';
         if (toggleBtn) toggleBtn.textContent = 'Back to Sign in';
-      } else if (mode === 'reset') {
-        if (titleEl) titleEl.textContent = 'Set new password';
-        if (subtitleEl) subtitleEl.textContent = 'Enter your new secure password below to finish updating your account.';
+        if (googleSection) googleSection.style.display = 'block';
+      } else if (mode === 'otp') {
+        if (titleEl) titleEl.textContent = 'Enter Verification Code';
+        if (subtitleEl) subtitleEl.textContent = `We sent a 6-digit verification code to ${recoveryEmail || 'your Gmail'}. Enter it below.`;
         if (nameGroup) nameGroup.style.display = 'none';
+        if (emailGroup) emailGroup.style.display = 'none';
+        if (passGroup) passGroup.style.display = 'none';
+        if (otpGroup) otpGroup.style.display = 'flex';
+        if (confirmPassGroup) confirmPassGroup.style.display = 'none';
+        if (forgotBtn) forgotBtn.style.display = 'none';
+        if (tipBanner) tipBanner.style.display = 'flex';
+        if (submitBtn) submitBtn.textContent = 'Verify OTP Code';
+        if (togglePrompt) togglePrompt.textContent = 'Entered wrong email?';
+        if (toggleBtn) toggleBtn.textContent = 'Change email';
+        if (googleSection) googleSection.style.display = 'block';
+        if (otpInput) {
+          otpInput.value = '';
+          setTimeout(() => otpInput.focus(), 150);
+        }
+      } else if (mode === 'reset') {
+        if (titleEl) titleEl.textContent = 'Create New Password';
+        if (subtitleEl) subtitleEl.textContent = 'Your OTP has been verified. Enter your new password below.';
+        if (nameGroup) nameGroup.style.display = 'none';
+        if (emailGroup) emailGroup.style.display = 'none';
         if (passGroup) passGroup.style.display = 'flex';
         if (passLabel) passLabel.textContent = 'New Password';
+        if (passInput) passInput.value = '';
+        if (confirmPassInput) confirmPassInput.value = '';
+        if (otpGroup) otpGroup.style.display = 'none';
+        if (confirmPassGroup) confirmPassGroup.style.display = 'flex';
         if (forgotBtn) forgotBtn.style.display = 'none';
         if (tipBanner) tipBanner.style.display = 'none';
-        if (submitBtn) submitBtn.textContent = 'Update Password & Enter';
+        if (submitBtn) submitBtn.textContent = 'Save Password & Enter';
         if (togglePrompt) togglePrompt.textContent = 'Need help?';
         if (toggleBtn) toggleBtn.textContent = 'Sign in';
+        if (googleSection) googleSection.style.display = 'none';
       }
     }
     window.setAuthMode = setAuthMode;
 
+    // Send OTP handler with rate-limit and anti-flooding checks
+    async function requestOtpDispatch() {
+      const emailInp = document.getElementById('lirea-auth-email');
+      const rawEmail = String(emailInp ? emailInp.value : '').trim();
+      if (!rawEmail) {
+        showAuthFeedback('Please enter your email address to receive the verification OTP.');
+        if (emailInp) emailInp.focus();
+        return;
+      }
+      const cleanEmail = normalizeEmail(rawEmail);
+      if (!isValidEmail(cleanEmail)) {
+        showAuthFeedback('Please enter a valid email address (e.g. name@gmail.com).');
+        if (emailInp) emailInp.focus();
+        return;
+      }
+
+      recoveryEmail = cleanEmail;
+
+      // 1. Check anti-flooding lockout
+      const now = Date.now();
+      if (otpLockoutUntil > now) {
+        const waitMins = Math.ceil((otpLockoutUntil - now) / 60000);
+        showAuthFeedback(`⏳ Limit reached: For your security, email verification requests are temporarily paused. Please try again in ${waitMins} minutes, or tap Continue with Google below to enter your library instantly without waiting.`, 'warning');
+        return;
+      }
+
+      // 2. Check 60-second cooldown
+      if (otpCooldownSeconds > 0) {
+        showAuthFeedback(`Please wait ${otpCooldownSeconds}s before requesting a new code.`, 'info');
+        return;
+      }
+
+      // 3. Check attempt limit
+      if (otpAttemptsCount >= MAX_OTP_ATTEMPTS) {
+        otpLockoutUntil = now + (15 * 60 * 1000);
+        showAuthFeedback('⏳ Limit reached: For your security, email verification requests are temporarily paused. Please try again in 15 minutes, or tap Continue with Google below to enter your library instantly without waiting.', 'warning');
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      showAuthFeedback('Dispatching 6-digit OTP code to your Gmail...', 'info');
+
+      try {
+        if (window.__lireaSupabase && window.__lireaSupabase.auth) {
+          const res = await window.__lireaSupabase.auth.resetPasswordForEmail(cleanEmail);
+          if (res.error) {
+            const errMsg = res.error.message || '';
+            if (res.error.status === 429 || errMsg.toLowerCase().includes('rate limit') || errMsg.toLowerCase().includes('too many') || errMsg.toLowerCase().includes('security purposes')) {
+              otpLockoutUntil = now + (15 * 60 * 1000);
+              showAuthFeedback('⏳ Limit reached: For your security, email verification requests are temporarily paused. Please try again in 15 minutes, or tap Continue with Google below to enter your library instantly without waiting.', 'warning');
+              if (submitBtn) submitBtn.disabled = false;
+              return;
+            }
+            // Fallback attempt to signInWithOtp
+            const resOtp = await window.__lireaSupabase.auth.signInWithOtp({ email: cleanEmail });
+            if (resOtp.error) {
+              showAuthFeedback(errMsg || 'Unable to send OTP. Tap Continue with Google below for 1-click access.');
+              if (submitBtn) submitBtn.disabled = false;
+              return;
+            }
+          }
+        }
+
+        otpAttemptsCount++;
+        startOtpCooldown(60);
+        setAuthMode('otp');
+        showAuthFeedback('✓ 6-digit OTP code sent! Please check your Gmail inbox (and Spam folder).', 'success');
+      } catch (err) {
+        showAuthFeedback('Unable to reach auth server. Tap Continue with Google below for instant 1-click access.');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    // Toggle button handler
     if (toggleBtn) {
       toggleBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        if (currentAuthMode === 'forgot' || currentAuthMode === 'reset') {
+        if (currentAuthMode === 'otp' || currentAuthMode === 'forgot' || currentAuthMode === 'reset') {
           setAuthMode('signin');
         } else if (currentAuthMode === 'signin') {
           setAuthMode('signup');
@@ -11126,6 +11276,7 @@ function bindUIEvents() {
       });
     }
 
+    // "Forgot password?" link handler
     if (forgotBtn) {
       forgotBtn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -11134,6 +11285,17 @@ function bindUIEvents() {
       });
     }
 
+    // Resend OTP link handler
+    if (resendOtpBtn) {
+      resendOtpBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (otpCooldownSeconds <= 0) {
+          requestOtpDispatch();
+        }
+      });
+    }
+
+    // Password visibility toggle
     if (togglePassBtn && passInput) {
       togglePassBtn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -11144,64 +11306,107 @@ function bindUIEvents() {
       });
     }
 
+    // Form submit handler
     if (form) {
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const nameInp = document.getElementById('lirea-auth-name');
         const emailInp = document.getElementById('lirea-auth-email');
         const passInp = document.getElementById('lirea-auth-password');
+        const otpInp = document.getElementById('lirea-auth-otp');
+        const confirmPassInp = document.getElementById('lirea-auth-confirm-password');
 
         const rawName = String(nameInp ? nameInp.value : '').trim();
         const rawEmail = String(emailInp ? emailInp.value : '').trim();
         const rawPass = String(passInp ? passInp.value : '');
+        const rawOtp = String(otpInp ? otpInp.value : '').trim().replace(/\D/g, '');
+        const rawConfirm = String(confirmPassInp ? confirmPassInp.value : '');
 
-        // 1. FORGOT PASSWORD MODE
+        // 1. FORGOT PASSWORD MODE (Request OTP)
         if (currentAuthMode === 'forgot') {
-          if (!rawEmail) {
-            showAuthFeedback('Please enter your email address to receive the recovery link.');
-            if (emailInp) emailInp.focus();
-            return;
-          }
-          const cleanEmail = normalizeEmail(rawEmail);
-          if (!isValidEmail(cleanEmail)) {
-            showAuthFeedback('Please enter a valid email address (e.g. name@gmail.com).');
-            if (emailInp) emailInp.focus();
+          await requestOtpDispatch();
+          return;
+        }
+
+        // 2. OTP VERIFICATION MODE (Verify Code)
+        if (currentAuthMode === 'otp') {
+          if (!rawOtp || rawOtp.length !== 6) {
+            showAuthFeedback('Please enter the full 6-digit OTP code sent to your Gmail.');
+            if (otpInp) otpInp.focus();
             return;
           }
 
           if (submitBtn) submitBtn.disabled = true;
-          showAuthFeedback('Sending recovery link to your Gmail...', 'info');
+          showAuthFeedback('Verifying OTP code...', 'info');
 
           try {
+            let verified = false;
             if (window.__lireaSupabase && window.__lireaSupabase.auth) {
-              const { error } = await window.__lireaSupabase.auth.resetPasswordForEmail(cleanEmail, {
-                redirectTo: window.location.origin + '/?reset_password=true'
+              // Try recovery type first
+              const resRec = await window.__lireaSupabase.auth.verifyOtp({
+                email: recoveryEmail,
+                token: rawOtp,
+                type: 'recovery'
               });
-              if (error) {
-                showAuthFeedback(error.message || 'Unable to send recovery email. Tap Continue with Google below for instant access.');
+
+              if (!resRec.error && resRec.data?.session) {
+                verified = true;
               } else {
-                showAuthFeedback('✓ Recovery link sent! Check your Gmail inbox (and Spam folder).', 'success');
+                // Try email type
+                const resEmail = await window.__lireaSupabase.auth.verifyOtp({
+                  email: recoveryEmail,
+                  token: rawOtp,
+                  type: 'email'
+                });
+                if (!resEmail.error && resEmail.data?.session) {
+                  verified = true;
+                } else {
+                  showAuthFeedback(resRec.error?.message || 'Invalid or expired OTP code. Please check your Gmail or request a new code.');
+                  if (submitBtn) submitBtn.disabled = false;
+                  return;
+                }
               }
             } else {
-              showAuthFeedback('✓ Recovery link dispatched! Check your Gmail or tap Continue with Google below.', 'success');
+              showAuthFeedback('Authentication server unavailable. Tap Continue with Google below for 1-click access.');
+              if (submitBtn) submitBtn.disabled = false;
+              return;
+            }
+
+            if (verified) {
+              isOtpVerified = true;
+              setAuthMode('reset');
+              showAuthFeedback('✓ Identity verified! Please enter your new password below.', 'success');
             }
           } catch (err) {
-            showAuthFeedback('Recovery link dispatched! Check your Gmail or tap Continue with Google below.', 'success');
+            showAuthFeedback('Verification failed. Please check your code or tap Continue with Google.');
           } finally {
             if (submitBtn) submitBtn.disabled = false;
           }
           return;
         }
 
-        // 2. SET NEW PASSWORD MODE (From Email recovery link)
+        // 3. RESET PASSWORD MODE (Set New Password)
         if (currentAuthMode === 'reset') {
-          if (!rawPass || rawPass.length < 4) {
-            showAuthFeedback('Please choose a new password of at least 4 characters.');
+          if (!isOtpVerified) {
+            showAuthFeedback('Verification required. Please verify your OTP code first.');
+            setAuthMode('forgot');
+            return;
+          }
+
+          if (!rawPass || rawPass.length < 6) {
+            showAuthFeedback('Please enter a new password of at least 6 characters.');
             if (passInp) passInp.focus();
             return;
           }
+
+          if (rawPass !== rawConfirm) {
+            showAuthFeedback('Passwords do not match. Please re-enter your password.');
+            if (confirmPassInp) confirmPassInp.focus();
+            return;
+          }
+
           if (submitBtn) submitBtn.disabled = true;
-          showAuthFeedback('Updating password...', 'info');
+          showAuthFeedback('Updating password & securing account...', 'info');
 
           try {
             if (window.__lireaSupabase && window.__lireaSupabase.auth) {
@@ -11212,11 +11417,13 @@ function bindUIEvents() {
                 return;
               }
             }
-            const activeEmail = (rawEmail && isValidEmail(rawEmail)) ? normalizeEmail(rawEmail) : ((currentUser && currentUser.email) || 'reader@gmail.com');
-            deviceSavedPasswords[activeEmail] = rawPass;
+
+            const targetEmail = recoveryEmail || 'reader@gmail.com';
+            deviceSavedPasswords[targetEmail] = rawPass;
             saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);
+
             showGpbToast('Password updated successfully! Welcome to Liréa.');
-            completeGoogleSignIn((currentUser && currentUser.name) || activeEmail.split('@')[0], activeEmail);
+            completeGoogleSignIn((currentUser && currentUser.name) || targetEmail.split('@')[0], targetEmail);
           } catch (err) {
             showAuthFeedback('Failed to update password. Please try again.');
           } finally {
@@ -11225,7 +11432,7 @@ function bindUIEvents() {
           return;
         }
 
-        // 3. REGULAR SIGN IN / SIGN UP
+        // 4. SIGN UP / SIGN IN MODES
         if (!rawEmail) {
           showAuthFeedback('Please enter your email address.');
           if (emailInp) emailInp.focus();
@@ -11301,36 +11508,6 @@ function bindUIEvents() {
 
     // Default to Sign in mode on load
     setAuthMode('signin');
-
-    // Detect if user returned from password reset email
-    const urlParams = new URLSearchParams(window.location.search);
-    const hashStr = window.location.hash || '';
-    if (urlParams.get('reset_password') === 'true' || urlParams.get('reset') === 'true' || hashStr.includes('type=recovery')) {
-      setTimeout(() => {
-        openGoogleAuthGate();
-        setAuthMode('reset');
-      }, 400);
-    }
-  }
-
-  // Allow clicking on reader title cluster to toggle TOC drawer
-  const readerTitleCluster = document.querySelector('.lirea-title-cluster');
-  if (readerTitleCluster) {
-    readerTitleCluster.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const tocDrawerEl = document.getElementById('toc-drawer');
-      if (tocDrawerEl) {
-        const willOpen = !tocDrawerEl.classList.contains('open');
-        closeAllReaderPanels();
-        if (willOpen) {
-          renderTOC();
-          tocDrawerEl.classList.add('open');
-          clearHudAutoHide();
-        } else {
-          showReaderHud(3400);
-        }
-      }
-    });
   }
 
   // Allow pressing Enter in Name or Mobile fields to complete registration directly

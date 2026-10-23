@@ -252,7 +252,7 @@
           </div>
 
           <!-- Email Field -->
-          <div class="lirea-form-group">
+          <div class="lirea-form-group" id="lirea-field-email-group">
             <label for="lirea-auth-email" class="lirea-form-label">Email</label>
             <input type="email" id="lirea-auth-email" class="lirea-form-input" placeholder="yourname@gmail.com" required autocomplete="email" inputmode="email">
           </div>
@@ -279,6 +279,24 @@
           </div>
 
           <!-- Primary Submit Button (Warm Golden Yellow Pill) -->
+          
+          <!-- 6-Digit OTP Field (Shown in OTP Verification mode) -->
+          <div class="lirea-form-group" id="lirea-field-otp-group" style="display:none;">
+            <div class="lirea-password-label-row">
+              <label for="lirea-auth-otp" class="lirea-form-label">6-Digit OTP Code</label>
+              <button type="button" id="lirea-resend-otp-btn" class="lirea-resend-link" disabled>Resend code (60s)</button>
+            </div>
+            <input type="text" id="lirea-auth-otp" class="lirea-form-input lirea-otp-input" placeholder="••••••" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+          </div>
+
+          <!-- Confirm Password Field (Shown in Reset Password mode) -->
+          <div class="lirea-form-group" id="lirea-field-confirm-password-group" style="display:none;">
+            <label for="lirea-auth-confirm-password" class="lirea-form-label">Confirm New Password</label>
+            <div class="lirea-password-wrap">
+              <input type="password" id="lirea-auth-confirm-password" class="lirea-form-input" placeholder="••••••••••••••••" autocomplete="new-password">
+            </div>
+          </div>
+
           <!-- Quick Tip Banner (Shown in Forgot Password mode) -->
           <div id="lirea-forgot-tip-banner" class="lirea-auth-tip-banner" style="display:none;">
             <div class="lirea-auth-tip-icon">💡</div>
