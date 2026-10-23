@@ -258,8 +258,11 @@
           </div>
 
           <!-- Password Field with Show/Hide Eye Toggle -->
-          <div class="lirea-form-group">
-            <label for="lirea-auth-password" class="lirea-form-label">Password</label>
+          <div class="lirea-form-group" id="lirea-field-password-group">
+            <div class="lirea-password-label-row">
+              <label for="lirea-auth-password" id="lirea-auth-password-label" class="lirea-form-label">Password</label>
+              <button type="button" id="lirea-forgot-password-btn" class="lirea-forgot-password-link" style="display:none;">Forgot password?</button>
+            </div>
             <div class="lirea-password-wrap">
               <input type="password" id="lirea-auth-password" class="lirea-form-input" placeholder="••••••••••••••••" required autocomplete="current-password">
               <button type="button" id="lirea-toggle-password-btn" class="lirea-password-toggle" aria-label="Toggle password visibility">
@@ -276,6 +279,14 @@
           </div>
 
           <!-- Primary Submit Button (Warm Golden Yellow Pill) -->
+          <!-- Quick Tip Banner (Shown in Forgot Password mode) -->
+          <div id="lirea-forgot-tip-banner" class="lirea-auth-tip-banner" style="display:none;">
+            <div class="lirea-auth-tip-icon">💡</div>
+            <div class="lirea-auth-tip-content">
+              <strong>Quick tip:</strong> Tap <strong>Continue with Google</strong> below to enter your library instantly without waiting for an email or OTP verification code.
+            </div>
+          </div>
+
           <button type="submit" id="lirea-auth-submit-btn" class="lirea-btn-submit">
             Submit
           </button>

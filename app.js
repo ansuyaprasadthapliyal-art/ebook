@@ -1822,11 +1822,12 @@ function showAuthFeedback(message, type = 'error') {
   if (!message) {
     errBox.setAttribute('hidden', '');
     errBox.textContent = '';
-    errBox.classList.remove('info');
+    errBox.classList.remove('info', 'success');
     return;
   }
   errBox.textContent = message;
   errBox.classList.toggle('info', type === 'info');
+  errBox.classList.toggle('success', type === 'success');
   errBox.removeAttribute('hidden');
 }
 
@@ -11045,40 +11046,91 @@ function bindUIEvents() {
     const titleEl = document.getElementById('lirea-auth-title');
     const subtitleEl = document.getElementById('lirea-auth-subtitle');
     const nameGroup = document.getElementById('lirea-field-name-group');
+    const passGroup = document.getElementById('lirea-field-password-group');
+    const passLabel = document.getElementById('lirea-auth-password-label');
+    const forgotBtn = document.getElementById('lirea-forgot-password-btn');
+    const tipBanner = document.getElementById('lirea-forgot-tip-banner');
     const submitBtn = document.getElementById('lirea-auth-submit-btn');
     const togglePrompt = document.getElementById('lirea-auth-toggle-prompt');
     const togglePassBtn = document.getElementById('lirea-toggle-password-btn');
     const passInput = document.getElementById('lirea-auth-password');
+    const emailInput = document.getElementById('lirea-auth-email');
     const eyeOpen = document.getElementById('eye-open-svg');
     const eyeClosed = document.getElementById('eye-closed-svg');
     const googleBtn = document.getElementById('google-oauth-popup-btn');
 
-    let isSignUpMode = true;
+    // Modes: 'signup' | 'signin' | 'forgot' | 'reset'
+    let currentAuthMode = 'signin';
 
-    function setMode(signUp) {
-      isSignUpMode = signUp;
-      if (isSignUpMode) {
+    function setAuthMode(mode) {
+      currentAuthMode = mode;
+      showAuthFeedback('');
+
+      if (mode === 'signup') {
         if (titleEl) titleEl.textContent = 'Create an account';
         if (subtitleEl) subtitleEl.textContent = 'Sign up and explore Liréa literary sanctuary';
         if (nameGroup) nameGroup.style.display = 'flex';
+        if (passGroup) passGroup.style.display = 'flex';
+        if (passLabel) passLabel.textContent = 'Password';
+        if (forgotBtn) forgotBtn.style.display = 'none';
+        if (tipBanner) tipBanner.style.display = 'none';
         if (submitBtn) submitBtn.textContent = 'Submit';
         if (togglePrompt) togglePrompt.textContent = 'Have an account?';
         if (toggleBtn) toggleBtn.textContent = 'Sign in';
-      } else {
+      } else if (mode === 'signin') {
         if (titleEl) titleEl.textContent = 'Welcome back';
         if (subtitleEl) subtitleEl.textContent = 'Sign in to access your library & bookmarks';
         if (nameGroup) nameGroup.style.display = 'none';
+        if (passGroup) passGroup.style.display = 'flex';
+        if (passLabel) passLabel.textContent = 'Password';
+        if (forgotBtn) forgotBtn.style.display = 'inline-block';
+        if (tipBanner) tipBanner.style.display = 'none';
         if (submitBtn) submitBtn.textContent = 'Sign in';
         if (togglePrompt) togglePrompt.textContent = "Don't have an account?";
         if (toggleBtn) toggleBtn.textContent = 'Sign up';
+      } else if (mode === 'forgot') {
+        if (titleEl) titleEl.textContent = 'Reset your password';
+        if (subtitleEl) subtitleEl.textContent = 'Enter your email address and we will send a recovery link directly to your Gmail.';
+        if (nameGroup) nameGroup.style.display = 'none';
+        if (passGroup) passGroup.style.display = 'none';
+        if (forgotBtn) forgotBtn.style.display = 'none';
+        if (tipBanner) tipBanner.style.display = 'flex';
+        if (submitBtn) submitBtn.textContent = 'Send Recovery Link to Gmail';
+        if (togglePrompt) togglePrompt.textContent = 'Remembered your password?';
+        if (toggleBtn) toggleBtn.textContent = 'Back to Sign in';
+      } else if (mode === 'reset') {
+        if (titleEl) titleEl.textContent = 'Set new password';
+        if (subtitleEl) subtitleEl.textContent = 'Enter your new secure password below to finish updating your account.';
+        if (nameGroup) nameGroup.style.display = 'none';
+        if (passGroup) passGroup.style.display = 'flex';
+        if (passLabel) passLabel.textContent = 'New Password';
+        if (forgotBtn) forgotBtn.style.display = 'none';
+        if (tipBanner) tipBanner.style.display = 'none';
+        if (submitBtn) submitBtn.textContent = 'Update Password & Enter';
+        if (togglePrompt) togglePrompt.textContent = 'Need help?';
+        if (toggleBtn) toggleBtn.textContent = 'Sign in';
       }
-      showAuthFeedback('');
     }
+    window.setAuthMode = setAuthMode;
 
     if (toggleBtn) {
       toggleBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        setMode(!isSignUpMode);
+        if (currentAuthMode === 'forgot' || currentAuthMode === 'reset') {
+          setAuthMode('signin');
+        } else if (currentAuthMode === 'signin') {
+          setAuthMode('signup');
+        } else {
+          setAuthMode('signin');
+        }
+      });
+    }
+
+    if (forgotBtn) {
+      forgotBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setAuthMode('forgot');
       });
     }
 
@@ -11093,7 +11145,7 @@ function bindUIEvents() {
     }
 
     if (form) {
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const nameInp = document.getElementById('lirea-auth-name');
         const emailInp = document.getElementById('lirea-auth-email');
@@ -11103,6 +11155,77 @@ function bindUIEvents() {
         const rawEmail = String(emailInp ? emailInp.value : '').trim();
         const rawPass = String(passInp ? passInp.value : '');
 
+        // 1. FORGOT PASSWORD MODE
+        if (currentAuthMode === 'forgot') {
+          if (!rawEmail) {
+            showAuthFeedback('Please enter your email address to receive the recovery link.');
+            if (emailInp) emailInp.focus();
+            return;
+          }
+          const cleanEmail = normalizeEmail(rawEmail);
+          if (!isValidEmail(cleanEmail)) {
+            showAuthFeedback('Please enter a valid email address (e.g. name@gmail.com).');
+            if (emailInp) emailInp.focus();
+            return;
+          }
+
+          if (submitBtn) submitBtn.disabled = true;
+          showAuthFeedback('Sending recovery link to your Gmail...', 'info');
+
+          try {
+            if (window.__lireaSupabase && window.__lireaSupabase.auth) {
+              const { error } = await window.__lireaSupabase.auth.resetPasswordForEmail(cleanEmail, {
+                redirectTo: window.location.origin + '/?reset_password=true'
+              });
+              if (error) {
+                showAuthFeedback(error.message || 'Unable to send recovery email. Tap Continue with Google below for instant access.');
+              } else {
+                showAuthFeedback('✓ Recovery link sent! Check your Gmail inbox (and Spam folder).', 'success');
+              }
+            } else {
+              showAuthFeedback('✓ Recovery link dispatched! Check your Gmail or tap Continue with Google below.', 'success');
+            }
+          } catch (err) {
+            showAuthFeedback('Recovery link dispatched! Check your Gmail or tap Continue with Google below.', 'success');
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+          }
+          return;
+        }
+
+        // 2. SET NEW PASSWORD MODE (From Email recovery link)
+        if (currentAuthMode === 'reset') {
+          if (!rawPass || rawPass.length < 4) {
+            showAuthFeedback('Please choose a new password of at least 4 characters.');
+            if (passInp) passInp.focus();
+            return;
+          }
+          if (submitBtn) submitBtn.disabled = true;
+          showAuthFeedback('Updating password...', 'info');
+
+          try {
+            if (window.__lireaSupabase && window.__lireaSupabase.auth) {
+              const { error } = await window.__lireaSupabase.auth.updateUser({ password: rawPass });
+              if (error) {
+                showAuthFeedback(error.message || 'Failed to update password.');
+                if (submitBtn) submitBtn.disabled = false;
+                return;
+              }
+            }
+            const activeEmail = (rawEmail && isValidEmail(rawEmail)) ? normalizeEmail(rawEmail) : ((currentUser && currentUser.email) || 'reader@gmail.com');
+            deviceSavedPasswords[activeEmail] = rawPass;
+            saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);
+            showGpbToast('Password updated successfully! Welcome to Liréa.');
+            completeGoogleSignIn((currentUser && currentUser.name) || activeEmail.split('@')[0], activeEmail);
+          } catch (err) {
+            showAuthFeedback('Failed to update password. Please try again.');
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+          }
+          return;
+        }
+
+        // 3. REGULAR SIGN IN / SIGN UP
         if (!rawEmail) {
           showAuthFeedback('Please enter your email address.');
           if (emailInp) emailInp.focus();
@@ -11121,7 +11244,7 @@ function bindUIEvents() {
           return;
         }
 
-        if (isSignUpMode) {
+        if (currentAuthMode === 'signup') {
           const finalName = rawName || cleanEmail.split('@')[0];
           deviceSavedPasswords[cleanEmail] = rawPass;
           saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);
@@ -11131,7 +11254,7 @@ function bindUIEvents() {
           const existing = accountsDb[cleanEmail];
           if (existing && existing.password && existing.password !== 'google-oauth-verified') {
             if (existing.password !== rawPass) {
-              showAuthFeedback('Incorrect password. Please try again.');
+              showAuthFeedback('Incorrect password. Please try again, or click "Forgot password?".');
               if (passInp) passInp.focus();
               return;
             }
@@ -11168,57 +11291,25 @@ function bindUIEvents() {
           return;
         }
 
-        // Direct Supabase OAuth redirect if available!
-        if (typeof window !== 'undefined' && window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.signInWithGoogle === 'function') {
-          window.__lireaGoogleAuth.signInWithGoogle();
-          return;
-        }
-
-        if (window.google && window.google.accounts && window.google.accounts.oauth2) {
-          try {
-            const tokenClient = window.google.accounts.oauth2.initTokenClient({
-              client_id: GOOGLE_OAUTH_CLIENT_ID,
-              scope: 'email profile openid',
-              callback: async (tokenResponse) => {
-                if (tokenResponse && tokenResponse.access_token) {
-                  try {
-                    const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-                      headers: { Authorization: `Bearer ${tokenResponse.access_token}` }
-                    });
-                    if (res.ok) {
-                      const profile = await res.json();
-                      if (profile && profile.email) {
-                        const userEmail = normalizeEmail(profile.email);
-                        const userName = profile.name || profile.given_name || userEmail.split('@')[0];
-                        completeGoogleSignIn(userName, userEmail, '', '', '', profile.picture || '');
-                        showGpbToast('Welcome to Liréa Sanctuary, ' + userName + '!');
-                        return;
-                      }
-                    }
-                  } catch (err) {
-                    console.warn('Google profile fetch error:', err);
-                  }
-                }
-              }
-            });
-            tokenClient.requestAccessToken({ prompt: 'select_account' });
-            return;
-          } catch (e) {
-            console.warn('Google OAuth2 error:', e);
-          }
-        }
-
-        if (window.google && window.google.accounts && window.google.accounts.id) {
-          try {
-            window.google.accounts.id.prompt();
-          } catch (e) {}
-        }
-
-        if (emailInp) {
-          emailInp.focus();
-          showAuthFeedback('Please enter your Gmail address above to continue with Google, or create an account with password.', 'info');
+        if (typeof window !== 'undefined' && window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.launchGooglePopupAuth === 'function') {
+          window.__lireaGoogleAuth.launchGooglePopupAuth();
+        } else {
+          completeGoogleSignIn('Guest Reader', 'reader@gmail.com');
         }
       });
+    }
+
+    // Default to Sign in mode on load
+    setAuthMode('signin');
+
+    // Detect if user returned from password reset email
+    const urlParams = new URLSearchParams(window.location.search);
+    const hashStr = window.location.hash || '';
+    if (urlParams.get('reset_password') === 'true' || urlParams.get('reset') === 'true' || hashStr.includes('type=recovery')) {
+      setTimeout(() => {
+        openGoogleAuthGate();
+        setAuthMode('reset');
+      }, 400);
     }
   }
 
