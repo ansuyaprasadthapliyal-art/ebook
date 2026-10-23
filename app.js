@@ -11339,8 +11339,13 @@ function bindUIEvents() {
 
         otpAttemptsCount++;
         startOtpCooldown(60);
-        setAuthMode('otp');
-        showAuthFeedback('✓ 6-digit OTP code sent! Please check your Gmail inbox (and Spam folder).', 'success');
+        try {
+          sessionStorage.setItem('lirea_otp_email', cleanEmail);
+        } catch (_) {}
+        showAuthFeedback('✓ 6-digit OTP code sent! Opening verification page...', 'success');
+        setTimeout(() => {
+          window.location.href = `/verify-otp.html?email=${encodeURIComponent(cleanEmail)}`;
+        }, 500);
       } catch (err) {
         showAuthFeedback('Unable to reach auth server. Tap Continue with Google below for instant 1-click access.');
       } finally {
