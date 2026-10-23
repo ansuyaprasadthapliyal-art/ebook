@@ -23020,8 +23020,68 @@ html:not(.authenticated) #main-site:not(.authenticated-active) {
 }
 
 /* ========================================================
-   IN-APP OTP VERIFICATION & RATE-LIMIT STYLING
+   IN-APP OTP VERIFICATION & RATE-LIMIT STYLING (BOX THEME)
    ======================================================== */
+.lirea-otp-boxes-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin: 6px 0 !important;
+}
+
+.lirea-otp-box {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  height: 56px !important;
+  background: #fdfbf7 !important;
+  border: 1.5px solid #ebd9c0 !important;
+  border-radius: 12px !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  font-family: inherit !important;
+  color: #2c2723 !important;
+  text-align: center !important;
+  line-height: 1 !important;
+  padding: 0 !important;
+  outline: none !important;
+  box-shadow: inset 0 1px 2px rgba(44, 39, 35, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+.lirea-otp-box:hover {
+  border-color: #d1b896 !important;
+  background: #ffffff !important;
+}
+
+.lirea-otp-box:focus {
+  border-color: #b37d44 !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3.5px rgba(179, 125, 68, 0.2), 0 4px 12px rgba(179, 125, 68, 0.12) !important;
+  transform: translateY(-2px) scale(1.02) !important;
+}
+
+.lirea-otp-box.filled {
+  border-color: #c49660 !important;
+  background: #ffffff !important;
+  color: #1a1512 !important;
+  box-shadow: 0 2px 6px rgba(179, 125, 68, 0.08) !important;
+}
+
+@media (max-width: 480px) {
+  .lirea-otp-boxes-row {
+    gap: 6px !important;
+  }
+  .lirea-otp-box {
+    height: 48px !important;
+    font-size: 1.25rem !important;
+    border-radius: 10px !important;
+  }
+}
+
 .lirea-otp-input {
   letter-spacing: 12px;
   font-size: 1.4rem !important;

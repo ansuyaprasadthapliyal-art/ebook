@@ -11067,6 +11067,94 @@ function bindUIEvents() {
     const googleBtn = document.getElementById('google-oauth-popup-btn');
     const googleSection = document.querySelector('.lirea-social-section');
 
+    // 6-digit OTP Box Theme Handlers
+    const otpBoxes = Array.from(document.querySelectorAll('.lirea-otp-box'));
+    const hiddenOtpInput = document.getElementById('lirea-auth-otp');
+
+    function syncOtpBoxesToHidden() {
+      const code = otpBoxes.map(b => b.value.trim()).join('');
+      if (hiddenOtpInput) hiddenOtpInput.value = code;
+      return code;
+    }
+
+    function resetOtpBoxes() {
+      otpBoxes.forEach(b => {
+        b.value = '';
+        b.classList.remove('filled');
+      });
+      if (hiddenOtpInput) hiddenOtpInput.value = '';
+    }
+
+    function focusFirstOtpBox() {
+      const emptyBox = otpBoxes.find(b => !b.value.trim()) || otpBoxes[0];
+      if (emptyBox) {
+        emptyBox.focus();
+        try { emptyBox.select(); } catch (_) {}
+      }
+    }
+
+    otpBoxes.forEach((box, idx) => {
+      box.addEventListener('input', () => {
+        const val = box.value.replace(/\D/g, '');
+        if (val) {
+          box.value = val.slice(-1);
+          box.classList.add('filled');
+          if (idx < otpBoxes.length - 1) {
+            otpBoxes[idx + 1].focus();
+            try { otpBoxes[idx + 1].select(); } catch (_) {}
+          }
+        } else {
+          box.value = '';
+          box.classList.remove('filled');
+        }
+        syncOtpBoxesToHidden();
+      });
+
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace') {
+          if (!box.value && idx > 0) {
+            e.preventDefault();
+            otpBoxes[idx - 1].value = '';
+            otpBoxes[idx - 1].classList.remove('filled');
+            otpBoxes[idx - 1].focus();
+            syncOtpBoxesToHidden();
+          } else {
+            box.value = '';
+            box.classList.remove('filled');
+            syncOtpBoxesToHidden();
+          }
+        } else if (e.key === 'ArrowLeft' && idx > 0) {
+          e.preventDefault();
+          otpBoxes[idx - 1].focus();
+          try { otpBoxes[idx - 1].select(); } catch (_) {}
+        } else if (e.key === 'ArrowRight' && idx < otpBoxes.length - 1) {
+          e.preventDefault();
+          otpBoxes[idx + 1].focus();
+          try { otpBoxes[idx + 1].select(); } catch (_) {}
+        }
+      });
+
+      box.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const clipboardData = e.clipboardData || window.clipboardData;
+        const pasted = clipboardData ? clipboardData.getData('text') : '';
+        const digits = (pasted || '').replace(/\D/g, '').slice(0, 6);
+        if (!digits) return;
+        digits.split('').forEach((d, i) => {
+          if (otpBoxes[i]) {
+            otpBoxes[i].value = d;
+            otpBoxes[i].classList.add('filled');
+          }
+        });
+        syncOtpBoxesToHidden();
+        const targetIdx = Math.min(digits.length, otpBoxes.length - 1);
+        if (otpBoxes[targetIdx]) {
+          otpBoxes[targetIdx].focus();
+          try { otpBoxes[targetIdx].select(); } catch (_) {}
+        }
+      });
+    });
+
     // Flow State: 'signin' | 'signup' | 'forgot' | 'otp' | 'reset'
     let currentAuthMode = 'signin';
     let recoveryEmail = '';
@@ -11163,10 +11251,8 @@ function bindUIEvents() {
         if (togglePrompt) togglePrompt.textContent = 'Entered wrong email?';
         if (toggleBtn) toggleBtn.textContent = 'Change email';
         if (googleSection) googleSection.style.display = 'block';
-        if (otpInput) {
-          otpInput.value = '';
-          setTimeout(() => otpInput.focus(), 150);
-        }
+        resetOtpBoxes();
+        setTimeout(() => focusFirstOtpBox(), 150);
       } else if (mode === 'reset') {
         if (titleEl) titleEl.textContent = 'Create New Password';
         if (subtitleEl) subtitleEl.textContent = 'Your OTP has been verified. Enter your new password below.';
@@ -11330,9 +11416,11 @@ function bindUIEvents() {
 
         // 2. OTP VERIFICATION MODE (Verify Code)
         if (currentAuthMode === 'otp') {
-          if (!rawOtp || rawOtp.length !== 6) {
+          const freshOtp = syncOtpBoxesToHidden();
+          const effectiveOtp = freshOtp || rawOtp;
+          if (!effectiveOtp || effectiveOtp.length !== 6) {
             showAuthFeedback('Please enter the full 6-digit OTP code sent to your Gmail.');
-            if (otpInp) otpInp.focus();
+            focusFirstOtpBox();
             return;
           }
 
@@ -11345,7 +11433,7 @@ function bindUIEvents() {
               // Try recovery type first
               const resRec = await window.__lireaSupabase.auth.verifyOtp({
                 email: recoveryEmail,
-                token: rawOtp,
+                token: effectiveOtp,
                 type: 'recovery'
               });
 
@@ -11355,7 +11443,7 @@ function bindUIEvents() {
                 // Try email type
                 const resEmail = await window.__lireaSupabase.auth.verifyOtp({
                   email: recoveryEmail,
-                  token: rawOtp,
+                  token: effectiveOtp,
                   type: 'email'
                 });
                 if (!resEmail.error && resEmail.data?.session) {
