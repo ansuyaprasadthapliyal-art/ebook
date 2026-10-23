@@ -22915,3 +22915,45 @@ body::-webkit-scrollbar,
   height: 0 !important;
   background: transparent !important;
 }
+
+/* ========================================================
+   MANDATORY AUTHENTICATION HARDWALL (Zero Bypass)
+   ======================================================== */
+#main-site {
+  display: none !important;
+}
+
+#main-site.authenticated-active {
+  display: grid !important;
+}
+
+html.unauthenticated #main-site,
+body.unauthenticated #main-site,
+html:not(.authenticated) #main-site:not(.authenticated-active) {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Ensure the Login Gate is fully non-dismissible and visible when opened */
+#google-auth-gate.open,
+#google-auth-gate.active,
+.lirea-auth-overlay.open {
+  display: flex !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+  z-index: 99999 !important;
+}
+
+/* Intro controls corner (sound icon and skip icon) completely removed */
+.intro-controls-corner,
+#intro-speaker-toggle-btn,
+#intro-skip-corner-btn {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+}

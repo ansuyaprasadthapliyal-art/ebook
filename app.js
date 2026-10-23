@@ -236,16 +236,7 @@ function initVideoPlayer() {
     window.visualViewport.addEventListener('scroll', syncBrowserViewportSize, { passive: true });
   }
 
-  // Allow visitor guest exploration of the digital bookstore
-  if (!isUserAuthenticated()) {
-    isIntroActive = false;
-    if (introContainer) introContainer.style.display = 'none';
-    if (introVideo) {
-      try { introVideo.pause(); } catch (e) {}
-    }
-    finishIntro(true);
-    return;
-  }
+  
 
   if (!introVideo) {
     finishIntro(true);
@@ -321,7 +312,21 @@ function activateHomeTabAfterIntro() {
 
 function isUserAuthenticated() {
   const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
-  return Boolean(activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local' && isValidEmail(activeUser.email));
+  if (activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local' && isValidEmail(activeUser.email)) {
+    return true;
+  }
+  try {
+    const raw = localStorage.getItem('lirea_active_google_account_v1') || 
+                localStorage.getItem('lirea_google_user_v1') || 
+                localStorage.getItem('lirea_current_user');
+    if (raw) {
+      const u = JSON.parse(raw);
+      if (u && u.email && u.email !== 'reader@lirea.local' && isValidEmail(u.email)) {
+        return true;
+      }
+    }
+  } catch (e) {}
+  return false;
 }
 window.isUserAuthenticated = isUserAuthenticated;
 
@@ -330,41 +335,39 @@ function finishIntro(instant = false) {
   if (!isIntroActive) return;
   isIntroActive = false;
 
-  activateHomeTabAfterIntro();
-
-  if (mainSite) {
-    mainSite.classList.add('authenticated-active');
-    mainSite.style.removeProperty('display');
-    mainSite.style.display = 'grid';
-  }
+  const authenticated = isUserAuthenticated();
 
   if (instant) {
     if (introContainer) introContainer.style.display = 'none';
-    return;
+  } else {
+    if (introContainer) introContainer.classList.add('fade-out');
+    setTimeout(() => {
+      if (introContainer) introContainer.style.display = 'none';
+      if (introVideo) introVideo.pause();
+    }, 600);
   }
 
-  if (introContainer) introContainer.classList.add('fade-out');
-
-  if (isAuth) {
+  if (authenticated) {
     document.documentElement.classList.remove('unauthenticated');
+    document.body.classList.remove('unauthenticated');
     if (mainSite) {
       mainSite.classList.add('authenticated-active');
       mainSite.style.removeProperty('display');
       mainSite.style.display = 'grid';
     }
+    activateHomeTabAfterIntro();
+    closeGoogleAuthGate();
   } else {
     document.documentElement.classList.add('unauthenticated');
+    document.body.classList.add('unauthenticated');
     if (mainSite) {
       mainSite.classList.remove('authenticated-active');
-      mainSite.style.display = 'none';
+      mainSite.style.setProperty('display', 'none', 'important');
     }
+    const shelfGrid = document.getElementById('bookshelf-grid');
+    if (shelfGrid) shelfGrid.innerHTML = '';
     openGoogleAuthGate();
   }
-
-  setTimeout(() => {
-    if (introContainer) introContainer.style.display = 'none';
-    if (introVideo) introVideo.pause();
-  }, 600);
 }
 window.finishIntro = finishIntro;
 
@@ -2844,6 +2847,11 @@ function bindCategoryShelfInteractions(containerEl) {
 }
 
 function renderBookshelf() {
+  if (!isUserAuthenticated()) {
+    const shelfGrid = document.getElementById('bookshelf-grid');
+    if (shelfGrid) shelfGrid.innerHTML = '';
+    return;
+  }
   const homeEmptySection = document.getElementById('home-empty-section');
   const continueBanner = document.getElementById('continue-reading-card');
   const mobileCategories = document.getElementById('mobile-categories');
@@ -11323,10 +11331,22 @@ function bindUIEvents() {
           localStorage.removeItem('lirea_google_user_v1');
           localStorage.removeItem('lirea_active_google_account_v1');
           localStorage.removeItem(STORAGE_KEYS.currentUser);
+          sessionStorage.clear();
         } catch (e) {}
+        document.documentElement.classList.add('unauthenticated');
+        document.body.classList.add('unauthenticated');
+        if (mainSite) {
+          mainSite.classList.remove('authenticated-active');
+          mainSite.style.setProperty('display', 'none', 'important');
+        }
+        const bookshelfGrid = document.getElementById('bookshelf-grid');
+        if (bookshelfGrid) bookshelfGrid.innerHTML = '';
         renderGoogleAuthUI();
+        if (typeof openGoogleAuthGate === 'function') {
+          openGoogleAuthGate();
+        }
         if (typeof showGpbToast === 'function') {
-          showGpbToast('You have signed out successfully.');
+          showGpbToast('You have signed out successfully. Please sign in to continue.');
         }
       }
     });
@@ -14931,3 +14951,17 @@ window.handleInpageContactSubmit = function() {
     if (feedback) feedback.textContent = 'Inquiry prepared. We typically reply within 24 hours!';
   }, 2000);
 };
+
+// Hardwall: Prevent Escape key or outside click from dismissing login gate when not authenticated
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !isUserAuthenticated()) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+}, true);
+
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted && !isUserAuthenticated()) {
+    window.location.reload();
+  }
+});

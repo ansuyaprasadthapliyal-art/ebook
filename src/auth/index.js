@@ -999,17 +999,29 @@ export class LireaGoogleAuthManager {
     if (guestView) guestView.style.setProperty('display', 'inline-flex', 'important');
     if (userView) userView.style.setProperty('display', 'none', 'important');
 
-    try { await this.loadUserNamespaceIntoMemoryState('guest'); } catch (e) {}
+    document.documentElement.classList.add('unauthenticated');
+    document.body.classList.add('unauthenticated');
+
+    const mainSite = document.getElementById('main-site');
+    if (mainSite) {
+      mainSite.classList.remove('authenticated-active');
+      mainSite.style.setProperty('display', 'none', 'important');
+    }
+
+    const bookshelfGrid = document.getElementById('bookshelf-grid');
+    if (bookshelfGrid) bookshelfGrid.innerHTML = '';
+    const continueCard = document.getElementById('continue-reading-card');
+    if (continueCard) continueCard.innerHTML = '';
 
     if (typeof window !== 'undefined') {
       if (typeof window.renderGoogleAuthUI === 'function') {
         try { window.renderGoogleAuthUI(); } catch (e) {}
       }
-      if (typeof window.renderBookshelf === 'function') {
-        try { window.renderBookshelf(); } catch (e) {}
+      if (typeof window.openGoogleAuthGate === 'function') {
+        window.openGoogleAuthGate();
       }
       if (typeof window.showGpbToast === 'function') {
-        window.showGpbToast('You have signed out successfully.');
+        window.showGpbToast('You have signed out. Please sign in to continue.');
       }
     }
     return true;

@@ -1,6 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Mandatory Authentication Route Guard -->
+  <script>
+    (function () {
+      function checkAuth() {
+        try {
+          var raw = localStorage.getItem('lirea_active_google_account_v1') || 
+                    localStorage.getItem('lirea_google_user_v1') || 
+                    localStorage.getItem('lirea_current_user');
+          if (!raw) return false;
+          var u = JSON.parse(raw);
+          return Boolean(u && u.email && u.email !== 'reader@lirea.local' && u.email.indexOf('@') !== -1);
+        } catch (e) {
+          return false;
+        }
+      }
+      if (!checkAuth()) {
+        window.location.replace('/?auth=required');
+      }
+    })();
+  </script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Liréa Books — The Sacred Art of Deep Reading</title>

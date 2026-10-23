@@ -72,14 +72,7 @@
       preload="metadata">
       Your browser does not support HTML5 video.
     </video>
-    <div class="intro-controls-corner">
-      <button type="button" id="intro-speaker-toggle-btn" class="intro-speaker-toggle-btn" aria-label="Unmute audio" aria-pressed="false" title="Toggle sound" hidden>
-        <span id="intro-speaker-icon" aria-hidden="true">🔇</span>
-      </button>
-      <button type="button" id="intro-skip-corner-btn" class="intro-skip-corner-btn" aria-label="Skip intro">
-        <span>Skip</span>
-      </button>
-    </div>
+    
   </div>
   <script>
     (function () {
@@ -111,8 +104,6 @@
           container.classList.add('fade-out');
           container.style.display = 'none';
         }
-        var mainEl = document.getElementById('main-site');
-        if (mainEl) mainEl.classList.add('active');
         return;
       }
 
@@ -164,13 +155,13 @@
           window.finishIntro(false);
         } else {
           window.__pendingFinishIntro = true;
-          if (container) container.classList.add('fade-out');
-          var main = document.getElementById('main-site');
-          if (main && window.__lireaInitialIsAuth) main.classList.add('active');
-          setTimeout(function() {
-            if (container) container.style.display = 'none';
-            try { v.pause(); } catch (e) {}
-          }, 600);
+          if (container) {
+            container.classList.add('fade-out');
+            setTimeout(function() {
+              if (container) container.style.display = 'none';
+              try { v.pause(); } catch (e) {}
+            }, 600);
+          }
         }
       }
 
@@ -328,7 +319,7 @@
   <!-- ========================================================
        BOOXREADER-INSPIRED APPLICATION SHELL (LIRÉA READER)
        ======================================================== -->
-  <div id="main-site" class="app-shell">
+  <div id="main-site" class="app-shell" style="display: none !important;">
 
     <!-- Mobile Navigation Drawer Backdrop -->
     <div id="nav-drawer-backdrop" class="nav-drawer-backdrop" aria-hidden="true"></div>
