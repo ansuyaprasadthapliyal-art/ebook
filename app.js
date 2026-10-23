@@ -11186,6 +11186,8 @@ function bindUIEvents() {
     let otpAttemptsCount = 0;
     const MAX_OTP_ATTEMPTS = 3;
     let otpLockoutUntil = 0;
+    let loginFailuresCount = 0;
+    let loginLockoutUntil = 0;
 
     function startOtpCooldown(seconds = 60) {
       otpCooldownSeconds = seconds;
@@ -11546,6 +11548,12 @@ function bindUIEvents() {
         }
 
         // 4. SIGN UP / SIGN IN MODES
+        const nowTime = Date.now();
+        if (currentAuthMode === 'signin' && loginLockoutUntil > nowTime) {
+          const waitSec = Math.ceil((loginLockoutUntil - nowTime) / 1000);
+          showAuthFeedback('⏳ Security lockout active: Please wait ' + waitSec + 's before trying again, or tap "Forgot password?".', 'warning');
+          return;
+        }
         if (!rawEmail) {
           showAuthFeedback('Please enter your email address.');
           if (emailInp) emailInp.focus();
@@ -11574,11 +11582,19 @@ function bindUIEvents() {
           const existing = accountsDb[cleanEmail];
           if (existing && existing.password && existing.password !== 'google-oauth-verified') {
             if (existing.password !== rawPass) {
-              showAuthFeedback('Incorrect password. Please try again, or click "Forgot password?".');
+              loginFailuresCount++;
+              if (loginFailuresCount >= 5) {
+                loginLockoutUntil = Date.now() + (30 * 1000);
+                showAuthFeedback('⏳ Security Circuit Breaker: 5 incorrect password attempts. Please wait 30s or click "Forgot password?".', 'warning');
+              } else {
+                const left = 5 - loginFailuresCount;
+                showAuthFeedback('Incorrect password (' + left + ' attempt' + (left === 1 ? '' : 's') + ' remaining before security cooldown). Try again or click "Forgot password?".');
+              }
               if (passInp) passInp.focus();
               return;
             }
           }
+          loginFailuresCount = 0;
           const finalName = (existing && existing.name) || rawName || cleanEmail.split('@')[0];
           deviceSavedPasswords[cleanEmail] = rawPass;
           saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);

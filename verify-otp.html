@@ -170,6 +170,22 @@
       border: 1px solid #bae6fd;
       color: #0369a1;
     }
+    .otp-feedback.warning {
+      display: block;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #b45309;
+    }
+
+    /* Circuit Breaker Shake Animation */
+    @keyframes otpShake {
+      0%, 100% { transform: translateX(0); }
+      15%, 55%, 85% { transform: translateX(-7px); }
+      35%, 75% { transform: translateX(7px); }
+    }
+    .otp-boxes-cluster.shaking {
+      animation: otpShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
 
     /* 4-Dash-4 Segmented 8-Digit Box Theme */
     .otp-boxes-cluster {
@@ -971,31 +987,88 @@
       if (otpInputs[0]) otpInputs[0].focus();
     }, 200);
 
-    // 5. Cooldown Timer (60s anti-flooding)
-    let cooldownSeconds = 60;
-    let cooldownTimer = null;
+    // ========================================================
+    // CIRCUIT BREAKER & ANTI-FLOODING RATE-LIMIT ENGINE
+    // ========================================================
+    // States:
+    // - CLOSED: Normal state. Requests hit Supabase.
+    // - OPEN: Tripped due to failures or 429 rate limit. Fails fast, prevents lockouts.
+    // - HALF_OPEN: Cooldown expired. Allows 1 trial attempt to test server/code.
+    let verifyCircuitState = 'CLOSED';
+    let consecutiveVerifyFailures = 0;
+    let breakerUnlockTimestamp = 0;
+    let breakerTimer = null;
+    const MAX_FREE_FAILURES = 3;
+
+    function tripVerifyBreaker(seconds, reasonText = '') {
+      verifyCircuitState = 'OPEN';
+      breakerUnlockTimestamp = Date.now() + (seconds * 1000);
+
+      // Trigger accessible tactile shake animation on the boxes
+      const cluster = document.querySelector('.otp-boxes-cluster');
+      if (cluster) {
+        cluster.classList.add('shaking');
+        setTimeout(() => cluster.classList.remove('shaking'), 500);
+      }
+
+      verifyBtn.disabled = true;
+      updateBreakerUI(reasonText);
+
+      if (breakerTimer) clearInterval(breakerTimer);
+      breakerTimer = setInterval(() => updateBreakerUI(reasonText), 1000);
+    }
+
+    function updateBreakerUI(reasonText = '') {
+      const now = Date.now();
+      const remainingMs = breakerUnlockTimestamp - now;
+      if (remainingMs <= 0) {
+        if (breakerTimer) {
+          clearInterval(breakerTimer);
+          breakerTimer = null;
+        }
+        verifyCircuitState = 'HALF_OPEN';
+        verifyBtn.disabled = false;
+        verifyBtn.textContent = 'Verify code';
+        showFeedback(feedbackEl, 'Cooldown completed. You may now submit your 8-digit code.', 'info');
+        return;
+      }
+
+      const remainingSec = Math.ceil(remainingMs / 1000);
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = `Security Cooldown (${remainingSec}s)`;
+      const prefix = reasonText || (consecutiveVerifyFailures >= MAX_FREE_FAILURES ? `${consecutiveVerifyFailures} incorrect attempts.` : 'Rate limit active.');
+      showFeedback(
+        feedbackEl,
+        `⏳ Circuit Breaker Active: ${prefix} Please wait ${remainingSec}s before retrying to protect your account.`,
+        'warning'
+      );
+    }
+
+    // 5. Cooldown Timer for Resend Button (60s default anti-flooding)
+    let resendCooldownSeconds = 60;
+    let resendCooldownTimer = null;
 
     function startCooldown(sec = 60) {
-      cooldownSeconds = sec;
+      resendCooldownSeconds = sec;
       if (countdownLabel) {
         countdownLabel.style.display = 'inline';
-        countdownLabel.textContent = `Resend in 0:${cooldownSeconds < 10 ? '0' : ''}${cooldownSeconds}`;
+        countdownLabel.textContent = `Resend in ${Math.floor(resendCooldownSeconds / 60)}:${resendCooldownSeconds % 60 < 10 ? '0' : ''}${resendCooldownSeconds % 60}`;
       }
       if (resendBtn) resendBtn.style.display = 'none';
 
-      if (cooldownTimer) clearInterval(cooldownTimer);
-      cooldownTimer = setInterval(() => {
-        cooldownSeconds--;
-        if (cooldownSeconds <= 0) {
-          clearInterval(cooldownTimer);
-          cooldownTimer = null;
+      if (resendCooldownTimer) clearInterval(resendCooldownTimer);
+      resendCooldownTimer = setInterval(() => {
+        resendCooldownSeconds--;
+        if (resendCooldownSeconds <= 0) {
+          clearInterval(resendCooldownTimer);
+          resendCooldownTimer = null;
           if (countdownLabel) countdownLabel.style.display = 'none';
           if (resendBtn) {
             resendBtn.style.display = 'inline';
             resendBtn.disabled = false;
           }
         } else if (countdownLabel) {
-          countdownLabel.textContent = `Resend in 0:${cooldownSeconds < 10 ? '0' : ''}${cooldownSeconds}`;
+          countdownLabel.textContent = `Resend in ${Math.floor(resendCooldownSeconds / 60)}:${resendCooldownSeconds % 60 < 10 ? '0' : ''}${resendCooldownSeconds % 60}`;
         }
       }, 1000);
     }
@@ -1015,22 +1088,43 @@
           if (supabase && supabase.auth) {
             const res = await supabase.auth.resetPasswordForEmail(targetEmail);
             if (res.error) {
-              // Try signInWithOtp fallback
-              await supabase.auth.signInWithOtp({ email: targetEmail });
+              const errMsg = (res.error.message || '').toLowerCase();
+              if (res.error.status === 429 || errMsg.includes('rate limit') || errMsg.includes('security purposes') || errMsg.includes('too many') || errMsg.includes('once every')) {
+                // Breaker tripped on email rate-limiting: enforce 120s cooldown
+                startCooldown(120);
+                showFeedback(feedbackEl, '⏳ Email limit: The server allows 1 request every 2 minutes. Please check your Gmail (including Spam folder).', 'warning');
+                return;
+              }
+              // Fallback attempt to signInWithOtp
+              const resOtp = await supabase.auth.signInWithOtp({ email: targetEmail });
+              if (resOtp.error) {
+                const otpErrMsg = (resOtp.error.message || '').toLowerCase();
+                if (resOtp.error.status === 429 || otpErrMsg.includes('rate limit') || otpErrMsg.includes('security purposes')) {
+                  startCooldown(120);
+                  showFeedback(feedbackEl, '⏳ Email rate limit: Please wait 2 minutes before requesting another code.', 'warning');
+                  return;
+                }
+              }
             }
           }
           startCooldown(60);
           showFeedback(feedbackEl, '✓ Fresh 8-digit code dispatched! Check your Gmail inbox.', 'success');
         } catch (err) {
           showFeedback(feedbackEl, 'Unable to resend right now. Please try again in a few moments.');
-          resendBtn.disabled = false;
+          startCooldown(30);
         }
       });
     }
 
-    // 6. Submit & Verify OTP Logic (STRICT ZERO-BYPASS SUPABASE AUTH)
+    // 6. Submit & Verify OTP Logic (STRICT ZERO-BYPASS SUPABASE AUTH WITH CIRCUIT BREAKER)
     let verifiedSession = null;
     verifyBtn.addEventListener('click', async () => {
+      // 1. Circuit Breaker Check
+      if (verifyCircuitState === 'OPEN') {
+        updateBreakerUI();
+        return;
+      }
+
       const code = getOtpCode();
       if (!code || code.length !== 8) {
         showFeedback(feedbackEl, 'Please enter the full 8-digit code sent to your Gmail inbox.');
@@ -1087,6 +1181,14 @@
         }
 
         if (isSuccess) {
+          // Reset Circuit Breaker on successful verification
+          verifyCircuitState = 'CLOSED';
+          consecutiveVerifyFailures = 0;
+          if (breakerTimer) {
+            clearInterval(breakerTimer);
+            breakerTimer = null;
+          }
+
           showFeedback(feedbackEl, '✓ Code approved! Please set your new password below.', 'success');
           setTimeout(() => {
             verifySection.style.display = 'none';
@@ -1095,15 +1197,49 @@
             if (passField) passField.focus();
           }, 600);
         } else {
-          const msg = authError?.message || 'Invalid or expired OTP code. Please check your Gmail or tap Resend code.';
-          showFeedback(feedbackEl, msg);
+          const rawMsg = authError?.message || '';
+          const isRateLimit = authError?.status === 429 ||
+            rawMsg.toLowerCase().includes('rate limit') ||
+            rawMsg.toLowerCase().includes('too many') ||
+            rawMsg.toLowerCase().includes('security purposes');
+
+          if (isRateLimit) {
+            // Server rate-limit reached: trip breaker for 60 seconds
+            tripVerifyBreaker(60, 'Server rate limit reached.');
+            return;
+          }
+
+          consecutiveVerifyFailures++;
+
+          // Escalating Circuit Breaker trips
+          if (consecutiveVerifyFailures >= 5) {
+            tripVerifyBreaker(60, '5 incorrect code attempts.');
+          } else if (consecutiveVerifyFailures >= MAX_FREE_FAILURES) {
+            tripVerifyBreaker(30, '3 incorrect code attempts.');
+          } else {
+            const attemptsLeft = MAX_FREE_FAILURES - consecutiveVerifyFailures;
+            const msg = rawMsg || 'Invalid or expired OTP code.';
+            showFeedback(feedbackEl, `${msg} (${attemptsLeft} attempt${attemptsLeft === 1 ? '' : 's'} remaining before security cooldown)`);
+            verifyBtn.disabled = false;
+            verifyBtn.textContent = 'Verify code';
+
+            // Subtle shake on invalid attempt
+            const cluster = document.querySelector('.otp-boxes-cluster');
+            if (cluster) {
+              cluster.classList.add('shaking');
+              setTimeout(() => cluster.classList.remove('shaking'), 500);
+            }
+          }
+        }
+      } catch (err) {
+        consecutiveVerifyFailures++;
+        if (consecutiveVerifyFailures >= MAX_FREE_FAILURES) {
+          tripVerifyBreaker(30, 'Multiple request failures.');
+        } else {
+          showFeedback(feedbackEl, 'Verification request failed. Please check your connection or tap Resend.');
           verifyBtn.disabled = false;
           verifyBtn.textContent = 'Verify code';
         }
-      } catch (err) {
-        showFeedback(feedbackEl, 'Verification request failed. Please check your code or tap Resend.');
-        verifyBtn.disabled = false;
-        verifyBtn.textContent = 'Verify code';
       }
     });
 
