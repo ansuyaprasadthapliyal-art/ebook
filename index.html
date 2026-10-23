@@ -91,6 +91,8 @@
       
       if (!v) return;
 
+      document.body.classList.add('intro-playing');
+
       var hashStr = window.location.hash || '';
       var searchStr = window.location.search || '';
       var hasOAuthReturn = false;
@@ -157,6 +159,7 @@
       }
 
       function triggerEnter() {
+        document.body.classList.remove('intro-playing');
         if (window.finishIntro) {
           window.finishIntro(false);
         } else {

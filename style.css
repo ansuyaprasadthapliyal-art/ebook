@@ -112,6 +112,35 @@ body,
   padding: 0;
 }
 
+/* ========================================================
+   GLOBAL SCROLLBAR REMOVAL (Completely Hidden Across Website)
+   Completely removes visible scrollbar on all browsers (Windows/Mac/iOS/Android)
+   while preserving 100% full scrolling via mouse wheel, trackpad, touch swipe,
+   and keyboard arrow keys.
+   ======================================================== */
+html,
+body,
+* {
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE 10+ and Edge Legacy */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important; /* Chrome, Edge, Safari, Opera */
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+body.intro-playing,
+body:has(#intro-container:not(.fade-out):not([style*="display: none"])) {
+  overflow: hidden !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-app);
@@ -9527,12 +9556,9 @@ body.nav-drawer-open .nav-drawer-backdrop {
 }
 
 .gpb-viewing-theme-grid::-webkit-scrollbar {
-  width: 5px;
-}
-
-.gpb-viewing-theme-grid::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.24);
-  border-radius: 999px;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 .gpb-viewing-theme-grid .gpb-rect-theme-btn {
@@ -11027,11 +11053,9 @@ body.nav-drawer-open .nav-drawer-backdrop {
 }
 
 .lirea-quick-lang-section::-webkit-scrollbar {
-  width: 4px;
-}
-.lirea-quick-lang-section::-webkit-scrollbar-thumb {
-  background: rgba(20, 184, 166, 0.3);
-  border-radius: 4px;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 .lirea-quick-lang-grid {
@@ -20423,16 +20447,9 @@ footer.blocksy-mega-footer,
 }
 
 .lirea-avatar-grid::-webkit-scrollbar {
-  width: 6px;
-}
-
-.lirea-avatar-grid::-webkit-scrollbar-thumb {
-  background: rgba(180, 83, 9, 0.35);
-  border-radius: 9999px;
-}
-
-.lirea-avatar-grid::-webkit-scrollbar-thumb:hover {
-  background: rgba(180, 83, 9, 0.6);
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 @media (max-width: 520px) {
@@ -22877,4 +22894,24 @@ footer.blocksy-mega-footer,
   .editorial-title { font-size: 2.1rem; }
   .editorial-cta-box { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
   .editorial-container { padding: 36px 20px 60px 20px; }
+}
+
+
+/* ========================================================
+   GLOBAL HIDDEN SCROLLBAR GUARANTEE (Final Cascade Protection)
+   ======================================================== */
+html,
+body,
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
 }

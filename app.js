@@ -326,6 +326,7 @@ function isUserAuthenticated() {
 window.isUserAuthenticated = isUserAuthenticated;
 
 function finishIntro(instant = false) {
+  document.body.classList.remove('intro-playing');
   if (!isIntroActive) return;
   isIntroActive = false;
 
