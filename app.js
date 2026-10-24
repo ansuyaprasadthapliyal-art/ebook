@@ -9536,6 +9536,9 @@ function bindUIEvents() {
         searchDrawer.classList.add('open');
         searchToggleBtn.classList.add('active');
         clearHudAutoHide();
+        if (typeof runFullBookSearch === 'function') {
+          runFullBookSearch(bookSearchInput ? bookSearchInput.value || '' : '');
+        }
         if (bookSearchInput) setTimeout(() => bookSearchInput.focus(), 80);
       } else {
         showReaderHud(3400);
@@ -10830,6 +10833,9 @@ function bindUIEvents() {
         sDrawer.classList.add('open');
         if (sBtn) sBtn.classList.add('active');
         clearHudAutoHide();
+        if (typeof runFullBookSearch === 'function') {
+          runFullBookSearch(sInp ? sInp.value || '' : '');
+        }
         if (sInp) {
           setTimeout(() => { sInp.focus(); sInp.select(); }, 60);
         }
