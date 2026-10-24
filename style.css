@@ -14586,10 +14586,12 @@ body {
 .gpb-book-title,
 .kindle-book-title,
 #reader-book-title {
-  font-family: var(--font-kindle-serif, 'Bookerly', Georgia, serif) !important;
-  font-size: 1.05rem !important;
+  font-family: 'Playfair Display', 'Cormorant Garamond', 'Newsreader', 'Bookerly', Georgia, serif !important;
+  font-size: 1.08rem !important;
   font-weight: 600 !important;
+  letter-spacing: 0.015em !important;
   color: inherit !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
 .gpb-chapter-title,
@@ -23756,3 +23758,46 @@ html:not(.authenticated) #main-site:not(.authenticated-active) {
 }
 
 
+
+/* ========================================================
+   REFINED TOPBAR CONTROLS (Back Arrow, Literary Font, Cleaner Chrome)
+   ======================================================== */
+#reader-connectivity-pill,
+.reader-connectivity-pill,
+#kindle-insights-btn,
+.kindle-insights-btn,
+#kindle-hud-streak-badge,
+.kindle-hud-streak-badge,
+#reader-translate-btn.reader-translate-btn {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+#close-reader-btn.gpb-back-btn,
+#close-reader-btn.kindle-back-btn {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin-right: 6px !important;
+  color: inherit !important;
+  background: transparent !important;
+  border: none !important;
+  transition: background-color 0.18s ease, transform 0.15s ease !important;
+}
+
+#close-reader-btn.gpb-back-btn:hover,
+#close-reader-btn.kindle-back-btn:hover {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  transform: translateX(-2px) !important;
+}
+
+.gpb-menu-translate-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}

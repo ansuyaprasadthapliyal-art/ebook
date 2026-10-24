@@ -2606,7 +2606,14 @@ function closePurchaseModal() {
   pendingPurchaseBookId = null;
 }
 
+let isOpeningBookNow = false;
+
 function handleBookCardClick(bookId) {
+  // Prevent duplicate multi-clicks from spamming network and freezing UI
+  if (isOpeningBookNow) return;
+  isOpeningBookNow = true;
+  setTimeout(() => { isOpeningBookNow = false; }, 800);
+
   const book = libraryBooks.find(b => b.id === bookId);
   if (!book || isBookQuarantined(book)) {
     showGpbToast('This edition is temporarily unavailable while being restored.');
@@ -2635,7 +2642,7 @@ function handleBookCardClick(bookId) {
     window.__lireaSampleMode = false;
   }
 
-  // Open directly in Liréa reader
+  // Open directly in Liréa reader instantly
   openBookInReader(book.id);
 }
 
@@ -4884,15 +4891,23 @@ async function ensureFullBookLoaded(book, desiredPage = null) {
   if (!book || (!/^book-/.test(book.id) && !/^pg-/.test(book.id))) return;
   const isStale = book.id === 'book-focus-architecture' && (!book.chapters || !book.chapters[13] || !book.chapters[13].paragraphs || book.chapters[13].paragraphs.length < 40);
   if (book._fullLoaded && !isStale) return;
+
+  const bookCache = (window.__lireaBookJsonCache = window.__lireaBookJsonCache || new Map());
+
   try {
     let data = null;
-    const fullBundle = window.LIREA_FULL_BOOK_TEXTS || window.FULL_CATALOG_BUNDLE || window.FULL_BOOK_CHAPTERS;
-    if (!isStale && fullBundle && fullBundle[book.id] && Array.isArray(fullBundle[book.id].chapters)) {
-      data = fullBundle[book.id];
+    if (bookCache.has(book.id) && !isStale) {
+      data = bookCache.get(book.id);
     } else {
-      const resp = await fetch(`books/${book.id}.json?v=v115_fix`);
-      if (resp.ok) {
-        data = await resp.json();
+      const fullBundle = window.LIREA_FULL_BOOK_TEXTS || window.FULL_CATALOG_BUNDLE || window.FULL_BOOK_CHAPTERS;
+      if (!isStale && fullBundle && fullBundle[book.id] && Array.isArray(fullBundle[book.id].chapters)) {
+        data = fullBundle[book.id];
+      } else {
+        const resp = await fetch(`books/${book.id}.json?v=v120_fast`);
+        if (resp.ok) {
+          data = await resp.json();
+          bookCache.set(book.id, data);
+        }
       }
     }
     if (data && Array.isArray(data.chapters) && data.chapters.length > 0) {
@@ -5828,37 +5843,53 @@ async function openBookInReader(bookId, targetPageNum = null) {
   virtualPageHtmlCache.clear();
   updateZoomLabel();
 
-  // Guarantee full unabridged text is loaded immediately before pagination
-  const isStale = book.id === 'book-focus-architecture' && (!book.chapters || !book.chapters[13] || !book.chapters[13].paragraphs || book.chapters[13].paragraphs.length < 40);
-  if ((!book._fullLoaded || isStale) && (/^book-/.test(book.id) || /^pg-/.test(book.id))) {
-    await ensureFullBookLoaded(book, targetPageNum);
-  }
-
-  ensureBookPagesBuilt(book, false);
-
-  try { localStorage.setItem(STORAGE_KEYS.lastBookId, book.id); } catch (e) {}
-  recordRecentBook(book.id);
-
-  const savedProg = readingProgress[book.id];
-  if (targetPageNum !== null) {
-    currentPageNumber = targetPageNum;
-  } else if (savedProg && savedProg.pageNumber) {
-    currentPageNumber = savedProg.pageNumber;
-  } else {
-    currentPageNumber = 1;
-  }
-
+  // 1. INSTANT READER LAUNCH (<20ms): Open modal and set title immediately so user has zero lag
   closeAllReaderPanels();
-
   document.documentElement.classList.add('reader-active');
   document.body.classList.add('reader-active');
   if (readerModal) {
     readerModal.classList.add('open', 'hud-hidden');
     readerModal.setAttribute('aria-hidden', 'false');
   }
+  if (readerBookTitle) readerBookTitle.textContent = book.title;
 
-  renderTOC();
+  try { localStorage.setItem(STORAGE_KEYS.lastBookId, book.id); } catch (e) {}
+  recordRecentBook(book.id);
+
+  // 2. Render initial pages (Cover spread) immediately with zero wait
+  ensureBookPagesBuilt(book, false);
+  const savedProg = readingProgress[book.id];
+  if (targetPageNum !== null) {
+    currentPageNumber = targetPageNum;
+  } else if (savedProg && savedProg.pageNumber) {
+    currentPageNumber = Math.min(book.pages.length, savedProg.pageNumber);
+  } else {
+    currentPageNumber = 1;
+  }
   renderCurrentBookView();
+
+  // 3. If book is not fully loaded yet, stream full chapters in background with smooth spinner
+  const isStale = book.id === 'book-focus-architecture' && (!book.chapters || !book.chapters[13] || !book.chapters[13].paragraphs || book.chapters[13].paragraphs.length < 40);
+  if ((!book._fullLoaded || isStale) && (/^book-/.test(book.id) || /^pg-/.test(book.id))) {
+    const loader = document.getElementById('gpb-loading-transition');
+    if (loader) {
+      loader.classList.add('active');
+      loader.removeAttribute('hidden');
+    }
+    try {
+      await ensureFullBookLoaded(book, targetPageNum);
+    } finally {
+      if (loader) {
+        loader.classList.remove('active', 'riffle-active');
+        loader.setAttribute('hidden', '');
+      }
+    }
+    ensureBookPagesBuilt(book, true);
+    renderTOC();
+    renderCurrentBookView();
+  } else {
+    renderTOC();
+  }
 
   if (isSample && typeof window.showReaderSampleBanner === 'function') {
     window.showReaderSampleBanner(book);
@@ -9644,6 +9675,21 @@ function bindUIEvents() {
         } else {
           showGpbToast(`${currentBook.title} by ${currentBook.author} — Standard Ebooks Unabridged Edition`);
         }
+      }
+    });
+  }
+
+  // 3-Dots Overflow Menu: Translate Book Item
+  const menuTranslateItem = document.getElementById('gpb-menu-translate');
+  if (menuTranslateItem) {
+    menuTranslateItem.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeAllReaderPanels();
+      if (typeof openTranslatePopover === 'function') {
+        openTranslatePopover();
+      } else {
+        const transPopover = document.getElementById('lirea-translate-popover');
+        if (transPopover) transPopover.removeAttribute('hidden');
       }
     });
   }
