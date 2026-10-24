@@ -384,7 +384,6 @@
                   <button type="button" class="book-card-buy-btn kindle-buy-1click-btn" data-action="buy" title="Buy now with 1-Click">Buy now with 1-Click</button>
                 `
                 : `
-                  <button type="button" class="book-card-sample-btn kindle-sample-btn" data-action="sample" title="Read Free Sample">Read Sample</button>
                   <button type="button" class="book-card-cart-btn kindle-read-now-btn" data-action="read">${owned ? 'Read Now' : 'Read Free'}</button>
                 `
               }

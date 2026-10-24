@@ -1862,6 +1862,14 @@ function saveUserPurchasedBooks() {
 
 function isBookOwned(bookId) {
   if (!bookId) return false;
+  const book = (typeof libraryBooks !== 'undefined' ? libraryBooks.find(b => b.id === bookId) : null) || (typeof window !== 'undefined' && window.libraryBooks ? window.libraryBooks.find(b => b.id === bookId) : null);
+  // Free books, public domain editions (pg-*), and imported books are always owned with 100% free access
+  if (book && (book.tier === 'free' || book.price === 'FREE' || book.isImported || String(bookId).startsWith('pg-') || String(bookId).startsWith('book-free-'))) {
+    return true;
+  }
+  if (String(bookId).startsWith('pg-') || String(bookId).startsWith('book-free-')) {
+    return true;
+  }
   return Array.isArray(purchasedBookIds) && purchasedBookIds.includes(bookId);
 }
 
@@ -2615,10 +2623,16 @@ function handleBookCardClick(bookId) {
     return;
   }
 
+  const isPaid = book.tier === 'paid' && !String(book.id).startsWith('pg-') && !String(book.id).startsWith('book-free-');
   // If it's a paid book that is not owned yet, open purchase modal
-  if (book.tier === 'paid' && !isBookOwned(book.id)) {
+  if (isPaid && !isBookOwned(book.id)) {
     openPurchaseModal(book);
     return;
+  }
+
+  // Free books must never have sample mode active
+  if (!isPaid) {
+    window.__lireaSampleMode = false;
   }
 
   // Open directly in Liréa reader
@@ -4867,7 +4881,7 @@ async function ensurePdfDocLoaded(book) {
 }
 
 async function ensureFullBookLoaded(book, desiredPage = null) {
-  if (!book || !/^book-/.test(book.id)) return;
+  if (!book || (!/^book-/.test(book.id) && !/^pg-/.test(book.id))) return;
   const isStale = book.id === 'book-focus-architecture' && (!book.chapters || !book.chapters[13] || !book.chapters[13].paragraphs || book.chapters[13].paragraphs.length < 40);
   if (book._fullLoaded && !isStale) return;
   try {
@@ -5653,8 +5667,9 @@ function renderCurrentBookView() {
   const activePageObj = currentBook.pages[currentPageNumber - 1] || currentBook.pages[leftPageNum - 1] || currentBook.pages[0];
   currentChapterIndex = activePageObj && activePageObj.chapterIndex >= 0 ? activePageObj.chapterIndex : 0;
 
-  // Google Play Books Sample Preview Enforcement (First 2 Chapters Free)
-  if (window.__lireaSampleMode && !((typeof isBookOwned === 'function' ? isBookOwned(currentBook.id) : (Array.isArray(purchasedBookIds) && purchasedBookIds.includes(currentBook.id))))) {
+  // Google Play Books Sample Preview Enforcement (Paid Books Only - Free Books Never Paywalled)
+  const isPaidCurrentBook = currentBook && currentBook.tier === 'paid' && !String(currentBook.id).startsWith('pg-') && !String(currentBook.id).startsWith('book-free-');
+  if (isPaidCurrentBook && window.__lireaSampleMode && !((typeof isBookOwned === 'function' ? isBookOwned(currentBook.id) : (Array.isArray(purchasedBookIds) && purchasedBookIds.includes(currentBook.id))))) {
     if (currentChapterIndex >= 2 && typeof window.showReaderSamplePaywall === 'function') {
       window.showReaderSamplePaywall(currentBook);
     }
@@ -5769,8 +5784,19 @@ function canTurnNextPage() {
 }
 
 async function openBookInReader(bookId, targetPageNum = null) {
-  const isSample = Boolean(window.__lireaSampleMode);
+  let isSample = Boolean(window.__lireaSampleMode);
   const book = libraryBooks.find(b => b.id === bookId);
+  const isFreeBook = Boolean(!book || book.tier !== 'paid' || book.price === 'FREE' || String(bookId).startsWith('pg-') || String(bookId).startsWith('book-free-'));
+  if (isFreeBook) {
+    window.__lireaSampleMode = false;
+    isSample = false;
+    const banner = document.getElementById('reader-sample-banner');
+    if (banner) banner.style.display = 'none';
+    const paywall = document.getElementById('reader-sample-paywall');
+    if (paywall) paywall.style.display = 'none';
+    const readerModal = document.getElementById('reader-modal');
+    if (readerModal) readerModal.classList.remove('is-sample');
+  }
   const isImported = Boolean(book && book.isImported);
   const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
   if (!isSample && !isImported && (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isGmailAddress(activeUser.email))) {
@@ -5804,7 +5830,7 @@ async function openBookInReader(bookId, targetPageNum = null) {
 
   // Guarantee full unabridged text is loaded immediately before pagination
   const isStale = book.id === 'book-focus-architecture' && (!book.chapters || !book.chapters[13] || !book.chapters[13].paragraphs || book.chapters[13].paragraphs.length < 40);
-  if ((!book._fullLoaded || isStale) && /^book-/.test(book.id)) {
+  if ((!book._fullLoaded || isStale) && (/^book-/.test(book.id) || /^pg-/.test(book.id))) {
     await ensureFullBookLoaded(book, targetPageNum);
   }
 
@@ -8956,8 +8982,9 @@ function navigateToPage(targetPageNum, direction = 'next') {
   const clampedTarget = Math.max(1, Math.min(totalPages, targetPageNum));
   if (clampedTarget === currentPageNumber) return;
 
-  // Google Play Books Sample Preview Enforcement (First 2 Chapters Free)
-  if (window.__lireaSampleMode && !((typeof isBookOwned === 'function' ? isBookOwned(currentBook.id) : (Array.isArray(purchasedBookIds) && purchasedBookIds.includes(currentBook.id))))) {
+  // Google Play Books Sample Preview Enforcement (Paid Books Only - Free Books Never Paywalled)
+  const isPaidNavBook = currentBook && currentBook.tier === 'paid' && !String(currentBook.id).startsWith('pg-') && !String(currentBook.id).startsWith('book-free-');
+  if (isPaidNavBook && window.__lireaSampleMode && !((typeof isBookOwned === 'function' ? isBookOwned(currentBook.id) : (Array.isArray(purchasedBookIds) && purchasedBookIds.includes(currentBook.id))))) {
     const targetPageObj = currentBook.pages[clampedTarget - 1];
     if (targetPageObj && targetPageObj.chapterIndex >= 2) {
       if (typeof window.showReaderSamplePaywall === 'function') {
@@ -14758,6 +14785,7 @@ window.ensureBookPagesBuilt = ensureBookPagesBuilt;
 window.populateSheetElement = populateSheetElement;
 window.updateResponsiveBookStage = updateResponsiveBookStage;
 window.renderCurrentBookView = renderCurrentBookView;
+window.navigateToPage = navigateToPage;
 Object.defineProperty(window, 'readerSettings', {
   get() { return readerSettings; },
   set(val) { readerSettings = val; },

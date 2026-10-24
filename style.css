@@ -13011,7 +13011,7 @@ body {
   color: #ffffff;
   border-radius: 24px;
   padding: 6px 16px;
-  display: flex;
+  display: none;
   align-items: center;
   gap: 12px;
   box-shadow: 0 4px 16px rgba(0,0,0,0.3);
@@ -14665,7 +14665,7 @@ body {
   padding: 6px 18px !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  display: flex !important;
+  display: none !important;
   align-items: center !important;
   gap: 12px !important;
   font-family: 'Google Sans', sans-serif !important;
@@ -15035,7 +15035,10 @@ body {
 
 /* Free Sample Floating Banner & Paywall HUD Sync */
 #reader-modal.hud-hidden #reader-sample-banner,
-.reader-modal.hud-hidden .reader-sample-banner {
+.reader-modal.hud-hidden .reader-sample-banner,
+#reader-modal:not(.is-sample) #reader-sample-banner,
+.reader-modal:not(.is-sample) .reader-sample-banner {
+  display: none !important;
   opacity: 0 !important;
   transform: translate(-50%, -20px) !important;
   pointer-events: none !important;
@@ -15043,8 +15046,9 @@ body {
   transition: opacity 0.2s ease, transform 0.2s ease !important;
 }
 
-#reader-modal:not(.hud-hidden) #reader-sample-banner,
-.reader-modal:not(.hud-hidden) .reader-sample-banner {
+#reader-modal.is-sample:not(.hud-hidden) #reader-sample-banner,
+.reader-modal.is-sample:not(.hud-hidden) .reader-sample-banner {
+  display: flex !important;
   opacity: 1 !important;
   transform: translate(-50%, 0) !important;
   pointer-events: auto !important;

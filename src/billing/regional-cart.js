@@ -621,6 +621,20 @@ export function openBookSample(bookId) {
   }
   if (!book) return;
 
+  // Free books, public domain editions, or sanctuary books must NEVER enter sample mode
+  const isFree = Boolean(!book || book.tier !== 'paid' || book.price === 'FREE' || String(book.id).startsWith('pg-') || String(book.id).startsWith('book-free-'));
+  if (isFree) {
+    window.__lireaSampleMode = false;
+    const banner = document.getElementById('reader-sample-banner');
+    if (banner) banner.style.display = 'none';
+    const paywall = document.getElementById('reader-sample-paywall');
+    if (paywall) paywall.style.display = 'none';
+    if (typeof window.openBookInReader === 'function') {
+      window.openBookInReader(book.id || bookId);
+    }
+    return;
+  }
+
   window.__lireaSampleMode = true;
   window.__lireaSampleBookId = book.id || bookId;
 
@@ -636,6 +650,15 @@ export function showReaderSampleBanner(book) {
   const banner = document.getElementById('reader-sample-banner');
   const priceText = document.getElementById('sample-banner-price-text');
   if (!banner) return;
+
+  // Never show sample banner on free books
+  const isFree = Boolean(!book || book.tier !== 'paid' || book.price === 'FREE' || String(book.id).startsWith('pg-') || String(book.id).startsWith('book-free-'));
+  if (isFree) {
+    banner.style.display = 'none';
+    const readerModal = document.getElementById('reader-modal');
+    if (readerModal) readerModal.classList.remove('is-sample');
+    return;
+  }
 
   if (priceText) {
     const priceStr = formatPrice(book.price || 12.99);
@@ -666,6 +689,14 @@ export function showReaderSamplePaywall(book) {
   const buyBtn = document.getElementById('sample-paywall-buy-btn');
   const libraryBtn = document.getElementById('sample-paywall-library-btn');
   if (!paywall) return;
+
+  // Free books must NEVER trigger a paywall
+  const isFree = Boolean(!book || book.tier !== 'paid' || book.price === 'FREE' || String(book.id).startsWith('pg-') || String(book.id).startsWith('book-free-'));
+  if (isFree) {
+    paywall.style.display = 'none';
+    paywall.setAttribute('aria-hidden', 'true');
+    return;
+  }
 
   if (titleEl) titleEl.textContent = `Enjoyed "${book.title}"?`;
   if (priceEl) priceEl.textContent = formatPrice(book.price || 12.99);

@@ -14,7 +14,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/19033/pg19033.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/19033",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 10
   },
   {
     "id": "pg-12",
@@ -31,7 +32,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/12/pg12.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/12",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 13
   },
   {
     "id": "pg-43936",
@@ -48,7 +50,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/43936/pg43936.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/43936",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 26
   },
   {
     "id": "pg-54",
@@ -57,7 +60,7 @@
     "title": "The Marvelous Land of Oz",
     "author": "L. Frank Baum",
     "category": "Fantasy Storybook",
-    "pages": 288,
+    "pages": 464,
     "visuals": "John R. Neill (16 color plates + 100+ inline drawings)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -65,7 +68,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/54/pg54.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/54",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 58
   },
   {
     "id": "pg-33361",
@@ -74,7 +78,7 @@
     "title": "Ozma of Oz",
     "author": "L. Frank Baum",
     "category": "Fantasy Storybook",
-    "pages": 272,
+    "pages": 424,
     "visuals": "John R. Neill (110+ color inline illustrations)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -82,7 +86,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/33361/pg33361.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/33361",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 53
   },
   {
     "id": "pg-40739",
@@ -91,7 +96,7 @@
     "title": "Peter and Wendy (Peter Pan)",
     "author": "J.M. Barrie",
     "category": "Fantasy Storybook",
-    "pages": 240,
+    "pages": 920,
     "visuals": "F.D. Bedford (12 full-page plates)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -99,7 +104,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/40739/pg40739.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/40739",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 115
   },
   {
     "id": "pg-1332",
@@ -116,7 +122,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/1332/pg1332.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1332",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 10
   },
   {
     "id": "pg-27805",
@@ -133,7 +140,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/27805/pg27805.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/27805",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 4
   },
   {
     "id": "pg-236",
@@ -142,7 +150,7 @@
     "title": "The Jungle Book",
     "author": "Rudyard Kipling",
     "category": "Adventure Storybook",
-    "pages": 212,
+    "pages": 312,
     "visuals": "John Lockwood Kipling & W.H. Drake (35 illustrations)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -150,7 +158,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/236/pg236.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/236",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 39
   },
   {
     "id": "pg-37364",
@@ -159,7 +168,7 @@
     "title": "The Second Jungle Book",
     "author": "Rudyard Kipling",
     "category": "Adventure Storybook",
-    "pages": 240,
+    "pages": 384,
     "visuals": "John Lockwood Kipling (Chapter headpieces & plates)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -167,7 +176,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/37364/pg37364.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/37364",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 48
   },
   {
     "id": "pg-2781",
@@ -176,7 +186,7 @@
     "title": "Just So Stories",
     "author": "Rudyard Kipling",
     "category": "Illustrated Fables",
-    "pages": 208,
+    "pages": 232,
     "visuals": "Rudyard Kipling (22 author-drawn ink plates + captions)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -184,7 +194,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/2781/pg2781.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/2781",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 29
   },
   {
     "id": "pg-14838",
@@ -201,7 +212,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/14838/pg14838.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/14838",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 5
   },
   {
     "id": "pg-16865",
@@ -210,7 +222,7 @@
     "title": "The Adventures of Pinocchio",
     "author": "Carlo Collodi",
     "category": "Children's Fantasy",
-    "pages": 230,
+    "pages": 296,
     "visuals": "Enrico Mazzanti / Attilio Mussino (70+ ink drawings)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -218,7 +230,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/16865/pg16865.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/16865",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 37
   },
   {
     "id": "pg-5314",
@@ -227,7 +240,7 @@
     "title": "Grimms' Fairy Tales",
     "author": "Jacob & Wilhelm Grimm",
     "category": "Folklore & Fairy Tales",
-    "pages": 420,
+    "pages": 640,
     "visuals": "Arthur Rackham / Walter Crane (40 color plates + 55 ink drawings)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -235,7 +248,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/5314/pg5314.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/5314",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 80
   },
   {
     "id": "pg-32572",
@@ -244,7 +258,7 @@
     "title": "Hans Christian Andersen's Fairy Tales",
     "author": "Hans Christian Andersen",
     "category": "Folklore & Fairy Tales",
-    "pages": 380,
+    "pages": 392,
     "visuals": "Kay Nielsen / W. Heath Robinson (Color plates + silhouettes)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -252,7 +266,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/32572/pg32572.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/32572",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 49
   },
   {
     "id": "pg-128",
@@ -261,7 +276,7 @@
     "title": "The Arabian Nights (One Thousand and One Nights)",
     "author": "Andrew Lang (Ed.)",
     "category": "Mythology & Folklore",
-    "pages": 440,
+    "pages": 600,
     "visuals": "H.J. Ford (66 full-page and inline plates)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -269,7 +284,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/128/pg128.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/128",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 75
   },
   {
     "id": "pg-503",
@@ -286,7 +302,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/503/pg503.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/503",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 6
   },
   {
     "id": "pg-30580",
@@ -303,7 +320,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/30580/pg30580.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/30580",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 35
   },
   {
     "id": "pg-11339",
@@ -312,7 +330,7 @@
     "title": "Aesop's Fables",
     "author": "Aesop (V.S. Vernon Jones trans.)",
     "category": "Illustrated Fables",
-    "pages": 224,
+    "pages": 336,
     "visuals": "Arthur Rackham (13 color plates + 53 black-and-white drawings)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -320,7 +338,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/11339/pg11339.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/11339",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 42
   },
   {
     "id": "pg-34339",
@@ -329,7 +348,7 @@
     "title": "The Princess and the Goblin",
     "author": "George MacDonald",
     "category": "Fantasy Novel",
-    "pages": 248,
+    "pages": 272,
     "visuals": "Arthur Hughes / Jessie Willcox Smith (30 wood engravings)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -337,7 +356,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/34339/pg34339.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/34339",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 34
   },
   {
     "id": "pg-18614",
@@ -354,7 +374,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/18614/pg18614.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/18614",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 14
   },
   {
     "id": "pg-30973",
@@ -363,7 +384,7 @@
     "title": "East of the Sun and West of the Moon",
     "author": "P.C. Asbjørnsen & J.E. Moe",
     "category": "Nordic Folklore",
-    "pages": 208,
+    "pages": 296,
     "visuals": "Kay Nielsen (25 Art Nouveau color plates + line art)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -371,7 +392,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/30973/pg30973.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/30973",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 37
   },
   {
     "id": "pg-32242",
@@ -380,7 +402,7 @@
     "title": "A Wonder-Book for Girls and Boys",
     "author": "Nathaniel Hawthorne",
     "category": "Classical Mythology",
-    "pages": 210,
+    "pages": 280,
     "visuals": "Walter Crane (60 Art Nouveau color plates & decorative borders)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -388,7 +410,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/32242/pg32242.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/32242",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 35
   },
   {
     "id": "pg-36309",
@@ -405,7 +428,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/36309/pg36309.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/36309",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 10
   },
   {
     "id": "pg-67098",
@@ -422,7 +446,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/67098/pg67098.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/67098",
     "genreGroup": "fantasy",
-    "genreLabel": "Fantasy & Storybooks"
+    "genreLabel": "Fantasy & Storybooks",
+    "chapterCount": 16
   },
   {
     "id": "pg-27780",
@@ -431,7 +456,7 @@
     "title": "Treasure Island",
     "author": "Robert Louis Stevenson",
     "category": "Adventure Novel",
-    "pages": 290,
+    "pages": 376,
     "visuals": "N.C. Wyeth (14 color plates + Treasure Island map)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -439,7 +464,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/27780/pg27780.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/27780",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 47
   },
   {
     "id": "pg-56562",
@@ -448,7 +474,7 @@
     "title": "Kidnapped",
     "author": "Robert Louis Stevenson",
     "category": "Historical Adventure",
-    "pages": 310,
+    "pages": 312,
     "visuals": "N.C. Wyeth (14 plates + folding map of David Balfour's route)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -456,7 +482,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/56562/pg56562.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/56562",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 39
   },
   {
     "id": "pg-2488",
@@ -473,7 +500,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/2488/pg2488.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/2488",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 48
   },
   {
     "id": "pg-4791",
@@ -482,7 +510,7 @@
     "title": "Journey to the Center of the Earth",
     "author": "Jules Verne",
     "category": "Sci-Fi Adventure",
-    "pages": 300,
+    "pages": 752,
     "visuals": "Édouard Riou (56 engravings + Runic cipher diagrams)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -490,7 +518,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/4791/pg4791.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/4791",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 94
   },
   {
     "id": "pg-8993",
@@ -507,7 +536,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/8993/pg8993.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/8993",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 69
   },
   {
     "id": "pg-2083",
@@ -516,7 +546,7 @@
     "title": "Around the World in Eighty Days",
     "author": "Jules Verne",
     "category": "Adventure Novel",
-    "pages": 256,
+    "pages": 536,
     "visuals": "Alphonse de Neuville & Léon Benett (55 illustrations + route map)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -524,7 +554,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/2083/pg2083.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/2083",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 67
   },
   {
     "id": "pg-16457",
@@ -541,7 +572,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/16457/pg16457.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/16457",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 26
   },
   {
     "id": "pg-48320",
@@ -558,7 +590,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/48320/pg48320.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/48320",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 3
   },
   {
     "id": "pg-2347",
@@ -575,7 +608,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/2347/pg2347.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/2347",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 10
   },
   {
     "id": "pg-108",
@@ -584,7 +618,7 @@
     "title": "The Return of Sherlock Holmes",
     "author": "Arthur Conan Doyle",
     "category": "Mystery & Detective",
-    "pages": 340,
+    "pages": 832,
     "visuals": "Sidney Paget (Includes The Dancing Men stick-figure ciphers)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -592,7 +626,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/108/pg108.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/108",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 104
   },
   {
     "id": "pg-3070",
@@ -609,7 +644,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/3070/pg3070.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/3070",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 16
   },
   {
     "id": "pg-2166",
@@ -626,7 +662,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/2166/pg2166.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/2166",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 27
   },
   {
     "id": "pg-17157",
@@ -643,7 +680,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/17157/pg17157.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/17157",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 37
   },
   {
     "id": "pg-70841",
@@ -652,7 +690,7 @@
     "title": "Robinson Crusoe",
     "author": "Daniel Defoe",
     "category": "Survival Classic",
-    "pages": 350,
+    "pages": 440,
     "visuals": "N.C. Wyeth / Walter Paget (120 illustrations)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -660,7 +698,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/70841/pg70841.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/70841",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 55
   },
   {
     "id": "pg-11703",
@@ -669,7 +708,7 @@
     "title": "The Swiss Family Robinson",
     "author": "Johann David Wyss",
     "category": "Family Adventure",
-    "pages": 380,
+    "pages": 464,
     "visuals": "Louis Rhead (80+ botanical/animal drawings + island map)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -677,7 +716,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/11703/pg11703.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/11703",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 58
   },
   {
     "id": "pg-74",
@@ -686,7 +726,7 @@
     "title": "The Adventures of Tom Sawyer",
     "author": "Mark Twain",
     "category": "Classic Fiction",
-    "pages": 275,
+    "pages": 440,
     "visuals": "True Williams (161 original first-edition inline drawings)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -694,7 +734,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/74/pg74.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/74",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 55
   },
   {
     "id": "pg-76",
@@ -703,7 +744,7 @@
     "title": "Adventures of Huckleberry Finn",
     "author": "Mark Twain",
     "category": "Classic Fiction",
-    "pages": 366,
+    "pages": 680,
     "visuals": "E.W. Kemble (174 original inline ink sketches)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -711,7 +752,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/76/pg76.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/76",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 85
   },
   {
     "id": "pg-86",
@@ -728,7 +770,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/86/pg86.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/86",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 45
   },
   {
     "id": "pg-10148",
@@ -737,7 +780,7 @@
     "title": "The Merry Adventures of Robin Hood",
     "author": "Howard Pyle",
     "category": "Historical Adventure",
-    "pages": 340,
+    "pages": 552,
     "visuals": "Howard Pyle (50+ full-page Renaissance-style woodcut plates)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -745,7 +788,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/10148/pg10148.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/10148",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 69
   },
   {
     "id": "pg-60184",
@@ -762,7 +806,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/60184/pg60184.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/60184",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 13
   },
   {
     "id": "pg-502",
@@ -771,7 +816,7 @@
     "title": "Men of Iron",
     "author": "Howard Pyle",
     "category": "Historical Fiction",
-    "pages": 260,
+    "pages": 680,
     "visuals": "Howard Pyle (20 full-page medieval armor & castle plates)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -779,7 +824,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/502/pg502.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/502",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 85
   },
   {
     "id": "pg-1184",
@@ -796,7 +842,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/1184/pg1184.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1184",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 123
   },
   {
     "id": "pg-18997",
@@ -805,7 +852,7 @@
     "title": "The Three Musketeers",
     "author": "Alexandre Dumas",
     "category": "Historical Adventure",
-    "pages": 680,
+    "pages": 1080,
     "visuals": "Maurice Leloir (250 wood-engraved illustrations)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -813,7 +860,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/18997/pg18997.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/18997",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 135
   },
   {
     "id": "pg-33318",
@@ -830,7 +878,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/33318/pg33318.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/33318",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 17
   },
   {
     "id": "pg-62",
@@ -847,7 +896,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/62/pg62.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/62",
     "genreGroup": "adventure",
-    "genreLabel": "Adventure & Sci-Fi"
+    "genreLabel": "Adventure & Sci-Fi",
+    "chapterCount": 30
   },
   {
     "id": "pg-45506",
@@ -856,7 +906,7 @@
     "title": "Flatland: A Romance of Many Dimensions",
     "author": "Edwin A. Abbott",
     "category": "Mathematical Sci-Fi",
-    "pages": 128,
+    "pages": 136,
     "visuals": "Edwin A. Abbott (30+ geometric 2D/3D mathematical diagrams)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -864,7 +914,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/45506/pg45506.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/45506",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 17
   },
   {
     "id": "pg-1079",
@@ -873,7 +924,7 @@
     "title": "The Life and Opinions of Tristram Shandy",
     "author": "Laurence Sterne",
     "category": "Experimental Novel",
-    "pages": 540,
+    "pages": 1024,
     "visuals": "George Cruikshank (Plot-line graphs, marbled page, typography art)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -881,7 +932,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/1079/pg1079.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1079",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 128
   },
   {
     "id": "pg-996",
@@ -890,7 +942,7 @@
     "title": "Don Quixote",
     "author": "Miguel de Cervantes",
     "category": "Literary Masterpiece",
-    "pages": 940,
+    "pages": 1872,
     "visuals": "Gustave Doré (377 dramatic full-page and inline engravings)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -898,7 +950,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/996/pg996.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/996",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 234
   },
   {
     "id": "pg-8800",
@@ -907,7 +960,7 @@
     "title": "The Divine Comedy (Inferno, Purgatorio, Paradiso)",
     "author": "Dante Alighieri",
     "category": "Epic Poetry / Classic",
-    "pages": 520,
+    "pages": 832,
     "visuals": "Gustave Doré (135 full-page plates + cosmological diagrams)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -915,7 +968,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/8800/pg8800.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/8800",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 104
   },
   {
     "id": "pg-8710",
@@ -932,7 +986,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/8710/pg8710.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/8710",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 26
   },
   {
     "id": "pg-24022",
@@ -941,7 +996,7 @@
     "title": "A Christmas Carol",
     "author": "Charles Dickens",
     "category": "Classic Novella",
-    "pages": 120,
+    "pages": 248,
     "visuals": "John Leech / Arthur Rackham (Hand-colored etchings & woodcuts)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -949,7 +1004,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/24022/pg24022.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/24022",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 31
   },
   {
     "id": "pg-47529",
@@ -966,7 +1022,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/47529/pg47529.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/47529",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 20
   },
   {
     "id": "pg-766",
@@ -983,7 +1040,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/766/pg766.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/766",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 65
   },
   {
     "id": "pg-1400",
@@ -1000,7 +1058,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/1400/pg1400.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1400",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 60
   },
   {
     "id": "pg-1023",
@@ -1017,7 +1076,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/1023/pg1023.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1023",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 68
   },
   {
     "id": "pg-599",
@@ -1034,7 +1094,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/599/pg599.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/599",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 69
   },
   {
     "id": "pg-135",
@@ -1043,7 +1104,7 @@
     "title": "Les Misérables (Original Illustrated Edition)",
     "author": "Victor Hugo",
     "category": "Historical Masterpiece",
-    "pages": 1350,
+    "pages": 3512,
     "visuals": "Émile Bayard (200 wood engravings including the famous \"Cosette\")",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -1051,7 +1112,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/135/pg135.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/135",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 439
   },
   {
     "id": "pg-2610",
@@ -1060,7 +1122,7 @@
     "title": "The Hunchback of Notre-Dame",
     "author": "Victor Hugo",
     "category": "Gothic Novel",
-    "pages": 540,
+    "pages": 632,
     "visuals": "Luc-Olivier Merson & Gustave Brion (70 architectural engravings)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -1068,7 +1130,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/2610/pg2610.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/2610",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 79
   },
   {
     "id": "pg-15",
@@ -1077,7 +1140,7 @@
     "title": "Moby-Dick; or, The Whale",
     "author": "Herman Melville",
     "category": "Adventure Masterpiece",
-    "pages": 620,
+    "pages": 1200,
     "visuals": "Rockwell Kent (280 stark black-and-white woodcut diagrams/art)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -1085,7 +1148,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/15/pg15.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/15",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 150
   },
   {
     "id": "pg-42671",
@@ -1094,7 +1158,7 @@
     "title": "Pride and Prejudice (Peacock Edition)",
     "author": "Jane Austen",
     "category": "Classic Romance",
-    "pages": 390,
+    "pages": 496,
     "visuals": "Hugh Thomson (160 pen-and-ink illustrations)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -1102,7 +1166,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/42671/pg42671.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/42671",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 62
   },
   {
     "id": "pg-1260",
@@ -1119,7 +1184,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/1260/pg1260.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1260",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 39
   },
   {
     "id": "pg-37106",
@@ -1136,7 +1202,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/37106/pg37106.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/37106",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 4
   },
   {
     "id": "pg-11860",
@@ -1153,7 +1220,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/11860/pg11860.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/11860",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 17
   },
   {
     "id": "pg-215",
@@ -1170,7 +1238,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/215/pg215.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/215",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 8
   },
   {
     "id": "pg-1074",
@@ -1179,7 +1248,7 @@
     "title": "White Fang",
     "author": "Jack London",
     "category": "Adventure Novel",
-    "pages": 260,
+    "pages": 320,
     "visuals": "Charles Livingston Bull (Tinted plates & wilderness vignettes)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -1187,7 +1256,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/1074/pg1074.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1074",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 40
   },
   {
     "id": "pg-2048",
@@ -1196,7 +1266,7 @@
     "title": "The Legend of Sleepy Hollow & Rip Van Winkle",
     "author": "Washington Irving",
     "category": "American Folklore",
-    "pages": 160,
+    "pages": 368,
     "visuals": "Arthur Rackham / N.C. Wyeth (60+ color plates & ink drawings)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -1204,7 +1274,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/2048/pg2048.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/2048",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 46
   },
   {
     "id": "pg-6520",
@@ -1221,7 +1292,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/6520/pg6520.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/6520",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 20
   },
   {
     "id": "pg-62514",
@@ -1238,7 +1310,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/62514/pg62514.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/62514",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 3
   },
   {
     "id": "pg-48511",
@@ -1247,7 +1320,7 @@
     "title": "Vikram and the Vampire (Baital Pachisi)",
     "author": "Sir Richard F. Burton (Adap.)",
     "category": "Indian Folklore",
-    "pages": 280,
+    "pages": 424,
     "visuals": "Ernest Griset (33 dramatic Gothic-Indian wood engravings)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -1255,7 +1328,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/48511/pg48511.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/48511",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 53
   },
   {
     "id": "pg-7128",
@@ -1272,7 +1346,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/7128/pg7128.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/7128",
     "genreGroup": "classics",
-    "genreLabel": "World Literature"
+    "genreLabel": "World Literature",
+    "chapterCount": 3
   },
   {
     "id": "pg-14474",
@@ -1289,7 +1364,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/14474/pg14474.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/14474",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 10
   },
   {
     "id": "pg-63207",
@@ -1306,7 +1382,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/63207/pg63207.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/63207",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 27
   },
   {
     "id": "pg-27900",
@@ -1323,7 +1400,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/27900/pg27900.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/27900",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 30
   },
   {
     "id": "pg-16713",
@@ -1332,7 +1410,7 @@
     "title": "Amusements in Mathematics",
     "author": "Henry Ernest Dudeney",
     "category": "Math & Logic Puzzles",
-    "pages": 268,
+    "pages": 1176,
     "visuals": "H.E. Dudeney (430 geometric puzzles, chessboard diagrams & graphs)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -1340,7 +1418,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/16713/pg16713.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/16713",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 147
   },
   {
     "id": "pg-67886",
@@ -1349,7 +1428,7 @@
     "title": "Sam Loyd's Cyclopedia of 5000 Puzzles",
     "author": "Sam Loyd",
     "category": "Puzzle Compendium",
-    "pages": 700,
+    "pages": 1056,
     "visuals": "Sam Loyd (Thousands of visual brainteasers & mechanical diagrams)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -1357,7 +1436,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/67886/pg67886.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/67886",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 132
   },
   {
     "id": "pg-33870",
@@ -1374,7 +1454,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/33870/pg33870.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/33870",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 15
   },
   {
     "id": "pg-5614",
@@ -1391,7 +1472,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/5614/pg5614.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/5614",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 21
   },
   {
     "id": "pg-5001",
@@ -1408,7 +1490,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/5001/pg5001.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/5001",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 9
   },
   {
     "id": "pg-22764",
@@ -1425,7 +1508,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/22764/pg22764.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/22764",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 31
   },
   {
     "id": "pg-1227",
@@ -1442,7 +1526,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/1227/pg1227.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1227",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 18
   },
   {
     "id": "pg-3704",
@@ -1459,7 +1544,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/3704/pg3704.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/3704",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 44
   },
   {
     "id": "pg-14565",
@@ -1476,7 +1562,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/14565/pg14565.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/14565",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 78
   },
   {
     "id": "pg-25438",
@@ -1493,7 +1580,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/25438/pg25438.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/25438",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 17
   },
   {
     "id": "pg-21076",
@@ -1510,7 +1598,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/21076/pg21076.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/21076",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 9
   },
   {
     "id": "pg-30541",
@@ -1527,7 +1616,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/30541/pg30541.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/30541",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 50
   },
   {
     "id": "pg-8700",
@@ -1544,7 +1634,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/8700/pg8700.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/8700",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 9
   },
   {
     "id": "pg-5000",
@@ -1561,7 +1652,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/5000/pg5000.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/5000",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 8
   },
   {
     "id": "pg-15491",
@@ -1570,7 +1662,7 @@
     "title": "Micrographia",
     "author": "Robert Hooke",
     "category": "Classic Science",
-    "pages": 270,
+    "pages": 416,
     "visuals": "Robert Hooke (38 detailed copperplate microscopic diagrams, including the Flea)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -1578,7 +1670,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/15491/pg15491.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/15491",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 52
   },
   {
     "id": "pg-43440",
@@ -1595,7 +1688,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/43440/pg43440.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/43440",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 20
   },
   {
     "id": "pg-29492",
@@ -1612,7 +1706,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/29492/pg29492.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/29492",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 10
   },
   {
     "id": "pg-65993",
@@ -1621,7 +1716,7 @@
     "title": "Scouting for Boys (1908 Original Edition)",
     "author": "Robert Baden-Powell",
     "category": "Outdoor Skills",
-    "pages": 340,
+    "pages": 384,
     "visuals": "Robert Baden-Powell (200+ knot diagrams, tracking signs & camp maps)",
     "tier": "free",
     "format": "Illustrated EPUB3",
@@ -1629,7 +1724,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/65993/pg65993.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/65993",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 48
   },
   {
     "id": "pg-18525",
@@ -1646,7 +1742,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/18525/pg18525.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/18525",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 16
   },
   {
     "id": "pg-17405",
@@ -1663,7 +1760,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/17405/pg17405.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/17405",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 13
   },
   {
     "id": "pg-33504",
@@ -1680,7 +1778,8 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/33504/pg33504.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/33504",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 26
   },
   {
     "id": "pg-28247",
@@ -1697,6 +1796,7 @@
     "coverUrl": "https://www.gutenberg.org/cache/epub/28247/pg28247.cover.medium.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/28247",
     "genreGroup": "science",
-    "genreLabel": "Science & Strategy"
+    "genreLabel": "Science & Strategy",
+    "chapterCount": 46
   }
 ]

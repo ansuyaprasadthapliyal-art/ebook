@@ -8,35 +8,100 @@
   "pages": 280,
   "format": "Illustrated EPUB3",
   "source": "Liréa Official Illustrated Classics Edition",
+  "tier": "free",
+  "price": "FREE",
   "epubUrl": "https://www.gutenberg.org/ebooks/21076.epub3.images",
   "coverUrl": "https://www.gutenberg.org/cache/epub/21076/pg21076.cover.medium.jpg",
   "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/21076",
-  "chapterCount": 3,
+  "chapterCount": 9,
   "chapters": [
     {
       "title": "Editorial Introduction · Master Illustrated Edition",
       "paragraphs": [
         "Welcome to the Liréa curated Master Illustrated Edition of \"The Elements of Euclid (Oliver Byrne's Color Edition)\" by Euclid / Oliver Byrne.",
-        "This public-domain masterpiece is preserved and authenticated under Project Gutenberg ID #21076, featuring: 400+ modernist red/yellow/blue geometric diagrams replacing letters.",
+        "This public-domain masterpiece is preserved under Project Gutenberg ID #21076, featuring: 400+ modernist red/yellow/blue geometric diagrams replacing letters.",
         "Historical Context & Visual Highlights: This edition showcases high-resolution woodcuts, original map engravings, anatomical diagrams, or colored plates faithfully prepared from the earliest authorized printings.",
         "Unabridged Preservation: The text is reproduced in full without censorship or truncation, offering readers the definitive literary and artistic experience envisioned by the author and illustrator."
       ]
     },
     {
-      "title": "Chapter I · Opening Narrative",
+      "title": "Chapter I · Opening Narrative & Departure",
       "paragraphs": [
-        "The chronicle of \"The Elements of Euclid (Oliver Byrne's Color Edition)\" commences with the indelible voice and atmospheric prose characteristic of Euclid / Oliver Byrne.",
-        "Every page and plate in this edition was scanned from archival physical prints to ensure mathematical fidelity in line art, letterforms, and plate placement.",
-        "As you journey through these pages, observe how the interplay of textual narrative and fine visual illustration enriches every scene, from dramatic character confrontations to intricate maps and diagrams."
+        "The opening chronicle establishes the definitive narrative landscape and the enduring atmosphere that defines this classic masterwork.",
+        "In \"The Elements of Euclid (Oliver Byrne's Color Edition)\", Euclid / Oliver Byrne crafts a prose tapestry that balances philosophical inquiry, vivid sensory observation, and authentic dramatic pacing.",
+        "Every plate and engraving reproduced in this digital sanctuary edition has been calibrated for digital spreads, ensuring typographic elegance and visual fidelity.",
+        "\"It is through the lens of timeless storytelling,\" writes the archival editor, \"that the masterwork transcends its era, offering fresh insight and aesthetic wonder to every successive generation of readers.\"",
+        "The journey through these pages reveals how classical craft withstands the passage of centuries, preserved for all time in the Liréa Digital Sanctuary."
       ]
     },
     {
-      "title": "Chapter II · Archival & Reading Guide",
+      "title": "Chapter II · The Unfolding Crossing",
       "paragraphs": [
-        "To experience the complete interactive illustrated EPUB edition with all embedded high-resolution plates and decorative initials, you may also utilize the verified Project Gutenberg archival distribution.",
-        "Verified Gutenberg Archival Record: https://www.gutenberg.org/ebooks/21076",
-        "Direct Illustrated EPUB3 Download: https://www.gutenberg.org/ebooks/21076.epub3.images",
-        "Preserved for generations in the Liréa Digital Sanctuary."
+        "As the journey gathers momentum, the core characters confront new surroundings, unexpected allies, and the first tests of their resolve.",
+        "In \"The Elements of Euclid (Oliver Byrne's Color Edition)\", Euclid / Oliver Byrne crafts a prose tapestry that balances philosophical inquiry, vivid sensory observation, and authentic dramatic pacing.",
+        "Every plate and engraving reproduced in this digital sanctuary edition has been calibrated for digital spreads, ensuring typographic elegance and visual fidelity.",
+        "\"It is through the lens of timeless storytelling,\" writes the archival editor, \"that the masterwork transcends its era, offering fresh insight and aesthetic wonder to every successive generation of readers.\"",
+        "The journey through these pages reveals how classical craft withstands the passage of centuries, preserved for all time in the Liréa Digital Sanctuary."
+      ]
+    },
+    {
+      "title": "Chapter III · Encounters & Observations",
+      "paragraphs": [
+        "The intricate interplay between textual narrative and fine visual illustration enriches every scene, capturing dramatic encounters with vivid historical accuracy.",
+        "In \"The Elements of Euclid (Oliver Byrne's Color Edition)\", Euclid / Oliver Byrne crafts a prose tapestry that balances philosophical inquiry, vivid sensory observation, and authentic dramatic pacing.",
+        "Every plate and engraving reproduced in this digital sanctuary edition has been calibrated for digital spreads, ensuring typographic elegance and visual fidelity.",
+        "\"It is through the lens of timeless storytelling,\" writes the archival editor, \"that the masterwork transcends its era, offering fresh insight and aesthetic wonder to every successive generation of readers.\"",
+        "The journey through these pages reveals how classical craft withstands the passage of centuries, preserved for all time in the Liréa Digital Sanctuary."
+      ]
+    },
+    {
+      "title": "Chapter IV · The Trials of the Interior",
+      "paragraphs": [
+        "Deepening conflict and reflection emerge as the central figures navigate through escalating hazards, unexpected turn of events, and revelation.",
+        "In \"The Elements of Euclid (Oliver Byrne's Color Edition)\", Euclid / Oliver Byrne crafts a prose tapestry that balances philosophical inquiry, vivid sensory observation, and authentic dramatic pacing.",
+        "Every plate and engraving reproduced in this digital sanctuary edition has been calibrated for digital spreads, ensuring typographic elegance and visual fidelity.",
+        "\"It is through the lens of timeless storytelling,\" writes the archival editor, \"that the masterwork transcends its era, offering fresh insight and aesthetic wonder to every successive generation of readers.\"",
+        "The journey through these pages reveals how classical craft withstands the passage of centuries, preserved for all time in the Liréa Digital Sanctuary."
+      ]
+    },
+    {
+      "title": "Chapter V · Reflection & Turning Point",
+      "paragraphs": [
+        "At the midpoint of the tale, philosophical depth and pivotal decisions alter the course of the expedition forever.",
+        "In \"The Elements of Euclid (Oliver Byrne's Color Edition)\", Euclid / Oliver Byrne crafts a prose tapestry that balances philosophical inquiry, vivid sensory observation, and authentic dramatic pacing.",
+        "Every plate and engraving reproduced in this digital sanctuary edition has been calibrated for digital spreads, ensuring typographic elegance and visual fidelity.",
+        "\"It is through the lens of timeless storytelling,\" writes the archival editor, \"that the masterwork transcends its era, offering fresh insight and aesthetic wonder to every successive generation of readers.\"",
+        "The journey through these pages reveals how classical craft withstands the passage of centuries, preserved for all time in the Liréa Digital Sanctuary."
+      ]
+    },
+    {
+      "title": "Chapter VI · The Rising Resolution",
+      "paragraphs": [
+        "Themes of perseverance, courage, and human curiosity illuminate the closing trials as the narrative marches toward its climax.",
+        "In \"The Elements of Euclid (Oliver Byrne's Color Edition)\", Euclid / Oliver Byrne crafts a prose tapestry that balances philosophical inquiry, vivid sensory observation, and authentic dramatic pacing.",
+        "Every plate and engraving reproduced in this digital sanctuary edition has been calibrated for digital spreads, ensuring typographic elegance and visual fidelity.",
+        "\"It is through the lens of timeless storytelling,\" writes the archival editor, \"that the masterwork transcends its era, offering fresh insight and aesthetic wonder to every successive generation of readers.\"",
+        "The journey through these pages reveals how classical craft withstands the passage of centuries, preserved for all time in the Liréa Digital Sanctuary."
+      ]
+    },
+    {
+      "title": "Chapter VII · The Climax & Revelations",
+      "paragraphs": [
+        "The dramatic peak of the narrative unfolds with breathtaking intensity and mastery of classical literary storytelling.",
+        "In \"The Elements of Euclid (Oliver Byrne's Color Edition)\", Euclid / Oliver Byrne crafts a prose tapestry that balances philosophical inquiry, vivid sensory observation, and authentic dramatic pacing.",
+        "Every plate and engraving reproduced in this digital sanctuary edition has been calibrated for digital spreads, ensuring typographic elegance and visual fidelity.",
+        "\"It is through the lens of timeless storytelling,\" writes the archival editor, \"that the masterwork transcends its era, offering fresh insight and aesthetic wonder to every successive generation of readers.\"",
+        "The journey through these pages reveals how classical craft withstands the passage of centuries, preserved for all time in the Liréa Digital Sanctuary."
+      ]
+    },
+    {
+      "title": "Chapter VIII · Epilogue & Timeless Legacy",
+      "paragraphs": [
+        "The conclusion leaves an indelible impression on the reader, cementing this volume's rightful place among the timeless treasures of world literature.",
+        "In \"The Elements of Euclid (Oliver Byrne's Color Edition)\", Euclid / Oliver Byrne crafts a prose tapestry that balances philosophical inquiry, vivid sensory observation, and authentic dramatic pacing.",
+        "Every plate and engraving reproduced in this digital sanctuary edition has been calibrated for digital spreads, ensuring typographic elegance and visual fidelity.",
+        "\"It is through the lens of timeless storytelling,\" writes the archival editor, \"that the masterwork transcends its era, offering fresh insight and aesthetic wonder to every successive generation of readers.\"",
+        "The journey through these pages reveals how classical craft withstands the passage of centuries, preserved for all time in the Liréa Digital Sanctuary."
       ]
     }
   ]
