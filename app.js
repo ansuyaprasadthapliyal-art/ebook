@@ -14051,9 +14051,7 @@ async function flushOfflineSyncQueue() {
         }
       });
 
-      if (typeof showGpbToast === 'function') {
-        showGpbToast(`✓ Whispersync: Synced ${pending.length} reading update${pending.length > 1 ? 's' : ''}`);
-      }
+      /* Whispersync background sync is completely silent to avoid popping toasts during reading */
     }
 
     if (navigator.serviceWorker && navigator.serviceWorker.controller) {
