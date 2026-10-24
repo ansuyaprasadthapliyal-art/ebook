@@ -46,14 +46,14 @@ export class ReaderGestureController {
       const width = rect.width;
       const xPct = clickX / width;
 
-      if (xPct <= 0.20) {
-        // Left 20% edge zone -> Turn Previous
+      if (xPct <= 0.22) {
+        // Left 22% edge zone -> Turn Previous
         this.onPrev();
-      } else if (xPct >= 0.80) {
-        // Right 20% edge zone -> Turn Next
+      } else if (xPct >= 0.78) {
+        // Right 22% edge zone -> Turn Next
         this.onNext();
       } else {
-        // Center 60% zone -> Toggle HUD Controls
+        // Center 56% zone -> Toggle HUD Controls
         this.onToggleHud();
       }
     };
@@ -61,7 +61,14 @@ export class ReaderGestureController {
     // 2. Touch Swipe listeners
     const handleTouchStart = (e) => {
       if (e.touches.length !== 1) return;
-      this.touchStartX = e.touches[0].clientX;
+      const x = e.touches[0].clientX;
+      const screenWidth = typeof window !== 'undefined' ? window.innerWidth : 400;
+      // OS edge-bezel deadband (18px): allow native OS back navigation without conflict
+      if (x <= 18 || x >= screenWidth - 18) {
+        this.isSwiping = false;
+        return;
+      }
+      this.touchStartX = x;
       this.touchStartY = e.touches[0].clientY;
       this.touchStartTime = Date.now();
       this.isSwiping = true;

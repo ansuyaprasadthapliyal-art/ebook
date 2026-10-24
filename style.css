@@ -24467,3 +24467,391 @@ html:not(.authenticated) #main-site:not(.authenticated-active) {
     padding: 12px 14px 20px !important;
   }
 }
+
+
+/* ========================================================
+   LIRÉA LUXURY TABLE OF CONTENTS / INDEX (#toc-drawer)
+   Bespoke editorial index with chapter filtering & page navigation
+   ======================================================== */
+.lirea-luxury-toc,
+.gpb-fullscreen-toc,
+.gpb-fullscreen-nav-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: #101114 !important;
+  background: radial-gradient(circle at 50% -10%, #1e1f26 0%, #101114 60%, #0a0b0d 100%) !important;
+  color: #f2eee8 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  z-index: 290 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transform: translateY(12px) !important;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.lirea-luxury-toc.open,
+.gpb-fullscreen-toc.open,
+.gpb-fullscreen-nav-modal.open {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+
+/* Header */
+.lirea-toc-header,
+.gpb-toc-topbar,
+.gpb-nav-modal-header {
+  display: grid !important;
+  grid-template-columns: 140px 1fr 140px !important;
+  align-items: center !important;
+  padding: 16px 28px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(16, 17, 20, 0.94) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  z-index: 5 !important;
+}
+
+.lirea-toc-header-left {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.lirea-toc-back-btn,
+.gpb-back-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 20px !important;
+  padding: 7px 15px !important;
+  color: #d1cbc1 !important;
+  font-family: var(--font-sans, system-ui) !important;
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.lirea-toc-back-btn:hover,
+.gpb-back-btn:hover {
+  background: rgba(212, 163, 115, 0.16) !important;
+  border-color: rgba(212, 163, 115, 0.4) !important;
+  color: #f7f3ed !important;
+  transform: translateX(-2px) !important;
+}
+
+.lirea-toc-header-center {
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+}
+
+.lirea-toc-eyebrow {
+  font-family: var(--font-sans, system-ui) !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: #d4a373 !important;
+}
+
+.lirea-toc-book-title,
+.gpb-book-title {
+  margin: 0 !important;
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif) !important;
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: #fbf7f0 !important;
+  letter-spacing: 0.01em !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 90% !important;
+}
+
+.lirea-toc-book-author {
+  font-family: var(--font-serif, Georgia, serif) !important;
+  font-style: italic !important;
+  font-size: 0.84rem !important;
+  color: #9e9788 !important;
+}
+
+.lirea-toc-header-right {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+}
+
+.lirea-toc-meta-badge {
+  font-family: var(--font-mono, monospace) !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.04em !important;
+  padding: 4px 10px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #b0a99c !important;
+}
+
+/* Controls: Search & Quick Jumps */
+.lirea-toc-controls {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  max-width: 760px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 16px 24px 8px !important;
+  box-sizing: border-box !important;
+}
+
+.lirea-toc-search-wrap {
+  position: relative !important;
+  flex: 1 !important;
+  max-width: 400px !important;
+}
+
+.lirea-toc-search-icon {
+  position: absolute !important;
+  left: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #8c857b !important;
+  pointer-events: none !important;
+}
+
+.lirea-toc-search-input {
+  width: 100% !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  padding: 8px 32px 8px 36px !important;
+  color: #f5efe6 !important;
+  font-size: 0.86rem !important;
+  font-family: var(--font-sans, system-ui) !important;
+  outline: none !important;
+  transition: all 0.2s ease !important;
+  box-sizing: border-box !important;
+}
+
+.lirea-toc-search-input:focus {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(212, 163, 115, 0.45) !important;
+  box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.12) !important;
+}
+
+.lirea-toc-search-clear {
+  position: absolute !important;
+  right: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: transparent !important;
+  border: none !important;
+  color: #8c857b !important;
+  cursor: pointer !important;
+  font-size: 0.85rem !important;
+  padding: 2px !important;
+}
+
+.lirea-toc-quick-jumps {
+  display: flex !important;
+  gap: 8px !important;
+}
+
+.lirea-toc-quick-btn {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 6px !important;
+  padding: 6px 12px !important;
+  color: #b0a99c !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.lirea-toc-quick-btn:hover {
+  background: rgba(212, 163, 115, 0.14) !important;
+  border-color: rgba(212, 163, 115, 0.35) !important;
+  color: #f7f3ed !important;
+}
+
+/* Body & Scroll */
+.lirea-toc-body,
+.gpb-toc-tab-panels {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 12px 24px 60px !important;
+  scroll-behavior: smooth !important;
+  box-sizing: border-box !important;
+}
+
+.lirea-toc-content-wrapper {
+  max-width: 760px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+.lirea-toc-list,
+.gpb-chapters-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+/* Chapter Item */
+.lirea-toc-item,
+.toc-item-btn {
+  width: 100% !important;
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 14px !important;
+  padding: 12px 18px !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid rgba(255, 255, 255, 0.04) !important;
+  color: #ded8ce !important;
+  font-family: inherit !important;
+  cursor: pointer !important;
+  text-align: left !important;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+}
+
+.lirea-toc-item:hover,
+.toc-item-btn:hover {
+  background: rgba(212, 163, 115, 0.07) !important;
+  border-color: rgba(212, 163, 115, 0.22) !important;
+  color: #fff !important;
+  transform: translateX(4px) !important;
+}
+
+.lirea-toc-item.active,
+.toc-item-btn.active {
+  background: linear-gradient(90deg, rgba(212, 163, 115, 0.14) 0%, rgba(212, 163, 115, 0.04) 100%) !important;
+  border-color: rgba(212, 163, 115, 0.45) !important;
+  border-left: 3px solid #d4a373 !important;
+  color: #fff !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+.lirea-toc-item-num {
+  font-family: var(--font-sans, system-ui) !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  color: #d4a373 !important;
+  min-width: 26px !important;
+  flex-shrink: 0 !important;
+  text-transform: uppercase !important;
+}
+
+.lirea-toc-item-title {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif) !important;
+  font-size: 1.04rem !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  color: #f0ece3 !important;
+  flex-shrink: 0 !important;
+  max-width: 75% !important;
+}
+
+.lirea-toc-item.active .lirea-toc-item-title,
+.toc-item-btn.active .lirea-toc-item-title {
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+
+.lirea-toc-item-leader {
+  flex: 1 !important;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.16) !important;
+  margin: 0 6px 4px !important;
+  min-width: 24px !important;
+}
+
+.lirea-toc-item-folio,
+.toc-page-tag {
+  font-family: var(--font-mono, monospace) !important;
+  font-size: 0.82rem !important;
+  color: #a8a092 !important;
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.lirea-toc-item.active .lirea-toc-item-folio,
+.toc-item-btn.active .toc-page-tag {
+  color: #d4a373 !important;
+  font-weight: 600 !important;
+}
+
+.lirea-toc-item-active-badge {
+  display: inline-block !important;
+  font-family: var(--font-sans, system-ui) !important;
+  font-size: 0.64rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  color: #1a150c !important;
+  background: #d4a373 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  margin-left: 6px !important;
+}
+
+/* Empty or No Match State */
+.lirea-toc-empty {
+  text-align: center !important;
+  padding: 60px 20px !important;
+  color: #8c857b !important;
+}
+
+.lirea-toc-empty-title {
+  font-family: var(--font-serif, Georgia, serif) !important;
+  font-size: 1.15rem !important;
+  color: #ded8ce !important;
+  margin-bottom: 6px !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .lirea-toc-header,
+  .gpb-toc-topbar {
+    grid-template-columns: auto 1fr !important;
+    padding: 12px 16px !important;
+    gap: 12px !important;
+  }
+  .lirea-toc-header-right {
+    display: none !important;
+  }
+  .lirea-toc-controls {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 12px 16px 6px !important;
+  }
+  .lirea-toc-search-wrap {
+    max-width: 100% !important;
+  }
+  .lirea-toc-body,
+  .gpb-toc-tab-panels {
+    padding: 10px 16px 40px !important;
+  }
+}
+

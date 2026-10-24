@@ -1,5 +1,6 @@
 // Liréa Books — Main Application Entry Point
 import './styles/tailwind.css';
+import '../style.css';
 import './billing/regional-cart.js';
 import '../app.js';
 import './lib/supabase.js';

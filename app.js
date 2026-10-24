@@ -5911,6 +5911,53 @@ function syncActiveTocPanelVisibility() {
   });
 }
 
+let currentTocFilter = '';
+let tocControlsInitialized = false;
+
+function setupTocControlsOnce() {
+  if (tocControlsInitialized) return;
+  const searchInput = document.getElementById('lirea-toc-search-input');
+  const clearBtn = document.getElementById('lirea-toc-search-clear');
+  const jumpCover = document.getElementById('lirea-toc-jump-cover');
+  const jumpBeg = document.getElementById('lirea-toc-jump-beginning');
+
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      currentTocFilter = e.target.value || '';
+      if (clearBtn) clearBtn.style.display = currentTocFilter ? 'block' : 'none';
+      renderTOC();
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      currentTocFilter = '';
+      if (searchInput) searchInput.value = '';
+      clearBtn.style.display = 'none';
+      renderTOC();
+    });
+  }
+
+  if (jumpCover) {
+    jumpCover.addEventListener('click', () => {
+      closeAllReaderPanels();
+      hideReaderHud();
+      navigateToPage(1, 'prev');
+    });
+  }
+
+  if (jumpBeg) {
+    jumpBeg.addEventListener('click', () => {
+      closeAllReaderPanels();
+      hideReaderHud();
+      const firstChapPage = (Array.isArray(currentBook?.toc) && currentBook.toc[0]?.pageNumber) || 3;
+      navigateToPage(firstChapPage, firstChapPage >= currentPageNumber ? 'next' : 'prev');
+    });
+  }
+
+  tocControlsInitialized = true;
+}
+
 function renderTOC() {
   if (!tocList || !currentBook) return;
   const isNewReader = Boolean(window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive);
@@ -5923,6 +5970,11 @@ function renderTOC() {
   const tocBookTitle = document.getElementById('gpb-toc-book-title');
   if (tocBookTitle) tocBookTitle.textContent = currentBook.title;
 
+  const tocAuthor = document.getElementById('lirea-toc-book-author');
+  if (tocAuthor) {
+    tocAuthor.textContent = currentBook.author ? `by ${currentBook.author}` : '';
+  }
+
   let allItems = [];
   if (isNewReader && Array.isArray(window.__lireaNewReader?.computedPages) && window.__lireaNewReader.computedPages.length > 0) {
     const seenChap = new Set();
@@ -5931,170 +5983,111 @@ function renderTOC() {
         seenChap.add(pg.chapterIndex);
         allItems.push({
           title: pg.chapterTitle || `Chapter ${pg.chapterIndex + 1}`,
-          pageNumber: pg.pageNumber || 1
+          pageNumber: pg.pageNumber || 1,
+          chapterIndex: pg.chapterIndex
         });
       }
     });
   } else if (isUploadedPdf) {
-    allItems = tocEntries.map((entry) => ({
+    allItems = tocEntries.map((entry, idx) => ({
       title: entry.title,
-      pageNumber: entry.pageNumber
+      pageNumber: entry.pageNumber,
+      chapterIndex: entry.chapterIndex !== undefined ? entry.chapterIndex : idx
+    }));
+  } else if (tocEntries.length > 0) {
+    allItems = tocEntries.map((entry, idx) => ({
+      title: entry.title,
+      pageNumber: entry.pageNumber,
+      chapterIndex: entry.chapterIndex !== undefined ? entry.chapterIndex : idx
     }));
   } else {
-    allItems = [
-      { title: 'Cover', pageNumber: 1 },
-      { title: 'Title Page', pageNumber: 3 },
-      { title: 'Copyright', pageNumber: 4 },
-      { title: 'Dedication', pageNumber: 5 },
-      { title: 'Contents', pageNumber: 6 },
-      ...tocEntries.map((entry) => ({
-        title: entry.title,
-        pageNumber: entry.pageNumber
-      }))
-    ];
+    const chaps = Array.isArray(currentBook.chapters) ? currentBook.chapters : [];
+    if (chaps.length > 0) {
+      allItems = chaps.map((ch, idx) => ({
+        title: ch.title || `Chapter ${idx + 1}`,
+        pageNumber: 1,
+        chapterIndex: idx
+      }));
+    } else {
+      allItems = [
+        { title: 'Beginning', pageNumber: 1, chapterIndex: 0 }
+      ];
+    }
   }
 
-  tocList.innerHTML = allItems.map(item => `
-    <button class="toc-item-btn" type="button" data-toc-page="${item.pageNumber}">
-      <span>${escapeHTML(item.title)}</span>
-      <span class="toc-page-tag">page ${item.pageNumber}</span>
-    </button>
-  `).join('');
+  // Update total chapter count meta badge
+  const metaBadge = document.getElementById('lirea-toc-meta-badge');
+  if (metaBadge) {
+    metaBadge.textContent = `${allItems.length} Chapter${allItems.length === 1 ? '' : 's'}`;
+  }
+
+  // Filter items if user has typed a query in the search bar
+  const query = (currentTocFilter || '').trim().toLowerCase();
+  const filteredItems = query
+    ? allItems.filter(item => (item.title || '').toLowerCase().includes(query))
+    : allItems;
+
+  // Determine current active page and active chapter
+  const curPage = isNewReader
+    ? ((window.__lireaNewReader?.currentPageIndex || 0) + 1)
+    : (currentPageNumber || 1);
+
+  let activeItemIdx = -1;
+  for (let i = 0; i < allItems.length; i++) {
+    const start = allItems[i].pageNumber || 1;
+    const nextStart = (i + 1 < allItems.length) ? (allItems[i + 1].pageNumber || 1) : Infinity;
+    if (curPage >= start && curPage < nextStart) {
+      activeItemIdx = i;
+      break;
+    }
+  }
+  if (activeItemIdx === -1 && allItems.length > 0) {
+    activeItemIdx = 0;
+  }
+
+  if (filteredItems.length === 0) {
+    tocList.innerHTML = `
+      <div class="lirea-toc-empty">
+        <div class="lirea-toc-empty-title">No chapters found</div>
+        <p>No matching chapters for "${escapeHTML(query)}". Try a different search term.</p>
+      </div>
+    `;
+  } else {
+    tocList.innerHTML = filteredItems.map((item) => {
+      const origIndex = allItems.indexOf(item);
+      const isActive = origIndex === activeItemIdx;
+      const numStr = String(origIndex + 1).padStart(2, '0');
+      let displayTitle = item.title || `Chapter ${origIndex + 1}`;
+
+      return `
+        <button class="lirea-toc-item toc-item-btn ${isActive ? 'active' : ''}" type="button" data-toc-page="${item.pageNumber}" data-chapter-index="${item.chapterIndex !== undefined ? item.chapterIndex : origIndex}">
+          <span class="lirea-toc-item-num">${numStr}</span>
+          <span class="lirea-toc-item-title">${escapeHTML(displayTitle)}</span>
+          <span class="lirea-toc-item-leader" aria-hidden="true"></span>
+          <span class="lirea-toc-item-folio toc-page-tag">
+            p. ${item.pageNumber}
+            ${isActive ? '<span class="lirea-toc-item-active-badge">Reading</span>' : ''}
+          </span>
+        </button>
+      `;
+    }).join('');
+  }
 
   tocList.querySelectorAll('[data-toc-page]').forEach(btn => {
     btn.addEventListener('click', () => {
       const targetPage = Number(btn.getAttribute('data-toc-page')) || 1;
+      const cIdx = btn.getAttribute('data-chapter-index');
       closeAllReaderPanels();
       hideReaderHud();
-      navigateToPage(targetPage, targetPage >= currentPageNumber ? 'next' : 'prev');
+      if (isNewReader && cIdx !== null && typeof window.__lireaNewReaderGoToChapter === 'function') {
+        window.__lireaNewReaderGoToChapter(Number(cIdx));
+      } else {
+        navigateToPage(targetPage, targetPage >= currentPageNumber ? 'next' : 'prev');
+      }
     });
   });
 
-  // Also populate Bookmarks & Notes tabs inside the Full-Screen Navigation Modal (Video 01:55-01:57)
-  const bmContainer = document.getElementById('gpb-toc-bookmarks-list');
-  if (bmContainer) {
-    const bookBms = bookmarks.filter(b => b.bookId === currentBook.id);
-    if (bookBms.length === 0) {
-      bmContainer.innerHTML = `
-        <div class="gpb-notes-empty-state">
-          <h4>No bookmarks yet</h4>
-          <p>Tap the three-dots menu (⋮) and choose "Add bookmark" to save any page in this book.</p>
-        </div>
-      `;
-    } else {
-      bmContainer.innerHTML = bookBms.map(b => `
-        <button class="toc-item-btn" type="button" data-bm-jump-page="${b.pageNumber}">
-          <span>Bookmark • ${escapeHTML(getChapterTitleForPage(currentBook, b.pageNumber))}</span>
-          <span class="toc-page-tag">page ${b.pageNumber}</span>
-        </button>
-      `).join('');
-      bmContainer.querySelectorAll('[data-bm-jump-page]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const targetPage = Number(btn.getAttribute('data-bm-jump-page')) || 1;
-          closeAllReaderPanels();
-          hideReaderHud();
-          navigateToPage(targetPage, targetPage >= currentPageNumber ? 'next' : 'prev');
-        });
-      });
-    }
-  }
-
-  const notesContainer = document.getElementById('gpb-toc-notes-list');
-  if (notesContainer) {
-    const bookNotes = highlightsAndNotes.filter(n => n.bookId === currentBook.id);
-    if (bookNotes.length === 0) {
-      notesContainer.innerHTML = `
-        <div class="gpb-notes-empty-state">
-          <svg width="88" height="72" viewBox="0 0 100 84" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M52 46C60 28 74 14 88 10C84 24 72 38 56 48L52 46Z" fill="#7cacf8"/>
-            <path d="M48 52L58 44" stroke="#e8eaed" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M30 68H64L58 50H36L30 68Z" stroke="#e8eaed" stroke-width="2.2" fill="none"/>
-            <path d="M18 68H82" stroke="#e8eaed" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M40 50H54" stroke="#e8eaed" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-          <h4>Add your own thoughts</h4>
-          <p>Touch &amp; hold the text to take some notes about what you're reading. We'll save them all right here.</p>
-        </div>
-      `;
-    } else {
-      notesContainer.innerHTML = `
-        <div class="gpb-notebook-header-summary" style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-bottom:1px solid rgba(255,255,255,0.08); font-size:0.8rem; color:#8b949e;">
-          <span>${bookNotes.length} Saved Thought${bookNotes.length === 1 ? '' : 's'}</span>
-          <button type="button" id="export-notebook-btn" style="background:none; border:none; color:#c5a059; font-weight:600; cursor:pointer; font-size:0.8rem;">Export Notebook</button>
-        </div>
-        ${bookNotes.map(n => {
-          const colorKey = n.color || 'gold';
-          const colorBadge = (colorKey === 'gold' || colorKey === 'yellow') ? '#facc15'
-            : (colorKey === 'rose' || colorKey === 'coral') ? '#f43f5e'
-            : (colorKey === 'sage' || colorKey === 'mint') ? '#22c55e'
-            : '#38bdf8';
-          const colorName = (colorKey === 'gold' || colorKey === 'yellow') ? 'Fluorescent Yellow'
-            : (colorKey === 'rose' || colorKey === 'coral') ? 'Coral Pink'
-            : (colorKey === 'sage' || colorKey === 'mint') ? 'Mint Green'
-            : 'Sky Blue';
-
-          return `
-            <div class="gpb-notebook-entry" style="padding:12px 14px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; flex-direction:column; gap:6px;">
-              <div style="display:flex; align-items:center; justify-content:space-between;">
-                <div style="display:flex; align-items:center; gap:6px;">
-                  <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${colorBadge};" title="${colorName}"></span>
-                  <span style="font-size:0.75rem; color:#8b949e; text-transform:uppercase; letter-spacing:0.04em;">Page ${n.pageNumber || 1} • ${colorName}</span>
-                </div>
-                <button type="button" class="del-note-btn" data-del-id="${n.id}" style="background:none; border:none; color:#8b949e; cursor:pointer; font-size:0.75rem;" title="Delete thought">✕</button>
-              </div>
-              <blockquote style="margin:0; font-style:italic; font-size:0.86rem; line-height:1.45; color:#f0f6fc; border-left:2px solid ${colorBadge}; padding-left:8px;">
-                "${escapeHTML(n.quote || '')}"
-              </blockquote>
-              ${n.note ? `<p style="margin:2px 0 0; font-size:0.82rem; color:#c5a059;">💭 ${escapeHTML(n.note)}</p>` : ''}
-              <div style="display:flex; gap:10px; margin-top:4px;">
-                <button type="button" class="toc-jump-pill" data-note-jump-page="${n.pageNumber || 1}" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:6px; color:#c9d1d9; font-size:0.72rem; padding:3px 8px; cursor:pointer;">
-                  Jump to Page →
-                </button>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      `;
-
-      // Export notebook listener
-      const expBtn = document.getElementById('export-notebook-btn');
-      if (expBtn) {
-        expBtn.addEventListener('click', () => {
-          const exportText = bookNotes.map(n => `[Page ${n.pageNumber || 1} - ${n.color || 'gold'}]\n"${n.quote}"\n${n.note ? 'Note: ' + n.note : ''}\n`).join('\n---\n\n');
-          const blob = new Blob([exportText], { type: 'text/plain;charset=utf-8' });
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = `${(currentBook.title || 'Book').replace(/\s+/g, '_')}_Notebook.txt`;
-          a.click();
-        });
-      }
-
-      // Delete note listener
-      notesContainer.querySelectorAll('[data-del-id]').forEach(delBtn => {
-        delBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const delId = delBtn.getAttribute('data-del-id');
-          highlightsAndNotes = highlightsAndNotes.filter(item => item.id !== delId);
-          saveJSON(STORAGE_KEYS.notes, highlightsAndNotes);
-          renderTOC();
-          refreshVisibleSpreadHighlights();
-        });
-      });
-
-      // Jump to page listener
-      notesContainer.querySelectorAll('[data-note-jump-page]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const targetPage = Number(btn.getAttribute('data-note-jump-page')) || 1;
-          closeAllReaderPanels();
-          hideReaderHud();
-          navigateToPage(targetPage, targetPage >= currentPageNumber ? 'next' : 'prev');
-        });
-      });
-    }
-  }
-
-  syncActiveTocPanelVisibility();
-  updateActiveTocItem();
+  setupTocControlsOnce();
 }
 
 function updateActiveTocItem() {

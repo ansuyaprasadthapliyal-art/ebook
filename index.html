@@ -2422,33 +2422,71 @@
          - Location coordinate index per hit
          - Scope Filter: All Book vs This Chapter
          ======================================================== -->
-    <aside id="search-drawer" class="lirea-panel lirea-search-panel kindle-search-drawer" aria-label="Kindle Search in Book">
+        <aside id="search-drawer" class="lirea-panel lirea-search-panel kindle-search-drawer" aria-label="Search Book Concordance">
+      <!-- Search Header with Icon Badge, Clean Title, Shortcut & Close Button -->
       <div class="kindle-search-header">
         <div class="kindle-search-title-row">
-          <span class="kindle-search-badge">SEARCH</span>
-          <h3 style="font-size:1.02rem; font-weight:600; margin:0; color:#f0f0f0;">Search in this Book</h3>
+          <div class="kindle-search-icon-badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+          <div class="kindle-search-title-text">
+            <h3 class="kindle-search-title">Search Book</h3>
+            <span class="kindle-search-subtitle">Full-text concordance</span>
+          </div>
         </div>
-        <button id="close-search-btn" class="kindle-search-close-btn" type="button" aria-label="Close Search">✕</button>
+        <div class="kindle-search-header-actions">
+          <kbd class="kindle-search-kbd" title="Press Esc to close">ESC</kbd>
+          <button id="close-search-btn" class="kindle-search-close-btn" type="button" aria-label="Close Search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </div>
 
       <!-- Search Input Composite -->
       <div class="kindle-search-input-box">
         <div class="kindle-search-field-wrap">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="kindle-search-field-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="kindle-search-field-icon" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="search" id="book-search-input" class="kindle-search-input" placeholder="Search in this book..." autocomplete="off">
-          <button type="button" id="kindle-search-clear-btn" class="kindle-search-clear-btn" aria-label="Clear search" style="display:none;">✕</button>
+          <input type="search" id="book-search-input" class="kindle-search-input" placeholder="Search words, characters, phrases..." autocomplete="off" spellcheck="false">
+          <button type="button" id="kindle-search-clear-btn" class="kindle-search-clear-btn" aria-label="Clear search" style="display:none;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
         </div>
 
         <!-- Scope Filter Tabs (All Book / This Chapter) -->
         <div class="kindle-search-scope-bar">
-          <button type="button" class="kindle-search-scope-tab active" data-search-scope="all">All Book</button>
-          <button type="button" class="kindle-search-scope-tab" data-search-scope="chapter">This Chapter</button>
+          <button type="button" class="kindle-search-scope-tab active" data-search-scope="all">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span>Entire Book</span>
+          </button>
+          <button type="button" class="kindle-search-scope-tab" data-search-scope="chapter">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span>This Chapter</span>
+          </button>
         </div>
 
-        <div id="book-search-count" class="kindle-search-count">Type to search occurrences across all pages</div>
+        <div id="book-search-count" class="kindle-search-count">
+          <span class="kindle-search-count-hint">Type to search occurrences across pages</span>
+        </div>
       </div>
 
       <!-- Results List Container -->
