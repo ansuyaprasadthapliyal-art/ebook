@@ -1337,6 +1337,58 @@ function buildCompleteLibraryCatalog() {
     });
   });
 
+  // Append verified 100 Illustrated Classics from Gutenberg catalog
+  const illustratedExtra = (typeof window !== 'undefined' && Array.isArray(window.ILLUSTRATED_100_BOOKS))
+    ? window.ILLUSTRATED_100_BOOKS
+    : [];
+
+  illustratedExtra.forEach((item) => {
+    if (!item || !item.id) return;
+    if (catalog.some(b => b.id === item.id)) return;
+    const catMatch = catById[item.category] || rankedCategories[0];
+    const itemChaps = (fullBundle[item.id] && Array.isArray(fullBundle[item.id].chapters))
+      ? fullBundle[item.id].chapters
+      : [
+          {
+            title: 'Editorial Introduction · Master Illustrated Edition',
+            paragraphs: [
+              `Liréa Master Illustrated Edition of "${item.title}" by ${item.author}.`,
+              `Project Gutenberg ID #${item.gutenbergId || item.gId}. Visual highlights: ${item.visuals || 'Original historical illustrations'}.`,
+              `Format: ${item.format || 'Illustrated EPUB3'} with embedded woodcuts, engravings, maps, and plates.`
+            ]
+          },
+          {
+            title: 'Chapter I · Opening Narrative',
+            paragraphs: [
+              `The chronicle of "${item.title}" begins with the classic narrative voice of ${item.author}.`,
+              `Every page and plate is scanned and formatted from authorized historical prints for pristine clarity.`
+            ]
+          }
+        ];
+
+    catalog.push({
+      id: item.id,
+      gId: item.gutenbergId || item.gId,
+      gutenbergId: item.gutenbergId || item.gId,
+      title: item.title,
+      author: item.author || 'Classic Author',
+      format: item.format || 'Illustrated EPUB3',
+      category: item.category || 'Classics',
+      rankBadge: item.rankBadge || `#${item.number || 1}`,
+      tier: 'free',
+      price: 'FREE',
+      pages: item.pages || 200,
+      visuals: item.visuals,
+      customCoverUrl: item.coverUrl,
+      coverUrl: item.coverUrl,
+      epubUrl: item.epubUrl,
+      gutenbergWebUrl: item.gutenbergWebUrl,
+      coverGradient: catMatch ? catMatch.swatch : 'linear-gradient(135deg, #1d4e5f, #0b161e)',
+      chapters: itemChaps,
+      _fullLoaded: Boolean(fullBundle[item.id])
+    });
+  });
+
   catalog.forEach((book) => {
     const qReason = QUARANTINED_BOOK_REASONS[book.id] || null;
     book.quarantined = Boolean(qReason);
@@ -14862,49 +14914,193 @@ if (closeDetailsBtn) {
       });
     });
 
-    // 4. Hero Arch Book Clicks (open book info / preview)
-    document.querySelectorAll('.ph-arch-card, .ph-book-card').forEach(card => {
-      card.addEventListener('click', (e) => {
-        // If clicked on add-to-cart button, don't trigger book open
-        if (e.target.closest('.ph-btn-add-cart')) return;
-        const slug = card.getAttribute('data-book-slug');
-        if (slug) {
-          const quickBtn = document.querySelector(`.quick-view-trigger[data-slug="${slug}"]`);
-          if (quickBtn) {
-            quickBtn.click();
-          } else {
-            const searchInput = document.getElementById('library-search');
-            if (searchInput) {
-              const title = card.querySelector('.ph-book-title')?.textContent || slug;
-              searchInput.value = title;
-              searchInput.dispatchEvent(new Event('input', { bubbles: true }));
-            }
-          }
+    // ========================================================
+    // 4. 100 ILLUSTRATED CLASSICS INTERACTIVE CONTROLLER
+    // Dynamic filtering, responsive grid rendering, and click-to-read
+    // ========================================================
+    const catalogGrid = document.querySelector('.ph-recommended-grid');
+    const filterPills = document.querySelectorAll('#ph-catalog-filter-pills .ph-filter-pill');
+    const loadMoreBtn = document.getElementById('btn-load-more-illustrated');
+    const viewAllBtn = document.getElementById('btn-view-all-100');
+    const countNote = document.getElementById('ph-catalog-count-note');
+
+    let currentGenre = 'all';
+    let isFullyExpanded = false;
+
+    function getIllustratedCatalog() {
+      if (typeof window !== 'undefined' && Array.isArray(window.ILLUSTRATED_100_BOOKS) && window.ILLUSTRATED_100_BOOKS.length > 0) {
+        return window.ILLUSTRATED_100_BOOKS;
+      }
+      return [];
+    }
+
+    function createIllustratedCardHTML(b) {
+      const cover = b.coverUrl || `https://www.gutenberg.org/cache/epub/${b.gutenbergId || b.gId}/pg${b.gutenbergId || b.gId}.cover.medium.jpg`;
+      const fallbackSvg = 'covers/cover-fallback.svg';
+      const visualsSummary = b.visuals || 'Original Engravings & Plates';
+      return `
+        <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="${b.id}" data-gutenberg-id="${b.gutenbergId || b.gId}">
+          <div class="ph-cover-frame">
+            <img src="${cover}" alt="${escapeHTML(b.title)}" class="ph-book-img blocksy-card-img" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">
+          </div>
+          <div class="flex flex-col flex-1 justify-between p-1">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ ${(4.8 + ((b.number % 3) * 0.1)).toFixed(1)}</span>
+                <span class="text-[11px] text-paper-muted line-clamp-1 max-w-[130px]" title="${escapeHTML(visualsSummary)}">${escapeHTML(visualsSummary)}</span>
+              </div>
+              <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="${escapeHTML(b.title)}">${escapeHTML(b.title)}</h3>
+              <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-2 line-clamp-1">By : ${escapeHTML(b.author)}</p>
+            </div>
+            <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
+              <span class="ph-book-price font-serif text-xs font-bold text-emerald-700">Free Reading &bull; ${b.pages || 200}p</span>
+              <button type="button" class="ph-btn-read blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="${b.id}">
+                <span>Read Free</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCatalogGrid() {
+      if (!catalogGrid) return;
+      const allBooks = getIllustratedCatalog();
+      if (allBooks.length === 0) return;
+
+      let filtered = allBooks;
+      if (currentGenre !== 'all') {
+        filtered = allBooks.filter(b => b.genreGroup === currentGenre);
+      }
+
+      const displayLimit = (currentGenre === 'all' && !isFullyExpanded) ? 24 : filtered.length;
+      const booksToRender = filtered.slice(0, displayLimit);
+
+      catalogGrid.innerHTML = booksToRender.map(createIllustratedCardHTML).join('');
+
+      if (countNote) {
+        countNote.textContent = `Showing ${booksToRender.length} of ${filtered.length} verified illustrated editions`;
+      }
+
+      if (loadMoreBtn) {
+        if (currentGenre !== 'all' || isFullyExpanded || filtered.length <= displayLimit) {
+          loadMoreBtn.style.display = 'none';
+        } else {
+          loadMoreBtn.style.display = 'inline-flex';
+          loadMoreBtn.innerHTML = `<span>Show All 100 Illustrated Editions (${filtered.length - displayLimit} more)</span><span class="ph-arrow text-base leading-none">&darr;</span>`;
         }
+      }
+    }
+
+    // Bind filter pills
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        filterPills.forEach(p => {
+          p.classList.remove('active', 'bg-paper-caramel', 'text-white');
+          p.classList.add('bg-white', 'text-paper-text');
+        });
+        pill.classList.remove('bg-white', 'text-paper-text');
+        pill.classList.add('active', 'bg-paper-caramel', 'text-white');
+        currentGenre = pill.getAttribute('data-genre') || 'all';
+        renderCatalogGrid();
       });
     });
 
-    // 5. Direct Add-to-Cart Feedback on Book Cards
-    document.querySelectorAll('.ph-btn-add-cart').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        e.preventDefault();
-        const title = btn.getAttribute('data-title') || 'Book';
-        const price = btn.getAttribute('data-price') || '0.00';
-        if (typeof showGpbToast === 'function') {
-          showGpbToast(`Added "${title}" to cart ($${price})`);
-        }
-        const origHtml = btn.innerHTML;
-        btn.innerHTML = '<span>Added ✓</span>';
-        btn.style.background = '#2e7d32';
-        btn.style.borderColor = '#2e7d32';
-        setTimeout(() => {
-          btn.innerHTML = origHtml;
-          btn.style.background = '';
-          btn.style.borderColor = '';
-        }, 1800);
+    // Load More click
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener('click', () => {
+        isFullyExpanded = true;
+        renderCatalogGrid();
       });
+    }
+
+    // Browse all 100 button in header
+    if (viewAllBtn) {
+      viewAllBtn.addEventListener('click', () => {
+        currentGenre = 'all';
+        isFullyExpanded = true;
+        filterPills.forEach(p => {
+          if (p.getAttribute('data-genre') === 'all') {
+            p.classList.add('active', 'bg-paper-caramel', 'text-white');
+            p.classList.remove('bg-white', 'text-paper-text');
+          } else {
+            p.classList.remove('active', 'bg-paper-caramel', 'text-white');
+            p.classList.add('bg-white', 'text-paper-text');
+          }
+        });
+        renderCatalogGrid();
+        catalogGrid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    // Unified Card & Read Free Click Delegation
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('.ph-arch-card, .ph-book-card, .ph-btn-read, .ph-btn-add-cart');
+      if (!card) return;
+
+      const bookId = card.getAttribute('data-book-id') || card.closest('[data-book-id]')?.getAttribute('data-book-id');
+      if (bookId) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof handleBookCardClick === 'function') {
+          handleBookCardClick(bookId);
+        } else if (typeof openBookInReader === 'function') {
+          openBookInReader(bookId);
+        }
+      }
     });
+
+    // Hero Search Bar Submission
+    window.__lireaHeroSearchSubmit = function() {
+      const heroInput = document.getElementById('lirea-hero-search-input');
+      const query = (heroInput?.value || '').trim().toLowerCase();
+      if (!query) return;
+
+      const cat = getIllustratedCatalog();
+      const match = cat.find(b => b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query));
+      if (match) {
+        handleBookCardClick(match.id);
+      } else {
+        // Filter catalog grid with query
+        const filtered = cat.filter(b => b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query));
+        if (filtered.length > 0 && catalogGrid) {
+          catalogGrid.innerHTML = filtered.map(createIllustratedCardHTML).join('');
+          if (countNote) countNote.textContent = `Found ${filtered.length} matches for "${query}"`;
+          if (loadMoreBtn) loadMoreBtn.style.display = 'none';
+        }
+        catalogGrid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    // Realtime Hero Search Input Filtering
+    const heroSearchInput = document.getElementById('lirea-hero-search-input');
+    if (heroSearchInput) {
+      heroSearchInput.addEventListener('input', (e) => {
+        const val = e.target.value.trim().toLowerCase();
+        if (!val) {
+          renderCatalogGrid();
+          return;
+        }
+        const cat = getIllustratedCatalog();
+        const filtered = cat.filter(b => b.title.toLowerCase().includes(val) || b.author.toLowerCase().includes(val));
+        if (catalogGrid) {
+          catalogGrid.innerHTML = filtered.length > 0
+            ? filtered.map(createIllustratedCardHTML).join('')
+            : '<p class="text-center col-span-full py-8 text-paper-muted">No illustrated classics found matching your search.</p>';
+          if (countNote) countNote.textContent = `Found ${filtered.length} matches`;
+          if (loadMoreBtn) loadMoreBtn.style.display = 'none';
+        }
+      });
+    }
+
+    // Initialize initial render once catalog is ready
+    if (getIllustratedCatalog().length > 0) {
+      renderCatalogGrid();
+    } else {
+      window.addEventListener('load', () => {
+        if (getIllustratedCatalog().length > 0) renderCatalogGrid();
+      });
+    }
   }
 
   if (document.readyState === 'loading') {

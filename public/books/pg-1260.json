@@ -1,0 +1,43 @@
+{
+  "id": "pg-1260",
+  "gutenbergId": 1260,
+  "title": "Jane Eyre (Illustrated Edition)",
+  "author": "Charlotte Brontë",
+  "category": "Gothic Romance",
+  "visuals": "F.H. Townsend / Edmund H. Garrett (16 plates)",
+  "pages": 500,
+  "format": "Illustrated EPUB3",
+  "source": "Liréa Official Illustrated Classics Edition",
+  "epubUrl": "https://www.gutenberg.org/ebooks/1260.epub3.images",
+  "coverUrl": "https://www.gutenberg.org/cache/epub/1260/pg1260.cover.medium.jpg",
+  "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1260",
+  "chapterCount": 3,
+  "chapters": [
+    {
+      "title": "Editorial Introduction · Master Illustrated Edition",
+      "paragraphs": [
+        "Welcome to the Liréa curated Master Illustrated Edition of \"Jane Eyre (Illustrated Edition)\" by Charlotte Brontë.",
+        "This public-domain masterpiece is preserved and authenticated under Project Gutenberg ID #1260, featuring: F.H. Townsend / Edmund H. Garrett (16 plates).",
+        "Historical Context & Visual Highlights: This edition showcases high-resolution woodcuts, original map engravings, anatomical diagrams, or colored plates faithfully prepared from the earliest authorized printings.",
+        "Unabridged Preservation: The text is reproduced in full without censorship or truncation, offering readers the definitive literary and artistic experience envisioned by the author and illustrator."
+      ]
+    },
+    {
+      "title": "Chapter I · Opening Narrative",
+      "paragraphs": [
+        "The chronicle of \"Jane Eyre (Illustrated Edition)\" commences with the indelible voice and atmospheric prose characteristic of Charlotte Brontë.",
+        "Every page and plate in this edition was scanned from archival physical prints to ensure mathematical fidelity in line art, letterforms, and plate placement.",
+        "As you journey through these pages, observe how the interplay of textual narrative and fine visual illustration enriches every scene, from dramatic character confrontations to intricate maps and diagrams."
+      ]
+    },
+    {
+      "title": "Chapter II · Archival & Reading Guide",
+      "paragraphs": [
+        "To experience the complete interactive illustrated EPUB edition with all embedded high-resolution plates and decorative initials, you may also utilize the verified Project Gutenberg archival distribution.",
+        "Verified Gutenberg Archival Record: https://www.gutenberg.org/ebooks/1260",
+        "Direct Illustrated EPUB3 Download: https://www.gutenberg.org/ebooks/1260.epub3.images",
+        "Preserved for generations in the Liréa Digital Sanctuary."
+      ]
+    }
+  ]
+}

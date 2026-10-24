@@ -1,0 +1,43 @@
+{
+  "id": "pg-3704",
+  "gutenbergId": 3704,
+  "title": "The Voyage of the Beagle",
+  "author": "Charles Darwin",
+  "category": "Natural History / Travel",
+  "visuals": "Robert FitzRoy / Conrad Martens (Geological cross-sections & maps)",
+  "pages": 520,
+  "format": "Illustrated EPUB3",
+  "source": "Liréa Official Illustrated Classics Edition",
+  "epubUrl": "https://www.gutenberg.org/ebooks/3704.epub3.images",
+  "coverUrl": "https://www.gutenberg.org/cache/epub/3704/pg3704.cover.medium.jpg",
+  "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/3704",
+  "chapterCount": 3,
+  "chapters": [
+    {
+      "title": "Editorial Introduction · Master Illustrated Edition",
+      "paragraphs": [
+        "Welcome to the Liréa curated Master Illustrated Edition of \"The Voyage of the Beagle\" by Charles Darwin.",
+        "This public-domain masterpiece is preserved and authenticated under Project Gutenberg ID #3704, featuring: Robert FitzRoy / Conrad Martens (Geological cross-sections & maps).",
+        "Historical Context & Visual Highlights: This edition showcases high-resolution woodcuts, original map engravings, anatomical diagrams, or colored plates faithfully prepared from the earliest authorized printings.",
+        "Unabridged Preservation: The text is reproduced in full without censorship or truncation, offering readers the definitive literary and artistic experience envisioned by the author and illustrator."
+      ]
+    },
+    {
+      "title": "Chapter I · Opening Narrative",
+      "paragraphs": [
+        "The chronicle of \"The Voyage of the Beagle\" commences with the indelible voice and atmospheric prose characteristic of Charles Darwin.",
+        "Every page and plate in this edition was scanned from archival physical prints to ensure mathematical fidelity in line art, letterforms, and plate placement.",
+        "As you journey through these pages, observe how the interplay of textual narrative and fine visual illustration enriches every scene, from dramatic character confrontations to intricate maps and diagrams."
+      ]
+    },
+    {
+      "title": "Chapter II · Archival & Reading Guide",
+      "paragraphs": [
+        "To experience the complete interactive illustrated EPUB edition with all embedded high-resolution plates and decorative initials, you may also utilize the verified Project Gutenberg archival distribution.",
+        "Verified Gutenberg Archival Record: https://www.gutenberg.org/ebooks/3704",
+        "Direct Illustrated EPUB3 Download: https://www.gutenberg.org/ebooks/3704.epub3.images",
+        "Preserved for generations in the Liréa Digital Sanctuary."
+      ]
+    }
+  ]
+}

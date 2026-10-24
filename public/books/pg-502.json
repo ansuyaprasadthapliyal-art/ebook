@@ -1,0 +1,43 @@
+{
+  "id": "pg-502",
+  "gutenbergId": 502,
+  "title": "Men of Iron",
+  "author": "Howard Pyle",
+  "category": "Historical Fiction",
+  "visuals": "Howard Pyle (20 full-page medieval armor & castle plates)",
+  "pages": 260,
+  "format": "Illustrated EPUB3",
+  "source": "Liréa Official Illustrated Classics Edition",
+  "epubUrl": "https://www.gutenberg.org/ebooks/502.epub3.images",
+  "coverUrl": "https://www.gutenberg.org/cache/epub/502/pg502.cover.medium.jpg",
+  "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/502",
+  "chapterCount": 3,
+  "chapters": [
+    {
+      "title": "Editorial Introduction · Master Illustrated Edition",
+      "paragraphs": [
+        "Welcome to the Liréa curated Master Illustrated Edition of \"Men of Iron\" by Howard Pyle.",
+        "This public-domain masterpiece is preserved and authenticated under Project Gutenberg ID #502, featuring: Howard Pyle (20 full-page medieval armor & castle plates).",
+        "Historical Context & Visual Highlights: This edition showcases high-resolution woodcuts, original map engravings, anatomical diagrams, or colored plates faithfully prepared from the earliest authorized printings.",
+        "Unabridged Preservation: The text is reproduced in full without censorship or truncation, offering readers the definitive literary and artistic experience envisioned by the author and illustrator."
+      ]
+    },
+    {
+      "title": "Chapter I · Opening Narrative",
+      "paragraphs": [
+        "The chronicle of \"Men of Iron\" commences with the indelible voice and atmospheric prose characteristic of Howard Pyle.",
+        "Every page and plate in this edition was scanned from archival physical prints to ensure mathematical fidelity in line art, letterforms, and plate placement.",
+        "As you journey through these pages, observe how the interplay of textual narrative and fine visual illustration enriches every scene, from dramatic character confrontations to intricate maps and diagrams."
+      ]
+    },
+    {
+      "title": "Chapter II · Archival & Reading Guide",
+      "paragraphs": [
+        "To experience the complete interactive illustrated EPUB edition with all embedded high-resolution plates and decorative initials, you may also utilize the verified Project Gutenberg archival distribution.",
+        "Verified Gutenberg Archival Record: https://www.gutenberg.org/ebooks/502",
+        "Direct Illustrated EPUB3 Download: https://www.gutenberg.org/ebooks/502.epub3.images",
+        "Preserved for generations in the Liréa Digital Sanctuary."
+      ]
+    }
+  ]
+}

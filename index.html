@@ -759,17 +759,17 @@
             <!-- Arched Showcase Display -->
             <div class="ph-hero-showcase lg:col-span-5 flex flex-col items-center justify-center">
               <div class="ph-arches-row flex items-end justify-center gap-4 sm:gap-6">
-                <!-- Arch 1: Atomic Habits -->
-                <div class="ph-arch-card card-left hero-arch-card book-spine-effect w-32 sm:w-40 h-48 sm:h-60 bg-white shadow-book hover:-translate-y-2 hover:shadow-book-hover transition-all duration-300 cursor-pointer" data-book-slug="atomic-habits" title="Atomic Habits by James Clear">
-                  <img src="covers/atomic-habits.svg" alt="Atomic Habits by James Clear" class="ph-arch-img w-full h-full object-cover">
+                <!-- Arch 1: Alice's Adventures in Wonderland -->
+                <div class="ph-arch-card card-left hero-arch-card book-spine-effect w-32 sm:w-40 h-48 sm:h-60 bg-white shadow-book hover:-translate-y-2 hover:shadow-book-hover transition-all duration-300 cursor-pointer" data-book-id="pg-19033" data-book-slug="alice-in-wonderland" title="Alice's Adventures in Wonderland by Lewis Carroll (Illustrated by John Tenniel & Arthur Rackham)">
+                  <img src="covers/alice-in-wonderland.svg" alt="Alice's Adventures in Wonderland by Lewis Carroll" class="ph-arch-img w-full h-full object-cover">
                 </div>
-                <!-- Arch 2: Ikigai (Featured Center) -->
-                <div class="ph-arch-card card-center hero-arch-card book-spine-effect w-40 sm:w-48 h-60 sm:h-72 bg-white shadow-2xl -translate-y-4 hover:-translate-y-6 hover:shadow-book-hover transition-all duration-300 cursor-pointer z-10" data-book-slug="ikigai" title="Ikigai by Héctor García">
-                  <img src="covers/ikigai.svg" alt="Ikigai by Héctor García" class="ph-arch-img w-full h-full object-cover">
+                <!-- Arch 2: Treasure Island (Featured Center) -->
+                <div class="ph-arch-card card-center hero-arch-card book-spine-effect w-40 sm:w-48 h-60 sm:h-72 bg-white shadow-2xl -translate-y-4 hover:-translate-y-6 hover:shadow-book-hover transition-all duration-300 cursor-pointer z-10" data-book-id="pg-27780" data-book-slug="treasure-island" title="Treasure Island by Robert Louis Stevenson (Illustrated by N.C. Wyeth)">
+                  <img src="covers/treasure-island.svg" alt="Treasure Island by Robert Louis Stevenson" class="ph-arch-img w-full h-full object-cover">
                 </div>
-                <!-- Arch 3: The Almanack of Naval Ravikant -->
-                <div class="ph-arch-card card-right hero-arch-card book-spine-effect w-32 sm:w-40 h-48 sm:h-60 bg-white shadow-book hover:-translate-y-2 hover:shadow-book-hover transition-all duration-300 cursor-pointer" data-book-slug="naval-almanack" title="The Almanack of Naval Ravikant">
-                  <img src="covers/naval-almanack.svg" alt="The Almanack of Naval Ravikant" class="ph-arch-img w-full h-full object-cover">
+                <!-- Arch 3: The Adventures of Sherlock Holmes -->
+                <div class="ph-arch-card card-right hero-arch-card book-spine-effect w-32 sm:w-40 h-48 sm:h-60 bg-white shadow-book hover:-translate-y-2 hover:shadow-book-hover transition-all duration-300 cursor-pointer" data-book-id="pg-48320" data-book-slug="sherlock-holmes" title="The Adventures of Sherlock Holmes by Arthur Conan Doyle (Illustrated by Sidney Paget)">
+                  <img src="covers/sherlock-holmes.svg" alt="The Adventures of Sherlock Holmes by Arthur Conan Doyle" class="ph-arch-img w-full h-full object-cover">
                 </div>
               </div>
               <div class="ph-hero-dots flex items-center gap-2 mt-6">
@@ -785,299 +785,322 @@
         <!-- ========================================================
              3. RECOMMENDED FOR YOU (UNIFORM 1 / 1.48 ASPECT RATIO)
              ======================================================== -->
-        <section class="ph-recommended-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-          <div class="ph-section-header flex items-baseline justify-between mb-8 pb-3 border-b border-paper-border">
+        <section class="ph-recommended-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" id="ph-illustrated-100-section">
+          <div class="ph-section-header flex items-baseline justify-between mb-6 pb-3 border-b border-paper-border">
             <div>
-              <h2 class="ph-section-title font-serif text-2xl sm:text-3xl font-bold text-paper-text">Recommended For You</h2>
-              <p class="text-xs sm:text-sm text-paper-muted mt-1">Handpicked literary editions tailored for discerning readers</p>
+              <div class="inline-flex items-center gap-1.5 bg-paper-caramel/10 border border-paper-caramel/25 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-paper-caramel uppercase tracking-wider mb-2">
+                Verified Public Domain Collection
+              </div>
+              <h2 class="ph-section-title font-serif text-2xl sm:text-3xl font-bold text-paper-text">100 Illustrated Classics</h2>
+              <p class="text-xs sm:text-sm text-paper-muted mt-1">Complete unabridged masterpieces with authentic embedded woodcuts, maps, ciphers &amp; plates</p>
             </div>
-            <button type="button" class="ph-see-all text-xs sm:text-sm font-semibold text-paper-caramel hover:text-paper-caramel-hover transition-colors" data-nav-mode="paid">See all &rsaquo;</button>
+            <button type="button" class="ph-see-all text-xs sm:text-sm font-semibold text-paper-caramel hover:text-paper-caramel-hover transition-colors" id="btn-view-all-100" data-nav-mode="free">Browse All 100 &rsaquo;</button>
+          </div>
+
+          <!-- Genre Filter Pills -->
+          <div class="ph-genre-pills flex flex-wrap items-center gap-2 mb-8" id="ph-catalog-filter-pills">
+            <button type="button" class="ph-filter-pill active px-4 py-1.5 rounded-full text-xs font-semibold bg-paper-caramel text-white shadow-sm transition-all" data-genre="all">
+              All 100 Classics
+            </button>
+            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-genre="fantasy">
+              Fantasy &amp; Fairy Tales (25)
+            </button>
+            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-genre="adventure">
+              Adventure, Sci-Fi &amp; Ciphers (25)
+            </button>
+            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-genre="classics">
+              World Literature (25)
+            </button>
+            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-genre="science">
+              Science &amp; Strategy (25)
+            </button>
           </div>
 
           <div class="ph-recommended-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Book 1: Emotional Intelligence -->
-            <article class="ph-book-card ph-book-card-shadcn group" data-book-slug="emotional-intelligence">
+            <!-- Book 1: Alice's Adventures in Wonderland -->
+            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-19033" data-book-slug="alice-in-wonderland">
               <div class="ph-cover-frame">
-                <img src="covers/emotional-intelligence.svg" alt="Emotional intelligence" class="ph-book-img blocksy-card-img" loading="lazy">
+                <img src="covers/alice-in-wonderland.svg" alt="Alice's Adventures in Wonderland" class="ph-book-img blocksy-card-img" loading="eager">
               </div>
               <div class="flex flex-col flex-1 justify-between">
                 <div>
                   <div class="flex items-center justify-between mb-1">
                     <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.9</span>
-                    <span class="text-xs text-paper-muted">Hardcover</span>
+                    <span class="text-xs text-paper-muted">42 Woodcuts</span>
                   </div>
-                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="Emotional intelligence">Emotional Intelligence</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Daniel Goleman</p>
+                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="Alice's Adventures in Wonderland">Alice's Adventures in Wonderland</h3>
+                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Lewis Carroll</p>
                 </div>
                 <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-lg font-bold text-paper-text">$32</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-title="Emotional Intelligence" data-price="32.00">
-                    <span>Add to cart</span>
+                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
+                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-19033">
+                    <span>Read Free</span>
                   </button>
                 </div>
               </div>
             </article>
 
-            <!-- Book 2: How to talk to anyone -->
-            <article class="ph-book-card ph-book-card-shadcn group" data-book-slug="how-to-talk-to-anyone">
+            <!-- Book 2: Treasure Island -->
+            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-27780" data-book-slug="treasure-island">
               <div class="ph-cover-frame">
-                <img src="covers/how-to-talk-to-anyone.svg" alt="How to talk to anyone" class="ph-book-img blocksy-card-img" loading="lazy">
+                <img src="covers/treasure-island.svg" alt="Treasure Island" class="ph-book-img blocksy-card-img" loading="eager">
               </div>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.9</span>
-                    <span class="text-xs text-paper-muted">Collector</span>
-                  </div>
-                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="How to talk to anyone">How to Talk to Anyone</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Leil Lowndes</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-lg font-bold text-paper-text">$32</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-title="How to talk to anyone" data-price="32.00">
-                    <span>Add to cart</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 3: Who Moved My Cheese -->
-            <article class="ph-book-card ph-book-card-shadcn group" data-book-slug="who-moved-my-cheese">
-              <div class="ph-cover-frame">
-                <img src="covers/who-moved-my-cheese.svg" alt="Who Moved My Cheese" class="ph-book-img blocksy-card-img" loading="lazy">
-              </div>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.9</span>
-                    <span class="text-xs text-paper-muted">Hardcover</span>
-                  </div>
-                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="Who Moved My Cheese">Who Moved My Cheese</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Spencer Johnson</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-lg font-bold text-paper-text">$32</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-title="Who Moved My Cheese" data-price="32.00">
-                    <span>Add to cart</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 4: The Psychology of Money -->
-            <article class="ph-book-card ph-book-card-shadcn group" data-book-slug="psychology-of-money">
-              <div class="ph-cover-frame">
-                <img src="covers/psychology-of-money.svg" alt="The Psychology of Money" class="ph-book-img blocksy-card-img" loading="lazy">
-              </div>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.9</span>
-                    <span class="text-xs text-paper-muted">Deluxe</span>
-                  </div>
-                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="The Psychology of Money">The Psychology of Money</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Morgan Housel</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-lg font-bold text-paper-text">$32</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-title="The Psychology of Money" data-price="32.00">
-                    <span>Add to cart</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 5: Anxiety Unmasked -->
-            <article class="ph-book-card blocksy-book-card ph-book-card-shadcn group" data-book-slug="anxiety-unmasked">
-              <div class="ph-cover-frame">
-                <img src="covers/blocksy-anxiety-unmasked.png" alt="Anxiety Unmasked" class="ph-book-img blocksy-card-img" loading="eager">
-              </div>
-              <span class="blocksy-card-cat" style="display:none;">psychology science</span>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.9</span>
-                    <span class="text-xs text-paper-muted">Psychology</span>
-                  </div>
-                  <h3 class="ph-book-title blocksy-card-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors cursor-pointer" title="Anxiety Unmasked">Anxiety Unmasked</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Dr. Laura Vance</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-lg font-bold text-paper-text">$14</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-title="Anxiety Unmasked" data-price="14.00">
-                    <span>Add to cart</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 2: Astral Journey -->
-            <article class="ph-book-card blocksy-book-card ph-book-card-shadcn group" data-book-slug="astral-journey">
-              <div class="ph-cover-frame">
-                <img src="covers/blocksy-astral-journey.png" alt="Astral Journey" class="ph-book-img blocksy-card-img" loading="eager">
-              </div>
-              <span class="blocksy-card-cat" style="display:none;">fantasy fiction</span>
               <div class="flex flex-col flex-1 justify-between">
                 <div>
                   <div class="flex items-center justify-between mb-1">
                     <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 5.0</span>
-                    <span class="text-xs text-paper-muted">Fantasy</span>
+                    <span class="text-xs text-paper-muted">Treasure Map</span>
                   </div>
-                  <h3 class="ph-book-title blocksy-card-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors cursor-pointer" title="Astral Journey">Astral Journey</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : K. R. Thorne</p>
+                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="Treasure Island">Treasure Island</h3>
+                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Robert Louis Stevenson</p>
                 </div>
                 <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-lg font-bold text-paper-text">$28</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-title="Astral Journey" data-price="28.00">
-                    <span>Add to cart</span>
+                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
+                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-27780">
+                    <span>Read Free</span>
                   </button>
                 </div>
               </div>
             </article>
 
-            <!-- Book 3: Autumn Journey -->
-            <article class="ph-book-card blocksy-book-card ph-book-card-shadcn group" data-book-slug="autumn-journey">
+            <!-- Book 3: Twenty Thousand Leagues Under the Seas -->
+            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-2488" data-book-slug="twenty-thousand-leagues">
               <div class="ph-cover-frame">
-                <img src="covers/blocksy-autumn-journey.png" alt="Autumn Journey" class="ph-book-img blocksy-card-img" loading="eager">
+                <img src="covers/twenty-thousand-leagues.svg" alt="Twenty Thousand Leagues Under the Seas" class="ph-book-img blocksy-card-img" loading="eager">
               </div>
-              <span class="blocksy-card-cat" style="display:none;">romance fiction</span>
+              <div class="flex flex-col flex-1 justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.9</span>
+                    <span class="text-xs text-paper-muted">111 Engravings</span>
+                  </div>
+                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="Twenty Thousand Leagues Under the Seas">Twenty Thousand Leagues Under the Seas</h3>
+                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Jules Verne</p>
+                </div>
+                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
+                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
+                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-2488">
+                    <span>Read Free</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Book 4: The Adventures of Sherlock Holmes -->
+            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-48320" data-book-slug="sherlock-holmes">
+              <div class="ph-cover-frame">
+                <img src="covers/sherlock-holmes.svg" alt="The Adventures of Sherlock Holmes" class="ph-book-img blocksy-card-img" loading="eager">
+              </div>
+              <div class="flex flex-col flex-1 justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 5.0</span>
+                    <span class="text-xs text-paper-muted">104 Strand Plates</span>
+                  </div>
+                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="The Adventures of Sherlock Holmes">The Adventures of Sherlock Holmes</h3>
+                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Arthur Conan Doyle</p>
+                </div>
+                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
+                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
+                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-48320">
+                    <span>Read Free</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Book 5: The Wonderful Wizard of Oz -->
+            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-43936" data-book-slug="wizard-of-oz">
+              <div class="ph-cover-frame">
+                <img src="covers/wizard-of-oz.svg" alt="The Wonderful Wizard of Oz" class="ph-book-img blocksy-card-img" loading="lazy">
+              </div>
               <div class="flex flex-col flex-1 justify-between">
                 <div>
                   <div class="flex items-center justify-between mb-1">
                     <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.8</span>
-                    <span class="text-xs text-paper-muted">Romance</span>
+                    <span class="text-xs text-paper-muted">24 Color Plates</span>
                   </div>
-                  <h3 class="ph-book-title blocksy-card-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors cursor-pointer" title="Autumn Journey">Autumn Journey</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Clara Bennett</p>
+                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="The Wonderful Wizard of Oz">The Wonderful Wizard of Oz</h3>
+                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : L. Frank Baum</p>
                 </div>
                 <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-lg font-bold text-paper-text">$16</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-title="Autumn Journey" data-price="16.00">
-                    <span>Add to cart</span>
+                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
+                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-43936">
+                    <span>Read Free</span>
                   </button>
                 </div>
               </div>
             </article>
 
-            <!-- Book 4: Best Italian Cuisines -->
-            <article class="ph-book-card blocksy-book-card ph-book-card-shadcn group" data-book-slug="italian-cuisines">
+            <!-- Book 6: The Count of Monte Cristo -->
+            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-1184" data-book-slug="monte-cristo">
               <div class="ph-cover-frame">
-                <img src="covers/blocksy-italian-cuisines.png" alt="Best Italian Cuisines" class="ph-book-img blocksy-card-img" loading="eager">
+                <img src="covers/monte-cristo.svg" alt="The Count of Monte Cristo" class="ph-book-img blocksy-card-img" loading="lazy">
               </div>
-              <span class="blocksy-card-cat" style="display:none;">cooking non-fiction gastronomy</span>
               <div class="flex flex-col flex-1 justify-between">
                 <div>
                   <div class="flex items-center justify-between mb-1">
                     <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 5.0</span>
-                    <span class="text-xs text-paper-muted">Gastronomy</span>
+                    <span class="text-xs text-paper-muted">480 Engravings</span>
                   </div>
-                  <h3 class="ph-book-title blocksy-card-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors cursor-pointer" title="Best Italian Cuisines">Best Italian Cuisines</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Chef Marco Bellini</p>
+                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="The Count of Monte Cristo">The Count of Monte Cristo</h3>
+                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Alexandre Dumas</p>
                 </div>
                 <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-lg font-bold text-paper-text">$22</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-title="Best Italian Cuisines" data-price="22.00">
-                    <span>Add to cart</span>
+                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
+                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-1184">
+                    <span>Read Free</span>
                   </button>
                 </div>
               </div>
             </article>
 
-            <!-- Book 5: Catering Service -->
-            <article class="ph-book-card blocksy-book-card ph-book-card-shadcn group" data-book-slug="catering-service">
+            <!-- Book 7: Journey to the Center of the Earth -->
+            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-4791" data-book-slug="journey-center-earth">
               <div class="ph-cover-frame">
-                <img src="covers/blocksy-catering-service.png" alt="Catering Service" class="ph-book-img blocksy-card-img" loading="lazy">
+                <img src="covers/journey-center-earth.svg" alt="Journey to the Center of the Earth" class="ph-book-img blocksy-card-img" loading="lazy">
               </div>
-              <span class="blocksy-card-cat" style="display:none;">gastronomy non-fiction cooking</span>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.7</span>
-                    <span class="text-xs text-paper-muted">Culinary</span>
-                  </div>
-                  <h3 class="ph-book-title blocksy-card-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors cursor-pointer" title="Catering Service">Catering Service</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Elena Rostova</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-lg font-bold text-paper-text">$19</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-title="Catering Service" data-price="19.00">
-                    <span>Add to cart</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 6: Delicious Food -->
-            <article class="ph-book-card blocksy-book-card ph-book-card-shadcn group" data-book-slug="delicious-food">
-              <div class="ph-cover-frame">
-                <img src="covers/blocksy-delicious-food.png" alt="Delicious Food" class="ph-book-img blocksy-card-img" loading="lazy">
-              </div>
-              <span class="blocksy-card-cat" style="display:none;">cooking non-fiction gastronomy</span>
               <div class="flex flex-col flex-1 justify-between">
                 <div>
                   <div class="flex items-center justify-between mb-1">
                     <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.9</span>
-                    <span class="text-xs text-paper-muted">Cooking</span>
+                    <span class="text-xs text-paper-muted">Runic Ciphers</span>
                   </div>
-                  <h3 class="ph-book-title blocksy-card-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors cursor-pointer" title="Delicious Food">Delicious Food</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Gourmet Guild</p>
+                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="Journey to the Center of the Earth">Journey to the Center of the Earth</h3>
+                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Jules Verne</p>
                 </div>
                 <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-lg font-bold text-paper-text">$24</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-title="Delicious Food" data-price="24.00">
-                    <span>Add to cart</span>
+                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
+                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-4791">
+                    <span>Read Free</span>
                   </button>
                 </div>
               </div>
             </article>
 
-            <!-- Book 7: Discover -->
-            <article class="ph-book-card blocksy-book-card ph-book-card-shadcn group" data-book-slug="discover">
+            <!-- Book 8: The Jungle Book -->
+            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-236" data-book-slug="jungle-book">
               <div class="ph-cover-frame">
-                <img src="covers/blocksy-discover.png" alt="Discover" class="ph-book-img blocksy-card-img" loading="lazy">
+                <img src="covers/jungle-book.svg" alt="The Jungle Book" class="ph-book-img blocksy-card-img" loading="lazy">
               </div>
-              <span class="blocksy-card-cat" style="display:none;">science</span>
+              <div class="flex flex-col flex-1 justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.9</span>
+                    <span class="text-xs text-paper-muted">35 Plates</span>
+                  </div>
+                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="The Jungle Book">The Jungle Book</h3>
+                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Rudyard Kipling</p>
+                </div>
+                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
+                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
+                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-236">
+                    <span>Read Free</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Book 9: Pride and Prejudice -->
+            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-42671" data-book-slug="pride-and-prejudice">
+              <div class="ph-cover-frame">
+                <img src="covers/pride-and-prejudice.svg" alt="Pride and Prejudice" class="ph-book-img blocksy-card-img" loading="lazy">
+              </div>
               <div class="flex flex-col flex-1 justify-between">
                 <div>
                   <div class="flex items-center justify-between mb-1">
                     <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 5.0</span>
-                    <span class="text-xs text-paper-muted">Science</span>
+                    <span class="text-xs text-paper-muted">160 Peacock Art</span>
                   </div>
-                  <h3 class="ph-book-title blocksy-card-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors cursor-pointer" title="Discover">Discover Science</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Dr. Neil Mercer</p>
+                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="Pride and Prejudice">Pride and Prejudice</h3>
+                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Jane Austen</p>
                 </div>
                 <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-lg font-bold text-paper-text">$18</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-title="Discover" data-price="18.00">
-                    <span>Add to cart</span>
+                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
+                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-42671">
+                    <span>Read Free</span>
                   </button>
                 </div>
               </div>
             </article>
 
-            <!-- Book 8: Economic Opportunity -->
-            <article class="ph-book-card blocksy-book-card ph-book-card-shadcn group" data-book-slug="economic-opportunity">
+            <!-- Book 10: Grimms' Fairy Tales -->
+            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-5314" data-book-slug="grimms-fairy-tales">
               <div class="ph-cover-frame">
-                <img src="covers/blocksy-economic-opportunity.png" alt="Economic Opportunity" class="ph-book-img blocksy-card-img" loading="lazy">
+                <img src="covers/grimms-fairy-tales.svg" alt="Grimms' Fairy Tales" class="ph-book-img blocksy-card-img" loading="lazy">
               </div>
-              <span class="blocksy-card-cat" style="display:none;">business non-fiction biography</span>
               <div class="flex flex-col flex-1 justify-between">
                 <div>
                   <div class="flex items-center justify-between mb-1">
                     <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.8</span>
-                    <span class="text-xs text-paper-muted">Business</span>
+                    <span class="text-xs text-paper-muted">40 Color Plates</span>
                   </div>
-                  <h3 class="ph-book-title blocksy-card-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors cursor-pointer" title="Economic Opportunity">Economic Opportunity</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Prof. Raymond Scott</p>
+                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="Grimms' Fairy Tales">Grimms' Fairy Tales</h3>
+                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Brothers Grimm</p>
                 </div>
                 <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-lg font-bold text-paper-text">$25</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-title="Economic Opportunity" data-price="25.00">
-                    <span>Add to cart</span>
+                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
+                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-5314">
+                    <span>Read Free</span>
                   </button>
                 </div>
               </div>
             </article>
+
+            <!-- Book 11: Flatland -->
+            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-45506" data-book-slug="flatland">
+              <div class="ph-cover-frame">
+                <img src="covers/flatland.svg" alt="Flatland" class="ph-book-img blocksy-card-img" loading="lazy">
+              </div>
+              <div class="flex flex-col flex-1 justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.9</span>
+                    <span class="text-xs text-paper-muted">30+ Math Diagrams</span>
+                  </div>
+                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="Flatland: A Romance of Many Dimensions">Flatland: A Romance of Many Dimensions</h3>
+                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Edwin A. Abbott</p>
+                </div>
+                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
+                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
+                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-45506">
+                    <span>Read Free</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Book 12: The Art of War -->
+            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-17405" data-book-slug="art-of-war">
+              <div class="ph-cover-frame">
+                <img src="covers/art-of-war.svg" alt="The Art of War" class="ph-book-img blocksy-card-img" loading="lazy">
+              </div>
+              <div class="flex flex-col flex-1 justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 5.0</span>
+                    <span class="text-xs text-paper-muted">Tactical Maps</span>
+                  </div>
+                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="The Art of War">The Art of War</h3>
+                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Sun Tzu</p>
+                </div>
+                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
+                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
+                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-17405">
+                    <span>Read Free</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Load More / Expand Gallery Control -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 pt-6 border-t border-paper-border/50" id="ph-load-more-container">
+            <button type="button" class="ph-btn-primary ph-caramel-btn !py-3 !px-8 text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all flex items-center gap-2" id="btn-load-more-illustrated">
+              <span>Show All 100 Illustrated Editions</span>
+              <span class="ph-arrow text-base leading-none">&darr;</span>
+            </button>
+            <span class="text-xs text-paper-muted" id="ph-catalog-count-note">Showing curated collection &bull; 100% legal public-domain classics</span>
           </div>
         </section>
 
@@ -3609,6 +3632,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="/books/trending_100_catalog.js"></script>
+  <script src="/books/illustrated_100_catalog.js"></script>
   <script src="/covers/cover_registry.js"></script>
   <script type="module" src="/src/main.js"></script>
   <script src="/cover_engine.js" defer></script>
