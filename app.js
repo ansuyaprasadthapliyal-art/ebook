@@ -14939,16 +14939,16 @@ if (closeDetailsBtn) {
       return `
         <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="${b.id}" data-gutenberg-id="${b.gutenbergId || b.gId}">
           <div class="ph-cover-frame">
-            <img src="${cover}" alt="${escapeHTML(b.title)}" class="ph-book-img blocksy-card-img" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">
+            <img src="${cover}" alt="${escapeHTML(b.title)}" class="ph-book-img" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">
           </div>
-          <div class="flex flex-col flex-1 justify-between p-1">
+          <div class="ph-card-content flex flex-col flex-1 justify-between">
             <div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ ${(4.8 + ((b.number % 3) * 0.1)).toFixed(1)}</span>
-                <span class="text-[11px] text-paper-muted line-clamp-1 max-w-[130px]" title="${escapeHTML(visualsSummary)}">${escapeHTML(visualsSummary)}</span>
+              <div class="ph-card-meta-row flex items-center justify-between mb-1">
+                <span class="ph-rating-badge inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ ${(4.8 + ((b.number % 3) * 0.1)).toFixed(1)}</span>
+                <span class="ph-visuals-pill text-[11px] text-paper-muted line-clamp-1 max-w-[130px]" title="${escapeHTML(visualsSummary)}">${escapeHTML(visualsSummary)}</span>
               </div>
-              <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="${escapeHTML(b.title)}">${escapeHTML(b.title)}</h3>
-              <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-2 line-clamp-1">By : ${escapeHTML(b.author)}</p>
+              <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-2 group-hover:text-paper-caramel transition-colors" title="${escapeHTML(b.title)}">${escapeHTML(b.title)}</h3>
+              <p class="ph-book-author text-xs text-paper-muted line-clamp-1" title="${escapeHTML(b.author)}">By : ${escapeHTML(b.author)}</p>
             </div>
             <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
               <span class="ph-book-price font-serif text-xs font-bold text-emerald-700">Free Reading &bull; ${b.pages || 200}p</span>
