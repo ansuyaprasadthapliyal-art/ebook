@@ -1747,6 +1747,7 @@ body.nav-drawer-open .app-sidebar {
   height: 100vh;
   width: var(--app-width, 100dvw);
   height: var(--app-height, 100dvh);
+  max-height: 100dvh;
   z-index: 1600;
   background:
     radial-gradient(ellipse at 50% 45%, rgba(38, 33, 28, 0.86) 0%, rgba(16, 15, 14, 0.96) 100%);
@@ -1754,9 +1755,16 @@ body.nav-drawer-open .app-sidebar {
   -webkit-backdrop-filter: blur(16px);
   display: none;
   overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: manipulation;
   scrollbar-width: none !important;
   -ms-overflow-style: none !important;
   user-select: text;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  box-sizing: border-box;
 }
 
 .reader-modal.open {
@@ -1822,7 +1830,7 @@ body.nav-drawer-open .app-sidebar {
    ======================================================== */
 .lirea-topbar {
   position: absolute;
-  top: 14px;
+  top: max(14px, env(safe-area-inset-top, 14px));
   left: 50%;
   transform: translateX(-50%);
   width: min(95%, 1120px);
@@ -2196,7 +2204,9 @@ html.reader-active,
 body.reader-active {
   overflow: hidden !important;
   height: 100% !important;
-  max-height: 100% !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overscroll-behavior: none !important;
   scrollbar-width: none !important;
   -ms-overflow-style: none !important;
 }
@@ -3319,7 +3329,7 @@ body.reader-active::-webkit-scrollbar,
    ======================================================== */
 .lirea-bottombar {
   position: absolute;
-  bottom: 14px;
+  bottom: max(14px, env(safe-area-inset-bottom, 14px));
   left: 50%;
   transform: translateX(-50%);
   width: min(94%, 760px);
@@ -14718,7 +14728,10 @@ body {
   box-sizing: border-box !important;
   width: 100% !important;
   height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
   overflow: hidden !important;
+  overscroll-behavior: none !important;
 }
 
 #reader-modal.is-sample:not(.hud-hidden) #reader-scroll-area,
@@ -14736,6 +14749,7 @@ body {
   width: 100% !important;
   height: 100% !important;
   max-height: calc(100vh - 128px) !important;
+  max-height: calc(100dvh - 128px) !important;
   margin: 0 auto !important;
   position: relative !important;
 }
@@ -23141,8 +23155,7 @@ html:not(.authenticated) #main-site:not(.authenticated-active) {
    AMAZON KINDLE SIDE DRAWERS (Insights, Notebook, X-Ray)
    Ensures sliding off-screen behavior, dark palette, zero bleeding
    ======================================================== */
-.kindle-insights-drawer,
-.kindle-notebook-drawer {
+.kindle-insights-drawer {
   position: fixed !important;
   top: 52px !important;
   right: 0 !important;
@@ -23162,15 +23175,13 @@ html:not(.authenticated) #main-site:not(.authenticated-active) {
   pointer-events: none !important;
 }
 
-.kindle-insights-drawer.open,
-.kindle-notebook-drawer.open {
+.kindle-insights-drawer.open {
   transform: translateX(0) !important;
   pointer-events: auto !important;
 }
 
 /* Headers */
-.kindle-insights-header,
-.kindle-notebook-header {
+.kindle-insights-header {
   padding: 16px 20px 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
@@ -23178,8 +23189,7 @@ html:not(.authenticated) #main-site:not(.authenticated-active) {
   justify-content: space-between;
 }
 
-.kindle-insights-title-row,
-.kindle-notebook-title-row {
+.kindle-insights-title-row {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -23203,8 +23213,7 @@ html:not(.authenticated) #main-site:not(.authenticated-active) {
   border-radius: 4px;
 }
 
-.kindle-insights-close-btn,
-.kindle-notebook-close-btn {
+.kindle-insights-close-btn {
   background: transparent;
   border: none;
   color: #a0a0a0;
@@ -23261,8 +23270,7 @@ html:not(.authenticated) #main-site:not(.authenticated-active) {
 }
 
 /* Bodies */
-.kindle-insights-body,
-.kindle-notebook-body {
+.kindle-insights-body {
   flex: 1;
   overflow-y: auto;
   padding: 16px;
@@ -23800,4 +23808,662 @@ html:not(.authenticated) #main-site:not(.authenticated-active) {
   display: flex !important;
   align-items: center !important;
   gap: 10px !important;
+}
+
+
+/* ========================================================
+   LIRÉA READING SANCTUARY NOTEBOOK & ANNOTATIONS ATELIER
+   Floating Glassmorphic Inspector, Apple Books / Linear Segmented Tabs,
+   Bookerly Citations, Warm Parchment Margin Notes & Export Dialog
+   ======================================================== */
+.kindle-notebook-drawer {
+  position: fixed !important;
+  top: 18px !important;
+  right: 18px !important;
+  bottom: 18px !important;
+  width: 440px !important;
+  max-width: calc(100vw - 36px) !important;
+  background: linear-gradient(180deg, rgba(26, 23, 20, 0.96) 0%, rgba(18, 16, 14, 0.98) 100%) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  color: #FAF7F2 !important;
+  border: 1px solid rgba(179, 125, 68, 0.28) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 28px 70px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  z-index: 290 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transform: translateX(calc(100% + 40px)) !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease !important;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+.kindle-notebook-drawer.open {
+  transform: translateX(0) !important;
+  pointer-events: auto !important;
+  box-shadow: 0 32px 80px -12px rgba(0, 0, 0, 0.85), 0 0 45px rgba(179, 125, 68, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Notebook Header */
+.kindle-notebook-header {
+  padding: 20px 22px 16px 22px !important;
+  background: linear-gradient(180deg, rgba(38, 33, 28, 0.6) 0%, rgba(26, 23, 20, 0.2) 100%) !important;
+  border-bottom: 1px solid rgba(179, 125, 68, 0.16) !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+
+.kindle-notebook-title-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+}
+
+.kindle-notebook-title-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+.kindle-notebook-badge {
+  background: linear-gradient(135deg, rgba(179, 125, 68, 0.22) 0%, rgba(140, 95, 48, 0.32) 100%) !important;
+  color: #E2B17A !important;
+  border: 1px solid rgba(179, 125, 68, 0.42) !important;
+  border-radius: 9999px !important;
+  padding: 3px 10px !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+}
+
+.kindle-notebook-heading {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  color: #FAF7F2 !important;
+  margin: 0 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.2 !important;
+}
+
+.kindle-notebook-subtitle {
+  font-family: 'Literata', Georgia, serif !important;
+  font-style: italic !important;
+  font-size: 0.82rem !important;
+  color: #A89F91 !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 250px !important;
+}
+
+.kindle-notebook-header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+
+.kindle-export-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: rgba(179, 125, 68, 0.14) !important;
+  border: 1px solid rgba(179, 125, 68, 0.32) !important;
+  border-radius: 9999px !important;
+  padding: 6px 14px !important;
+  color: #FAF7F2 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.kindle-export-btn:hover {
+  background: linear-gradient(135deg, #C28B52 0%, #A36F39 100%) !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 14px rgba(179, 125, 68, 0.4) !important;
+  transform: translateY(-1px) !important;
+}
+
+.kindle-notebook-close-btn {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #B3A89B !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0.95rem !important;
+  cursor: pointer !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  padding: 0 !important;
+}
+
+.kindle-notebook-close-btn:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #FFFFFF !important;
+  transform: rotate(90deg) !important;
+}
+
+/* Segmented Pill Tabs Bar (Apple Books / Linear Style) */
+.kindle-notebook-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  margin: 14px 20px 8px !important;
+  background: rgba(14, 12, 11, 0.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+}
+
+.kindle-notebook-tab {
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 8px 4px !important;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  color: #8C827A !important;
+  background: transparent !important;
+  cursor: pointer !important;
+  text-align: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.kindle-notebook-tab:hover {
+  color: #FAF7F2 !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.kindle-notebook-tab.active {
+  background: linear-gradient(135deg, rgba(179, 125, 68, 0.35) 0%, rgba(140, 95, 48, 0.38) 100%) !important;
+  color: #FAF7F2 !important;
+  border: 1px solid rgba(179, 125, 68, 0.5) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+  font-weight: 700 !important;
+}
+
+.nb-tab-count {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  padding: 0 5px !important;
+  border-radius: 9999px !important;
+  font-size: 0.66rem !important;
+  font-weight: 700 !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #A89F91 !important;
+  transition: all 0.2s ease !important;
+}
+
+.kindle-notebook-tab.active .nb-tab-count {
+  background: #B37D44 !important;
+  color: #FFFFFF !important;
+}
+
+/* Notebook Body Container */
+.kindle-notebook-body {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  padding: 14px 20px 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(179, 125, 68, 0.35) transparent !important;
+}
+
+.kindle-notebook-body::-webkit-scrollbar {
+  width: 6px !important;
+}
+
+.kindle-notebook-body::-webkit-scrollbar-thumb {
+  background: rgba(179, 125, 68, 0.35) !important;
+  border-radius: 9999px !important;
+}
+
+/* Editorial Empty State */
+.kindle-nb-empty-state {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 44px 20px 32px !important;
+  margin: auto 0 !important;
+}
+
+.nb-empty-art-wrap {
+  position: relative !important;
+  width: 80px !important;
+  height: 80px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 20px !important;
+}
+
+.nb-empty-art-aura {
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, rgba(179, 125, 68, 0.32) 0%, rgba(179, 125, 68, 0) 70%) !important;
+  filter: blur(10px) !important;
+  animation: nbAuraPulse 3.5s ease-in-out infinite alternate !important;
+}
+
+@keyframes nbAuraPulse {
+  0% { transform: scale(0.92); opacity: 0.6; }
+  100% { transform: scale(1.18); opacity: 1; }
+}
+
+.nb-empty-art-icon {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, rgba(46, 39, 33, 0.9) 0%, rgba(28, 24, 21, 0.95) 100%) !important;
+  border: 1px solid rgba(179, 125, 68, 0.38) !important;
+  box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #E2B17A !important;
+}
+
+.nb-empty-title {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  color: #FAF7F2 !important;
+  margin: 0 0 8px 0 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.nb-empty-desc {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  font-size: 0.82rem !important;
+  line-height: 1.6 !important;
+  color: #9E9488 !important;
+  max-width: 300px !important;
+  margin: 0 auto 24px !important;
+}
+
+.nb-empty-features {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 290px !important;
+}
+
+.nb-feature-pill {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  background: rgba(38, 33, 29, 0.6) !important;
+  border: 1px solid rgba(179, 125, 68, 0.18) !important;
+  border-radius: 10px !important;
+  padding: 8px 12px !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  color: #D6CEC5 !important;
+  text-align: left !important;
+}
+
+.nb-pill-dot {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  flex-shrink: 0 !important;
+}
+
+.nb-pill-dot.gold { background: #E2B17A !important; box-shadow: 0 0 6px #E2B17A !important; }
+.nb-pill-dot.caramel { background: #B37D44 !important; box-shadow: 0 0 6px #B37D44 !important; }
+.nb-pill-dot.sync { background: #22C55E !important; box-shadow: 0 0 6px #22C55E !important; }
+
+/* Individual Highlight & Note Card */
+.kindle-nb-item {
+  position: relative !important;
+  background: rgba(32, 28, 25, 0.85) !important;
+  border: 1px solid rgba(179, 125, 68, 0.22) !important;
+  border-radius: 14px !important;
+  padding: 14px 16px 14px 22px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  overflow: hidden !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.kindle-nb-item:hover {
+  border-color: rgba(179, 125, 68, 0.48) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), 0 0 16px rgba(179, 125, 68, 0.12) !important;
+}
+
+.kindle-nb-stripe {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: 5px !important;
+}
+
+.kindle-nb-stripe.gold { background: linear-gradient(180deg, #E2B17A 0%, #B37D44 100%) !important; box-shadow: 0 0 8px rgba(226, 177, 122, 0.5) !important; }
+.kindle-nb-stripe.cyan { background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%) !important; box-shadow: 0 0 8px rgba(56, 189, 248, 0.5) !important; }
+.kindle-nb-stripe.rose { background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%) !important; box-shadow: 0 0 8px rgba(251, 113, 133, 0.5) !important; }
+.kindle-nb-stripe.sage { background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%) !important; box-shadow: 0 0 8px rgba(74, 222, 128, 0.5) !important; }
+.kindle-nb-stripe.bookmark { background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%) !important; box-shadow: 0 0 8px rgba(245, 158, 11, 0.5) !important; }
+
+.kindle-nb-header-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+.kindle-nb-meta-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+.kindle-nb-type-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 2px 8px !important;
+  border-radius: 9999px !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #FAF7F2 !important;
+}
+
+.nb-type-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+}
+
+.kindle-nb-type-badge.gold .nb-type-dot { background: #E2B17A !important; }
+.kindle-nb-type-badge.cyan .nb-type-dot { background: #38BDF8 !important; }
+.kindle-nb-type-badge.rose .nb-type-dot { background: #FB7185 !important; }
+.kindle-nb-type-badge.sage .nb-type-dot { background: #4ADE80 !important; }
+.kindle-nb-type-badge.bookmark .nb-type-dot { background: #F59E0B !important; }
+
+.kindle-nb-loc-badge {
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  color: #A89F91 !important;
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 6px !important;
+  padding: 2px 7px !important;
+}
+
+.kindle-nb-quote {
+  font-family: 'Bookerly', 'Literata', Georgia, serif !important;
+  font-style: italic !important;
+  font-size: 0.94rem !important;
+  line-height: 1.6 !important;
+  color: #FAF7F2 !important;
+  padding: 10px 14px !important;
+  background: rgba(0, 0, 0, 0.32) !important;
+  border-left: 2px solid rgba(179, 125, 68, 0.45) !important;
+  border-radius: 8px !important;
+  margin: 2px 0 !important;
+}
+
+.kindle-nb-note-box {
+  background: rgba(179, 125, 68, 0.12) !important;
+  border: 1px dashed rgba(179, 125, 68, 0.38) !important;
+  border-radius: 8px !important;
+  padding: 9px 12px !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  font-size: 0.83rem !important;
+  color: #EAE3D9 !important;
+  line-height: 1.5 !important;
+}
+
+.nb-note-icon {
+  color: #E2B17A !important;
+  flex-shrink: 0 !important;
+  margin-top: 2px !important;
+}
+
+.nb-note-text {
+  flex: 1 1 auto !important;
+}
+
+.kindle-nb-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding-top: 6px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  margin-top: 2px !important;
+}
+
+.kindle-nb-action-link {
+  background: transparent !important;
+  border: none !important;
+  padding: 5px 10px !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  transition: all 0.18s ease !important;
+}
+
+.kindle-nb-action-link.jump-link {
+  color: #E2B17A !important;
+  background: rgba(179, 125, 68, 0.12) !important;
+  border: 1px solid rgba(179, 125, 68, 0.28) !important;
+}
+
+.kindle-nb-action-link.jump-link:hover {
+  background: #B37D44 !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 3px 10px rgba(179, 125, 68, 0.35) !important;
+}
+
+.kindle-nb-action-link.delete-link {
+  color: #F87171 !important;
+  background: rgba(239, 68, 68, 0.1) !important;
+  border: 1px solid rgba(239, 68, 68, 0.2) !important;
+}
+
+.kindle-nb-action-link.delete-link:hover {
+  background: #EF4444 !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+
+/* Citation Export Dialog */
+.kindle-export-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 350 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px !important;
+}
+
+.kindle-export-backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgba(10, 8, 7, 0.75) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.kindle-export-dialog {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 540px !important;
+  max-width: 100% !important;
+  background: linear-gradient(180deg, #1F1B18 0%, #151210 100%) !important;
+  border: 1px solid rgba(179, 125, 68, 0.35) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(179, 125, 68, 0.15) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.kindle-export-dialog-header {
+  padding: 18px 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  border-bottom: 1px solid rgba(179, 125, 68, 0.18) !important;
+}
+
+.kindle-export-dialog-header h4 {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  color: #FAF7F2 !important;
+}
+
+.kindle-export-dialog-close {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: none !important;
+  color: #A89F91 !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s ease !important;
+}
+
+.kindle-export-dialog-close:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #FFFFFF !important;
+}
+
+.kindle-export-dialog-body {
+  padding: 20px 22px !important;
+}
+
+.kindle-export-preview-box {
+  background: rgba(10, 8, 7, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  padding: 14px 16px !important;
+  max-height: 220px !important;
+  overflow-y: auto !important;
+}
+
+.kindle-export-preview-text {
+  font-family: 'Courier Prime', monospace !important;
+  font-size: 0.78rem !important;
+  line-height: 1.55 !important;
+  color: #E2B17A !important;
+  margin: 0 !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+
+.kindle-export-dialog-footer {
+  padding: 16px 22px 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.kindle-export-action-btn {
+  border-radius: 9999px !important;
+  padding: 8px 18px !important;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.kindle-export-action-btn.secondary {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #FAF7F2 !important;
+}
+
+.kindle-export-action-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.kindle-export-action-btn.primary {
+  background: linear-gradient(135deg, #C28B52 0%, #A36F39 100%) !important;
+  border: none !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(179, 125, 68, 0.35) !important;
+}
+
+.kindle-export-action-btn.primary:hover {
+  background: linear-gradient(135deg, #D49B60 0%, #B37D44 100%) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Mobile Responsiveness for Notebook */
+@media (max-width: 640px) {
+  .kindle-notebook-drawer {
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+  .kindle-notebook-tabs {
+    margin: 10px 14px 6px !important;
+  }
+  .kindle-notebook-body {
+    padding: 12px 14px 20px !important;
+  }
 }

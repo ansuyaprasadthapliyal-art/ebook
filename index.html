@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="icon-seal-512.png">
   <link rel="apple-touch-icon" href="icon-seal-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-seal-192.png">
-  <link rel="stylesheet" href="style.css?v=v165_warm_parchment_nav">
+  <link rel="stylesheet" href="/style.css">
 
   <!-- Google Play Books Structured Data Schema -->
   <script type="application/ld+json">
@@ -2369,40 +2369,49 @@
          GOOGLE PLAY BOOKS FULL-SCREEN `Chapters | Bookmarks | Notes` VIEW
          Matches Video 01:51–01:58 100%
          ======================================================== -->
-    <aside id="toc-drawer" class="lirea-panel lirea-toc-panel gpb-fullscreen-toc" aria-label="Chapters, Bookmarks, and Notes">
-      <div class="gpb-toc-topbar">
-        <button id="close-toc-btn" class="gpb-icon-btn gpb-back-btn" type="button" aria-label="Back to book">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-        </button>
-        <span id="gpb-toc-book-title" class="gpb-book-title">Activate</span>
-      </div>
-
-      <div class="gpb-toc-tabs" role="tablist">
-        <button type="button" class="gpb-toc-tab active" data-toc-tab="chapters" role="tab" aria-selected="true">Chapters</button>
-        <button type="button" class="gpb-toc-tab" data-toc-tab="bookmarks" role="tab" aria-selected="false">Bookmarks</button>
-        <button type="button" class="gpb-toc-tab" data-toc-tab="notes" role="tab" aria-selected="false">Notes</button>
-      </div>
-
-      <div class="gpb-toc-tab-panels">
-        <div id="toc-list" class="lirea-toc-list gpb-chapters-list gpb-toc-panel" data-toc-panel="chapters"></div>
-
-        <div id="gpb-toc-bookmarks-list" class="gpb-chapters-list gpb-toc-panel" data-toc-panel="bookmarks" hidden style="display:none;"></div>
-
-        <div id="gpb-toc-notes-list" class="gpb-chapters-list gpb-toc-panel" data-toc-panel="notes" hidden style="display:none;">
-          <div class="gpb-notes-empty-state">
-            <svg width="88" height="72" viewBox="0 0 100 84" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M52 46C60 28 74 14 88 10C84 24 72 38 56 48L52 46Z" fill="#7cacf8"/>
-              <path d="M48 52L58 44" stroke="#e8eaed" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M30 68H64L58 50H36L30 68Z" stroke="#e8eaed" stroke-width="2.2" fill="none"/>
-              <path d="M18 68H82" stroke="#e8eaed" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M40 50H54" stroke="#e8eaed" stroke-width="2.2" stroke-linecap="round"/>
+    <aside id="toc-drawer" class="lirea-panel lirea-toc-panel lirea-luxury-toc gpb-fullscreen-toc" aria-label="Table of Contents">
+      <div class="lirea-toc-header gpb-toc-topbar">
+        <div class="lirea-toc-header-left">
+          <button id="close-toc-btn" class="lirea-toc-back-btn gpb-icon-btn gpb-back-btn" type="button" aria-label="Back to book" title="Back to book">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
-            <h4>Add your own thoughts</h4>
-            <p>Touch &amp; hold the text to take some notes about what you're reading. We'll save them all right here.</p>
-          </div>
+            <span class="lirea-toc-back-label">Back</span>
+          </button>
+        </div>
+
+        <div class="lirea-toc-header-center">
+          <span class="lirea-toc-eyebrow">Contents</span>
+          <h2 id="gpb-toc-book-title" class="lirea-toc-book-title gpb-book-title">Activate</h2>
+          <span id="lirea-toc-book-author" class="lirea-toc-book-author"></span>
+        </div>
+
+        <div class="lirea-toc-header-right">
+          <span id="lirea-toc-meta-badge" class="lirea-toc-meta-badge">0 Chapters</span>
+        </div>
+      </div>
+
+      <!-- Quick Action Controls: Chapter Filter & Beginning Jump -->
+      <div class="lirea-toc-controls">
+        <div class="lirea-toc-search-wrap">
+          <svg class="lirea-toc-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="lirea-toc-search-input" class="lirea-toc-search-input" placeholder="Search chapters..." aria-label="Search chapters by title">
+          <button id="lirea-toc-search-clear" class="lirea-toc-search-clear" type="button" aria-label="Clear filter" style="display:none;">✕</button>
+        </div>
+        <div class="lirea-toc-quick-jumps">
+          <button type="button" class="lirea-toc-quick-btn" id="lirea-toc-jump-cover" data-toc-jump="cover">Cover</button>
+          <button type="button" class="lirea-toc-quick-btn" id="lirea-toc-jump-beginning" data-toc-jump="beginning">Beginning</button>
+        </div>
+      </div>
+
+      <!-- Main Contents Scroll Container -->
+      <div class="lirea-toc-body gpb-toc-tab-panels">
+        <div class="lirea-toc-content-wrapper">
+          <div id="toc-list" class="lirea-toc-list gpb-chapters-list" data-toc-panel="chapters"></div>
         </div>
       </div>
     </aside>
@@ -2564,12 +2573,15 @@
          - 4 Filter Tabs: All, Highlights, Notes, Bookmarks
          - Citation Export (PDF / Print / Download Text / Copy)
          ======================================================== -->
-    <aside id="kindle-notebook-drawer" class="kindle-notebook-drawer" aria-label="Kindle Notebook" style="display:none;" aria-hidden="true">
+        <aside id="kindle-notebook-drawer" class="kindle-notebook-drawer" aria-label="Reading Sanctuary Notebook" style="display:none;" aria-hidden="true">
       <div class="kindle-notebook-header">
         <div class="kindle-notebook-title-col">
           <div class="kindle-notebook-title-row">
-            <span class="kindle-notebook-badge">NOTEBOOK</span>
-            <h3 style="font-size:1.02rem; font-weight:600; margin:0; color:#f0f0f0;">Notebook</h3>
+            <span class="kindle-notebook-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              <span>Sanctuary Journal</span>
+            </span>
+            <h3 class="kindle-notebook-heading">Reading Notebook</h3>
           </div>
           <span id="kindle-notebook-book-title" class="kindle-notebook-subtitle">The Attention Advantage</span>
         </div>
@@ -2582,12 +2594,20 @@
         </div>
       </div>
 
-      <!-- Notebook Filter Tabs Bar -->
+      <!-- Segmented Pill Tab Bar -->
       <div class="kindle-notebook-tabs" role="tablist">
-        <button type="button" class="kindle-notebook-tab active" data-notebook-tab="all" role="tab" aria-selected="true">All (<span id="nb-count-all">0</span>)</button>
-        <button type="button" class="kindle-notebook-tab" data-notebook-tab="highlights" role="tab" aria-selected="false">Highlights (<span id="nb-count-hl">0</span>)</button>
-        <button type="button" class="kindle-notebook-tab" data-notebook-tab="notes" role="tab" aria-selected="false">Notes (<span id="nb-count-notes">0</span>)</button>
-        <button type="button" class="kindle-notebook-tab" data-notebook-tab="bookmarks" role="tab" aria-selected="false">Bookmarks (<span id="nb-count-bm">0</span>)</button>
+        <button type="button" class="kindle-notebook-tab active" data-notebook-tab="all" role="tab" aria-selected="true">
+          <span>All</span><span class="nb-tab-count" id="nb-count-all">0</span>
+        </button>
+        <button type="button" class="kindle-notebook-tab" data-notebook-tab="highlights" role="tab" aria-selected="false">
+          <span>Highlights</span><span class="nb-tab-count" id="nb-count-hl">0</span>
+        </button>
+        <button type="button" class="kindle-notebook-tab" data-notebook-tab="notes" role="tab" aria-selected="false">
+          <span>Notes</span><span class="nb-tab-count" id="nb-count-notes">0</span>
+        </button>
+        <button type="button" class="kindle-notebook-tab" data-notebook-tab="bookmarks" role="tab" aria-selected="false">
+          <span>Bookmarks</span><span class="nb-tab-count" id="nb-count-bm">0</span>
+        </button>
       </div>
 
       <!-- Notebook Items List Container -->

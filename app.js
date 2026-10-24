@@ -10505,6 +10505,21 @@ function bindUIEvents() {
     activeCurlDirection = null;
     activeCurlProgress = 0;
 
+    // 1. Mobile OS Edge Bezel Deadband (18px)
+    // Prevents conflict with iOS Safari swipe-to-go-back and Android gesture bar navigation
+    const winWidth = typeof window !== 'undefined' ? window.innerWidth : 400;
+    if (clientX <= 18 || clientX >= winWidth - 18) {
+      dragAllowed = false;
+      return;
+    }
+
+    // 2. Selection Protection Guard
+    const sel = typeof window !== 'undefined' ? window.getSelection() : null;
+    if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) {
+      dragAllowed = false;
+      return;
+    }
+
     if (isTouch) {
       dragAllowed = true;
       return;
@@ -10765,14 +10780,14 @@ function bindUIEvents() {
         return;
       }
 
-      // Universal 1-click page turning: clicking left 28% turns prev, right 28% turns next, center 44% toggles controls
+      // Responsive Tap Zones: Left 22% turns prev, Right 22% turns next, Center 56% toggles controls
       const rect = bookSpreadEl.getBoundingClientRect();
       const relX = (e.clientX - rect.left) / Math.max(1, rect.width);
-      if (relX < 0.28) {
+      if (relX < 0.22) {
         turnToPrevPage();
         return;
       }
-      if (relX > 0.72) {
+      if (relX > 0.78) {
         turnToNextPage();
         return;
       }
@@ -13596,9 +13611,31 @@ function renderKindleNotebook(filter = 'all') {
     const empty = document.createElement('div');
     empty.className = 'kindle-nb-empty-state';
     empty.innerHTML = `
-      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-      <div style="font-size:14px; font-weight:700; color:#e0e0e0; margin-bottom:6px;">No Notes or Highlights</div>
-      <div style="font-size:12px; line-height:1.5;">Select text anywhere in this book to highlight in Bookerly, attach thoughts, or bookmark pages.</div>
+      <div class="nb-empty-art-wrap">
+        <div class="nb-empty-art-aura"></div>
+        <div class="nb-empty-art-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+            <path d="M8 7h8"></path>
+            <path d="M8 11h6"></path>
+            <circle cx="15.5" cy="15.5" r="2.5"></circle>
+            <path d="M17.5 17.5L21 21"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="nb-empty-title">Preserve Your Thoughts</div>
+      <div class="nb-empty-desc">Select any text while reading to capture highlights, pen personal reflections, or bookmark memorable pages.</div>
+      <div class="nb-empty-features">
+        <div class="nb-feature-pill">
+          <span class="nb-pill-dot gold"></span> 4 Literary Hues
+        </div>
+        <div class="nb-feature-pill">
+          <span class="nb-pill-dot caramel"></span> Margin Notes
+        </div>
+        <div class="nb-feature-pill">
+          <span class="nb-pill-dot sync"></span> Whispersync Cloud
+        </div>
+      </div>
     `;
     listEl.appendChild(empty);
     return;
@@ -13609,7 +13646,7 @@ function renderKindleNotebook(filter = 'all') {
     card.className = 'kindle-nb-item';
 
     const colorKey = item.isBookmark ? 'bookmark' : (item.color || 'gold');
-    const colorNames = { gold: 'Yellow', cyan: 'Blue', rose: 'Pink', sage: 'Orange', bookmark: 'Bookmark' };
+    const colorNames = { gold: 'Caramel Gold', cyan: 'Cerulean', rose: 'Rosewood', sage: 'Sage Forest', bookmark: 'Bookmark' };
     const colorName = colorNames[colorKey] || 'Highlight';
 
     const totalPages = (currentBook && Array.isArray(currentBook.pages)) ? currentBook.pages.length : 100;
@@ -13619,13 +13656,30 @@ function renderKindleNotebook(filter = 'all') {
     card.innerHTML = `
       <div class="kindle-nb-stripe ${colorKey}"></div>
       <div class="kindle-nb-header-row">
-        <span class="kindle-nb-meta">${item.isBookmark ? 'Page Bookmark' : `Highlight (${colorName})`} • Location ${loc} (Page ${pageNum})</span>
+        <div class="kindle-nb-meta-left">
+          <span class="kindle-nb-type-badge ${colorKey}">
+            <span class="nb-type-dot"></span>
+            ${item.isBookmark ? 'Bookmark' : colorName}
+          </span>
+          <span class="kindle-nb-loc-badge">Page ${pageNum} &bull; Loc ${loc}</span>
+        </div>
       </div>
       ${item.quote ? `<div class="kindle-nb-quote">“${escapeHTML(item.quote)}”</div>` : ''}
-      ${item.note ? `<div class="kindle-nb-note-box">${escapeHTML(item.note)}</div>` : ''}
+      ${item.note ? `
+        <div class="kindle-nb-note-box">
+          <svg class="nb-note-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          <div class="nb-note-text">${escapeHTML(item.note)}</div>
+        </div>
+      ` : ''}
       <div class="kindle-nb-actions">
-        <button type="button" class="kindle-nb-action-link" data-jump-page="${pageNum}">Go to Location</button>
-        <button type="button" class="kindle-nb-action-link delete-link" data-del-id="${item.id || ''}" data-is-bm="${item.isBookmark ? '1' : '0'}">Delete</button>
+        <button type="button" class="kindle-nb-action-link jump-link" data-jump-page="${pageNum}">
+          <span>Jump to Page ${pageNum}</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+        <button type="button" class="kindle-nb-action-link delete-link" data-del-id="${item.id || ''}" data-is-bm="${item.isBookmark ? '1' : '0'}" title="Remove annotation">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          <span>Delete</span>
+        </button>
       </div>
     `;
 
