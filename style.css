@@ -3064,71 +3064,468 @@ body.reader-active::-webkit-scrollbar,
   flex-shrink: 0;
 }
 
-/* Full-Book Search Panel */
-.lirea-search-box-wrap {
-  padding: 12px 16px;
+/* ========================================================
+   COMMAND PALETTE & IN-BOOK SEARCH DRAWER (#search-drawer)
+   Bespoke, production-grade Spotlight / Apple Books Search Palette
+   ======================================================== */
+#search-drawer.kindle-search-drawer {
+  position: fixed !important;
+  top: 64px !important;
+  right: 18px !important;
+  bottom: 24px !important;
+  width: 380px !important;
+  max-width: calc(100vw - 28px) !important;
+  max-height: calc(100vh - 88px) !important;
+  background: rgba(18, 20, 26, 0.95) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 24px 64px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  z-index: 280 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  transform: translateX(18px) scale(0.98);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+#search-drawer.kindle-search-drawer.open {
+  opacity: 1 !important;
+  transform: translateX(0) scale(1) !important;
+  pointer-events: auto !important;
+}
+
+/* Header Area */
+.kindle-search-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px 14px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  flex-shrink: 0;
+}
+
+.kindle-search-title-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.kindle-search-icon-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.06));
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  color: #e5c158;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.kindle-search-title-text {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 1px;
 }
 
-.lirea-search-input {
-  width: 100%;
-  padding: 9px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.07);
-  color: #fff;
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
+.kindle-search-title {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.015em;
+  margin: 0;
+  line-height: 1.25;
 }
 
-.lirea-search-count {
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.56);
+.kindle-search-subtitle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.69rem;
+  color: #94a3b8;
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
-.lirea-search-results {
-  flex: 1;
-  overflow-y: auto;
-  padding: 10px 12px;
+.kindle-search-header-actions {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 8px;
 }
 
-.lirea-search-hit {
-  width: 100%;
-  text-align: left;
-  padding: 10px 12px;
-  border-radius: 10px;
+.kindle-search-kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+  padding: 3px 6px;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.kindle-search-close-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.04);
-  color: #f5f0e6;
-  cursor: pointer;
-  transition: border-color 0.18s ease, background 0.18s ease;
-}
-
-.lirea-search-hit:hover {
-  border-color: var(--accent-gold);
-  background: rgba(255, 255, 255, 0.09);
-}
-
-.lirea-hit-head {
+  color: #94a3b8;
   display: flex;
-  justify-content: space-between;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--accent-gold);
-  margin-bottom: 4px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.16s ease;
 }
 
-.lirea-hit-snippet {
-  font-family: var(--font-serif);
+.kindle-search-close-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.24);
+  transform: scale(1.05);
+}
+
+/* Search Input & Composite Box */
+.kindle-search-input-box {
+  padding: 14px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+.kindle-search-field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 0 12px;
+  height: 42px;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kindle-search-field-wrap:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.kindle-search-field-wrap:focus-within {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22), 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.kindle-search-field-icon {
+  color: #94a3b8;
+  flex-shrink: 0;
+  transition: color 0.18s ease;
+}
+
+.kindle-search-field-wrap:focus-within .kindle-search-field-icon {
+  color: #e5c158;
+}
+
+.kindle-search-input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 0;
+}
+
+.kindle-search-input::placeholder {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.kindle-search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.kindle-search-clear-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: all 0.14s ease;
+}
+
+.kindle-search-clear-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Segmented Scope Filter Tabs */
+.kindle-search-scope-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: rgba(0, 0, 0, 0.32);
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 4px;
+}
+
+.kindle-search-scope-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.78rem;
-  color: rgba(245, 240, 230, 0.85);
-  line-height: 1.4;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.kindle-search-scope-tab:hover {
+  color: #f1f5f9;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.kindle-search-scope-tab.active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+}
+
+/* Count & Status Hint */
+.kindle-search-count {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 0;
+  min-height: 22px;
+}
+
+.kindle-search-count-hint {
+  color: #64748b;
+  font-size: 0.74rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.kindle-search-count-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.kindle-search-match-chip {
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  color: #e5c158;
+  font-weight: 600;
+  font-size: 0.7rem;
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+
+.kindle-search-scope-pill {
+  font-size: 0.72rem;
+  color: #64748b;
+  margin-left: auto;
+}
+
+/* Results List & Cards */
+.kindle-search-results {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.kindle-search-results::-webkit-scrollbar {
+  width: 5px;
+}
+
+.kindle-search-results::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+}
+
+.kindle-search-hit {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: inherit;
+  position: relative;
+}
+
+.kindle-search-hit:hover {
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(212, 175, 55, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.kindle-search-hit:active {
+  transform: translateY(0);
+}
+
+.kindle-search-hit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kindle-search-hit-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  max-width: 65%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kindle-search-hit-loc {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #d4af37;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.kindle-search-hit-snippet {
+  font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.88rem;
+  line-height: 1.52;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.kindle-search-match {
+  background: rgba(212, 175, 55, 0.28);
+  color: #fef08a;
+  font-weight: 600;
+  padding: 1px 4px;
+  border-radius: 4px;
+  border-bottom: 1.5px solid #d4af37;
+}
+
+/* Empty States */
+.kindle-search-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 20px;
+  gap: 10px;
+}
+
+.kindle-search-empty-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.kindle-search-empty-icon-none {
+  color: #f59e0b !important;
+  background: rgba(245, 158, 11, 0.08) !important;
+  border-color: rgba(245, 158, 11, 0.24) !important;
+}
+
+.kindle-search-empty-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin: 0;
+}
+
+.kindle-search-empty-desc {
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: #64748b;
+  max-width: 250px;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  #search-drawer.kindle-search-drawer {
+    top: 54px !important;
+    right: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: calc(100vh - 54px) !important;
+    border-radius: 18px 18px 0 0 !important;
+    border-bottom: none !important;
+    transform: translateY(20px) scale(0.99) !important;
+  }
+  #search-drawer.kindle-search-drawer.open {
+    transform: translateY(0) scale(1) !important;
+  }
 }
 
 /* Discreet Reading Settings Panel */
