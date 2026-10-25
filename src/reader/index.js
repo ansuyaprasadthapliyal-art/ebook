@@ -94,6 +94,8 @@ export class ModularReaderEngine {
     const height = scrollArea.clientHeight || window.innerHeight;
 
     const bridge = this.getBridge();
+    delete book._paginationSignature;
+    delete book._cachedPagination;
     const settings = bridge ? bridge.getReaderSettings() : {};
     const isScrollMode = settings && (settings.layoutMode === 'scroll' || settings.spreadMode === 'scroll');
 
@@ -194,7 +196,9 @@ export class ModularReaderEngine {
             resp = await fetch(`books/${book.id}.json?v=v121_fast`);
           }
           if (resp.ok) {
-            const data = await resp.json();
+            let rawText = await resp.text();
+            if (rawText.charCodeAt(0) === 0xFEFF) rawText = rawText.slice(1);
+            const data = JSON.parse(rawText);
             if (data && Array.isArray(data.chapters)) {
               book.chapters = data.chapters;
               book._fullLoaded = true;
@@ -204,6 +208,8 @@ export class ModularReaderEngine {
       }
     }
 
+    delete book._paginationSignature;
+    delete book._cachedPagination;
     const settings = bridge ? bridge.getReaderSettings() : {};
     applyReaderSettingsToDOM(settings, readerModal);
 
@@ -386,6 +392,8 @@ export class ModularReaderEngine {
     if (!readerModal || !scrollArea) return;
 
     const bridge = this.getBridge();
+    delete book._paginationSignature;
+    delete book._cachedPagination;
     const settings = bridge ? bridge.getReaderSettings() : {};
     applyReaderSettingsToDOM(settings, readerModal);
 
@@ -412,6 +420,8 @@ export class ModularReaderEngine {
 
   triggerTurnAnimation(direction = 'next') {
     const bridge = this.getBridge();
+    delete book._paginationSignature;
+    delete book._cachedPagination;
     const settings = bridge ? bridge.getReaderSettings() : {};
     const animMode = getEffectiveAnimationMode(settings, this.layoutState?.isTwoPage);
 

@@ -5278,7 +5278,11 @@ async function ensureFullBookLoaded(book, desiredPage = null) {
       if (book.pdfUrl && !book._pdfDoc) {
         ensurePdfDocLoaded(book).catch(() => {});
       }
-      ensureBookPagesBuilt(book, false);
+      delete book._paginationSignature;
+      book.pages = null;
+      const typo = getUniformPageTypography();
+      paginationCache.delete(`${book.id}_${typo.signature}`);
+      ensureBookPagesBuilt(book, true);
       if (currentBook && currentBook.id === book.id) {
         virtualPageHtmlCache.clear();
         const savedProg = readingProgress[book.id];
@@ -6538,6 +6542,10 @@ async function openBookInReader(bookOrId, targetPageNum = null) {
         loader.setAttribute('hidden', '');
       }
     }
+    delete book._paginationSignature;
+    book.pages = null;
+    const typo = getUniformPageTypography();
+    paginationCache.delete(`${book.id}_${typo.signature}`);
     ensureBookPagesBuilt(book, true);
     renderTOC();
     renderCurrentBookView();
