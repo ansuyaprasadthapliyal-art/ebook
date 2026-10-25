@@ -180,12 +180,19 @@ export class ModularReaderEngine {
     if (bridge) bridge.setCurrentBook(book);
 
     // Ensure unabridged chapters are loaded before pagination
-    if ((!book._fullLoaded) && /^book-/.test(book.id)) {
-      if (bridge && typeof bridge.ensureFullBookLoaded === 'function') {
+    if (!book._fullLoaded || (book.chapters && book.chapters.length <= 3)) {
+      if (typeof window.ensureFullBookLoaded === 'function') {
+        await window.ensureFullBookLoaded(book, targetLocation);
+      } else if (bridge && typeof bridge.ensureFullBookLoaded === 'function') {
         await bridge.ensureFullBookLoaded(book, targetLocation);
       } else {
         try {
-          const resp = await fetch(`books/${book.id}.json`);
+          const map = window.LIREA_BOOK_FULLTEXT_MAP;
+          const targetFile = (map && map[book.id]) || (book.fullTextFile || `${book.id}.json`);
+          let resp = await fetch(`books/${targetFile}?v=v121_fast`);
+          if (!resp.ok && targetFile !== `${book.id}.json`) {
+            resp = await fetch(`books/${book.id}.json?v=v121_fast`);
+          }
           if (resp.ok) {
             const data = await resp.json();
             if (data && Array.isArray(data.chapters)) {
