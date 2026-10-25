@@ -5189,7 +5189,9 @@ function lookupKindleContext(text) {
     }
   }
 
-  // 4. Fetch Live Translation
+  // 4. Fetch Live Translation (Minimalist & Simple)
+  const transSelect = document.getElementById('kindle-trans-select');
+  if (transSelect) transSelect.value = currentKindleTransLang;
   fetchKindleTranslation(text.trim(), currentKindleTransLang);
 }
 
@@ -12678,6 +12680,17 @@ function initKindleReaderFeatures() {
       });
     }
 
+    const transSelect = document.getElementById('kindle-trans-select');
+    if (transSelect) {
+      transSelect.addEventListener('change', (e) => {
+        const lang = e.target.value || 'es';
+        currentKindleTransLang = lang;
+        if (typeof fetchKindleTranslation === 'function' && currentKindleSelectedText) {
+          fetchKindleTranslation(currentKindleSelectedText, currentKindleTransLang);
+        }
+      });
+    }
+
     selCard.querySelectorAll('.kindle-lang-chip[data-lang]').forEach(chip => {
       chip.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -12685,6 +12698,7 @@ function initKindleReaderFeatures() {
         const lang = chip.getAttribute('data-lang') || 'es';
         currentKindleTransLang = lang;
         selCard.querySelectorAll('.kindle-lang-chip').forEach(c => c.classList.toggle('active', c === chip));
+        if (transSelect) transSelect.value = lang;
         if (typeof fetchKindleTranslation === 'function' && currentKindleSelectedText) {
           fetchKindleTranslation(currentKindleSelectedText, currentKindleTransLang);
         }
