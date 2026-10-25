@@ -2356,6 +2356,7 @@ function enforceMandatoryAuthCheck() {
 window.enforceMandatoryAuthCheck = enforceMandatoryAuthCheck;
 
 function openGoogleAuthGate() {
+  if (typeof isVipFreeUser === 'function' && isVipFreeUser()) return; // VIP users are never gated
   const authGate = document.getElementById('google-auth-gate');
   if (!authGate) return;
   authGate.style.removeProperty('display');
@@ -2740,9 +2741,20 @@ function handleBookCardClick(bookId) {
     return false;
   }
 
+  // VIP Free User bypass: ansuyaprasadthapliyal@gmail.com has instant access to all books
+  if (isVipFreeUser()) {
+    if (!currentUser || !currentUser.email) currentUser = { email: 'ansuyaprasadthapliyal@gmail.com', name: 'Ansuya Prasad Thapliyal' };
+    if (typeof window !== 'undefined') {
+      window.__lireaGoogleAuth = window.__lireaGoogleAuth || {};
+      if (!window.__lireaGoogleAuth.currentUser) {
+        window.__lireaGoogleAuth.currentUser = currentUser;
+      }
+    }
+  }
+
   // Require Google Sign-In — no guest account reading
   const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
-  if (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isGmailAddress(activeUser.email)) {
+  if (!isVipFreeUser() && (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isGmailAddress(activeUser.email))) {
     if (typeof openGoogleAuthGate === 'function') {
       openGoogleAuthGate();
     }
