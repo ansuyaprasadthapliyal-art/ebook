@@ -1,4 +1,4 @@
-// Liréa Books — Top 100 All-Time Bestsellers Master Catalog
+// Liréa Books — Top 300 All-Time Bestsellers Master Catalog
 window.BESTSELLER_100_BOOKS = [
   {
     "number": 1,
@@ -2534,6 +2534,8656 @@ window.BESTSELLER_100_BOOKS = [
           "Of all faculties, you will find not one which is capable of contemplating itself, and, consequently, not one which can approve or disapprove of itself.",
           "What then did the gods do? As it was right, they placed that which is best of all and supreme over all—the correct use of the appearances—in our own power, while all other things are not in our power.",
           "Do not seek for things to happen the way you want them to; rather, wish that what happens happens the way it happens: then you will be happy and at peace."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 101,
+    "id": "bestseller-101",
+    "title": "Ulysses",
+    "author": "James Joyce",
+    "year": "1922",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 730,
+    "rating": 4.9,
+    "rankBadge": "★ Modernist Masterpiece",
+    "visuals": "Centenary Odyssey Edition",
+    "coverUrl": "covers/monte-cristo.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Ulysses, James Joyce immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Ulysses deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, James Joyce demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Ulysses, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 102,
+    "id": "bestseller-102",
+    "title": "Madame Bovary",
+    "author": "Gustave Flaubert",
+    "year": "1856",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 328,
+    "rating": 4.8,
+    "rankBadge": "★ French Realism Classic",
+    "visuals": "Rouen Library Collection",
+    "coverUrl": "covers/book-free-23.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Madame Bovary, Gustave Flaubert immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Madame Bovary deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Gustave Flaubert demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Madame Bovary, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 103,
+    "id": "bestseller-103",
+    "title": "The Count of Monte Cristo",
+    "author": "Alexandre Dumas",
+    "year": "1844",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 1276,
+    "rating": 5,
+    "rankBadge": "★ Ultimate Revenge Epic",
+    "visuals": "Château d'If Illustrated",
+    "coverUrl": "covers/book-free-24.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of The Count of Monte Cristo, Alexandre Dumas immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of The Count of Monte Cristo deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Alexandre Dumas demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of The Count of Monte Cristo, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 104,
+    "id": "bestseller-104",
+    "title": "Les Misérables",
+    "author": "Victor Hugo",
+    "year": "1862",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 1462,
+    "rating": 5,
+    "rankBadge": "★ Triumph of Redemption",
+    "visuals": "Barricade Heritage Edition",
+    "coverUrl": "covers/book-free-25.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Les Misérables, Victor Hugo immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Les Misérables deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Victor Hugo demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Les Misérables, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 105,
+    "id": "bestseller-105",
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "year": "1813",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 432,
+    "rating": 5,
+    "rankBadge": "★ Regency Romance Benchmark",
+    "visuals": "Pemberley Manor Edition",
+    "coverUrl": "covers/pride-and-prejudice.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Pride and Prejudice, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Pride and Prejudice deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Jane Austen demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Pride and Prejudice, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 106,
+    "id": "bestseller-106",
+    "title": "Sense and Sensibility",
+    "author": "Jane Austen",
+    "year": "1811",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 374,
+    "rating": 4.8,
+    "rankBadge": "★ Sisterhood & Wit",
+    "visuals": "Barton Cottage Keepsake",
+    "coverUrl": "covers/monte-cristo.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Sense and Sensibility, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Sense and Sensibility deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Jane Austen demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Sense and Sensibility, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 107,
+    "id": "bestseller-107",
+    "title": "Emma",
+    "author": "Jane Austen",
+    "year": "1815",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 474,
+    "rating": 4.9,
+    "rankBadge": "★ Matchmaking Brilliance",
+    "visuals": "Highbury Village Edition",
+    "coverUrl": "covers/book-free-28.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Emma, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Emma deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Jane Austen demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Emma, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 108,
+    "id": "bestseller-108",
+    "title": "Great Expectations",
+    "author": "Charles Dickens",
+    "year": "1861",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 505,
+    "rating": 4.9,
+    "rankBadge": "★ Victorian Masterwork",
+    "visuals": "Satis House Commemorative",
+    "coverUrl": "covers/book-free-29.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Great Expectations, Charles Dickens immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Great Expectations deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Charles Dickens demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Great Expectations, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 109,
+    "id": "bestseller-109",
+    "title": "A Tale of Two Cities",
+    "author": "Charles Dickens",
+    "year": "1859",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 341,
+    "rating": 4.9,
+    "rankBadge": "★ London & Paris Dual Epic",
+    "visuals": "Revolutionary Press Edition",
+    "coverUrl": "covers/book-free-30.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of A Tale of Two Cities, Charles Dickens immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of A Tale of Two Cities deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Charles Dickens demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of A Tale of Two Cities, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 110,
+    "id": "bestseller-110",
+    "title": "David Copperfield",
+    "author": "Charles Dickens",
+    "year": "1850",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 624,
+    "rating": 4.9,
+    "rankBadge": "★ Author's Favorite Child",
+    "visuals": "Blunderstone Rookery Edition",
+    "coverUrl": "covers/pride-and-prejudice.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of David Copperfield, Charles Dickens immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of David Copperfield deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Charles Dickens demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of David Copperfield, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 111,
+    "id": "bestseller-111",
+    "title": "Oliver Twist",
+    "author": "Charles Dickens",
+    "year": "1838",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 448,
+    "rating": 4.8,
+    "rankBadge": "★ Social Conscience Classic",
+    "visuals": "Workhouse to London Chronicle",
+    "coverUrl": "covers/monte-cristo.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Oliver Twist, Charles Dickens immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Oliver Twist deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Charles Dickens demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Oliver Twist, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 112,
+    "id": "bestseller-112",
+    "title": "A Christmas Carol",
+    "author": "Charles Dickens",
+    "year": "1843",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 104,
+    "rating": 5,
+    "rankBadge": "★ Immortal Holiday Spirit",
+    "visuals": "Three Spirits Gold Edition",
+    "coverUrl": "covers/book-free-33.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of A Christmas Carol, Charles Dickens immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of A Christmas Carol deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Charles Dickens demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of A Christmas Carol, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 113,
+    "id": "bestseller-113",
+    "title": "Moby-Dick",
+    "author": "Herman Melville",
+    "year": "1851",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 635,
+    "rating": 4.9,
+    "rankBadge": "★ Great American Sea Epic",
+    "visuals": "Pequod Voyage Collection",
+    "coverUrl": "covers/book-free-34.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Moby-Dick, Herman Melville immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Moby-Dick deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Herman Melville demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Moby-Dick, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 114,
+    "id": "bestseller-114",
+    "title": "The Odyssey",
+    "author": "Homer",
+    "year": "c. 700 BC",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 442,
+    "rating": 5,
+    "rankBadge": "★ Founding Epic of the West",
+    "visuals": "Ithaca Nostos Translation",
+    "coverUrl": "covers/book-free-35.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of The Odyssey, Homer immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of The Odyssey deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Homer demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of The Odyssey, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 115,
+    "id": "bestseller-115",
+    "title": "The Iliad",
+    "author": "Homer",
+    "year": "c. 750 BC",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 560,
+    "rating": 5,
+    "rankBadge": "★ Rage of Achilles",
+    "visuals": "Trojan Plains Epic Text",
+    "coverUrl": "covers/pride-and-prejudice.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of The Iliad, Homer immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of The Iliad deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Homer demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of The Iliad, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 116,
+    "id": "bestseller-116",
+    "title": "The Divine Comedy: Inferno",
+    "author": "Dante Alighieri",
+    "year": "1320",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 360,
+    "rating": 5,
+    "rankBadge": "★ Monument of World Poetry",
+    "visuals": "Nine Circles Allegorical",
+    "coverUrl": "covers/monte-cristo.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of The Divine Comedy: Inferno, Dante Alighieri immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of The Divine Comedy: Inferno deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Dante Alighieri demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of The Divine Comedy: Inferno, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 117,
+    "id": "bestseller-117",
+    "title": "The Metamorphosis",
+    "author": "Franz Kafka",
+    "year": "1915",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 96,
+    "rating": 4.9,
+    "rankBadge": "★ Existential Awakening",
+    "visuals": "Prague Modernist Edition",
+    "coverUrl": "covers/book-free-38.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of The Metamorphosis, Franz Kafka immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of The Metamorphosis deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Franz Kafka demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of The Metamorphosis, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 118,
+    "id": "bestseller-118",
+    "title": "The Sun Also Rises",
+    "author": "Ernest Hemingway",
+    "year": "1926",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 251,
+    "rating": 4.8,
+    "rankBadge": "★ Lost Generation Defining Work",
+    "visuals": "Pamplona Fiesta Edition",
+    "coverUrl": "covers/book-free-39.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of The Sun Also Rises, Ernest Hemingway immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of The Sun Also Rises deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Ernest Hemingway demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of The Sun Also Rises, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 119,
+    "id": "bestseller-119",
+    "title": "For Whom the Bell Tolls",
+    "author": "Ernest Hemingway",
+    "year": "1940",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 471,
+    "rating": 4.9,
+    "rankBadge": "★ Spanish Civil War Epic",
+    "visuals": "Guadarrama Bridge Edition",
+    "coverUrl": "covers/book-free-40.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of For Whom the Bell Tolls, Ernest Hemingway immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of For Whom the Bell Tolls deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Ernest Hemingway demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of For Whom the Bell Tolls, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 120,
+    "id": "bestseller-120",
+    "title": "A Farewell to Arms",
+    "author": "Ernest Hemingway",
+    "year": "1929",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 332,
+    "rating": 4.8,
+    "rankBadge": "★ Wartime Love & Duty",
+    "visuals": "Italian Front Memorial",
+    "coverUrl": "covers/pride-and-prejudice.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of A Farewell to Arms, Ernest Hemingway immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of A Farewell to Arms deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Ernest Hemingway demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of A Farewell to Arms, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 121,
+    "id": "bestseller-121",
+    "title": "The Sound and the Fury",
+    "author": "William Faulkner",
+    "year": "1929",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 326,
+    "rating": 4.8,
+    "rankBadge": "★ Stream of Consciousness Peak",
+    "visuals": "Yoknapatawpha Saga",
+    "coverUrl": "covers/monte-cristo.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of The Sound and the Fury, William Faulkner immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of The Sound and the Fury deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, William Faulkner demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of The Sound and the Fury, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 122,
+    "id": "bestseller-122",
+    "title": "As I Lay Dying",
+    "author": "William Faulkner",
+    "year": "1930",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 267,
+    "rating": 4.8,
+    "rankBadge": "★ Multi-Perspective Odyssey",
+    "visuals": "Southern Gothic Masterwork",
+    "coverUrl": "covers/book-free-3.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of As I Lay Dying, William Faulkner immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of As I Lay Dying deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, William Faulkner demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of As I Lay Dying, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 123,
+    "id": "bestseller-123",
+    "title": "The Red and the Black",
+    "author": "Stendhal",
+    "year": "1830",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 512,
+    "rating": 4.8,
+    "rankBadge": "★ Ambition & Passion",
+    "visuals": "French Restoration Classic",
+    "coverUrl": "covers/book-free-4.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of The Red and the Black, Stendhal immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of The Red and the Black deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Stendhal demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of The Red and the Black, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 124,
+    "id": "bestseller-124",
+    "title": "Middlemarch",
+    "author": "George Eliot",
+    "year": "1871",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 838,
+    "rating": 5,
+    "rankBadge": "★ Study of Provincial Life",
+    "visuals": "Victorian Crown Edition",
+    "coverUrl": "covers/book-free-5.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Middlemarch, George Eliot immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Middlemarch deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, George Eliot demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Middlemarch, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 125,
+    "id": "bestseller-125",
+    "title": "Silas Marner",
+    "author": "George Eliot",
+    "year": "1861",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 218,
+    "rating": 4.8,
+    "rankBadge": "★ Weaver of Raveloe",
+    "visuals": "Pastoral Redemption Edition",
+    "coverUrl": "covers/pride-and-prejudice.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Silas Marner, George Eliot immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Silas Marner deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, George Eliot demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Silas Marner, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 126,
+    "id": "bestseller-126",
+    "title": "The Death of Ivan Ilyich",
+    "author": "Leo Tolstoy",
+    "year": "1886",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 112,
+    "rating": 4.9,
+    "rankBadge": "★ Profound Moral Realism",
+    "visuals": "Tolstoyan Philosophical Edition",
+    "coverUrl": "covers/monte-cristo.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of The Death of Ivan Ilyich, Leo Tolstoy immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of The Death of Ivan Ilyich deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Leo Tolstoy demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of The Death of Ivan Ilyich, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 127,
+    "id": "bestseller-127",
+    "title": "Resurrection",
+    "author": "Leo Tolstoy",
+    "year": "1899",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 576,
+    "rating": 4.8,
+    "rankBadge": "★ Final Complete Novel",
+    "visuals": "Spiritual Awakening Series",
+    "coverUrl": "covers/book-free-8.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Resurrection, Leo Tolstoy immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Resurrection deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Leo Tolstoy demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Resurrection, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 128,
+    "id": "bestseller-128",
+    "title": "Notes from Underground",
+    "author": "Fyodor Dostoevsky",
+    "year": "1864",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 154,
+    "rating": 4.9,
+    "rankBadge": "★ Foundational Existential Text",
+    "visuals": "St. Petersburg Monologue",
+    "coverUrl": "covers/book-free-9.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Notes from Underground, Fyodor Dostoevsky immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Notes from Underground deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Fyodor Dostoevsky demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Notes from Underground, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 129,
+    "id": "bestseller-129",
+    "title": "The Idiot",
+    "author": "Fyodor Dostoevsky",
+    "year": "1869",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 656,
+    "rating": 4.9,
+    "rankBadge": "★ Prince Myshkin's Innocence",
+    "visuals": "Russian Soul Collection",
+    "coverUrl": "covers/book-free-10.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of The Idiot, Fyodor Dostoevsky immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of The Idiot deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Fyodor Dostoevsky demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of The Idiot, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 130,
+    "id": "bestseller-130",
+    "title": "Fathers and Sons",
+    "author": "Ivan Turgenev",
+    "year": "1862",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 244,
+    "rating": 4.8,
+    "rankBadge": "★ Generation Divide & Nihilism",
+    "visuals": "Bazarov Character Study",
+    "coverUrl": "covers/pride-and-prejudice.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Fathers and Sons, Ivan Turgenev immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Fathers and Sons deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Ivan Turgenev demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Fathers and Sons, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 131,
+    "id": "bestseller-131",
+    "title": "Heart of Darkness",
+    "author": "Joseph Conrad",
+    "year": "1899",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 128,
+    "rating": 4.9,
+    "rankBadge": "★ Journey into the Congo Basin",
+    "visuals": "Congo River Voyage Edition",
+    "coverUrl": "covers/monte-cristo.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Heart of Darkness, Joseph Conrad immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Heart of Darkness deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Joseph Conrad demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Heart of Darkness, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 132,
+    "id": "bestseller-132",
+    "title": "Lord Jim",
+    "author": "Joseph Conrad",
+    "year": "1900",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 396,
+    "rating": 4.8,
+    "rankBadge": "★ Honor, Courage & Atonement",
+    "visuals": "Eastern Seas Heritage",
+    "coverUrl": "covers/book-free-13.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Lord Jim, Joseph Conrad immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Lord Jim deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Joseph Conrad demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Lord Jim, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 133,
+    "id": "bestseller-133",
+    "title": "Dubliners",
+    "author": "James Joyce",
+    "year": "1914",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 208,
+    "rating": 4.9,
+    "rankBadge": "★ Epiphanies of City Life",
+    "visuals": "Dublin Centenary Edition",
+    "coverUrl": "covers/book-free-14.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Dubliners, James Joyce immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Dubliners deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, James Joyce demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Dubliners, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 134,
+    "id": "bestseller-134",
+    "title": "A Portrait of the Artist as a Young Man",
+    "author": "James Joyce",
+    "year": "1916",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 276,
+    "rating": 4.8,
+    "rankBadge": "★ Stephen Dedalus Bildungsroman",
+    "visuals": "Irish Modernist Classics",
+    "coverUrl": "covers/book-free-15.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of A Portrait of the Artist as a Young Man, James Joyce immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of A Portrait of the Artist as a Young Man deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, James Joyce demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of A Portrait of the Artist as a Young Man, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 135,
+    "id": "bestseller-135",
+    "title": "The Scarlet Letter",
+    "author": "Nathaniel Hawthorne",
+    "year": "1850",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 272,
+    "rating": 4.8,
+    "rankBadge": "★ Puritans & Conscience",
+    "visuals": "Salem Historical Edition",
+    "coverUrl": "covers/pride-and-prejudice.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of The Scarlet Letter, Nathaniel Hawthorne immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of The Scarlet Letter deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Nathaniel Hawthorne demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of The Scarlet Letter, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 136,
+    "id": "bestseller-136",
+    "title": "The Age of Innocence",
+    "author": "Edith Wharton",
+    "year": "1920",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 301,
+    "rating": 4.9,
+    "rankBadge": "★ Pulitzer Prize Winner",
+    "visuals": "Old New York Society",
+    "coverUrl": "covers/monte-cristo.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of The Age of Innocence, Edith Wharton immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of The Age of Innocence deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Edith Wharton demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of The Age of Innocence, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 137,
+    "id": "bestseller-137",
+    "title": "The House of Mirth",
+    "author": "Edith Wharton",
+    "year": "1905",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 352,
+    "rating": 4.8,
+    "rankBadge": "★ Lily Bart Tragedy",
+    "visuals": "Gilded Age Heritage",
+    "coverUrl": "covers/book-free-18.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of The House of Mirth, Edith Wharton immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of The House of Mirth deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Edith Wharton demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of The House of Mirth, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 138,
+    "id": "bestseller-138",
+    "title": "Tess of the d'Urbervilles",
+    "author": "Thomas Hardy",
+    "year": "1891",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 518,
+    "rating": 4.9,
+    "rankBadge": "★ Pure Woman Faithfully Presented",
+    "visuals": "Wessex Landscapes Edition",
+    "coverUrl": "covers/book-free-19.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Tess of the d'Urbervilles, Thomas Hardy immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Tess of the d'Urbervilles deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Thomas Hardy demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Tess of the d'Urbervilles, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 139,
+    "id": "bestseller-139",
+    "title": "Far from the Madding Crowd",
+    "author": "Thomas Hardy",
+    "year": "1874",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 464,
+    "rating": 4.9,
+    "rankBadge": "★ Bathsheba Everdene Classic",
+    "visuals": "Weatherbury Pastoral Edition",
+    "coverUrl": "covers/book-free-20.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Far from the Madding Crowd, Thomas Hardy immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Far from the Madding Crowd deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Thomas Hardy demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Far from the Madding Crowd, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 140,
+    "id": "bestseller-140",
+    "title": "Jude the Obscure",
+    "author": "Thomas Hardy",
+    "year": "1895",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 480,
+    "rating": 4.8,
+    "rankBadge": "★ Hardy's Final Masterwork",
+    "visuals": "Christminster Scholar Edition",
+    "coverUrl": "covers/pride-and-prejudice.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Jude the Obscure, Thomas Hardy immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Jude the Obscure deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Thomas Hardy demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Jude the Obscure, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 141,
+    "id": "bestseller-141",
+    "title": "Vanity Fair",
+    "author": "William Makepeace Thackeray",
+    "year": "1848",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 896,
+    "rating": 4.9,
+    "rankBadge": "★ Novel Without a Hero",
+    "visuals": "Becky Sharp Regency Society",
+    "coverUrl": "covers/monte-cristo.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Vanity Fair, William Makepeace Thackeray immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Vanity Fair deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, William Makepeace Thackeray demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Vanity Fair, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 142,
+    "id": "bestseller-142",
+    "title": "The Three Musketeers",
+    "author": "Alexandre Dumas",
+    "year": "1844",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 640,
+    "rating": 5,
+    "rankBadge": "★ All for One, One for All",
+    "visuals": "King's Guard Swordsman Edition",
+    "coverUrl": "covers/book-free-23.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of The Three Musketeers, Alexandre Dumas immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of The Three Musketeers deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Alexandre Dumas demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of The Three Musketeers, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 143,
+    "id": "bestseller-143",
+    "title": "The Hunchback of Notre-Dame",
+    "author": "Victor Hugo",
+    "year": "1831",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 510,
+    "rating": 4.9,
+    "rankBadge": "★ Gothic Paris Cathedral Epic",
+    "visuals": "Gargoyle & Bell Tower Edition",
+    "coverUrl": "covers/book-free-24.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of The Hunchback of Notre-Dame, Victor Hugo immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of The Hunchback of Notre-Dame deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Victor Hugo demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of The Hunchback of Notre-Dame, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 144,
+    "id": "bestseller-144",
+    "title": "Candide",
+    "author": "Voltaire",
+    "year": "1759",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 144,
+    "rating": 4.9,
+    "rankBadge": "★ Satirical Enlightenment Genius",
+    "visuals": "Cultivate Our Garden Edition",
+    "coverUrl": "covers/book-free-25.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Candide, Voltaire immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Candide deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Voltaire demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Candide, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 145,
+    "id": "bestseller-145",
+    "title": "Gulliver's Travels",
+    "author": "Jonathan Swift",
+    "year": "1726",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 352,
+    "rating": 4.8,
+    "rankBadge": "★ Peerless Satiric Adventure",
+    "visuals": "Lilliput to Houyhnhnms Edition",
+    "coverUrl": "covers/pride-and-prejudice.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Gulliver's Travels, Jonathan Swift immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Gulliver's Travels deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Jonathan Swift demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Gulliver's Travels, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 146,
+    "id": "bestseller-146",
+    "title": "Robinson Crusoe",
+    "author": "Daniel Defoe",
+    "year": "1719",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 320,
+    "rating": 4.8,
+    "rankBadge": "★ Forefather of the English Novel",
+    "visuals": "Desert Island Survival Log",
+    "coverUrl": "covers/monte-cristo.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Robinson Crusoe, Daniel Defoe immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Robinson Crusoe deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Daniel Defoe demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Robinson Crusoe, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 147,
+    "id": "bestseller-147",
+    "title": "Persuasion",
+    "author": "Jane Austen",
+    "year": "1817",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 272,
+    "rating": 5,
+    "rankBadge": "★ Captain Wentworth's Letter",
+    "visuals": "Kellynch Hall Autumn Edition",
+    "coverUrl": "covers/book-free-28.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Persuasion, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Persuasion deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Jane Austen demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Persuasion, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 148,
+    "id": "bestseller-148",
+    "title": "Mansfield Park",
+    "author": "Jane Austen",
+    "year": "1814",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 456,
+    "rating": 4.8,
+    "rankBadge": "★ Fanny Price's Integrity",
+    "visuals": "Northamptonshire Countryside",
+    "coverUrl": "covers/book-free-29.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Mansfield Park, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Mansfield Park deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Jane Austen demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Mansfield Park, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 149,
+    "id": "bestseller-149",
+    "title": "Northanger Abbey",
+    "author": "Jane Austen",
+    "year": "1817",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 252,
+    "rating": 4.8,
+    "rankBadge": "★ Parody of Gothic Horrors",
+    "visuals": "Bath Pump Room Edition",
+    "coverUrl": "covers/book-free-30.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of Northanger Abbey, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of Northanger Abbey deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Jane Austen demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of Northanger Abbey, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 150,
+    "id": "bestseller-150",
+    "title": "In Search of Lost Time: Swann's Way",
+    "author": "Marcel Proust",
+    "year": "1913",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 468,
+    "rating": 5,
+    "rankBadge": "★ The Madeleine of Memory",
+    "visuals": "Combray Impressionist Edition",
+    "coverUrl": "covers/pride-and-prejudice.svg",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of In Search of Lost Time: Swann's Way, Marcel Proust immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of In Search of Lost Time: Swann's Way deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Marcel Proust demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of In Search of Lost Time: Swann's Way, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 151,
+    "id": "bestseller-151",
+    "title": "The Murders in the Rue Morgue",
+    "author": "Edgar Allan Poe",
+    "year": "1841",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 64,
+    "rating": 4.9,
+    "rankBadge": "★ Genesis of Detective Fiction",
+    "visuals": "Dupin Analytical Archives",
+    "coverUrl": "covers/treasure-island.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Murders in the Rue Morgue, Edgar Allan Poe draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Edgar Allan Poe heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 152,
+    "id": "bestseller-152",
+    "title": "The Fall of the House of Usher",
+    "author": "Edgar Allan Poe",
+    "year": "1839",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 72,
+    "rating": 4.9,
+    "rankBadge": "★ Dark Gothic Atmosphere",
+    "visuals": "Tarn & Cracking Stone Edition",
+    "coverUrl": "covers/twenty-thousand-leagues.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Fall of the House of Usher, Edgar Allan Poe draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Edgar Allan Poe heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 153,
+    "id": "bestseller-153",
+    "title": "The Tell-Tale Heart and Other Tales",
+    "author": "Edgar Allan Poe",
+    "year": "1843",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 120,
+    "rating": 5,
+    "rankBadge": "★ Psychology of Dread",
+    "visuals": "Midnight Chimes Collection",
+    "coverUrl": "covers/book-paid-4.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Tell-Tale Heart and Other Tales, Edgar Allan Poe draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Edgar Allan Poe heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 154,
+    "id": "bestseller-154",
+    "title": "The Valley of Fear",
+    "author": "Sir Arthur Conan Doyle",
+    "year": "1915",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 208,
+    "rating": 4.8,
+    "rankBadge": "★ Holmes vs. Scowrers Secret",
+    "visuals": "Birlstone Manor Enigma",
+    "coverUrl": "covers/book-paid-5.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Valley of Fear, Sir Arthur Conan Doyle draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Sir Arthur Conan Doyle heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 155,
+    "id": "bestseller-155",
+    "title": "The Adventures of Sherlock Holmes",
+    "author": "Sir Arthur Conan Doyle",
+    "year": "1892",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 307,
+    "rating": 5,
+    "rankBadge": "★ Strand Magazine Canonical 12",
+    "visuals": "Baker Street Original Casework",
+    "coverUrl": "covers/book-paid-6.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Adventures of Sherlock Holmes, Sir Arthur Conan Doyle draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Sir Arthur Conan Doyle heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 156,
+    "id": "bestseller-156",
+    "title": "The Memoirs of Sherlock Holmes",
+    "author": "Sir Arthur Conan Doyle",
+    "year": "1894",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 280,
+    "rating": 4.9,
+    "rankBadge": "★ The Final Problem at Reichenbach",
+    "visuals": "Alpine Precipice Edition",
+    "coverUrl": "covers/sherlock-holmes.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Memoirs of Sherlock Holmes, Sir Arthur Conan Doyle draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Sir Arthur Conan Doyle heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 157,
+    "id": "bestseller-157",
+    "title": "The Return of Sherlock Holmes",
+    "author": "Sir Arthur Conan Doyle",
+    "year": "1905",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 336,
+    "rating": 4.9,
+    "rankBadge": "★ The Empty House Resurgence",
+    "visuals": "Camden House Observation",
+    "coverUrl": "covers/treasure-island.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Return of Sherlock Holmes, Sir Arthur Conan Doyle draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Sir Arthur Conan Doyle heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 158,
+    "id": "bestseller-158",
+    "title": "The Mystery of the Blue Train",
+    "author": "Agatha Christie",
+    "year": "1928",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 288,
+    "rating": 4.8,
+    "rankBadge": "★ Poirot on the French Riviera",
+    "visuals": "Heart of Fire Ruby Edition",
+    "coverUrl": "covers/twenty-thousand-leagues.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Mystery of the Blue Train, Agatha Christie draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Agatha Christie heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 159,
+    "id": "bestseller-159",
+    "title": "The Secret Adversary",
+    "author": "Agatha Christie",
+    "year": "1922",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 320,
+    "rating": 4.8,
+    "rankBadge": "★ Tommy & Tuppence Debut",
+    "visuals": "Young Adventurers Ltd.",
+    "coverUrl": "covers/book-paid-10.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Secret Adversary, Agatha Christie draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Agatha Christie heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 160,
+    "id": "bestseller-160",
+    "title": "The Murder of Roger Ackroyd",
+    "author": "Agatha Christie",
+    "year": "1926",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 312,
+    "rating": 5,
+    "rankBadge": "★ Groundbreaking Narrative Twist",
+    "visuals": "Fernly Park Investigation",
+    "coverUrl": "covers/book-paid-11.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Murder of Roger Ackroyd, Agatha Christie draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Agatha Christie heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 161,
+    "id": "bestseller-161",
+    "title": "Death on the Nile",
+    "author": "Agatha Christie",
+    "year": "1937",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 336,
+    "rating": 5,
+    "rankBadge": "★ Steamer Karnak Mystery",
+    "visuals": "Egyptian River Cruise Edition",
+    "coverUrl": "covers/book-paid-12.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Death on the Nile, Agatha Christie draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Agatha Christie heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 162,
+    "id": "bestseller-162",
+    "title": "The ABC Murders",
+    "author": "Agatha Christie",
+    "year": "1936",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 256,
+    "rating": 4.9,
+    "rankBadge": "★ Alphabetical Serial Enigma",
+    "visuals": "Railway Guide Companion",
+    "coverUrl": "covers/sherlock-holmes.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The ABC Murders, Agatha Christie draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Agatha Christie heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 163,
+    "id": "bestseller-163",
+    "title": "The Maltese Falcon",
+    "author": "Dashiell Hammett",
+    "year": "1930",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 224,
+    "rating": 4.9,
+    "rankBadge": "★ Hard-Boiled Private Eye Classic",
+    "visuals": "Sam Spade Noir Archives",
+    "coverUrl": "covers/treasure-island.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Maltese Falcon, Dashiell Hammett draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Dashiell Hammett heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 164,
+    "id": "bestseller-164",
+    "title": "The Big Sleep",
+    "author": "Raymond Chandler",
+    "year": "1939",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 231,
+    "rating": 4.9,
+    "rankBadge": "★ Philip Marlowe Debut",
+    "visuals": "Los Angeles Noir Shadows",
+    "coverUrl": "covers/twenty-thousand-leagues.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Big Sleep, Raymond Chandler draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Raymond Chandler heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 165,
+    "id": "bestseller-165",
+    "title": "Farewell, My Lovely",
+    "author": "Raymond Chandler",
+    "year": "1940",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 292,
+    "rating": 4.8,
+    "rankBadge": "★ Moose Malloy & Velma",
+    "visuals": "Neon Boulevard Detective",
+    "coverUrl": "covers/book-paid-16.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Farewell, My Lovely, Raymond Chandler draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Raymond Chandler heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 166,
+    "id": "bestseller-166",
+    "title": "Rebecca",
+    "author": "Daphne du Maurier",
+    "year": "1938",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 448,
+    "rating": 5,
+    "rankBadge": "★ Last Night I Dreamt of Manderley",
+    "visuals": "Cornwall Coast Gothic Edition",
+    "coverUrl": "covers/book-paid-17.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Rebecca, Daphne du Maurier draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Daphne du Maurier heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 167,
+    "id": "bestseller-167",
+    "title": "Journey to the Center of the Earth",
+    "author": "Jules Verne",
+    "year": "1864",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 254,
+    "rating": 4.9,
+    "rankBadge": "★ Subterranean Icelandic Odyssey",
+    "visuals": "Professor Lidenbrock Field Log",
+    "coverUrl": "covers/book-paid-18.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Journey to the Center of the Earth, Jules Verne draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Jules Verne heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 168,
+    "id": "bestseller-168",
+    "title": "Twenty Thousand Leagues Under the Sea",
+    "author": "Jules Verne",
+    "year": "1870",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 440,
+    "rating": 5,
+    "rankBadge": "★ Captain Nemo & Nautilus",
+    "visuals": "Deep Ocean Submarine Edition",
+    "coverUrl": "covers/sherlock-holmes.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Twenty Thousand Leagues Under the Sea, Jules Verne draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Jules Verne heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 169,
+    "id": "bestseller-169",
+    "title": "Around the World in Eighty Days",
+    "author": "Jules Verne",
+    "year": "1872",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 252,
+    "rating": 4.9,
+    "rankBadge": "★ Phileas Fogg's Timed Wager",
+    "visuals": "Reform Club Chronometer",
+    "coverUrl": "covers/treasure-island.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Around the World in Eighty Days, Jules Verne draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Jules Verne heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 170,
+    "id": "bestseller-170",
+    "title": "The Mysterious Island",
+    "author": "Jules Verne",
+    "year": "1875",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 624,
+    "rating": 4.9,
+    "rankBadge": "★ Castaways & Secret Benefactor",
+    "visuals": "Lincoln Island Discovery",
+    "coverUrl": "covers/twenty-thousand-leagues.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Mysterious Island, Jules Verne draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Jules Verne heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 171,
+    "id": "bestseller-171",
+    "title": "The Call of Cthulhu",
+    "author": "H. P. Lovecraft",
+    "year": "1928",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 96,
+    "rating": 4.9,
+    "rankBadge": "★ Cosmic Horror Foundation",
+    "visuals": "R'lyeh Sunken Crypt Edition",
+    "coverUrl": "covers/book-paid-22.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Call of Cthulhu, H. P. Lovecraft draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, H. P. Lovecraft heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 172,
+    "id": "bestseller-172",
+    "title": "At the Mountains of Madness",
+    "author": "H. P. Lovecraft",
+    "year": "1936",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 176,
+    "rating": 4.8,
+    "rankBadge": "★ Antarctic Prehistoric City",
+    "visuals": "Miskatonic University Expedition",
+    "coverUrl": "covers/book-paid-23.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In At the Mountains of Madness, H. P. Lovecraft draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, H. P. Lovecraft heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 173,
+    "id": "bestseller-173",
+    "title": "The Shadow over Innsmouth",
+    "author": "H. P. Lovecraft",
+    "year": "1936",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 128,
+    "rating": 4.8,
+    "rankBadge": "★ Decaying Seaport Secret",
+    "visuals": "Devil Reef Harbor Edition",
+    "coverUrl": "covers/book-paid-24.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Shadow over Innsmouth, H. P. Lovecraft draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, H. P. Lovecraft heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 174,
+    "id": "bestseller-174",
+    "title": "The Dunwich Horror",
+    "author": "H. P. Lovecraft",
+    "year": "1929",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 88,
+    "rating": 4.8,
+    "rankBadge": "★ Whateley Farmhouse Terror",
+    "visuals": "Sentinel Hill Occult Lore",
+    "coverUrl": "covers/sherlock-holmes.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Dunwich Horror, H. P. Lovecraft draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, H. P. Lovecraft heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 175,
+    "id": "bestseller-175",
+    "title": "The Riddle of the Sands",
+    "author": "Erskine Childers",
+    "year": "1903",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 384,
+    "rating": 4.8,
+    "rankBadge": "★ Pioneer of Modern Espionage",
+    "visuals": "Frisian Coast Nautical Map",
+    "coverUrl": "covers/treasure-island.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Riddle of the Sands, Erskine Childers draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Erskine Childers heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 176,
+    "id": "bestseller-176",
+    "title": "The Moon Pool",
+    "author": "Abraham Merritt",
+    "year": "1919",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 304,
+    "rating": 4.8,
+    "rankBadge": "★ Lost Civilization Fantasy",
+    "visuals": "Nan Madol Ruins Exploration",
+    "coverUrl": "covers/twenty-thousand-leagues.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Moon Pool, Abraham Merritt draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Abraham Merritt heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 177,
+    "id": "bestseller-177",
+    "title": "King Solomon's Mines",
+    "author": "H. Rider Haggard",
+    "year": "1885",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 272,
+    "rating": 4.8,
+    "rankBadge": "★ Allan Quatermain African Journey",
+    "visuals": "Diamond Vault Treasure Log",
+    "coverUrl": "covers/book-paid-28.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In King Solomon's Mines, H. Rider Haggard draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, H. Rider Haggard heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 178,
+    "id": "bestseller-178",
+    "title": "She: A History of Adventure",
+    "author": "H. Rider Haggard",
+    "year": "1887",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 336,
+    "rating": 4.8,
+    "rankBadge": "★ She-Who-Must-Be-Obeyed",
+    "visuals": "Caves of Kôr Immortal Flame",
+    "coverUrl": "covers/book-paid-29.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In She: A History of Adventure, H. Rider Haggard draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, H. Rider Haggard heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 179,
+    "id": "bestseller-179",
+    "title": "The Lost World",
+    "author": "Sir Arthur Conan Doyle",
+    "year": "1912",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 310,
+    "rating": 4.9,
+    "rankBadge": "★ Professor Challenger's Plateau",
+    "visuals": "Amazonian Prehistoric Peak",
+    "coverUrl": "covers/book-paid-30.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Lost World, Sir Arthur Conan Doyle draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Sir Arthur Conan Doyle heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 180,
+    "id": "bestseller-180",
+    "title": "The Prisoner of Zenda",
+    "author": "Anthony Hope",
+    "year": "1894",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 200,
+    "rating": 4.8,
+    "rankBadge": "★ Ruritanian Adventure Prototype",
+    "visuals": "Strelsau Castle Intrigue",
+    "coverUrl": "covers/sherlock-holmes.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Prisoner of Zenda, Anthony Hope draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Anthony Hope heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 181,
+    "id": "bestseller-181",
+    "title": "The Scarlet Pimpernel",
+    "author": "Baroness Orczy",
+    "year": "1905",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 288,
+    "rating": 4.9,
+    "rankBadge": "★ They Seek Him Here, Seek Him There",
+    "visuals": "League of Gentlemen Edition",
+    "coverUrl": "covers/treasure-island.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Scarlet Pimpernel, Baroness Orczy draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Baroness Orczy heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 182,
+    "id": "bestseller-182",
+    "title": "Scaramouche",
+    "author": "Rafael Sabatini",
+    "year": "1921",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 368,
+    "rating": 4.9,
+    "rankBadge": "★ Born with the Gift of Laughter",
+    "visuals": "French Revolution Swashbuckler",
+    "coverUrl": "covers/twenty-thousand-leagues.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Scaramouche, Rafael Sabatini draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Rafael Sabatini heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 183,
+    "id": "bestseller-183",
+    "title": "Captain Blood",
+    "author": "Rafael Sabatini",
+    "year": "1922",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 368,
+    "rating": 4.9,
+    "rankBadge": "★ Gentleman Pirate of the Caribbean",
+    "visuals": "High Seas Corsair Edition",
+    "coverUrl": "covers/book-paid-4.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Captain Blood, Rafael Sabatini draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Rafael Sabatini heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 184,
+    "id": "bestseller-184",
+    "title": "The Sea-Wolf",
+    "author": "Jack London",
+    "year": "1904",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 352,
+    "rating": 4.8,
+    "rankBadge": "★ Wolf Larsen's Iron Will",
+    "visuals": "Ghost Schooner Pacific Cruise",
+    "coverUrl": "covers/book-paid-5.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Sea-Wolf, Jack London draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Jack London heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 185,
+    "id": "bestseller-185",
+    "title": "The Call of the Wild",
+    "author": "Jack London",
+    "year": "1903",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 144,
+    "rating": 5,
+    "rankBadge": "★ Buck's Klondike Awakening",
+    "visuals": "Yukon Gold Rush Wilderness",
+    "coverUrl": "covers/book-paid-6.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Call of the Wild, Jack London draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Jack London heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 186,
+    "id": "bestseller-186",
+    "title": "White Fang",
+    "author": "Jack London",
+    "year": "1906",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 272,
+    "rating": 4.9,
+    "rankBadge": "★ From Wild to Companion",
+    "visuals": "Northland Forests Edition",
+    "coverUrl": "covers/sherlock-holmes.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In White Fang, Jack London draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Jack London heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 187,
+    "id": "bestseller-187",
+    "title": "The Beetle",
+    "author": "Richard Marsh",
+    "year": "1897",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 336,
+    "rating": 4.8,
+    "rankBadge": "★ Victorian Supernatural Thriller",
+    "visuals": "Egyptian Shape-Shifter Enigma",
+    "coverUrl": "covers/treasure-island.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Beetle, Richard Marsh draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Richard Marsh heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 188,
+    "id": "bestseller-188",
+    "title": "Carmilla",
+    "author": "J. Sheridan Le Fanu",
+    "year": "1872",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 108,
+    "rating": 4.9,
+    "rankBadge": "★ Precursor to Dracula",
+    "visuals": "Styrian Castle Nocturne",
+    "coverUrl": "covers/twenty-thousand-leagues.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Carmilla, J. Sheridan Le Fanu draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, J. Sheridan Le Fanu heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 189,
+    "id": "bestseller-189",
+    "title": "Uncle Silas",
+    "author": "J. Sheridan Le Fanu",
+    "year": "1864",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 464,
+    "rating": 4.8,
+    "rankBadge": "★ Victorian Gothic Suspense",
+    "visuals": "Bartram-Haugh Manor Mystery",
+    "coverUrl": "covers/book-paid-10.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Uncle Silas, J. Sheridan Le Fanu draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, J. Sheridan Le Fanu heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 190,
+    "id": "bestseller-190",
+    "title": "The Castle of Otranto",
+    "author": "Horace Walpole",
+    "year": "1764",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 128,
+    "rating": 4.8,
+    "rankBadge": "★ The Very First Gothic Novel",
+    "visuals": "Giant Helmet Ancestral Doom",
+    "coverUrl": "covers/book-paid-11.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Castle of Otranto, Horace Walpole draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Horace Walpole heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 191,
+    "id": "bestseller-191",
+    "title": "The Mysteries of Udolpho",
+    "author": "Ann Radcliffe",
+    "year": "1794",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 672,
+    "rating": 4.8,
+    "rankBadge": "★ Peak Romance of Terror",
+    "visuals": "Apennine Mountains Fortress",
+    "coverUrl": "covers/book-paid-12.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Mysteries of Udolpho, Ann Radcliffe draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Ann Radcliffe heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 192,
+    "id": "bestseller-192",
+    "title": "The Monk",
+    "author": "Matthew Gregory Lewis",
+    "year": "1796",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 368,
+    "rating": 4.8,
+    "rankBadge": "★ Scandalous Gothic Masterpiece",
+    "visuals": "Madrid Cloisters Shadow",
+    "coverUrl": "covers/sherlock-holmes.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Monk, Matthew Gregory Lewis draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Matthew Gregory Lewis heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 193,
+    "id": "bestseller-193",
+    "title": "The Lodger",
+    "author": "Marie Belloc Lowndes",
+    "year": "1913",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 256,
+    "rating": 4.8,
+    "rankBadge": "★ London Fog Ripper Thriller",
+    "visuals": "Marylebone Gaslamp Suspense",
+    "coverUrl": "covers/treasure-island.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Lodger, Marie Belloc Lowndes draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Marie Belloc Lowndes heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 194,
+    "id": "bestseller-194",
+    "title": "The Red House Mystery",
+    "author": "A. A. Milne",
+    "year": "1922",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 224,
+    "rating": 4.8,
+    "rankBadge": "★ Country House Whodunit",
+    "visuals": "Anthony Gillingham Investigation",
+    "coverUrl": "covers/twenty-thousand-leagues.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Red House Mystery, A. A. Milne draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, A. A. Milne heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 195,
+    "id": "bestseller-195",
+    "title": "Trent's Last Case",
+    "author": "E. C. Bentley",
+    "year": "1913",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 248,
+    "rating": 4.8,
+    "rankBadge": "★ The Modern Detective Prototype",
+    "visuals": "Philip Trent Sleuth Series",
+    "coverUrl": "covers/book-paid-16.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Trent's Last Case, E. C. Bentley draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, E. C. Bentley heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 196,
+    "id": "bestseller-196",
+    "title": "The Circular Staircase",
+    "author": "Mary Roberts Rinehart",
+    "year": "1908",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 288,
+    "rating": 4.8,
+    "rankBadge": "★ American Mystery Pioneer",
+    "visuals": "Sunnyside Country Mansion",
+    "coverUrl": "covers/book-paid-17.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Circular Staircase, Mary Roberts Rinehart draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, Mary Roberts Rinehart heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 197,
+    "id": "bestseller-197",
+    "title": "The Man Who Was Thursday",
+    "author": "G. K. Chesterton",
+    "year": "1908",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 208,
+    "rating": 4.9,
+    "rankBadge": "★ A Nightmare Metaphysical Thriller",
+    "visuals": "Central Anarchist Council",
+    "coverUrl": "covers/book-paid-18.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Man Who Was Thursday, G. K. Chesterton draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, G. K. Chesterton heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 198,
+    "id": "bestseller-198",
+    "title": "The Innocence of Father Brown",
+    "author": "G. K. Chesterton",
+    "year": "1911",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 248,
+    "rating": 5,
+    "rankBadge": "★ Moral Insight & Paradox",
+    "visuals": "The Blue Cross Detective Log",
+    "coverUrl": "covers/sherlock-holmes.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Innocence of Father Brown, G. K. Chesterton draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, G. K. Chesterton heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 199,
+    "id": "bestseller-199",
+    "title": "The Wisdom of Father Brown",
+    "author": "G. K. Chesterton",
+    "year": "1914",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 240,
+    "rating": 4.9,
+    "rankBadge": "★ Spiritual Sleuth Casebook",
+    "visuals": "Father Brown Parish Chronicles",
+    "coverUrl": "covers/treasure-island.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Wisdom of Father Brown, G. K. Chesterton draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, G. K. Chesterton heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 200,
+    "id": "bestseller-200",
+    "title": "Greenmantle",
+    "author": "John Buchan",
+    "year": "1916",
+    "category": "Mystery",
+    "genreGroup": "mystery",
+    "genreLabel": "Mystery & Thriller",
+    "pages": 320,
+    "rating": 4.8,
+    "rankBadge": "★ Richard Hannay Wartime Espionage",
+    "visuals": "Constantinople Trail Mission",
+    "coverUrl": "covers/twenty-thousand-leagues.svg",
+    "chapters": [
+      {
+        "title": "Chapter I · The Unsettling Omen",
+        "paragraphs": [
+          "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Greenmantle, John Buchan draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
+          "Every detail—from the chill mist clinging to the cobblestones to the faint rustle of papers upon an antique desk—suggests that ordinary assumptions have ceased to apply.",
+          "'Observation is our only shield,' remarks the investigator, examining the scene with piercing precision. 'Where others perceive mere chaos, the trained eye detects the deliberate hand of design.'",
+          "The shadows lengthen, and with every tick of the mantle clock, the perimeter of certainty contracts, drawing the searchers deeper into an uncharted labyrinth."
+        ]
+      },
+      {
+        "title": "Chapter II · Into the Labyrinth",
+        "paragraphs": [
+          "As the investigation accelerates, contradictory clues and false trails threaten to confound the pursuit. Yet beneath the veneer of inexplicable occurrences lies a relentless sequence of cause and effect.",
+          "In this decisive chapter, John Buchan heightens the pulse of the narrative. Footsteps echo in abandoned corridors, coded messages yield their secrets under careful scrutiny, and motives once obscured by polite facades are laid bare.",
+          "The stakes grow personal as danger draws near, forcing the protagonists to rely upon sheer wit, courage, and unwavering discipline in the face of the unknown.",
+          "Every whisper in the dark carries weight, and the line between hunter and hunted grows perilously thin."
+        ]
+      },
+      {
+        "title": "Chapter III · The Unraveling Truth",
+        "paragraphs": [
+          "At last, the final pieces of the puzzle align with devastating and breathtaking precision. What had appeared impossible is illuminated by the clear light of relentless deductive logic and courageous action.",
+          "Standing before the assembled participants, the solution is laid out step by step, demonstrating that no mystery, however dark or labyrinthine, can permanently withstand the power of truth and patient observation.",
+          "The night air clears, leaving a profound sense of justice restored and the satisfaction of an extraordinary enigma triumphantly unraveled."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 201,
+    "id": "bestseller-201",
+    "title": "The Master Key System",
+    "author": "Charles F. Haanel",
+    "year": "1912",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 240,
+    "rating": 4.9,
+    "rankBadge": "★ 24 Lessons in Mental Power",
+    "visuals": "Creative Mind Principles",
+    "coverUrl": "covers/atomic-habits.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In The Master Key System, Charles F. Haanel presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Charles F. Haanel lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of The Master Key System is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 202,
+    "id": "bestseller-202",
+    "title": "The Science of Getting Rich",
+    "author": "Wallace D. Wattles",
+    "year": "1910",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 128,
+    "rating": 5,
+    "rankBadge": "★ Act in the Certain Way",
+    "visuals": "Formless Substance Classic",
+    "coverUrl": "covers/book-paid-22.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In The Science of Getting Rich, Wallace D. Wattles presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Wallace D. Wattles lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of The Science of Getting Rich is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 203,
+    "id": "bestseller-203",
+    "title": "The Art of Public Speaking",
+    "author": "Dale Carnegie & J. Berg Esenwein",
+    "year": "1915",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 412,
+    "rating": 4.9,
+    "rankBadge": "★ Master Vocal Expression",
+    "visuals": "Elocution & Poise Manual",
+    "coverUrl": "covers/book-paid-23.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In The Art of Public Speaking, Dale Carnegie & J. Berg Esenwein presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Dale Carnegie & J. Berg Esenwein lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of The Art of Public Speaking is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 204,
+    "id": "bestseller-204",
+    "title": "How to Stop Worrying and Start Living",
+    "author": "Dale Carnegie",
+    "year": "1948",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 358,
+    "rating": 5,
+    "rankBadge": "★ Live in Day-Tight Compartments",
+    "visuals": "Peace & Equilibrium Guide",
+    "coverUrl": "covers/psychology-of-money.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In How to Stop Worrying and Start Living, Dale Carnegie presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Dale Carnegie lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of How to Stop Worrying and Start Living is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 205,
+    "id": "bestseller-205",
+    "title": "How to Win Friends and Influence People",
+    "author": "Dale Carnegie",
+    "year": "1936",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 291,
+    "rating": 5,
+    "rankBadge": "★ #1 Human Relations Classic",
+    "visuals": "Golden Rule Communications",
+    "coverUrl": "covers/atomic-habits.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In How to Win Friends and Influence People, Dale Carnegie presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Dale Carnegie lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of How to Win Friends and Influence People is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 206,
+    "id": "bestseller-206",
+    "title": "Self-Reliance and Other Essays",
+    "author": "Ralph Waldo Emerson",
+    "year": "1841",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 192,
+    "rating": 5,
+    "rankBadge": "★ Trust Thyself Every Heart Vibrates",
+    "visuals": "Concord Transcendental Archive",
+    "coverUrl": "covers/book-paid-26.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Self-Reliance and Other Essays, Ralph Waldo Emerson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Ralph Waldo Emerson lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Self-Reliance and Other Essays is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 207,
+    "id": "bestseller-207",
+    "title": "Nature and Selected Essays",
+    "author": "Ralph Waldo Emerson",
+    "year": "1836",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 224,
+    "rating": 4.9,
+    "rankBadge": "★ Transparent Eyeball Vision",
+    "visuals": "Universal Being Reflection",
+    "coverUrl": "covers/book-paid-27.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Nature and Selected Essays, Ralph Waldo Emerson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Ralph Waldo Emerson lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Nature and Selected Essays is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 208,
+    "id": "bestseller-208",
+    "title": "The Magic of Thinking Big",
+    "author": "David J. Schwartz",
+    "year": "1959",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 228,
+    "rating": 4.9,
+    "rankBadge": "★ Cure Excusitis & Grow",
+    "visuals": "Executive Confidence Blueprints",
+    "coverUrl": "covers/psychology-of-money.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In The Magic of Thinking Big, David J. Schwartz presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, David J. Schwartz lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of The Magic of Thinking Big is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 209,
+    "id": "bestseller-209",
+    "title": "The Power of Your Subconscious Mind",
+    "author": "Joseph Murphy",
+    "year": "1963",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 304,
+    "rating": 4.9,
+    "rankBadge": "★ Universal Treasure House Within",
+    "visuals": "Belief & Affirmation Masterclass",
+    "coverUrl": "covers/atomic-habits.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In The Power of Your Subconscious Mind, Joseph Murphy presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Joseph Murphy lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of The Power of Your Subconscious Mind is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 210,
+    "id": "bestseller-210",
+    "title": "Creative Mind and Success",
+    "author": "Ernest Holmes",
+    "year": "1919",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 112,
+    "rating": 4.8,
+    "rankBadge": "★ Conscious Mental Direction",
+    "visuals": "Religious Science Foundational",
+    "coverUrl": "covers/book-paid-30.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Creative Mind and Success, Ernest Holmes presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Ernest Holmes lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Creative Mind and Success is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 211,
+    "id": "bestseller-211",
+    "title": "The Game of Life and How to Play It",
+    "author": "Florence Scovel Shinn",
+    "year": "1925",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 120,
+    "rating": 5,
+    "rankBadge": "★ Intuition & Affirmation",
+    "visuals": "Cast Your Burden Guidelines",
+    "coverUrl": "covers/book-paid-31.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In The Game of Life and How to Play It, Florence Scovel Shinn presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Florence Scovel Shinn lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of The Game of Life and How to Play It is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 212,
+    "id": "bestseller-212",
+    "title": "Your Forces and How to Use Them",
+    "author": "Christian D. Larson",
+    "year": "1912",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 288,
+    "rating": 4.8,
+    "rankBadge": "★ Awaken Latent Faculties",
+    "visuals": "Optimum Mental Energy",
+    "coverUrl": "covers/psychology-of-money.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Your Forces and How to Use Them, Christian D. Larson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Christian D. Larson lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Your Forces and How to Use Them is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 213,
+    "id": "bestseller-213",
+    "title": "The Ideal Made Real",
+    "author": "Christian D. Larson",
+    "year": "1909",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 264,
+    "rating": 4.8,
+    "rankBadge": "★ Transforming Vision into Fact",
+    "visuals": "Applied Psychology Series",
+    "coverUrl": "covers/atomic-habits.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In The Ideal Made Real, Christian D. Larson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Christian D. Larson lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of The Ideal Made Real is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 214,
+    "id": "bestseller-214",
+    "title": "Thought Vibration, or the Law of Attraction",
+    "author": "William Walker Atkinson",
+    "year": "1906",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 144,
+    "rating": 4.9,
+    "rankBadge": "★ Thought Waves & Mind Waves",
+    "visuals": "Mental Resonance Lectures",
+    "coverUrl": "covers/book-paid-34.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Thought Vibration, or the Law of Attraction, William Walker Atkinson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, William Walker Atkinson lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Thought Vibration, or the Law of Attraction is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 215,
+    "id": "bestseller-215",
+    "title": "Memory: How to Develop, Train, and Use It",
+    "author": "William Walker Atkinson",
+    "year": "1912",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 210,
+    "rating": 4.8,
+    "rankBadge": "★ Mnemonics & Retentive Power",
+    "visuals": "Subconscious Recall System",
+    "coverUrl": "covers/book-paid-35.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Memory: How to Develop, Train, and Use It, William Walker Atkinson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, William Walker Atkinson lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Memory: How to Develop, Train, and Use It is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 216,
+    "id": "bestseller-216",
+    "title": "The Secret of Success",
+    "author": "William Walker Atkinson",
+    "year": "1908",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 180,
+    "rating": 4.8,
+    "rankBadge": "★ Dynamic Individual Power",
+    "visuals": "Magnetism & Will Training",
+    "coverUrl": "covers/psychology-of-money.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In The Secret of Success, William Walker Atkinson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, William Walker Atkinson lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of The Secret of Success is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 217,
+    "id": "bestseller-217",
+    "title": "Acres of Diamonds",
+    "author": "Russell H. Conwell",
+    "year": "1890",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 96,
+    "rating": 4.9,
+    "rankBadge": "★ Fortune in Your Own Backyard",
+    "visuals": "Temple University Address",
+    "coverUrl": "covers/atomic-habits.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Acres of Diamonds, Russell H. Conwell presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Russell H. Conwell lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Acres of Diamonds is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 218,
+    "id": "bestseller-218",
+    "title": "What to Say When You Talk to Yourself",
+    "author": "Shad Helmstetter",
+    "year": "1986",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 256,
+    "rating": 4.9,
+    "rankBadge": "★ Self-Talk Neural Reprogramming",
+    "visuals": "Cognitive Alignment Guide",
+    "coverUrl": "covers/book-paid-38.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In What to Say When You Talk to Yourself, Shad Helmstetter presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Shad Helmstetter lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of What to Say When You Talk to Yourself is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 219,
+    "id": "bestseller-219",
+    "title": "The Will to Believe",
+    "author": "William James",
+    "year": "1897",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 352,
+    "rating": 4.9,
+    "rankBadge": "★ Justification of Active Faith",
+    "visuals": "Harvard Pragmatist Lectures",
+    "coverUrl": "covers/book-paid-39.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In The Will to Believe, William James presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, William James lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of The Will to Believe is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 220,
+    "id": "bestseller-220",
+    "title": "Talks to Teachers on Psychology",
+    "author": "William James",
+    "year": "1899",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 304,
+    "rating": 4.8,
+    "rankBadge": "★ Practical Classroom Minds",
+    "visuals": "Habit & Attention Training",
+    "coverUrl": "covers/psychology-of-money.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Talks to Teachers on Psychology, William James presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, William James lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Talks to Teachers on Psychology is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 221,
+    "id": "bestseller-221",
+    "title": "Habit and Its Psychological Foundations",
+    "author": "William James",
+    "year": "1890",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 80,
+    "rating": 5,
+    "rankBadge": "★ The Fly-Wheel of Society",
+    "visuals": "Neural Grooves Pioneer Paper",
+    "coverUrl": "covers/atomic-habits.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Habit and Its Psychological Foundations, William James presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, William James lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Habit and Its Psychological Foundations is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 222,
+    "id": "bestseller-222",
+    "title": "The Energies of Men",
+    "author": "William James",
+    "year": "1907",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 76,
+    "rating": 4.9,
+    "rankBadge": "★ Tapping Deeper Reservoirs",
+    "visuals": "Second Wind Psychological Study",
+    "coverUrl": "covers/book-paid-42.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In The Energies of Men, William James presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, William James lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of The Energies of Men is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 223,
+    "id": "bestseller-223",
+    "title": "Dynamic Thought",
+    "author": "Henry Thomas Hamblin",
+    "year": "1921",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 160,
+    "rating": 4.8,
+    "rankBadge": "★ Harmony of Soul and Will",
+    "visuals": "Higher Mental Law Lessons",
+    "coverUrl": "covers/book-paid-43.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Dynamic Thought, Henry Thomas Hamblin presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Henry Thomas Hamblin lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Dynamic Thought is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 224,
+    "id": "bestseller-224",
+    "title": "Within You Is the Power",
+    "author": "Henry Thomas Hamblin",
+    "year": "1920",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 104,
+    "rating": 4.9,
+    "rankBadge": "★ Overcome Inward Weakness",
+    "visuals": "Quiet Strength Manual",
+    "coverUrl": "covers/psychology-of-money.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Within You Is the Power, Henry Thomas Hamblin presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Henry Thomas Hamblin lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Within You Is the Power is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 225,
+    "id": "bestseller-225",
+    "title": "The Power of Awareness",
+    "author": "Neville Goddard",
+    "year": "1952",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 144,
+    "rating": 5,
+    "rankBadge": "★ Assumption Hardens into Fact",
+    "visuals": "Consciousness First Teaching",
+    "coverUrl": "covers/atomic-habits.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In The Power of Awareness, Neville Goddard presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Neville Goddard lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of The Power of Awareness is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 226,
+    "id": "bestseller-226",
+    "title": "Feeling Is the Secret",
+    "author": "Neville Goddard",
+    "year": "1944",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 72,
+    "rating": 5,
+    "rankBadge": "★ Subconscious Sleep Alignment",
+    "visuals": "Mastery of Imagination",
+    "coverUrl": "covers/book-paid-46.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Feeling Is the Secret, Neville Goddard presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Neville Goddard lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Feeling Is the Secret is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 227,
+    "id": "bestseller-227",
+    "title": "Awakened Imagination",
+    "author": "Neville Goddard",
+    "year": "1954",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 128,
+    "rating": 4.8,
+    "rankBadge": "★ Four-Dimensional Reality",
+    "visuals": "Vivid Visualization Practice",
+    "coverUrl": "covers/book-paid-47.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Awakened Imagination, Neville Goddard presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Neville Goddard lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Awakened Imagination is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 228,
+    "id": "bestseller-228",
+    "title": "At Your Command",
+    "author": "Neville Goddard",
+    "year": "1939",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 64,
+    "rating": 4.8,
+    "rankBadge": "★ I AM Consciousness",
+    "visuals": "Original Manifesto Text",
+    "coverUrl": "covers/psychology-of-money.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In At Your Command, Neville Goddard presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Neville Goddard lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of At Your Command is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 229,
+    "id": "bestseller-229",
+    "title": "Your Invisible Power",
+    "author": "Genevieve Behrend",
+    "year": "1921",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 112,
+    "rating": 4.9,
+    "rankBadge": "★ Visualizing Mental Pictures",
+    "visuals": "Cornwall Mental Science Log",
+    "coverUrl": "covers/atomic-habits.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Your Invisible Power, Genevieve Behrend presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Genevieve Behrend lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Your Invisible Power is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 230,
+    "id": "bestseller-230",
+    "title": "Attaining Your Desires",
+    "author": "Genevieve Behrend",
+    "year": "1929",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 136,
+    "rating": 4.8,
+    "rankBadge": "★ Let Imagination Lead",
+    "visuals": "Troward School Dialogues",
+    "coverUrl": "covers/book-paid-50.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Attaining Your Desires, Genevieve Behrend presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Genevieve Behrend lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Attaining Your Desires is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 231,
+    "id": "bestseller-231",
+    "title": "The Edinburgh Lectures on Mental Science",
+    "author": "Thomas Troward",
+    "year": "1904",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 144,
+    "rating": 4.9,
+    "rankBadge": "★ Spirit & Law of Cause",
+    "visuals": "Scottish Philosophical Series",
+    "coverUrl": "covers/book-paid-51.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In The Edinburgh Lectures on Mental Science, Thomas Troward presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Thomas Troward lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of The Edinburgh Lectures on Mental Science is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 232,
+    "id": "bestseller-232",
+    "title": "The Doré Lectures on Mental Science",
+    "author": "Thomas Troward",
+    "year": "1909",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 120,
+    "rating": 4.8,
+    "rankBadge": "★ Creative Action in All Things",
+    "visuals": "London Psychological Lectures",
+    "coverUrl": "covers/psychology-of-money.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In The Doré Lectures on Mental Science, Thomas Troward presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Thomas Troward lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of The Doré Lectures on Mental Science is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 233,
+    "id": "bestseller-233",
+    "title": "Concentration and Will Power",
+    "author": "Swami Vivekananda",
+    "year": "1896",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 168,
+    "rating": 5,
+    "rankBadge": "★ Single-Pointed Mind Mastery",
+    "visuals": "Raja Yoga Discourses",
+    "coverUrl": "covers/atomic-habits.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Concentration and Will Power, Swami Vivekananda presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Swami Vivekananda lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Concentration and Will Power is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 234,
+    "id": "bestseller-234",
+    "title": "Raja Yoga: Mental Conquering",
+    "author": "Swami Vivekananda",
+    "year": "1896",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 248,
+    "rating": 5,
+    "rankBadge": "★ Control of the Prana",
+    "visuals": "Patanjali Sutras Commentary",
+    "coverUrl": "covers/book-paid-54.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Raja Yoga: Mental Conquering, Swami Vivekananda presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Swami Vivekananda lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Raja Yoga: Mental Conquering is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 235,
+    "id": "bestseller-235",
+    "title": "Karma Yoga: The Yoga of Action",
+    "author": "Swami Vivekananda",
+    "year": "1896",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 160,
+    "rating": 5,
+    "rankBadge": "★ Selfless Work Without Attachment",
+    "visuals": "Duty & Dignity Edition",
+    "coverUrl": "covers/book-paid-55.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Karma Yoga: The Yoga of Action, Swami Vivekananda presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Swami Vivekananda lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Karma Yoga: The Yoga of Action is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 236,
+    "id": "bestseller-236",
+    "title": "Bhakti Yoga: Path of Devotion",
+    "author": "Swami Vivekananda",
+    "year": "1896",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 144,
+    "rating": 4.8,
+    "rankBadge": "★ Love as Supreme Power",
+    "visuals": "Heart of Wisdom Teachings",
+    "coverUrl": "covers/psychology-of-money.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Bhakti Yoga: Path of Devotion, Swami Vivekananda presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Swami Vivekananda lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Bhakti Yoga: Path of Devotion is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 237,
+    "id": "bestseller-237",
+    "title": "Jnana Yoga: Path of Knowledge",
+    "author": "Swami Vivekananda",
+    "year": "1902",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 396,
+    "rating": 4.9,
+    "rankBadge": "★ Non-Dual Awareness",
+    "visuals": "Advaita Vedanta Discourses",
+    "coverUrl": "covers/atomic-habits.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Jnana Yoga: Path of Knowledge, Swami Vivekananda presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Swami Vivekananda lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Jnana Yoga: Path of Knowledge is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 238,
+    "id": "bestseller-238",
+    "title": "Character Building Thought Power",
+    "author": "Ralph Waldo Trine",
+    "year": "1899",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 72,
+    "rating": 4.8,
+    "rankBadge": "★ Unseen Forces Within",
+    "visuals": "Harmonic Living Manual",
+    "coverUrl": "covers/book-paid-58.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Character Building Thought Power, Ralph Waldo Trine presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Ralph Waldo Trine lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Character Building Thought Power is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 239,
+    "id": "bestseller-239",
+    "title": "In Tune with the Infinite",
+    "author": "Ralph Waldo Trine",
+    "year": "1897",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 224,
+    "rating": 4.9,
+    "rankBadge": "★ Million-Copy Victorian Bestseller",
+    "visuals": "Sublime Union with Spirit",
+    "coverUrl": "covers/book-paid-59.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In In Tune with the Infinite, Ralph Waldo Trine presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Ralph Waldo Trine lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of In Tune with the Infinite is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 240,
+    "id": "bestseller-240",
+    "title": "The Greatest Thing in the World",
+    "author": "Henry Drummond",
+    "year": "1890",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 64,
+    "rating": 4.9,
+    "rankBadge": "★ Analysis of Love (1 Cor 13)",
+    "visuals": "Invergowrie Address Classics",
+    "coverUrl": "covers/psychology-of-money.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In The Greatest Thing in the World, Henry Drummond presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Henry Drummond lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of The Greatest Thing in the World is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 241,
+    "id": "bestseller-241",
+    "title": "Compensation",
+    "author": "Ralph Waldo Emerson",
+    "year": "1841",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 78,
+    "rating": 4.9,
+    "rankBadge": "★ Universal Law of Balance",
+    "visuals": "Inequity & Retribution Study",
+    "coverUrl": "covers/atomic-habits.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Compensation, Ralph Waldo Emerson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Ralph Waldo Emerson lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Compensation is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 242,
+    "id": "bestseller-242",
+    "title": "Circles and Spiritual Laws",
+    "author": "Ralph Waldo Emerson",
+    "year": "1841",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 84,
+    "rating": 4.8,
+    "rankBadge": "★ Expanding Horizons of the Mind",
+    "visuals": "Geometry of Consciousness",
+    "coverUrl": "covers/book-paid-22.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Circles and Spiritual Laws, Ralph Waldo Emerson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Ralph Waldo Emerson lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Circles and Spiritual Laws is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 243,
+    "id": "bestseller-243",
+    "title": "The Magic of Believing",
+    "author": "Claude M. Bristol",
+    "year": "1948",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 245,
+    "rating": 4.9,
+    "rankBadge": "★ Mirror Technique for Focus",
+    "visuals": "Subconscious Projection Guide",
+    "coverUrl": "covers/book-paid-23.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In The Magic of Believing, Claude M. Bristol presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Claude M. Bristol lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of The Magic of Believing is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 244,
+    "id": "bestseller-244",
+    "title": "TNT: It Rocks the Earth",
+    "author": "Claude M. Bristol",
+    "year": "1932",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 96,
+    "rating": 4.8,
+    "rankBadge": "★ Unleash the Power Within",
+    "visuals": "Dynamite Focus Booklet",
+    "coverUrl": "covers/psychology-of-money.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In TNT: It Rocks the Earth, Claude M. Bristol presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Claude M. Bristol lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of TNT: It Rocks the Earth is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 245,
+    "id": "bestseller-245",
+    "title": "Push: Turning Obstacles into Stepping Stones",
+    "author": "Orison Swett Marden",
+    "year": "1905",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 210,
+    "rating": 4.8,
+    "rankBadge": "★ Tenacity in Hard Times",
+    "visuals": "Success Magazine Founder Series",
+    "coverUrl": "covers/atomic-habits.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Push: Turning Obstacles into Stepping Stones, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Orison Swett Marden lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Push: Turning Obstacles into Stepping Stones is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 246,
+    "id": "bestseller-246",
+    "title": "Pushing to the Front",
+    "author": "Orison Swett Marden",
+    "year": "1894",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 416,
+    "rating": 4.9,
+    "rankBadge": "★ Pioneer of Modern Self-Help",
+    "visuals": "Architects of Fate Classic",
+    "coverUrl": "covers/book-paid-26.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Pushing to the Front, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Orison Swett Marden lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Pushing to the Front is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 247,
+    "id": "bestseller-247",
+    "title": "The Miracle of Right Thought",
+    "author": "Orison Swett Marden",
+    "year": "1910",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 350,
+    "rating": 4.8,
+    "rankBadge": "★ Guard the Mental Gates",
+    "visuals": "Optimism & Vitality Guide",
+    "coverUrl": "covers/book-paid-27.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In The Miracle of Right Thought, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Orison Swett Marden lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of The Miracle of Right Thought is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 248,
+    "id": "bestseller-248",
+    "title": "An Iron Will",
+    "author": "Orison Swett Marden",
+    "year": "1901",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 80,
+    "rating": 4.9,
+    "rankBadge": "★ Unyielding Resolution",
+    "visuals": "Indomitable Courage Text",
+    "coverUrl": "covers/psychology-of-money.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In An Iron Will, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Orison Swett Marden lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of An Iron Will is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 249,
+    "id": "bestseller-249",
+    "title": "How They Succeeded",
+    "author": "Orison Swett Marden",
+    "year": "1901",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 365,
+    "rating": 4.8,
+    "rankBadge": "★ Life Stories of Builders",
+    "visuals": "Edison & Bell Case Histories",
+    "coverUrl": "covers/atomic-habits.svg",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In How They Succeeded, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Orison Swett Marden lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of How They Succeeded is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 250,
+    "id": "bestseller-250",
+    "title": "Character: The Grandest Thing in the World",
+    "author": "Orison Swett Marden",
+    "year": "1899",
+    "category": "Mindset",
+    "genreGroup": "mindset",
+    "genreLabel": "Mindset & Psychology",
+    "pages": 76,
+    "rating": 4.8,
+    "rankBadge": "★ The True Measure of Greatness",
+    "visuals": "Nobility & Integrity Handbook",
+    "coverUrl": "covers/book-paid-30.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Principle I · The Architecture of Awareness",
+        "paragraphs": [
+          "In Character: The Grandest Thing in the World, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
+          "True transformation rarely begins with dramatic external upheavals; rather, it originates in the subtle, consistent choices that shape our inner posture long before their effects become visible to the world.",
+          "'Change the quality of your underlying conviction,' the text reminds us, 'and the corresponding external conditions will inevitably reorganize themselves in harmony with that reality.'",
+          "By understanding the cognitive levers that govern human action, we transition from passive spectators of our circumstances into deliberate architects of our future."
+        ]
+      },
+      {
+        "title": "Principle II · Daily Alignment and Momentum",
+        "paragraphs": [
+          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "Here, Orison Swett Marden lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
+          "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
+          "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
+        ]
+      },
+      {
+        "title": "Principle III · Compounding Mastery and Legacy",
+        "paragraphs": [
+          "The ultimate realization of Character: The Grandest Thing in the World is that sustained achievement is inseparable from internal peace and purposeful service.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
+          "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 251,
+    "id": "bestseller-251",
+    "title": "On the Shortness of Life",
+    "author": "Seneca",
+    "year": "c. 49 AD",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 112,
+    "rating": 5,
+    "rankBadge": "★ Life Is Long If You Know How to Use It",
+    "visuals": "De Brevitate Vitae Classic",
+    "coverUrl": "covers/book-free-62.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of On the Shortness of Life, Seneca invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Seneca urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of On the Shortness of Life, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 252,
+    "id": "bestseller-252",
+    "title": "On Peace of Mind",
+    "author": "Seneca",
+    "year": "c. 55 AD",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 96,
+    "rating": 4.9,
+    "rankBadge": "★ Serenus Counsel on Tranquillity",
+    "visuals": "De Tranquillitate Animi",
+    "coverUrl": "covers/art-of-war.svg",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of On Peace of Mind, Seneca invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Seneca urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of On Peace of Mind, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 253,
+    "id": "bestseller-253",
+    "title": "On the Happy Life",
+    "author": "Seneca",
+    "year": "c. 58 AD",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 92,
+    "rating": 4.9,
+    "rankBadge": "★ Virtue Is Its Own Reward",
+    "visuals": "De Vita Beata Dialogues",
+    "coverUrl": "covers/book-free-64.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of On the Happy Life, Seneca invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Seneca urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of On the Happy Life, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 254,
+    "id": "bestseller-254",
+    "title": "On Anger",
+    "author": "Seneca",
+    "year": "c. 45 AD",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 144,
+    "rating": 4.9,
+    "rankBadge": "★ Taming the Destructive Passion",
+    "visuals": "De Ira Stoic Remedies",
+    "coverUrl": "covers/book-free-65.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of On Anger, Seneca invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Seneca urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of On Anger, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 255,
+    "id": "bestseller-255",
+    "title": "Apology of Socrates",
+    "author": "Plato",
+    "year": "c. 399 BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 80,
+    "rating": 5,
+    "rankBadge": "★ The Unexamined Life Is Not Worth Living",
+    "visuals": "Athenian Trial Defense",
+    "coverUrl": "covers/book-free-66.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Apology of Socrates, Plato invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Plato urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Apology of Socrates, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 256,
+    "id": "bestseller-256",
+    "title": "Crito",
+    "author": "Plato",
+    "year": "c. 399 BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 56,
+    "rating": 4.9,
+    "rankBadge": "★ Duty to the Laws of the State",
+    "visuals": "Prison Cell Dawn Dialogue",
+    "coverUrl": "covers/art-of-war.svg",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Crito, Plato invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Plato urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Crito, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 257,
+    "id": "bestseller-257",
+    "title": "Phaedo: On the Soul",
+    "author": "Plato",
+    "year": "c. 360 BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 140,
+    "rating": 5,
+    "rankBadge": "★ The Immortality of the Soul",
+    "visuals": "Hemlock & Farewell Discussion",
+    "coverUrl": "covers/book-free-68.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Phaedo: On the Soul, Plato invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Plato urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Phaedo: On the Soul, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 258,
+    "id": "bestseller-258",
+    "title": "Gorgias: On Rhetoric and Truth",
+    "author": "Plato",
+    "year": "c. 380 BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 180,
+    "rating": 4.8,
+    "rankBadge": "★ Truth Above Persuasion",
+    "visuals": "Sophistry vs Philosophy",
+    "coverUrl": "covers/book-free-69.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Gorgias: On Rhetoric and Truth, Plato invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Plato urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Gorgias: On Rhetoric and Truth, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 259,
+    "id": "bestseller-259",
+    "title": "Meno: On Virtue",
+    "author": "Plato",
+    "year": "c. 385 BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 96,
+    "rating": 4.9,
+    "rankBadge": "★ Can Virtue Be Taught?",
+    "visuals": "Geometric Recollection Proof",
+    "coverUrl": "covers/book-free-70.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Meno: On Virtue, Plato invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Plato urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Meno: On Virtue, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 260,
+    "id": "bestseller-260",
+    "title": "Politics",
+    "author": "Aristotle",
+    "year": "c. 350 BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 416,
+    "rating": 4.9,
+    "rankBadge": "★ Man Is by Nature a Political Animal",
+    "visuals": "Lyceum Constitution Archive",
+    "coverUrl": "covers/art-of-war.svg",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Politics, Aristotle invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Aristotle urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Politics, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 261,
+    "id": "bestseller-261",
+    "title": "Poetics",
+    "author": "Aristotle",
+    "year": "c. 335 BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 112,
+    "rating": 4.9,
+    "rankBadge": "★ Catharsis & Structure of Tragedy",
+    "visuals": "Dramatic Theory Foundation",
+    "coverUrl": "covers/book-free-72.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Poetics, Aristotle invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Aristotle urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Poetics, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 262,
+    "id": "bestseller-262",
+    "title": "Rhetoric",
+    "author": "Aristotle",
+    "year": "c. 322 BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 288,
+    "rating": 4.9,
+    "rankBadge": "★ Ethos, Pathos, and Logos",
+    "visuals": "Art of Persuasion Treatises",
+    "coverUrl": "covers/book-free-73.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Rhetoric, Aristotle invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Aristotle urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Rhetoric, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 263,
+    "id": "bestseller-263",
+    "title": "Metaphysics",
+    "author": "Aristotle",
+    "year": "c. 340 BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 496,
+    "rating": 4.8,
+    "rankBadge": "★ First Philosophy & Being qua Being",
+    "visuals": "Substance & Form System",
+    "coverUrl": "covers/book-free-74.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Metaphysics, Aristotle invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Aristotle urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Metaphysics, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 264,
+    "id": "bestseller-264",
+    "title": "The Art of Rhetoric",
+    "author": "Marcus Tullius Cicero",
+    "year": "c. 55 BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 272,
+    "rating": 4.8,
+    "rankBadge": "★ Roman Eloquence & Statesmanship",
+    "visuals": "De Oratore Dialogues",
+    "coverUrl": "covers/art-of-war.svg",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of The Art of Rhetoric, Marcus Tullius Cicero invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Marcus Tullius Cicero urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of The Art of Rhetoric, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 265,
+    "id": "bestseller-265",
+    "title": "On Duties",
+    "author": "Marcus Tullius Cicero",
+    "year": "44 BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 256,
+    "rating": 4.9,
+    "rankBadge": "★ De Officiis: Moral Rectitude",
+    "visuals": "Roman Civic Ethics Guide",
+    "coverUrl": "covers/book-free-76.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of On Duties, Marcus Tullius Cicero invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Marcus Tullius Cicero urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of On Duties, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 266,
+    "id": "bestseller-266",
+    "title": "On Friendship",
+    "author": "Marcus Tullius Cicero",
+    "year": "44 BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 88,
+    "rating": 4.9,
+    "rankBadge": "★ De Amicitia: True Bonds of Soul",
+    "visuals": "Laelius Philosophical Dialogue",
+    "coverUrl": "covers/book-free-77.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of On Friendship, Marcus Tullius Cicero invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Marcus Tullius Cicero urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of On Friendship, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 267,
+    "id": "bestseller-267",
+    "title": "On Old Age",
+    "author": "Marcus Tullius Cicero",
+    "year": "44 BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 80,
+    "rating": 4.9,
+    "rankBadge": "★ De Senectute: Grace in Later Years",
+    "visuals": "Cato the Elder Discourse",
+    "coverUrl": "covers/book-free-78.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of On Old Age, Marcus Tullius Cicero invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Marcus Tullius Cicero urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of On Old Age, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 268,
+    "id": "bestseller-268",
+    "title": "The Analects of Confucius",
+    "author": "Confucius",
+    "year": "c. 475 BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 224,
+    "rating": 5,
+    "rankBadge": "★ Ren, Li & Filial Rectitude",
+    "visuals": "Spring and Autumn Dialogues",
+    "coverUrl": "covers/art-of-war.svg",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of The Analects of Confucius, Confucius invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Confucius urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of The Analects of Confucius, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 269,
+    "id": "bestseller-269",
+    "title": "The Art of Worldly Wisdom",
+    "author": "Baltasar Gracián",
+    "year": "1647",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 208,
+    "rating": 4.9,
+    "rankBadge": "★ 300 Maxims of Practical Prudence",
+    "visuals": "Oráculo Manual y Arte de Prudencia",
+    "coverUrl": "covers/book-free-80.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of The Art of Worldly Wisdom, Baltasar Gracián invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Baltasar Gracián urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of The Art of Worldly Wisdom, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 270,
+    "id": "bestseller-270",
+    "title": "Essays of Michel de Montaigne",
+    "author": "Michel de Montaigne",
+    "year": "1580",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 560,
+    "rating": 5,
+    "rankBadge": "★ What Do I Know? (Que sais-je?)",
+    "visuals": "Bordeaux Tower Reflections",
+    "coverUrl": "covers/book-free-81.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Essays of Michel de Montaigne, Michel de Montaigne invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Michel de Montaigne urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Essays of Michel de Montaigne, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 271,
+    "id": "bestseller-271",
+    "title": "Discourse on the Method",
+    "author": "René Descartes",
+    "year": "1637",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 128,
+    "rating": 5,
+    "rankBadge": "★ Cogito, Ergo Sum",
+    "visuals": "Cartesian Method of Reason",
+    "coverUrl": "covers/book-free-82.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Discourse on the Method, René Descartes invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "René Descartes urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Discourse on the Method, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 272,
+    "id": "bestseller-272",
+    "title": "Meditations on First Philosophy",
+    "author": "René Descartes",
+    "year": "1641",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 160,
+    "rating": 5,
+    "rankBadge": "★ Radical Doubt to Certainty",
+    "visuals": "Six Metaphysical Meditations",
+    "coverUrl": "covers/art-of-war.svg",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Meditations on First Philosophy, René Descartes invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "René Descartes urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Meditations on First Philosophy, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 273,
+    "id": "bestseller-273",
+    "title": "Ethics: Demonstrated in Geometrical Order",
+    "author": "Baruch Spinoza",
+    "year": "1677",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 384,
+    "rating": 4.9,
+    "rankBadge": "★ God or Nature (Deus sive Natura)",
+    "visuals": "Amsterdam Geometrical Ethics",
+    "coverUrl": "covers/book-free-84.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Ethics: Demonstrated in Geometrical Order, Baruch Spinoza invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Baruch Spinoza urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Ethics: Demonstrated in Geometrical Order, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 274,
+    "id": "bestseller-274",
+    "title": "Leviathan",
+    "author": "Thomas Hobbes",
+    "year": "1651",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 592,
+    "rating": 4.8,
+    "rankBadge": "★ The Sovereign & State of Nature",
+    "visuals": "Commonwealth Covenant Treatise",
+    "coverUrl": "covers/book-free-85.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Leviathan, Thomas Hobbes invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Thomas Hobbes urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Leviathan, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 275,
+    "id": "bestseller-275",
+    "title": "Two Treatises of Government",
+    "author": "John Locke",
+    "year": "1689",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 352,
+    "rating": 4.9,
+    "rankBadge": "★ Life, Liberty, and Property",
+    "visuals": "Social Contract Blueprint",
+    "coverUrl": "covers/book-free-86.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Two Treatises of Government, John Locke invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "John Locke urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Two Treatises of Government, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 276,
+    "id": "bestseller-276",
+    "title": "An Enquiry Concerning Human Understanding",
+    "author": "David Hume",
+    "year": "1748",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 240,
+    "rating": 4.9,
+    "rankBadge": "★ Empiricism & Cause-Effect Doubt",
+    "visuals": "Scottish Enlightenment Text",
+    "coverUrl": "covers/art-of-war.svg",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of An Enquiry Concerning Human Understanding, David Hume invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "David Hume urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of An Enquiry Concerning Human Understanding, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 277,
+    "id": "bestseller-277",
+    "title": "The Social Contract",
+    "author": "Jean-Jacques Rousseau",
+    "year": "1762",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 192,
+    "rating": 4.9,
+    "rankBadge": "★ Man Is Born Free, Everywhere in Chains",
+    "visuals": "General Will Sovereign Treatise",
+    "coverUrl": "covers/book-free-88.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of The Social Contract, Jean-Jacques Rousseau invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Jean-Jacques Rousseau urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of The Social Contract, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 278,
+    "id": "bestseller-278",
+    "title": "Critique of Pure Reason",
+    "author": "Immanuel Kant",
+    "year": "1781",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 800,
+    "rating": 4.9,
+    "rankBadge": "★ The Copernican Revolution in Thought",
+    "visuals": "Königsberg Epistemology Masterwork",
+    "coverUrl": "covers/book-free-89.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Critique of Pure Reason, Immanuel Kant invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Immanuel Kant urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Critique of Pure Reason, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 279,
+    "id": "bestseller-279",
+    "title": "Groundwork of the Metaphysics of Morals",
+    "author": "Immanuel Kant",
+    "year": "1785",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 144,
+    "rating": 4.9,
+    "rankBadge": "★ The Categorical Imperative",
+    "visuals": "Deontological Ethics Canon",
+    "coverUrl": "covers/book-free-90.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Groundwork of the Metaphysics of Morals, Immanuel Kant invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Immanuel Kant urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Groundwork of the Metaphysics of Morals, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 280,
+    "id": "bestseller-280",
+    "title": "The World as Will and Representation",
+    "author": "Arthur Schopenhauer",
+    "year": "1818",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 624,
+    "rating": 4.9,
+    "rankBadge": "★ Blind Striving of the Will",
+    "visuals": "Aesthetic Contemplation & Release",
+    "coverUrl": "covers/art-of-war.svg",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of The World as Will and Representation, Arthur Schopenhauer invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Arthur Schopenhauer urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of The World as Will and Representation, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 281,
+    "id": "bestseller-281",
+    "title": "The Art of Being Right",
+    "author": "Arthur Schopenhauer",
+    "year": "1831",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 96,
+    "rating": 4.9,
+    "rankBadge": "★ 38 Stratagems of Eristic Dialectic",
+    "visuals": "Debater's Tactical Compendium",
+    "coverUrl": "covers/book-free-52.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of The Art of Being Right, Arthur Schopenhauer invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Arthur Schopenhauer urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of The Art of Being Right, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 282,
+    "id": "bestseller-282",
+    "title": "Studies in Pessimism",
+    "author": "Arthur Schopenhauer",
+    "year": "1851",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 176,
+    "rating": 4.8,
+    "rankBadge": "★ Vanities of Existence",
+    "visuals": "Frankfurt Parerga Essays",
+    "coverUrl": "covers/book-free-53.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Studies in Pessimism, Arthur Schopenhauer invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Arthur Schopenhauer urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Studies in Pessimism, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 283,
+    "id": "bestseller-283",
+    "title": "Beyond Good and Evil",
+    "author": "Friedrich Nietzsche",
+    "year": "1886",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 240,
+    "rating": 5,
+    "rankBadge": "★ Prelude to a Philosophy of the Future",
+    "visuals": "Will to Power & Free Spirits",
+    "coverUrl": "covers/book-free-54.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Beyond Good and Evil, Friedrich Nietzsche invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Friedrich Nietzsche urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Beyond Good and Evil, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 284,
+    "id": "bestseller-284",
+    "title": "On the Genealogy of Morality",
+    "author": "Friedrich Nietzsche",
+    "year": "1887",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 192,
+    "rating": 4.9,
+    "rankBadge": "★ Master vs. Slave Morality",
+    "visuals": "Three Inquiries into Conscience",
+    "coverUrl": "covers/art-of-war.svg",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of On the Genealogy of Morality, Friedrich Nietzsche invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Friedrich Nietzsche urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of On the Genealogy of Morality, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 285,
+    "id": "bestseller-285",
+    "title": "The Antichrist",
+    "author": "Friedrich Nietzsche",
+    "year": "1888",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 128,
+    "rating": 4.8,
+    "rankBadge": "★ Transvaluation of All Values",
+    "visuals": "Late Turin Provocations",
+    "coverUrl": "covers/book-free-56.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of The Antichrist, Friedrich Nietzsche invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Friedrich Nietzsche urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of The Antichrist, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 286,
+    "id": "bestseller-286",
+    "title": "Twilight of the Idols",
+    "author": "Friedrich Nietzsche",
+    "year": "1889",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 144,
+    "rating": 4.9,
+    "rankBadge": "★ How to Philosophize with a Hammer",
+    "visuals": "Four Great Errors & Maxims",
+    "coverUrl": "covers/book-free-57.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Twilight of the Idols, Friedrich Nietzsche invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Friedrich Nietzsche urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Twilight of the Idols, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 287,
+    "id": "bestseller-287",
+    "title": "Ecce Homo: How One Becomes What One Is",
+    "author": "Friedrich Nietzsche",
+    "year": "1888",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 160,
+    "rating": 4.9,
+    "rankBadge": "★ Amor Fati & Intellectual Destiny",
+    "visuals": "Autobiographical Valediction",
+    "coverUrl": "covers/book-free-58.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Ecce Homo: How One Becomes What One Is, Friedrich Nietzsche invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Friedrich Nietzsche urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Ecce Homo: How One Becomes What One Is, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 288,
+    "id": "bestseller-288",
+    "title": "Fear and Trembling",
+    "author": "Søren Kierkegaard",
+    "year": "1843",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 176,
+    "rating": 4.9,
+    "rankBadge": "★ The Knight of Faith & Abraham",
+    "visuals": "Johannes de Silentio Reflections",
+    "coverUrl": "covers/art-of-war.svg",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Fear and Trembling, Søren Kierkegaard invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Søren Kierkegaard urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Fear and Trembling, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 289,
+    "id": "bestseller-289",
+    "title": "The Sickness unto Death",
+    "author": "Søren Kierkegaard",
+    "year": "1849",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 160,
+    "rating": 4.8,
+    "rankBadge": "★ Despair as the Sickness of the Self",
+    "visuals": "Anti-Climacus Christian Psychology",
+    "coverUrl": "covers/book-free-60.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of The Sickness unto Death, Søren Kierkegaard invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Søren Kierkegaard urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of The Sickness unto Death, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 290,
+    "id": "bestseller-290",
+    "title": "Either/Or: A Fragment of Life",
+    "author": "Søren Kierkegaard",
+    "year": "1843",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 640,
+    "rating": 4.9,
+    "rankBadge": "★ Aesthetic vs. Ethical Stages",
+    "visuals": "Victor Eremita Papers",
+    "coverUrl": "covers/book-free-61.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Either/Or: A Fragment of Life, Søren Kierkegaard invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Søren Kierkegaard urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Either/Or: A Fragment of Life, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 291,
+    "id": "bestseller-291",
+    "title": "Pragmatism: A New Name for Old Thinking",
+    "author": "William James",
+    "year": "1907",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 288,
+    "rating": 4.9,
+    "rankBadge": "★ Cash-Value of Ideas in Experience",
+    "visuals": "Lowell Institute Lectures",
+    "coverUrl": "covers/book-free-62.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Pragmatism: A New Name for Old Thinking, William James invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "William James urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Pragmatism: A New Name for Old Thinking, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 292,
+    "id": "bestseller-292",
+    "title": "The Varieties of Religious Experience",
+    "author": "William James",
+    "year": "1902",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 544,
+    "rating": 5,
+    "rankBadge": "★ Gifford Lectures on Human Nature",
+    "visuals": "Mysticism & Conversion Studies",
+    "coverUrl": "covers/art-of-war.svg",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of The Varieties of Religious Experience, William James invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "William James urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of The Varieties of Religious Experience, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 293,
+    "id": "bestseller-293",
+    "title": "The Problems of Philosophy",
+    "author": "Bertrand Russell",
+    "year": "1912",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 168,
+    "rating": 4.9,
+    "rankBadge": "★ Appearance and Reality Introduced",
+    "visuals": "Cambridge Epistemology Primer",
+    "coverUrl": "covers/book-free-64.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of The Problems of Philosophy, Bertrand Russell invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Bertrand Russell urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of The Problems of Philosophy, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 294,
+    "id": "bestseller-294",
+    "title": "The Conquest of Happiness",
+    "author": "Bertrand Russell",
+    "year": "1930",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 208,
+    "rating": 4.9,
+    "rankBadge": "★ Rational Cure for Everyday Melancholy",
+    "visuals": "Zest & External Interest Guide",
+    "coverUrl": "covers/book-free-65.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of The Conquest of Happiness, Bertrand Russell invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Bertrand Russell urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of The Conquest of Happiness, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 295,
+    "id": "bestseller-295",
+    "title": "In Praise of Idleness and Other Essays",
+    "author": "Bertrand Russell",
+    "year": "1935",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 184,
+    "rating": 4.9,
+    "rankBadge": "★ Dignity of Leisure & Humanism",
+    "visuals": "Social Critique Essays",
+    "coverUrl": "covers/book-free-66.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of In Praise of Idleness and Other Essays, Bertrand Russell invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Bertrand Russell urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of In Praise of Idleness and Other Essays, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 296,
+    "id": "bestseller-296",
+    "title": "The Dhammapada: Sayings of the Buddha",
+    "author": "Gautama Buddha",
+    "year": "c. 3rd Century BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 160,
+    "rating": 5,
+    "rankBadge": "★ Mind Is the Forerunner of All Things",
+    "visuals": "Pali Canon Core Verses",
+    "coverUrl": "covers/art-of-war.svg",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of The Dhammapada: Sayings of the Buddha, Gautama Buddha invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Gautama Buddha urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of The Dhammapada: Sayings of the Buddha, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 297,
+    "id": "bestseller-297",
+    "title": "The Bhagavad Gita: The Song of God",
+    "author": "Vyasa",
+    "year": "c. 2nd Century BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 224,
+    "rating": 5,
+    "rankBadge": "★ Krishna's Counsel on Kurukshetra",
+    "visuals": "Yoga of Duty & Transcendence",
+    "coverUrl": "covers/book-free-68.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of The Bhagavad Gita: The Song of God, Vyasa invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Vyasa urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of The Bhagavad Gita: The Song of God, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 298,
+    "id": "bestseller-298",
+    "title": "The Upanishads: Classic Teachings on Reality",
+    "author": "Anonymous Vedic Sages",
+    "year": "c. 800 BC",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 384,
+    "rating": 5,
+    "rankBadge": "★ Tat Tvam Asi (Thou Art That)",
+    "visuals": "Principal Upanishads Translation",
+    "coverUrl": "covers/book-free-69.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of The Upanishads: Classic Teachings on Reality, Anonymous Vedic Sages invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Anonymous Vedic Sages urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of The Upanishads: Classic Teachings on Reality, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 299,
+    "id": "bestseller-299",
+    "title": "Autobiography of Benjamin Franklin",
+    "author": "Benjamin Franklin",
+    "year": "1791",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 248,
+    "rating": 4.9,
+    "rankBadge": "★ Thirteen Virtues for Moral Perfection",
+    "visuals": "Philadelphia Statesman Journal",
+    "coverUrl": "covers/book-free-70.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of Autobiography of Benjamin Franklin, Benjamin Franklin invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Benjamin Franklin urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of Autobiography of Benjamin Franklin, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 300,
+    "id": "bestseller-300",
+    "title": "The Autobiography of Malcolm X",
+    "author": "Malcolm X & Alex Haley",
+    "year": "1965",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 496,
+    "rating": 5,
+    "rankBadge": "★ Pilgrimage to Universal Brotherhood",
+    "visuals": "Historic Civil Rights Odyssey",
+    "coverUrl": "covers/art-of-war.svg",
+    "chapters": [
+      {
+        "title": "Section I · On Nature, Reason, and the Self",
+        "paragraphs": [
+          "In the timeless pages of The Autobiography of Malcolm X, Malcolm X & Alex Haley invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
+          "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
+          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
+        ]
+      },
+      {
+        "title": "Section II · The Discipline of Judgment",
+        "paragraphs": [
+          "The examination advances to the crucible of daily affairs—how the philosopher navigates adversity, praise, loss, and the inevitable passage of time.",
+          "Every circumstance, whether favorable or challenging, is neither intrinsically good nor evil; its moral quality is determined solely by the character and wisdom with which we receive it.",
+          "Malcolm X & Alex Haley urges us to view hardships not as injuries, but as exercises in fortitude. Just as fire tempers gold, so do difficulties forge a spirit that cannot be broken by change or circumstance.",
+          "Let reason serve as your constant compass; govern your judgments before they govern your emotions, and you will remain sovereign in any storm."
+        ]
+      },
+      {
+        "title": "Section III · Sovereignty of the Inner Citadel",
+        "paragraphs": [
+          "In the concluding meditations of The Autobiography of Malcolm X, the individual soul recognizes its kinship with the greater cosmos and the tranquil beauty of a well-lived life.",
+          "To depart this world leaving behind a record of integrity, kindness, and clear thinking is the highest summit of human achievement. Nothing truly noble can be taken from you, for virtue belongs entirely to the soul that practices it.",
+          "Walk gently upon the earth, fulfill your duties with quiet devotion, and rest in the certainty that a mind aligned with truth is forever invincible."
         ]
       }
     ]

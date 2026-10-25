@@ -15572,7 +15572,7 @@ if (closeDetailsBtn) {
           loadMoreBestsellersBtn.style.display = 'none';
         } else {
           loadMoreBestsellersBtn.style.display = 'inline-flex';
-          loadMoreBestsellersBtn.innerHTML = `<span>Show All 100 Bestsellers (${filtered.length - displayLimit} more)</span><span class="ph-arrow text-base leading-none">&darr;</span>`;
+          loadMoreBestsellersBtn.innerHTML = `<span>Show All ${filtered.length} Bestsellers (${filtered.length - displayLimit} more)</span><span class="ph-arrow text-base leading-none">&darr;</span>`;
         }
       }
     }
