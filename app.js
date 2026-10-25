@@ -1313,6 +1313,35 @@ function buildCompleteLibraryCatalog() {
       _fullLoaded: Boolean(fullBundle[item.id])
     });
   });
+  // TIER 2.5: 100 Legal Comics, Manga & Webtoons Master Catalog
+  const mangaExtra = (typeof window !== 'undefined' && Array.isArray(window.MANGA_COMICS_100_BOOKS))
+    ? window.MANGA_COMICS_100_BOOKS
+    : [];
+
+  mangaExtra.forEach((item) => {
+    if (!item || !item.id) return;
+    tryAddBook({
+      id: item.id,
+      number: item.number,
+      title: item.title,
+      author: item.author || 'Renowned Comic Creator',
+      format: item.format || 'Graphic Comic',
+      category: item.category || 'Comics & Manga',
+      genreGroup: item.genreGroup || 'manga',
+      rankBadge: item.rankBadge || '★ Iconic Comic',
+      tier: 'free',
+      price: 'FREE',
+      pages: item.pages || 48,
+      year: item.year,
+      rating: item.rating || 5.0,
+      visuals: item.visuals || 'Full Color Panels',
+      customCoverUrl: item.coverUrl,
+      coverUrl: item.coverUrl,
+      coverGradient: 'linear-gradient(135deg, #1d4e5f, #0b161e)',
+      chapters: item.chapters,
+      _fullLoaded: true
+    });
+  });
 
   // TIER 3: Special Featured Books (Focus System Blueprint)
   const focusBooks = [
@@ -2642,6 +2671,8 @@ function handleBookCardClick(bookId) {
   let book = libraryBooks.find(b => b.id === targetId) || libraryBooks.find(b => b.id === bookId);
   if (!book && typeof window !== 'undefined') {
     book = (window.BESTSELLER_100_BOOKS || []).find(b => b.id === bookId) ||
+           (window.MANGA_COMICS_100_BOOKS || []).find(b => b.id === bookId) ||
+           (window.MANGA_COMICS_100_BOOKS || []).find(b => b.id === bookId) ||
            (window.ILLUSTRATED_100_BOOKS || []).find(b => b.id === bookId) ||
            (window.TRENDING_100_BOOKS || []).find(b => b.id === bookId);
   }
@@ -15614,6 +15645,124 @@ if (closeDetailsBtn) {
 
     renderBestsellersGrid();
 
+    // ----------------------------------------------------
+    // Top 100 Comics, Manga & Webtoons Grid Controller
+    // ----------------------------------------------------
+    const mangaGrid = document.getElementById('ph-manga-grid');
+    const mangaFilterPills = document.querySelectorAll('#ph-manga-filter-pills .ph-filter-pill');
+    const loadMoreMangaBtn = document.getElementById('btn-load-more-manga');
+    const viewAllMangaBtn = document.getElementById('btn-view-all-manga');
+    const mangaCountNote = document.getElementById('ph-manga-count-note');
+
+    let currentMangaGenre = 'all';
+    let isMangaFullyExpanded = false;
+
+    function getMangaCatalog() {
+      if (typeof window !== 'undefined' && Array.isArray(window.MANGA_COMICS_100_BOOKS) && window.MANGA_COMICS_100_BOOKS.length > 0) {
+        return window.MANGA_COMICS_100_BOOKS;
+      }
+      return [];
+    }
+
+    function createMangaCardHTML(b) {
+      const cover = b.coverUrl || 'covers/cover-fallback.svg';
+      const fallbackSvg = 'covers/cover-fallback.svg';
+      const badgeText = b.rankBadge || '★ Comic';
+      return `
+        <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="${b.id}">
+          <div class="ph-cover-frame">
+            <img src="${cover}" alt="${escapeHTML(b.title)}" class="ph-book-img" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">
+          </div>
+          <div class="ph-card-content flex flex-col flex-1 justify-between">
+            <div>
+              <div class="ph-card-meta-row flex items-center justify-between mb-1">
+                <span class="ph-rating-badge inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ ${(b.rating || 4.9).toFixed(1)}</span>
+                <span class="ph-visuals-pill text-[11px] text-emerald-700 font-medium line-clamp-1 max-w-[130px]" title="${escapeHTML(badgeText)}">${escapeHTML(badgeText)}</span>
+              </div>
+              <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-2 group-hover:text-paper-caramel transition-colors" title="${escapeHTML(b.title)}">${escapeHTML(b.title)}</h3>
+              <p class="ph-book-author text-xs text-paper-muted line-clamp-1" title="${escapeHTML(b.author)}">By : ${escapeHTML(b.author)} (${b.year || 'Classic'})</p>
+            </div>
+            <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
+              <span class="ph-book-price font-serif text-xs font-bold text-emerald-700">Free Reading &bull; ${b.pages || 48}p</span>
+              <button type="button" class="ph-btn-read blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="${b.id}">
+                <span>Read Free</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMangaGrid() {
+      if (!mangaGrid) return;
+      const allManga = getMangaCatalog();
+      if (allManga.length === 0) return;
+
+      let filtered = allManga;
+      if (currentMangaGenre !== 'all') {
+        filtered = allManga.filter(b => b.genreGroup === currentMangaGenre);
+      }
+
+      const displayLimit = (currentMangaGenre === 'all' && !isMangaFullyExpanded) ? 24 : filtered.length;
+      const itemsToRender = filtered.slice(0, displayLimit);
+
+      mangaGrid.innerHTML = itemsToRender.map(createMangaCardHTML).join('');
+
+      if (mangaCountNote) {
+        mangaCountNote.textContent = `Showing ${itemsToRender.length} of ${filtered.length} legal comics, manga & webtoons`;
+      }
+
+      if (loadMoreMangaBtn) {
+        if (currentMangaGenre !== 'all' || isMangaFullyExpanded || filtered.length <= displayLimit) {
+          loadMoreMangaBtn.style.display = 'none';
+        } else {
+          loadMoreMangaBtn.style.display = 'inline-flex';
+          loadMoreMangaBtn.innerHTML = `<span>Show All ${filtered.length} Comics &amp; Manga (${filtered.length - displayLimit} more)</span><span class="ph-arrow text-base leading-none">&darr;</span>`;
+        }
+      }
+    }
+
+    // Bind manga filter pills
+    mangaFilterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        mangaFilterPills.forEach(p => {
+          p.classList.remove('active', 'bg-paper-caramel', 'text-white');
+          p.classList.add('bg-white', 'text-paper-text');
+        });
+        pill.classList.remove('bg-white', 'text-paper-text');
+        pill.classList.add('active', 'bg-paper-caramel', 'text-white');
+        currentMangaGenre = pill.getAttribute('data-manga-genre') || 'all';
+        renderMangaGrid();
+      });
+    });
+
+    if (loadMoreMangaBtn) {
+      loadMoreMangaBtn.addEventListener('click', () => {
+        isMangaFullyExpanded = true;
+        renderMangaGrid();
+      });
+    }
+
+    if (viewAllMangaBtn) {
+      viewAllMangaBtn.addEventListener('click', () => {
+        currentMangaGenre = 'all';
+        isMangaFullyExpanded = true;
+        mangaFilterPills.forEach(p => {
+          if (p.getAttribute('data-manga-genre') === 'all') {
+            p.classList.add('active', 'bg-paper-caramel', 'text-white');
+            p.classList.remove('bg-white', 'text-paper-text');
+          } else {
+            p.classList.remove('active', 'bg-paper-caramel', 'text-white');
+            p.classList.add('bg-white', 'text-paper-text');
+          }
+        });
+        renderMangaGrid();
+        mangaGrid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    renderMangaGrid();
+
     // Unified Card & Read Free Click Delegation
     document.addEventListener('click', (e) => {
       const card = e.target.closest('.ph-arch-card, .ph-book-card, .ph-btn-read, .ph-btn-add-cart');
@@ -15639,7 +15788,8 @@ if (closeDetailsBtn) {
 
       const cat = getIllustratedCatalog();
       const bestsellers = typeof getBestsellersCatalog === 'function' ? getBestsellersCatalog() : [];
-      const combined = [...cat, ...bestsellers];
+      const mangaCat = typeof getMangaCatalog === 'function' ? getMangaCatalog() : [];
+      const combined = [...cat, ...bestsellers, ...mangaCat];
       const match = combined.find(b => b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query));
       if (match) {
         handleBookCardClick(match.id);
