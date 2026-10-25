@@ -3135,12 +3135,12 @@ function renderBookshelf() {
       (categoryScopedPaidIds && categoryScopedPaidIds.has(b.id));
 
     const matchesQuery = !q ||
-      b.title.toLowerCase().includes(q) ||
-      b.author.toLowerCase().includes(q) ||
-      b.format.toLowerCase().includes(q) ||
-      b.category.toLowerCase().includes(q) ||
-      (b.rankBadge && b.rankBadge.toLowerCase().includes(q)) ||
-      (b.tier && b.tier.toLowerCase().includes(q));
+      (b.title && String(b.title).toLowerCase().includes(q)) ||
+      (b.author && String(b.author).toLowerCase().includes(q)) ||
+      (b.format && String(b.format).toLowerCase().includes(q)) ||
+      (b.category && String(b.category).toLowerCase().includes(q)) ||
+      (b.rankBadge && String(b.rankBadge).toLowerCase().includes(q)) ||
+      (b.tier && String(b.tier).toLowerCase().includes(q));
     return matchesCat && matchesQuery;
   });
 
@@ -6405,19 +6405,48 @@ function canTurnNextPage() {
   return currentPageNumber + step <= currentBook.pages.length;
 }
 
-async function openBookInReader(bookId, targetPageNum = null) {
+async function openBookInReader(bookOrId, targetPageNum = null) {
   let isSample = Boolean(window.__lireaSampleMode);
-  let resolvedId = bookId;
-  if (typeof window !== 'undefined' && window.__lireaBookAliases && window.__lireaBookAliases[resolvedId]) {
-    resolvedId = window.__lireaBookAliases[resolvedId];
+  let book = null;
+  let bookId = null;
+
+  if (typeof bookOrId === 'object' && bookOrId !== null) {
+    book = bookOrId;
+    bookId = book.id;
+  } else {
+    bookId = bookOrId;
   }
-  let book = libraryBooks.find(b => b.id === resolvedId) || libraryBooks.find(b => b.id === bookId);
-  if (!book && typeof window !== 'undefined') {
-    book = (window.BESTSELLER_100_BOOKS || []).find(b => b.id === bookId) ||
-           (window.ILLUSTRATED_100_BOOKS || []).find(b => b.id === bookId) ||
-           (window.TRENDING_100_BOOKS || []).find(b => b.id === bookId);
+
+  if (!book && bookId) {
+    let resolvedId = bookId;
+    if (typeof window !== 'undefined' && window.__lireaBookAliases && window.__lireaBookAliases[resolvedId]) {
+      resolvedId = window.__lireaBookAliases[resolvedId];
+    }
+    book = (typeof libraryBooks !== 'undefined' ? (libraryBooks.find(b => b.id === resolvedId) || libraryBooks.find(b => b.id === bookId)) : null);
+    if (!book && typeof window !== 'undefined') {
+      book = (window.MANGA_COMICS_100_BOOKS || []).find(b => b.id === bookId) ||
+             (window.FREE_PAID_BOOKS_COLLECTION || []).find(b => b.id === bookId) ||
+             (window.BESTSELLER_100_BOOKS || []).find(b => b.id === bookId) ||
+             (window.ILLUSTRATED_100_BOOKS || []).find(b => b.id === bookId) ||
+             (window.TRENDING_100_BOOKS || []).find(b => b.id === bookId);
+    }
   }
-  const isFreeBook = Boolean(!book || book.tier !== 'paid' || book.price === 'FREE' || String(bookId).startsWith('pg-') || String(bookId).startsWith('book-free-'));
+
+  // VIP user override: ansuyaprasadthapliyal@gmail.com has instant unlocked access
+  const isVip = typeof isVipFreeUser === 'function' && isVipFreeUser();
+  if (isVip) {
+    isSample = false;
+    window.__lireaSampleMode = false;
+    if (!currentUser || !currentUser.email) currentUser = { email: 'ansuyaprasadthapliyal@gmail.com', name: 'Ansuya Prasad Thapliyal' };
+    if (typeof window !== 'undefined') {
+      window.__lireaGoogleAuth = window.__lireaGoogleAuth || {};
+      if (!window.__lireaGoogleAuth.currentUser) {
+        window.__lireaGoogleAuth.currentUser = currentUser;
+      }
+    }
+  }
+
+  const isFreeBook = Boolean(isVip || !book || book.tier !== 'paid' || book.price === 'FREE' || String(bookId).startsWith('pg-') || String(bookId).startsWith('book-free-') || String(bookId).startsWith('comic-'));
   if (isFreeBook) {
     window.__lireaSampleMode = false;
     isSample = false;
@@ -6429,8 +6458,9 @@ async function openBookInReader(bookId, targetPageNum = null) {
     if (readerModal) readerModal.classList.remove('is-sample');
   }
   const isImported = Boolean(book && book.isImported);
+  const isComicBook = Boolean(book && (String(book.id).startsWith('comic-') || book.isComic));
   const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
-  if (!isSample && !isImported && (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isGmailAddress(activeUser.email))) {
+  if (!isVip && !isSample && !isImported && !isComicBook && (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isGmailAddress(activeUser.email))) {
     if (typeof openGoogleAuthGate === 'function') {
       openGoogleAuthGate();
     }
