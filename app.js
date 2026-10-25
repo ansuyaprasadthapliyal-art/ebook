@@ -5224,14 +5224,22 @@ function fetchKindleTranslation(text, targetLang) {
     });
 }
 
+function hideSelectionToolbar() {
+  if (!selectionToolbar) return;
+  selectionToolbar.classList.remove('open');
+  selectionToolbar.style.display = 'none';
+  syncSelectionToolbarButtons(null, null);
+}
+
 function showSelectionToolbarAtRect(rect) {
   if (!selectionToolbar || !rect || (rect.width === 0 && rect.height === 0)) return;
   if (typeof lookupKindleContext === 'function' && pendingSelectionText) {
     lookupKindleContext(pendingSelectionText);
   }
+  selectionToolbar.classList.add('open');
   selectionToolbar.style.display = 'flex';
   const tbWidth = Math.min(440, window.innerWidth - 20);
-  const tbHeight = selectionToolbar.offsetHeight || 260;
+  const tbHeight = selectionToolbar.offsetHeight || 280;
   const centerX = rect.left + rect.width / 2;
   const leftPx = Math.min(window.innerWidth - tbWidth - 10, Math.max(10, Math.round(centerX - tbWidth / 2)));
   const topPx = rect.top > (tbHeight + 16)
@@ -5240,6 +5248,7 @@ function showSelectionToolbarAtRect(rect) {
   selectionToolbar.style.left = `${leftPx}px`;
   selectionToolbar.style.top = `${topPx}px`;
 }
+window.hideSelectionToolbar = hideSelectionToolbar;
 window.lookupKindleContext = lookupKindleContext;
 window.fetchKindleTranslation = fetchKindleTranslation;
 window.showSelectionToolbarAtRect = showSelectionToolbarAtRect;
@@ -9172,6 +9181,7 @@ function clearPageCurlStyles() {
  * or Dual-Spread Horizontal Carousel Slide (Original pages).
  */
 function navigateToPage(targetPageNum, direction = 'next') {
+  hideSelectionToolbar();
   if (typeof window.__lireaNewReaderNavigate === 'function' && window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive) {
     return window.__lireaNewReaderNavigate(targetPageNum, direction);
   }
@@ -10522,8 +10532,7 @@ function bindUIEvents() {
       readerModal.classList.remove('open', 'hud-hidden', 'is-sample');
       readerModal.setAttribute('aria-hidden', 'true');
     }
-    if (selectionToolbar) selectionToolbar.style.display = 'none';
-    syncSelectionToolbarButtons(null, null);
+    hideSelectionToolbar();
     if (document.fullscreenElement && document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
     }
@@ -10899,12 +10908,11 @@ function bindUIEvents() {
       if (e.target.closest('.lirea-edge-zone')) e.preventDefault();
       if (
         selectionToolbar &&
-        selectionToolbar.style.display !== 'none' &&
+        (selectionToolbar.classList.contains('open') || selectionToolbar.style.display !== 'none') &&
         !e.target.closest('#selection-toolbar') &&
         !e.target.closest('mark.user-highlight')
       ) {
-        selectionToolbar.style.display = 'none';
-        syncSelectionToolbarButtons(null, null);
+        hideSelectionToolbar();
       }
       startInteractiveDrag(e.clientX, e.clientY, e.target, false);
     });
@@ -10938,9 +10946,8 @@ function bindUIEvents() {
       const sel = window.getSelection();
       if (sel && sel.toString().trim().length > 0) return;
 
-      if (selectionToolbar && selectionToolbar.style.display !== 'none') {
-        selectionToolbar.style.display = 'none';
-        syncSelectionToolbarButtons(null, null);
+      if (selectionToolbar && (selectionToolbar.classList.contains('open') || selectionToolbar.style.display !== 'none')) {
+        hideSelectionToolbar();
         return;
       }
 
@@ -11016,9 +11023,8 @@ function bindUIEvents() {
       }
     } else if (e.key === 'Escape') {
       e.preventDefault();
-      if (selectionToolbar && selectionToolbar.style.display !== 'none') {
-        selectionToolbar.style.display = 'none';
-        syncSelectionToolbarButtons(null, null);
+      if (selectionToolbar && (selectionToolbar.classList.contains('open') || selectionToolbar.style.display !== 'none')) {
+        hideSelectionToolbar();
       } else if (anyReaderPanelOpen()) {
         closeAllReaderPanels();
       } else {
@@ -11029,9 +11035,14 @@ function bindUIEvents() {
 
   // Prevent clicking inside #selection-toolbar from collapsing the active text selection before button click fires
   if (selectionToolbar) {
-    selectionToolbar.addEventListener('mousedown', (e) => {
-      e.preventDefault();
+    selectionToolbar.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
+    });
+    selectionToolbar.addEventListener('mousedown', (e) => {
+      e.stopPropagation();
+      if (!e.target.closest('select') && !e.target.closest('input')) {
+        e.preventDefault();
+      }
     });
     selectionToolbar.addEventListener('touchstart', (e) => {
       e.stopPropagation();
@@ -11040,6 +11051,18 @@ function bindUIEvents() {
       e.stopPropagation();
     });
   }
+
+  // Dismiss selection toolbar when tapping or clicking anywhere outside it
+  document.addEventListener('pointerdown', (e) => {
+    if (
+      selectionToolbar &&
+      (selectionToolbar.classList.contains('open') || selectionToolbar.style.display !== 'none') &&
+      !e.target.closest('#selection-toolbar') &&
+      !e.target.closest('mark.user-highlight')
+    ) {
+      hideSelectionToolbar();
+    }
+  });
 
   function extractQuotesFromSelection(sel) {
     if (!sel || sel.rangeCount === 0 || !readerContent) return [];
@@ -11099,21 +11122,24 @@ function bindUIEvents() {
     if (!readerModal || !readerModal.classList.contains('open')) return;
     const sel = window.getSelection();
     if (!sel || sel.isCollapsed) {
-      if (!activeSelectionHighlightId && selectionToolbar) {
-        selectionToolbar.style.display = 'none';
+      if (selectionToolbar && selectionToolbar.classList.contains('open')) {
+        return;
+      }
+      if (!activeSelectionHighlightId) {
+        hideSelectionToolbar();
       }
       return;
     }
     const anchorInReader = sel.anchorNode && readerContent && readerContent.contains(sel.anchorNode);
     const focusInReader = sel.focusNode && readerContent && readerContent.contains(sel.focusNode);
     if (!anchorInReader && !focusInReader) {
-      if (selectionToolbar) selectionToolbar.style.display = 'none';
+      if (selectionToolbar && !selectionToolbar.classList.contains('open')) hideSelectionToolbar();
       return;
     }
     const text = sel.toString().replace(/\s+/g, ' ').trim();
     if (text.length < 1) {
-      if (!activeSelectionHighlightId && selectionToolbar) {
-        selectionToolbar.style.display = 'none';
+      if (!activeSelectionHighlightId && selectionToolbar && !selectionToolbar.classList.contains('open')) {
+        hideSelectionToolbar();
       }
       return;
     }
@@ -11142,8 +11168,7 @@ function bindUIEvents() {
         navigator.clipboard.writeText(pendingSelectionText).catch(() => {});
       }
       window.getSelection().removeAllRanges();
-      syncSelectionToolbarButtons(null, null);
-      if (selectionToolbar) selectionToolbar.style.display = 'none';
+      hideSelectionToolbar();
     });
   }
 
@@ -11243,10 +11268,9 @@ function bindUIEvents() {
       saveJSON(STORAGE_KEYS.notes, highlightsAndNotes);
       pendingSelectionText = '';
       pendingSelectionQuotes = [];
-      syncSelectionToolbarButtons(null, null);
       const sel = window.getSelection();
       if (sel) sel.removeAllRanges();
-      if (selectionToolbar) selectionToolbar.style.display = 'none';
+      hideSelectionToolbar();
       renderTOC();
       refreshVisibleSpreadHighlights();
     });
@@ -11280,9 +11304,8 @@ function bindUIEvents() {
       saveJSON(STORAGE_KEYS.notes, highlightsAndNotes);
       pendingSelectionText = '';
       pendingSelectionQuotes = [];
-      syncSelectionToolbarButtons(null, null);
       window.getSelection().removeAllRanges();
-      if (selectionToolbar) selectionToolbar.style.display = 'none';
+      hideSelectionToolbar();
       renderTOC();
       refreshVisibleSpreadHighlights();
     });
@@ -11295,7 +11318,7 @@ function bindUIEvents() {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(pendingSelectionText);
         window.speechSynthesis.speak(utter);
-        if (selectionToolbar) selectionToolbar.style.display = 'none';
+        hideSelectionToolbar();
       });
     }
 
@@ -11304,7 +11327,7 @@ function bindUIEvents() {
       shareQuoteBtn.addEventListener('click', () => {
         if (!pendingSelectionText) return;
         openQuoteStudioWithText(pendingSelectionText);
-        if (selectionToolbar) selectionToolbar.style.display = 'none';
+        hideSelectionToolbar();
       });
     }
 
@@ -12657,10 +12680,9 @@ function initKindleReaderFeatures() {
       closeBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         e.preventDefault();
-        selCard.style.display = 'none';
+        hideSelectionToolbar();
         const sel = window.getSelection();
         if (sel) sel.removeAllRanges();
-        syncSelectionToolbarButtons(null, null);
       });
     }
 

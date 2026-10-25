@@ -3828,11 +3828,11 @@ body.reader-active::-webkit-scrollbar,
 #selection-toolbar.kindle-selection-card {
   position: fixed;
   z-index: 99999;
-  display: flex !important;
-  flex-direction: column !important;
+  display: none;
+  flex-direction: column;
   width: min(440px, calc(100vw - 20px));
   max-width: 440px;
-  max-height: min(360px, calc(100vh - 48px));
+  max-height: min(380px, calc(100vh - 48px));
   padding: 0 !important;
   margin: 0 !important;
   background: rgba(18, 20, 26, 0.96) !important;
@@ -3845,8 +3845,12 @@ body.reader-active::-webkit-scrollbar,
   box-sizing: border-box !important;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: #f1f5f9;
-  animation: kindleCardFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   transform-origin: top center;
+}
+
+#selection-toolbar.kindle-selection-card.open {
+  display: flex !important;
+  animation: kindleCardFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes kindleCardFadeIn {
