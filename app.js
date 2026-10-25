@@ -12,16 +12,32 @@ function isVipFreeUser(email = null) {
       checkEmail = window.__lireaGoogleAuth.currentUser.email;
     }
     if (!checkEmail && typeof localStorage !== 'undefined') {
-      const stored = localStorage.getItem('lirea_google_user_v1');
-      if (stored) {
+      const keys = ['lirea_google_user_v1', 'lirea_vip_user_email', 'lirea_user', 'lirea_auth', 'lirea_user_email', 'lirea_current_user', 'supabase.auth.token'];
+      for (const k of keys) {
+        if (checkEmail) break;
+        const v = localStorage.getItem(k);
+        if (!v) continue;
         try {
-          const parsed = JSON.parse(stored);
-          checkEmail = parsed && parsed.email;
-        } catch (_) {}
+          const parsed = JSON.parse(v);
+          checkEmail = parsed?.email || parsed?.user?.email || parsed?.currentSession?.user?.email;
+        } catch (_) {
+          if (typeof v === 'string' && v.includes('@')) checkEmail = v;
+        }
       }
     }
-    if (!checkEmail && typeof localStorage !== 'undefined') {
-      checkEmail = localStorage.getItem('lirea_vip_user_email');
+    if (!checkEmail && typeof sessionStorage !== 'undefined') {
+      const keys = ['lirea_google_user_v1', 'lirea_vip_user_email', 'lirea_user', 'lirea_auth'];
+      for (const k of keys) {
+        if (checkEmail) break;
+        const v = sessionStorage.getItem(k);
+        if (!v) continue;
+        try {
+          const parsed = JSON.parse(v);
+          checkEmail = parsed?.email || parsed?.user?.email;
+        } catch (_) {
+          if (typeof v === 'string' && v.includes('@')) checkEmail = v;
+        }
+      }
     }
     if (!checkEmail && typeof document !== 'undefined') {
       const el = document.querySelector('[data-user-email], #google-user-email, .google-user-email, #google-user-name');
