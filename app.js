@@ -5261,7 +5261,11 @@ async function ensureFullBookLoaded(book, desiredPage = null) {
           resp = await fetch(`books/${book.id}.json?v=v121_fast`);
         }
         if (resp && resp.ok) {
-          data = await resp.json();
+          let rawText = await resp.text();
+          if (rawText.charCodeAt(0) === 0xFEFF) {
+            rawText = rawText.slice(1);
+          }
+          data = JSON.parse(rawText);
           bookCache.set(book.id, data);
         }
       }
