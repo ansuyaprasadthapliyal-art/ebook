@@ -9610,10 +9610,12 @@ function bindUIEvents() {
       switchNavMode('profile');
     } else {
       if (viewLibrary) viewLibrary.style.display = 'block';
-      if (activeNavMode === 'paid' || activeNavMode === 'free') {
+      if (activeNavMode === 'paid' || activeNavMode === 'free' || activeNavMode === 'manga') {
         const target = activeNavMode === 'paid'
-          ? (document.querySelector('.ph-collection-section') || document.querySelector('.ph-recommended-section'))
-          : document.querySelector('.ph-recommended-section');
+          ? document.getElementById('ph-paid-books-section')
+          : (activeNavMode === 'free'
+              ? document.getElementById('ph-free-books-section')
+              : document.getElementById('ph-manga-comics-section'));
         if (target) {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -15763,7 +15765,316 @@ if (closeDetailsBtn) {
 
     renderMangaGrid();
 
-    // Unified Card & Read Free Click Delegation
+
+    // ========================================================
+    // Free Reads Sanctuary Grid Controller
+    // ========================================================
+    const freeGrid = document.getElementById('ph-free-grid');
+    const freeFilterPills = document.querySelectorAll('#ph-free-filter-pills .ph-filter-pill');
+    const loadMoreFreeBtn = document.getElementById('btn-load-more-free');
+    const viewAllFreeBtn = document.getElementById('btn-view-all-free');
+    const freeCountNote = document.getElementById('ph-free-count-note');
+
+    let currentFreeGenre = 'all';
+    let isFreeFullyExpanded = false;
+
+    function getFreeCatalog() {
+      if (typeof window !== 'undefined' && Array.isArray(window.FREE_BOOKS_CATALOG) && window.FREE_BOOKS_CATALOG.length > 0) {
+        return window.FREE_BOOKS_CATALOG;
+      }
+      return [];
+    }
+
+    function createFreeCardHTML(b) {
+      const cover = b.coverUrl || 'covers/cover-fallback.svg';
+      const fallbackSvg = 'covers/cover-fallback.svg';
+      const badgeText = b.rankBadge || 'Free Edition';
+      return `
+        <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="${b.id}">
+          <div class="ph-cover-frame">
+            <img src="${cover}" alt="${escapeHTML(b.title)}" class="ph-book-img" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">
+          </div>
+          <div class="ph-card-content flex flex-col flex-1 justify-between">
+            <div>
+              <div class="ph-card-meta-row flex items-center justify-between mb-1">
+                <span class="ph-rating-badge inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ ${(b.rating || 4.9).toFixed(1)}</span>
+                <span class="ph-free-tag inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100/90 border border-emerald-300 px-2 py-0.5 rounded-full">FREE READ</span>
+              </div>
+              <h3 class="ph-book-title font-serif font-bold text-paper-text text-sm sm:text-base leading-snug line-clamp-2 mt-1 mb-0.5 group-hover:text-emerald-700 transition-colors" title="${escapeHTML(b.title)}">
+                ${escapeHTML(b.title)}
+              </h3>
+              <p class="ph-book-author text-xs text-paper-muted line-clamp-1 mb-2">
+                by ${escapeHTML(b.author || 'Classical Author')}
+              </p>
+            </div>
+            <div class="ph-card-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
+              <span class="ph-pages-note text-[11px] font-medium text-emerald-700">Free &bull; ${b.pages || 240}p</span>
+              <button type="button" class="ph-btn-read bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs py-1.5 px-3.5 rounded-md shadow-sm transition-all" data-book-id="${b.id}">
+                Read Free
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFreeGrid() {
+      if (!freeGrid) return;
+      const allFree = getFreeCatalog();
+      if (allFree.length === 0) return;
+
+      let filtered = allFree;
+      if (currentFreeGenre !== 'all') {
+        filtered = allFree.filter(b => b.genreGroup === currentFreeGenre);
+      }
+
+      const displayLimit = (currentFreeGenre === 'all' && !isFreeFullyExpanded) ? 24 : filtered.length;
+      const itemsToRender = filtered.slice(0, displayLimit);
+
+      freeGrid.innerHTML = itemsToRender.map(createFreeCardHTML).join('');
+
+      if (freeCountNote) {
+        freeCountNote.textContent = `Showing ${itemsToRender.length} of ${filtered.length} free books & comics`;
+      }
+
+      if (loadMoreFreeBtn) {
+        if (currentFreeGenre !== 'all' || isFreeFullyExpanded || filtered.length <= displayLimit) {
+          loadMoreFreeBtn.style.display = 'none';
+        } else {
+          loadMoreFreeBtn.style.display = 'inline-flex';
+          loadMoreFreeBtn.innerHTML = `<span>Show More Free Books (${filtered.length - displayLimit} more)</span><span class="ph-arrow text-base leading-none">&darr;</span>`;
+        }
+      }
+    }
+
+    // Bind free filter pills
+    freeFilterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        freeFilterPills.forEach(p => {
+          p.classList.remove('active', 'bg-emerald-700', 'text-white');
+          p.classList.add('bg-white', 'text-paper-text');
+        });
+        pill.classList.remove('bg-white', 'text-paper-text');
+        pill.classList.add('active', 'bg-emerald-700', 'text-white');
+        currentFreeGenre = pill.getAttribute('data-free-genre') || 'all';
+        renderFreeGrid();
+      });
+    });
+
+    if (loadMoreFreeBtn) {
+      loadMoreFreeBtn.addEventListener('click', () => {
+        isFreeFullyExpanded = true;
+        renderFreeGrid();
+      });
+    }
+
+    if (viewAllFreeBtn) {
+      viewAllFreeBtn.addEventListener('click', () => {
+        currentFreeGenre = 'all';
+        isFreeFullyExpanded = true;
+        freeFilterPills.forEach(p => {
+          if (p.getAttribute('data-free-genre') === 'all') {
+            p.classList.add('active', 'bg-emerald-700', 'text-white');
+            p.classList.remove('bg-white', 'text-paper-text');
+          } else {
+            p.classList.remove('active', 'bg-emerald-700', 'text-white');
+            p.classList.add('bg-white', 'text-paper-text');
+          }
+        });
+        renderFreeGrid();
+        freeGrid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    renderFreeGrid();
+
+    // ========================================================
+    // Premium & Paid eBooks Grid Controller
+    // ========================================================
+    const paidGrid = document.getElementById('ph-paid-grid');
+    const paidFilterPills = document.querySelectorAll('#ph-paid-filter-pills .ph-filter-pill');
+    const loadMorePaidBtn = document.getElementById('btn-load-more-paid');
+    const viewAllPaidBtn = document.getElementById('btn-view-all-paid');
+    const paidCountNote = document.getElementById('ph-paid-count-note');
+
+    let currentPaidGenre = 'all';
+    let isPaidFullyExpanded = false;
+
+    function getPaidCatalog() {
+      if (typeof window !== 'undefined' && Array.isArray(window.PAID_BOOKS_CATALOG) && window.PAID_BOOKS_CATALOG.length > 0) {
+        return window.PAID_BOOKS_CATALOG;
+      }
+      return [];
+    }
+
+    function createPaidCardHTML(b) {
+      const cover = b.coverUrl || 'covers/cover-fallback.svg';
+      const fallbackSvg = 'covers/cover-fallback.svg';
+      const priceText = b.price || '$12.99';
+      return `
+        <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="${b.id}">
+          <div class="ph-cover-frame">
+            <img src="${cover}" alt="${escapeHTML(b.title)}" class="ph-book-img" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">
+          </div>
+          <div class="ph-card-content flex flex-col flex-1 justify-between">
+            <div>
+              <div class="ph-card-meta-row flex items-center justify-between mb-1">
+                <span class="ph-rating-badge inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ ${(b.rating || 4.9).toFixed(1)}</span>
+                <span class="ph-paid-tag inline-flex items-center gap-1 text-[11px] font-bold text-amber-900 bg-amber-100/90 border border-amber-300 px-2.5 py-0.5 rounded-full">${priceText}</span>
+              </div>
+              <h3 class="ph-book-title font-serif font-bold text-paper-text text-sm sm:text-base leading-snug line-clamp-2 mt-1 mb-0.5 group-hover:text-amber-700 transition-colors" title="${escapeHTML(b.title)}">
+                ${escapeHTML(b.title)}
+              </h3>
+              <p class="ph-book-author text-xs text-paper-muted line-clamp-1 mb-2">
+                by ${escapeHTML(b.author || 'Bestselling Author')}
+              </p>
+            </div>
+            <div class="ph-card-footer flex items-center justify-between pt-2 border-t border-paper-border/60 gap-1.5">
+              <button type="button" class="ph-btn-sample flex-1 text-center font-semibold text-xs py-1.5 px-2 rounded-md bg-paper-light border border-paper-border text-paper-text hover:bg-paper-border transition-colors" data-action="sample" data-book-id="${b.id}">
+                Sample
+              </button>
+              <button type="button" class="ph-btn-buy flex-1 text-center font-semibold text-xs py-1.5 px-2 rounded-md bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition-colors" data-action="buy" data-book-id="${b.id}">
+                Buy ${priceText}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPaidGrid() {
+      if (!paidGrid) return;
+      const allPaid = getPaidCatalog();
+      if (allPaid.length === 0) return;
+
+      let filtered = allPaid;
+      if (currentPaidGenre !== 'all') {
+        filtered = allPaid.filter(b => b.genreGroup === currentPaidGenre);
+      }
+
+      const displayLimit = (currentPaidGenre === 'all' && !isPaidFullyExpanded) ? 24 : filtered.length;
+      const itemsToRender = filtered.slice(0, displayLimit);
+
+      paidGrid.innerHTML = itemsToRender.map(createPaidCardHTML).join('');
+
+      if (paidCountNote) {
+        paidCountNote.textContent = `Showing ${itemsToRender.length} of ${filtered.length} premium paid ebooks`;
+      }
+
+      if (loadMorePaidBtn) {
+        if (currentPaidGenre !== 'all' || isPaidFullyExpanded || filtered.length <= displayLimit) {
+          loadMorePaidBtn.style.display = 'none';
+        } else {
+          loadMorePaidBtn.style.display = 'inline-flex';
+          loadMorePaidBtn.innerHTML = `<span>Show More Paid eBooks (${filtered.length - displayLimit} more)</span><span class="ph-arrow text-base leading-none">&darr;</span>`;
+        }
+      }
+    }
+
+    // Bind paid filter pills
+    paidFilterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        paidFilterPills.forEach(p => {
+          p.classList.remove('active', 'bg-amber-600', 'text-white');
+          p.classList.add('bg-white', 'text-paper-text');
+        });
+        pill.classList.remove('bg-white', 'text-paper-text');
+        pill.classList.add('active', 'bg-amber-600', 'text-white');
+        currentPaidGenre = pill.getAttribute('data-paid-genre') || 'all';
+        renderPaidGrid();
+      });
+    });
+
+    if (loadMorePaidBtn) {
+      loadMorePaidBtn.addEventListener('click', () => {
+        isPaidFullyExpanded = true;
+        renderPaidGrid();
+      });
+    }
+
+    if (viewAllPaidBtn) {
+      viewAllPaidBtn.addEventListener('click', () => {
+        currentPaidGenre = 'all';
+        isPaidFullyExpanded = true;
+        paidFilterPills.forEach(p => {
+          if (p.getAttribute('data-paid-genre') === 'all') {
+            p.classList.add('active', 'bg-amber-600', 'text-white');
+            p.classList.remove('bg-white', 'text-paper-text');
+          } else {
+            p.classList.remove('active', 'bg-amber-600', 'text-white');
+            p.classList.add('bg-white', 'text-paper-text');
+          }
+        });
+        renderPaidGrid();
+        paidGrid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    renderPaidGrid();
+
+    // ========================================================
+    // Universal Tier Switcher Bar Controller
+    // ========================================================
+    const tierPills = document.querySelectorAll('#tier-switch-pills .ph-tier-pill');
+    tierPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        tierPills.forEach(p => {
+          p.classList.remove('active', 'bg-paper-caramel', 'text-white');
+          p.classList.add('bg-white', 'text-paper-text');
+        });
+        pill.classList.remove('bg-white', 'text-paper-text');
+        pill.classList.add('active', 'bg-paper-caramel', 'text-white');
+
+        const view = pill.getAttribute('data-tier-view') || 'all';
+        const freeSec = document.getElementById('ph-free-books-section');
+        const paidSec = document.getElementById('ph-paid-books-section');
+        const mangaSec = document.getElementById('ph-manga-comics-section');
+
+        if (view === 'free') {
+          freeSec?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (view === 'paid') {
+          paidSec?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (view === 'manga') {
+          mangaSec?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          document.getElementById('ph-tier-switcher-bar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Sample vs Buy Click Delegation
+    document.addEventListener('click', (e) => {
+      const sampleBtn = e.target.closest('[data-action="sample"]');
+      if (sampleBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const bookId = sampleBtn.getAttribute('data-book-id');
+        if (bookId) {
+          window.__lireaSampleMode = true;
+          if (typeof openBookInReader === 'function') {
+            openBookInReader(bookId);
+          }
+        }
+        return;
+      }
+
+      const buyBtn = e.target.closest('[data-action="buy"]');
+      if (buyBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const bookId = buyBtn.getAttribute('data-book-id');
+        if (bookId) {
+          const book = (window.PAID_BOOKS_CATALOG || []).find(b => b.id === bookId) ||
+                       (window.BESTSELLER_100_BOOKS || []).find(b => b.id === bookId);
+          if (book && typeof openPurchaseModal === 'function') {
+            openPurchaseModal(book);
+          }
+        }
+        return;
+      }
+    });
+
+        // Unified Card & Read Free Click Delegation
     document.addEventListener('click', (e) => {
       const card = e.target.closest('.ph-arch-card, .ph-book-card, .ph-btn-read, .ph-btn-add-cart');
       if (!card) return;

@@ -785,6 +785,129 @@
         <!-- ========================================================
              3. RECOMMENDED FOR YOU (UNIFORM 1 / 1.48 ASPECT RATIO)
              ======================================================== -->
+        
+        <!-- ========================================================
+             UNIVERSAL TIER SWITCHER BAR (ALL / FREE / PAID / MANGA)
+             ======================================================== -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10" id="ph-tier-switcher-bar">
+          <div class="bg-paper-light/80 border border-paper-border/80 backdrop-blur-md rounded-2xl p-2.5 sm:p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div class="flex flex-wrap items-center gap-2" id="tier-switch-pills">
+              <button type="button" class="ph-tier-pill active px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-paper-caramel text-white shadow-sm transition-all flex items-center gap-2" data-tier-view="all">
+                <span>🌟 All Collections</span>
+              </button>
+              <button type="button" class="ph-tier-pill px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-paper-border text-paper-text hover:border-emerald-500 hover:text-emerald-700 transition-all flex items-center gap-2" data-tier-view="free">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span>🌿 Free Reads (350+)</span>
+              </button>
+              <button type="button" class="ph-tier-pill px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-paper-border text-paper-text hover:border-amber-500 hover:text-amber-700 transition-all flex items-center gap-2" data-tier-view="paid">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                <span>💎 Paid eBooks (150)</span>
+              </button>
+              <button type="button" class="ph-tier-pill px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-paper-border text-paper-text hover:border-indigo-500 hover:text-indigo-700 transition-all flex items-center gap-2" data-tier-view="manga">
+                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                <span>🎨 Manga &amp; Comics</span>
+              </button>
+            </div>
+            <div class="text-xs text-paper-muted hidden md:flex items-center gap-3 font-medium">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Zero Subscription</span>
+              <span>&bull;</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span> 1-Click Buy / Sample</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================
+             DEDICATED FREE READS SANCTUARY SECTION
+             ======================================================== -->
+        <section class="ph-recommended-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" id="ph-free-books-section">
+          <div class="ph-section-header flex items-baseline justify-between mb-6 pb-3 border-b border-paper-border">
+            <div>
+              <div class="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-emerald-700 uppercase tracking-wider mb-2">
+                🌿 100% Free Reads &bull; No Fees or Subscription
+              </div>
+              <h2 class="ph-section-title font-serif text-2xl sm:text-3xl font-bold text-paper-text">Free Reads Sanctuary</h2>
+              <p class="text-xs sm:text-sm text-paper-muted mt-1">Over 350 timeless classics, philosophy treatises, manga legends &amp; open-license comics — read completely free</p>
+            </div>
+            <button type="button" class="ph-see-all text-xs sm:text-sm font-semibold text-paper-caramel hover:text-paper-caramel-hover transition-colors" id="btn-view-all-free" data-nav-mode="free">Browse All Free &rsaquo;</button>
+          </div>
+
+          <!-- Free Reads Genre Filter Pills -->
+          <div class="ph-genre-pills flex flex-wrap items-center gap-2 mb-8" id="ph-free-filter-pills">
+            <button type="button" class="ph-filter-pill active px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-700 text-white shadow-sm transition-all" data-free-genre="all">
+              All Free (350+)
+            </button>
+            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-emerald-600 hover:text-emerald-700 transition-all" data-free-genre="classics">
+              Literary Classics (75)
+            </button>
+            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-emerald-600 hover:text-emerald-700 transition-all" data-free-genre="philosophy">
+              Philosophy &amp; Wisdom (75)
+            </button>
+            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-emerald-600 hover:text-emerald-700 transition-all" data-free-genre="comic">
+              Golden Age Comics (85)
+            </button>
+            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-emerald-600 hover:text-emerald-700 transition-all" data-free-genre="manga">
+              Classic Manga &amp; Webtoons (15)
+            </button>
+          </div>
+
+          <!-- Free Reads Dynamic Grid -->
+          <div class="ph-bestsellers-grid ph-free-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="ph-free-grid">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <!-- Load More Free Books Control -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 pt-6 border-t border-paper-border/50" id="ph-free-load-more-container">
+            <button type="button" class="ph-btn-primary ph-caramel-btn !py-3 !px-8 text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all flex items-center gap-2" id="btn-load-more-free">
+              <span>Show More Free Books</span>
+              <span class="ph-arrow text-base leading-none">&darr;</span>
+            </button>
+            <span class="text-xs text-paper-muted" id="ph-free-count-note">Showing curated collection &bull; 100% Free Literature</span>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             DEDICATED PREMIUM & PAID EBOOKS SECTION
+             ======================================================== -->
+        <section class="ph-recommended-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" id="ph-paid-books-section">
+          <div class="ph-section-header flex items-baseline justify-between mb-6 pb-3 border-b border-paper-border">
+            <div>
+              <div class="inline-flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-amber-700 uppercase tracking-wider mb-2">
+                💎 Premium &amp; Paid Editions &bull; Unabridged Collector Volumes
+              </div>
+              <h2 class="ph-section-title font-serif text-2xl sm:text-3xl font-bold text-paper-text">Premium &amp; Paid eBooks</h2>
+              <p class="text-xs sm:text-sm text-paper-muted mt-1">Modern bestselling masterclasses, wealth &amp; mindset strategies, and psychological thrillers with free sample reading</p>
+            </div>
+            <button type="button" class="ph-see-all text-xs sm:text-sm font-semibold text-paper-caramel hover:text-paper-caramel-hover transition-colors" id="btn-view-all-paid" data-nav-mode="paid">Browse All Paid &rsaquo;</button>
+          </div>
+
+          <!-- Paid eBooks Genre Filter Pills -->
+          <div class="ph-genre-pills flex flex-wrap items-center gap-2 mb-8" id="ph-paid-filter-pills">
+            <button type="button" class="ph-filter-pill active px-4 py-1.5 rounded-full text-xs font-semibold bg-amber-600 text-white shadow-sm transition-all" data-paid-genre="all">
+              All Paid (150)
+            </button>
+            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-amber-600 hover:text-amber-700 transition-all" data-paid-genre="mindset">
+              Mindset &amp; Habits (75)
+            </button>
+            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-amber-600 hover:text-amber-700 transition-all" data-paid-genre="mystery">
+              Thrillers &amp; Mystery (75)
+            </button>
+          </div>
+
+          <!-- Paid eBooks Dynamic Grid -->
+          <div class="ph-bestsellers-grid ph-paid-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="ph-paid-grid">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <!-- Load More Paid Books Control -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 pt-6 border-t border-paper-border/50" id="ph-paid-load-more-container">
+            <button type="button" class="ph-btn-primary ph-caramel-btn !py-3 !px-8 text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all flex items-center gap-2" id="btn-load-more-paid">
+              <span>Show More Paid eBooks</span>
+              <span class="ph-arrow text-base leading-none">&darr;</span>
+            </button>
+            <span class="text-xs text-paper-muted" id="ph-paid-count-note">Showing curated collection &bull; Premium Paid eBooks with Free Sample Previews</span>
+          </div>
+        </section>
+
         <section class="ph-recommended-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" id="ph-illustrated-100-section">
           <div class="ph-section-header flex items-baseline justify-between mb-6 pb-3 border-b border-paper-border">
             <div>
@@ -3817,6 +3940,7 @@
   <script src="/books/illustrated_100_catalog.js"></script>
   <script src="/books/bestsellers_100_catalog.js"></script>
   <script src="/books/manga_comics_100_catalog.js"></script>
+  <script src="/books/free_paid_catalog.js"></script>
   <script src="/covers/cover_registry.js"></script>
   <script type="module" src="/src/main.js"></script>
   <script src="/cover_engine.js" defer></script>

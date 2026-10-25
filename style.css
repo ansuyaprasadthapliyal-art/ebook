@@ -25767,3 +25767,49 @@ html:not(.authenticated) #main-site:not(.authenticated-active) {
   }
 }
 
+/* ========================================================
+   LIRÉA FREE & PAID DEDICATED SECTIONS STYLING
+   ======================================================== */
+.ph-free-tag {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+  color: #065f46 !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+}
+
+.ph-paid-tag {
+  background-color: rgba(217, 119, 6, 0.12) !important;
+  color: #78350f !important;
+  border: 1px solid rgba(217, 119, 6, 0.35) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+}
+
+.ph-btn-sample {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.ph-btn-sample:hover {
+  background-color: #ede8df !important;
+  border-color: #B37D44 !important;
+  color: #8C5828 !important;
+}
+
+.ph-btn-buy {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.ph-btn-buy:hover {
+  background-color: #92400e !important;
+  box-shadow: 0 4px 12px rgba(180, 83, 9, 0.25) !important;
+  transform: translateY(-1px) !important;
+}
+
+.ph-tier-pill {
+  transition: all 0.2s ease !important;
+}
+.ph-tier-pill:hover:not(.active) {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(44, 39, 35, 0.06) !important;
+}
+
+
