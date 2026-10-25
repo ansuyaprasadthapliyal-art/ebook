@@ -5537,7 +5537,7 @@
         "paragraphs": [
           "In the timeless pages of Twilight of the Idols, Friedrich Nietzsche invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
           "Life, when stripped of artificial anxieties and borrowed ambitions, presents a simple yet profound choice: to live in accordance with reason and virtue, or to remain a captive of transient desires and groundless fears.",
-          "'You have power over your mind—not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
+          "'You have power over your mind��not outside events,' the treatise observes with classical calm. 'Realize this, and you will find radiant strength.'",
           "By distinguishing between what lies strictly within our control and what belongs to the external world, we secure an inner peace that no earthly fortune can bestow or revoke."
         ]
       },
@@ -10072,7 +10072,7 @@
       {
         "title": "Episode II · The Magic Contest",
         "paragraphs": [
-          "[SCROLL 1 · THE ARENA] Tens of thousands of wizards cheer as the contestants take the field under a rainbow-colored canopy.",
+          "[SCROLL 1 �� THE ARENA] Tens of thousands of wizards cheer as the contestants take the field under a rainbow-colored canopy.",
           "[SCROLL 2 · CLEVER MAGIC] While competitors show off extravagant blasts, our protagonists win the day with kindness, humility, and ingenious problem-solving.",
           "[SCROLL 3 · CELEBRATION] Sunset over the village square, shared with loyal friends and warm herbal tea. Pure storytelling magic accessible freely to the entire world."
         ]
@@ -14307,7 +14307,7 @@
       {
         "title": "Principle II · Daily Alignment and Momentum",
         "paragraphs": [
-          "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
+          "The second stage of mastery focuses on practical implementation��bridging the gap between intellectual understanding and sustained daily discipline.",
           "Here, Joseph Murphy lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",
           "Small improvements, executed with unwavering consistency, harness the unstoppable mathematics of compounding. What appears negligible across twenty-four hours becomes monumental across a decade.",
           "The disciplined mind learns to welcome obstacles as necessary tests, using every setback as raw material for greater clarity and strength."
@@ -14653,7 +14653,7 @@
         "title": "Principle III · Compounding Mastery and Legacy",
         "paragraphs": [
           "The ultimate realization of The Secret of Success is that sustained achievement is inseparable from internal peace and purposeful service.",
-          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution—an effortless confidence replaces anxiety and self-doubt.",
+          "When your daily actions are aligned with timeless values—integrity, focus, resilience, and genuine contribution��an effortless confidence replaces anxiety and self-doubt.",
           "You no longer chase success as an elusive horizon; instead, excellence becomes your natural mode of being, radiating outward and elevating everyone in your circle.",
           "Step forward with conviction. The tools are in your hands, the path is illuminated, and your highest potential awaits your active decision to begin."
         ]
@@ -15121,7 +15121,7 @@
         ]
       },
       {
-        "title": "Principle II · Daily Alignment and Momentum",
+        "title": "Principle II �� Daily Alignment and Momentum",
         "paragraphs": [
           "The second stage of mastery focuses on practical implementation—bridging the gap between intellectual understanding and sustained daily discipline.",
           "Here, Neville Goddard lays out practical frameworks that eliminate friction, dismantle procrastination, and turn resistance into momentum. Every day presents opportunities to reinforce the identity of the person you aspire to become.",

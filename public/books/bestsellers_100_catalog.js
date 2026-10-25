@@ -900,7 +900,7 @@ window.BESTSELLER_100_BOOKS = [
         "title": "Chapter I · The Mindsets",
         "paragraphs": [
           "For thirty years, my research has shown that the view you adopt for yourself profoundly affects the way you lead your life. It can determine whether you become the person you want to be and whether you accomplish the things you value.",
-          "Believing that your qualities are carved in stone—the fixed mindset—creates an urgency to prove yourself over and over. If you have only a certain amount of intelligence, a certain personality, and a certain moral character—well, then you’d better prove that you have a healthy dose of them.",
+          "Believing that your qualities are carved in stone—the fixed mindset��creates an urgency to prove yourself over and over. If you have only a certain amount of intelligence, a certain personality, and a certain moral character—well, then you’d better prove that you have a healthy dose of them.",
           "The growth mindset is based on the belief that your basic qualities are things you can cultivate through your efforts, your strategies, and help from others."
         ]
       }
@@ -2283,7 +2283,7 @@ window.BESTSELLER_100_BOOKS = [
     "coverUrl": "covers/book-free-68.jpg?v=prev1",
     "chapters": [
       {
-        "title": "Chapter I · Economy & Deliberate Living",
+        "title": "Chapter I �� Economy & Deliberate Living",
         "paragraphs": [
           "When I wrote the following pages, or rather the bulk of them, I lived alone, in the woods, a mile from any neighbor, in a house which I had built myself, on the shore of Walden Pond, in Concord, Massachusetts, and earned my living by the labor of my hands only.",
           "The mass of men lead lives of quiet desperation. What is called resignation is confirmed desperation.",
