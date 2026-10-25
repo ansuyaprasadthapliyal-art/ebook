@@ -3057,18 +3057,20 @@
     <div id="selection-toolbar" class="selection-toolbar kindle-selection-card" style="display: none;">
       <!-- Kindle Context Card Tabs -->
       <div class="kindle-card-tabs" role="tablist">
-        <button type="button" class="kindle-card-tab active" data-kindle-tab="dictionary" role="tab" aria-selected="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-          <span>Dictionary</span>
-        </button>
-        <button type="button" class="kindle-card-tab" data-kindle-tab="wikipedia" role="tab" aria-selected="false">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-          <span>Wikipedia</span>
-        </button>
-        <button type="button" class="kindle-card-tab" data-kindle-tab="translate" role="tab" aria-selected="false">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-          <span>Translate</span>
-        </button>
+        <div class="kindle-card-tabs-left">
+          <button type="button" class="kindle-card-tab active" data-kindle-tab="dictionary" role="tab" aria-selected="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span>Dictionary</span>
+          </button>
+          <button type="button" class="kindle-card-tab" data-kindle-tab="wikipedia" role="tab" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <span>Wikipedia</span>
+          </button>
+          <button type="button" class="kindle-card-tab" data-kindle-tab="translate" role="tab" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <span>Translate</span>
+          </button>
+        </div>
         <button type="button" id="kindle-card-close-btn" class="kindle-card-close-btn" aria-label="Close" title="Close">✕</button>
       </div>
 
@@ -3080,6 +3082,9 @@
             <span id="kindle-dict-word" class="kindle-dict-word">Word</span>
             <span id="kindle-dict-phonetic" class="kindle-dict-phonetic">/wɜːd/</span>
             <span id="kindle-dict-pos" class="kindle-dict-pos">noun</span>
+            <button type="button" id="kindle-dict-speak-btn" class="kindle-dict-speak-btn" title="Pronounce word" aria-label="Pronounce">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
           </div>
           <div id="kindle-dict-def" class="kindle-dict-definition">
             A single distinct meaningful element of speech or writing, used with others to form a sentence.
@@ -3095,12 +3100,22 @@
           <div id="kindle-wiki-extract" class="kindle-wiki-extract">
             Loading encyclopedic context...
           </div>
+          <div class="kindle-wiki-footer">
+            <a id="kindle-wiki-link" href="https://en.wikipedia.org" target="_blank" rel="noopener noreferrer" class="kindle-wiki-link">Open full article on Wikipedia &rarr;</a>
+          </div>
         </div>
 
         <!-- 3. Translate Panel -->
         <div class="kindle-tab-panel" data-kindle-panel="translate" style="display:none;">
           <div class="kindle-trans-header">
-            <span class="kindle-trans-lang">English → Spanish / Hindi</span>
+            <span class="kindle-trans-label">Translate into:</span>
+            <div class="kindle-trans-langs" id="kindle-trans-langs">
+              <button type="button" class="kindle-lang-chip active" data-lang="es">Español</button>
+              <button type="button" class="kindle-lang-chip" data-lang="hi">हिन्दी</button>
+              <button type="button" class="kindle-lang-chip" data-lang="fr">Français</button>
+              <button type="button" class="kindle-lang-chip" data-lang="de">Deutsch</button>
+              <button type="button" class="kindle-lang-chip" data-lang="ja">日本語</button>
+            </div>
           </div>
           <div id="kindle-trans-output" class="kindle-trans-output">
             Loading translation...
@@ -3134,16 +3149,9 @@
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
             <span>Share</span>
           </button>
-          <button id="xray-sel-btn" class="kindle-action-btn" type="button" title="X-Ray Lookup">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
-            <span>X-Ray</span>
-          </button>
           <button id="copy-sel-btn" class="kindle-action-btn" type="button" title="Copy Text">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             <span>Copy</span>
-          </button>
-          <button id="speak-sel-btn" class="kindle-action-btn" type="button" title="Read Aloud" style="display:none;">
-            <span>Speak</span>
           </button>
         </div>
       </div>

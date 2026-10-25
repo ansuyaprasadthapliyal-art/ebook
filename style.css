@@ -3824,6 +3824,424 @@ body.reader-active::-webkit-scrollbar,
   display: none;
 }
 
+/* Kindle In-Book Context Selection Card (Dictionary, Wikipedia, Translate) */
+#selection-toolbar.kindle-selection-card {
+  position: fixed;
+  z-index: 99999;
+  display: flex !important;
+  flex-direction: column !important;
+  width: min(440px, calc(100vw - 20px));
+  max-width: 440px;
+  max-height: min(360px, calc(100vh - 48px));
+  padding: 0 !important;
+  margin: 0 !important;
+  background: rgba(18, 20, 26, 0.96) !important;
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 48px -4px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #f1f5f9;
+  animation: kindleCardFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top center;
+}
+
+@keyframes kindleCardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Tabs Header */
+.kindle-card-tabs {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 8px 10px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  user-select: none;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.kindle-card-tabs-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.32);
+  padding: 3px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.kindle-card-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.kindle-card-tab svg {
+  opacity: 0.75;
+  transition: opacity 0.18s ease;
+}
+
+.kindle-card-tab:hover {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.kindle-card-tab.active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.kindle-card-tab.active svg {
+  opacity: 1;
+  stroke: #ff9900;
+}
+
+.kindle-card-close-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.04);
+  color: #94a3b8;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.kindle-card-close-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  transform: scale(1.05);
+}
+
+/* Card Body */
+.kindle-card-body {
+  padding: 12px 14px !important;
+  flex: 1;
+  overflow-y: auto;
+  max-height: 180px;
+  min-height: 85px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.kindle-card-body::-webkit-scrollbar {
+  width: 4px;
+}
+.kindle-card-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+/* Tab Panels */
+.kindle-tab-panel {
+  display: none;
+}
+.kindle-tab-panel.active {
+  display: block;
+}
+
+/* Dictionary Headword Row */
+.kindle-dict-headword-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.kindle-dict-word {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  text-transform: capitalize;
+}
+
+.kindle-dict-phonetic {
+  font-size: 0.85rem;
+  color: #f59e0b;
+  font-family: Georgia, serif;
+  font-style: italic;
+  opacity: 0.95;
+}
+
+.kindle-dict-pos {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #cbd5e1;
+}
+
+.kindle-dict-speak-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  padding: 0;
+  margin-left: auto;
+}
+
+.kindle-dict-speak-btn:hover {
+  background: rgba(255, 153, 0, 0.2);
+  color: #ff9900;
+  transform: scale(1.1);
+}
+
+.kindle-dict-definition {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #e2e8f0;
+  word-break: break-word;
+}
+
+/* Wikipedia Panel */
+.kindle-wiki-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.kindle-wiki-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: capitalize;
+}
+
+.kindle-wiki-source {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.kindle-wiki-extract {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+  word-break: break-word;
+}
+
+.kindle-wiki-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.kindle-wiki-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #38bdf8;
+  text-decoration: none;
+  transition: color 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kindle-wiki-link:hover {
+  color: #7dd3fc;
+  text-decoration: underline;
+}
+
+/* Translate Panel */
+.kindle-trans-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.kindle-trans-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+
+.kindle-trans-langs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.kindle-lang-chip {
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.kindle-lang-chip:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.kindle-lang-chip.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+.kindle-trans-output {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  word-break: break-word;
+}
+
+/* Footer: Highlighters & Actions */
+.kindle-card-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 9px 12px !important;
+  background: rgba(0, 0, 0, 0.26) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  gap: 12px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.kindle-hl-swatches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kindle-hl-swatches .hl-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  position: relative;
+}
+
+.kindle-hl-swatches .hl-btn:hover {
+  transform: scale(1.15);
+  border-color: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+.kindle-hl-yellow { background: #f59e0b !important; }
+.kindle-hl-blue { background: #38bdf8 !important; }
+.kindle-hl-pink { background: #f43f5e !important; }
+.kindle-hl-orange { background: #10b981 !important; }
+
+.kindle-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.kindle-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  line-height: 1;
+}
+
+.kindle-action-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+/* Responsive Handling */
+@media (max-width: 640px) {
+  #selection-toolbar.kindle-selection-card {
+    width: calc(100vw - 16px) !important;
+    max-width: calc(100vw - 16px) !important;
+  }
+  .kindle-card-tab span {
+    font-size: 0.74rem;
+  }
+  .kindle-card-tab {
+    padding: 5px 8px;
+    gap: 4px;
+  }
+  .kindle-action-btn {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+  }
+}
+
+
 /* Floating Text Selection Toolbar */
 .selection-toolbar {
   position: fixed;

@@ -4999,8 +4999,75 @@ function syncSelectionToolbarButtons(activeColor = null, activeId = null) {
   });
 }
 
+let currentKindleSelectedText = '';
+let currentKindleTransLang = 'es';
+const kindleDictCache = new Map();
+const kindleWikiCache = new Map();
+const kindleTransCache = new Map();
+
+const KINDLE_OFFLINE_DICT = {
+  'and': { phonetic: '/ænd, ənd/', pos: 'conjunction', def: 'Used to connect words of the same part of speech, clauses, or sentences, that are to be taken jointly.' },
+  'the': { phonetic: '/ðiː, ðə/', pos: 'definite article', def: 'Denoting one or more people or things already mentioned or assumed to be common knowledge.' },
+  'of': { phonetic: '/ɒv, əv/', pos: 'preposition', def: 'Expressing the relationship between a part and a whole; belonging to or connected with.' },
+  'to': { phonetic: '/tuː, tə/', pos: 'preposition', def: 'Expressing motion in the direction of a particular location, person, or thing.' },
+  'a': { phonetic: '/eɪ, ə/', pos: 'indefinite article', def: 'Used when referring to someone or something for the first time in a text or conversation.' },
+  'in': { phonetic: '/ɪn/', pos: 'preposition', def: 'Expressing the situation of something that is or appears to be enclosed or surrounded by something else.' },
+  'that': { phonetic: '/ðæt/', pos: 'pronoun / conjunction', def: 'Used to identify a specific person or thing observed or heard by the speaker, or introducing a subordinate clause.' },
+  'is': { phonetic: '/ɪz/', pos: 'verb', def: 'Third person singular present tense of be.' },
+  'was': { phonetic: '/wɒz, wəz/', pos: 'verb', def: 'First and third person singular past tense of be.' },
+  'he': { phonetic: '/hiː/', pos: 'pronoun', def: 'Used to refer to a man, boy, or male entity previously mentioned or easily identified.' },
+  'for': { phonetic: '/fɔːr, fər/', pos: 'preposition', def: 'Affecting, with regard to, or being the purpose or recipient of an action.' },
+  'it': { phonetic: '/ɪt/', pos: 'pronoun', def: 'Used to refer to an object, situation, animal, or fact previously mentioned or known.' },
+  'with': { phonetic: '/wɪð/', pos: 'preposition', def: 'Accompanied by another person or thing; in the company of.' },
+  'as': { phonetic: '/æz, əz/', pos: 'conjunction / adverb', def: 'Used to indicate by comparison the way that something happens or is done.' },
+  'his': { phonetic: '/hɪz/', pos: 'possessive pronoun', def: 'Belonging to or associated with a male person previously mentioned.' },
+  'on': { phonetic: '/ɒn/', pos: 'preposition', def: 'Physically in contact with and supported by a surface.' },
+  'be': { phonetic: '/biː/', pos: 'verb', def: 'Exist; occur; have a specified state, quality, or identity.' },
+  'at': { phonetic: '/æt, ət/', pos: 'preposition', def: 'Expressing location or arrival in a particular place or position.' },
+  'by': { phonetic: '/baɪ/', pos: 'preposition', def: 'Identifying the agent performing an action, or indicating proximity.' },
+  'i': { phonetic: '/aɪ/', pos: 'pronoun', def: 'Used by a speaker or writer to refer to himself or herself.' },
+  'this': { phonetic: '/ðɪs/', pos: 'pronoun / determiner', def: 'Used to identify a specific person, thing, or concept close at hand.' },
+  'had': { phonetic: '/hæd, həd/', pos: 'verb', def: 'Past tense and past participle of have.' },
+  'not': { phonetic: '/nɒt/', pos: 'adverb', def: 'Used with an auxiliary verb or be to form the negative of a clause.' },
+  'are': { phonetic: '/ɑːr, ər/', pos: 'verb', def: 'Second person singular and present plural of be.' },
+  'but': { phonetic: '/bʌt, bət/', pos: 'conjunction', def: 'Used to introduce a phrase or clause contrasting with what has already been mentioned.' },
+  'from': { phonetic: '/frɒm, frəm/', pos: 'preposition', def: 'Indicating the point in space or time at which an action or journey starts.' },
+  'or': { phonetic: '/ɔːr, ər/', pos: 'conjunction', def: 'Used to link alternatives in a statement or choice.' },
+  'have': { phonetic: '/hæv, həv/', pos: 'verb', def: 'Possess, own, or hold; experience or undergo.' },
+  'an': { phonetic: '/æn, ən/', pos: 'indefinite article', def: 'The form of the indefinite article used before words beginning with a vowel sound.' },
+  'they': { phonetic: '/ðeɪ/', pos: 'pronoun', def: 'Used to refer to two or more people or things previously mentioned.' },
+  'which': { phonetic: '/wɪtʃ/', pos: 'pronoun / determiner', def: 'Asking for or specifying one or more items from a definite set.' },
+  'witch': { phonetic: '/wɪtʃ/', pos: 'noun', def: 'A person (traditionally a woman) credited with supernatural powers; in folklore, a wielder of sorcery.' },
+  'wizard': { phonetic: '/ˈwɪz.əd/', pos: 'noun', def: 'A person possessing magical or extraordinary powers; a sorcerer or master practitioner.' },
+  'castle': { phonetic: '/ˈkɑː.səl/', pos: 'noun', def: 'A large fortified building or set of buildings, typically of medieval architecture.' },
+  'lion': { phonetic: '/ˈlaɪ.ən/', pos: 'noun', def: 'A large predatory feline (Panthera leo); symbol of courage, nobility, and majesty.' },
+  'scarecrow': { phonetic: '/ˈskeə.krəʊ/', pos: 'noun', def: 'An effigy in the shape of a person dressed in old clothes, set up in fields to frighten birds.' },
+  'woodman': { phonetic: '/ˈwʊd.mən/', pos: 'noun', def: 'A person who lives or works in a forest; a woodsman or lumberjack.' },
+  'emerald': { phonetic: '/ˈem.ər.əld/', pos: 'noun / adjective', def: 'A bright green precious gemstone; having the rich vivid green color of emerald.' },
+  'cyclone': { phonetic: '/ˈsaɪ.kləʊn/', pos: 'noun', def: 'A violent atmospheric disturbance with revolving winds; a tornado or hurricane.' },
+  'dorothy': { phonetic: '/ˈdɒr.ə.θi/', pos: 'proper noun', def: 'Heroine of L. Frank Baum\'s The Wonderful Wizard of Oz, swept by a cyclone from Kansas.' },
+  'kansas': { phonetic: '/ˈkæn.zəs/', pos: 'proper noun', def: 'A Midwestern state of the United States, famous as the rural home of Dorothy Gale.' },
+  'courage': { phonetic: '/ˈkʌr.ɪdʒ/', pos: 'noun', def: 'The ability to do something that frightens one; bravery and strength in the face of fear.' },
+  'heart': { phonetic: '/hɑːt/', pos: 'noun', def: 'The muscular organ pumping blood; symbolically regarded as the center of emotion and affection.' },
+  'brain': { phonetic: '/breɪn/', pos: 'noun', def: 'The organ of soft nervous tissue in the skull functioning as the coordinating center of sensation and intellect.' },
+  'slippers': { phonetic: '/ˈslɪp.ərz/', pos: 'noun', def: 'Comfortable slip-on shoes; in Oz, Dorothy\'s magical silver footwear.' },
+  'attention': { phonetic: '/əˈtɛn.ʃən/', pos: 'noun', def: 'The cognitive faculty of selectively focusing mental energy on a specific aspect of information.' },
+  'focus': { phonetic: '/ˈfoʊ.kəs/', pos: 'noun', def: 'The state or quality of producing clear concentrated mental definition; sustained intellectual effort.' },
+  'sovereign': { phonetic: '/ˈsɒv.rɪn/', pos: 'adjective', def: 'Possessing supreme or ultimate power; acting independently of external coercion.' },
+  'metabolism': { phonetic: '/məˈtæb.əl.ɪ.zəm/', pos: 'noun', def: 'The chemical processes occurring within a living organism in order to maintain cellular life.' },
+  'willpower': { phonetic: '/ˈwɪlˌpaʊ.ər/', pos: 'noun', def: 'The capacity to exert bio-energetic self-regulation and restrain impulsive reflexes.' },
+  'stoic': { phonetic: '/ˈstoʊ.ɪk/', pos: 'noun', def: 'A practitioner capable of enduring adversity with rational equanimity; philosopher of ancient Stoa.' },
+  'cognitive': { phonetic: '/ˈkɒɡ.nɪ.tɪv/', pos: 'adjective', def: 'Relating to cognition; concerning the mental actions of perceiving, remembering, and knowing.' },
+  'invisible': { phonetic: '/ɪnˈvɪz.ə.bəl/', pos: 'adjective', def: 'Unable to be perceived by sight; covert or hidden from superficial sensory awareness.' },
+  'leaks': { phonetic: '/liːks/', pos: 'noun', def: 'Unintentional losses of focus, time, or energy through systemic fractures in digital boundaries.' },
+  'chair': { phonetic: '/tʃɛər/', pos: 'noun', def: 'A seat for one person that has a back and four legs; an invitation to contemplative stillness.' },
+  'honest': { phonetic: '/ˈɒn.ɪst/', pos: 'adjective', def: 'Free of deceit and untruthfulness; sincere, candid, and psychologically grounded.' },
+  'breath': { phonetic: '/brɛθ/', pos: 'noun', def: 'The air inhaled and exhaled in respiration; physiological anchor for parasympathetic regulation.' }
+};
+
 function lookupKindleContext(text) {
   if (!text) return;
+  currentKindleSelectedText = text.trim();
   const rawClean = text.replace(/[^a-zA-Z0-9'-]/g, ' ').trim();
   const firstWord = (rawClean.split(/\s+/)[0] || '').toLowerCase();
   const isPhrase = rawClean.split(/\s+/).length > 1;
@@ -5011,46 +5078,148 @@ function lookupKindleContext(text) {
   const defEl = document.getElementById('kindle-dict-def');
   const wikiTitleEl = document.getElementById('kindle-wiki-title');
   const wikiExtractEl = document.getElementById('kindle-wiki-extract');
+  const wikiLinkEl = document.getElementById('kindle-wiki-link');
   const transOutputEl = document.getElementById('kindle-trans-output');
 
   if (wordEl) wordEl.textContent = isPhrase ? text.slice(0, 32) : firstWord;
   if (wikiTitleEl) wikiTitleEl.textContent = text.slice(0, 36);
 
-  const DICT_LEXICON = {
-    'attention': { phonetic: '/əˈtɛn.ʃən/', pos: 'noun', def: 'The cognitive faculty of selectively focusing mental energy on a specific aspect of subjective or objective information.' },
-    'focus': { phonetic: '/ˈfoʊ.kəs/', pos: 'noun', def: 'The state or quality of producing clear concentrated mental definition; sustained intellectual effort.' },
-    'sovereign': { phonetic: '/ˈsɒv.rɪn/', pos: 'adjective', def: 'Possessing supreme or ultimate power; acting independently of external coercion or algorithm.' },
-    'metabolism': { phonetic: '/məˈtæb.əl.ɪ.zəm/', pos: 'noun', def: 'The chemical processes occurring within a living organism in order to maintain cellular life and neural performance.' },
-    'willpower': { phonetic: '/ˈwɪlˌpaʊ.ər/', pos: 'noun', def: 'The capacity to exert bio-energetic self-regulation and restrain impulsive neurological reflexes.' },
-    'stoic': { phonetic: '/ˈstoʊ.ɪk/', pos: 'noun', def: 'A practitioner capable of enduring adversity with rational equanimity; philosopher of ancient Stoa.' },
-    'cognitive': { phonetic: '/ˈkɒɡ.nɪ.tɪv/', pos: 'adjective', def: 'Relating to cognition; concerning the neurological actions of perceiving, remembering, and knowing.' },
-    'invisible': { phonetic: '/ɪnˈvɪz.ə.bəl/', pos: 'adjective', def: 'Unable to be perceived by sight; covert or hidden from superficial sensory awareness.' },
-    'leaks': { phonetic: '/liːks/', pos: 'noun', def: 'Unintentional losses of focus, time, or energy through systemic fractures in digital boundaries.' },
-    'chair': { phonetic: '/tʃɛər/', pos: 'noun', def: 'A seat for one person that has a back and four legs; an invitation to contemplative stillness.' },
-    'honest': { phonetic: '/ˈɒn.ɪst/', pos: 'adjective', def: 'Free of deceit and untruthfulness; sincere, candid, and psychologically grounded.' },
-    'breath': { phonetic: '/brɛθ/', pos: 'noun', def: 'The air inhaled and exhaled in respiration; physiological anchor for parasympathetic regulation.' }
-  };
-
-  const entry = DICT_LEXICON[firstWord];
-  if (entry) {
-    if (phoneticEl) phoneticEl.textContent = entry.phonetic;
-    if (posEl) posEl.textContent = entry.pos;
-    if (defEl) defEl.textContent = entry.def;
+  // 1. Instant Offline Dictionary Match
+  const offlineMatch = KINDLE_OFFLINE_DICT[firstWord];
+  if (offlineMatch) {
+    if (phoneticEl) phoneticEl.textContent = offlineMatch.phonetic;
+    if (posEl) posEl.textContent = offlineMatch.pos;
+    if (defEl) defEl.textContent = offlineMatch.def;
   } else {
     if (phoneticEl) phoneticEl.textContent = `/${firstWord}/`;
     if (posEl) posEl.textContent = isPhrase ? 'phrase' : 'word';
-    if (defEl) defEl.textContent = `Kindle Lexicon: "${text.slice(0, 60)}" as contextualized in ${currentBook ? currentBook.title : 'this work'}.`;
+    if (defEl) defEl.textContent = 'Looking up lexical definition...';
   }
 
-  // Wikipedia Tab context
+  // 2. Fetch Live Wiktionary Definition if not cached or offline
+  const dictKey = firstWord;
+  if (kindleDictCache.has(dictKey)) {
+    const cached = kindleDictCache.get(dictKey);
+    if (phoneticEl) phoneticEl.textContent = cached.phonetic;
+    if (posEl) posEl.textContent = cached.pos;
+    if (defEl) defEl.textContent = cached.def;
+  } else if (!offlineMatch && firstWord.length > 1) {
+    fetch(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(firstWord)}`, {
+      headers: { 'Accept': 'application/json' }
+    })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data || !data.en || !Array.isArray(data.en)) return;
+        // Find best part of speech
+        const prioritizedPos = ['Noun', 'Verb', 'Adjective', 'Adverb', 'Conjunction', 'Preposition', 'Pronoun', 'Interjection'];
+        let bestEntry = data.en.find(e => prioritizedPos.includes(e.partOfSpeech)) || data.en[0];
+        if (!bestEntry || !bestEntry.definitions || !bestEntry.definitions[0]) return;
+
+        const cleanDef = (bestEntry.definitions[0].definition || '')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (!cleanDef) return;
+
+        const resultObj = {
+          phonetic: `/${firstWord}/`,
+          pos: (bestEntry.partOfSpeech || 'word').toLowerCase(),
+          def: cleanDef
+        };
+        kindleDictCache.set(dictKey, resultObj);
+        if (currentKindleSelectedText.toLowerCase().includes(firstWord)) {
+          if (phoneticEl) phoneticEl.textContent = resultObj.phonetic;
+          if (posEl) posEl.textContent = resultObj.pos;
+          if (defEl) defEl.textContent = resultObj.def;
+        }
+      })
+      .catch(() => {
+        if (!offlineMatch && defEl && defEl.textContent.includes('Looking up')) {
+          defEl.textContent = `Definition for "${firstWord}" (refer to Wikipedia or Translate for contextual overview).`;
+        }
+      });
+  }
+
+  // 3. Fetch Live Wikipedia Encyclopedic Summary
+  const wikiQuery = isPhrase ? text.slice(0, 48).trim() : firstWord;
   if (wikiExtractEl) {
-    wikiExtractEl.textContent = `"${text.slice(0, 50)}" — subject in ${currentBook ? currentBook.title : 'this edition'}. Tap to expand encyclopedic synopsis.`;
+    if (kindleWikiCache.has(wikiQuery)) {
+      const cachedWiki = kindleWikiCache.get(wikiQuery);
+      if (wikiTitleEl) wikiTitleEl.textContent = cachedWiki.title;
+      wikiExtractEl.textContent = cachedWiki.extract;
+      if (wikiLinkEl) {
+        wikiLinkEl.href = cachedWiki.url;
+        wikiLinkEl.style.display = 'inline-flex';
+      }
+    } else {
+      wikiExtractEl.textContent = `Looking up Wikipedia synopsis for "${wikiQuery}"...`;
+      fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiQuery)}`, {
+        headers: { 'Accept': 'application/json' }
+      })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data || !data.extract) {
+            wikiExtractEl.textContent = `No dedicated Wikipedia article found for "${wikiQuery}". Tap below to search the encyclopedia.`;
+            if (wikiLinkEl) {
+              wikiLinkEl.href = `https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(wikiQuery)}`;
+              wikiLinkEl.style.display = 'inline-flex';
+            }
+            return;
+          }
+          const wikiObj = {
+            title: data.title || wikiQuery,
+            extract: data.extract,
+            url: (data.content_urls && data.content_urls.desktop && data.content_urls.desktop.page) || `https://en.wikipedia.org/wiki/${encodeURIComponent(data.title || wikiQuery)}`
+          };
+          kindleWikiCache.set(wikiQuery, wikiObj);
+          if (wikiTitleEl) wikiTitleEl.textContent = wikiObj.title;
+          wikiExtractEl.textContent = wikiObj.extract;
+          if (wikiLinkEl) {
+            wikiLinkEl.href = wikiObj.url;
+            wikiLinkEl.style.display = 'inline-flex';
+          }
+        })
+        .catch(() => {
+          wikiExtractEl.textContent = `Could not load Wikipedia summary for "${wikiQuery}". Tap below to search directly.`;
+          if (wikiLinkEl) {
+            wikiLinkEl.href = `https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(wikiQuery)}`;
+            wikiLinkEl.style.display = 'inline-flex';
+          }
+        });
+    }
   }
 
-  // Translation Tab context
-  if (transOutputEl) {
-    transOutputEl.textContent = `Translation: "${text.slice(0, 50)}" • Spanish: "${text.slice(0, 50)}" • French: "${text.slice(0, 50)}"`;
+  // 4. Fetch Live Translation
+  fetchKindleTranslation(text.trim(), currentKindleTransLang);
+}
+
+function fetchKindleTranslation(text, targetLang) {
+  const transOutputEl = document.getElementById('kindle-trans-output');
+  if (!transOutputEl || !text) return;
+
+  const transKey = `${targetLang}:${text}`;
+  if (kindleTransCache.has(transKey)) {
+    transOutputEl.textContent = kindleTransCache.get(transKey);
+    return;
   }
+
+  transOutputEl.textContent = 'Translating...';
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
+  fetch(url)
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      if (!data || !data[0] || !Array.isArray(data[0])) {
+        transOutputEl.textContent = text;
+        return;
+      }
+      const translated = data[0].map(chunk => chunk[0] || '').join('').trim();
+      const finalResult = translated || text;
+      kindleTransCache.set(transKey, finalResult);
+      transOutputEl.textContent = finalResult;
+    })
+    .catch(() => {
+      transOutputEl.textContent = text;
+    });
 }
 
 function showSelectionToolbarAtRect(rect) {
@@ -5059,16 +5228,19 @@ function showSelectionToolbarAtRect(rect) {
     lookupKindleContext(pendingSelectionText);
   }
   selectionToolbar.style.display = 'flex';
-  const tbWidth = Math.min(360, window.innerWidth - 24);
-  const tbHeight = selectionToolbar.offsetHeight || 220;
+  const tbWidth = Math.min(440, window.innerWidth - 20);
+  const tbHeight = selectionToolbar.offsetHeight || 260;
   const centerX = rect.left + rect.width / 2;
-  const leftPx = Math.min(window.innerWidth - tbWidth - 12, Math.max(12, Math.round(centerX - tbWidth / 2)));
-  const topPx = rect.top > tbHeight + 20
-    ? Math.max(12, Math.round(rect.top - tbHeight - 12))
-    : Math.min(window.innerHeight - tbHeight - 12, Math.round(rect.bottom + 12));
+  const leftPx = Math.min(window.innerWidth - tbWidth - 10, Math.max(10, Math.round(centerX - tbWidth / 2)));
+  const topPx = rect.top > (tbHeight + 16)
+    ? Math.max(10, Math.round(rect.top - tbHeight - 10))
+    : Math.min(window.innerHeight - tbHeight - 10, Math.round(rect.bottom + 10));
   selectionToolbar.style.left = `${leftPx}px`;
   selectionToolbar.style.top = `${topPx}px`;
 }
+window.lookupKindleContext = lookupKindleContext;
+window.fetchKindleTranslation = fetchKindleTranslation;
+window.showSelectionToolbarAtRect = showSelectionToolbarAtRect;
 
 function refreshVisibleSpreadHighlights() {
   if (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive) {
@@ -12489,6 +12661,35 @@ function initKindleReaderFeatures() {
         syncSelectionToolbarButtons(null, null);
       });
     }
+
+    const speakBtn = document.getElementById('kindle-dict-speak-btn');
+    if (speakBtn) {
+      speakBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        const word = document.getElementById('kindle-dict-word')?.textContent || '';
+        if (word && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(word);
+          u.rate = 0.9;
+          u.lang = 'en-US';
+          window.speechSynthesis.speak(u);
+        }
+      });
+    }
+
+    selCard.querySelectorAll('.kindle-lang-chip[data-lang]').forEach(chip => {
+      chip.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        const lang = chip.getAttribute('data-lang') || 'es';
+        currentKindleTransLang = lang;
+        selCard.querySelectorAll('.kindle-lang-chip').forEach(c => c.classList.toggle('active', c === chip));
+        if (typeof fetchKindleTranslation === 'function' && currentKindleSelectedText) {
+          fetchKindleTranslation(currentKindleSelectedText, currentKindleTransLang);
+        }
+      });
+    });
   }
 
   // 7. Amazon Kindle Whispersync & Reading Insights (Flame Streak)
