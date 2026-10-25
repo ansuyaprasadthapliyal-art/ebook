@@ -5062,15 +5062,35 @@ const KINDLE_OFFLINE_DICT = {
   'leaks': { phonetic: '/liːks/', pos: 'noun', def: 'Unintentional losses of focus, time, or energy through systemic fractures in digital boundaries.' },
   'chair': { phonetic: '/tʃɛər/', pos: 'noun', def: 'A seat for one person that has a back and four legs; an invitation to contemplative stillness.' },
   'honest': { phonetic: '/ˈɒn.ɪst/', pos: 'adjective', def: 'Free of deceit and untruthfulness; sincere, candid, and psychologically grounded.' },
-  'breath': { phonetic: '/brɛθ/', pos: 'noun', def: 'The air inhaled and exhaled in respiration; physiological anchor for parasympathetic regulation.' }
+  'breath': { phonetic: '/brɛθ/', pos: 'noun', def: 'The air inhaled and exhaled in respiration; physiological anchor for parasympathetic regulation.' },
+  'rabbit': { phonetic: '/ˈræb.ɪt/', pos: 'noun', def: 'A burrowing, gregarious plant-eating mammal with long ears, long hind legs, and a short tail.' },
+  'curious': { phonetic: '/ˈkjʊə.ri.əs/', pos: 'adjective', def: '1. Eager to know or learn something; inquisitive.\n2. Strange; unusual; exciting attention.' },
+  'adventure': { phonetic: '/ədˈvɛn.tʃər/', pos: 'noun', def: '1. An unusual and exciting, typically hazardous, experience or activity.\n2. A daring undertaking.' },
+  'travel': { phonetic: '/ˈtræv.əl/', pos: 'verb', def: '1. To make a journey, typically of some length or abroad.\n2. To move or transmit from place to place.' },
+  'bank': { phonetic: '/bæŋk/', pos: 'noun', def: '1. The land alongside or sloping down to a river or lake.\n2. A financial institution that accepts deposits and channels money into lending activities.' },
+  'tired': { phonetic: '/ˈtaɪəd/', pos: 'adjective', def: '1. In need of sleep or rest; weary, exhausted.\n2. Annoyed or bored by something repetitive.' },
+  'sister': { phonetic: '/ˈsɪs.tər/', pos: 'noun', def: 'A woman or girl in relation to other daughters and sons of her parents.' },
+  'beginning': { phonetic: '/bɪˈɡɪn.ɪŋ/', pos: 'noun', def: 'The point in time or space at which something starts; commencement, origin.' },
+  'book': { phonetic: '/bʊk/', pos: 'noun', def: 'A written or printed work consisting of pages glued or sewn together along one side and bound in covers.' },
+  'read': { phonetic: '/riːd/', pos: 'verb', def: 'To look at and comprehend the meaning of written or printed words or symbols.' }
 };
 
 function lookupKindleContext(text) {
   if (!text) return;
   currentKindleSelectedText = text.trim();
   const rawClean = text.replace(/[^a-zA-Z0-9'-]/g, ' ').trim();
-  const firstWord = (rawClean.split(/\s+/)[0] || '').toLowerCase();
-  const isPhrase = rawClean.split(/\s+/).length > 1;
+  const words = rawClean.split(/\s+/).filter(Boolean);
+  const isPhrase = words.length > 1;
+
+  // Filter stop words to find the main content word for dictionary lookup if user highlighted a phrase
+  const stopWords = new Set([
+    'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by',
+    'from', 'up', 'about', 'into', 'over', 'after', 'beneath', 'under', 'above', 'is', 'am',
+    'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had', 'do', 'does', 'did',
+    'very', 'her', 'his', 'my', 'their', 'our', 'its', 'so', 'as', 'that', 'this', 'it'
+  ]);
+  const contentWord = words.find(w => !stopWords.has(w.toLowerCase())) || words[0] || '';
+  const targetWord = (isPhrase ? contentWord : words[0] || '').toLowerCase();
 
   const wordEl = document.getElementById('kindle-dict-word');
   const phoneticEl = document.getElementById('kindle-dict-phonetic');
@@ -5079,69 +5099,108 @@ function lookupKindleContext(text) {
   const wikiTitleEl = document.getElementById('kindle-wiki-title');
   const wikiExtractEl = document.getElementById('kindle-wiki-extract');
   const wikiLinkEl = document.getElementById('kindle-wiki-link');
-  const transOutputEl = document.getElementById('kindle-trans-output');
 
-  if (wordEl) wordEl.textContent = isPhrase ? text.slice(0, 32) : firstWord;
+  if (wordEl) wordEl.textContent = targetWord || text.slice(0, 24);
   if (wikiTitleEl) wikiTitleEl.textContent = text.slice(0, 36);
 
   // 1. Instant Offline Dictionary Match
-  const offlineMatch = KINDLE_OFFLINE_DICT[firstWord];
+  const offlineMatch = KINDLE_OFFLINE_DICT[targetWord];
   if (offlineMatch) {
     if (phoneticEl) phoneticEl.textContent = offlineMatch.phonetic;
     if (posEl) posEl.textContent = offlineMatch.pos;
     if (defEl) defEl.textContent = offlineMatch.def;
   } else {
-    if (phoneticEl) phoneticEl.textContent = `/${firstWord}/`;
+    if (phoneticEl) phoneticEl.textContent = `/${targetWord}/`;
     if (posEl) posEl.textContent = isPhrase ? 'phrase' : 'word';
-    if (defEl) defEl.textContent = 'Looking up lexical definition...';
+    if (defEl) defEl.textContent = 'Looking up definition in dictionary...';
   }
 
-  // 2. Fetch Live Wiktionary Definition if not cached or offline
-  const dictKey = firstWord;
+  // 2. Fetch Live Lexical Dictionary Definition (Datamuse + Wiktionary Fallback)
+  const dictKey = targetWord;
   if (kindleDictCache.has(dictKey)) {
     const cached = kindleDictCache.get(dictKey);
     if (phoneticEl) phoneticEl.textContent = cached.phonetic;
     if (posEl) posEl.textContent = cached.pos;
     if (defEl) defEl.textContent = cached.def;
-  } else if (!offlineMatch && firstWord.length > 1) {
-    fetch(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(firstWord)}`, {
-      headers: { 'Accept': 'application/json' }
-    })
+  } else if (targetWord.length > 1) {
+    // Primary: Datamuse Comprehensive Lexical Dictionary
+    fetch(`https://api.datamuse.com/words?sp=${encodeURIComponent(targetWord)}&md=dp&max=1`)
       .then(r => r.ok ? r.json() : null)
       .then(data => {
-        if (!data || !data.en || !Array.isArray(data.en)) return;
-        // Find best part of speech
-        const prioritizedPos = ['Noun', 'Verb', 'Adjective', 'Adverb', 'Conjunction', 'Preposition', 'Pronoun', 'Interjection'];
-        let bestEntry = data.en.find(e => prioritizedPos.includes(e.partOfSpeech)) || data.en[0];
-        if (!bestEntry || !bestEntry.definitions || !bestEntry.definitions[0]) return;
-
-        const cleanDef = (bestEntry.definitions[0].definition || '')
-          .replace(/<[^>]+>/g, ' ')
-          .replace(/\s+/g, ' ')
-          .trim();
-        if (!cleanDef) return;
-
-        const resultObj = {
-          phonetic: `/${firstWord}/`,
-          pos: (bestEntry.partOfSpeech || 'word').toLowerCase(),
-          def: cleanDef
-        };
-        kindleDictCache.set(dictKey, resultObj);
-        if (currentKindleSelectedText.toLowerCase().includes(firstWord)) {
-          if (phoneticEl) phoneticEl.textContent = resultObj.phonetic;
-          if (posEl) posEl.textContent = resultObj.pos;
-          if (defEl) defEl.textContent = resultObj.def;
+        if (data && Array.isArray(data) && data[0] && Array.isArray(data[0].defs) && data[0].defs.length > 0) {
+          const posMap = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb', u: 'word' };
+          const defs = data[0].defs.map(raw => {
+            const tabIdx = raw.indexOf('\t');
+            const p = tabIdx !== -1 ? raw.slice(0, tabIdx).trim() : 'u';
+            const cleanT = tabIdx !== -1 ? raw.slice(tabIdx + 1).trim() : raw.trim();
+            return { pos: posMap[p] || p, text: cleanT };
+          });
+          const primaryPos = defs[0].pos;
+          const cleanDefs = defs.slice(0, 3).map((d, i) => (defs.length > 1 ? `${i + 1}. ` : '') + d.text).join('\n');
+          const resultObj = {
+            phonetic: `/${data[0].word || targetWord}/`,
+            pos: primaryPos,
+            def: cleanDefs
+          };
+          kindleDictCache.set(dictKey, resultObj);
+          if (currentKindleSelectedText.toLowerCase().includes(targetWord)) {
+            if (phoneticEl) phoneticEl.textContent = resultObj.phonetic;
+            if (posEl) posEl.textContent = resultObj.pos;
+            if (defEl) defEl.textContent = resultObj.def;
+          }
+          return true;
         }
+        return false;
+      })
+      .then(found => {
+        if (found) return;
+        // Secondary: Wiktionary Cleaned Fallback
+        return fetch(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(targetWord)}`, {
+          headers: { 'Accept': 'application/json' }
+        })
+          .then(r => r.ok ? r.json() : null)
+          .then(wikiData => {
+            if (!wikiData || !wikiData.en || !Array.isArray(wikiData.en)) {
+              if (defEl && defEl.textContent.includes('Looking up')) {
+                defEl.textContent = `No exact definition found for "${targetWord}". Try Wikipedia or Translate.`;
+              }
+              return;
+            }
+            const prioritizedPos = ['Noun', 'Verb', 'Adjective', 'Adverb', 'Conjunction', 'Preposition', 'Pronoun'];
+            let bestEntry = wikiData.en.find(e => prioritizedPos.includes(e.partOfSpeech)) || wikiData.en[0];
+            if (!bestEntry || !bestEntry.definitions || !bestEntry.definitions[0]) {
+              if (defEl && defEl.textContent.includes('Looking up')) {
+                defEl.textContent = `No exact definition found for "${targetWord}". Try Wikipedia or Translate.`;
+              }
+              return;
+            }
+            const cleanDef = (bestEntry.definitions[0].definition || '')
+              .replace(/<[^>]+>/g, ' ')
+              .replace(/\s+/g, ' ')
+              .trim();
+            if (!cleanDef) return;
+            const resultObj = {
+              phonetic: `/${targetWord}/`,
+              pos: (bestEntry.partOfSpeech || 'word').toLowerCase(),
+              def: cleanDef
+            };
+            kindleDictCache.set(dictKey, resultObj);
+            if (currentKindleSelectedText.toLowerCase().includes(targetWord)) {
+              if (phoneticEl) phoneticEl.textContent = resultObj.phonetic;
+              if (posEl) posEl.textContent = resultObj.pos;
+              if (defEl) defEl.textContent = resultObj.def;
+            }
+          });
       })
       .catch(() => {
         if (!offlineMatch && defEl && defEl.textContent.includes('Looking up')) {
-          defEl.textContent = `Definition for "${firstWord}" (refer to Wikipedia or Translate for contextual overview).`;
+          defEl.textContent = `Definition unavailable offline for "${targetWord}". Please check network connection.`;
         }
       });
   }
 
   // 3. Fetch Live Wikipedia Encyclopedic Summary
-  const wikiQuery = isPhrase ? text.slice(0, 48).trim() : firstWord;
+  const wikiQuery = isPhrase ? text.slice(0, 48).trim() : (targetWord || text.trim());
   if (wikiExtractEl) {
     if (kindleWikiCache.has(wikiQuery)) {
       const cachedWiki = kindleWikiCache.get(wikiQuery);
