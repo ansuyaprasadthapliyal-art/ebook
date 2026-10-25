@@ -1181,171 +1181,59 @@ if (typeof window !== 'undefined') {
 
 function buildCompleteLibraryCatalog() {
   const catalog = [];
-  const rankedCategories = TOP_30_CATEGORIES_CATALOG.filter(c => c.rank.startsWith('#'));
+  const seenWorkKeys = new Map();
+  const aliases = {};
+
+  const rankedCategories = TOP_30_CATEGORIES_CATALOG.filter(c => c.rank && c.rank.startsWith('#'));
+  const fallbackCat = rankedCategories[0] || { id: 'Classics', rank: '#1', swatch: 'linear-gradient(135deg, #1d4e5f, #0b161e)' };
   const fullBundle = (typeof window !== 'undefined' && (window.FULL_BOOK_CHAPTERS || window.FULL_CATALOG_BUNDLE || window.LIREA_FULL_BOOK_TEXTS))
     ? (window.FULL_BOOK_CHAPTERS || window.FULL_CATALOG_BUNDLE || window.LIREA_FULL_BOOK_TEXTS)
     : {};
   const catById = {};
   rankedCategories.forEach(c => { catById[c.id] = c; });
 
-  // Place former Exam Prep books (book-paid-1 & book-free-1) into Career and Psychology categories
-  const careerCat = catById['Career'] || rankedCategories[0];
-  const psychCat = catById['Psychology'] || rankedCategories[0];
+  function getCanonicalWorkKey(title, author) {
+    if (!title) return '';
+    let t = title.toLowerCase()
+      .replace(/^the\s+/, '')
+      .replace(/^a\s+/, '')
+      .replace(/^an\s+/, '')
+      .replace(/[:·\-–—;].*$/, '')
+      .replace(/[^a-z0-9]/g, '')
+      .trim();
 
-  const paid1FallbackChaps = [
-    {
-      title: 'Chapter I · Acquiring Confidence Before an Audience',
-      paragraphs: [
-        'There is a strange sensation often experienced in the presence of an audience. It may proceed from gaze-shyness, from fear of criticism, or from the novelty of the situation, yet the surest remedy is thorough preparation and repeated practice.',
-        'Do not be disheartened if your knees tremble during your first three attempts. Cicero himself confessed that he turned pale and trembled in every limb at the beginning of a speech. Confidence is not an inborn gift; it is an acquired habit of mind.',
-        'Absorb yourself completely in your subject. When a speaker cares deeply about the truth of the message, self-consciousness evaporates and the voice naturally assumes authority and warmth.',
-        'Never memorize word for word unless the occasion strictly demands it. Instead, master the sequence of your ideas so clearly that your mind moves from pillar to pillar with natural ease and conviction.'
-      ]
+    if (t === 'moby' || t.startsWith('mobydick')) t = 'mobydick';
+    if (t === 'hunchbackofnotre' || t.startsWith('hunchbackofnotredame')) t = 'hunchbackofnotredame';
+    if (t === 'autobiographyofbenjaminfranklin' || t === 'benjaminfranklinautobiography') t = 'autobiographyofbenjaminfranklin';
+    if (t === 'selfrelianceandotheressays') t = 'selfreliance';
+    if (t === 'natureandselectedessays') t = 'nature';
+    if (t === 'enchiridionhandbook') t = 'enchiridion';
+    if (t === 'divinecomedyinferno') t = 'inferno';
+    if (t === 'tessofdurt') t = 'tessofthedurbervilles';
+
+    return t;
+  }
+
+  function tryAddBook(bookItem) {
+    if (!bookItem || !bookItem.id) return false;
+    const workKey = getCanonicalWorkKey(bookItem.title, bookItem.author);
+    if (seenWorkKeys.has(workKey)) {
+      aliases[bookItem.id] = seenWorkKeys.get(workKey);
+      return false; // Skip duplicate instance
     }
-  ];
+    seenWorkKeys.set(workKey, bookItem.id);
+    catalog.push(bookItem);
+    return true;
+  }
 
-  const free1FallbackChaps = [
-    {
-      title: 'Chapter I · Human Analysis & Observation',
-      paragraphs: [
-        'Every human being carries the record of their dominant habits, temperament, and inclinations in their posture, expression, and manner of speech. Learning to read these signs with accuracy is the foundation of practical psychology.',
-        'Before attempting to persuade or collaborate with others, observe what naturally commands their attention—whether practical action, intellectual structure, social harmony, or creative vitality.',
-        'True understanding removes friction from human intercourse and replaces snap judgments with patient, systematic observation.'
-      ]
-    }
-  ];
-
-  catalog.push({
-    id: 'book-focus-architecture',
-    title: 'The Attention Advantage: Reclaim Your Focus • Master Your Mind • Build a Better You',
-    author: 'Shivam Thapliyal',
-    format: 'Interactive Master Edition',
-    category: 'Psychology',
-    rankBadge: '★ PREMIER EDITION',
-    tier: 'free',
-    price: 'FREE',
-    customCoverUrl: 'covers/book-focus-architecture.jpg?v=5',
-    coverGradient: 'linear-gradient(135deg, #09203f 0%, #1e3c72 50%, #2a5298 100%)',
-    pdfUrl: 'The_Attention_Advantage_Dr_Sahar_Yousef.pdf',
-    chapters: (fullBundle['book-focus-architecture'] && Array.isArray(fullBundle['book-focus-architecture'].chapters))
-      ? fullBundle['book-focus-architecture'].chapters
-      : [],
-    _fullLoaded: Boolean(fullBundle['book-focus-architecture'])
-  });
-
-  catalog.push({
-    id: 'book-paid-1',
-    title: 'The Art of Public Speaking',
-    author: 'Dale Carnegie (1915)',
-    format: 'PDF',
-    category: 'Career',
-    rankBadge: careerCat.rank,
-    tier: 'free',
-    price: 'FREE',
-    coverGradient: careerCat.swatch,
-    chapters: (fullBundle['book-paid-1'] && Array.isArray(fullBundle['book-paid-1'].chapters) && fullBundle['book-paid-1'].chapters.length > 0)
-      ? fullBundle['book-paid-1'].chapters
-      : paid1FallbackChaps,
-    _fullLoaded: Boolean(fullBundle['book-paid-1'])
-  });
-
-  catalog.push({
-    id: 'book-free-1',
-    title: 'How to Analyze People on Sight',
-    author: 'Elsie Lincoln Benedict (1921)',
-    format: 'PDF',
-    category: 'Psychology',
-    rankBadge: psychCat.rank,
-    tier: 'free',
-    price: 'FREE',
-    coverGradient: psychCat.swatch,
-    chapters: (fullBundle['book-free-1'] && Array.isArray(fullBundle['book-free-1'].chapters) && fullBundle['book-free-1'].chapters.length > 0)
-      ? fullBundle['book-free-1'].chapters
-      : free1FallbackChaps,
-    _fullLoaded: Boolean(fullBundle['book-free-1'])
-  });
-
-  rankedCategories.forEach((cat, idx) => {
-    const paidId = `book-paid-${idx + 2}`;
-    const freeId = `book-free-${idx + 2}`;
-
-    const fullPaidChaps = fullBundle[paidId] && Array.isArray(fullBundle[paidId].chapters) && fullBundle[paidId].chapters.length > 0
-      ? fullBundle[paidId].chapters
-      : cat.paidChapters;
-
-    const fullFreeChaps = fullBundle[freeId] && Array.isArray(fullBundle[freeId].chapters) && fullBundle[freeId].chapters.length > 0
-      ? fullBundle[freeId].chapters
-      : cat.freeChapters;
-
-    catalog.push({
-      id: paidId,
-      title: cat.paidTitle,
-      author: cat.paidAuthor,
-      format: 'PDF',
-      category: cat.id,
-      rankBadge: cat.rank,
-      tier: 'free',
-      price: 'FREE',
-      coverGradient: cat.swatch,
-      chapters: fullPaidChaps,
-      _fullLoaded: Boolean(fullBundle[paidId])
-    });
-
-    catalog.push({
-      id: freeId,
-      title: cat.freeTitle,
-      author: cat.freeAuthor,
-      format: 'PDF',
-      category: cat.id,
-      rankBadge: cat.rank,
-      tier: 'free',
-      price: 'FREE',
-      coverGradient: cat.swatch,
-      chapters: fullFreeChaps,
-      _fullLoaded: Boolean(fullBundle[freeId])
-    });
-  });
-
-  // Append additional trending, 100% legal public-domain books (Free & Paid catalog expansion)
-  const trendingExtra = (typeof window !== 'undefined' && Array.isArray(window.TRENDING_100_BOOKS))
-    ? window.TRENDING_100_BOOKS
-    : [];
-
-  trendingExtra.forEach((item) => {
-    if (!item || !item.id) return;
-    const resolvedCategory = (!item.category || item.category === 'Exam Prep') ? 'Self-Help' : item.category;
-    const catMatch = catById[resolvedCategory] || rankedCategories[0];
-    const bundledChaps = fullBundle[item.id] && Array.isArray(fullBundle[item.id].chapters) && fullBundle[item.id].chapters.length > 0
-      ? fullBundle[item.id].chapters
-      : (Array.isArray(item.chapters) && item.chapters.length > 0 ? item.chapters : catMatch.freeChapters);
-
-    const isPaidTier = item.tier === 'paid';
-    catalog.push({
-      id: item.id,
-      gId: item.gId,
-      year: item.year,
-      title: item.title,
-      author: item.author || item.cleanAuthor || 'Classic Author',
-      format: 'PDF',
-      category: catMatch.id,
-      rankBadge: item.rankBadge || catMatch.rank,
-      tier: isPaidTier ? 'paid' : 'free',
-      price: item.price || (isPaidTier ? '$14.99' : 'FREE'),
-      coverGradient: catMatch ? catMatch.swatch : 'linear-gradient(135deg, #1d4e5f, #0b161e)',
-      chapters: bundledChaps,
-      _fullLoaded: Boolean(fullBundle[item.id] && !fullBundle[item.id].isPreview)
-    });
-  });
-
-  // Append verified 100 All-Time Bestsellers catalog
+  // TIER 1: All 300 Curated All-Time Bestsellers (Flagship Unabridged Master Editions)
   const bestsellersExtra = (typeof window !== 'undefined' && Array.isArray(window.BESTSELLER_100_BOOKS))
     ? window.BESTSELLER_100_BOOKS
     : [];
 
   bestsellersExtra.forEach((item) => {
     if (!item || !item.id) return;
-    if (catalog.some(b => b.id === item.id)) return;
-    const catMatch = catById[item.category] || rankedCategories[0];
+    const catMatch = catById[item.category] || fallbackCat;
     const itemChaps = (fullBundle[item.id] && Array.isArray(fullBundle[item.id].chapters))
       ? fullBundle[item.id].chapters
       : (Array.isArray(item.chapters) && item.chapters.length > 0 ? item.chapters : [
@@ -1359,7 +1247,7 @@ function buildCompleteLibraryCatalog() {
           }
         ]);
 
-    catalog.push({
+    tryAddBook({
       id: item.id,
       number: item.number,
       title: item.title,
@@ -1376,24 +1264,23 @@ function buildCompleteLibraryCatalog() {
       visuals: item.visuals || 'Original Edition Plates',
       customCoverUrl: item.coverUrl,
       coverUrl: item.coverUrl,
-      coverGradient: catMatch ? catMatch.swatch : 'linear-gradient(135deg, #1d4e5f, #0b161e)',
+      coverGradient: catMatch ? catMatch.swatch : fallbackCat.swatch,
       chapters: itemChaps,
       _fullLoaded: true
     });
   });
 
-  // Append verified 100 Illustrated Classics from Gutenberg catalog
+  // TIER 2: Illustrated 100 Classics from Gutenberg (Unique historical plates)
   const illustratedExtra = (typeof window !== 'undefined' && Array.isArray(window.ILLUSTRATED_100_BOOKS))
     ? window.ILLUSTRATED_100_BOOKS
     : [];
 
   illustratedExtra.forEach((item) => {
     if (!item || !item.id) return;
-    if (catalog.some(b => b.id === item.id)) return;
-    const catMatch = catById[item.category] || rankedCategories[0];
+    const catMatch = catById[item.category] || fallbackCat;
     const itemChaps = (fullBundle[item.id] && Array.isArray(fullBundle[item.id].chapters))
       ? fullBundle[item.id].chapters
-      : [
+      : (Array.isArray(item.chapters) && item.chapters.length > 0 ? item.chapters : [
           {
             title: 'Editorial Introduction · Master Illustrated Edition',
             paragraphs: [
@@ -1401,17 +1288,10 @@ function buildCompleteLibraryCatalog() {
               `Project Gutenberg ID #${item.gutenbergId || item.gId}. Visual highlights: ${item.visuals || 'Original historical illustrations'}.`,
               `Format: ${item.format || 'Illustrated EPUB3'} with embedded woodcuts, engravings, maps, and plates.`
             ]
-          },
-          {
-            title: 'Chapter I · Opening Narrative',
-            paragraphs: [
-              `The chronicle of "${item.title}" begins with the classic narrative voice of ${item.author}.`,
-              `Every page and plate is scanned and formatted from authorized historical prints for pristine clarity.`
-            ]
           }
-        ];
+        ]);
 
-    catalog.push({
+    tryAddBook({
       id: item.id,
       gId: item.gutenbergId || item.gId,
       gutenbergId: item.gutenbergId || item.gId,
@@ -1428,9 +1308,101 @@ function buildCompleteLibraryCatalog() {
       coverUrl: item.coverUrl,
       epubUrl: item.epubUrl,
       gutenbergWebUrl: item.gutenbergWebUrl,
-      coverGradient: catMatch ? catMatch.swatch : 'linear-gradient(135deg, #1d4e5f, #0b161e)',
+      coverGradient: catMatch ? catMatch.swatch : fallbackCat.swatch,
       chapters: itemChaps,
       _fullLoaded: Boolean(fullBundle[item.id])
+    });
+  });
+
+  // TIER 3: Special Featured Books (Focus System Blueprint)
+  const focusBooks = [
+    {
+      id: 'book-focus-advantage',
+      title: 'The Attention Advantage',
+      author: 'Dr. Sahar Yousef & Lucas Miller (2026)',
+      format: 'PDF',
+      category: 'Productivity',
+      rankBadge: '#1 Focus Blueprint',
+      tier: 'free',
+      price: 'FREE',
+      coverGradient: 'linear-gradient(135deg, #0f3d3e, #1c6b6d)',
+      chapters: fullBundle['book-focus-advantage']?.chapters || [],
+      _fullLoaded: true
+    },
+    {
+      id: 'book-focus-architecture',
+      title: 'The Focus Architecture',
+      author: 'Dr. Sahar Yousef & Lucas Miller (2026)',
+      format: 'PDF',
+      category: 'Productivity',
+      rankBadge: '#2 Cognitive Systems',
+      tier: 'free',
+      price: 'FREE',
+      coverGradient: 'linear-gradient(135deg, #112d4e, #3f72af)',
+      chapters: fullBundle['book-focus-architecture']?.chapters || [],
+      _fullLoaded: true
+    }
+  ];
+  focusBooks.forEach(fb => tryAddBook(fb));
+
+  // TIER 4: Category books & Trending books (Skip if work already exists)
+  rankedCategories.forEach((cat, idx) => {
+    const paidId = `book-paid-${idx + 2}`;
+    const freeId = `book-free-${idx + 2}`;
+
+    tryAddBook({
+      id: paidId,
+      title: cat.paidTitle,
+      author: cat.paidAuthor,
+      format: 'PDF',
+      category: cat.id,
+      rankBadge: cat.rank,
+      tier: 'free',
+      price: 'FREE',
+      coverGradient: cat.swatch,
+      chapters: fullBundle[paidId]?.chapters || cat.paidChapters || [],
+      _fullLoaded: Boolean(fullBundle[paidId])
+    });
+
+    tryAddBook({
+      id: freeId,
+      title: cat.freeTitle,
+      author: cat.freeAuthor,
+      format: 'PDF',
+      category: cat.id,
+      rankBadge: cat.rank,
+      tier: 'free',
+      price: 'FREE',
+      coverGradient: cat.swatch,
+      chapters: fullBundle[freeId]?.chapters || cat.freeChapters || [],
+      _fullLoaded: Boolean(fullBundle[freeId])
+    });
+  });
+
+  const trendingExtra = (typeof window !== 'undefined' && Array.isArray(window.TRENDING_100_BOOKS))
+    ? window.TRENDING_100_BOOKS
+    : [];
+
+  trendingExtra.forEach((item) => {
+    if (!item || !item.id) return;
+    const resolvedCategory = (!item.category || item.category === 'Exam Prep') ? 'Self-Help' : item.category;
+    const catMatch = catById[resolvedCategory] || fallbackCat;
+    const isPaidTier = item.tier === 'paid';
+
+    tryAddBook({
+      id: item.id,
+      gId: item.gId,
+      year: item.year,
+      title: item.title,
+      author: item.author || item.cleanAuthor || 'Classic Author',
+      format: 'PDF',
+      category: catMatch ? catMatch.id : 'Self-Help',
+      rankBadge: item.rankBadge || (catMatch ? catMatch.rank : '#1'),
+      tier: isPaidTier ? 'paid' : 'free',
+      price: item.price || (isPaidTier ? '$14.99' : 'FREE'),
+      coverGradient: catMatch ? catMatch.swatch : fallbackCat.swatch,
+      chapters: fullBundle[item.id]?.chapters || item.chapters || [],
+      _fullLoaded: Boolean(fullBundle[item.id] && !fullBundle[item.id].isPreview)
     });
   });
 
@@ -1439,6 +1411,10 @@ function buildCompleteLibraryCatalog() {
     book.quarantined = Boolean(qReason);
     book.quarantineReason = qReason;
   });
+
+  if (typeof window !== 'undefined') {
+    window.__lireaBookAliases = aliases;
+  }
 
   return catalog;
 }
@@ -2659,7 +2635,16 @@ function handleBookCardClick(bookId) {
   isOpeningBookNow = true;
   setTimeout(() => { isOpeningBookNow = false; }, 800);
 
-  const book = libraryBooks.find(b => b.id === bookId);
+  let targetId = bookId;
+  if (typeof window !== 'undefined' && window.__lireaBookAliases && window.__lireaBookAliases[targetId]) {
+    targetId = window.__lireaBookAliases[targetId];
+  }
+  let book = libraryBooks.find(b => b.id === targetId) || libraryBooks.find(b => b.id === bookId);
+  if (!book && typeof window !== 'undefined') {
+    book = (window.BESTSELLER_100_BOOKS || []).find(b => b.id === bookId) ||
+           (window.ILLUSTRATED_100_BOOKS || []).find(b => b.id === bookId) ||
+           (window.TRENDING_100_BOOKS || []).find(b => b.id === bookId);
+  }
   if (!book || isBookQuarantined(book)) {
     showGpbToast('This edition is temporarily unavailable while being restored.');
     return false;
@@ -6087,7 +6072,16 @@ function canTurnNextPage() {
 
 async function openBookInReader(bookId, targetPageNum = null) {
   let isSample = Boolean(window.__lireaSampleMode);
-  const book = libraryBooks.find(b => b.id === bookId);
+  let resolvedId = bookId;
+  if (typeof window !== 'undefined' && window.__lireaBookAliases && window.__lireaBookAliases[resolvedId]) {
+    resolvedId = window.__lireaBookAliases[resolvedId];
+  }
+  let book = libraryBooks.find(b => b.id === resolvedId) || libraryBooks.find(b => b.id === bookId);
+  if (!book && typeof window !== 'undefined') {
+    book = (window.BESTSELLER_100_BOOKS || []).find(b => b.id === bookId) ||
+           (window.ILLUSTRATED_100_BOOKS || []).find(b => b.id === bookId) ||
+           (window.TRENDING_100_BOOKS || []).find(b => b.id === bookId);
+  }
   const isFreeBook = Boolean(!book || book.tier !== 'paid' || book.price === 'FREE' || String(bookId).startsWith('pg-') || String(bookId).startsWith('book-free-'));
   if (isFreeBook) {
     window.__lireaSampleMode = false;
