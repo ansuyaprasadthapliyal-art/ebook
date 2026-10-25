@@ -1,4 +1,42 @@
 
+// ========================================================
+// VIP / SPECIAL ACCESS ENGINE (ansuyaprasadthapliyal@gmail.com)
+// ========================================================
+function isVipFreeUser(email = null) {
+  try {
+    let checkEmail = email;
+    if (!checkEmail && typeof currentUser !== 'undefined' && currentUser && currentUser.email) {
+      checkEmail = currentUser.email;
+    }
+    if (!checkEmail && typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) {
+      checkEmail = window.__lireaGoogleAuth.currentUser.email;
+    }
+    if (!checkEmail && typeof localStorage !== 'undefined') {
+      const stored = localStorage.getItem('lirea_google_user_v1');
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          checkEmail = parsed && parsed.email;
+        } catch (_) {}
+      }
+    }
+    if (!checkEmail && typeof localStorage !== 'undefined') {
+      checkEmail = localStorage.getItem('lirea_vip_user_email');
+    }
+    if (!checkEmail && typeof document !== 'undefined') {
+      const el = document.querySelector('[data-user-email], #google-user-email, .google-user-email, #google-user-name');
+      if (el) checkEmail = el.getAttribute('data-user-email') || el.textContent;
+    }
+    if (!checkEmail) return false;
+    const clean = String(checkEmail).trim().toLowerCase();
+    return clean === 'ansuyaprasadthapliyal@gmail.com' || clean.startsWith('ansuyaprasadthapliyal');
+  } catch (e) {
+    return false;
+  }
+}
+window.isVipFreeUser = isVipFreeUser;
+
+
 function getFontFamilyForSetting(fontKey) {
   const fontMap = {
     literata: "'Literata', Georgia, serif",
@@ -1912,6 +1950,7 @@ function saveUserPurchasedBooks() {
 
 function isBookOwned(bookId) {
   if (!bookId) return false;
+  if (isVipFreeUser()) return true; // ansuyaprasadthapliyal@gmail.com: all books 100% free and owned
   const book = (typeof libraryBooks !== 'undefined' ? libraryBooks.find(b => b.id === bookId) : null) || (typeof window !== 'undefined' && window.libraryBooks ? window.libraryBooks.find(b => b.id === bookId) : null);
   // Free books, public domain editions (pg-*), and imported books are always owned with 100% free access
   if (book && (book.tier === 'free' || book.price === 'FREE' || book.isImported || String(bookId).startsWith('pg-') || String(bookId).startsWith('book-free-'))) {
@@ -2598,6 +2637,10 @@ function renderGoogleAuthUI() {
 }
 
 function openPurchaseModal(book) {
+  if (isVipFreeUser()) {
+    openBookInReader(book.id);
+    return false;
+  }
   const modal = document.getElementById('purchase-book-modal');
   if (!modal || !book || isBookQuarantined(book)) return false;
   pendingPurchaseBookId = book.id;
@@ -2786,9 +2829,10 @@ function createBookCardHTML(book) {
     return window.createEditorialBookCardHTML(book);
   }
   const isImported = Boolean(book.isImported);
-  const isPaid = book.tier === 'paid' && !isImported;
-  const owned = isImported || (isPaid && isBookOwned(book.id));
-  const priceLabel = isImported ? 'UPLOADED' : (owned ? 'OWNED ✓' : (book.price || (isPaid ? '$12.99' : 'FREE')));
+  const isVip = isVipFreeUser();
+  const isPaid = !isVip && book.tier === 'paid' && !isImported;
+  const owned = isVip || isImported || (isPaid && isBookOwned(book.id));
+  const priceLabel = isVip ? 'VIP FREE' : (isImported ? 'UPLOADED' : (owned ? 'OWNED ✓' : (book.price || (isPaid ? '$12.99' : 'FREE'))));
   const rankPrefix = book.rankBadge ? `${book.rankBadge} • ` : '';
   const coverUrl = book.customCoverUrl || book.coverUrl || book.coverImage || `covers/${book.id}.jpg?v=prev1`;
 
@@ -3983,6 +4027,69 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
     runningHeader: '',
     searchText: `${book.title} ${book.author} Cover`
   });
+
+  // Page 2 (Right / Recto of Spread 1): Full-Bleed Authentic Book Cover
+  pages.push({
+    pageNumber: 2,
+    type: 'cover',
+    chapterIndex: -1,
+    chapterTitle: 'Cover',
+    runningHeader: '',
+    searchText: `${book.title} ${book.author} Front Cover`
+  });
+
+  // Comic & Manga Specialized Graphic Pagination
+  if (isComicOrMangaBook(book)) {
+
+    // Real authentic Golden Age scans for Planet Comics (comic-1)
+    if (book.id === 'comic-1') {
+      const scans = [
+        { url: 'comics/planet-comics-p1.jpg', title: 'Issue #1 · Cerebex The Electronic Brain' },
+        { url: 'comics/planet-comics-p2.jpg', title: 'Issue #2 · Auro Lord of Jupiter' },
+        { url: 'comics/planet-comics-p4.jpg', title: 'Issue #3 · Star Pirate Cosmic Flight' },
+        { url: 'comics/planet-comics-p3.jpg', title: 'Issue #4 · Planet Comics Graphic Plate' }
+      ];
+      scans.forEach((sc, sidx) => {
+        const pNum = pages.length + 1;
+        toc.push({ index: toc.length + 1, title: sc.title, pageNumber: pNum, chapterIndex: sidx });
+        pages.push({
+          pageNumber: pNum,
+          type: 'comic-image',
+          imageUrl: sc.url,
+          caption: sc.title,
+          chapterIndex: sidx,
+          chapterTitle: sc.title
+        });
+      });
+    }
+
+    // Build comic-panel-pages for each chapter
+    chapters.forEach((chap, cIdx) => {
+      const chapTitle = chap.title || `Issue #${cIdx + 1}`;
+      const paras = Array.isArray(chap.paragraphs) && chap.paragraphs.length > 0 ? chap.paragraphs : ['[PANEL 1 · SPLASH] Uncharted horizons beckon.'];
+      let chapStartPage = pages.length + 1;
+      toc.push({ index: toc.length + 1, title: chapTitle, pageNumber: chapStartPage, chapterIndex: cIdx });
+
+      // Chunk 2 panels per page
+      for (let i = 0; i < paras.length; i += 2) {
+        const pChunk = paras.slice(i, i + 2);
+        pages.push({
+          pageNumber: pages.length + 1,
+          type: 'comic-panel-page',
+          chapterIndex: cIdx,
+          chapterTitle: chapTitle,
+          comicPanels: pChunk
+        });
+      }
+    });
+
+    book.pages = pages;
+    book.toc = toc;
+    book.pageAspectRatio = 0.707;
+    book._paginationSignature = typo.signature;
+    paginationCache.set(cacheKey, { pages, toc, chapterPageRanges: {}, pageAspectRatio: 0.707 });
+    return;
+  }
 
   // Page 2 (Right / Recto of Spread 1): Full-Bleed Authentic Book Cover
   pages.push({
@@ -5811,6 +5918,14 @@ function getRenderedPageContentHTML(book, pageNumber) {
         </div>
       `;
     }
+  } else if (pageObj.type === 'comic-image' && pageObj.imageUrl) {
+    html = `
+      <div class="lirea-comic-fullpage-wrap" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#0d0d12;padding:8px;box-sizing:border-box;">
+        <img class="lirea-comic-scan-img" src="${pageObj.imageUrl}" alt="${escapeHTML(pageObj.caption || 'Comic Page')}" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;box-shadow:0 8px 30px rgba(0,0,0,0.7);border:2px solid #222;">
+      </div>
+    `;
+  } else if (pageObj.type === 'comic-panel-page' || (isComicOrMangaBook(book) && pageObj.comicPanels && pageObj.comicPanels.length > 0)) {
+    html = renderComicPanelPageHTML(book, pageObj, pageNumber);
   } else if (pageObj.type === 'scanned' && pageObj.canvasDataUrl) {
     const ocrSpansHtml = (pageObj.ocrSpans || []).map(sp => {
       const content = applyTextHighlightsAndSearch(sp.text, pageObj.chapterIndex, 0);
@@ -6341,6 +6456,10 @@ async function openBookInReader(bookId, targetPageNum = null) {
   }
   renderCurrentBookView();
 
+  if (isVipFreeUser()) {
+    isSample = false;
+    window.__lireaSampleMode = false;
+  }
   // 3. If book is not fully loaded yet, stream full chapters in background with smooth spinner
   const isStale = book.id === 'book-focus-architecture' && (!book.chapters || !book.chapters[13] || !book.chapters[13].paragraphs || book.chapters[13].paragraphs.length < 40);
   if (!book._fullLoaded || isStale || (book.chapters && book.chapters.length <= 3)) {
@@ -16764,3 +16883,178 @@ window.addEventListener('pageshow', (e) => {
     window.location.reload();
   }
 });
+
+
+// ========================================================
+// LIREA COMIC & MANGA GRAPHIC VISUAL ENGINE
+// ========================================================
+function isComicOrMangaBook(book) {
+  if (!book) return false;
+  const idStr = String(book.id || '');
+  return idStr.startsWith('comic-') || book.genreGroup === 'manga' || book.category === 'Comics & Manga' || book.format === 'Graphic Comic' || book.format === 'Manga Tankobon';
+}
+window.isComicOrMangaBook = isComicOrMangaBook;
+
+function renderComicSceneSvg(genre, panelType = 'action') {
+  genre = genre || 'Sci-Fi & Cosmic';
+  if (genre.includes('Sci-Fi')) {
+    return `
+      <svg class="comic-art-svg" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;">
+        <defs>
+          <linearGradient id="scifiSky_${Math.random().toString(36).substring(2,6)}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#050814"/>
+            <stop offset="40%" stop-color="#180a33"/>
+            <stop offset="100%" stop-color="#021c38"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="320" fill="#060919"/>
+        <!-- Nebula Glow -->
+        <circle cx="480" cy="80" r="120" fill="#ff00aa" opacity="0.35"/>
+        <circle cx="200" cy="180" r="140" fill="#00e5ff" opacity="0.2"/>
+        <!-- Ringed Celestial Planet -->
+        <circle cx="480" cy="80" r="48" fill="#ffb300"/>
+        <ellipse cx="480" cy="80" rx="84" ry="18" fill="none" stroke="#00e5ff" stroke-width="4" transform="rotate(-20 480 80)"/>
+        <!-- Alien Spire Citadel Silhouettes -->
+        <polygon points="40,320 80,180 120,320" fill="#090514"/>
+        <polygon points="100,320 140,220 170,320" fill="#140f2e"/>
+        <polygon points="420,320 470,160 520,320" fill="#090514"/>
+        <polygon points="490,320 530,210 560,320" fill="#140f2e"/>
+        <circle cx="80" cy="180" r="4" fill="#00e5ff"/>
+        <circle cx="470" cy="160" r="5" fill="#ff1744"/>
+        <!-- Hero Star Cruiser -->
+        <polygon points="180,140 360,110 380,125 350,140 200,165" fill="#f0f0f0" stroke="#000" stroke-width="3"/>
+        <polygon points="320,105 340,113 310,120" fill="#d50000"/>
+        <!-- Blazing Ion Thruster Trails -->
+        <polygon points="180,140 70,150 190,160" fill="#00e5ff" opacity="0.95"/>
+        <polygon points="180,143 110,150 185,157" fill="#ffffff"/>
+        <!-- Laser Blast -->
+        <line x1="380" y1="125" x2="540" y2="105" stroke="#ffeb3b" stroke-width="4" stroke-dasharray="16 8"/>
+      </svg>
+    `;
+  } else if (genre.includes('Superheroes')) {
+    return `
+      <svg class="comic-art-svg" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;">
+        <rect width="600" height="320" fill="#0a0518"/>
+        <circle cx="300" cy="110" r="90" fill="#ffea00" opacity="0.9"/>
+        <!-- Searchlights -->
+        <polygon points="100,320 160,20 220,20" fill="#ffffff" opacity="0.15"/>
+        <polygon points="480,320 380,10 440,10" fill="#ffffff" opacity="0.15"/>
+        <!-- Skyscrapers -->
+        <rect x="20" y="160" width="80" height="160" fill="#04020a"/>
+        <rect x="80" y="120" width="70" height="200" fill="#120824"/>
+        <rect x="240" y="140" width="120" height="180" fill="#070312"/>
+        <rect x="420" y="110" width="90" height="210" fill="#120824"/>
+        <rect x="490" y="170" width="90" height="150" fill="#04020a"/>
+        <circle cx="300" cy="130" r="14" fill="#000"/>
+        <path d="M 290 140 Q 220 160 200 210 Q 260 185 295 160 Z" fill="#d50000"/>
+        <polygon points="420,20 440,80 430,85 455,140 440,95 448,90" fill="#ffea00"/>
+      </svg>
+    `;
+  } else if (genre.includes('Manga')) {
+    return `
+      <svg class="comic-art-svg" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;">
+        <rect width="600" height="320" fill="#ffffff"/>
+        <g stroke="#111" stroke-width="1.8" opacity="0.8">
+          <line x1="0" y1="0" x2="260" y2="130"/>
+          <line x1="0" y1="80" x2="260" y2="150"/>
+          <line x1="0" y1="160" x2="260" y2="160"/>
+          <line x1="0" y1="240" x2="260" y2="170"/>
+          <line x1="0" y1="320" x2="260" y2="190"/>
+          <line x1="600" y1="0" x2="340" y2="130"/>
+          <line x1="600" y1="80" x2="340" y2="150"/>
+          <line x1="600" y1="160" x2="340" y2="160"/>
+          <line x1="600" y1="240" x2="340" y2="170"/>
+          <line x1="600" y1="320" x2="340" y2="190"/>
+        </g>
+        <circle cx="300" cy="160" r="75" fill="#d50000"/>
+        <polygon points="120,260 480,60 470,75 130,275" fill="#00e5ff" opacity="0.8"/>
+        <line x1="120" y1="260" x2="480" y2="60" stroke="#fff" stroke-width="4"/>
+      </svg>
+    `;
+  } else {
+    return `
+      <svg class="comic-art-svg" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;">
+        <rect width="600" height="320" fill="#0d1117"/>
+        <circle cx="300" cy="140" r="85" fill="#f43f5e" opacity="0.85"/>
+        <polygon points="300,50 390,210 210,210" fill="none" stroke="#38bdf8" stroke-width="5"/>
+        <circle cx="300" cy="140" r="30" fill="#38bdf8"/>
+        <line x1="60" y1="140" x2="540" y2="140" stroke="#ffd600" stroke-width="3" stroke-dasharray="12 6"/>
+      </svg>
+    `;
+  }
+}
+
+function parseComicParagraph(rawText) {
+  let panelTag = 'SPLASH PANEL';
+  let cleanText = String(rawText || '').trim();
+  const tagMatch = cleanText.match(/^\[(.*?)\]\s*(.*)$/s);
+  if (tagMatch) {
+    panelTag = tagMatch[1].trim();
+    cleanText = tagMatch[2].trim();
+  }
+
+  let dialogue = null;
+  const quoteMatch = cleanText.match(/["'](.*?)["']/);
+  if (quoteMatch) {
+    dialogue = quoteMatch[1];
+  }
+
+  let sfx = 'KRAK-THOOM!';
+  if (/roar|blast|explosion|burst|fire/i.test(cleanText)) sfx = 'BOOM!';
+  else if (/ricochet|beam|laser|zap/i.test(cleanText)) sfx = 'ZAP-P-P!';
+  else if (/klaxon|scream|warning|alarm/i.test(cleanText)) sfx = 'WHEE-OOH!';
+  else if (/smash|clash|titan|strike/i.test(cleanText)) sfx = 'WHAM-M!';
+  else if (/blade|slash|sword/i.test(cleanText)) sfx = 'SHING!';
+  else if (/steady|whisper|silent|portal/i.test(cleanText)) sfx = 'HUM-M-M';
+
+  return { panelTag, cleanText, dialogue, sfx };
+}
+
+function renderComicPanelPageHTML(book, pageObj, pageNumber) {
+  const genre = book.genreLabel || book.genreGroup || 'Sci-Fi & Cosmic';
+  const issueTitle = pageObj.chapterTitle || 'Issue Episode';
+  const panels = pageObj.comicPanels || [];
+
+  const panelsHtml = panels.map((pText, pIdx) => {
+    const parsed = parseComicParagraph(pText);
+    const artSvg = renderComicSceneSvg(genre, parsed.panelTag);
+    const captionText = parsed.dialogue ? parsed.cleanText.replace(`"${parsed.dialogue}"`, '').trim() : parsed.cleanText;
+
+    return `
+      <div class="comic-panel-box" style="position:relative;border:4px solid #000;box-shadow:5px 5px 0 #000;background:#000;height:${panels.length > 1 ? '46%' : '92%'};overflow:hidden;border-radius:4px;">
+        <div class="comic-caption-box" style="position:absolute;top:8px;left:8px;max-width:85%;background:#fff59d;border:2px solid #000;box-shadow:2px 2px 0 #000;padding:5px 10px;font-family:'Arial Black',sans-serif;font-size:11px;line-height:1.3;color:#000;z-index:5;text-transform:uppercase;">
+          <span style="background:#000;color:#ffe600;padding:1px 5px;margin-right:5px;border-radius:2px;font-size:9px;">${escapeHTML(parsed.panelTag)}</span>
+          ${escapeHTML(captionText)}
+        </div>
+        <div class="comic-sfx-burst" style="position:absolute;top:25px;right:15px;font-size:26px;font-weight:900;color:#ff1744;text-shadow:-2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 3px 3px 0 #ffeb3b;transform:rotate(-12deg);letter-spacing:0.06em;z-index:6;pointer-events:none;">
+          ${escapeHTML(parsed.sfx)}
+        </div>
+        ${artSvg}
+        ${parsed.dialogue ? `
+          <div class="comic-speech-balloon" style="position:absolute;bottom:10px;right:10px;max-width:78%;background:#ffffff;border:2.5px solid #000;box-shadow:3px 3px 0 #000;padding:7px 12px;border-radius:16px;font-family:'Comic Sans MS','Arial Black',sans-serif;font-size:11.5px;line-height:1.3;color:#000;font-weight:800;z-index:5;text-transform:uppercase;">
+            "${escapeHTML(parsed.dialogue)}"
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="lirea-comic-spread-page" style="width:100%;height:100%;background:#fbf8f0;padding:16px 18px;font-family:'Arial Black',Impact,sans-serif;color:#111;display:flex;flex-direction:column;justify-content:space-between;border:3px solid #111;box-sizing:border-box;">
+      <div class="comic-page-header" style="display:flex;align-items:center;justify-content:space-between;border-bottom:2.5px solid #000;padding-bottom:5px;margin-bottom:8px;">
+        <span style="font-size:13px;font-weight:900;color:#d50000;letter-spacing:0.08em;text-transform:uppercase;">${escapeHTML(book.title)}</span>
+        <span style="font-size:11px;font-weight:800;color:#333;letter-spacing:0.04em;text-transform:uppercase;">${escapeHTML(issueTitle)}</span>
+        <span style="background:#111;color:#ffeb3b;font-size:10px;padding:2px 6px;border-radius:3px;font-weight:900;">${escapeHTML(book.author || 'CLASSIC')}</span>
+      </div>
+
+      <div class="comic-panels-grid" style="flex:1;display:flex;flex-direction:column;gap:12px;justify-content:space-between;">
+        ${panelsHtml}
+      </div>
+
+      <div class="comic-page-footer" style="margin-top:8px;border-top:2px solid #000;padding-top:5px;display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:#555;text-transform:uppercase;">
+        <span>${escapeHTML(book.author || 'ARCHIVE')} • RESTORED GRAPHIC EDITION</span>
+        <span>PAGE ${pageNumber}</span>
+      </div>
+    </div>
+  `;
+}

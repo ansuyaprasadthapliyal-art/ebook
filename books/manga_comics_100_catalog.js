@@ -14,7 +14,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Golden Age Sci-Fi Milestone",
     "visuals": "Golden Age Comic",
     "format": "Golden Age Comic",
-    "coverUrl": "covers/book-free-25.jpg?v=manga1",
+    "coverUrl": "covers/comic-1.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Voyage Beyond the Nebula",
@@ -49,7 +49,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Cosmic Noir Classic",
     "visuals": "Golden Age Comic",
     "format": "Golden Age Comic",
-    "coverUrl": "covers/book-free-26.jpg?v=manga1",
+    "coverUrl": "covers/comic-2.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Voyage Beyond the Nebula",
@@ -84,7 +84,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Stellar Mystery Run",
     "visuals": "Golden Age Comic",
     "format": "Golden Age Comic",
-    "coverUrl": "covers/book-free-27.jpg?v=manga1",
+    "coverUrl": "covers/comic-3.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Voyage Beyond the Nebula",
@@ -119,7 +119,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Atomic Age Defender",
     "visuals": "Golden Age Comic",
     "format": "Golden Age Comic",
-    "coverUrl": "covers/book-free-28.jpg?v=manga1",
+    "coverUrl": "covers/comic-4.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Voyage Beyond the Nebula",
@@ -154,7 +154,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Interplanetary Fleet",
     "visuals": "Golden Age Comic",
     "format": "Golden Age Comic",
-    "coverUrl": "covers/book-free-29.jpg?v=manga1",
+    "coverUrl": "covers/comic-5.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Voyage Beyond the Nebula",
@@ -189,7 +189,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Ditko Sci-Fi Origins",
     "visuals": "Golden Age Comic",
     "format": "Golden Age Comic",
-    "coverUrl": "covers/book-free-30.jpg?v=manga1",
+    "coverUrl": "covers/comic-6.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Voyage Beyond the Nebula",
@@ -224,7 +224,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Deep Space Anthology",
     "visuals": "Golden Age Comic",
     "format": "Golden Age Comic",
-    "coverUrl": "covers/book-free-31.jpg?v=manga1",
+    "coverUrl": "covers/comic-7.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Voyage Beyond the Nebula",
@@ -259,7 +259,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Early Captain Atom Era",
     "visuals": "Golden Age Comic",
     "format": "Golden Age Comic",
-    "coverUrl": "covers/book-free-32.jpg?v=manga1",
+    "coverUrl": "covers/comic-8.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Voyage Beyond the Nebula",
@@ -294,7 +294,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Red Planet Hero",
     "visuals": "Golden Age Comic",
     "format": "Golden Age Comic",
-    "coverUrl": "covers/book-free-33.jpg?v=manga1",
+    "coverUrl": "covers/comic-9.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Voyage Beyond the Nebula",
@@ -329,7 +329,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Jetpack Pioneer",
     "visuals": "Golden Age Comic",
     "format": "Golden Age Comic",
-    "coverUrl": "covers/book-free-34.jpg?v=manga1",
+    "coverUrl": "covers/comic-10.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Voyage Beyond the Nebula",
@@ -364,7 +364,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Retro Rocket Age",
     "visuals": "Golden Age Comic",
     "format": "Golden Age Comic",
-    "coverUrl": "covers/book-free-35.jpg?v=manga1",
+    "coverUrl": "covers/comic-11.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Voyage Beyond the Nebula",
@@ -399,7 +399,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ 1950s UFO Phenomena",
     "visuals": "Golden Age Comic",
     "format": "Golden Age Comic",
-    "coverUrl": "covers/book-free-36.jpg?v=manga1",
+    "coverUrl": "covers/comic-12.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Voyage Beyond the Nebula",
@@ -434,7 +434,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Cold War Speculative Epic",
     "visuals": "Golden Age Comic",
     "format": "Golden Age Comic",
-    "coverUrl": "covers/book-free-37.jpg?v=manga1",
+    "coverUrl": "covers/comic-13.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Voyage Beyond the Nebula",
@@ -469,7 +469,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Cosmic Dimensions",
     "visuals": "Golden Age Comic",
     "format": "Golden Age Comic",
-    "coverUrl": "covers/book-free-38.jpg?v=manga1",
+    "coverUrl": "covers/comic-14.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Voyage Beyond the Nebula",
@@ -504,7 +504,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Masterpiece of Line Art",
     "visuals": "Newspaper Comic Strip",
     "format": "Newspaper Comic Strip",
-    "coverUrl": "covers/book-free-39.jpg?v=manga1",
+    "coverUrl": "covers/comic-15.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Voyage Beyond the Nebula",
@@ -539,7 +539,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Pre-Code Horror Benchmark",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-35.jpg?v=manga1",
+    "coverUrl": "covers/comic-16.jpg?v=comic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
@@ -574,7 +574,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ America's 1st Horror Comic",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-36.jpg?v=manga1",
+    "coverUrl": "covers/comic-17.jpg?v=comic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
@@ -609,7 +609,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Continuous Supernatural Hit",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-37.jpg?v=manga1",
+    "coverUrl": "covers/comic-18.jpg?v=comic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
@@ -644,7 +644,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Macabre Ghoul Tales",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-38.jpg?v=manga1",
+    "coverUrl": "covers/comic-19.jpg?v=comic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
@@ -679,7 +679,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Iconic Matt Baker Covers",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-39.jpg?v=manga1",
+    "coverUrl": "covers/comic-20.jpg?v=comic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
@@ -714,7 +714,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Crypt of Fear Classic",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-20.jpg?v=manga1",
+    "coverUrl": "covers/comic-21.jpg?v=comic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
@@ -749,7 +749,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Phantoms & Apparitions",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-21.jpg?v=manga1",
+    "coverUrl": "covers/comic-22.jpg?v=comic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
@@ -784,7 +784,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Supernatural Investigator",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-22.jpg?v=manga1",
+    "coverUrl": "covers/comic-23.jpg?v=comic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
@@ -819,7 +819,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Occult Curiosities",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-23.jpg?v=manga1",
+    "coverUrl": "covers/comic-24.jpg?v=comic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
@@ -854,7 +854,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Dark Island Curses",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-24.jpg?v=manga1",
+    "coverUrl": "covers/comic-25.jpg?v=comic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
@@ -889,7 +889,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Steve Ditko Horror Art",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-25.jpg?v=manga1",
+    "coverUrl": "covers/comic-26.jpg?v=comic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
@@ -924,7 +924,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Nightmarish Visions",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-26.jpg?v=manga1",
+    "coverUrl": "covers/comic-27.jpg?v=comic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
@@ -959,7 +959,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Graveyard Shivers",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-27.jpg?v=manga1",
+    "coverUrl": "covers/comic-28.jpg?v=comic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
@@ -994,7 +994,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Old Hag Narrator",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-28.jpg?v=manga1",
+    "coverUrl": "covers/comic-29.jpg?v=comic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
@@ -1029,7 +1029,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Vault of the Damned",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-29.jpg?v=manga1",
+    "coverUrl": "covers/comic-30.jpg?v=comic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
@@ -1064,7 +1064,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ 6 Million Copies Per Month",
     "visuals": "Golden Age Noir",
     "format": "Golden Age Noir",
-    "coverUrl": "covers/book-paid-50.jpg?v=manga1",
+    "coverUrl": "covers/comic-31.jpg?v=comic1",
     "chapters": [
       {
         "title": "Case File #1 · The Midnight Heist",
@@ -1099,7 +1099,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Joe Simon & Jack Kirby",
     "visuals": "Golden Age Noir",
     "format": "Golden Age Noir",
-    "coverUrl": "covers/book-paid-51.jpg?v=manga1",
+    "coverUrl": "covers/comic-32.jpg?v=comic1",
     "chapters": [
       {
         "title": "Case File #1 · The Midnight Heist",
@@ -1134,7 +1134,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ True Police Files",
     "visuals": "Golden Age Noir",
     "format": "Golden Age Noir",
-    "coverUrl": "covers/book-paid-52.jpg?v=manga1",
+    "coverUrl": "covers/comic-33.jpg?v=comic1",
     "chapters": [
       {
         "title": "Case File #1 · The Midnight Heist",
@@ -1169,7 +1169,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Legendary Shock Endings",
     "visuals": "Golden Age Noir",
     "format": "Golden Age Noir",
-    "coverUrl": "covers/book-paid-53.jpg?v=manga1",
+    "coverUrl": "covers/comic-34.jpg?v=comic1",
     "chapters": [
       {
         "title": "Case File #1 · The Midnight Heist",
@@ -1204,7 +1204,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Early Timely Detective",
     "visuals": "Golden Age Noir",
     "format": "Golden Age Noir",
-    "coverUrl": "covers/book-paid-54.jpg?v=manga1",
+    "coverUrl": "covers/comic-35.jpg?v=comic1",
     "chapters": [
       {
         "title": "Case File #1 · The Midnight Heist",
@@ -1239,7 +1239,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Mob Syndicate Exposé",
     "visuals": "Golden Age Noir",
     "format": "Golden Age Noir",
-    "coverUrl": "covers/book-paid-55.jpg?v=manga1",
+    "coverUrl": "covers/comic-36.jpg?v=comic1",
     "chapters": [
       {
         "title": "Case File #1 · The Midnight Heist",
@@ -1274,7 +1274,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Shadowy Gangland Drama",
     "visuals": "Golden Age Noir",
     "format": "Golden Age Noir",
-    "coverUrl": "covers/book-paid-56.jpg?v=manga1",
+    "coverUrl": "covers/comic-37.jpg?v=comic1",
     "chapters": [
       {
         "title": "Case File #1 · The Midnight Heist",
@@ -1309,7 +1309,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Infamous Syndicate Chronicles",
     "visuals": "Golden Age Noir",
     "format": "Golden Age Noir",
-    "coverUrl": "covers/book-paid-57.jpg?v=manga1",
+    "coverUrl": "covers/comic-38.jpg?v=comic1",
     "chapters": [
       {
         "title": "Case File #1 · The Midnight Heist",
@@ -1344,7 +1344,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Authentic Investigation",
     "visuals": "Golden Age Noir",
     "format": "Golden Age Noir",
-    "coverUrl": "covers/book-paid-58.jpg?v=manga1",
+    "coverUrl": "covers/comic-39.jpg?v=comic1",
     "chapters": [
       {
         "title": "Case File #1 · The Midnight Heist",
@@ -1379,7 +1379,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ FBI File Adaptations",
     "visuals": "Golden Age Noir",
     "format": "Golden Age Noir",
-    "coverUrl": "covers/book-paid-59.jpg?v=manga1",
+    "coverUrl": "covers/comic-40.jpg?v=comic1",
     "chapters": [
       {
         "title": "Case File #1 · The Midnight Heist",
@@ -1414,7 +1414,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Reformatory & Justice",
     "visuals": "Golden Age Noir",
     "format": "Golden Age Noir",
-    "coverUrl": "covers/book-paid-40.jpg?v=manga1",
+    "coverUrl": "covers/comic-41.jpg?v=comic1",
     "chapters": [
       {
         "title": "Case File #1 · The Midnight Heist",
@@ -1449,7 +1449,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Postwar City Sleuths",
     "visuals": "Golden Age Noir",
     "format": "Golden Age Noir",
-    "coverUrl": "covers/book-paid-41.jpg?v=manga1",
+    "coverUrl": "covers/comic-42.jpg?v=comic1",
     "chapters": [
       {
         "title": "Case File #1 · The Midnight Heist",
@@ -1484,7 +1484,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Relentless Detective Pursuits",
     "visuals": "Golden Age Noir",
     "format": "Golden Age Noir",
-    "coverUrl": "covers/book-paid-42.jpg?v=manga1",
+    "coverUrl": "covers/comic-43.jpg?v=comic1",
     "chapters": [
       {
         "title": "Case File #1 · The Midnight Heist",
@@ -1519,7 +1519,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Matt Baker Female Bandits",
     "visuals": "Golden Age Noir",
     "format": "Golden Age Noir",
-    "coverUrl": "covers/book-paid-43.jpg?v=manga1",
+    "coverUrl": "covers/comic-44.jpg?v=comic1",
     "chapters": [
       {
         "title": "Case File #1 · The Midnight Heist",
@@ -1554,7 +1554,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Rackets & Grifters Exposed",
     "visuals": "Golden Age Noir",
     "format": "Golden Age Noir",
-    "coverUrl": "covers/book-paid-44.jpg?v=manga1",
+    "coverUrl": "covers/comic-45.jpg?v=comic1",
     "chapters": [
       {
         "title": "Case File #1 · The Midnight Heist",
@@ -1589,7 +1589,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ 1st Female Comic Lead Title",
     "visuals": "Jungle Adventure",
     "format": "Jungle Adventure",
-    "coverUrl": "covers/book-free-85.jpg?v=manga1",
+    "coverUrl": "covers/comic-46.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -1624,7 +1624,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Over 160 Legendary Issues",
     "visuals": "Jungle Adventure",
     "format": "Jungle Adventure",
-    "coverUrl": "covers/book-free-86.jpg?v=manga1",
+    "coverUrl": "covers/comic-47.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -1659,7 +1659,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Safari & Lost Cities",
     "visuals": "Jungle Adventure",
     "format": "Jungle Adventure",
-    "coverUrl": "covers/book-free-87.jpg?v=manga1",
+    "coverUrl": "covers/comic-48.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -1694,7 +1694,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Acclaimed Matt Baker Artwork",
     "visuals": "Jungle Adventure",
     "format": "Jungle Adventure",
-    "coverUrl": "covers/book-free-88.jpg?v=manga1",
+    "coverUrl": "covers/comic-49.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -1729,7 +1729,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Movie Serial Adaptation",
     "visuals": "Jungle Adventure",
     "format": "Jungle Adventure",
-    "coverUrl": "covers/book-free-89.jpg?v=manga1",
+    "coverUrl": "covers/comic-50.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -1764,7 +1764,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ White Ape Kingdom",
     "visuals": "Jungle Adventure",
     "format": "Jungle Adventure",
-    "coverUrl": "covers/book-free-90.jpg?v=manga1",
+    "coverUrl": "covers/comic-51.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -1799,7 +1799,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ African Wildlands Protector",
     "visuals": "Jungle Adventure",
     "format": "Jungle Adventure",
-    "coverUrl": "covers/book-free-91.jpg?v=manga1",
+    "coverUrl": "covers/comic-52.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -1834,7 +1834,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Lost Civilization Queen",
     "visuals": "Jungle Adventure",
     "format": "Jungle Adventure",
-    "coverUrl": "covers/book-free-92.jpg?v=manga1",
+    "coverUrl": "covers/comic-53.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -1869,7 +1869,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Deep Amazon Expeditions",
     "visuals": "Jungle Adventure",
     "format": "Jungle Adventure",
-    "coverUrl": "covers/book-free-93.jpg?v=manga1",
+    "coverUrl": "covers/comic-54.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -1904,7 +1904,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Whip-Wielding Princess",
     "visuals": "Jungle Adventure",
     "format": "Jungle Adventure",
-    "coverUrl": "covers/book-free-94.jpg?v=manga1",
+    "coverUrl": "covers/comic-55.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -1939,7 +1939,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Golden Age Marvel Adventure",
     "visuals": "Jungle Adventure",
     "format": "Jungle Adventure",
-    "coverUrl": "covers/book-free-95.jpg?v=manga1",
+    "coverUrl": "covers/comic-56.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -1974,7 +1974,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Globe-Trotting Hunter",
     "visuals": "Jungle Adventure",
     "format": "Jungle Adventure",
-    "coverUrl": "covers/book-free-96.jpg?v=manga1",
+    "coverUrl": "covers/comic-57.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2009,7 +2009,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Leopard Clan Brother",
     "visuals": "Jungle Adventure",
     "format": "Jungle Adventure",
-    "coverUrl": "covers/book-free-97.jpg?v=manga1",
+    "coverUrl": "covers/comic-58.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2044,7 +2044,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Hidden Aztec Valley",
     "visuals": "Jungle Adventure",
     "format": "Jungle Adventure",
-    "coverUrl": "covers/book-free-98.jpg?v=manga1",
+    "coverUrl": "covers/comic-59.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2079,7 +2079,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Beast Master Companion",
     "visuals": "Jungle Adventure",
     "format": "Jungle Adventure",
-    "coverUrl": "covers/book-free-99.jpg?v=manga1",
+    "coverUrl": "covers/comic-60.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2114,7 +2114,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ #1 Most Prized Golden Age Comic",
     "visuals": "Golden Age Hero",
     "format": "Golden Age Hero",
-    "coverUrl": "covers/book-free-70.jpg?v=manga1",
+    "coverUrl": "covers/comic-61.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2149,7 +2149,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Original Blue Beetle",
     "visuals": "Golden Age Hero",
     "format": "Golden Age Hero",
-    "coverUrl": "covers/book-free-71.jpg?v=manga1",
+    "coverUrl": "covers/comic-62.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2184,7 +2184,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ All-Time Anti-Tyranny Classic",
     "visuals": "Golden Age Hero",
     "format": "Golden Age Hero",
-    "coverUrl": "covers/book-free-72.jpg?v=manga1",
+    "coverUrl": "covers/comic-63.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2219,7 +2219,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Hollywood Stunt Star Hero",
     "visuals": "Golden Age Hero",
     "format": "Golden Age Hero",
-    "coverUrl": "covers/book-free-73.jpg?v=manga1",
+    "coverUrl": "covers/comic-64.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2254,7 +2254,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Master of Fire Incarnate",
     "visuals": "Golden Age Hero",
     "format": "Golden Age Hero",
-    "coverUrl": "covers/book-free-74.jpg?v=manga1",
+    "coverUrl": "covers/comic-65.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2289,7 +2289,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Top-Selling War Aviation Hero",
     "visuals": "Golden Age Hero",
     "format": "Golden Age Hero",
-    "coverUrl": "covers/book-free-75.jpg?v=manga1",
+    "coverUrl": "covers/comic-66.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2324,7 +2324,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Burmese Tiger-Feral Hero",
     "visuals": "Golden Age Hero",
     "format": "Golden Age Hero",
-    "coverUrl": "covers/book-free-76.jpg?v=manga1",
+    "coverUrl": "covers/comic-67.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2359,7 +2359,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ 1st Human Super-Speedster",
     "visuals": "Golden Age Hero",
     "format": "Golden Age Hero",
-    "coverUrl": "covers/book-free-77.jpg?v=manga1",
+    "coverUrl": "covers/comic-68.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2394,7 +2394,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Nemesis of Crime Skull-Badge",
     "visuals": "Golden Age Hero",
     "format": "Golden Age Hero",
-    "coverUrl": "covers/book-free-78.jpg?v=manga1",
+    "coverUrl": "covers/comic-69.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2429,7 +2429,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Ghost of 1776 Ancestor",
     "visuals": "Golden Age Hero",
     "format": "Golden Age Hero",
-    "coverUrl": "covers/book-free-79.jpg?v=manga1",
+    "coverUrl": "covers/comic-70.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2464,7 +2464,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ 1st Female-Created Action Hero",
     "visuals": "Golden Age Hero",
     "format": "Golden Age Hero",
-    "coverUrl": "covers/book-free-80.jpg?v=manga1",
+    "coverUrl": "covers/comic-71.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2499,7 +2499,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Outsells Superman in 1944",
     "visuals": "Golden Age Hero",
     "format": "Golden Age Hero",
-    "coverUrl": "covers/book-free-81.jpg?v=manga1",
+    "coverUrl": "covers/comic-72.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2534,7 +2534,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Gyrosub Aerial Ace",
     "visuals": "Golden Age Hero",
     "format": "Golden Age Hero",
-    "coverUrl": "covers/book-free-82.jpg?v=manga1",
+    "coverUrl": "covers/comic-73.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2569,7 +2569,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Owl-Glider Nocturnal Sleuth",
     "visuals": "Golden Age Hero",
     "format": "Golden Age Hero",
-    "coverUrl": "covers/book-free-83.jpg?v=manga1",
+    "coverUrl": "covers/comic-74.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2604,7 +2604,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Flying Detective Duo",
     "visuals": "Golden Age Hero",
     "format": "Golden Age Hero",
-    "coverUrl": "covers/book-free-84.jpg?v=manga1",
+    "coverUrl": "covers/comic-75.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2639,7 +2639,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Fighter Pilots Over Britain",
     "visuals": "Aviation Adventure",
     "format": "Aviation Adventure",
-    "coverUrl": "covers/book-free-85.jpg?v=manga1",
+    "coverUrl": "covers/comic-76.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2674,7 +2674,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Commando War Action",
     "visuals": "Combat Adventure",
     "format": "Combat Adventure",
-    "coverUrl": "covers/book-free-86.jpg?v=manga1",
+    "coverUrl": "covers/comic-77.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2709,7 +2709,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Masked Frontier Marshal",
     "visuals": "Western Adventure",
     "format": "Western Adventure",
-    "coverUrl": "covers/book-free-87.jpg?v=manga1",
+    "coverUrl": "covers/comic-78.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2744,7 +2744,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Sherwood Outlaw Legend",
     "visuals": "Swashbuckler",
     "format": "Swashbuckler",
-    "coverUrl": "covers/book-free-88.jpg?v=manga1",
+    "coverUrl": "covers/comic-79.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2779,7 +2779,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Chivalric Armor & Lance",
     "visuals": "Swashbuckler",
     "format": "Swashbuckler",
-    "coverUrl": "covers/book-free-89.jpg?v=manga1",
+    "coverUrl": "covers/comic-80.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2814,7 +2814,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Blackbeard & Buccaneer Gold",
     "visuals": "High Seas Adventure",
     "format": "High Seas Adventure",
-    "coverUrl": "covers/book-free-90.jpg?v=manga1",
+    "coverUrl": "covers/comic-81.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2849,7 +2849,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Caribbean Corsair Fleet",
     "visuals": "High Seas Adventure",
     "format": "High Seas Adventure",
-    "coverUrl": "covers/book-free-91.jpg?v=manga1",
+    "coverUrl": "covers/comic-82.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2884,7 +2884,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Exmoor Bandit Romance",
     "visuals": "Illustrated Classic",
     "format": "Illustrated Classic",
-    "coverUrl": "covers/book-free-92.jpg?v=manga1",
+    "coverUrl": "covers/comic-83.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2919,7 +2919,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Camelot & Excalibur",
     "visuals": "Illustrated Classic",
     "format": "Illustrated Classic",
-    "coverUrl": "covers/book-free-93.jpg?v=manga1",
+    "coverUrl": "covers/comic-84.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2954,7 +2954,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Torquilstone Siege Epic",
     "visuals": "Illustrated Classic",
     "format": "Illustrated Classic",
-    "coverUrl": "covers/book-free-94.jpg?v=manga1",
+    "coverUrl": "covers/comic-85.jpg?v=comic1",
     "chapters": [
       {
         "title": "Chapter I · The Call to Justice",
@@ -2989,7 +2989,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ The First Modern Japanese Manga",
     "visuals": "Vintage Manga (B&W)",
     "format": "Vintage Manga (B&W)",
-    "coverUrl": "covers/book-free-6.jpg?v=manga1",
+    "coverUrl": "covers/comic-86.jpg?v=comic1",
     "chapters": [
       {
         "title": "Act I · The Traditional Opening (Taisho / Showa Era)",
@@ -3024,7 +3024,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Pioneer Manga Magazine",
     "visuals": "Vintage Manga (Color)",
     "format": "Vintage Manga (Color)",
-    "coverUrl": "covers/book-free-7.jpg?v=manga1",
+    "coverUrl": "covers/comic-87.jpg?v=comic1",
     "chapters": [
       {
         "title": "Act I · The Traditional Opening (Taisho / Showa Era)",
@@ -3059,7 +3059,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ 1st Manga with Speech Balloons",
     "visuals": "Vintage Manga (B&W)",
     "format": "Vintage Manga (B&W)",
-    "coverUrl": "covers/book-free-8.jpg?v=manga1",
+    "coverUrl": "covers/comic-88.jpg?v=comic1",
     "chapters": [
       {
         "title": "Act I · The Traditional Opening (Taisho / Showa Era)",
@@ -3094,7 +3094,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ World's 1st Superhero Manga",
     "visuals": "Kamishibai Manga",
     "format": "Kamishibai Manga",
-    "coverUrl": "covers/book-free-9.jpg?v=manga1",
+    "coverUrl": "covers/comic-89.jpg?v=comic1",
     "chapters": [
       {
         "title": "Act I · The Traditional Opening (Taisho / Showa Era)",
@@ -3129,7 +3129,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Taisho Era Comedy Classic",
     "visuals": "Vintage Manga (B&W)",
     "format": "Vintage Manga (B&W)",
-    "coverUrl": "covers/book-free-10.jpg?v=manga1",
+    "coverUrl": "covers/comic-90.jpg?v=comic1",
     "chapters": [
       {
         "title": "Act I · The Traditional Opening (Taisho / Showa Era)",
@@ -3164,7 +3164,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ The Origin of the Word 'Manga'",
     "visuals": "Woodblock Manga (B&W)",
     "format": "Woodblock Manga (B&W)",
-    "coverUrl": "covers/book-free-11.jpg?v=manga1",
+    "coverUrl": "covers/comic-91.jpg?v=comic1",
     "chapters": [
       {
         "title": "Act I · The Traditional Opening (Taisho / Showa Era)",
@@ -3199,7 +3199,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ The Ancient Ancestor of Manga",
     "visuals": "Ink Scroll Manga",
     "format": "Ink Scroll Manga",
-    "coverUrl": "covers/book-free-12.jpg?v=manga1",
+    "coverUrl": "covers/comic-92.jpg?v=comic1",
     "chapters": [
       {
         "title": "Act I · The Traditional Opening (Taisho / Showa Era)",
@@ -3234,7 +3234,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Pre-War Stray Dog Recruit",
     "visuals": "Vintage Manga (B&W)",
     "format": "Vintage Manga (B&W)",
-    "coverUrl": "covers/book-free-13.jpg?v=manga1",
+    "coverUrl": "covers/comic-93.jpg?v=comic1",
     "chapters": [
       {
         "title": "Act I · The Traditional Opening (Taisho / Showa Era)",
@@ -3269,7 +3269,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ South Seas Treasure Voyage",
     "visuals": "Vintage Manga (B&W)",
     "format": "Vintage Manga (B&W)",
-    "coverUrl": "covers/book-free-14.jpg?v=manga1",
+    "coverUrl": "covers/comic-94.jpg?v=comic1",
     "chapters": [
       {
         "title": "Act I · The Traditional Opening (Taisho / Showa Era)",
@@ -3304,7 +3304,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Modern Life Comic Strips",
     "visuals": "Vintage Manga (B&W)",
     "format": "Vintage Manga (B&W)",
-    "coverUrl": "covers/book-free-15.jpg?v=manga1",
+    "coverUrl": "covers/comic-95.jpg?v=comic1",
     "chapters": [
       {
         "title": "Act I · The Traditional Opening (Taisho / Showa Era)",
@@ -3339,7 +3339,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ CC-BY 4.0 Open-Source Webtoon",
     "visuals": "Vertical Webtoon (Color)",
     "format": "Vertical Webtoon (Color)",
-    "coverUrl": "covers/alice-in-wonderland.svg",
+    "coverUrl": "covers/comic-96.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Potions, Spells & Daily Chaos",
@@ -3374,7 +3374,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ Infinite Painted Canvas Webtoon",
     "visuals": "Digital Graphic Novel",
     "format": "Digital Graphic Novel",
-    "coverUrl": "covers/journey-center-earth.svg",
+    "coverUrl": "covers/comic-97.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Potions, Spells & Daily Chaos",
@@ -3409,7 +3409,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ CC-BY 3D/2D Illustrated Graphic",
     "visuals": "Color Graphic Novel",
     "format": "Color Graphic Novel",
-    "coverUrl": "covers/book-paid-8.jpg?v=manga1",
+    "coverUrl": "covers/comic-98.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Potions, Spells & Daily Chaos",
@@ -3444,7 +3444,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ CC-BY Sci-Fi Dystopia",
     "visuals": "Color Graphic Comic",
     "format": "Color Graphic Comic",
-    "coverUrl": "covers/book-paid-9.jpg?v=manga1",
+    "coverUrl": "covers/comic-99.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Potions, Spells & Daily Chaos",
@@ -3479,7 +3479,7 @@ window.MANGA_COMICS_100_BOOKS = [
     "rankBadge": "★ CC0 Public Domain Masterpiece",
     "visuals": "Modern Webcomic (Color)",
     "format": "Modern Webcomic (Color)",
-    "coverUrl": "covers/book-paid-10.jpg?v=manga1",
+    "coverUrl": "covers/comic-100.jpg?v=comic1",
     "chapters": [
       {
         "title": "Episode I · Potions, Spells & Daily Chaos",
