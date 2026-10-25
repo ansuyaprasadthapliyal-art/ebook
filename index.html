@@ -1104,6 +1104,54 @@
           </div>
         </section>
 
+        <!-- ========================================================
+             4. TOP 100 ALL-TIME BESTSELLERS SHOWCASE
+             ======================================================== -->
+        <section class="ph-recommended-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" id="ph-bestsellers-100-section">
+          <div class="ph-section-header flex items-baseline justify-between mb-6 pb-3 border-b border-paper-border">
+            <div>
+              <div class="inline-flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-amber-600 uppercase tracking-wider mb-2">
+                ★ Global Literary Phenomenon
+              </div>
+              <h2 class="ph-section-title font-serif text-2xl sm:text-3xl font-bold text-paper-text">100 All-Time Bestsellers</h2>
+              <p class="text-xs sm:text-sm text-paper-muted mt-1">World-renowned masterpieces, psychology, timeless philosophy &amp; record-shattering page turners</p>
+            </div>
+            <button type="button" class="ph-see-all text-xs sm:text-sm font-semibold text-paper-caramel hover:text-paper-caramel-hover transition-colors" id="btn-view-all-bestsellers" data-nav-mode="free">Browse All 100 &rsaquo;</button>
+          </div>
+
+          <!-- Bestseller Genre Filter Pills -->
+          <div class="ph-genre-pills flex flex-wrap items-center gap-2 mb-8" id="ph-bestseller-filter-pills">
+            <button type="button" class="ph-filter-pill active px-4 py-1.5 rounded-full text-xs font-semibold bg-paper-caramel text-white shadow-sm transition-all" data-bestseller-genre="all">
+              All 100 Bestsellers
+            </button>
+            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-bestseller-genre="classics">
+              Literary Giants (25)
+            </button>
+            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-bestseller-genre="mindset">
+              Mindset &amp; Psychology (25)
+            </button>
+            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-bestseller-genre="mystery">
+              Mystery &amp; Thriller (25)
+            </button>
+            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-bestseller-genre="philosophy">
+              Philosophy &amp; Wisdom (25)
+            </button>
+          </div>
+
+          <div class="ph-bestsellers-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="ph-bestsellers-grid">
+            <!-- Populated dynamically by app.js with Top 100 Bestsellers -->
+          </div>
+
+          <!-- Load More Bestsellers Control -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 pt-6 border-t border-paper-border/50" id="ph-bestsellers-load-more-container">
+            <button type="button" class="ph-btn-primary ph-caramel-btn !py-3 !px-8 text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all flex items-center gap-2" id="btn-load-more-bestsellers">
+              <span>Show All 100 Bestsellers</span>
+              <span class="ph-arrow text-base leading-none">&darr;</span>
+            </button>
+            <span class="text-xs text-paper-muted" id="ph-bestsellers-count-note">Showing curated collection &bull; Top 100 All-Time Bestsellers</span>
+          </div>
+        </section>
+
         
 
 
@@ -3710,6 +3758,7 @@
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="/books/trending_100_catalog.js"></script>
   <script src="/books/illustrated_100_catalog.js"></script>
+  <script src="/books/bestsellers_100_catalog.js"></script>
   <script src="/covers/cover_registry.js"></script>
   <script type="module" src="/src/main.js"></script>
   <script src="/cover_engine.js" defer></script>

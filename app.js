@@ -1337,6 +1337,51 @@ function buildCompleteLibraryCatalog() {
     });
   });
 
+  // Append verified 100 All-Time Bestsellers catalog
+  const bestsellersExtra = (typeof window !== 'undefined' && Array.isArray(window.BESTSELLER_100_BOOKS))
+    ? window.BESTSELLER_100_BOOKS
+    : [];
+
+  bestsellersExtra.forEach((item) => {
+    if (!item || !item.id) return;
+    if (catalog.some(b => b.id === item.id)) return;
+    const catMatch = catById[item.category] || rankedCategories[0];
+    const itemChaps = (fullBundle[item.id] && Array.isArray(fullBundle[item.id].chapters))
+      ? fullBundle[item.id].chapters
+      : (Array.isArray(item.chapters) && item.chapters.length > 0 ? item.chapters : [
+          {
+            title: `Chapter I · ${item.title}`,
+            paragraphs: [
+              `Unabridged Master Edition of "${item.title}" by ${item.author}.`,
+              `First published in ${item.year || 'Classic Era'}, this celebrated bestseller has captivated millions of readers worldwide with its timeless impact.`,
+              `Prepared and formatted with exquisite typography and reading comfort for the Liréa Sanctuary Collection.`
+            ]
+          }
+        ]);
+
+    catalog.push({
+      id: item.id,
+      number: item.number,
+      title: item.title,
+      author: item.author || 'Renowned Author',
+      format: item.format || 'Digital Bestseller Edition',
+      category: item.category || 'Classics',
+      genreGroup: item.genreGroup || 'classics',
+      rankBadge: item.rankBadge || `★ #${item.number || 1} Bestseller`,
+      tier: 'free',
+      price: 'FREE',
+      pages: item.pages || 240,
+      year: item.year,
+      rating: item.rating || 5.0,
+      visuals: item.visuals || 'Original Edition Plates',
+      customCoverUrl: item.coverUrl,
+      coverUrl: item.coverUrl,
+      coverGradient: catMatch ? catMatch.swatch : 'linear-gradient(135deg, #1d4e5f, #0b161e)',
+      chapters: itemChaps,
+      _fullLoaded: true
+    });
+  });
+
   // Append verified 100 Illustrated Classics from Gutenberg catalog
   const illustratedExtra = (typeof window !== 'undefined' && Array.isArray(window.ILLUSTRATED_100_BOOKS))
     ? window.ILLUSTRATED_100_BOOKS
@@ -15454,6 +15499,127 @@ if (closeDetailsBtn) {
       });
     }
 
+    // ========================================================
+    // Top 100 All-Time Bestsellers Catalog Engine
+    // ========================================================
+    const bestsellersGrid = document.getElementById('ph-bestsellers-grid');
+    const bestsellerFilterPills = document.querySelectorAll('#ph-bestseller-filter-pills .ph-filter-pill');
+    const loadMoreBestsellersBtn = document.getElementById('btn-load-more-bestsellers');
+    const viewAllBestsellersBtn = document.getElementById('btn-view-all-bestsellers');
+    const bestsellersCountNote = document.getElementById('ph-bestsellers-count-note');
+
+    let currentBestsellerGenre = 'all';
+    let isBestsellersFullyExpanded = false;
+
+    function getBestsellersCatalog() {
+      if (typeof window !== 'undefined' && Array.isArray(window.BESTSELLER_100_BOOKS) && window.BESTSELLER_100_BOOKS.length > 0) {
+        return window.BESTSELLER_100_BOOKS;
+      }
+      return [];
+    }
+
+    function createBestsellerCardHTML(b) {
+      const cover = b.coverUrl || 'covers/cover-fallback.svg';
+      const fallbackSvg = 'covers/cover-fallback.svg';
+      const visualsSummary = b.visuals || 'Unabridged Bestseller Edition';
+      const badgeText = b.rankBadge || '★ Bestseller';
+      return `
+        <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="${b.id}">
+          <div class="ph-cover-frame">
+            <img src="${cover}" alt="${escapeHTML(b.title)}" class="ph-book-img" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">
+          </div>
+          <div class="ph-card-content flex flex-col flex-1 justify-between">
+            <div>
+              <div class="ph-card-meta-row flex items-center justify-between mb-1">
+                <span class="ph-rating-badge inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ ${(b.rating || 4.9).toFixed(1)}</span>
+                <span class="ph-visuals-pill text-[11px] text-amber-700 font-medium line-clamp-1 max-w-[130px]" title="${escapeHTML(badgeText)}">${escapeHTML(badgeText)}</span>
+              </div>
+              <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-2 group-hover:text-paper-caramel transition-colors" title="${escapeHTML(b.title)}">${escapeHTML(b.title)}</h3>
+              <p class="ph-book-author text-xs text-paper-muted line-clamp-1" title="${escapeHTML(b.author)}">By : ${escapeHTML(b.author)} (${b.year || 'Classic'})</p>
+            </div>
+            <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
+              <span class="ph-book-price font-serif text-xs font-bold text-emerald-700">Free Reading &bull; ${b.pages || 240}p</span>
+              <button type="button" class="ph-btn-read blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="${b.id}">
+                <span>Read Free</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderBestsellersGrid() {
+      if (!bestsellersGrid) return;
+      const allBestsellers = getBestsellersCatalog();
+      if (allBestsellers.length === 0) return;
+
+      let filtered = allBestsellers;
+      if (currentBestsellerGenre !== 'all') {
+        filtered = allBestsellers.filter(b => b.genreGroup === currentBestsellerGenre);
+      }
+
+      const displayLimit = (currentBestsellerGenre === 'all' && !isBestsellersFullyExpanded) ? 24 : filtered.length;
+      const booksToRender = filtered.slice(0, displayLimit);
+
+      bestsellersGrid.innerHTML = booksToRender.map(createBestsellerCardHTML).join('');
+
+      if (bestsellersCountNote) {
+        bestsellersCountNote.textContent = `Showing ${booksToRender.length} of ${filtered.length} curated all-time bestsellers`;
+      }
+
+      if (loadMoreBestsellersBtn) {
+        if (currentBestsellerGenre !== 'all' || isBestsellersFullyExpanded || filtered.length <= displayLimit) {
+          loadMoreBestsellersBtn.style.display = 'none';
+        } else {
+          loadMoreBestsellersBtn.style.display = 'inline-flex';
+          loadMoreBestsellersBtn.innerHTML = `<span>Show All 100 Bestsellers (${filtered.length - displayLimit} more)</span><span class="ph-arrow text-base leading-none">&darr;</span>`;
+        }
+      }
+    }
+
+    // Bind bestseller filter pills
+    bestsellerFilterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        bestsellerFilterPills.forEach(p => {
+          p.classList.remove('active', 'bg-paper-caramel', 'text-white');
+          p.classList.add('bg-white', 'text-paper-text');
+        });
+        pill.classList.remove('bg-white', 'text-paper-text');
+        pill.classList.add('active', 'bg-paper-caramel', 'text-white');
+        currentBestsellerGenre = pill.getAttribute('data-bestseller-genre') || 'all';
+        renderBestsellersGrid();
+      });
+    });
+
+    // Load More Bestsellers click
+    if (loadMoreBestsellersBtn) {
+      loadMoreBestsellersBtn.addEventListener('click', () => {
+        isBestsellersFullyExpanded = true;
+        renderBestsellersGrid();
+      });
+    }
+
+    // Browse all 100 Bestsellers header button
+    if (viewAllBestsellersBtn) {
+      viewAllBestsellersBtn.addEventListener('click', () => {
+        currentBestsellerGenre = 'all';
+        isBestsellersFullyExpanded = true;
+        bestsellerFilterPills.forEach(p => {
+          if (p.getAttribute('data-bestseller-genre') === 'all') {
+            p.classList.add('active', 'bg-paper-caramel', 'text-white');
+            p.classList.remove('bg-white', 'text-paper-text');
+          } else {
+            p.classList.remove('active', 'bg-paper-caramel', 'text-white');
+            p.classList.add('bg-white', 'text-paper-text');
+          }
+        });
+        renderBestsellersGrid();
+        bestsellersGrid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    renderBestsellersGrid();
+
     // Unified Card & Read Free Click Delegation
     document.addEventListener('click', (e) => {
       const card = e.target.closest('.ph-arch-card, .ph-book-card, .ph-btn-read, .ph-btn-add-cart');
@@ -15478,7 +15644,9 @@ if (closeDetailsBtn) {
       if (!query) return;
 
       const cat = getIllustratedCatalog();
-      const match = cat.find(b => b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query));
+      const bestsellers = typeof getBestsellersCatalog === 'function' ? getBestsellersCatalog() : [];
+      const combined = [...cat, ...bestsellers];
+      const match = combined.find(b => b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query));
       if (match) {
         handleBookCardClick(match.id);
       } else {

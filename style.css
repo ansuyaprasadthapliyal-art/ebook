@@ -24421,7 +24421,8 @@ html:not(.authenticated) #main-site:not(.authenticated-active) {
    6. IMMACULATE SHADCN 3D EDITORIAL BOOK CARD & BULLETPROOF GRID
    Equal Heights, Strict 4-Column Layout, Pinned Baselines
    ======================================================== */
-.ph-recommended-grid {
+.ph-recommended-grid,
+.ph-bestsellers-grid {
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   gap: 28px 22px !important;
@@ -24432,21 +24433,24 @@ html:not(.authenticated) #main-site:not(.authenticated-active) {
 }
 
 @media (max-width: 1240px) {
-  .ph-recommended-grid {
+  .ph-recommended-grid,
+  .ph-bestsellers-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 22px 18px !important;
   }
 }
 
 @media (max-width: 860px) {
-  .ph-recommended-grid {
+  .ph-recommended-grid,
+  .ph-bestsellers-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 18px 14px !important;
   }
 }
 
 @media (max-width: 480px) {
-  .ph-recommended-grid {
+  .ph-recommended-grid,
+  .ph-bestsellers-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 12px 10px !important;
   }
