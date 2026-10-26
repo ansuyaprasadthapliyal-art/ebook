@@ -15623,16 +15623,16 @@ body {
 }
 
 /* ========================================================
-   GOOGLE PLAY BOOKS WEB READER - HIGH FIDELITY SPECIFICITY FIX
-   Ensures elevated centered book page card geometry across themes
+   GOOGLE PLAY BOOKS WEB & TABLET FULL-SCREEN IMMERSIVE SPREAD
+   Seamless edge-to-edge layout with minimal, refined margins
    ======================================================== */
 #reader-modal #reader-scroll-area.lirea-book-viewport,
 .reader-modal .lirea-book-viewport.gpb-book-viewport {
-  background-color: var(--gpb-reader-backdrop, #f1f3f4) !important;
+  background-color: var(--gpb-reader-backdrop, #18191c) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 64px 32px !important;
+  padding: 44px 10px 38px 10px !important;
   box-sizing: border-box !important;
   width: 100% !important;
   height: 100vh !important;
@@ -15642,9 +15642,24 @@ body {
   overscroll-behavior: none !important;
 }
 
+/* When HUD is hidden (immersive reading), expand to true edge-to-edge fullscreen */
+#reader-modal.hud-hidden #reader-scroll-area.lirea-book-viewport,
+.reader-modal.hud-hidden .lirea-book-viewport.gpb-book-viewport {
+  padding: 6px 10px !important;
+}
+
+@media (max-width: 679px) {
+  #reader-modal #reader-scroll-area.lirea-book-viewport,
+  .reader-modal .lirea-book-viewport.gpb-book-viewport,
+  #reader-modal.hud-hidden #reader-scroll-area.lirea-book-viewport,
+  .reader-modal.hud-hidden .lirea-book-viewport.gpb-book-viewport {
+    padding: 0 !important;
+  }
+}
+
 #reader-modal.is-sample:not(.hud-hidden) #reader-scroll-area,
 .reader-modal.is-sample:not(.hud-hidden) .lirea-book-viewport {
-  padding-top: 116px !important;
+  padding-top: 88px !important;
 }
 
 #reader-modal #reader-book-spread.lirea-book-stage,
@@ -15656,40 +15671,40 @@ body {
   justify-content: center !important;
   width: 100% !important;
   height: 100% !important;
-  max-height: calc(100vh - 128px) !important;
-  max-height: calc(100dvh - 128px) !important;
+  max-height: 100% !important;
+  max-width: 100% !important;
   margin: 0 auto !important;
   position: relative !important;
 }
 
-/* Single-page mode: Elevated Book Page Card (Standard 1 Page) */
+/* Single-page mode: Mobile Phone Full-Screen (1 Page Full, Edge-to-Edge) */
 #reader-modal #reader-book-spread[data-spread-layout="single"] #reader-content,
 #reader-modal #reader-book-spread[data-spread-layout="single"] .lirea-book-sheets,
 #reader-modal #reader-content[data-spread-layout="single"],
 .lirea-book-stage[data-spread-layout="single"] #reader-content {
-  width: min(880px, 94vw) !important;
-  max-width: 880px !important;
-  height: min(920px, calc(100vh - 84px)) !important;
-  max-height: 920px !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
   background: var(--book-paper, #ffffff) !important;
-  border-radius: 8px !important;
-  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.22), 0 8px 24px rgba(60, 64, 67, 0.12) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
   overflow: hidden !important;
   margin: 0 auto !important;
   display: block !important;
-  grid-template-columns: 1fr !important;
 }
 
 #reader-modal #reader-book-spread[data-spread-layout="single"] #reader-page-left,
 #reader-modal #reader-content[data-spread-layout="single"] #reader-page-left,
 .lirea-book-stage[data-spread-layout="single"] #reader-page-left {
-  width: 100% !important;
-  max-width: 880px !important;
-  height: 100% !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100dvh !important;
   background: var(--book-paper, #ffffff) !important;
-  border-radius: 8px !important;
+  border-radius: 0 !important;
   margin: 0 auto !important;
   display: flex !important;
+  padding: 16px 20px 14px 20px !important;
 }
 
 #reader-modal #reader-book-spread[data-spread-layout="single"] #reader-page-right,
@@ -15707,32 +15722,30 @@ body {
   border: none !important;
 }
 
-/* Full-page mode: Expansive Full Screen Reading (MS Word Full Page) */
+/* Full-page mode fallback */
 #reader-modal #reader-book-spread[data-spread-layout="wide"] #reader-content,
 #reader-modal #reader-book-spread[data-spread-layout="wide"] .lirea-book-sheets,
 #reader-modal #reader-content[data-spread-layout="wide"],
 .lirea-book-stage[data-spread-layout="wide"] #reader-content {
-  width: min(1380px, 96vw) !important;
-  max-width: 1380px !important;
-  height: min(920px, calc(100vh - 84px)) !important;
-  max-height: 920px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
   background: var(--book-paper, #ffffff) !important;
-  border-radius: 8px !important;
-  box-shadow: 0 1px 4px rgba(60, 64, 67, 0.22), 0 10px 30px rgba(60, 64, 67, 0.14) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 4px 28px rgba(0, 0, 0, 0.25) !important;
   overflow: hidden !important;
   margin: 0 auto !important;
   display: block !important;
-  grid-template-columns: 1fr !important;
 }
 
 #reader-modal #reader-book-spread[data-spread-layout="wide"] #reader-page-left,
 #reader-modal #reader-content[data-spread-layout="wide"] #reader-page-left,
 .lirea-book-stage[data-spread-layout="wide"] #reader-page-left {
   width: 100% !important;
-  max-width: 1380px !important;
   height: 100% !important;
   background: var(--book-paper, #ffffff) !important;
-  border-radius: 8px !important;
+  border-radius: 4px !important;
   margin: 0 auto !important;
   display: flex !important;
 }
@@ -15754,37 +15767,57 @@ body {
   height: 0 !important;
 }
 
-/* Double-page mode: Elevated Two-Page Spread (Covers Full Window) */
+/* Double-page mode: Google Play Books Elevated Seamless Two-Page Book (Laptop & Tablet) */
 #reader-modal #reader-book-spread[data-spread-layout="double"] #reader-content,
 #reader-modal #reader-book-spread[data-spread-layout="double"] .lirea-book-sheets,
 #reader-modal #reader-content[data-spread-layout="double"],
 .lirea-book-stage[data-spread-layout="double"] #reader-content {
-  width: min(1560px, 96vw) !important;
-  max-width: 1560px !important;
-  height: min(920px, calc(100vh - 84px)) !important;
-  max-height: 920px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
   background: transparent !important;
   display: flex !important;
-  gap: 20px !important;
-  box-shadow: none !important;
+  gap: 0 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 4px 28px rgba(0, 0, 0, 0.25), 0 1px 4px rgba(0, 0, 0, 0.14) !important;
+  overflow: hidden !important;
   margin: 0 auto !important;
 }
 
 #reader-modal #reader-book-spread[data-spread-layout="double"] .lirea-page,
 #reader-modal #reader-content[data-spread-layout="double"] .lirea-page,
 .lirea-book-stage[data-spread-layout="double"] .lirea-page {
-  flex: 1 !important;
+  flex: 1 1 50% !important;
   height: 100% !important;
   background: var(--book-paper, #ffffff) !important;
-  border-radius: 8px !important;
-  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.2), 0 8px 24px rgba(60, 64, 67, 0.1) !important;
   overflow: hidden !important;
   display: flex !important;
 }
 
-/* Page Inner Layout & FULL-PAGE TEXT ENGINE */
+/* Left page in 2-page spread: outer rounded corners + inner spine gutter gradient */
+#reader-modal #reader-book-spread[data-spread-layout="double"] #reader-page-left,
+#reader-modal #reader-content[data-spread-layout="double"] #reader-page-left,
+.lirea-book-stage[data-spread-layout="double"] #reader-page-left {
+  border-radius: 4px 0 0 4px !important;
+  box-shadow: inset -10px 0 16px -6px rgba(0, 0, 0, 0.09), inset -2px 0 4px rgba(0, 0, 0, 0.04) !important;
+  border-right: 1px solid rgba(0, 0, 0, 0.08) !important;
+  padding: 20px 24px 16px 32px !important;
+}
+
+/* Right page in 2-page spread: outer rounded corners + inner spine gutter gradient */
+#reader-modal #reader-book-spread[data-spread-layout="double"] #reader-page-right,
+#reader-modal #reader-content[data-spread-layout="double"] #reader-page-right,
+.lirea-book-stage[data-spread-layout="double"] #reader-page-right {
+  border-radius: 0 4px 4px 0 !important;
+  box-shadow: inset 10px 0 16px -6px rgba(0, 0, 0, 0.09), inset 2px 0 4px rgba(0, 0, 0, 0.04) !important;
+  border-left: 1px solid rgba(0, 0, 0, 0.05) !important;
+  padding: 20px 32px 16px 24px !important;
+}
+
+/* Page Inner Layout & FULL-PAGE TEXT ENGINE (Google Play Books Margin Optimization) */
 #reader-modal .lirea-page {
-  padding: var(--page-pad-top, 24px) var(--page-pad-x, 36px) var(--page-pad-bottom, 16px) !important;
+  padding: var(--page-pad-top, 20px) var(--page-pad-x, 26px) var(--page-pad-bottom, 14px) !important;
   box-sizing: border-box !important;
   color: var(--book-ink, #202124) !important;
   display: flex !important;
@@ -15794,16 +15827,16 @@ body {
 }
 
 #reader-modal .lirea-page-header {
-  height: 24px !important;
-  min-height: 24px !important;
+  height: 22px !important;
+  min-height: 22px !important;
   display: flex !important;
   align-items: center !important;
   font-family: var(--font-kindle-sans, 'Amazon Ember', -apple-system, sans-serif) !important;
-  font-size: 0.82rem !important;
+  font-size: 0.80rem !important;
   color: #70757a !important;
   letter-spacing: 0.02em !important;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
-  margin-bottom: 8px !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+  margin-bottom: 6px !important;
 }
 
 #reader-modal .lirea-page-body {
@@ -25813,3 +25846,16 @@ html:not(.authenticated) #main-site:not(.authenticated-active) {
 }
 
 
+
+
+/* GPB SPREAD BUTTON RESPONSIVENESS */
+@media (min-width: 680px) {
+  .gpb-layout-seg-btn[data-spread-mode="single"] {
+    display: none !important;
+  }
+}
+@media (max-width: 679px) {
+  .gpb-layout-seg-btn[data-spread-mode="double"] {
+    display: none !important;
+  }
+}

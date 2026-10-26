@@ -161,8 +161,7 @@
 #reader-modal.new-reader-engine[data-spread-layout="spread"] .lirea-page-right {
   flex: 1 1 50% !important;
   width: 50% !important;
-  max-width: 720px !important;
-  height: 100% !important;
+    height: 100% !important;
   box-sizing: border-box !important;
   display: flex !important;
   flex-direction: column !important;
@@ -326,3 +325,16 @@
   pointer-events: none !important;
 }
 
+
+
+/* Google Play Books Responsive Spread Control Enforcement */
+@media (min-width: 680px) {
+  [data-spread-mode="single"] {
+    display: none !important;
+  }
+}
+@media (max-width: 679px) {
+  [data-spread-mode="double"] {
+    display: none !important;
+  }
+}

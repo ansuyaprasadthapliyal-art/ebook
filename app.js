@@ -1676,7 +1676,7 @@ let readerSettings = loadJSON(STORAGE_KEYS.settings, {
   line: '1.65',
   textAlign: 'justify',
   nightLight: 'off',
-  spreadMode: 'auto',
+  spreadMode: 'double',
   width: '95%',
   lighting: 'daylight',
   brightness: 100
@@ -3549,7 +3549,7 @@ readerSettings = {
   theme: 'day',
   paperStock: 'day',
   viewMode: 'flowing', // 'flowing' | 'original'
-  spreadMode: 'single', // default to broad single-page mode
+  spreadMode: 'double', // default to 2 pages side-by-side on laptop/tablet
   font: 'bookerly', // Amazon Bookerly font default
   pageTransition: 'slide', // 'slide' (Kindle 180ms) | 'instant' (E-ink 0ms) | 'curl' (3D curl)
   size: DEFAULT_SIZE_SINGLE_PX, // broad comfortable single-page font
@@ -3582,7 +3582,7 @@ if (!readerSettings._kindleDefaultsV1) {
   readerSettings.line = DEFAULT_LINE_SPACING;
   readerSettings.textAlign = 'justify';
   readerSettings.alignLabel = 'Default';
-  readerSettings.spreadMode = 'single';
+  readerSettings.spreadMode = 'double';
   readerSettings._kindleDefaultsV1 = true;
 }
 
@@ -3786,26 +3786,28 @@ function getUniformPageTypography() {
   const baseFontSize = Math.max(12, Math.min(32, rawLayoutSize));
   const baseLineHeight = Math.max(1.25, Math.min(2.35, Number(readerSettings.line) || DEFAULT_LINE_SPACING));
 
-  let stageW = Math.round(vw * 0.96) - 16;
-  let stageH = Math.min(920, Math.max(480, vh - 84));
+  // Google Play Books Fullscreen Dimensions (Edge-to-edge, minimal outer margin)
+  let stageW = isPhoneViewport ? vw : Math.round(vw * 0.98);
+  let stageH = isPhoneViewport ? vh : Math.round(vh - 44);
 
   const sheetW = layoutMode === 'double'
-    ? Math.floor((Math.min(1560, stageW) - 20) / 2)
-    : (layoutMode === 'wide' ? Math.min(1380, stageW) : Math.min(880, stageW));
+    ? Math.floor(stageW / 2)
+    : stageW;
   const sheetH = stageH;
 
   const phoneFontFactor = (isPhoneViewport && layoutMode === 'single')
-    ? Math.max(0.70, Math.min(0.76, vw / 510))
-    : (isTabletViewport && layoutMode === 'single' ? 0.84 : 1);
+    ? Math.max(0.85, Math.min(0.94, vw / 420))
+    : 1.0;
   const fontSizePx = Number((baseFontSize * phoneFontFactor).toFixed(2));
-  const lineHeight = isPhoneViewport ? Math.min(baseLineHeight, 1.68) : baseLineHeight;
-  const paraGapEm = 0.45;
+  const lineHeight = isPhoneViewport ? Math.min(baseLineHeight, 1.62) : baseLineHeight;
+  const paraGapEm = 0.44;
 
-  const padTop = isPhoneViewport ? 14 : 24;
+  // Google Play Books style margins: refined padding, maximum readable text body
+  const padTop = isPhoneViewport ? 14 : 20;
   const padBottom = isPhoneViewport ? 12 : 16;
-  const padX = isPhoneViewport ? 16 : (layoutMode === 'double' ? 32 : 40);
-  const headerH = 32; // 24px + 8px margin
-  const footerH = 32; // 24px + 8px margin
+  const padX = isPhoneViewport ? 18 : 28;
+  const headerH = 26; // 20px header + 6px margin
+  const footerH = 24; // 18px footer + 6px margin
 
   const bodyWidthPx = Math.max(140, sheetW - padX * 2);
   const bodyHeightPx = Math.max(140, sheetH - padTop - padBottom - headerH - footerH);
@@ -3829,7 +3831,7 @@ function getUniformPageTypography() {
     lineHeight,
     paraGapEm,
     charsPerLine,
-    signature: `v16:${viewMode}:${layoutMode}:${fontSizePx}:${lineHeight}:${readerSettings.font || 'serif'}:${Math.round(bodyWidthPx)}x${Math.round(bodyHeightPx)}:${charsPerLine}`
+    signature: `v18_gpb:${viewMode}:${layoutMode}:${fontSizePx}:${lineHeight}:${readerSettings.font || 'serif'}:${Math.round(bodyWidthPx)}x${Math.round(bodyHeightPx)}:${charsPerLine}`
   };
 }
 
@@ -5301,15 +5303,12 @@ async function ensureFullBookLoaded(book, desiredPage = null) {
 }
 
 function getEffectiveSpreadLayout() {
-  if (readerSettings.spreadMode === 'wide') return 'wide';
-  if (readerSettings.spreadMode === 'single') return 'single';
-  if (readerSettings.spreadMode === 'double') {
-    if (window.innerWidth < 920) return 'single';
+  if (readerSettings.spreadMode === 'scroll') return 'scroll';
+  // Laptop, tablet, and big screen sizes (width >= 680px): ALWAYS 2 pages side by side only
+  if (window.innerWidth >= 680) {
     return 'double';
   }
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  if (vw >= 1100 && vw > vh * 1.05) return 'double';
+  // Mobile devices (width < 680px): ALWAYS one page full
   return 'single';
 }
 
@@ -11257,6 +11256,21 @@ function bindUIEvents() {
 
     if (!wasDragAllowed) {
       return;
+    }
+
+    // High-responsiveness Mobile / Tablet Swipe Left/Right
+    const isHorizontalSwipe = Math.abs(dx) >= 28 && Math.abs(dx) > Math.abs(dy) * 1.15 && elapsed < 800;
+    if (isHorizontalSwipe) {
+      pointerMoved = true;
+      if (dx < 0 && canTurnNextPage()) {
+        turnToNextPage();
+        clearPageCurlStyles();
+        return;
+      } else if (dx > 0 && canTurnPrevPage()) {
+        turnToPrevPage();
+        clearPageCurlStyles();
+        return;
+      }
     }
 
     if (activeCurlDirection) {
