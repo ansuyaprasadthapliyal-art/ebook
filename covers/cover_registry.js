@@ -3,7 +3,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
         "id": "book-focus-architecture",
         "isbn": "978-0-UCB-2026",
         "title": "The Attention Advantage",
-        "author": "Dr. Sahar Yousef",
+        "author": "Shivam Thapliyal (Inspired by Dr. Sahar Yousef)",
         "edition": "Liréa Premier Digital Edition",
         "publisher": "Liréa Publishing Group • UC Berkeley Haas Series",
         "localCoverUrl": "covers/book-focus-architecture.jpg?v=3",

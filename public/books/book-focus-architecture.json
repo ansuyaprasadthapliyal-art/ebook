@@ -1,7 +1,7 @@
 {
   "id": "book-focus-architecture",
-  "title": "The Attention Advantage: Reclaim Your Focus • Master Your Mind • Build a Better You",
-  "author": "Shivam Thapliyal (Inspired by Dr. Sahar Yousef)",
+  "title": "The Attention Advantage",
+  "author": "Shivam Thapliyal",
   "pdfUrl": "The_Attention_Advantage_Dr_Sahar_Yousef.pdf",
   "chapters": [
     {
@@ -1162,5 +1162,20 @@
         "Published by Liréa Publishing Group. Designed and typeset for the Liréa Digital Library.\nLiterata · Cinzel · Space Grotesk."
       ]
     }
-  ]
+  ],
+  "subtitle": "Reclaim Your Focus • Master Your Mind • Build a Better You",
+  "year": "2026",
+  "category": "Productivity",
+  "genreGroup": "mindset",
+  "genreLabel": "Founder Edition & Cognitive Sovereignty",
+  "pages": 175,
+  "rating": 5.0,
+  "rankBadge": "★ #1 Founder Masterpiece",
+  "visuals": "Sovereign Cognitive Architecture",
+  "coverUrl": "covers/book-focus-architecture.jpg?v=prev2",
+  "fullTextFile": "book-focus-architecture.json",
+  "tier": "free",
+  "price": "FREE",
+  "priceBadge": "FREE",
+  "format": "PDF"
 }

@@ -1409,36 +1409,43 @@ function buildCompleteLibraryCatalog() {
     });
   });
 
-  // TIER 3: Special Featured Books (Focus System Blueprint)
+  // TIER 3: Special Featured Books (Focus System Blueprint - Premier Founder Edition)
+  const focusAdvantageBook = {
+    id: 'book-focus-architecture',
+    title: 'The Attention Advantage',
+    subtitle: 'Reclaim Your Focus • Master Your Mind • Build a Better You',
+    author: 'Shivam Thapliyal',
+    format: 'PDF',
+    category: 'Productivity',
+    genreGroup: 'mindset',
+    genreLabel: 'Founder Masterpiece & Cognitive Sovereignty',
+    rankBadge: '★ #1 Founder Masterpiece',
+    tier: 'free',
+    price: 'FREE',
+    priceBadge: 'FREE',
+    pages: 175,
+    rating: 5.0,
+    coverUrl: 'covers/book-focus-architecture.jpg?v=prev2',
+    fullTextFile: 'book-focus-architecture.json',
+    coverGradient: 'linear-gradient(135deg, #0f3d3e, #1c6b6d)',
+    chapters: (typeof window !== 'undefined' && window.THE_ATTENTION_ADVANTAGE_DATA && window.THE_ATTENTION_ADVANTAGE_DATA.chapters) || fullBundle['book-focus-architecture']?.chapters || [],
+    _fullLoaded: true
+  };
   const focusBooks = [
+    focusAdvantageBook,
     {
-      id: 'book-focus-advantage',
-      title: 'The Attention Advantage',
-      author: 'Dr. Sahar Yousef & Lucas Miller (2026)',
-      format: 'PDF',
-      category: 'Productivity',
-      rankBadge: '#1 Focus Blueprint',
-      tier: 'free',
-      price: 'FREE',
-      coverGradient: 'linear-gradient(135deg, #0f3d3e, #1c6b6d)',
-      chapters: fullBundle['book-focus-advantage']?.chapters || [],
-      _fullLoaded: true
-    },
-    {
-      id: 'book-focus-architecture',
-      title: 'The Focus Architecture',
-      author: 'Dr. Sahar Yousef & Lucas Miller (2026)',
-      format: 'PDF',
-      category: 'Productivity',
-      rankBadge: '#2 Cognitive Systems',
-      tier: 'free',
-      price: 'FREE',
-      coverGradient: 'linear-gradient(135deg, #112d4e, #3f72af)',
-      chapters: fullBundle['book-focus-architecture']?.chapters || [],
-      _fullLoaded: true
+      ...focusAdvantageBook,
+      id: 'book-focus-advantage'
     }
   ];
   focusBooks.forEach(fb => tryAddBook(fb));
+  const exFIdx = libraryBooks.findIndex(b => b.id === 'book-focus-architecture');
+  if (exFIdx > 0) {
+    const [found] = libraryBooks.splice(exFIdx, 1);
+    libraryBooks.unshift(found);
+  } else if (exFIdx === -1) {
+    libraryBooks.unshift(focusAdvantageBook);
+  }
 
   // TIER 4: Category books & Trending books (Skip if work already exists)
   rankedCategories.forEach((cat, idx) => {
@@ -3239,7 +3246,7 @@ function renderBookshelf() {
   }
   const spotlightCard = document.getElementById('gpb-spotlight-card');
   if (spotlightCard) {
-    spotlightCard.style.display = 'none';
+    spotlightCard.style.display = (isHome && !q) ? 'flex' : 'none';
   }
   if (libraryMasterHeader) {
     libraryMasterHeader.style.display = 'none';

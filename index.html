@@ -757,9 +757,9 @@
                 <div class="ph-arch-card card-left hero-arch-card book-spine-effect w-32 sm:w-40 h-48 sm:h-60 bg-white shadow-book hover:-translate-y-2 hover:shadow-book-hover transition-all duration-300 cursor-pointer" data-book-id="pg-19033" data-book-slug="alice-in-wonderland" title="Alice's Adventures in Wonderland by Lewis Carroll (Illustrated by John Tenniel & Arthur Rackham)">
                   <img src="covers/alice-in-wonderland.svg" alt="Alice's Adventures in Wonderland by Lewis Carroll" class="ph-arch-img w-full h-full object-cover">
                 </div>
-                <!-- Arch 2: Treasure Island (Featured Center) -->
-                <div class="ph-arch-card card-center hero-arch-card book-spine-effect w-40 sm:w-48 h-60 sm:h-72 bg-white shadow-2xl -translate-y-4 hover:-translate-y-6 hover:shadow-book-hover transition-all duration-300 cursor-pointer z-10" data-book-id="pg-27780" data-book-slug="treasure-island" title="Treasure Island by Robert Louis Stevenson (Illustrated by N.C. Wyeth)">
-                  <img src="covers/treasure-island.svg" alt="Treasure Island by Robert Louis Stevenson" class="ph-arch-img w-full h-full object-cover">
+                <!-- Arch 2: The Attention Advantage by Shivam Thapliyal (Featured Center) -->
+                <div class="ph-arch-card card-center hero-arch-card book-spine-effect w-40 sm:w-48 h-60 sm:h-72 bg-white shadow-2xl -translate-y-4 hover:-translate-y-6 hover:shadow-book-hover transition-all duration-300 cursor-pointer z-10" data-book-id="book-focus-architecture" data-book-slug="the-attention-advantage" title="The Attention Advantage by Shivam Thapliyal (Inspired by Dr. Sahar Yousef)">
+                  <img src="covers/book-focus-architecture.jpg?v=prev2" alt="The Attention Advantage by Shivam Thapliyal" class="ph-arch-img w-full h-full object-cover">
                 </div>
                 <!-- Arch 3: The Adventures of Sherlock Holmes -->
                 <div class="ph-arch-card card-right hero-arch-card book-spine-effect w-32 sm:w-40 h-48 sm:h-60 bg-white shadow-book hover:-translate-y-2 hover:shadow-book-hover transition-all duration-300 cursor-pointer" data-book-id="pg-48320" data-book-slug="sherlock-holmes" title="The Adventures of Sherlock Holmes by Arthur Conan Doyle (Illustrated by Sidney Paget)">
@@ -780,6 +780,35 @@
              3. RECOMMENDED FOR YOU (UNIFORM 1 / 1.48 ASPECT RATIO)
              ======================================================== -->
         
+        
+        <!-- ========================================================
+             PREMIER SPOTLIGHT: THE ATTENTION ADVANTAGE (SHIVAM THAPLIYAL)
+             ======================================================== -->
+        <section id="gpb-spotlight-card" class="gpb-spotlight-card max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8" style="display:flex; cursor:pointer;" onclick="if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture');" aria-label="Premier Edition">
+          <div class="gpb-spotlight-meta">
+            <span class="gpb-spotlight-badge">&#9733; PREMIER MASTER EDITION &#9733; UNABRIDGED</span>
+            <h2 class="gpb-spotlight-title">The Attention Advantage</h2>
+            <p class="gpb-spotlight-sub">Reclaim Your Focus &bull; Master Your Mind &bull; Build a Better You &bull; By Shivam Thapliyal</p>
+            <div class="gpb-spotlight-rating-row">
+              <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span>5.0 (2,480 ratings)</span>
+              <span id="gpb-spotlight-pages">175 Pages (52,500+ Words)</span>
+              <span id="gpb-spotlight-price" style="background:#01875f; color:#ffffff; padding:3px 12px; border-radius:14px; font-weight:700; font-size:12px;">100% Free Access</span>
+            </div>
+            <div class="gpb-spotlight-actions">
+              <button type="button" class="gpb-spotlight-btn-primary" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture');">
+                Read Now
+              </button>
+              <button type="button" class="gpb-spotlight-btn-secondary" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture', 1);">
+                View Contents
+              </button>
+            </div>
+          </div>
+          <div class="gpb-spotlight-cover-art">
+            <img src="covers/book-focus-architecture.jpg?v=prev2" alt="The Attention Advantage by Shivam Thapliyal" onerror="this.src='covers/cover-fallback.svg'">
+          </div>
+        </section>
+
         <!-- ========================================================
              UNIVERSAL TIER SWITCHER BAR (ALL / FREE / PAID / MANGA)
              ======================================================== -->
@@ -1455,21 +1484,7 @@
           </div>
         </div>
 
-<!-- Legacy compatibility spotlight container -->
-        <section id="gpb-spotlight-card" class="gpb-spotlight-card" style="display:none;" aria-hidden="true">
-          <div class="gpb-spotlight-meta">
-            <span class="gpb-spotlight-badge">⭐ PREMIER EDITION • UNABRIDGED</span>
-            <h2 class="gpb-spotlight-title">The Attention Advantage</h2>
-            <p class="gpb-spotlight-sub">Reclaim Your Focus • Master Your Mind • Build a Better You.</p>
-            <div class="gpb-spotlight-rating-row">
-              <span id="gpb-spotlight-pages">210 Pages</span>
-              <span id="gpb-spotlight-price">Free Reading</span>
-            </div>
-          </div>
-          <div class="gpb-spotlight-cover-art">
-            <img src="covers/book-focus-architecture.jpg?v=prev1" alt="The Attention Advantage" onerror="this.src='covers/cover-fallback.svg'">
-          </div>
-        </section>
+
 
         <!-- Empty Home Canvas (Hidden) -->
         <div id="home-empty-section" class="home-empty-section" style="display:none;"></div>
@@ -3927,6 +3942,7 @@
   <script src="/books/illustrated_100_catalog.js"></script>
   <script src="/books/bestsellers_100_catalog.js"></script>
   <script src="/books/manga_comics_100_catalog.js"></script>
+  <script src="/books/the_attention_advantage.js"></script>
   <script src="/books/free_paid_catalog.js"></script>
   <script src="/covers/cover_registry.js"></script>
   <script type="module" src="/src/main.js"></script>
