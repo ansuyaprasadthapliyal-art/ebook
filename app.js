@@ -4440,9 +4440,8 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
       const remainingLines = maxLinesRegularPage - lineSum;
 
       if (item.kind === 'heading') {
-        // Check how many lines the heading + at least 2.5 lines of its first paragraph need
-        const minNeededForHeading = item.linesCost + 2.8 + (pageBlocks.length > 0 ? 0.5 : 0);
-        if (pageBlocks.length > 0 && remainingLines < minNeededForHeading) {
+        // Enforce book publishing rule: every chapter starts at the top of a fresh page
+        if (pageBlocks.length > 0) {
           break;
         }
         const targetPageNum = pages.length + 1;
@@ -5927,7 +5926,9 @@ function getRenderedPageContentHTML(book, pageNumber) {
     const tocItems = Array.isArray(book.toc) ? book.toc : [];
     const linksHtml = tocItems.map(item => `
       <button type="button" class="gpb-inline-toc-link" data-inline-toc-page="${item.pageNumber}">
-        ${escapeHTML(item.title)}
+        <span class="gpb-inline-toc-title">${escapeHTML(item.title)}</span>
+        <span class="gpb-inline-toc-dots" aria-hidden="true"></span>
+        <span class="gpb-inline-toc-folio">${item.pageNumber}</span>
       </button>
     `).join('');
     html = `
@@ -6190,9 +6191,32 @@ function populateSheetElement(sheetEl, headerEl, bodyEl, footerEl, book, pageNum
   const pageObj = book.pages[pageNum - 1];
   const layoutMode = getEffectiveSpreadLayout();
   const isCoverOrBlank = pageObj.type === 'cover' || pageObj.type === 'blank-verso';
+  const isBlindFolio = isCoverOrBlank ||
+    pageObj.type === 'title-page' ||
+    pageObj.type === 'copyright-page' ||
+    pageObj.type === 'disclaimer-page' ||
+    pageObj.type === 'dedication-page' ||
+    pageObj.type === 'inline-toc' ||
+    (Array.isArray(pageObj.blocks) && pageObj.blocks.some(b => b.type === 'chapter-heading'));
 
   if (headerEl) {
-    headerEl.textContent = '';
+    const headerParent = headerEl.closest('.lirea-page-header');
+    if (isBlindFolio) {
+      headerEl.textContent = '';
+      if (headerParent) headerParent.style.visibility = 'hidden';
+    } else {
+      if (headerParent) headerParent.style.visibility = 'visible';
+      if (layoutMode === 'single') {
+        const cleanChapter = String(pageObj.chapterTitle || book.title || '').replace(/\[\d+\]/g, '').trim();
+        headerEl.textContent = cleanChapter.toUpperCase();
+      } else if (side === 'left') {
+        const cleanAuthor = String(book.author || book.title || '').replace(/\([^)]*\)/g, '').trim();
+        headerEl.textContent = cleanAuthor.toUpperCase();
+      } else {
+        const cleanChapter = String(pageObj.chapterTitle || book.title || '').replace(/\[\d+\]/g, '').trim();
+        headerEl.textContent = cleanChapter.toUpperCase();
+      }
+    }
   }
   bodyEl.innerHTML = getRenderedPageContentHTML(book, pageNum);
 
@@ -6203,11 +6227,11 @@ function populateSheetElement(sheetEl, headerEl, bodyEl, footerEl, book, pageNum
       const pagesLeftStr = getPagesLeftInChapterLabel(book, pageNum);
       const pct = totalPages > 1 ? Math.min(100, Math.max(1, Math.round((pageNum / totalPages) * 100))) : 100;
       if (layoutMode === 'single') {
-        footerEl.innerHTML = `<span>${escapeHTML(pagesLeftStr)}</span><span>${pct}%</span>`;
+        footerEl.innerHTML = `<span class="lirea-folio-num">Page ${pageNum}</span><span class="lirea-folio-meta">${escapeHTML(pagesLeftStr)} &bull; ${pct}%</span>`;
       } else if (side === 'left') {
-        footerEl.textContent = pagesLeftStr;
+        footerEl.innerHTML = `<span class="lirea-folio-num">${pageNum}</span><span class="lirea-folio-meta">${escapeHTML(pagesLeftStr)}</span>`;
       } else {
-        footerEl.textContent = `${pct}%`;
+        footerEl.innerHTML = `<span class="lirea-folio-meta">${pct}%</span><span class="lirea-folio-num">${pageNum}</span>`;
       }
     }
   }
