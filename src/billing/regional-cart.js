@@ -1195,7 +1195,10 @@ export function initRegionalCartModule() {
         videoModal.style.display = 'flex';
         videoModal.setAttribute('aria-hidden', 'false');
         if (ambientVideoEl) {
-          ambientVideoEl.currentTime = 0;
+        if (!ambientVideoEl.src) {
+          ambientVideoEl.src = 'videos/laptop/scene-1-lotus.mp4?v=3';
+        }
+        ambientVideoEl.currentTime = 0;
           ambientVideoEl.play().catch(() => {});
         }
       }

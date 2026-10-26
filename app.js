@@ -158,32 +158,29 @@ window.addEventListener('resize', () => {
 // 2. OPENING VIDEO CONTROLLER (16:9 LAPTOP/TABLET & 9:16 MOBILE)
 // ========================================================
 const LANDSCAPE_POOL = [
-  'videos/laptop/scene-1-lotus.mp4?v=2',      // 1. Red Lotus Blooms Into Logo (68% Logo + Seamless Blend)
-  'videos/laptop/scene-2-gold-dust.mp4?v=2',  // 2. Gold Dust Forming Red Wax
-  'videos/laptop/scene-3-silk.mp4?v=2',       // 3. Silk Forms Red Wax Seal
-  'videos/laptop/scene-4-light.mp4?v=2',      // 4. Light Splitting Into Wax Seal
-  'videos/laptop/scene-5-wax-reveal.mp4?v=2'  // 5. Wax Seal Brand Reveal
+  'videos/laptop/scene-3-silk.mp4?v=3',       // 1. Silk Forms Red Wax Seal (~980KB lightweight)
+  'videos/laptop/scene-4-light.mp4?v=3',      // 2. Light Splitting Into Wax Seal (~1MB)
+  'videos/laptop/scene-5-wax-reveal.mp4?v=3', // 3. Wax Seal Brand Reveal (~1MB)
+  'videos/laptop/scene-1-lotus.mp4?v=3'       // 4. Red Lotus Blooms Into Logo (~1.3MB)
 ];
 
 const VIDEO_CONFIG = {
   mobile: {
-    primaryFirstVisit: 'videos/mobile/scene-1-sparks.mp4?v=2',
+    primaryFirstVisit: 'videos/mobile/scene-6-curtains.mp4?v=3',
     pool: [
-      'videos/mobile/scene-1-sparks.mp4?v=2',
-      'videos/mobile/scene-2-petals.mp4?v=2',
-      'videos/mobile/scene-3-ink.mp4?v=2',
-      'videos/mobile/scene-4-clock.mp4?v=2',
-      'videos/mobile/scene-5-wax.mp4?v=2',
-      'videos/mobile/scene-6-curtains.mp4?v=2'
+      'videos/mobile/scene-6-curtains.mp4?v=3',
+      'videos/mobile/scene-2-petals.mp4?v=3',
+      'videos/mobile/scene-5-wax.mp4?v=3',
+      'videos/mobile/scene-3-ink.mp4?v=3'
     ],
-    visitedKey: 'ebook_mobile_visited_v2',
-    lastVideoKey: 'ebook_mobile_last_video_v2'
+    visitedKey: 'ebook_mobile_visited_v3',
+    lastVideoKey: 'ebook_mobile_last_video_v3'
   },
   laptop: {
-    primaryFirstVisit: 'videos/laptop/scene-1-lotus.mp4?v=2',
+    primaryFirstVisit: 'videos/laptop/scene-3-silk.mp4?v=3',
     pool: LANDSCAPE_POOL,
-    visitedKey: 'ebook_widescreen_visited_v2',
-    lastVideoKey: 'ebook_widescreen_last_video_v2'
+    visitedKey: 'ebook_widescreen_visited_v3',
+    lastVideoKey: 'ebook_widescreen_last_video_v3'
   }
 };
 
@@ -366,12 +363,24 @@ function initVideoPlayer() {
     });
   }
 
-  // Safety fallback watchdog (25s) — only fires if video genuinely fails to play
+  // Snappy fallback watchdog (2.2s) — ensures zero slow loading hang
   setTimeout(() => {
     if (isIntroActive && (!introVideo.currentTime || introVideo.paused)) {
       finishIntro(false);
     }
-  }, 25000);
+  }, 2200);
+
+  // Buffer-stall protection
+  let appStallTimer = null;
+  introVideo.addEventListener('waiting', () => {
+    if (appStallTimer) clearTimeout(appStallTimer);
+    appStallTimer = setTimeout(() => {
+      if (isIntroActive) finishIntro(false);
+    }, 1400);
+  });
+  introVideo.addEventListener('playing', () => {
+    if (appStallTimer) clearTimeout(appStallTimer);
+  });
 }
 
 function activateHomeTabAfterIntro() {

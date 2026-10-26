@@ -72,7 +72,15 @@
       preload="auto">
       Your browser does not support HTML5 video.
     </video>
-    
+    <div class="intro-controls-corner" id="intro-controls-corner">
+      <button type="button" id="intro-speaker-toggle-btn" class="intro-speaker-toggle-btn" aria-label="Unmute audio" aria-pressed="false">
+        <span id="intro-speaker-icon">🔇</span>
+      </button>
+      <button type="button" id="intro-skip-corner-btn" class="intro-skip-corner-btn" aria-label="Skip intro and enter sanctuary">
+        <span>Skip</span>
+        <span class="skip-arrow">→</span>
+      </button>
+    </div>
   </div>
   <script>
     (function () {
@@ -111,23 +119,31 @@
       var h = window.innerHeight || 768;
       var shortSide = Math.min(w, h);
       var isMobile = (w < 680 || shortSide <= 540) && !(/iPad|Tablet/i.test(navigator.userAgent || ''));
+      // Session Fast-Pass: skip intro video on repeat navigations or reloads in same session
+      try {
+        if (sessionStorage.getItem('lirea_intro_seen_session') === 'true') {
+          triggerEnter();
+          return;
+        }
+        sessionStorage.setItem('lirea_intro_seen_session', 'true');
+      } catch (e) {}
+
       var pool = isMobile
         ? [
-            'videos/mobile/scene-1-sparks.mp4?v=2',
-            'videos/mobile/scene-2-petals.mp4?v=2',
-            'videos/mobile/scene-3-ink.mp4?v=2',
-            'videos/mobile/scene-4-clock.mp4?v=2',
-            'videos/mobile/scene-5-wax.mp4?v=2',
-            'videos/mobile/scene-6-curtains.mp4?v=2'
+            // Curated lightweight mobile scenes (2.4MB - 2.8MB, removed 4.6MB heavy sparks)
+            'videos/mobile/scene-6-curtains.mp4?v=3',
+            'videos/mobile/scene-2-petals.mp4?v=3',
+            'videos/mobile/scene-5-wax.mp4?v=3',
+            'videos/mobile/scene-3-ink.mp4?v=3'
           ]
         : [
-            'videos/laptop/scene-1-lotus.mp4?v=2',
-            'videos/laptop/scene-2-gold-dust.mp4?v=2',
-            'videos/laptop/scene-3-silk.mp4?v=2',
-            'videos/laptop/scene-4-light.mp4?v=2',
-            'videos/laptop/scene-5-wax-reveal.mp4?v=2'
+            // Curated lightweight widescreen scenes (~980KB - 1.3MB, removed 2.6MB heavy gold-dust)
+            'videos/laptop/scene-3-silk.mp4?v=3',
+            'videos/laptop/scene-4-light.mp4?v=3',
+            'videos/laptop/scene-5-wax-reveal.mp4?v=3',
+            'videos/laptop/scene-1-lotus.mp4?v=3'
           ];
-      var lastKey = isMobile ? 'ebook_mobile_last_video_v2' : 'ebook_widescreen_last_video_v2';
+      var lastKey = isMobile ? 'ebook_mobile_last_video_v3' : 'ebook_widescreen_last_video_v3';
       var lastVid = null;
       try { lastVid = localStorage.getItem(lastKey); } catch (e) {}
       var candidates = (pool.length > 1 && lastVid) ? pool.filter(function (x) { return x !== lastVid; }) : pool;
@@ -155,7 +171,10 @@
         if (speakerIcon) speakerIcon.textContent = isMuted ? '🔇' : '🔊';
       }
 
+      var hasEntered = false;
       function triggerEnter() {
+        if (hasEntered) return;
+        hasEntered = true;
         document.body.classList.remove('intro-playing');
         if (window.finishIntro) {
           window.finishIntro(false);
@@ -175,7 +194,7 @@
       v.addEventListener('ended', triggerEnter);
       v.addEventListener('error', function() { triggerEnter(); });
 
-      // Clear Skip button goes straight to Home
+      // Immediate Skip button responsiveness
       if (skipBtn) {
         skipBtn.addEventListener('click', function(e) {
           e.stopPropagation();
@@ -197,19 +216,36 @@
         });
       }
 
-      // Safety watchdog: only triggers if video genuinely fails to play (25s fallback)
-      setTimeout(function() {
-        var c = document.getElementById('intro-container');
-        if (c && c.style.display !== 'none' && (!v.currentTime || v.paused)) {
+      // Fast watchdog: if network is slow and video has not started playing within 2.2s, seamlessly enter site
+      var startTimeout = setTimeout(function() {
+        if (!hasStartedPlaying || v.paused || !v.currentTime) {
           triggerEnter();
         }
-      }, 25000);
+      }, 2200);
 
+      // Buffer-stall protection: if playback starts but freezes due to slow network for > 1.4s, don't trap user
+      var stallTimeout = null;
+      v.addEventListener('waiting', function() {
+        if (stallTimeout) clearTimeout(stallTimeout);
+        stallTimeout = setTimeout(function() {
+          triggerEnter();
+        }, 1400);
+      });
+      v.addEventListener('playing', function() {
+        clearTimeout(startTimeout);
+        if (stallTimeout) clearTimeout(stallTimeout);
+        hasStartedPlaying = true;
+        if (speakerBtn) speakerBtn.removeAttribute('hidden');
+        syncSpeakerUI();
+      });
+
+      var hasStartedPlaying = false;
       function startSmoothPlay() {
-        if (!v.paused) return;
+        if (hasStartedPlaying || v.ended || hasEntered) return;
         var p = v.play();
         if (p && typeof p.then === 'function') {
           p.then(function () {
+            hasStartedPlaying = true;
             window.__lireaIntroAutoplayState = 'playing';
             if (speakerBtn) speakerBtn.removeAttribute('hidden');
             syncSpeakerUI();
@@ -222,14 +258,12 @@
         }
       }
 
-      if (v.readyState >= 3) {
+      if (v.readyState >= 2) {
         startSmoothPlay();
       } else {
-        v.addEventListener('canplay', function onCanPlay() {
-          v.removeEventListener('canplay', onCanPlay);
-          startSmoothPlay();
-        }, { once: true });
-        setTimeout(startSmoothPlay, 350);
+        v.addEventListener('loadeddata', startSmoothPlay, { once: true });
+        v.addEventListener('canplay', startSmoothPlay, { once: true });
+        setTimeout(startSmoothPlay, 200);
       }
     })();
   </script>
@@ -4020,9 +4054,7 @@
     <div class="ambient-video-backdrop" id="ambient-video-backdrop"></div>
     <div class="ambient-video-card">
       <button type="button" id="close-ambient-video-btn" class="ambient-video-close" aria-label="Close Video">✕</button>
-      <video id="ambient-modal-video" class="ambient-modal-video" playsinline controls loop>
-        <source src="videos/laptop/scene-1-lotus.mp4?v=2" type="video/mp4">
-      </video>
+      <video id="ambient-modal-video" class="ambient-modal-video" playsinline controls loop preload="none"></video>
     </div>
   </div>
 
