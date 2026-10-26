@@ -1439,12 +1439,12 @@ function buildCompleteLibraryCatalog() {
     }
   ];
   focusBooks.forEach(fb => tryAddBook(fb));
-  const exFIdx = libraryBooks.findIndex(b => b.id === 'book-focus-architecture');
+  const exFIdx = catalog.findIndex(b => b.id === 'book-focus-architecture');
   if (exFIdx > 0) {
-    const [found] = libraryBooks.splice(exFIdx, 1);
-    libraryBooks.unshift(found);
+    const [found] = catalog.splice(exFIdx, 1);
+    catalog.unshift(found);
   } else if (exFIdx === -1) {
-    libraryBooks.unshift(focusAdvantageBook);
+    catalog.unshift(focusAdvantageBook);
   }
 
   // TIER 4: Category books & Trending books (Skip if work already exists)
