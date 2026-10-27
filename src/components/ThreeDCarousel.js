@@ -1,457 +1,436 @@
 import * as THREE from 'three';
 
 /**
- * Liréa Books — 3D Hardcover Book Carousel Engine
- * 100% faithful replication of the Framer 3D Book Carousel
- * (https://www.framer.com/marketplace/components/3d-book-carousel/)
- *
+ * ThreeDBookCarousel — 100% Faithful Replica of Framer 3D Book Carousel Component (by Ameva)
+ * 
  * Features:
- * - True 3D Hardcover Book meshes with realistic thickness, spine, and paper edge textures
- * - Smooth cylindrical arc layout with depth falloff and soft contact floor shadows
- * - Interactive click-to-center raycasting with spring-damped lerp kinematics
- * - Touch & pointer drag physics with inertial snap-to-center
- * - Center book click-to-read integration with Liréa's reader
+ * - Exact physical book dimensions (width: 4, height: 6, thickness: 0.4)
+ * - Exact continuous UV wrap texture mapping across book faces
+ * - Procedural radial gradient contact drop shadows underneath each book
+ * - Cylindrical arc curve layout with baseRotation = 59 deg & gap = 3.7
+ * - Studio three-point lighting rig (Ambient + Key + Cool Rim + Warm Fill)
+ * - ACESFilmic tone mapping with 1.12 exposure
+ * - Spring kinematics with momentum decay (0.92), drag speed (1.6), and snap-to-center
+ * - Click-to-center raycasting: side book centers smoothly, center book triggers read action
+ * - Horizontal drag with pointer capture, wheel navigation, and autoplay drift
  */
-
 export class ThreeDBookCarousel {
-  constructor(containerEl, options = {}) {
-    this.container = containerEl;
-    if (!this.container) return;
+  constructor(container, options = {}) {
+    this.container = container;
+    this.options = options;
 
-    this.options = Object.assign({
-      books: [],
-      radius: 7.2,
-      angleStep: 0.34,
-      bookWidth: 2.35,
-      bookHeight: 3.40,
-      bookDepth: 0.34,
-      onSelectBook: null,
-      onCenterChange: null
-    }, options);
+    // Exact Framer default parameters
+    this.books = options.books || [];
+    this.bookWidth = options.bookWidth ?? 4;
+    this.bookHeight = options.bookHeight ?? 6;
+    this.thickness = options.thickness ?? 0.4;
+    this.gap = options.gap ?? 3.7;
+    this.curve = options.curve ?? 0.6;
+    this.baseRotation = options.baseRotation ?? 59;
+    this.offsetY = options.offsetY ?? 0;
 
-    this.books = this.options.books || [];
-    this.bookMeshes = [];
-    this.shadowMeshes = [];
-    this.currentIndex = 0;
-    this.currentOffset = 0;
+    this.dragSpeed = options.dragSpeed ?? 1.6;
+    this.momentum = options.momentum ?? 0.92;
+    this.autoplaySpeed = options.autoplaySpeed ?? 0.55;
+    this.snapToCenter = options.snapToCenter ?? true;
+
+    this.lightIntensity = options.lightIntensity ?? 1.2;
+    this.shadowOpacity = options.shadowOpacity ?? 0.65;
+    this.sheen = options.sheen ?? 0.55;
+
+    this.cameraZ = options.cameraZ ?? 13.5;
+    this.fov = options.fov ?? 50;
+    this.tiltAngle = options.tiltAngle ?? 2;
+
+    this.onCenterChange = options.onCenterChange || null;
+    this.onSelectBook = options.onSelectBook || null;
+
+    // Kinematics & state
     this.targetOffset = 0;
-
-    this.isDragging = false;
-    this.startX = 0;
-    this.dragStartOffset = 0;
-    this.pointerMoved = false;
+    this.currentOffset = 0;
     this.velocity = 0;
-    this.lastPointerX = 0;
-    this.lastPointerTime = 0;
+    this.isDragging = false;
+    this.hasMoved = false;
+    this.startX = 0;
+    this.startY = 0;
+    this.lastX = 0;
+    this.lastTime = 0;
+    this.startOffset = 0;
+    this.lastCenterIndex = -1;
+    this.disposed = false;
 
-    this.raycaster = new THREE.Raycaster();
-    this.pointer = new THREE.Vector2();
+    this.bookGroups = [];
+    this.textures = {};
 
-    this.textureLoader = new THREE.TextureLoader();
-    this.paperTexture = this.createProceduralPaperTexture();
-    this.shadowTexture = this.createProceduralShadowTexture();
-
-    this.initScene();
-    this.createBooks();
-    this.bindEvents();
-    this.animate();
+    this.init();
   }
 
-  createProceduralPaperTexture() {
-    const canvas = document.createElement('canvas');
-    canvas.width = 128;
-    canvas.height = 256;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#f7f2e8';
-    ctx.fillRect(0, 0, 128, 256);
+  init() {
+    const width = this.container.clientWidth || 1200;
+    const height = this.container.clientHeight || 500;
 
-    ctx.strokeStyle = '#e6decb';
-    ctx.lineWidth = 1;
-    for (let y = 3; y < 256; y += 4) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(128, y);
-      ctx.stroke();
-    }
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.RepeatWrapping;
-    return tex;
-  }
-
-  createProceduralShadowTexture() {
-    const canvas = document.createElement('canvas');
-    canvas.width = 256;
-    canvas.height = 256;
-    const ctx = canvas.getContext('2d');
-
-    const grad = ctx.createRadialGradient(128, 128, 10, 128, 128, 120);
-    grad.addColorStop(0, 'rgba(0, 0, 0, 0.45)');
-    grad.addColorStop(0.4, 'rgba(0, 0, 0, 0.22)');
-    grad.addColorStop(0.75, 'rgba(0, 0, 0, 0.06)');
-    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.arc(128, 128, 128, 0, Math.PI * 2);
-    ctx.fill();
-
-    return new THREE.CanvasTexture(canvas);
-  }
-
-  createSpineTexture(book) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 64;
-    canvas.height = 512;
-    const ctx = canvas.getContext('2d');
-
-    // Gradient background matching book theme
-    const bg = ctx.createLinearGradient(0, 0, 64, 0);
-    bg.addColorStop(0, '#1a1816');
-    bg.addColorStop(0.5, '#2c2723');
-    bg.addColorStop(1, '#1a1816');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 64, 512);
-
-    // Gold decorative lines at top and bottom
-    ctx.fillStyle = '#c5a059';
-    ctx.fillRect(10, 24, 44, 2);
-    ctx.fillRect(10, 28, 44, 1);
-    ctx.fillRect(10, 484, 44, 1);
-    ctx.fillRect(10, 488, 44, 2);
-
-    // Vertical title
-    ctx.save();
-    ctx.translate(32, 256);
-    ctx.rotate(Math.PI / 2);
-    ctx.fillStyle = '#eadecc';
-    ctx.font = 'bold 18px "Literata", Georgia, serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const title = (book.title || 'Liréa Book').slice(0, 28).toUpperCase();
-    ctx.fillText(title, 0, 0);
-    ctx.restore();
-
-    return new THREE.CanvasTexture(canvas);
-  }
-
-  initScene() {
-    const width = this.container.clientWidth || window.innerWidth;
-    const height = this.container.clientHeight || 560;
-
+    // 1. Scene
     this.scene = new THREE.Scene();
 
-    this.camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 100);
-    this.camera.position.set(0, 0.2, 7.3);
-    this.camera.lookAt(0, -0.05, 0);
+    // 2. Camera with Framer perspective
+    this.camera = new THREE.PerspectiveCamera(this.fov, width / height, 0.1, 1000);
+    this.camera.position.z = this.cameraZ;
+    this.camera.position.y = 0;
+    this.camera.rotation.x = THREE.MathUtils.degToRad(this.tiltAngle);
 
+    // 3. WebGL Renderer
     this.renderer = new THREE.WebGLRenderer({
-      antialias: true,
       alpha: true,
+      antialias: true,
       powerPreference: 'high-performance'
     });
-    this.renderer.setSize(width, height);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.setSize(width, height);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.15;
+    this.renderer.toneMappingExposure = 1.12;
+    this.renderer.domElement.style.width = '100%';
+    this.renderer.domElement.style.height = '100%';
+    this.renderer.domElement.style.display = 'block';
 
-    this.canvas = this.renderer.domElement;
-    this.canvas.style.display = 'block';
-    this.canvas.style.width = '100%';
-    this.canvas.style.height = '100%';
-    this.canvas.style.cursor = 'grab';
-    this.container.appendChild(this.canvas);
+    // Clear existing children
+    while (this.container.firstChild) {
+      this.container.removeChild(this.container.firstChild);
+    }
+    this.container.appendChild(this.renderer.domElement);
 
-    // Studio Lighting Rig
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
+    // 4. Studio Lighting Rig
+    const ambientLight = new THREE.AmbientLight(0xffffff, this.lightIntensity * 0.6); // ~0.72
     this.scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff6ea, 1.4);
-    keyLight.position.set(4, 7, 7);
+    const keyLight = new THREE.DirectionalLight(0xffffff, this.lightIntensity * 1.08); // ~1.3
+    keyLight.position.set(7, 8, 11);
     this.scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xedf3ff, 0.7);
-    fillLight.position.set(-5, 4, 5);
+    const rimLight = new THREE.DirectionalLight(0xbceaff, 0.75); // cool rim
+    rimLight.position.set(-10, 4, -5);
+    this.scene.add(rimLight);
+
+    const fillLight = new THREE.DirectionalLight(0xffedd3, 0.45); // warm fill
+    fillLight.position.set(0, -6, 9);
     this.scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0xffeedd, 0.45);
-    rimLight.position.set(0, 8, -2);
-    this.scene.add(rimLight);
-  }
+    // 5. Box Geometry with Continuous UV wrap
+    this.boxGeometry = new THREE.BoxGeometry(1, 1, 1);
+    const uv = this.boxGeometry.attributes.uv;
+    uv.setXY(0, 0.96, 1); uv.setXY(1, 1, 1); uv.setXY(2, 0.96, 0); uv.setXY(3, 1, 0);
+    uv.setXY(4, 0, 1);    uv.setXY(5, 0.05, 1); uv.setXY(6, 0, 0); uv.setXY(7, 0.05, 0);
+    uv.setXY(8, 0, 1);    uv.setXY(9, 1, 1);    uv.setXY(10, 0, 0.96); uv.setXY(11, 1, 0.96);
+    uv.setXY(12, 0, 0.04); uv.setXY(13, 1, 0.04); uv.setXY(14, 0, 0); uv.setXY(15, 1, 0);
+    uv.setXY(16, 0, 1);   uv.setXY(17, 1, 1);   uv.setXY(18, 0, 0);    uv.setXY(19, 1, 0);
+    uv.setXY(20, 1, 1);   uv.setXY(21, 0, 1);   uv.setXY(22, 1, 0);    uv.setXY(23, 0, 0);
+    uv.needsUpdate = true;
 
-  createBooks() {
-    const { bookWidth, bookHeight, bookDepth } = this.options;
-    const geom = new THREE.BoxGeometry(bookWidth, bookHeight, bookDepth);
-
-    // Shared shadow geometry
-    const shadowGeom = new THREE.PlaneGeometry(bookWidth * 1.25, bookDepth * 5.5);
-    const shadowMatBase = new THREE.MeshBasicMaterial({
-      map: this.shadowTexture,
+    // 6. Procedural Soft Contact Drop Shadow
+    this.shadowGeometry = new THREE.PlaneGeometry(1, 1);
+    const shadowCanvas = document.createElement('canvas');
+    shadowCanvas.width = 128;
+    shadowCanvas.height = 128;
+    const sCtx = shadowCanvas.getContext('2d');
+    if (sCtx) {
+      const grad = sCtx.createRadialGradient(64, 64, 0, 64, 64, 64);
+      grad.addColorStop(0, 'rgba(0, 0, 0, 0.55)');
+      grad.addColorStop(0.32, 'rgba(0, 0, 0, 0.28)');
+      grad.addColorStop(0.68, 'rgba(0, 0, 0, 0.07)');
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, 128, 128);
+    }
+    const shadowTexture = new THREE.CanvasTexture(shadowCanvas);
+    this.shadowMaterial = new THREE.MeshBasicMaterial({
+      map: shadowTexture,
       transparent: true,
-      opacity: 0.48,
+      opacity: this.shadowOpacity,
       depthWrite: false
     });
 
-    this.books.forEach((book, idx) => {
-      // Load front cover texture
-      const coverTex = this.textureLoader.load(
-        book.coverUrl || 'covers/cover-fallback.svg',
-        tex => {
-          tex.colorSpace = THREE.SRGBColorSpace;
-        }
-      );
-      coverTex.generateMipmaps = true;
-      coverTex.minFilter = THREE.LinearMipmapLinearFilter;
+    // 7. Raycaster & Pointer Interaction Tools
+    this.raycaster = new THREE.Raycaster();
+    this.mouse = new THREE.Vector2();
+    this.textureLoader = new THREE.TextureLoader();
 
-      const spineTex = this.createSpineTexture(book);
+    // 8. Build Book Meshes
+    this.buildBooks();
 
-      // Materials for 6 faces: [Right, Left(Spine), Top, Bottom, Front, Back]
-      const paperMat = new THREE.MeshStandardMaterial({
-        map: this.paperTexture,
-        roughness: 0.85,
-        metalness: 0.02
-      });
+    // 9. Bind Events
+    this.bindEvents();
 
-      const spineMat = new THREE.MeshStandardMaterial({
-        map: spineTex,
-        roughness: 0.42,
-        metalness: 0.08
-      });
+    // 10. Start Animation Loop
+    this.animate();
+  }
 
-      const coverMat = new THREE.MeshStandardMaterial({
-        map: coverTex,
-        roughness: 0.28,
-        metalness: 0.04
-      });
+  buildBooks() {
+    // Clear any previous meshes
+    this.bookGroups.forEach(g => {
+      if (g.userData.material) g.userData.material.dispose();
+      this.scene.remove(g);
+    });
+    this.bookGroups = [];
 
-      const backMat = new THREE.MeshStandardMaterial({
-        color: 0x181614,
-        roughness: 0.6,
+    const numBooks = Math.max(1, this.books.length);
+    // Framer loop: repeat array so there are at least 18 items for seamless wrap
+    const totalCount = Math.max(18, Math.ceil(18 / numBooks) * numBooks);
+    const maxAnisotropy = this.renderer.capabilities.getMaxAnisotropy();
+
+    for (let i = 0; i < totalCount; i++) {
+      const bookData = this.books[i % numBooks];
+      const coverUrl = bookData.coverUrl;
+
+      let texture = this.textures[coverUrl];
+      if (!texture && coverUrl) {
+        texture = this.textureLoader.load(coverUrl, () => {
+          this.updatePositions();
+        });
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = maxAnisotropy;
+        texture.minFilter = THREE.LinearMipmapLinearFilter;
+        texture.magFilter = THREE.LinearFilter;
+        texture.generateMipmaps = true;
+        this.textures[coverUrl] = texture;
+      }
+
+      const material = new THREE.MeshStandardMaterial({
+        map: texture || null,
+        color: texture ? 0xffffff : 0x1a1a1a,
+        roughness: Math.max(0.15, 0.45 - this.sheen * 0.3),
         metalness: 0.05
       });
 
-      const materials = [
-        paperMat,   // +X (Page edges)
-        spineMat,   // -X (Book spine)
-        paperMat,   // +Y (Top pages)
-        paperMat,   // -Y (Bottom pages)
-        coverMat,   // +Z (Front cover)
-        backMat     // -Z (Back cover)
-      ];
-
-      const mesh = new THREE.Mesh(geom, materials);
-      mesh.userData = {
-        bookIndex: idx,
-        bookData: book
-      };
-      this.scene.add(mesh);
-      this.bookMeshes.push(mesh);
-
-      // Soft contact shadow disc on floor
-      const shadowMat = shadowMatBase.clone();
-      const shadowMesh = new THREE.Mesh(shadowGeom, shadowMat);
+      const group = new THREE.Group();
+      const bookMesh = new THREE.Mesh(this.boxGeometry, material);
+      const shadowMesh = new THREE.Mesh(this.shadowGeometry, this.shadowMaterial);
       shadowMesh.rotation.x = -Math.PI / 2;
-      shadowMesh.position.y = -bookHeight / 2 - 0.06;
-      this.scene.add(shadowMesh);
-      this.shadowMeshes.push(shadowMesh);
-    });
 
-    this.updateLayout();
+      group.add(bookMesh);
+      group.add(shadowMesh);
+
+      group.userData = {
+        index: i,
+        bookIndex: i % numBooks,
+        book: bookData,
+        bookMesh,
+        shadowMesh,
+        material
+      };
+
+      this.scene.add(group);
+      this.bookGroups.push(group);
+    }
+
+    this.updatePositions();
   }
 
-  updateLayout() {
-    const { radius, angleStep, bookHeight } = this.options;
-    const total = this.books.length;
-    if (total === 0) return;
+  updatePositions() {
+    const c = this.bookGroups.length;
+    if (c === 0) return;
+    const l = c / 2;
+    const f = THREE.MathUtils.degToRad(this.baseRotation); // 59 deg
+    const h = this.bookWidth * 0.5 * (1 - Math.cos(f));
 
-    this.bookMeshes.forEach((mesh, idx) => {
-      const delta = idx - this.currentOffset;
-      const angle = delta * angleStep;
+    this.bookGroups.forEach((group, n) => {
+      // Relative distance r from current animated offset
+      const r = ((n - this.currentOffset + l) % c + c) % c - l;
 
-      // Curved cylindrical arc arrangement
-      const x = radius * Math.sin(angle);
-      const z = radius * (Math.cos(angle) - 1);
-      const y = -Math.abs(delta) * 0.04;
+      group.userData.bookMesh.scale.set(this.bookWidth, this.bookHeight, this.thickness);
+      group.userData.bookMesh.position.set(0, 0, 0);
 
-      mesh.position.set(x, y, z);
+      const s = this.bookWidth * 1.25;
+      group.userData.shadowMesh.scale.set(s, s * 0.75, 1);
+      group.userData.shadowMesh.position.set(0, -this.bookHeight / 2 - 0.02, 0);
 
-      // Angled inward toward center
-      mesh.rotation.y = -angle * 0.90;
-      mesh.rotation.x = 0;
-      mesh.rotation.z = -delta * 0.015;
+      const u = Math.sign(r) || 0;
+      const d = Math.abs(r);
+      const p = Math.min(1, d);
+      const m = -u * f * p; // Tangential Y rotation
+      const g = u * (d * this.gap + h * p); // Curved X position
+      const v = -d * 0.04 * this.curve; // Receding Z depth
 
-      // Scale: prominent center book, subtle receding depth for outer books
-      const dist = Math.abs(delta);
-      const scale = Math.max(0.78, 1.0 - dist * 0.045);
-      mesh.scale.set(scale, scale, scale);
-
-      // Position contact shadow synchronously beneath each book
-      const shadow = this.shadowMeshes[idx];
-      if (shadow) {
-        shadow.position.set(x, -bookHeight * scale / 2 - 0.08, z);
-        shadow.rotation.z = -mesh.rotation.y;
-        shadow.scale.set(scale, scale, scale);
-        shadow.material.opacity = Math.max(0.12, 0.48 - dist * 0.08);
-      }
+      group.position.set(g, this.offsetY, v);
+      group.rotation.set(0, m, 0);
     });
+  }
 
-    // Check if center book changed
-    const roundedCenter = Math.round(this.currentOffset);
-    if (roundedCenter !== this.currentIndex && roundedCenter >= 0 && roundedCenter < total) {
-      this.currentIndex = roundedCenter;
-      if (typeof this.options.onCenterChange === 'function') {
-        this.options.onCenterChange(this.books[this.currentIndex], this.currentIndex);
+  animate() {
+    if (this.disposed) return;
+    this.animationFrameId = requestAnimationFrame(() => this.animate());
+
+    // 1. Idle autoplay drift
+    if (!this.isDragging && Math.abs(this.velocity) < 0.001) {
+      if (this.autoplaySpeed !== 0) {
+        this.targetOffset += this.autoplaySpeed * 0.006;
+      }
+    }
+
+    // 2. Momentum flick & snap-to-center physics
+    if (!this.isDragging && Math.abs(this.velocity) > 1e-4) {
+      this.targetOffset -= this.velocity;
+      this.velocity *= this.momentum;
+      if (this.snapToCenter && Math.abs(this.velocity) < 0.003) {
+        this.targetOffset += (Math.round(this.targetOffset) - this.targetOffset) * 0.09;
+      }
+    }
+
+    // 3. Smooth spring lerp
+    this.currentOffset += (this.targetOffset - this.currentOffset) * 0.12;
+
+    this.updatePositions();
+    this.renderer.render(this.scene, this.camera);
+
+    // Notify center index changes
+    if (this.books.length > 0) {
+      const centerRaw = Math.round(this.currentOffset) % this.books.length;
+      const normalizedCenter = (centerRaw + this.books.length) % this.books.length;
+      if (normalizedCenter !== this.lastCenterIndex) {
+        this.lastCenterIndex = normalizedCenter;
+        if (typeof this.onCenterChange === 'function') {
+          this.onCenterChange(this.books[normalizedCenter], normalizedCenter);
+        }
       }
     }
   }
 
   bindEvents() {
-    this.onPointerDown = this.handlePointerDown.bind(this);
-    this.onPointerMove = this.handlePointerMove.bind(this);
-    this.onPointerUp = this.handlePointerUp.bind(this);
-    this.onResize = this.handleResize.bind(this);
+    const el = this.container;
+    el.style.cursor = 'grab';
+    el.style.touchAction = 'pan-y';
 
-    this.canvas.addEventListener('pointerdown', this.onPointerDown, { passive: false });
-    window.addEventListener('pointermove', this.onPointerMove, { passive: true });
-    window.addEventListener('pointerup', this.onPointerUp, { passive: true });
-    window.addEventListener('pointercancel', this.onPointerUp, { passive: true });
-    window.addEventListener('resize', this.onResize, { passive: true });
-  }
-
-  handlePointerDown(ev) {
-    this.isDragging = true;
-    this.pointerMoved = false;
-    this.startX = ev.clientX;
-    this.lastPointerX = ev.clientX;
-    this.lastPointerTime = performance.now();
-    this.dragStartOffset = this.targetOffset;
-    this.velocity = 0;
-    this.canvas.style.cursor = 'grabbing';
-  }
-
-  handlePointerMove(ev) {
-    if (!this.isDragging) return;
-    const dx = ev.clientX - this.startX;
-    if (Math.abs(dx) > 4) {
-      this.pointerMoved = true;
-    }
-
-    const now = performance.now();
-    const dt = Math.max(1, now - this.lastPointerTime);
-    this.velocity = (ev.clientX - this.lastPointerX) / dt;
-    this.lastPointerX = ev.clientX;
-    this.lastPointerTime = now;
-
-    const width = this.container.clientWidth || 1000;
-    // Drag sensitivity
-    const offsetDelta = -(dx / (width * 0.32));
-    this.targetOffset = this.dragStartOffset + offsetDelta;
-  }
-
-  handlePointerUp(ev) {
-    if (!this.isDragging) return;
-    this.isDragging = false;
-    this.canvas.style.cursor = 'grab';
-
-    if (!this.pointerMoved) {
-      // Clean click detected! Hit test with raycaster
-      this.handleClick(ev);
-    } else {
-      // Apply momentum flick
-      const momentum = -this.velocity * 4.0;
-      this.targetOffset += momentum;
-
-      // Snap cleanly to nearest book
-      const maxIdx = Math.max(0, this.books.length - 1);
-      this.targetOffset = Math.max(0, Math.min(maxIdx, Math.round(this.targetOffset)));
-    }
-  }
-
-  handleClick(ev) {
-    const rect = this.canvas.getBoundingClientRect();
-    this.pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
-    this.pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
-
-    this.raycaster.setFromCamera(this.pointer, this.camera);
-    const intersects = this.raycaster.intersectObjects(this.bookMeshes);
-
-    if (intersects.length > 0) {
-      const clickedMesh = intersects[0].object;
-      const clickedIdx = clickedMesh.userData.bookIndex;
-      const clickedBook = clickedMesh.userData.bookData;
-
-      const distFromCenter = Math.abs(clickedIdx - this.currentOffset);
-
-      if (distFromCenter < 0.45) {
-        // Clicking center active book opens it!
-        if (typeof this.options.onSelectBook === 'function') {
-          this.options.onSelectBook(clickedBook, clickedIdx);
-        }
-      } else {
-        // Clicking side book smoothly glides that book to the center!
-        this.goToIndex(clickedIdx);
+    this.onPointerDown = (t) => {
+      this.isDragging = true;
+      this.hasMoved = false;
+      this.startX = t.clientX;
+      this.startY = t.clientY;
+      this.lastX = t.clientX;
+      this.lastTime = performance.now();
+      this.startOffset = this.targetOffset;
+      this.velocity = 0;
+      el.style.cursor = 'grabbing';
+      if (el.setPointerCapture) {
+        try { el.setPointerCapture(t.pointerId); } catch (_) {}
       }
-    }
-  }
+    };
 
-  goToIndex(idx) {
-    const maxIdx = Math.max(0, this.books.length - 1);
-    this.targetOffset = Math.max(0, Math.min(maxIdx, idx));
+    this.onPointerMove = (t) => {
+      if (!this.isDragging) return;
+      const dx = t.clientX - this.startX;
+      const dy = t.clientY - this.startY;
+      if (Math.hypot(dx, dy) > 5) this.hasMoved = true;
+      const now = performance.now();
+      const dt = Math.max(1, now - this.lastTime);
+      this.velocity = ((t.clientX - this.lastX) / dt) * 0.016;
+      this.lastX = t.clientX;
+      this.lastTime = now;
+      this.targetOffset = this.startOffset - dx * this.dragSpeed * 0.005;
+    };
+
+    this.onPointerUp = (t) => {
+      if (this.isDragging) {
+        this.isDragging = false;
+        el.style.cursor = 'grab';
+
+        // Raycasting click
+        if (!this.hasMoved) {
+          const rect = this.renderer.domElement.getBoundingClientRect();
+          this.mouse.x = ((t.clientX - rect.left) / rect.width) * 2 - 1;
+          this.mouse.y = -((t.clientY - rect.top) / rect.height) * 2 + 1;
+          this.raycaster.setFromCamera(this.mouse, this.camera);
+
+          const meshes = this.bookGroups.map(g => g.userData.bookMesh);
+          const hits = this.raycaster.intersectObjects(meshes, false);
+
+          if (hits.length > 0) {
+            const group = hits[0].object.parent;
+            if (group) {
+              const idx = group.userData.index;
+              const total = this.bookGroups.length;
+              const half = total / 2;
+              const diff = ((idx - this.currentOffset + half) % total + total) % total - half;
+
+              if (Math.abs(diff) > 0.35) {
+                // Clicked side book: spring directly to center
+                this.targetOffset += diff;
+              } else {
+                // Clicked center book: open reader
+                if (typeof this.onSelectBook === 'function') {
+                  this.onSelectBook(group.userData.book);
+                }
+              }
+            }
+          }
+        }
+      }
+    };
+
+    this.onWheel = (e) => {
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      this.targetOffset += delta * 0.0016;
+    };
+
+    el.addEventListener('pointerdown', this.onPointerDown);
+    window.addEventListener('pointermove', this.onPointerMove);
+    window.addEventListener('pointerup', this.onPointerUp);
+    el.addEventListener('wheel', this.onWheel, { passive: true });
+
+    // ResizeObserver
+    this.resizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const { width, height } = entry.contentRect;
+        if (width <= 0 || height <= 0) return;
+        this.camera.aspect = width / height;
+        this.camera.updateProjectionMatrix();
+        this.renderer.setSize(width, height);
+      }
+    });
+    this.resizeObserver.observe(el);
   }
 
   next() {
-    this.goToIndex(Math.round(this.targetOffset) + 1);
+    this.targetOffset += 1;
   }
 
   prev() {
-    this.goToIndex(Math.round(this.targetOffset) - 1);
+    this.targetOffset -= 1;
   }
 
-  handleResize() {
-    if (!this.container || !this.renderer || !this.camera) return;
-    const width = this.container.clientWidth || window.innerWidth;
-    const height = this.container.clientHeight || 560;
-
-    this.camera.aspect = width / height;
-    // Responsive camera distance
-    if (width < 640) {
-      this.camera.position.z = 8.6;
-      this.camera.position.y = 0.3;
-    } else if (width < 1024) {
-      this.camera.position.z = 7.8;
-      this.camera.position.y = 0.25;
-    } else {
-      this.camera.position.z = 7.3;
-      this.camera.position.y = 0.2;
-    }
-    this.camera.updateProjectionMatrix();
-
-    this.renderer.setSize(width, height);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  goToIndex(index) {
+    if (this.books.length === 0) return;
+    const current = Math.round(this.targetOffset) % this.books.length;
+    const normalized = (current + this.books.length) % this.books.length;
+    let diff = index - normalized;
+    if (diff > this.books.length / 2) diff -= this.books.length;
+    if (diff < -this.books.length / 2) diff += this.books.length;
+    this.targetOffset += diff;
   }
 
-  animate() {
-    this.animId = requestAnimationFrame(this.animate.bind(this));
+  dispose() {
+    this.disposed = true;
+    if (this.animationFrameId) cancelAnimationFrame(this.animationFrameId);
 
-    // Silky smooth spring-damped lerp
-    const lerpFactor = this.isDragging ? 0.22 : 0.088;
-    this.currentOffset += (this.targetOffset - this.currentOffset) * lerpFactor;
-
-    this.updateLayout();
-    this.renderer.render(this.scene, this.camera);
-  }
-
-  destroy() {
-    if (this.animId) cancelAnimationFrame(this.animId);
-    this.canvas.removeEventListener('pointerdown', this.onPointerDown);
+    const el = this.container;
+    el.removeEventListener('pointerdown', this.onPointerDown);
     window.removeEventListener('pointermove', this.onPointerMove);
     window.removeEventListener('pointerup', this.onPointerUp);
-    window.removeEventListener('pointercancel', this.onPointerUp);
-    window.removeEventListener('resize', this.onResize);
-    if (this.canvas && this.canvas.parentNode) {
-      this.canvas.parentNode.removeChild(this.canvas);
-    }
+    el.removeEventListener('wheel', this.onWheel);
+
+    if (this.resizeObserver) this.resizeObserver.disconnect();
+
+    this.boxGeometry.dispose();
+    this.shadowGeometry.dispose();
+    this.shadowMaterial.dispose();
+
+    Object.values(this.textures).forEach(tex => tex.dispose());
+    this.bookGroups.forEach(g => {
+      if (g.userData.material) g.userData.material.dispose();
+    });
+
+    this.scene.clear();
+    this.renderer.forceContextLoss();
     this.renderer.dispose();
+    if (el && this.renderer.domElement && el.contains(this.renderer.domElement)) {
+      el.removeChild(this.renderer.domElement);
+    }
   }
 }

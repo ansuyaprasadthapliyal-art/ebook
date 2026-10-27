@@ -4,14 +4,16 @@ export function init3DBookCarousel() {
   const container = document.getElementById('lirea-3d-carousel-stage');
   if (!container) return;
 
-  const showcaseBooks = [
+  // Exact 9 Framer 3D Carousel Books & Textures
+  const framerBooks = [
     {
       id: 'book-focus-architecture',
       title: 'The Attention Advantage',
       author: 'Shivam Thapliyal',
       tier: 'author_special',
       tierLabel: 'Author Premier Edition',
-      coverUrl: 'covers/book-focus-architecture.jpg?v=prev2',
+      coverUrl: 'covers/framer_books/book_1.jpg',
+      fallbackCoverUrl: 'https://framerusercontent.com/images/Jod7SbnRBog9AgNjV8WNN2GdtiM.jpg?width=736&height=1104',
       description: 'The definitive neuro-architectural guide to sustained focus, dopamine equilibrium, and elite cognitive performance.'
     },
     {
@@ -20,7 +22,8 @@ export function init3DBookCarousel() {
       author: 'F. Scott Fitzgerald',
       tier: 'free',
       tierLabel: 'Classic Edition',
-      coverUrl: 'covers/the-great-gatsby.jpg',
+      coverUrl: 'covers/framer_books/book_2.jpg',
+      fallbackCoverUrl: 'https://framerusercontent.com/images/2VWXLw3u1wifDCSNwmRnFnE1GLE.jpg?width=736&height=1145',
       description: 'A lavish portrait of the Jazz Age, obsessed love, and the elusive nature of the American Dream.'
     },
     {
@@ -29,7 +32,8 @@ export function init3DBookCarousel() {
       author: 'Napoleon Hill',
       tier: 'paid',
       tierLabel: 'Collector Edition',
-      coverUrl: 'covers/think-and-grow-rich.jpg',
+      coverUrl: 'covers/framer_books/book_3.jpg',
+      fallbackCoverUrl: 'https://framerusercontent.com/images/g9d0FETWVzoAJSCL3fcMCrQrI.jpg?width=735&height=1040',
       description: 'The landmark philosophy of individual achievement and wealth consciousness synthesized from 500 titans of industry.'
     },
     {
@@ -38,7 +42,8 @@ export function init3DBookCarousel() {
       author: 'Lewis Carroll',
       tier: 'free',
       tierLabel: 'Illustrated Edition',
-      coverUrl: 'covers/alice-in-wonderland.svg',
+      coverUrl: 'covers/framer_books/book_4.jpg',
+      fallbackCoverUrl: 'https://framerusercontent.com/images/1GYyt97mhnJa5QhwCXZ8jP27xa8.jpg?width=736&height=1104',
       description: 'A masterpiece of literary nonsense and whimsical adventures down the rabbit hole with John Tenniel illustrations.'
     },
     {
@@ -47,7 +52,8 @@ export function init3DBookCarousel() {
       author: 'Arthur Conan Doyle',
       tier: 'free',
       tierLabel: 'Baker Street Edition',
-      coverUrl: 'covers/sherlock-holmes.svg',
+      coverUrl: 'covers/framer_books/book_5.jpg',
+      fallbackCoverUrl: 'https://framerusercontent.com/images/BbVZHIZMhkkimnACIFG0WuUkhY.jpg?width=736&height=1040',
       description: 'Twelve quintessential investigations featuring the world’s most celebrated consulting detective.'
     },
     {
@@ -56,7 +62,8 @@ export function init3DBookCarousel() {
       author: 'Sun Tzu',
       tier: 'free',
       tierLabel: 'Ancient Strategy',
-      coverUrl: 'covers/art-of-war.svg',
+      coverUrl: 'covers/framer_books/book_6.jpg',
+      fallbackCoverUrl: 'https://framerusercontent.com/images/yyvjQrERGRUOsrQJenSMmq5Ao.jpg?width=736&height=1104',
       description: 'Timeless military treatise on strategy, psychology, tactics, and triumph without physical confrontation.'
     },
     {
@@ -65,7 +72,8 @@ export function init3DBookCarousel() {
       author: 'Mary Shelley',
       tier: 'free',
       tierLabel: 'Gothic Classic',
-      coverUrl: 'covers/frankenstein.svg',
+      coverUrl: 'covers/framer_books/book_7.jpg',
+      fallbackCoverUrl: 'https://framerusercontent.com/images/prOg4r7Se5j8E6Fy3skP2cBBGDM.jpg?width=385&height=624',
       description: 'The pioneering science-fiction myth of ambition, forbidden creation, and the tragic search for humanity.'
     },
     {
@@ -74,7 +82,8 @@ export function init3DBookCarousel() {
       author: 'Bram Stoker',
       tier: 'free',
       tierLabel: 'Dark Romance',
-      coverUrl: 'covers/dracula.svg',
+      coverUrl: 'covers/framer_books/book_8.jpg',
+      fallbackCoverUrl: 'https://framerusercontent.com/images/MfltrVsoc8auCNdX8mLSHpxQ2A.jpg?width=736&height=1104',
       description: 'The iconic Gothic epistolary tale of Count Dracula and the battle for innocence in Victorian England.'
     },
     {
@@ -83,17 +92,9 @@ export function init3DBookCarousel() {
       author: 'Friedrich Nietzsche',
       tier: 'free',
       tierLabel: 'Philosophy',
-      coverUrl: 'covers/beyond-good-and-evil.svg',
+      coverUrl: 'covers/framer_books/book_9.jpg',
+      fallbackCoverUrl: 'https://framerusercontent.com/images/Q2U5TWtMqpllADuPBAVBBbHhPk.jpg?width=736&height=1104',
       description: 'A radical dismantling of traditional morality, exploring the will to power and the philosopher of the future.'
-    },
-    {
-      id: 'pg-120',
-      title: 'Treasure Island',
-      author: 'Robert Louis Stevenson',
-      tier: 'free',
-      tierLabel: 'Adventure',
-      coverUrl: 'covers/treasure-island.svg',
-      description: 'The quintessential pirate adventure of buried gold, mutiny on the high seas, and Long John Silver.'
     }
   ];
 
@@ -108,7 +109,7 @@ export function init3DBookCarousel() {
 
   // Build dots indicators
   if (dotsContainer) {
-    dotsContainer.innerHTML = showcaseBooks.map((_, i) => `
+    dotsContainer.innerHTML = framerBooks.map((_, i) => `
       <button type="button" class="lirea-3d-dot ${i === 0 ? 'active' : ''}" data-idx="${i}" aria-label="Go to book ${i + 1}"></button>
     `).join('');
 
@@ -144,10 +145,26 @@ export function init3DBookCarousel() {
     }
   }
 
+  // Exact Framer 3D Component Options
   const carousel = new ThreeDBookCarousel(container, {
-    books: showcaseBooks,
-    radius: 7.2,
-    angleStep: 0.35,
+    books: framerBooks,
+    bookWidth: 4,
+    bookHeight: 6,
+    thickness: 0.4,
+    gap: 3.7,
+    curve: 0.6,
+    baseRotation: 59,
+    offsetY: 0,
+    cameraZ: 13.5,
+    fov: 50,
+    tiltAngle: 2,
+    dragSpeed: 1.6,
+    momentum: 0.92,
+    autoplaySpeed: 0.55,
+    snapToCenter: true,
+    lightIntensity: 1.2,
+    shadowOpacity: 0.65,
+    sheen: 0.55,
     onCenterChange: (book, index) => {
       updateActiveUI(book, index);
     },
@@ -166,14 +183,14 @@ export function init3DBookCarousel() {
     nextBtn.addEventListener('click', () => carousel.next());
   }
 
-  // Keyboard navigation when hovering
+  // Keyboard navigation when focused
   container.addEventListener('keydown', (ev) => {
     if (ev.key === 'ArrowLeft') carousel.prev();
     if (ev.key === 'ArrowRight') carousel.next();
   });
 
   // Initialize UI with first book
-  updateActiveUI(showcaseBooks[0], 0);
+  updateActiveUI(framerBooks[0], 0);
 
   // Expose on window for debugging & tests
   window.__lirea3DCarousel = carousel;
