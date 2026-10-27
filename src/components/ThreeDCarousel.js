@@ -235,6 +235,13 @@ export class ThreeDBookCarousel {
       // Relative distance r from current animated offset
       const r = ((n - this.currentOffset + l) % c + c) % c - l;
 
+      // Visible frame constraint: max 5-6 books visible in frame simultaneously
+      if (d > 2.8) {
+        group.visible = false;
+        return;
+      }
+      group.visible = true;
+
       group.userData.bookMesh.scale.set(this.bookWidth, this.bookHeight, this.thickness);
       group.userData.bookMesh.position.set(0, 0, 0);
 
@@ -338,7 +345,7 @@ export class ThreeDBookCarousel {
           this.mouse.y = -((t.clientY - rect.top) / rect.height) * 2 + 1;
           this.raycaster.setFromCamera(this.mouse, this.camera);
 
-          const meshes = this.bookGroups.map(g => g.userData.bookMesh);
+          const meshes = this.bookGroups.filter(g => g.visible).map(g => g.userData.bookMesh);
           const hits = this.raycaster.intersectObjects(meshes, false);
 
           if (hits.length > 0) {
