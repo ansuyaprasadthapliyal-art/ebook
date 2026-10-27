@@ -5527,8 +5527,7 @@ body.reader-active::-webkit-scrollbar,
   padding: 0 !important;
   border-radius: 10px 13px 13px 10px !important;
   overflow: hidden;
-  transform-style: preserve-3d;
-  transform: perspective(900px) rotateX(var(--cov-rx, 0deg)) rotateY(var(--cov-ry, 0deg));
+  transform-style: flat !important; transform: none !important;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
   box-shadow:
     -4px 0 10px rgba(0, 0, 0, 0.22),
@@ -13453,14 +13452,12 @@ body {
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 16px 36px rgba(0,0,0,0.5);
-  transform: perspective(600px) rotateY(-8deg);
+  transform: none !important;
   transition: transform 0.3s ease;
   flex-shrink: 0;
 }
 
-.gpb-spotlight-cover-art:hover {
-  transform: perspective(600px) rotateY(0deg) scale(1.03);
-}
+.gpb-spotlight-cover-art:hover { transform: translateY(-4px) !important; }
 
 .gpb-spotlight-cover-art img {
   width: 100%;
@@ -18137,13 +18134,11 @@ body {
   aspect-ratio: 2 / 3;
   border-radius: 12px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
-  transform: perspective(800px) rotateY(-8deg) rotateX(4deg);
+  transform: none !important;
   transition: transform 0.35s ease;
 }
 
-.hero-slide-cover-card:hover {
-  transform: perspective(800px) rotateY(-2deg) rotateX(2deg) translateY(-4px);
-}
+.hero-slide-cover-card:hover { transform: translateY(-4px) !important; }
 
 .hero-cover-img {
   width: 100%;
@@ -19939,7 +19934,7 @@ body, .app-shell, #view-library {
   display: grid !important;
   grid-template-columns: repeat(5, 1fr) !important;
   gap: 22px 16px !important;
-  perspective: 1200px !important;
+  perspective: none !important;
 }
 
 .ph-book-card {
@@ -19971,26 +19966,14 @@ body, .app-shell, #view-library {
   background: #FAF7F2 !important;
   margin-bottom: 12px !important;
   flex-shrink: 0 !important;
-  perspective: 1000px !important;
-  transform-style: preserve-3d !important;
+  perspective: none !important;
+  transform-style: flat !important;
   transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease !important;
   box-shadow: 0 8px 18px -3px rgba(44, 39, 35, 0.14), 0 2px 5px rgba(44, 39, 35, 0.05) !important;
 }
 
 /* 3D Spine and Book Crease Hinge */
-.ph-cover-frame::before {
-  content: '' !important;
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  bottom: 0 !important;
-  width: 16% !important;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.08) 30%, rgba(255, 255, 255, 0.28) 55%, rgba(0, 0, 0, 0.04) 75%, transparent 100%) !important;
-  pointer-events: none !important;
-  z-index: 4 !important;
-  border-top-left-radius: 8px !important;
-  border-bottom-left-radius: 8px !important;
-}
+.ph-cover-frame::before { display: none !important; }
 
 /* Outer Book Border & Lustre */
 .ph-cover-frame::after {
@@ -20013,11 +19996,11 @@ body, .app-shell, #view-library {
   transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease !important;
 }
 
-/* Dynamic 3D Isometric Pivot on Hover */
+/* Clean Flat Elevation on Hover (No 3D opening effect) */
 .ph-book-card:hover .ph-cover-frame {
-  transform: perspective(800px) rotateY(-8deg) rotateX(4deg) translateZ(6px) !important;
-  transform-origin: left center !important;
-  box-shadow: -10px 16px 24px -3px rgba(44, 39, 35, 0.22), 2px 6px 12px rgba(179, 125, 68, 0.16) !important;
+  transform: translateY(-4px) !important;
+  transform-origin: center center !important;
+  box-shadow: 0 12px 24px -4px rgba(44, 39, 35, 0.16), 0 4px 10px rgba(179, 125, 68, 0.10) !important;
 }
 
 .ph-book-card:hover .ph-cover-frame img.ph-book-img {
