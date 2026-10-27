@@ -17,6 +17,7 @@ import { initBlocksyStore } from './blocksy/blocksy-store.js';
 import { initDesktopHero } from './hero/desktop-hero.js';
 import { initMasterAdmin } from './admin/index.js';
 import { init3DBookCarousel } from './carousel/index.js';
+import { initNotifications } from './notifications/notifications.js';
 
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') {
@@ -26,6 +27,7 @@ if (typeof document !== 'undefined') {
       initDesktopHero();
       initMasterAdmin();
       init3DBookCarousel();
+      initNotifications();
     });
   } else {
     initBookImporter();
@@ -33,5 +35,6 @@ if (typeof document !== 'undefined') {
     initDesktopHero();
     initMasterAdmin();
     init3DBookCarousel();
+    initNotifications();
   }
 }
