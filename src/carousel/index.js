@@ -4,7 +4,7 @@ export function init3DBookCarousel() {
   const container = document.getElementById('lirea-3d-carousel-stage');
   if (!container) return;
 
-  // Curated High-Resolution Boutique Books (7 Premier Editions)
+  // Curated High-Resolution Boutique Books (20 Premier Editions)
   const curatedBooks = [
     {
       id: 'book-focus-architecture',
@@ -75,6 +75,136 @@ export function init3DBookCarousel() {
       coverUrl: 'covers/book-free-9.jpg',
       fallbackCoverUrl: 'covers/book-free-9.jpg',
       description: 'Timeless military treatise on strategy, psychology, tactics, and triumph without physical confrontation.'
+    },
+    {
+      id: 'bestseller-76',
+      title: 'Meditations',
+      author: 'Marcus Aurelius',
+      tier: 'paid',
+      tierLabel: 'Stoic Philosophy',
+      coverUrl: 'covers/book-paid-15.jpg',
+      fallbackCoverUrl: 'covers/book-paid-15.jpg',
+      description: 'Intimate personal reflections of the Roman Emperor on virtue, duty, and tranquility amidst chaos.'
+    },
+    {
+      id: 'bestseller-67',
+      title: 'The Time Machine',
+      author: 'H. G. Wells',
+      tier: 'free',
+      tierLabel: 'Sci-Fi Benchmark',
+      coverUrl: 'covers/book-free-12.jpg',
+      fallbackCoverUrl: 'covers/book-free-12.jpg',
+      description: 'The pioneering journey into the distant year 802,701 AD exploring the evolution and fate of human civilization.'
+    },
+    {
+      id: 'bestseller-103',
+      title: 'The Count of Monte Cristo',
+      author: 'Alexandre Dumas',
+      tier: 'free',
+      tierLabel: 'Epic Adventure',
+      coverUrl: 'covers/book-free-24.jpg',
+      fallbackCoverUrl: 'covers/book-free-24.jpg',
+      description: 'The legendary epic of unjust imprisonment, escape from the Château d’If, and calculated retribution.'
+    },
+    {
+      id: 'bestseller-297',
+      title: 'The Bhagavad Gita',
+      author: 'Edwin Arnold / Vyasa',
+      tier: 'free',
+      tierLabel: 'Sacred Philosophy',
+      coverUrl: 'covers/book-free-68.jpg',
+      fallbackCoverUrl: 'covers/book-free-68.jpg',
+      description: 'The timeless spiritual dialogue on duty, dharma, devotion, and the nature of selfless action.'
+    },
+    {
+      id: 'bestseller-48',
+      title: 'As a Man Thinketh',
+      author: 'James Allen',
+      tier: 'paid',
+      tierLabel: 'Mindset Masterpiece',
+      coverUrl: 'covers/book-paid-3.jpg',
+      fallbackCoverUrl: 'covers/book-paid-3.jpg',
+      description: 'The inspirational guide to cultivating noble thoughts, personal mastery, and inner power.'
+    },
+    {
+      id: 'bestseller-23',
+      title: 'Frankenstein',
+      author: 'Mary Shelley',
+      tier: 'free',
+      tierLabel: 'Gothic Pioneer',
+      coverUrl: 'covers/book-free-41.jpg',
+      fallbackCoverUrl: 'covers/book-free-41.jpg',
+      description: 'The groundbreaking myth of forbidden creation, hubris, and the search for belonging.'
+    },
+    {
+      id: 'bestseller-24',
+      title: 'Dracula',
+      author: 'Bram Stoker',
+      tier: 'free',
+      tierLabel: 'Gothic Classic',
+      coverUrl: 'covers/book-free-110.jpg',
+      fallbackCoverUrl: 'covers/book-free-110.jpg',
+      description: 'The quintessential vampire epic of dark desire, suspense, and the battle between ancient evil and courage.'
+    },
+    {
+      id: 'bestseller-283',
+      title: 'Beyond Good and Evil',
+      author: 'Friedrich Nietzsche',
+      tier: 'free',
+      tierLabel: 'Philosophy',
+      coverUrl: 'covers/book-free-54.jpg',
+      fallbackCoverUrl: 'covers/book-free-54.jpg',
+      description: 'A provocative critique of traditional dogma and morality, exploring the will to power.'
+    },
+    {
+      id: 'bestseller-22',
+      title: 'The Picture of Dorian Gray',
+      author: 'Oscar Wilde',
+      tier: 'free',
+      tierLabel: 'Literary Gothic',
+      coverUrl: 'covers/book-free-31.jpg',
+      fallbackCoverUrl: 'covers/book-free-31.jpg',
+      description: 'A dazzling, cautionary story of aesthetic obsession, moral decay, and eternal youth.'
+    },
+    {
+      id: 'bestseller-117',
+      title: 'The Metamorphosis',
+      author: 'Franz Kafka',
+      tier: 'free',
+      tierLabel: 'Modernist Classic',
+      coverUrl: 'covers/book-free-38.jpg',
+      fallbackCoverUrl: 'covers/book-free-38.jpg',
+      description: 'The haunting psychological narrative of Gregor Samsa’s surreal alienation and transformation.'
+    },
+    {
+      id: 'bestseller-80',
+      title: 'The Prince',
+      author: 'Niccolò Machiavelli',
+      tier: 'free',
+      tierLabel: 'Political Realism',
+      coverUrl: 'covers/book-free-144.jpg',
+      fallbackCoverUrl: 'covers/book-free-144.jpg',
+      description: 'The frank Renaissance masterwork on statecraft, pragmatism, and the acquisition of influence.'
+    },
+    {
+      id: 'bestseller-18',
+      title: 'War and Peace',
+      author: 'Leo Tolstoy',
+      tier: 'free',
+      tierLabel: 'Monumental Epic',
+      coverUrl: 'covers/book-free-58.jpg',
+      fallbackCoverUrl: 'covers/book-free-58.jpg',
+      description: 'A panoramic masterpiece intertwining the lives of five aristocratic families with Napoleon’s invasion of Russia.'
+    },
+    {
+      id: 'bestseller-2',
+      title: 'Atomic Habits',
+      author: 'James Clear',
+      tier: 'paid',
+      tierLabel: 'Behavioral Mastery',
+      coverUrl: 'covers/book-paid-1.jpg',
+      fallbackCoverUrl: 'covers/book-paid-1.jpg',
+      description: 'An actionable guide to tiny behavioral modifications that compound into remarkable life transformations.'
     }
   ];
 
