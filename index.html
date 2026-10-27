@@ -72,12 +72,7 @@
       preload="auto">
       Your browser does not support HTML5 video.
     </video>
-    <div class="intro-controls-corner" id="intro-controls-corner">
-      <button type="button" id="intro-speaker-toggle-btn" class="intro-speaker-toggle-btn" aria-label="Unmute audio" aria-pressed="false">
-        <span id="intro-speaker-icon">🔇</span>
-      </button>
-      
-    </div>
+    <!-- Video controls corner (mute & skip removed per user instruction) -->
   </div>
   <script>
     (function () {
@@ -152,20 +147,12 @@
       v.src = chosen;
       v.load();
 
-      function syncSpeakerUI() {
-        if (!speakerBtn) return;
-        var isMuted = Boolean(v.muted);
-        speakerBtn.setAttribute('aria-pressed', isMuted ? 'false' : 'true');
-        speakerBtn.setAttribute('aria-label', isMuted ? 'Unmute audio' : 'Mute audio');
-        if (speakerIcon) speakerIcon.textContent = isMuted ? '🔇' : '🔊';
-      }
-
       var hasEntered = false;
       function triggerEnter() {
         if (hasEntered) return;
         hasEntered = true;
         document.body.classList.remove('intro-playing');
-        if (window.finishIntro) {
+        if (typeof window.finishIntro === 'function') {
           window.finishIntro(false);
         } else {
           window.__pendingFinishIntro = true;
@@ -179,52 +166,32 @@
         }
       }
 
-      // Video runs to natural completion, then goes straight to Home
+      // Video plays continuously to its full natural completion
       v.addEventListener('ended', triggerEnter);
       v.addEventListener('error', function() { triggerEnter(); });
 
-      // Small unobtrusive speaker toggle button
-      if (speakerBtn) {
-        speakerBtn.addEventListener('click', function(e) {
-          e.stopPropagation();
-          v.muted = !v.muted;
-          if (!v.muted) {
-            v.volume = 1.0;
-            var playP = v.play();
-            if (playP && typeof playP.catch === 'function') playP.catch(function () {});
-          }
-          syncSpeakerUI();
-        });
-      }
-
-      var hasStartedPlaying = false;
+      // Robust progressive playback without premature timeouts
       function startSmoothPlay() {
-        if (hasStartedPlaying || v.ended || hasEntered) return;
+        if (v.ended || hasEntered) return;
         var p = v.play();
         if (p && typeof p.then === 'function') {
           p.then(function () {
-            hasStartedPlaying = true;
             window.__lireaIntroAutoplayState = 'playing';
-            if (speakerBtn) speakerBtn.removeAttribute('hidden');
-            syncSpeakerUI();
           }).catch(function () {
             v.muted = true;
-            v.play().catch(function () {
-              triggerEnter();
-            });
+            v.defaultMuted = true;
+            var retry = v.play();
+            if (retry && typeof retry.catch === 'function') {
+              retry.catch(function () {});
+            }
           });
         }
       }
 
-      // High-performance 0ms progressive start on metadata/frame ready
       v.addEventListener('loadedmetadata', startSmoothPlay, { once: true });
       v.addEventListener('canplay', startSmoothPlay, { once: true });
       v.addEventListener('loadeddata', startSmoothPlay, { once: true });
-      if (v.readyState >= 1) {
-        startSmoothPlay();
-      } else {
-        setTimeout(startSmoothPlay, 250);
-      }
+      startSmoothPlay();
     })();
   </script>
 
@@ -784,7 +751,48 @@
         <!-- ========================================================
              PREMIER SPOTLIGHT: THE ATTENTION ADVANTAGE (SHIVAM THAPLIYAL)
              ======================================================== -->
-        <section id="gpb-spotlight-card" class="gpb-spotlight-card max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8" style="display:flex; cursor:pointer;" onclick="if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture');" aria-label="Premier Edition">
+        
+        <!-- ========================================================
+             FRAMER-INSPIRED 3D HARDCOVER BOOK CAROUSEL (THREE.JS / WEBGL)
+             Hardcover thickness, arc curvature, click-to-center physics, drag momentum
+             ======================================================== -->
+        <section id="lirea-3d-book-carousel-section" class="lirea-3d-carousel-section" aria-label="3D Interactive Book Carousel">
+          <div class="lirea-3d-carousel-header">
+            <span class="lirea-3d-pill-tag">Interactive 3D Carousel</span>
+            <h2 class="lirea-3d-carousel-title">Curated Masterpieces in 3D Space</h2>
+            <p class="lirea-3d-carousel-sub">Drag horizontally or click any book to bring it to center. Click the center book to open and read.</p>
+          </div>
+          
+          <div class="lirea-3d-stage-wrapper">
+            <button type="button" id="lirea-3d-carousel-prev" class="lirea-3d-nav-chevron left" aria-label="Previous Book" title="Previous Book">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <div id="lirea-3d-carousel-stage" class="lirea-3d-carousel-stage" tabindex="0" role="region" aria-label="Interactive 3D Book Gallery"></div>
+            <button type="button" id="lirea-3d-carousel-next" class="lirea-3d-nav-chevron right" aria-label="Next Book" title="Next Book">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div class="lirea-3d-active-meta">
+            <span id="lirea-3d-active-badge" class="lirea-3d-badge author">Author Premier Edition</span>
+            <h3 id="lirea-3d-active-title" class="lirea-3d-active-title">The Attention Advantage</h3>
+            <p id="lirea-3d-active-author" class="lirea-3d-active-author">by Shivam Thapliyal</p>
+            <p id="lirea-3d-active-desc" class="lirea-3d-active-desc">The definitive neuro-architectural guide to sustained focus, dopamine equilibrium, and elite cognitive performance.</p>
+            <div class="lirea-3d-action-row">
+              <button type="button" id="lirea-3d-carousel-read-btn" class="lirea-3d-read-btn">
+                <span>Read Book Now</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+            <div id="lirea-3d-carousel-dots" class="lirea-3d-dots-track" role="tablist" aria-label="Book Selection Dots"></div>
+          </div>
+        </section>
+
+<section id="gpb-spotlight-card" class="gpb-spotlight-card max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8" style="display:flex; cursor:pointer;" onclick="if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture');" aria-label="Premier Edition">
           <div class="gpb-spotlight-meta">
             <span class="gpb-spotlight-badge">&#9733; PREMIER MASTER EDITION &#9733; UNABRIDGED</span>
             <h2 class="gpb-spotlight-title">The Attention Advantage</h2>

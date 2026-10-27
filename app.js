@@ -366,23 +366,9 @@ function initVideoPlayer() {
     });
   }
 
-  // Snappy fallback watchdog (2.2s) — ensures zero slow loading hang
-  setTimeout(() => {
-    if (isIntroActive && (!introVideo.currentTime || introVideo.paused)) {
-      finishIntro(false);
-    }
-  }, 2200);
-
-  // Buffer-stall protection
-  let appStallTimer = null;
-  introVideo.addEventListener('waiting', () => {
-    if (appStallTimer) clearTimeout(appStallTimer);
-    appStallTimer = setTimeout(() => {
-      if (isIntroActive) finishIntro(false);
-    }, 1400);
-  });
+  // Allow intro video to play continuously to completion without abort timers
   introVideo.addEventListener('playing', () => {
-    if (appStallTimer) clearTimeout(appStallTimer);
+    document.body.classList.add('intro-playing');
   });
 }
 

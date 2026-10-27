@@ -26115,3 +26115,355 @@ html:not(.authenticated) #main-site:not(.authenticated-active) {
 #reader-modal[data-paper-stock="dark"] .gpb-inline-toc-link:hover {
   background-color: rgba(255, 255, 255, 0.06) !important;
 }
+
+
+/* Intro Mute & Speaker Button Completely Removed per User Request */
+#intro-speaker-toggle-btn,
+.intro-speaker-toggle-btn,
+#intro-controls-corner,
+.intro-controls-corner {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* === LIREA 3D HARDCOVER BOOK CAROUSEL (THREE.JS / WEBGL) === */
+.lirea-3d-carousel-section {
+  position: relative;
+  max-width: 1320px;
+  margin: 32px auto 44px;
+  padding: 44px 24px 36px;
+  background: radial-gradient(ellipse at 50% 25%, rgba(248, 244, 237, 0.98), rgba(235, 227, 214, 0.72));
+  border: 1px solid rgba(210, 195, 175, 0.55);
+  border-radius: 28px;
+  box-shadow: 0 16px 48px -12px rgba(100, 75, 45, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+[data-app-theme="dark"] .lirea-3d-carousel-section,
+[data-theme="dark"] .lirea-3d-carousel-section,
+html.dark .lirea-3d-carousel-section {
+  background: radial-gradient(ellipse at 50% 25%, #1d222b, #11141a);
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 16px 48px -12px rgba(0, 0, 0, 0.5);
+}
+
+.lirea-3d-carousel-header {
+  text-align: center;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.lirea-3d-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 16px;
+  background: rgba(179, 131, 56, 0.12);
+  border: 1px solid rgba(179, 131, 56, 0.28);
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a87627;
+  margin-bottom: 10px;
+}
+
+[data-app-theme="dark"] .lirea-3d-pill-tag,
+[data-theme="dark"] .lirea-3d-pill-tag,
+html.dark .lirea-3d-pill-tag {
+  background: rgba(218, 165, 32, 0.15);
+  border-color: rgba(218, 165, 32, 0.35);
+  color: #dfb152;
+}
+
+.lirea-3d-carousel-title {
+  font-family: var(--font-serif, "Cinzel", Georgia, serif);
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  color: var(--paper-text, #2c251e);
+  letter-spacing: -0.015em;
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+[data-app-theme="dark"] .lirea-3d-carousel-title,
+[data-theme="dark"] .lirea-3d-carousel-title,
+html.dark .lirea-3d-carousel-title {
+  color: #f1ede4;
+}
+
+.lirea-3d-carousel-sub {
+  font-size: 0.95rem;
+  color: var(--paper-muted, #726354);
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+[data-app-theme="dark"] .lirea-3d-carousel-sub,
+[data-theme="dark"] .lirea-3d-carousel-sub,
+html.dark .lirea-3d-carousel-sub {
+  color: #9aa2af;
+}
+
+.lirea-3d-stage-wrapper {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (max-width: 900px) {
+  .lirea-3d-stage-wrapper {
+    height: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lirea-3d-carousel-section {
+    padding: 28px 14px 28px;
+    margin: 20px auto 32px;
+    border-radius: 20px;
+  }
+  .lirea-3d-stage-wrapper {
+    height: 350px;
+  }
+}
+
+.lirea-3d-carousel-stage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  outline: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.lirea-3d-carousel-stage:active {
+  cursor: grabbing;
+}
+
+.lirea-3d-nav-chevron {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2c251e;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+  padding: 0;
+}
+
+[data-app-theme="dark"] .lirea-3d-nav-chevron,
+[data-theme="dark"] .lirea-3d-nav-chevron,
+html.dark .lirea-3d-nav-chevron {
+  background: rgba(35, 42, 53, 0.88);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #e5e9f0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.lirea-3d-nav-chevron:hover {
+  transform: translateY(-50%) scale(1.1);
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+}
+
+[data-app-theme="dark"] .lirea-3d-nav-chevron:hover,
+[data-theme="dark"] .lirea-3d-nav-chevron:hover,
+html.dark .lirea-3d-nav-chevron:hover {
+  background: #2f3846;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.lirea-3d-nav-chevron.left {
+  left: 18px;
+}
+
+.lirea-3d-nav-chevron.right {
+  right: 18px;
+}
+
+@media (max-width: 640px) {
+  .lirea-3d-nav-chevron {
+    width: 38px;
+    height: 38px;
+  }
+  .lirea-3d-nav-chevron.left {
+    left: 8px;
+  }
+  .lirea-3d-nav-chevron.right {
+    right: 8px;
+  }
+}
+
+.lirea-3d-active-meta {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.lirea-3d-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  margin-bottom: 8px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.lirea-3d-badge.author {
+  background: linear-gradient(135deg, #d4af37, #aa8214);
+  color: #1a1608;
+  box-shadow: 0 3px 12px rgba(212, 175, 55, 0.35);
+}
+
+.lirea-3d-badge.paid {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+.lirea-3d-badge.free {
+  background: #27ae60;
+  color: #ffffff;
+}
+
+.lirea-3d-active-title {
+  font-family: var(--font-serif, "Cinzel", Georgia, serif);
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  color: var(--paper-text, #2c251e);
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+
+[data-app-theme="dark"] .lirea-3d-active-title,
+[data-theme="dark"] .lirea-3d-active-title,
+html.dark .lirea-3d-active-title {
+  color: #f1ede4;
+}
+
+.lirea-3d-active-author {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #b38338;
+  margin: 0 0 8px;
+}
+
+[data-app-theme="dark"] .lirea-3d-active-author,
+[data-theme="dark"] .lirea-3d-active-author,
+html.dark .lirea-3d-active-author {
+  color: #e0b050;
+}
+
+.lirea-3d-active-desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--paper-muted, #726354);
+  max-width: 580px;
+  margin: 0 0 16px;
+}
+
+[data-app-theme="dark"] .lirea-3d-active-desc,
+[data-theme="dark"] .lirea-3d-active-desc,
+html.dark .lirea-3d-active-desc {
+  color: #9aa2af;
+}
+
+.lirea-3d-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.lirea-3d-read-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #b38338 0%, #8c601f 100%);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 10px 24px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(179, 131, 56, 0.35);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.lirea-3d-read-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(179, 131, 56, 0.5);
+  background: linear-gradient(135deg, #c4923e 0%, #9e6d23 100%);
+}
+
+.lirea-3d-read-btn:active {
+  transform: translateY(0);
+}
+
+.lirea-3d-dots-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px;
+}
+
+.lirea-3d-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(140, 96, 31, 0.25);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-app-theme="dark"] .lirea-3d-dot,
+[data-theme="dark"] .lirea-3d-dot,
+html.dark .lirea-3d-dot {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.lirea-3d-dot.active {
+  width: 28px;
+  border-radius: 8px;
+  background: #b38338;
+}
+
+[data-app-theme="dark"] .lirea-3d-dot.active,
+[data-theme="dark"] .lirea-3d-dot.active,
+html.dark .lirea-3d-dot.active {
+  background: #e0b050;
+}
