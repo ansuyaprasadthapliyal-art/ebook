@@ -26507,8 +26507,7 @@ header.ph-navbar,
   transform: none !important;
   border-radius: 0 !important;
   background: rgba(255, 255, 255, 0.96) !important;
-  backdrop-filter: blur(20px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  transform: translateZ(0) !important;
   border: none !important;
   border-bottom: 1px solid rgba(226, 232, 240, 0.85) !important;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03) !important;
@@ -27033,4 +27032,27 @@ html.dark .dribbble-avatar-status-dot {
   .ph-navbar-inner {
     padding: 0 16px !important;
   }
+}
+
+.lirea-nav-cart-btn {
+  position: relative !important;
+}
+
+.lirea-cart-badge {
+  position: absolute !important;
+  top: 4px !important;
+  right: 4px !important;
+  background: #ea4c89 !important;
+  color: #ffffff !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  padding: 1px 5px !important;
+  border-radius: 9999px !important;
+  line-height: 1 !important;
+}
+
+.ph-navbar-brand-wrap {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
 }

@@ -84,7 +84,7 @@ export class ThreeDBookCarousel {
       antialias: true,
       powerPreference: 'high-performance'
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     this.renderer.setSize(width, height);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.12;
@@ -268,7 +268,7 @@ export class ThreeDBookCarousel {
     // 1. Idle autoplay drift
     if (!this.isDragging && Math.abs(this.velocity) < 0.001) {
       if (this.autoplaySpeed !== 0) {
-        this.targetOffset += this.autoplaySpeed * 0.006;
+        this.targetOffset += this.autoplaySpeed * 0.015;
       }
     }
 
@@ -282,7 +282,7 @@ export class ThreeDBookCarousel {
     }
 
     // 3. Smooth spring lerp
-    this.currentOffset += (this.targetOffset - this.currentOffset) * 0.12;
+    this.currentOffset += (this.targetOffset - this.currentOffset) * 0.24;
 
     this.updatePositions();
     this.renderer.render(this.scene, this.camera);
@@ -327,10 +327,10 @@ export class ThreeDBookCarousel {
       if (Math.hypot(dx, dy) > 5) this.hasMoved = true;
       const now = performance.now();
       const dt = Math.max(1, now - this.lastTime);
-      this.velocity = ((t.clientX - this.lastX) / dt) * 0.016;
+      this.velocity = ((t.clientX - this.lastX) / dt) * 0.032;
       this.lastX = t.clientX;
       this.lastTime = now;
-      this.targetOffset = this.startOffset - dx * this.dragSpeed * 0.005;
+      this.targetOffset = this.startOffset - dx * this.dragSpeed * 0.010;
     };
 
     this.onPointerUp = (t) => {
