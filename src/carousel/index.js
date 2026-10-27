@@ -4,7 +4,7 @@ export function init3DBookCarousel() {
   const container = document.getElementById('lirea-3d-carousel-stage');
   if (!container) return;
 
-  // Exact 9 Framer 3D Carousel Books & Textures
+  // Curated High-Resolution Boutique Books & Covers
   const framerBooks = [
     {
       id: 'book-focus-architecture',
@@ -12,89 +12,99 @@ export function init3DBookCarousel() {
       author: 'Shivam Thapliyal',
       tier: 'author_special',
       tierLabel: 'Author Premier Edition',
-      coverUrl: 'covers/framer_books/book_1.jpg',
-      fallbackCoverUrl: 'https://framerusercontent.com/images/Jod7SbnRBog9AgNjV8WNN2GdtiM.jpg?width=736&height=1104',
+      coverUrl: 'covers/book-focus-architecture.jpg',
+      fallbackCoverUrl: 'covers/book-focus-architecture.jpg',
       description: 'The definitive neuro-architectural guide to sustained focus, dopamine equilibrium, and elite cognitive performance.'
     },
     {
-      id: 'book-free-1',
+      id: 'bestseller-1',
       title: 'The Great Gatsby',
       author: 'F. Scott Fitzgerald',
-      tier: 'free',
-      tierLabel: 'Classic Edition',
-      coverUrl: 'covers/framer_books/book_2.jpg',
-      fallbackCoverUrl: 'https://framerusercontent.com/images/2VWXLw3u1wifDCSNwmRnFnE1GLE.jpg?width=736&height=1145',
+      tier: 'paid',
+      tierLabel: 'Classic Masterpiece',
+      coverUrl: 'covers/book-paid-5.jpg',
+      fallbackCoverUrl: 'covers/book-paid-5.jpg',
       description: 'A lavish portrait of the Jazz Age, obsessed love, and the elusive nature of the American Dream.'
     },
     {
-      id: 'book-paid-1',
+      id: 'bestseller-30',
       title: 'Think and Grow Rich',
       author: 'Napoleon Hill',
       tier: 'paid',
       tierLabel: 'Collector Edition',
-      coverUrl: 'covers/framer_books/book_3.jpg',
-      fallbackCoverUrl: 'https://framerusercontent.com/images/g9d0FETWVzoAJSCL3fcMCrQrI.jpg?width=735&height=1040',
+      coverUrl: 'covers/book-paid-2.jpg',
+      fallbackCoverUrl: 'covers/book-paid-2.jpg',
       description: 'The landmark philosophy of individual achievement and wealth consciousness synthesized from 500 titans of industry.'
     },
     {
-      id: 'pg-19033',
-      title: "Alice's Adventures in Wonderland",
-      author: 'Lewis Carroll',
-      tier: 'free',
-      tierLabel: 'Illustrated Edition',
-      coverUrl: 'covers/framer_books/book_4.jpg',
-      fallbackCoverUrl: 'https://framerusercontent.com/images/1GYyt97mhnJa5QhwCXZ8jP27xa8.jpg?width=736&height=1104',
-      description: 'A masterpiece of literary nonsense and whimsical adventures down the rabbit hole with John Tenniel illustrations.'
-    },
-    {
-      id: 'pg-48320',
+      id: 'bestseller-155',
       title: 'The Adventures of Sherlock Holmes',
-      author: 'Arthur Conan Doyle',
-      tier: 'free',
+      author: 'Sir Arthur Conan Doyle',
+      tier: 'paid',
       tierLabel: 'Baker Street Edition',
-      coverUrl: 'covers/framer_books/book_5.jpg',
-      fallbackCoverUrl: 'https://framerusercontent.com/images/BbVZHIZMhkkimnACIFG0WuUkhY.jpg?width=736&height=1040',
+      coverUrl: 'covers/book-paid-6.jpg',
+      fallbackCoverUrl: 'covers/book-paid-6.jpg',
       description: 'Twelve quintessential investigations featuring the world’s most celebrated consulting detective.'
     },
     {
-      id: 'book-free-7',
+      id: 'bestseller-85',
+      title: 'Siddhartha',
+      author: 'Hermann Hesse',
+      tier: 'paid',
+      tierLabel: 'Spiritual Classic',
+      coverUrl: 'covers/book-paid-8.jpg',
+      fallbackCoverUrl: 'covers/book-paid-8.jpg',
+      description: 'An evocative journey through ancient India exploring enlightenment, detachment, and inner peace.'
+    },
+    {
+      id: 'bestseller-47',
+      title: 'The Richest Man in Babylon',
+      author: 'George S. Clason',
+      tier: 'paid',
+      tierLabel: 'Timeless Wealth',
+      coverUrl: 'covers/book-paid-4.jpg',
+      fallbackCoverUrl: 'covers/book-paid-4.jpg',
+      description: 'Ancient Babylonian financial parables providing timeless principles of acquiring, compounding, and safeguarding wealth.'
+    },
+    {
+      id: 'bestseller-67',
+      title: 'The Time Machine',
+      author: 'H. G. Wells',
+      tier: 'free',
+      tierLabel: 'Sci-Fi Benchmark',
+      coverUrl: 'covers/book-free-12.jpg',
+      fallbackCoverUrl: 'covers/book-free-12.jpg',
+      description: 'The pioneering journey into the distant year 802,701 AD exploring the evolution and fate of human civilization.'
+    },
+    {
+      id: 'bestseller-103',
+      title: 'The Count of Monte Cristo',
+      author: 'Alexandre Dumas',
+      tier: 'free',
+      tierLabel: 'Epic Adventure',
+      coverUrl: 'covers/book-free-24.jpg',
+      fallbackCoverUrl: 'covers/book-free-24.jpg',
+      description: 'The legendary epic of unjust imprisonment, escape from the Château d’If, and calculated retribution.'
+    },
+    {
+      id: 'bestseller-78',
       title: 'The Art of War',
       author: 'Sun Tzu',
       tier: 'free',
       tierLabel: 'Ancient Strategy',
-      coverUrl: 'covers/framer_books/book_6.jpg',
-      fallbackCoverUrl: 'https://framerusercontent.com/images/yyvjQrERGRUOsrQJenSMmq5Ao.jpg?width=736&height=1104',
+      coverUrl: 'covers/book-free-9.jpg',
+      fallbackCoverUrl: 'covers/book-free-9.jpg',
       description: 'Timeless military treatise on strategy, psychology, tactics, and triumph without physical confrontation.'
     },
     {
-      id: 'book-free-3',
-      title: 'Frankenstein',
-      author: 'Mary Shelley',
+      id: 'bestseller-297',
+      title: 'The Bhagavad Gita',
+      author: 'Edwin Arnold / Vyasa',
       tier: 'free',
-      tierLabel: 'Gothic Classic',
-      coverUrl: 'covers/framer_books/book_7.jpg',
-      fallbackCoverUrl: 'https://framerusercontent.com/images/prOg4r7Se5j8E6Fy3skP2cBBGDM.jpg?width=385&height=624',
-      description: 'The pioneering science-fiction myth of ambition, forbidden creation, and the tragic search for humanity.'
-    },
-    {
-      id: 'book-free-4',
-      title: 'Dracula',
-      author: 'Bram Stoker',
-      tier: 'free',
-      tierLabel: 'Dark Romance',
-      coverUrl: 'covers/framer_books/book_8.jpg',
-      fallbackCoverUrl: 'https://framerusercontent.com/images/MfltrVsoc8auCNdX8mLSHpxQ2A.jpg?width=736&height=1104',
-      description: 'The iconic Gothic epistolary tale of Count Dracula and the battle for innocence in Victorian England.'
-    },
-    {
-      id: 'book-free-2',
-      title: 'Beyond Good and Evil',
-      author: 'Friedrich Nietzsche',
-      tier: 'free',
-      tierLabel: 'Philosophy',
-      coverUrl: 'covers/framer_books/book_9.jpg',
-      fallbackCoverUrl: 'https://framerusercontent.com/images/Q2U5TWtMqpllADuPBAVBBbHhPk.jpg?width=736&height=1104',
-      description: 'A radical dismantling of traditional morality, exploring the will to power and the philosopher of the future.'
+      tierLabel: 'Sacred Philosophy',
+      coverUrl: 'covers/book-free-68.jpg',
+      fallbackCoverUrl: 'covers/book-free-68.jpg',
+      description: 'The timeless spiritual dialogue on duty, dharma, devotion, and the nature of selfless action.'
     }
   ];
 
