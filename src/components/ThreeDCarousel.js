@@ -234,8 +234,9 @@ export class ThreeDBookCarousel {
     this.bookGroups.forEach((group, n) => {
       // Relative distance r from current animated offset
       const r = ((n - this.currentOffset + l) % c + c) % c - l;
+      const d = Math.abs(r);
 
-      // Visible frame constraint: max 5-6 books visible in frame simultaneously
+      // Visible frame constraint: max 5-6 books visible in frame simultaneously (center + 2 left + 2 right + edge peeks)
       if (d > 2.8) {
         group.visible = false;
         return;
@@ -250,7 +251,6 @@ export class ThreeDBookCarousel {
       group.userData.shadowMesh.position.set(0, -this.bookHeight / 2 - 0.02, 0);
 
       const u = Math.sign(r) || 0;
-      const d = Math.abs(r);
       const p = Math.min(1, d);
       const m = -u * f * p; // Tangential Y rotation
       const g = u * (d * this.gap + h * p); // Curved X position
