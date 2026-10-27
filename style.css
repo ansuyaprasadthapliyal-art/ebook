@@ -20884,7 +20884,7 @@ footer.blocksy-mega-footer,
   position: relative;
   width: 100%;
   height: auto !important;
-  min-height: 640px !important;
+  min-height: 740px !important;
   max-height: none !important;
   background: radial-gradient(circle at 50% 25%, #f9fbfd 0%, #edf1f7 55%, #e2e7ef 100%);
   border-radius: 0;
@@ -26237,28 +26237,25 @@ html.dark .lirea-3d-carousel-sub {
 .lirea-3d-stage-wrapper {
   position: relative;
   width: 100%;
-  height: 480px;
+  max-width: 1440px;
+  height: 600px;
   display: flex;
   align-items: center;
   justify-content: center;
   user-select: none;
   -webkit-user-select: none;
+  margin: 0 auto;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .lirea-3d-stage-wrapper {
-    height: 420px;
+    height: 520px;
   }
 }
 
 @media (max-width: 640px) {
-  .lirea-3d-carousel-section {
-    padding: 28px 14px 28px;
-    margin: 20px auto 32px;
-    border-radius: 20px;
-  }
   .lirea-3d-stage-wrapper {
-    height: 350px;
+    height: 440px;
   }
 }
 

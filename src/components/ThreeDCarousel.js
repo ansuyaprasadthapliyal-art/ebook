@@ -236,8 +236,8 @@ export class ThreeDBookCarousel {
       const r = ((n - this.currentOffset + l) % c + c) % c - l;
       const d = Math.abs(r);
 
-      // Visible frame constraint: max 5-6 books visible in frame simultaneously (center + 2 left + 2 right + edge peeks)
-      if (d > 2.8) {
+      // Expanded visible frame: 7-9 books gracefully curve across the wide horizon
+      if (d > 4.6) {
         group.visible = false;
         return;
       }
