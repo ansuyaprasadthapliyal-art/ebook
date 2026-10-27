@@ -20706,11 +20706,7 @@ footer.blocksy-mega-footer,
     transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease !important;
   }
 
-  .ph-navbar.ph-navbar-scrolled {
-    background: rgba(246, 242, 234, 0.96) !important;
-    border-color: rgba(200, 190, 175, 0.95) !important;
-    box-shadow: 0 16px 40px rgba(44, 39, 35, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
-  }
+  .ph-navbar.ph-navbar-scrolled { background: transparent !important; border: none !important; border-bottom: none !important; box-shadow: none !important; }
 
   .ph-navbar-inner {
     max-width: 100% !important;
@@ -26497,7 +26493,7 @@ html.dark .lirea-3d-dot.active {
 header.ph-navbar,
 .ph-navbar,
 .dribbble-navbar {
-  position: fixed !important;
+  position: absolute !important; /* Scrolls naturally with the page — NOT still/frozen on scroll! */
   top: 0 !important;
   left: 0 !important;
   right: 0 !important;
@@ -26506,17 +26502,16 @@ header.ph-navbar,
   height: 74px !important;
   transform: none !important;
   border-radius: 0 !important;
-  background: rgba(255, 255, 255, 0.96) !important;
-  transform: translateZ(0) !important;
+  background: transparent !important; /* Seamless background, no separating line */
   border: none !important;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.85) !important;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03) !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  outline: none !important;
   z-index: 1000 !important;
   display: flex !important;
   align-items: center !important;
   box-sizing: border-box !important;
   margin: 0 !important;
-  transition: all 0.25s ease !important;
 }
 
 [data-app-theme="dark"] header.ph-navbar,
@@ -26525,9 +26520,10 @@ header.ph-navbar,
 [data-theme="dark"] .ph-navbar,
 html.dark header.ph-navbar,
 html.dark .ph-navbar {
-  background: rgba(15, 23, 42, 0.95) !important;
-  border-bottom-color: rgba(51, 65, 85, 0.8) !important;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2) !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
 }
 
 /* 2. Inner Flex Track */
@@ -27055,4 +27051,44 @@ html.dark .dribbble-avatar-status-dot {
   display: flex !important;
   align-items: center !important;
   flex-shrink: 0 !important;
+}
+
+
+/* ==========================================================================
+   USER PREFERENCE OVERRIDE: NO SEPARATING LINE & SCROLLS WITH PAGE
+   Navbar is NOT still/fixed when scrolling, and has NO dividing border line.
+   ========================================================================== */
+header.ph-navbar,
+.ph-navbar,
+.dribbble-navbar {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: none !important;
+  border-top: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+header.ph-navbar *,
+.ph-navbar *,
+.dribbble-navbar * {
+  border-bottom-color: transparent !important;
+}
+
+/* Allow search capsule to have its own clean subtle border */
+.dribbble-search-wrap {
+  border: 1px solid rgba(226, 232, 240, 0.8) !important;
+  background: #f1f5f9 !important;
+}
+
+[data-app-theme="dark"] .dribbble-search-wrap,
+[data-theme="dark"] .dribbble-search-wrap,
+html.dark .dribbble-search-wrap {
+  background: #1e293b !important;
+  border-color: #334155 !important;
 }
