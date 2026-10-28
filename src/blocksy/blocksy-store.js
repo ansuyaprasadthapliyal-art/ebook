@@ -303,7 +303,12 @@ export function initBlocksyStore() {
       setTimeout(() => {
         productAddCartBtn.innerHTML = originalText;
         if (productModal) productModal.classList.remove('open');
-        if (cartModal) cartModal.classList.add('open');
+        if (typeof window.addToCart === 'function') {
+          window.addToCart(activeProduct.id || activeProduct.title.toLowerCase().replace(/\s+/g, '-'));
+        }
+        if (typeof window.openCartDrawer === 'function') {
+          window.openCartDrawer();
+        }
       }, 500);
     });
   }

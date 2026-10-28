@@ -2663,6 +2663,13 @@ function openPurchaseModal(book) {
     openBookInReader(book.id);
     return false;
   }
+  if (book && typeof window.addToCart === 'function') {
+    window.addToCart(book.id);
+    if (typeof window.openCartDrawer === 'function') {
+      window.openCartDrawer();
+    }
+    return true;
+  }
   const modal = document.getElementById('purchase-book-modal');
   if (!modal || !book || isBookQuarantined(book)) return false;
   pendingPurchaseBookId = book.id;
@@ -10013,11 +10020,48 @@ function bindUIEvents() {
   // Bind all nav-mode triggers (Top Navigation Links, Centered Logo, Sidebar Nav, and Subnav Tabs)
   document.querySelectorAll('[data-nav-mode]').forEach(btn => {
     btn.addEventListener('click', (e) => {
+      // Allow normal navigation for real links (e.g. browse.html, categories.html)
+      if (btn.tagName === 'A' && btn.getAttribute('href') && !btn.getAttribute('href').startsWith('#')) {
+        return;
+      }
       e.preventDefault();
       const mode = btn.getAttribute('data-nav-mode') || 'home';
       switchNavMode(mode);
     });
   });
+
+  // Dedicated Navbar Navigation Handlers
+  const bestsellersNavBtn = document.getElementById('nav-bestsellers-btn');
+  if (bestsellersNavBtn) {
+    bestsellersNavBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById('ph-bestsellers-100-section') || document.getElementById('ph-paid-books-section');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  const libraryNavBtn = document.getElementById('nav-library-link-btn');
+  if (libraryNavBtn) {
+    libraryNavBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById('ph-free-books-section') || document.getElementById('bookshelf-grid');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  // URL View parameter handler (e.g. ?view=bestsellers or ?view=library)
+  try {
+    const urlView = new URLSearchParams(window.location.search).get('view');
+    if (urlView === 'bestsellers') {
+      setTimeout(() => {
+        document.getElementById('ph-bestsellers-100-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 500);
+    } else if (urlView === 'library') {
+      setTimeout(() => {
+        document.getElementById('ph-free-books-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 500);
+    }
+  } catch (e) {}
 
   // Library Search Input
   const searchInput = document.getElementById('library-search');
@@ -10045,10 +10089,12 @@ function bindUIEvents() {
       }
     });
 
-    const amazonSearchBtn = document.getElementById('amazon-search-submit-btn');
-    if (amazonSearchBtn) {
-      amazonSearchBtn.addEventListener('click', () => {
+    const searchSubmitBtn = document.getElementById('dribbble-search-submit-btn') || document.getElementById('amazon-search-submit-btn');
+    if (searchSubmitBtn) {
+      searchSubmitBtn.addEventListener('click', () => {
         debouncedSearch.flush(searchInput.value);
+        const target = document.getElementById('bookshelf-grid') || document.getElementById('ph-free-books-section');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     }
   }
@@ -16458,10 +16504,11 @@ if (closeDetailsBtn) {
         e.stopPropagation();
         const bookId = buyBtn.getAttribute('data-book-id');
         if (bookId) {
-          const book = (window.PAID_BOOKS_CATALOG || []).find(b => b.id === bookId) ||
-                       (window.BESTSELLER_100_BOOKS || []).find(b => b.id === bookId);
-          if (book && typeof openPurchaseModal === 'function') {
-            openPurchaseModal(book);
+          if (typeof window.addToCart === 'function') {
+            window.addToCart(bookId);
+          }
+          if (typeof window.openCartDrawer === 'function') {
+            window.openCartDrawer();
           }
         }
         return;
