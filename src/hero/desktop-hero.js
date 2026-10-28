@@ -155,18 +155,9 @@ export function initDesktopHero() {
     });
   }
 
-  // Floating Navbar Frosted Glass Transition on Scroll
-  const navbar = document.querySelector('.ph-navbar');
-  if (navbar && !window.__lireaNavbarScrollBound) {
-    window.__lireaNavbarScrollBound = true;
-    const handleNavScroll = () => {
-      if (window.scrollY > 40) {
-        navbar.classList.add('ph-navbar-scrolled');
-      } else {
-        navbar.classList.remove('ph-navbar-scrolled');
-      }
-    };
-    window.addEventListener('scroll', handleNavScroll, { passive: true });
-    handleNavScroll();
+  // Navbar Scroll Transition: Disabled to prevent dimming or dark visual artifacts on scroll
+  const navbar = document.querySelector(".ph-navbar");
+  if (navbar) {
+    navbar.classList.remove("ph-navbar-scrolled");
   }
 }

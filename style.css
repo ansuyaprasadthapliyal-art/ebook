@@ -13342,16 +13342,31 @@ body {
    -------------------------------------------------------- */
 .gpb-spotlight-card {
   margin: 12px 24px 28px 24px;
-  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  background: linear-gradient(135deg, #fdfbf7 0%, #f4ede4 100%);
+  border: 1px solid rgba(214, 206, 194, 0.85);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  box-shadow: 0 4px 16px rgba(44, 39, 35, 0.06);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 32px 40px;
-  color: #ffffff;
+  color: #1c1917;
   position: relative;
+}
+.gpb-spotlight-card .gpb-spotlight-title {
+  color: #1c1917 !important;
+}
+.gpb-spotlight-card .gpb-spotlight-sub {
+  color: #57534e !important;
+}
+.gpb-spotlight-card .gpb-spotlight-rating-row {
+  color: #78716c !important;
+}
+.gpb-spotlight-card .gpb-spotlight-badge {
+  background: rgba(180, 83, 9, 0.12) !important;
+  border: 1px solid rgba(180, 83, 9, 0.25) !important;
+  color: #b45309 !important;
 }
 
 .gpb-spotlight-meta {
@@ -20882,7 +20897,7 @@ footer.blocksy-mega-footer,
   height: auto !important;
   min-height: 740px !important;
   max-height: none !important;
-  background: radial-gradient(circle at 50% 25%, #f9fbfd 0%, #edf1f7 55%, #e2e7ef 100%);
+  background: #faf7f2; /* Clean paper haven tone, zero dark vignette */
   border-radius: 0;
   border: none !important;
   border-bottom: none !important;
@@ -27707,4 +27722,77 @@ html.dark .dribbble-search-wrap {
     padding: 20px 16px !important;
     max-height: 95vh !important;
   }
+}
+
+
+/* ==========================================================================
+   SCROLL DIMMING & DARK ARTIFACTS FIX (PERMANENT HIGH-CONTRAST OVERRIDES)
+   ========================================================================== */
+header.ph-navbar,
+.ph-navbar,
+.dribbble-navbar,
+.browse-navbar,
+.categories-navbar {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 74px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+  z-index: 1000 !important;
+}
+
+.ph-navbar.ph-navbar-scrolled {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Crisp, Solid Nav Item Typography - Never Dimmed */
+.ph-navbar .ph-nav-link,
+.browse-navbar .ph-nav-link,
+.categories-navbar .ph-nav-link {
+  color: #0f172a !important; /* Deep ink - solid contrast */
+  font-weight: 600 !important;
+  opacity: 1 !important;
+  animation: none !important;
+  transition: color 0.16s ease, background 0.16s ease !important;
+}
+
+.ph-navbar .ph-nav-link:hover,
+.browse-navbar .ph-nav-link:hover,
+.categories-navbar .ph-nav-link:hover {
+  color: #b45309 !important;
+  background: rgba(180, 83, 9, 0.08) !important;
+  opacity: 1 !important;
+}
+
+.ph-navbar .ph-nav-link.active,
+.browse-navbar .ph-nav-link.active,
+.categories-navbar .ph-nav-link.active {
+  color: #b45309 !important;
+  font-weight: 700 !important;
+  background: rgba(180, 83, 9, 0.12) !important;
+  opacity: 1 !important;
+}
+
+.ph-navbar .ph-brand,
+.ph-navbar .ph-brand-text,
+.ph-navbar .dribbble-search-wrap,
+.ph-navbar .ph-nav-actions,
+.ph-navbar .lirea-nav-icon-btn {
+  opacity: 1 !important;
+  animation: none !important;
 }
