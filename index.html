@@ -61,6 +61,622 @@
 </head>
 <body>
 
+  <!-- ========================================================
+       INTRO VIDEO (Direct 0ms Instant Playback — Videos Only)
+       Exact First-Frame Poster at 0ms + Native Autoplay
+       ======================================================== -->
+  <script>
+    (function () {
+      var w = window.innerWidth || 1024;
+      var h = window.innerHeight || 768;
+      var shortSide = Math.min(w, h);
+      var isMobile = (w < 680 || shortSide <= 540) && !(/iPad|Tablet/i.test(navigator.userAgent || ''));
+      var pool = isMobile
+        ? [
+            { video: 'videos/mobile/scene-2-petals.mp4?v=4', poster: 'videos/posters/scene-2-petals.jpg' },
+            { video: 'videos/mobile/scene-6-curtains.mp4?v=4', poster: 'videos/posters/scene-6-curtains.jpg' },
+            { video: 'videos/mobile/scene-5-wax.mp4?v=4', poster: 'videos/posters/scene-5-wax.jpg' },
+            { video: 'videos/mobile/scene-3-ink.mp4?v=4', poster: 'videos/posters/scene-3-ink.jpg' },
+            { video: 'videos/mobile/scene-4-clock.mp4?v=4', poster: 'videos/posters/scene-4-clock.jpg' },
+            { video: 'videos/mobile/scene-1-sparks.mp4?v=4', poster: 'videos/posters/scene-1-sparks.jpg' }
+          ]
+        : [
+            { video: 'videos/laptop/scene-3-silk.mp4?v=4', poster: 'videos/posters/scene-3-silk.jpg' },
+            { video: 'videos/laptop/scene-1-lotus.mp4?v=4', poster: 'videos/posters/scene-1-lotus.jpg' },
+            { video: 'videos/laptop/scene-4-light.mp4?v=4', poster: 'videos/posters/scene-4-light.jpg' },
+            { video: 'videos/laptop/scene-5-wax-reveal.mp4?v=4', poster: 'videos/posters/scene-5-wax-reveal.jpg' },
+            { video: 'videos/laptop/scene-2-gold-dust.mp4?v=4', poster: 'videos/posters/scene-2-gold-dust.jpg' }
+          ];
+      var lastKey = isMobile ? 'ebook_mobile_last_video_v4' : 'ebook_widescreen_last_video_v4';
+      var lastVid = null;
+      try { lastVid = localStorage.getItem(lastKey); } catch (e) {}
+      var candidates = (pool.length > 1 && lastVid) ? pool.filter(function (x) { return x.video !== lastVid; }) : pool;
+      var chosen = candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
+      try { localStorage.setItem(lastKey, chosen.video); } catch (e) {}
+
+      window.__lireaVideo = chosen;
+    })();
+  </script>
+  <div id="intro-container" class="intro-container">
+    <script>
+      (function() {
+        var c = window.__lireaVideo || { video: 'videos/laptop/scene-3-silk.mp4?v=4', poster: 'videos/posters/scene-3-silk.jpg' };
+        document.write('<video id="intro-video" class="intro-video" playsinline webkit-playsinline autoplay muted preload="auto" poster="' + c.poster + '" src="' + c.video + '">Your browser does not support HTML5 video.</video>');
+      })();
+    </script>
+    <noscript>
+      <video id="intro-video" class="intro-video" playsinline webkit-playsinline autoplay muted preload="auto" poster="videos/posters/scene-3-silk.jpg" src="videos/laptop/scene-3-silk.mp4?v=4"></video>
+    </noscript>
+  </div>
+  <script>
+    (function () {
+      var v = document.getElementById('intro-video');
+      var container = document.getElementById('intro-container');
+      if (!v) return;
+
+      document.body.classList.add('intro-playing');
+
+      var hashStr = window.location.hash || '';
+      var searchStr = window.location.search || '';
+      var hasOAuthReturn = false;
+      try {
+        hasOAuthReturn = Boolean(sessionStorage.getItem('lirea_oauth_return_state_v1'));
+      } catch (e) {}
+      if (
+        hasOAuthReturn ||
+        hashStr.indexOf('access_token=') !== -1 ||
+        hashStr.indexOf('error=') !== -1 ||
+        searchStr.indexOf('code=') !== -1 ||
+        searchStr.indexOf('error=') !== -1
+      ) {
+        window.__pendingFinishIntro = true;
+        if (container) {
+          container.classList.add('fade-out');
+          container.style.display = 'none';
+        }
+        return;
+      }
+
+      var hasEntered = false;
+      function triggerEnter() {
+        if (hasEntered) return;
+        hasEntered = true;
+        document.body.classList.remove('intro-playing');
+        if (typeof window.finishIntro === 'function') {
+          window.finishIntro(false);
+        } else {
+          window.__pendingFinishIntro = true;
+          if (container) {
+            container.classList.add('fade-out');
+            setTimeout(function() {
+              if (container) container.style.display = 'none';
+              try { v.pause(); } catch (e) {}
+            }, 600);
+          }
+        }
+      }
+
+      // Video plays continuously through to its natural completion
+      v.addEventListener('ended', triggerEnter);
+      v.addEventListener('error', triggerEnter);
+
+      // Tap / click anywhere on screen allows instant entrance
+      if (container) {
+        container.addEventListener('click', triggerEnter, { once: true });
+      }
+
+      // Direct start
+      v.defaultMuted = true;
+      v.muted = true;
+      var playPromise = v.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(function () {
+          v.muted = true;
+          v.play().catch(function () {});
+        });
+      }
+    })();
+  </script>
+
+<!-- ========================================================
+       LIRÉA LUXURY MANDATORY AUTHENTICATION GATE
+       Dual-Column Layout with Email/Password & Centralized Google Login
+       ======================================================== -->
+  <div id="google-auth-gate" class="lirea-auth-overlay" aria-hidden="true">
+    <div class="lirea-auth-card">
+      <!-- LEFT COLUMN: AUTHENTICATION FORM -->
+      <div class="lirea-auth-form-col">
+        <!-- Top Brand Pill (Matching Reference "Crextio" pill) -->
+        <div class="lirea-auth-brand-pill">
+          <img src="logo-seal.png?v=3" alt="Liréa Seal" class="lirea-brand-pill-seal">
+          <span class="lirea-brand-pill-title">Liréa</span>
+        </div>
+
+        <!-- Heading & Subtitle -->
+        <div class="lirea-auth-header">
+          <h2 id="lirea-auth-title" class="lirea-auth-title">Create an account</h2>
+          <p id="lirea-auth-subtitle" class="lirea-auth-subtitle">Sign up and explore Liréa literary sanctuary</p>
+        </div>
+
+        <!-- Status / Error Banner -->
+        <div id="google-auth-error" class="lirea-auth-feedback" hidden></div>
+
+        <!-- Form: Name, Email & Password -->
+        <form id="lirea-email-auth-form" class="lirea-auth-form" onsubmit="return false;" novalidate>
+          <!-- Full Name Field (visible in sign-up mode) -->
+          <div class="lirea-form-group" id="lirea-field-name-group">
+            <label for="lirea-auth-name" class="lirea-form-label">Full name</label>
+            <input type="text" id="lirea-auth-name" class="lirea-form-input" placeholder="Your full name" autocomplete="name">
+          </div>
+
+          <!-- Email Field -->
+          <div class="lirea-form-group" id="lirea-field-email-group">
+            <label for="lirea-auth-email" class="lirea-form-label">Email</label>
+            <input type="email" id="lirea-auth-email" class="lirea-form-input" placeholder="yourname@gmail.com" required autocomplete="email" inputmode="email">
+          </div>
+
+          <!-- Password Field with Show/Hide Eye Toggle -->
+          <div class="lirea-form-group" id="lirea-field-password-group">
+            <div class="lirea-password-label-row">
+              <label for="lirea-auth-password" id="lirea-auth-password-label" class="lirea-form-label">Password</label>
+              <button type="button" id="lirea-forgot-password-btn" class="lirea-forgot-password-link" style="display:none;">Forgot password?</button>
+            </div>
+            <div class="lirea-password-wrap">
+              <input type="password" id="lirea-auth-password" class="lirea-form-input" placeholder="••••••••••••••••" required autocomplete="current-password">
+              <button type="button" id="lirea-toggle-password-btn" class="lirea-password-toggle" aria-label="Toggle password visibility">
+                <svg id="eye-open-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg id="eye-closed-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Submit Button (Warm Golden Yellow Pill) -->
+          
+          <!-- 8-Digit OTP Field (Shown in OTP Verification mode) -->
+          <div class="lirea-form-group" id="lirea-field-otp-group" style="display:none;">
+            <div class="lirea-password-label-row">
+              <label class="lirea-form-label">8-Digit OTP Code</label>
+              <button type="button" id="lirea-resend-otp-btn" class="lirea-resend-link" disabled>Resend code (60s)</button>
+            </div>
+            <div class="lirea-otp-boxes-row" id="lirea-otp-boxes-container">
+              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="0" autocomplete="off" aria-label="OTP digit 1">
+              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="1" autocomplete="off" aria-label="OTP digit 2">
+              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="2" autocomplete="off" aria-label="OTP digit 3">
+              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="3" autocomplete="off" aria-label="OTP digit 4">
+              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="4" autocomplete="off" aria-label="OTP digit 5">
+              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="5" autocomplete="off" aria-label="OTP digit 6">
+            </div>
+            <input type="hidden" id="lirea-auth-otp" value="">
+          </div>
+
+          <!-- Confirm Password Field (Shown in Reset Password mode) -->
+          <div class="lirea-form-group" id="lirea-field-confirm-password-group" style="display:none;">
+            <label for="lirea-auth-confirm-password" class="lirea-form-label">Confirm New Password</label>
+            <div class="lirea-password-wrap">
+              <input type="password" id="lirea-auth-confirm-password" class="lirea-form-input" placeholder="••••••••••••••••" autocomplete="new-password">
+            </div>
+          </div>
+
+          <!-- Quick Tip Banner (Shown in Forgot Password mode) -->
+          <div id="lirea-forgot-tip-banner" class="lirea-auth-tip-banner" style="display:none;">
+            <div class="lirea-auth-tip-icon">💡</div>
+            <div class="lirea-auth-tip-content">
+              <strong>Quick tip:</strong> Tap <strong>Continue with Google</strong> below to enter your library instantly without waiting for an email or OTP verification code.
+            </div>
+          </div>
+
+          <button type="submit" id="lirea-auth-submit-btn" class="lirea-btn-submit">
+            Submit
+          </button>
+        </form>
+
+        <!-- Centralized Google Login (Fills space of Apple login) -->
+        <div class="lirea-social-section">
+          <button type="button" id="google-oauth-popup-btn" class="lirea-btn-google">
+            <svg class="google-g-icon" width="20" height="20" viewBox="0 0 48 48">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            <span id="google-submit-btn-text">Continue with Google</span>
+          </button>
+          <div id="google-gsi-btn-container" class="google-gsi-btn-container" style="display:none;"></div>
+        </div>
+
+        <!-- Footer: Toggle Mode & Terms -->
+        <div class="lirea-auth-footer">
+          <div class="lirea-auth-toggle-wrap">
+            <span id="lirea-auth-toggle-prompt">Have an account?</span>
+            <button type="button" id="lirea-auth-toggle-mode-btn" class="lirea-auth-toggle-btn">Sign in</button>
+          </div>
+          <span class="lirea-terms-text">Terms &amp; Conditions</span>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: USER UPLOADED LIBRARY SANCTUARY IMAGE -->
+      <div class="lirea-auth-visual-col">
+        <div class="lirea-auth-img-wrapper">
+          <img src="login-library-sanctuary.jpg" alt="Liréa Books Library Sanctuary" class="lirea-auth-bg-img" loading="eager">
+          <div class="lirea-auth-img-overlay"></div>
+
+          </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       BOOXREADER-INSPIRED APPLICATION SHELL (LIRÉA READER)
+       ======================================================== -->
+  <div id="main-site" class="app-shell" style="display: none !important;">
+
+    <!-- Mobile Navigation Drawer Backdrop -->
+    <div id="nav-drawer-backdrop" class="nav-drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar (Collapsible Drawer on Mobile & Tablet) -->
+    <aside class="app-sidebar" id="app-sidebar" aria-label="Library Navigation Drawer">
+      <div class="sidebar-header-row">
+        <div class="sidebar-brand">
+          <img src="logo-seal.png?v=3" alt="Liréa Books Logo" class="wax-logo-img">
+          <span class="brand-title">Liréa Books</span>
+        </div>
+        <button type="button" id="nav-drawer-close-btn" class="nav-drawer-close-btn" aria-label="Close Navigation Menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <button class="nav-item active" data-nav-mode="home" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path>
+          </svg>
+          <span>Home</span>
+          <span class="nav-badge" id="nav-home-badge" style="display:none;">0</span>
+        </button>
+
+        <button class="nav-item" data-nav-mode="paid" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span>Shop</span>
+          <span class="nav-badge" id="nav-paid-badge">50</span>
+        </button>
+
+        <button class="nav-item" data-nav-mode="admin" id="sidebar-admin-btn" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="9" y1="21" x2="9" y2="9"></line>
+          </svg>
+          <span>Admin Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-nav-mode="free" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span>Top free</span>
+          <span class="nav-badge" id="nav-free-badge">260</span>
+        </button>
+
+        <button class="nav-item" data-nav-mode="recent" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>My books</span>
+          <span class="nav-badge" id="nav-recent-badge">8</span>
+        </button>
+
+        <button class="nav-item" data-nav-mode="account" id="sidebar-account-btn" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>My Account</span>
+        </button>
+
+        <button class="nav-item" data-nav-mode="wishlist" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Wishlist</span>
+          <span class="nav-badge" id="nav-wishlist-badge" style="display:none;">0</span>
+        </button>
+      </nav>
+
+      <!-- Google Play Books Sidebar Footer Utilities -->
+      <div class="gpb-sidebar-footer">
+        <div class="gpb-family-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Family Library</span>
+        </div>
+        <div class="gpb-sidebar-legal-links">
+          <a href="/privacy.html">Privacy</a>
+          <span>•</span>
+          <a href="/terms.html">Terms</a>
+          <span>•</span>
+          <a href="https://play.google.com/books" target="_blank" rel="noopener">Google Play</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="app-main">
+
+      
+      <!-- ========================================================
+           PAPER HAVEN MINIMALIST SINGLE-TIER NAVBAR
+           Warm Caramel Serif Brand + Navigation Links + Utility Actions
+           ======================================================== -->
+      <header class="ph-navbar dribbble-navbar">
+        <div class="ph-navbar-inner">
+          <!-- Left: Brand -->
+          <div class="ph-navbar-brand-wrap">
+            <a href="#" class="ph-brand" data-nav-mode="home" aria-label="Liréa Books Home">
+              <img src="logo-seal.png?v=3" alt="Liréa Books Logo" class="ph-brand-logo">
+              <span class="ph-brand-text">Liréa Books</span>
+            </a>
+          </div>
+
+          <!-- Section 1, 2, 3: Browse Categories, Bestsellers, My Library -->
+          <nav class="ph-nav-menu" aria-label="Main Navigation">
+            <a href="browse.html" class="ph-nav-link" id="nav-browse-btn" data-nav-mode="browse" title="Browse All Books">Browse</a>
+            <a href="categories.html" class="ph-nav-link" id="nav-categories-btn" data-nav-mode="categories" title="Categories">Categories</a>
+            <button type="button" class="ph-nav-link" id="nav-bestsellers-btn" data-nav-mode="paid" title="Bestsellers">Bestsellers</button>
+            <button type="button" class="ph-nav-link" id="nav-library-link-btn" data-nav-mode="recent" title="My Library">
+              <span>My Library</span>
+              
+            </button>
+          </nav>
+
+          <!-- Section 4: Search Bar -->
+          <div class="dribbble-search-wrap ph-search-wrap">
+            <input type="search" id="library-search" class="dribbble-search-input ph-search-input" placeholder="Search books, authors, genres..." autocomplete="off" aria-label="Search books">
+            <button type="button" class="dribbble-search-btn" id="dribbble-search-submit-btn" aria-label="Search">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+            <div id="gpb-search-autocomplete" class="gpb-search-autocomplete" style="display:none;" aria-hidden="true">
+              <div id="gpb-search-suggest-list" class="gpb-search-suggest-list"></div>
+            </div>
+          </div>
+
+          <!-- Section 5 & 6: Cart & Profile (with Notification Bell) -->
+          <div class="ph-nav-actions">
+            <!-- Cart Icon Button -->
+            <button type="button" class="lirea-nav-icon-btn lirea-nav-cart-btn" id="topbar-cart-btn" title="Shopping Cart" aria-label="Shopping Cart">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              <span class="ph-nav-badge lirea-cart-badge" id="cart-badge-count" style="display:none;">0</span>
+            </button>
+
+            <!-- Notification Bell -->
+            <div class="lirea-notif-wrap" id="lirea-notif-wrap">
+              <button type="button" class="lirea-nav-icon-btn lirea-nav-notif-btn" id="lirea-nav-notif-btn" aria-label="Notifications" title="Notifications" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="lirea-notif-badge" id="lirea-nav-notif-badge" style="display:none;"></span>
+              </button>
+
+              <div id="lirea-notif-popover" class="lirea-notif-popover" role="dialog" aria-label="Notifications" style="display:none;">
+                <div class="lirea-notif-popover-header">
+                  <div class="lirea-notif-header-title">Notifications</div>
+                  <button type="button" id="lirea-mark-all-read-btn" class="lirea-notif-clear-btn" style="display:none;">Mark all read</button>
+                </div>
+                <div class="lirea-notif-list" id="lirea-notif-list"></div>
+              </div>
+            </div>
+
+            <!-- Profile Avatar Button -->
+            <div class="ph-account-wrap" id="ph-auth-pill-container">
+              <button id="google-topbar-btn" class="ph-nav-login-glass-btn ph-unified-auth-pill" type="button" aria-label="Login or Account Menu" title="Profile">
+                <span class="ph-auth-pill-guest-view" id="ph-auth-pill-guest">
+                  <span class="ph-auth-pill-login-text" id="ph-nav-login-btn">Login</span>
+                </span>
+                <span class="ph-auth-pill-user-view" id="ph-auth-pill-user" style="display:none;">
+                  <span id="google-user-avatar" class="ph-avatar-wrap">
+                    <img id="google-topbar-avatar-img" src="assets/avatars/avatar-02.png" alt="User Profile" class="ph-avatar-img">
+                    <span class="dribbble-avatar-status-dot" title="Active"></span>
+                  </span>
+                  <span id="google-user-name" class="ph-auth-pill-username" style="display:none !important;" aria-hidden="true">Reader</span>
+                </span>
+              </button>
+
+              <!-- Minimal Luxury Micro-Popover -->
+              <div id="account-dropdown-panel" class="account-dropdown-panel lirea-micro-popover" role="dialog" aria-label="Account Menu" hidden>
+                <div class="lirea-popover-header">
+                  <div class="lirea-popover-user-row">
+                    <div class="lirea-popover-avatar-wrap">
+                      <span id="dropdown-avatar" class="lirea-popover-avatar">G</span>
+                      <button type="button" id="dropdown-avatar-edit-badge" class="lirea-popover-edit-badge" aria-label="Account Settings" title="Account Settings" data-nav-mode="profile">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                      </button>
+                    </div>
+                    <div class="lirea-popover-meta">
+                      <div id="dropdown-user-name" class="lirea-popover-name">Reader</div>
+                      <div id="dropdown-user-email" class="lirea-popover-email">reader@lirea.local</div>
+                    </div>
+                  </div>
+                  <button type="button" id="account-switcher-close-btn" class="lirea-popover-close-btn" aria-label="Close menu" title="Close">✕</button>
+                </div>
+
+                <div class="lirea-popover-actions">
+                  <button type="button" id="change-avatar-trigger-btn" class="lirea-popover-action-btn" data-nav-mode="profile">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    <span>Account Settings</span>
+                  </button>
+                  <button type="button" id="popover-about-btn" class="lirea-popover-action-btn" data-nav-mode="about">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="16" x2="12" y2="12"></line>
+                      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <span>About</span>
+                  </button>
+                  <button type="button" id="popover-contact-btn" class="lirea-popover-action-btn" data-nav-mode="contact">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    <span>Contact Us</span>
+                  </button>
+                  <button type="button" id="account-signout-all-btn" class="lirea-popover-signout-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                      <polyline points="16 17 21 12 16 7"></polyline>
+                      <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span id="account-signout-label">Sign out</span>
+                  </button>
+                </div>
+
+                <!-- Hidden elements preserved for compatibility -->
+                <div id="account-switcher-list-wrap" style="display:none;" aria-hidden="true">
+                  <button type="button" id="google-continue-oauth-btn" style="display:none;"></button>
+                  <button type="button" id="account-open-admin-btn" style="display:none;" data-nav-mode="admin"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+    <!-- ========================================================
+     LIRÉA LUXURY DIGITAL EBOOK SHOPPING CART (Unified Figma Layout)
+     - 2-Column Responsive Layout
+     - Digital Ebook Platform & Single Purchase License
+     - Instant Cloud Delivery & Razorpay Checkout Integration
+     ======================================================== -->
+<div id="lirea-digital-cart-modal" class="lirea-cart-modal" role="dialog" aria-modal="true" aria-hidden="true" style="display:none;">
+  <div class="lirea-cart-backdrop" id="lirea-cart-backdrop"></div>
+  <div class="lirea-cart-container">
+    <!-- Top Action Bar -->
+    <div class="lirea-cart-topbar">
+      <button type="button" class="lirea-cart-back-btn" id="lirea-cart-continue-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <span>Continue Shopping</span>
+      </button>
+      <button type="button" class="lirea-cart-close-x" id="lirea-cart-close-btn" aria-label="Close Cart">✕</button>
+    </div>
+
+    <!-- Cart Content: Two Column Layout -->
+    <div class="lirea-cart-content" id="lirea-cart-content">
+      <!-- LEFT COLUMN: Cart Items & Notes -->
+      <div class="lirea-cart-main-col">
+        <!-- Shopping Cart Card -->
+        <div class="lirea-cart-card">
+          <div class="lirea-cart-card-header">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <h2 class="lirea-cart-card-title">Shopping Cart (<span id="lirea-cart-item-count">0 items</span>)</h2>
+          </div>
+
+          <!-- Empty State (Shown when cart is empty) -->
+          <div class="lirea-cart-empty-view" id="lirea-cart-empty-view" style="display:none;">
+            <div class="lirea-cart-empty-icon">🛒</div>
+            <h3>Your Shopping Cart is Empty</h3>
+            <p>You have not added any digital editions to your collection yet. Browse our curated master library to discover timeless literary editions.</p>
+            <button type="button" class="lirea-cart-btn-primary" id="lirea-cart-empty-browse-btn">
+              Explore Master Library
+            </button>
+          </div>
+
+          <!-- Items List (Rendered dynamically) -->
+          <div class="lirea-cart-items-list" id="lirea-cart-items-list"></div>
+        </div>
+
+        <!-- Special Instructions Card (Matching Figma) -->
+        <div class="lirea-cart-card" id="lirea-cart-instructions-card">
+          <div class="lirea-cart-card-header-sub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            <span>Special Instructions</span>
+          </div>
+          <p class="lirea-cart-subtext">Add a note or personal study dedication to your order (optional):</p>
+          <textarea class="lirea-cart-textarea" id="lirea-cart-note-input" rows="3" placeholder="Any special requests, study dedication, or reading notes..."></textarea>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Promo, Summary & Guarantees -->
+      <div class="lirea-cart-side-col">
+        <!-- Promo Code Card (Matching Figma) -->
+        <div class="lirea-cart-card">
+          <div class="lirea-cart-card-header-sub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span>Promo Code</span>
+          </div>
+          <div class="lirea-cart-promo-row">
+            <input type="text" class="lirea-cart-promo-input" id="lirea-cart-promo-input" placeholder="Enter promo code">
+            <button type="button" class="lirea-cart-promo-btn" id="lirea-cart-promo-apply-btn">Apply</button>
+          </div>
+          <div class="lirea-cart-promo-hint">Try: <code>LIREA10</code>, <code>READER20</code>, or <code>FIRST20</code></div>
+          <div id="lirea-cart-promo-feedback" class="lirea-cart-promo-feedback" style="display:none;"></div>
+        </div>
+
+        <!-- Order Summary Card (Matching Figma) -->
+        <div class="lirea-cart-card">
+          <h3 class="lirea-cart-card-title-sm">Order Summary</h3>
+          <div class="lirea-cart-summary-line">
+            <span>Subtotal (<span id="lirea-cart-subtotal-items">0 items</span>)</span>
+            <strong id="lirea-cart-subtotal-val">$0.00</strong>
+          </div>
+          <div class="lirea-cart-summary-line">
+            <span>Estimated Tax</span>
+            <span id="lirea-cart-tax-val">$0.00</span>
+          </div>
+          <div class="lirea-cart-summary-line digital-free">
+            <span>Digital Delivery</span>
+            <span class="lirea-cart-badge-free">Instant Cloud Access (Free)</span>
+          </div>
+          <div class="lirea-cart-summary-total">
+            <span>Total</span>
+            <strong id="lirea-cart-total-val">$0.00</strong>
+          </div>
+          <button type="button" class="lirea-cart-checkout-btn" id="lirea-cart-proceed-checkout-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+            <span>Proceed to Checkout</span>
+          </button>
+        </div>
+
+        <!-- Platform Guarantees -->
+        <div class="lirea-cart-card lirea-cart-trust-card">
+          <div class="lirea-cart-trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <div>
+              <strong>Instant Digital Delivery</strong>
+              <p>Unlocks directly in your personal library immediately upon purchase.</p>
+            </div>
+          </div>
+          <div class="lirea-cart-trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <div>
+              <strong>Single Sovereign Purchase</strong>
+              <p>1 permanent digital license with cross-device cloud sync. No recurring fees.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 
       <!-- Hidden Top 30 eBook Categories Vault (Same interactive gallery pattern as Themes) -->
       <section id="categories-vault-section" class="theme-effects-vault" hidden>
@@ -741,376 +1357,7 @@
           </div>
         </div>
 
-        <!-- Empty Home Canvas (Hidden) -->
-        <div id="home-empty-section" class="home-empty-section" style="display:none;"></div>
-
-        <!-- Continue Reading Banner (Hidden on Home) -->
-        <div id="continue-reading-card" class="continue-banner" style="display: none !important;" hidden>
-          <!-- Populated dynamically by app.js -->
-        </div>
-
-        <!-- Quick Category Chips Bar (Hidden on Home) -->
-        <div class="mobile-categories" id="mobile-categories" style="display: none !important;" hidden>
-          <!-- Populated dynamically with All Books & Top 30 Categories by app.js -->
-        </div>
-
-        <!-- Bookshelf Master Header (Hidden on Home) -->
-        <div class="section-header" id="library-master-header" style="display: none;" hidden>
-          <div>
-            <h2 class="section-title" id="shelf-heading">Free Book · All Books</h2>
-            <p class="section-sub" id="shelf-count-label">260 free editions • Complete Collection</p>
-          </div>
-        </div>
-
-        <!-- SECTION R: RECENT BOOKS -->
-        <div id="recent-books-section" class="shelf-tier-block" style="display: none;">
-          <div class="shelf-tier-header">
-            <div class="shelf-tier-title-wrap">
-              <span class="tier-pill tier-pill-recent">RECENT</span>
-              <h3 class="shelf-tier-title">Recent Books</h3>
-              <span class="shelf-tier-sub">Recently Read &amp; Opened Editions</span>
-            </div>
-            <span id="recent-count-badge" class="shelf-tier-count">8 Books</span>
-          </div>
-          <div id="recent-books-grid" class="bookshelf-grid">
-            <!-- Populated dynamically by app.js -->
-          </div>
-        </div>
-
-        <!-- SECTION A: PAID BOOKS (50 Full-Length 200+ Page Collector Editions) -->
-        <div id="paid-books-section" class="shelf-tier-block" style="display: none !important;" hidden>
-          <div class="shelf-tier-header">
-            <div class="shelf-tier-title-wrap">
-              <span class="tier-pill tier-pill-paid">PAID</span>
-              <h3 class="shelf-tier-title">Paid Book</h3>
-              <span class="shelf-tier-sub">50 Full-Length Collector Editions (200+ Pages Each)</span>
-            </div>
-            <span id="paid-count-badge" class="shelf-tier-count">50 Books</span>
-          </div>
-          <div id="paid-books-grid" class="bookshelf-grid">
-            <!-- Populated dynamically by app.js -->
-          </div>
-        </div>
-
-        <!-- SECTION B: FREE BOOKS (All 260 Free Books) -->
-        <div id="free-books-section" class="shelf-tier-block" style="display: none !important;" hidden>
-          <div class="shelf-tier-header">
-            <div class="shelf-tier-title-wrap">
-              <span class="tier-pill tier-pill-free">FREE</span>
-              <h3 class="shelf-tier-title">Free Book</h3>
-              <span class="shelf-tier-sub">All 260 Unabridged Editions • Open Sanctuary</span>
-            </div>
-            <span id="free-count-badge" class="shelf-tier-count">260 Books</span>
-          </div>
-          <div id="free-books-grid" class="bookshelf-grid">
-            <!-- Populated dynamically by app.js -->
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================
-           ADMIN DASHBOARD: Manage Book Titles and Prices Table
-           ==================================================== -->
-      <section id="admin-dashboard-section" class="view-section admin-dashboard-section" style="display:none;" aria-label="Admin Dashboard">
-        <div class="admin-dashboard-container">
-          <!-- Admin Header -->
-          <header class="admin-header">
-            <div class="admin-header-title-group">
-              <div class="admin-badge-row">
-                <span class="admin-badge-pill">⚙️ SYSTEM CONTROLLER</span>
-                <span class="admin-status-pill online">Master Catalog Synced</span>
-              </div>
-              <h1 class="admin-main-title">Liréa Sanctuary — Catalog &amp; Pricing Portal</h1>
-              <p class="admin-main-sub">Live management of book titles, prices, tiers, and availability across all 311 unabridged digital editions.</p>
-            </div>
-            <div class="admin-header-actions">
-              <button type="button" id="admin-return-store-btn" class="admin-btn admin-btn-secondary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"></path></svg>
-                <span>Return to Store</span>
-              </button>
-              <button type="button" id="admin-reset-all-btn" class="admin-btn admin-btn-outline" title="Revert all custom titles and prices to default">
-                <span>Reset All to Defaults</span>
-              </button>
-              <button type="button" id="admin-export-json-btn" class="admin-btn admin-btn-primary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                <span>Export Catalog (JSON)</span>
-              </button>
-            </div>
-          </header>
-
-          <!-- KPI Metric Cards -->
-          <div class="admin-kpi-grid">
-            <div class="admin-kpi-card">
-              <div class="kpi-label">Total Books</div>
-              <div class="kpi-value" id="admin-kpi-total">311</div>
-              <div class="kpi-sub">Complete Sanctuary Collection</div>
-            </div>
-            <div class="admin-kpi-card">
-              <div class="kpi-label">Paid Collector Editions</div>
-              <div class="kpi-value" id="admin-kpi-paid">50</div>
-              <div class="kpi-sub">Full-Length Masterworks (200+ Pages)</div>
-            </div>
-            <div class="admin-kpi-card">
-              <div class="kpi-label">Free Sanctuary Books</div>
-              <div class="kpi-value" id="admin-kpi-free">261</div>
-              <div class="kpi-sub">Open Digital Literature</div>
-            </div>
-            <div class="admin-kpi-card highlight">
-              <div class="kpi-label">Active Price/Title Overrides</div>
-              <div class="kpi-value" id="admin-kpi-overrides">0</div>
-              <div class="kpi-sub" id="admin-kpi-overrides-sub">Stored in Local Sync Engine</div>
-            </div>
-          </div>
-
-          <!-- Filters & Search Toolbar -->
-          <div class="admin-toolbar">
-            <div class="admin-search-wrap">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-              <input type="search" id="admin-search-input" placeholder="Search by Book Title, Author, or ID..." autocomplete="off">
-            </div>
-            <div class="admin-filter-group">
-              <select id="admin-tier-filter" class="admin-select" aria-label="Filter by Tier">
-                <option value="all">All Tiers (311)</option>
-                <option value="paid">Paid Editions Only (50)</option>
-                <option value="free">Free Editions Only (261)</option>
-                <option value="modified">Modified Only</option>
-              </select>
-              <select id="admin-category-filter" class="admin-select" aria-label="Filter by Category">
-                <option value="all">All Categories</option>
-              </select>
-              <select id="admin-pagesize-filter" class="admin-select" aria-label="Items per page">
-                <option value="15">15 per page</option>
-                <option value="30" selected>30 per page</option>
-                <option value="50">50 per page</option>
-                <option value="100">100 per page</option>
-                <option value="all">All Books</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Status Toast Notification -->
-          <div id="admin-toast-banner" class="admin-toast-banner" style="display:none;"></div>
-
-          <!-- Books Management Table -->
-          <div class="admin-table-wrapper">
-            <table class="admin-table" id="admin-books-table">
-              <thead>
-                <tr>
-                  <th style="width: 70px;">Cover</th>
-                  <th style="width: 110px;">ID</th>
-                  <th style="min-width: 260px;">Book Title (Editable)</th>
-                  <th style="min-width: 170px;">Author</th>
-                  <th style="width: 130px;">Category</th>
-                  <th style="width: 100px;">Tier</th>
-                  <th style="width: 140px;">Price (Editable)</th>
-                  <th style="width: 160px; text-align: center;">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="admin-table-tbody">
-                <!-- Populated dynamically by app.js -->
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Table Pagination Footer -->
-          <div class="admin-pagination-bar" id="admin-pagination-bar">
-            <div class="admin-pagination-info" id="admin-pagination-info">Showing 1–30 of 311 books</div>
-            <div class="admin-pagination-controls">
-              <button type="button" id="admin-page-prev-btn" class="admin-page-btn" aria-label="Previous Page">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                <span>Previous</span>
-              </button>
-              <span class="admin-page-indicator" id="admin-page-indicator">Page 1 of 11</span>
-              <button type="button" id="admin-page-next-btn" class="admin-page-btn" aria-label="Next Page">
-                <span>Next</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================
-           USER PROFILE & ACCOUNT SETTINGS VIEW (Matches Reference UI)
-           ==================================================== -->
-            <!-- ====================================================
-           USER PROFILE & ACCOUNT SETTINGS VIEW (Matches Reference UI)
-           ==================================================== -->
-      <section id="profile-settings-section" class="view-section profile-settings-section" style="display:none;" aria-label="Profile Settings">
-        <div class="profile-settings-container">
-          <!-- Top Header: Greeting, Date, Search, Notifications, Avatar -->
-          <header class="profile-page-header">
-            <div class="profile-greeting-group">
-              <h1 class="profile-greeting-title" id="profile-welcome-title">Welcome, Amanda</h1>
-              <span class="profile-greeting-date" id="profile-current-date">Tue, 07 June 2022</span>
-            </div>
-            </header>
-
-          <!-- Main White Profile Card -->
-          <div class="profile-main-card">
-            <!-- Pastel Gradient Banner Header -->
-            <div class="profile-card-cover-banner"></div>
-
-            <!-- Profile Info Row (Overlapping Banner) -->
-            <div class="profile-card-header-row">
-              <div class="profile-avatar-group">
-                <div class="profile-card-avatar-wrap" id="profile-avatar-trigger-circle" title="Change Avatar">
-                  <img id="profile-card-avatar-img" src="assets/avatars/avatar-02.png" alt="User Profile" class="profile-card-avatar-img">
-                  <div class="profile-avatar-upload-overlay" id="profile-avatar-overlay-btn" title="Choose or upload avatar">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                  </div>
-                </div>
-                <div class="profile-card-meta">
-                  <h2 class="profile-card-user-name" id="profile-card-user-name">Alexa Rawles</h2>
-                  <span class="profile-card-user-email" id="profile-card-user-email">alexarawles@gmail.com</span>
-                  
-                  <!-- Avatar Controls (Choose Curated / Monogram / Upload Photo) -->
-                  <div class="profile-avatar-btn-row">
-                    <button type="button" class="profile-avatar-quick-btn" id="profile-open-avatar-picker-btn" title="Choose from Curated Personas or Monograms">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-                      <span>Choose Avatar</span>
-                    </button>
-                    <label for="profile-avatar-file-upload" class="profile-avatar-upload-label" title="Upload custom image file">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                      <span>Upload Photo</span>
-                    </label>
-                    <input type="file" id="profile-avatar-file-upload" accept="image/*" class="profile-file-hidden">
-                  </div>
-                </div>
-              </div>
-
-              <!-- Header Action Buttons (Edit vs Save / Cancel) -->
-              <div class="profile-card-actions">
-                <button type="button" class="profile-edit-btn" id="profile-edit-toggle-btn">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                  <span>Edit</span>
-                </button>
-                <div class="profile-edit-actions-group" id="profile-edit-actions-group" style="display:none;">
-                  <button type="button" class="profile-cancel-btn" id="profile-cancel-btn">Cancel</button>
-                  <button type="button" class="profile-save-btn" id="profile-save-btn">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Save Changes</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Two-Column Profile Form Fields (Disabled by default, enabled on Edit) -->
-            <form id="profile-settings-form" class="profile-form-grid" onsubmit="return false;">
-              <!-- Row 1: Full Name & Nick Name -->
-              <div class="profile-field-group">
-                <label for="profile-field-fullname" class="profile-field-label">Full Name</label>
-                <input type="text" id="profile-field-fullname" class="profile-field-input" placeholder="Enter your full name" value="Alexa Rawles" disabled>
-              </div>
-
-              <div class="profile-field-group">
-                <label for="profile-field-nickname" class="profile-field-label">Nick Name</label>
-                <input type="text" id="profile-field-nickname" class="profile-field-input" placeholder="Enter your nickname" value="Alexa" disabled>
-              </div>
-
-              <!-- Row 2: Gender & Country -->
-              <div class="profile-field-group">
-                <label for="profile-field-gender" class="profile-field-label">Gender</label>
-                <div class="profile-select-wrap">
-                  <select id="profile-field-gender" class="profile-field-select" disabled>
-                    <option value="" disabled selected>Select Gender</option>
-                    <option value="Female">Female</option>
-                    <option value="Male">Male</option>
-                    <option value="Non-binary">Non-binary</option>
-                    <option value="Prefer not to say">Prefer not to say</option>
-                  </select>
-                  <svg class="profile-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-                </div>
-              </div>
-
-              <div class="profile-field-group">
-                <label for="profile-field-country" class="profile-field-label">Country</label>
-                <div class="profile-select-wrap">
-                  <select id="profile-field-country" class="profile-field-select" disabled>
-                    <option value="" disabled selected>Select Country</option>
-                    <option value="United States">United States</option>
-                    <option value="United Kingdom">United Kingdom</option>
-                    <option value="Canada">Canada</option>
-                    <option value="Australia">Australia</option>
-                    <option value="India">India</option>
-                    <option value="Germany">Germany</option>
-                    <option value="France">France</option>
-                    <option value="Japan">Japan</option>
-                    <option value="Other">Other</option>
-                  </select>
-                  <svg class="profile-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-                </div>
-              </div>
-
-              <!-- Row 3: Language & Time Zone -->
-              <div class="profile-field-group">
-                <label for="profile-field-language" class="profile-field-label">Language</label>
-                <div class="profile-select-wrap">
-                  <select id="profile-field-language" class="profile-field-select" disabled>
-                    <option value="" disabled selected>Select Language</option>
-                    <option value="English">English</option>
-                    <option value="Spanish">Spanish</option>
-                    <option value="French">French</option>
-                    <option value="German">German</option>
-                    <option value="Japanese">Japanese</option>
-                    <option value="Hindi">Hindi</option>
-                  </select>
-                  <svg class="profile-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-                </div>
-              </div>
-
-              <div class="profile-field-group">
-                <label for="profile-field-timezone" class="profile-field-label">Time Zone</label>
-                <div class="profile-select-wrap">
-                  <select id="profile-field-timezone" class="profile-field-select" disabled>
-                    <option value="" disabled selected>Select Time Zone</option>
-                    <option value="GMT-05:00 Eastern Time">(GMT-05:00) Eastern Time</option>
-                    <option value="GMT-08:00 Pacific Time">(GMT-08:00) Pacific Time</option>
-                    <option value="GMT+00:00 UTC">(GMT+00:00) UTC</option>
-                    <option value="GMT+01:00 Central European Time">(GMT+01:00) Central European Time</option>
-                    <option value="GMT+05:30 IST">(GMT+05:30) India Standard Time</option>
-                    <option value="GMT+09:00 JST">(GMT+09:00) Japan Standard Time</option>
-                  </select>
-                  <svg class="profile-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-                </div>
-              </div>
-            </form>
-
-            <!-- My email Address Section -->
-            <div class="profile-emails-section">
-              <h3 class="profile-emails-title">My email Address</h3>
-              
-              <div class="profile-emails-list" id="profile-emails-list">
-                <div class="profile-email-item">
-                  <div class="profile-email-icon-circle">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                    </svg>
-                  </div>
-                  <div class="profile-email-info">
-                    <div class="profile-email-text" id="profile-primary-email">alexarawles@gmail.com</div>
-                    <div class="profile-email-date" id="profile-primary-email-date">1 month ago</div>
-                  </div>
-                </div>
-              </div>
-
-              <button type="button" class="profile-add-email-btn" id="profile-add-email-btn">
-                +Add Email Address
-              </button>
-            </div>
-
-            <!-- Return Navigation Bar -->
-            <div class="profile-card-footer-nav">
-              <button type="button" class="profile-back-store-btn" id="profile-return-library-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
-                <span>Back to Library Bookshelf</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================================================
+        <!-- ========================================================
            FULL-PAGE ABOUT SECTION (EDITORIAL VISION MANIFESTO)
            ======================================================== -->
       <section id="about-page-section" class="view-section about-page-section" style="display:none;" aria-label="About Liréa Books">
@@ -3522,618 +3769,5 @@
     </div>
   </div>
 
-<!-- ========================================================
-       INTRO VIDEO (Direct 0ms Instant Playback — Videos Only)
-       Exact First-Frame Poster at 0ms + Native Autoplay
-       ======================================================== -->
-  <script>
-    (function () {
-      var w = window.innerWidth || 1024;
-      var h = window.innerHeight || 768;
-      var shortSide = Math.min(w, h);
-      var isMobile = (w < 680 || shortSide <= 540) && !(/iPad|Tablet/i.test(navigator.userAgent || ''));
-      var pool = isMobile
-        ? [
-            { video: 'videos/mobile/scene-2-petals.mp4?v=4', poster: 'videos/posters/scene-2-petals.jpg' },
-            { video: 'videos/mobile/scene-6-curtains.mp4?v=4', poster: 'videos/posters/scene-6-curtains.jpg' },
-            { video: 'videos/mobile/scene-5-wax.mp4?v=4', poster: 'videos/posters/scene-5-wax.jpg' },
-            { video: 'videos/mobile/scene-3-ink.mp4?v=4', poster: 'videos/posters/scene-3-ink.jpg' },
-            { video: 'videos/mobile/scene-4-clock.mp4?v=4', poster: 'videos/posters/scene-4-clock.jpg' },
-            { video: 'videos/mobile/scene-1-sparks.mp4?v=4', poster: 'videos/posters/scene-1-sparks.jpg' }
-          ]
-        : [
-            { video: 'videos/laptop/scene-3-silk.mp4?v=4', poster: 'videos/posters/scene-3-silk.jpg' },
-            { video: 'videos/laptop/scene-1-lotus.mp4?v=4', poster: 'videos/posters/scene-1-lotus.jpg' },
-            { video: 'videos/laptop/scene-4-light.mp4?v=4', poster: 'videos/posters/scene-4-light.jpg' },
-            { video: 'videos/laptop/scene-5-wax-reveal.mp4?v=4', poster: 'videos/posters/scene-5-wax-reveal.jpg' },
-            { video: 'videos/laptop/scene-2-gold-dust.mp4?v=4', poster: 'videos/posters/scene-2-gold-dust.jpg' }
-          ];
-      var lastKey = isMobile ? 'ebook_mobile_last_video_v4' : 'ebook_widescreen_last_video_v4';
-      var lastVid = null;
-      try { lastVid = localStorage.getItem(lastKey); } catch (e) {}
-      var candidates = (pool.length > 1 && lastVid) ? pool.filter(function (x) { return x.video !== lastVid; }) : pool;
-      var chosen = candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
-      try { localStorage.setItem(lastKey, chosen.video); } catch (e) {}
-
-      window.__lireaVideo = chosen;
-    })();
-  </script>
-  <div id="intro-container" class="intro-container">
-    <script>
-      (function() {
-        var c = window.__lireaVideo || { video: 'videos/laptop/scene-3-silk.mp4?v=4', poster: 'videos/posters/scene-3-silk.jpg' };
-        document.write('<video id="intro-video" class="intro-video" playsinline webkit-playsinline autoplay muted preload="auto" poster="' + c.poster + '" src="' + c.video + '">Your browser does not support HTML5 video.</video>');
-      })();
-    </script>
-    <noscript>
-      <video id="intro-video" class="intro-video" playsinline webkit-playsinline autoplay muted preload="auto" poster="videos/posters/scene-3-silk.jpg" src="videos/laptop/scene-3-silk.mp4?v=4"></video>
-    </noscript>
-  </div>
-  <script>
-    (function () {
-      var v = document.getElementById('intro-video');
-      var container = document.getElementById('intro-container');
-      if (!v) return;
-
-      document.body.classList.add('intro-playing');
-
-      var hashStr = window.location.hash || '';
-      var searchStr = window.location.search || '';
-      var hasOAuthReturn = false;
-      try {
-        hasOAuthReturn = Boolean(sessionStorage.getItem('lirea_oauth_return_state_v1'));
-      } catch (e) {}
-      if (
-        hasOAuthReturn ||
-        hashStr.indexOf('access_token=') !== -1 ||
-        hashStr.indexOf('error=') !== -1 ||
-        searchStr.indexOf('code=') !== -1 ||
-        searchStr.indexOf('error=') !== -1
-      ) {
-        window.__pendingFinishIntro = true;
-        if (container) {
-          container.classList.add('fade-out');
-          container.style.display = 'none';
-        }
-        return;
-      }
-
-      var hasEntered = false;
-      function triggerEnter() {
-        if (hasEntered) return;
-        hasEntered = true;
-        document.body.classList.remove('intro-playing');
-        if (typeof window.finishIntro === 'function') {
-          window.finishIntro(false);
-        } else {
-          window.__pendingFinishIntro = true;
-          if (container) {
-            container.classList.add('fade-out');
-            setTimeout(function() {
-              if (container) container.style.display = 'none';
-              try { v.pause(); } catch (e) {}
-            }, 600);
-          }
-        }
-      }
-
-      // Video plays continuously through to its natural completion
-      v.addEventListener('ended', triggerEnter);
-      v.addEventListener('error', triggerEnter);
-
-      // Tap / click anywhere on screen allows instant entrance
-      if (container) {
-        container.addEventListener('click', triggerEnter, { once: true });
-      }
-
-      // Direct start
-      v.defaultMuted = true;
-      v.muted = true;
-      var playPromise = v.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(function () {
-          v.muted = true;
-          v.play().catch(function () {});
-        });
-      }
-    })();
-  </script>
-
-<!-- ========================================================
-       LIRÉA LUXURY MANDATORY AUTHENTICATION GATE
-       Dual-Column Layout with Email/Password & Centralized Google Login
-       ======================================================== -->
-  <div id="google-auth-gate" class="lirea-auth-overlay" aria-hidden="true">
-    <div class="lirea-auth-card">
-      <!-- LEFT COLUMN: AUTHENTICATION FORM -->
-      <div class="lirea-auth-form-col">
-        <!-- Top Brand Pill (Matching Reference "Crextio" pill) -->
-        <div class="lirea-auth-brand-pill">
-          <img src="logo-seal.png?v=3" alt="Liréa Seal" class="lirea-brand-pill-seal">
-          <span class="lirea-brand-pill-title">Liréa</span>
-        </div>
-
-        <!-- Heading & Subtitle -->
-        <div class="lirea-auth-header">
-          <h2 id="lirea-auth-title" class="lirea-auth-title">Create an account</h2>
-          <p id="lirea-auth-subtitle" class="lirea-auth-subtitle">Sign up and explore Liréa literary sanctuary</p>
-        </div>
-
-        <!-- Status / Error Banner -->
-        <div id="google-auth-error" class="lirea-auth-feedback" hidden></div>
-
-        <!-- Form: Name, Email & Password -->
-        <form id="lirea-email-auth-form" class="lirea-auth-form" onsubmit="return false;" novalidate>
-          <!-- Full Name Field (visible in sign-up mode) -->
-          <div class="lirea-form-group" id="lirea-field-name-group">
-            <label for="lirea-auth-name" class="lirea-form-label">Full name</label>
-            <input type="text" id="lirea-auth-name" class="lirea-form-input" placeholder="Your full name" autocomplete="name">
-          </div>
-
-          <!-- Email Field -->
-          <div class="lirea-form-group" id="lirea-field-email-group">
-            <label for="lirea-auth-email" class="lirea-form-label">Email</label>
-            <input type="email" id="lirea-auth-email" class="lirea-form-input" placeholder="yourname@gmail.com" required autocomplete="email" inputmode="email">
-          </div>
-
-          <!-- Password Field with Show/Hide Eye Toggle -->
-          <div class="lirea-form-group" id="lirea-field-password-group">
-            <div class="lirea-password-label-row">
-              <label for="lirea-auth-password" id="lirea-auth-password-label" class="lirea-form-label">Password</label>
-              <button type="button" id="lirea-forgot-password-btn" class="lirea-forgot-password-link" style="display:none;">Forgot password?</button>
-            </div>
-            <div class="lirea-password-wrap">
-              <input type="password" id="lirea-auth-password" class="lirea-form-input" placeholder="••••••••••••••••" required autocomplete="current-password">
-              <button type="button" id="lirea-toggle-password-btn" class="lirea-password-toggle" aria-label="Toggle password visibility">
-                <svg id="eye-open-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-                <svg id="eye-closed-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-                  <line x1="1" y1="1" x2="23" y2="23"></line>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Primary Submit Button (Warm Golden Yellow Pill) -->
-          
-          <!-- 8-Digit OTP Field (Shown in OTP Verification mode) -->
-          <div class="lirea-form-group" id="lirea-field-otp-group" style="display:none;">
-            <div class="lirea-password-label-row">
-              <label class="lirea-form-label">8-Digit OTP Code</label>
-              <button type="button" id="lirea-resend-otp-btn" class="lirea-resend-link" disabled>Resend code (60s)</button>
-            </div>
-            <div class="lirea-otp-boxes-row" id="lirea-otp-boxes-container">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="0" autocomplete="off" aria-label="OTP digit 1">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="1" autocomplete="off" aria-label="OTP digit 2">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="2" autocomplete="off" aria-label="OTP digit 3">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="3" autocomplete="off" aria-label="OTP digit 4">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="4" autocomplete="off" aria-label="OTP digit 5">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="5" autocomplete="off" aria-label="OTP digit 6">
-            </div>
-            <input type="hidden" id="lirea-auth-otp" value="">
-          </div>
-
-          <!-- Confirm Password Field (Shown in Reset Password mode) -->
-          <div class="lirea-form-group" id="lirea-field-confirm-password-group" style="display:none;">
-            <label for="lirea-auth-confirm-password" class="lirea-form-label">Confirm New Password</label>
-            <div class="lirea-password-wrap">
-              <input type="password" id="lirea-auth-confirm-password" class="lirea-form-input" placeholder="••••••••••••••••" autocomplete="new-password">
-            </div>
-          </div>
-
-          <!-- Quick Tip Banner (Shown in Forgot Password mode) -->
-          <div id="lirea-forgot-tip-banner" class="lirea-auth-tip-banner" style="display:none;">
-            <div class="lirea-auth-tip-icon">💡</div>
-            <div class="lirea-auth-tip-content">
-              <strong>Quick tip:</strong> Tap <strong>Continue with Google</strong> below to enter your library instantly without waiting for an email or OTP verification code.
-            </div>
-          </div>
-
-          <button type="submit" id="lirea-auth-submit-btn" class="lirea-btn-submit">
-            Submit
-          </button>
-        </form>
-
-        <!-- Centralized Google Login (Fills space of Apple login) -->
-        <div class="lirea-social-section">
-          <button type="button" id="google-oauth-popup-btn" class="lirea-btn-google">
-            <svg class="google-g-icon" width="20" height="20" viewBox="0 0 48 48">
-              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-            </svg>
-            <span id="google-submit-btn-text">Continue with Google</span>
-          </button>
-          <div id="google-gsi-btn-container" class="google-gsi-btn-container" style="display:none;"></div>
-        </div>
-
-        <!-- Footer: Toggle Mode & Terms -->
-        <div class="lirea-auth-footer">
-          <div class="lirea-auth-toggle-wrap">
-            <span id="lirea-auth-toggle-prompt">Have an account?</span>
-            <button type="button" id="lirea-auth-toggle-mode-btn" class="lirea-auth-toggle-btn">Sign in</button>
-          </div>
-          <span class="lirea-terms-text">Terms &amp; Conditions</span>
-        </div>
-      </div>
-
-      <!-- RIGHT COLUMN: USER UPLOADED LIBRARY SANCTUARY IMAGE -->
-      <div class="lirea-auth-visual-col">
-        <div class="lirea-auth-img-wrapper">
-          <img src="login-library-sanctuary.jpg" alt="Liréa Books Library Sanctuary" class="lirea-auth-bg-img" loading="eager">
-          <div class="lirea-auth-img-overlay"></div>
-
-          </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================
-       BOOXREADER-INSPIRED APPLICATION SHELL (LIRÉA READER)
-       ======================================================== -->
-  <div id="main-site" class="app-shell" style="display: none !important;">
-
-    <!-- Mobile Navigation Drawer Backdrop -->
-    <div id="nav-drawer-backdrop" class="nav-drawer-backdrop" aria-hidden="true"></div>
-
-    <!-- Left Navigation Sidebar (Collapsible Drawer on Mobile & Tablet) -->
-    <aside class="app-sidebar" id="app-sidebar" aria-label="Library Navigation Drawer">
-      <div class="sidebar-header-row">
-        <div class="sidebar-brand">
-          <img src="logo-seal.png?v=3" alt="Liréa Books Logo" class="wax-logo-img">
-          <span class="brand-title">Liréa Books</span>
-        </div>
-        <button type="button" id="nav-drawer-close-btn" class="nav-drawer-close-btn" aria-label="Close Navigation Menu">✕</button>
-      </div>
-
-      <nav class="sidebar-nav" aria-label="Main Navigation">
-        <button class="nav-item active" data-nav-mode="home" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path>
-          </svg>
-          <span>Home</span>
-          <span class="nav-badge" id="nav-home-badge" style="display:none;">0</span>
-        </button>
-
-        <button class="nav-item" data-nav-mode="paid" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-          </svg>
-          <span>Shop</span>
-          <span class="nav-badge" id="nav-paid-badge">50</span>
-        </button>
-
-        <button class="nav-item" data-nav-mode="admin" id="sidebar-admin-btn" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="3" y1="9" x2="21" y2="9"></line>
-            <line x1="9" y1="21" x2="9" y2="9"></line>
-          </svg>
-          <span>Admin Dashboard</span>
-        </button>
-
-        <button class="nav-item" data-nav-mode="free" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-          </svg>
-          <span>Top free</span>
-          <span class="nav-badge" id="nav-free-badge">260</span>
-        </button>
-
-        <button class="nav-item" data-nav-mode="recent" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-          </svg>
-          <span>My books</span>
-          <span class="nav-badge" id="nav-recent-badge">8</span>
-        </button>
-
-        <button class="nav-item" data-nav-mode="account" id="sidebar-account-btn" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
-          <span>My Account</span>
-        </button>
-
-        <button class="nav-item" data-nav-mode="wishlist" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-          </svg>
-          <span>Wishlist</span>
-          <span class="nav-badge" id="nav-wishlist-badge" style="display:none;">0</span>
-        </button>
-      </nav>
-
-      <!-- Google Play Books Sidebar Footer Utilities -->
-      <div class="gpb-sidebar-footer">
-        <div class="gpb-family-pill">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-          <span>Family Library</span>
-        </div>
-        <div class="gpb-sidebar-legal-links">
-          <a href="/privacy.html">Privacy</a>
-          <span>•</span>
-          <a href="/terms.html">Terms</a>
-          <span>•</span>
-          <a href="https://play.google.com/books" target="_blank" rel="noopener">Google Play</a>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main Workspace Area -->
-    <main class="app-main">
-
-      
-      <!-- ========================================================
-           PAPER HAVEN MINIMALIST SINGLE-TIER NAVBAR
-           Warm Caramel Serif Brand + Navigation Links + Utility Actions
-           ======================================================== -->
-      <header class="ph-navbar dribbble-navbar">
-        <div class="ph-navbar-inner">
-          <!-- Left: Brand -->
-          <div class="ph-navbar-brand-wrap">
-            <a href="#" class="ph-brand" data-nav-mode="home" aria-label="Liréa Books Home">
-              <img src="logo-seal.png?v=3" alt="Liréa Books Logo" class="ph-brand-logo">
-              <span class="ph-brand-text">Liréa Books</span>
-            </a>
-          </div>
-
-          <!-- Section 1, 2, 3: Browse Categories, Bestsellers, My Library -->
-          <nav class="ph-nav-menu" aria-label="Main Navigation">
-            <a href="browse.html" class="ph-nav-link" id="nav-browse-btn" data-nav-mode="browse" title="Browse All Books">Browse</a>
-            <a href="categories.html" class="ph-nav-link" id="nav-categories-btn" data-nav-mode="categories" title="Categories">Categories</a>
-            <button type="button" class="ph-nav-link" id="nav-bestsellers-btn" data-nav-mode="paid" title="Bestsellers">Bestsellers</button>
-            <button type="button" class="ph-nav-link" id="nav-library-link-btn" data-nav-mode="recent" title="My Library">
-              <span>My Library</span>
-            </button>
-          </nav>
-
-          <!-- Section 4: Search Bar -->
-          <div class="dribbble-search-wrap ph-search-wrap">
-            <input type="search" id="library-search" class="dribbble-search-input ph-search-input" placeholder="Search books, authors, genres..." autocomplete="off" aria-label="Search books">
-            <button type="button" class="dribbble-search-btn" id="dribbble-search-submit-btn" aria-label="Search">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </button>
-            <div id="gpb-search-autocomplete" class="gpb-search-autocomplete" style="display:none;" aria-hidden="true">
-              <div id="gpb-search-suggest-list" class="gpb-search-suggest-list"></div>
-            </div>
-          </div>
-
-          <!-- Section 5 & 6: Cart & Profile (with Notification Bell) -->
-          <div class="ph-nav-actions">
-            <!-- Cart Icon Button -->
-            <button type="button" class="lirea-nav-icon-btn lirea-nav-cart-btn" id="topbar-cart-btn" title="Shopping Cart" aria-label="Shopping Cart">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <path d="M16 10a4 4 0 0 1-8 0"></path>
-              </svg>
-              <span class="ph-nav-badge lirea-cart-badge" id="cart-badge-count" style="display:none;">0</span>
-            </button>
-
-            <!-- Notification Bell -->
-            <div class="lirea-notif-wrap" id="lirea-notif-wrap">
-              <button type="button" class="lirea-nav-icon-btn lirea-nav-notif-btn" id="lirea-nav-notif-btn" aria-label="Notifications" title="Notifications" aria-expanded="false">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-                </svg>
-                <span class="lirea-notif-badge" id="lirea-nav-notif-badge" style="display:none;"></span>
-              </button>
-
-              <div id="lirea-notif-popover" class="lirea-notif-popover" role="dialog" aria-label="Notifications" style="display:none;">
-                <div class="lirea-notif-popover-header">
-                  <div class="lirea-notif-header-title">Notifications</div>
-                  <button type="button" id="lirea-mark-all-read-btn" class="lirea-notif-clear-btn" style="display:none;">Mark all read</button>
-                </div>
-                <div class="lirea-notif-list" id="lirea-notif-list"></div>
-              </div>
-            </div>
-
-            <!-- Profile Avatar Button -->
-            <div class="ph-account-wrap" id="ph-auth-pill-container">
-              <button id="google-topbar-btn" class="ph-nav-login-glass-btn ph-unified-auth-pill" type="button" aria-label="Login or Account Menu" title="Profile">
-                <span class="ph-auth-pill-guest-view" id="ph-auth-pill-guest">
-                  <span class="ph-auth-pill-login-text" id="ph-nav-login-btn">Login</span>
-                </span>
-                <span class="ph-auth-pill-user-view" id="ph-auth-pill-user" style="display:none;">
-                  <span id="google-user-avatar" class="ph-avatar-wrap">
-                    <img id="google-topbar-avatar-img" src="assets/avatars/avatar-02.png" alt="User Profile" class="ph-avatar-img">
-                    <span class="dribbble-avatar-status-dot" title="Active"></span>
-                  </span>
-                  <span id="google-user-name" class="ph-auth-pill-username" style="display:none !important;" aria-hidden="true">Reader</span>
-                </span>
-              </button>
-
-              <!-- Minimal Luxury Micro-Popover -->
-              <div id="account-dropdown-panel" class="account-dropdown-panel lirea-micro-popover" role="dialog" aria-label="Account Menu" hidden>
-                <div class="lirea-popover-header">
-                  <div class="lirea-popover-user-row">
-                    <div class="lirea-popover-avatar-wrap">
-                      <span id="dropdown-avatar" class="lirea-popover-avatar">G</span>
-                      <button type="button" id="dropdown-avatar-edit-badge" class="lirea-popover-edit-badge" aria-label="Account Settings" title="Account Settings" data-nav-mode="profile">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                      </button>
-                    </div>
-                    <div class="lirea-popover-meta">
-                      <div id="dropdown-user-name" class="lirea-popover-name">Reader</div>
-                      <div id="dropdown-user-email" class="lirea-popover-email">reader@lirea.local</div>
-                    </div>
-                  </div>
-                  <button type="button" id="account-switcher-close-btn" class="lirea-popover-close-btn" aria-label="Close menu" title="Close">✕</button>
-                </div>
-
-                <div class="lirea-popover-actions">
-                  <button type="button" id="change-avatar-trigger-btn" class="lirea-popover-action-btn" data-nav-mode="profile">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                    <span>Account Settings</span>
-                  </button>
-                  <button type="button" id="popover-about-btn" class="lirea-popover-action-btn" data-nav-mode="about">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="12" cy="12" r="10"></circle>
-                      <line x1="12" y1="16" x2="12" y2="12"></line>
-                      <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                    </svg>
-                    <span>About</span>
-                  </button>
-                  <button type="button" id="popover-contact-btn" class="lirea-popover-action-btn" data-nav-mode="contact">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                      <polyline points="22,6 12,13 2,6"></polyline>
-                    </svg>
-                    <span>Contact Us</span>
-                  </button>
-                  <button type="button" id="account-signout-all-btn" class="lirea-popover-signout-btn">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                      <polyline points="16 17 21 12 16 7"></polyline>
-                      <line x1="21" y1="12" x2="9" y2="12"></line>
-                    </svg>
-                    <span id="account-signout-label">Sign out</span>
-                  </button>
-                </div>
-
-                <!-- Hidden elements preserved for compatibility -->
-                <div id="account-switcher-list-wrap" style="display:none;" aria-hidden="true">
-                  <button type="button" id="google-continue-oauth-btn" style="display:none;"></button>
-                  <button type="button" id="account-open-admin-btn" style="display:none;" data-nav-mode="admin"></button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
-
-    <!-- ========================================================
-         LIRÉA LUXURY DIGITAL EBOOK SHOPPING CART (Figma Reference Design)
-         - 2-Column Responsive Layout
-         - Digital Ebook Platform & Single Purchase License
-         - Instant Cloud Delivery & Razorpay Checkout Integration
-         ======================================================== -->
-    <div id="lirea-digital-cart-modal" class="lirea-cart-modal" role="dialog" aria-modal="true" aria-hidden="true" style="display:none;">
-      <div class="lirea-cart-backdrop" id="lirea-cart-backdrop"></div>
-      <div class="lirea-cart-container">
-        <!-- Top Action Bar -->
-        <div class="lirea-cart-topbar">
-          <button type="button" class="lirea-cart-back-btn" id="lirea-cart-continue-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            <span>Continue Shopping</span>
-          </button>
-          <button type="button" class="lirea-cart-close-x" id="lirea-cart-close-btn" aria-label="Close Cart">✕</button>
-        </div>
-
-        <!-- Cart Content: Two Column Layout -->
-        <div class="lirea-cart-content" id="lirea-cart-content">
-          <!-- LEFT COLUMN: Cart Items & Notes -->
-          <div class="lirea-cart-main-col">
-            <!-- Shopping Cart Card -->
-            <div class="lirea-cart-card">
-              <div class="lirea-cart-card-header">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-                <h2 class="lirea-cart-card-title">Shopping Cart (<span id="lirea-cart-item-count">0 items</span>)</h2>
-              </div>
-
-              <!-- Empty State (Shown when cart is empty) -->
-              <div class="lirea-cart-empty-view" id="lirea-cart-empty-view" style="display:none;">
-                <div class="lirea-cart-empty-icon">🛍️</div>
-                <h3>Your Shopping Cart is Empty</h3>
-                <p>You have not added any digital editions to your collection yet. Browse our curated master library to discover timeless literary editions.</p>
-                <button type="button" class="lirea-cart-btn-primary" id="lirea-cart-empty-browse-btn">
-                  Explore Master Library
-                </button>
-              </div>
-
-              <!-- Items List (Rendered dynamically) -->
-              <div class="lirea-cart-items-list" id="lirea-cart-items-list"></div>
-            </div>
-
-            <!-- Special Instructions Card (Matching Figma) -->
-            <div class="lirea-cart-card" id="lirea-cart-instructions-card">
-              <div class="lirea-cart-card-header-sub">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                <span>Special Instructions</span>
-              </div>
-              <p class="lirea-cart-subtext">Add a note or personal study dedication to your order (optional):</p>
-              <textarea class="lirea-cart-textarea" id="lirea-cart-note-input" rows="3" placeholder="Any special requests, study dedication, or reading notes..."></textarea>
-            </div>
-          </div>
-
-          <!-- RIGHT COLUMN: Promo, Summary, Guarantees & Quote -->
-          <div class="lirea-cart-side-col">
-            <!-- Promo Code Card (Matching Figma) -->
-            <div class="lirea-cart-card">
-              <div class="lirea-cart-card-header-sub">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                <span>Promo Code</span>
-              </div>
-              <div class="lirea-cart-promo-row">
-                <input type="text" class="lirea-cart-promo-input" id="lirea-cart-promo-input" placeholder="Enter promo code">
-                <button type="button" class="lirea-cart-promo-btn" id="lirea-cart-promo-apply-btn">Apply</button>
-              </div>
-              <div class="lirea-cart-promo-hint">Try: <code>LIREA10</code>, <code>READER20</code>, or <code>FIRST20</code></div>
-              <div id="lirea-cart-promo-feedback" class="lirea-cart-promo-feedback" style="display:none;"></div>
-            </div>
-
-            <!-- Order Summary Card (Matching Figma) -->
-            <div class="lirea-cart-card">
-              <h3 class="lirea-cart-card-title-sm">Order Summary</h3>
-              <div class="lirea-cart-summary-line">
-                <span>Subtotal (<span id="lirea-cart-subtotal-items">0 items</span>)</span>
-                <strong id="lirea-cart-subtotal-val">$0.00</strong>
-              </div>
-              <div class="lirea-cart-summary-line">
-                <span>Estimated Tax</span>
-                <span id="lirea-cart-tax-val">$0.00</span>
-              </div>
-              <div class="lirea-cart-summary-line digital-free">
-                <span>Digital Delivery</span>
-                <span class="lirea-cart-badge-free">Instant Cloud Access (Free)</span>
-              </div>
-              <div class="lirea-cart-summary-total">
-                <span>Total</span>
-                <strong id="lirea-cart-total-val">$0.00</strong>
-              </div>
-              <button type="button" class="lirea-cart-checkout-btn" id="lirea-cart-proceed-checkout-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
-                <span>Proceed to Checkout</span>
-              </button>
-            </div>
-
-            <!-- Platform Guarantees (Matching Figma Free Shipping / Secure card) -->
-            <div class="lirea-cart-card lirea-cart-trust-card">
-              <div class="lirea-cart-trust-item">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                <div>
-                  <strong>Instant Digital Delivery</strong>
-                  <p>Unlocks directly in your personal library immediately upon purchase.</p>
-                </div>
-              </div>
-              <div class="lirea-cart-trust-item">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                <div>
-                  <strong>Single Sovereign Purchase</strong>
-                  <p>1 permanent digital license with cross-device cloud sync. No recurring fees.</p>
-                </div>
-              </div>
-            </div>
-</div>
-</div>
-</div>
 </body>
 </html>
