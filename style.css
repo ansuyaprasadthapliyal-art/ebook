@@ -27697,27 +27697,7 @@ html.dark .dribbble-search-wrap {
 }
 
 /* Quote Card */
-.lirea-cart-quote-card {
-  padding: 16px 20px !important;
-  border-left: 3px solid #b45309 !important;
-  background: rgba(180, 83, 9, 0.04) !important;
-  border-radius: 0 12px 12px 0 !important;
-}
-.lirea-cart-quote-text {
-  font-family: 'Playfair Display', Georgia, serif !important;
-  font-style: italic !important;
-  font-size: 0.85rem !important;
-  color: #334155 !important;
-  line-height: 1.5 !important;
-  margin: 0 0 6px 0 !important;
-}
-.lirea-cart-quote-author {
-  font-size: 0.74rem !important;
-  font-weight: 700 !important;
-  color: #b45309 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.05em !important;
-}
+/* quote card removed */
 
 @media (max-width: 860px) {
   .lirea-cart-content {
