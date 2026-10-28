@@ -51,8 +51,10 @@
   }
   </script>
 
+        <link rel="preload" as="video" href="videos/laptop/scene-3-silk.mp4?v=2" type="video/mp4" media="(min-width: 681px)">
+    <link rel="preload" as="video" href="videos/mobile/scene-2-petals.mp4?v=2" type="video/mp4" media="(max-width: 680px)">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 </head>
 <body>
 
@@ -61,6 +63,12 @@
        Starts immediately with sound at 0ms before book bundle loads
        ======================================================== -->
     <div id="intro-container" class="intro-container">
+    <div class="intro-luxury-loader" id="intro-luxury-loader" aria-hidden="true">
+      <div class="intro-seal-pulse-glow"></div>
+      <img src="logo-seal.png?v=3" alt="Liréa" class="intro-seal-pulse-img">
+      <div class="intro-brand-pulse-title">Liréa Books</div>
+      <div class="intro-brand-pulse-sub">Curated Literary Editions</div>
+    </div>
     <video 
       id="intro-video" 
       class="intro-video" 
@@ -69,18 +77,16 @@
       autoplay 
       muted
       fetchpriority="high"
-      preload="auto">
+      preload="auto"
+      src="videos/laptop/scene-3-silk.mp4?v=2">
       Your browser does not support HTML5 video.
     </video>
-    <!-- Video controls corner (mute & skip removed per user instruction) -->
   </div>
   <script>
     (function () {
       var v = document.getElementById('intro-video');
       var container = document.getElementById('intro-container');
-      var speakerBtn = document.getElementById('intro-speaker-toggle-btn');
-      var speakerIcon = document.getElementById('intro-speaker-icon');
-      var skipBtn = document.getElementById('intro-skip-corner-btn');
+      var loader = document.getElementById('intro-luxury-loader');
       
       if (!v) return;
 
@@ -143,9 +149,12 @@
       v.setAttribute('muted', '');
       v.setAttribute('playsinline', '');
       v.setAttribute('webkit-playsinline', '');
-      v.setAttribute('src', chosen);
-      v.src = chosen;
-      v.load();
+      
+      if (v.getAttribute('src') !== chosen) {
+        v.setAttribute('src', chosen);
+        v.src = chosen;
+        v.load();
+      }
 
       var hasEntered = false;
       function triggerEnter() {
@@ -166,17 +175,50 @@
         }
       }
 
-      // Video plays continuously to its full natural completion
+      function hideLoader() {
+        if (loader) {
+          loader.style.opacity = '0';
+          loader.style.pointerEvents = 'none';
+          setTimeout(function() { if (loader) loader.style.display = 'none'; }, 400);
+        }
+      }
+
+      v.addEventListener('playing', function() {
+        window.__lireaIntroAutoplayState = 'playing';
+        hideLoader();
+        if (bufferFallbackTimer) clearTimeout(bufferFallbackTimer);
+      });
+      v.addEventListener('timeupdate', function() {
+        if (v.currentTime > 0.05) {
+          hideLoader();
+          if (bufferFallbackTimer) clearTimeout(bufferFallbackTimer);
+        }
+      });
+
       v.addEventListener('ended', triggerEnter);
       v.addEventListener('error', function() { triggerEnter(); });
 
-      // Robust progressive playback without premature timeouts
+      if (container) {
+        container.addEventListener('click', function() {
+          triggerEnter();
+        }, { once: true });
+      }
+
+      // Maximum buffer protection: if video takes > 1.4s, enter bookstore immediately
+      var bufferFallbackTimer = setTimeout(function() {
+        if (!hasEntered && window.__lireaIntroAutoplayState !== 'playing') {
+          console.log('[Intro] 1.4s buffer limit reached - entering bookstore');
+          triggerEnter();
+        }
+      }, 1400);
+
       function startSmoothPlay() {
         if (v.ended || hasEntered) return;
         var p = v.play();
         if (p && typeof p.then === 'function') {
           p.then(function () {
             window.__lireaIntroAutoplayState = 'playing';
+            hideLoader();
           }).catch(function () {
             v.muted = true;
             v.defaultMuted = true;
@@ -449,7 +491,8 @@
 
           <!-- Section 1, 2, 3: Browse Categories, Bestsellers, My Library -->
           <nav class="ph-nav-menu" aria-label="Main Navigation">
-            <button type="button" class="ph-nav-link" id="nav-categories-btn" data-nav-mode="categories" title="Browse Categories">Browse Categories</button>
+            <a href="browse.html" class="ph-nav-link" id="nav-browse-btn" data-nav-mode="browse" title="Browse All Books">Browse</a>
+            <a href="categories.html" class="ph-nav-link" id="nav-categories-btn" data-nav-mode="categories" title="Categories">Categories</a>
             <button type="button" class="ph-nav-link" id="nav-bestsellers-btn" data-nav-mode="paid" title="Bestsellers">Bestsellers</button>
             <button type="button" class="ph-nav-link" id="nav-library-link-btn" data-nav-mode="recent" title="My Library">
               <span>My Library</span>

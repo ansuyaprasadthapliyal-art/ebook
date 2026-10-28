@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Master Library — Liréa Books</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    /* Editorial Browse Page Custom Styles */
+    :root {
+      --bg-editorial: #fcfbf9;
+      --bg-card: #ffffff;
+      --text-title: #0f172a;
+      --text-muted: #64748b;
+      --accent-gold: #b45309;
+      --accent-gold-light: #fef3c7;
+      --border-subtle: rgba(226, 232, 240, 0.85);
+    }
+
+    body {
+      background-color: var(--bg-editorial);
+      color: var(--text-title);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar override: seamless without any border line & natural scroll */
+    .browse-navbar {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      background: transparent !important;
+      border: none !important;
+      border-bottom: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Main Container */
+    .browse-main {
+      padding-top: 100px;
+      padding-bottom: 80px;
+      max-width: 1320px;
+      margin: 0 auto;
+      width: 100%;
+      box-sizing: border-box;
+      padding-left: 24px;
+      padding-right: 24px;
+      flex: 1;
+    }
+
+    /* Header Banner */
+    .browse-hero {
+      text-align: center;
+      margin-bottom: 36px;
+      padding: 24px 16px;
+    }
+
+    .browse-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(180, 83, 9, 0.08);
+      color: var(--accent-gold);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      margin-bottom: 14px;
+    }
+
+    .browse-title {
+      font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
+      font-size: 2.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-title);
+      margin: 0 0 12px 0;
+      line-height: 1.15;
+    }
+
+    .browse-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Filter & Controls Bar */
+    .browse-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .browse-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .browse-pill {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid transparent;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .browse-pill:hover {
+      background: #e2e8f0;
+      color: var(--text-title);
+    }
+
+    .browse-pill.active {
+      background: var(--text-title);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+
+    .browse-sort-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .browse-sort-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .browse-sort-select {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text-title);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .browse-sort-select:focus {
+      border-color: var(--accent-gold);
+    }
+
+    /* Grid of Books */
+    .browse-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .browse-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      position: relative;
+    }
+
+    .browse-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+      border-color: #cbd5e1;
+    }
+
+    .browse-card-cover-wrap {
+      width: 100%;
+      height: 320px;
+      background: #f8fafc;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .browse-card-cover {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .browse-card:hover .browse-card-cover {
+      transform: scale(1.04);
+    }
+
+    .browse-card-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 0.70rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      backdrop-filter: blur(8px);
+    }
+
+    .browse-card-price {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #01875f;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .browse-card-price.paid {
+      background: #b45309;
+    }
+
+    .browse-card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .browse-card-rating {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: #d97706;
+      margin-bottom: 6px;
+    }
+
+    .browse-card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.20rem;
+      font-weight: 700;
+      margin: 0 0 6px 0;
+      color: var(--text-title);
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .browse-card-author {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0 0 12px 0;
+      font-weight: 500;
+    }
+
+    .browse-card-desc {
+      font-size: 0.82rem;
+      color: #64748b;
+      line-height: 1.5;
+      margin: 0 0 18px 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .browse-card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .browse-btn-primary {
+      flex: 1;
+      background: var(--text-title);
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .browse-btn-primary:hover {
+      background: var(--accent-gold);
+    }
+
+    .browse-btn-secondary {
+      background: #f1f5f9;
+      color: var(--text-title);
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .browse-btn-secondary:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+    }
+
+    /* Footer */
+    .browse-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .browse-footer a {
+      color: var(--text-title);
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0 8px;
+    }
+
+    .browse-footer a:hover {
+      color: var(--accent-gold);
+    }
+
+    @media (max-width: 768px) {
+      .browse-title { font-size: 2.1rem; }
+      .browse-controls { flex-direction: column; align-items: stretch; }
+      .browse-sort-wrap { justify-content: space-between; }
+      .browse-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+      .browse-card-cover-wrap { height: 260px; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================
+       TOP NAVIGATION BAR (Seamless, No Border Line, Scrolls With Page)
+       Order: Logo -> Browse -> Categories -> Bestsellers -> My Library -> Search -> Cart -> Profile
+       ======================================================== -->
+  <header class="ph-navbar dribbble-navbar browse-navbar">
+    <div class="ph-navbar-inner">
+      <!-- Left: Brand -->
+      <div class="ph-navbar-brand-wrap">
+        <a href="/" class="ph-brand" aria-label="Liréa Books Home">
+          <img src="/logo-seal.png?v=3" alt="Liréa Books Logo" class="ph-brand-logo">
+          <span class="ph-brand-text">Liréa Books</span>
+        </a>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="ph-nav-menu" aria-label="Main Navigation">
+        <a href="/browse.html" class="ph-nav-link active" id="nav-browse-btn" title="Browse All Books">Browse</a>
+        <a href="/categories.html" class="ph-nav-link" id="nav-categories-btn" title="Categories">Categories</a>
+        <a href="/?view=bestsellers" class="ph-nav-link" id="nav-bestsellers-btn" title="Bestsellers">Bestsellers</a>
+        <a href="/?view=library" class="ph-nav-link" id="nav-library-link-btn" title="My Library">
+          <span>My Library</span>
+          <span class="ph-nav-badge" id="browse-lib-badge">1</span>
+        </a>
+      </nav>
+
+      <!-- Search Bar -->
+      <div class="dribbble-search-wrap ph-search-wrap">
+        <input type="search" id="browse-search-input" class="dribbble-search-input ph-search-input" placeholder="Search 300+ titles, authors, genres..." autocomplete="off" aria-label="Search books">
+        <button type="button" class="dribbble-search-btn" id="browse-search-submit-btn" aria-label="Search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Utility Actions -->
+      <div class="ph-nav-actions">
+        <!-- Cart Icon Button -->
+        <a href="/?view=library" class="lirea-nav-icon-btn lirea-nav-cart-btn" id="browse-cart-btn" title="Cart / Saved Books" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="ph-nav-badge lirea-cart-badge" id="browse-cart-count">1</span>
+        </a>
+
+        <!-- Profile Avatar Button -->
+        <div class="ph-account-wrap" id="browse-auth-wrap">
+          <a href="/profile.html" class="ph-nav-login-glass-btn ph-unified-auth-pill" id="browse-profile-link" title="Profile">
+            <span class="ph-avatar-wrap">
+              <img id="browse-avatar-img" src="/assets/avatars/avatar-02.png" alt="User Profile" class="ph-avatar-img">
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       MAIN BROWSE VIEW
+       ======================================================== -->
+  <main class="browse-main">
+    <div class="browse-hero">
+      <div class="browse-badge">✦ Complete Curated Catalog ✦</div>
+      <h1 class="browse-title">Explore The Master Library</h1>
+      <p class="browse-subtitle">Browse through 300+ classic literary editions, foundational philosophy treatises, and illustrated folios preserved in archival beauty.</p>
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="browse-controls">
+      <div class="browse-pills" id="browse-filter-pills">
+        <button type="button" class="browse-pill active" data-filter="all">All Editions</button>
+        <button type="button" class="browse-pill" data-filter="philosophy">Philosophy & Stoics</button>
+        <button type="button" class="browse-pill" data-filter="classics">Classical Antiquity</button>
+        <button type="button" class="browse-pill" data-filter="gothic">Gothic & Mystery</button>
+        <button type="button" class="browse-pill" data-filter="scifi">Sci-Fi & Speculative</button>
+        <button type="button" class="browse-pill" data-filter="illustrated">Illustrated Folios</button>
+        <button type="button" class="browse-pill" data-filter="manga">Manga & Lore</button>
+        <button type="button" class="browse-pill" data-filter="free">Free Reads</button>
+      </div>
+
+      <div class="browse-sort-wrap">
+        <label for="browse-sort-select" class="browse-sort-label">Sort by:</label>
+        <select id="browse-sort-select" class="browse-sort-select">
+          <option value="featured">Featured / Curated</option>
+          <option value="rating">Highest Rated</option>
+          <option value="alpha">Title (A-Z)</option>
+          <option value="price">Free First</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Book Grid Container -->
+    <div class="browse-grid" id="browse-books-grid">
+      <!-- Dynamically populated by JS from catalog data -->
+    </div>
+  </main>
+
+  <footer class="browse-footer">
+    <div style="margin-bottom: 12px;">
+      <a href="/">Home</a>
+      <span>•</span>
+      <a href="/browse.html">Browse</a>
+      <span>•</span>
+      <a href="/categories.html">Categories</a>
+      <span>•</span>
+      <a href="/about.html">About</a>
+      <span>•</span>
+      <a href="/privacy.html">Privacy</a>
+      <span>•</span>
+      <a href="/terms.html">Terms</a>
+    </div>
+    <div>&copy; 2026 Liréa Books. Preserved with devotion for intellectual sovereignty.</div>
+  </footer>
+
+  <!-- Book Catalogs -->
+  <script src="/books/free_paid_catalog.js"></script>
+  <script src="/books/bestsellers_100_catalog.js"></script>
+  <script src="/books/trending_100_catalog.js"></script>
+  <script src="/books/illustrated_100_catalog.js"></script>
+  <script src="/books/manga_comics_100_catalog.js"></script>
+
+  <script>
+    (function() {
+      // 1. Initial Master Dataset Fallback
+      var MASTER_CATALOG = [
+        {
+          id: "book-focus-architecture",
+          title: "The Attention Advantage",
+          author: "Shivam Thapliyal",
+          category: "philosophy",
+          rating: 5.0,
+          cover: "/covers/book-focus-architecture.jpg?v=prev2",
+          price: "FREE",
+          tier: "free",
+          badge: "Founder Edition",
+          desc: "Reclaim Your Focus • Master Your Mind • Build a Better You. Foundations of cognitive sovereignty."
+        },
+        {
+          id: "pg-2680",
+          title: "Meditations",
+          author: "Marcus Aurelius",
+          category: "philosophy",
+          rating: 4.9,
+          cover: "/covers/pg-2680.jpg",
+          price: "FREE",
+          tier: "free",
+          badge: "Stoic Masterpiece",
+          desc: "Private reflections of the Roman Emperor on personal virtue, discipline, and mortal duty."
+        },
+        {
+          id: "pg-6130",
+          title: "The Iliad",
+          author: "Homer",
+          category: "classics",
+          rating: 4.9,
+          cover: "/covers/pg-6130.jpg",
+          price: "FREE",
+          tier: "free",
+          badge: "Heroic Epic",
+          desc: "The wrath of Achilles and the siege of Troy, ancient Greek poetry of honor and mortality."
+        },
+        {
+          id: "pg-1727",
+          title: "The Odyssey",
+          author: "Homer",
+          category: "classics",
+          rating: 4.9,
+          cover: "/covers/pg-1727.jpg",
+          price: "FREE",
+          tier: "free",
+          badge: "Classical Epic",
+          desc: "Ten years wandering across perilous mythic seas to reclaim home, wife, and kingdom."
+        },
+        {
+          id: "pg-1497",
+          title: "The Republic",
+          author: "Plato",
+          category: "philosophy",
+          rating: 4.8,
+          cover: "/covers/pg-1497.jpg",
+          price: "FREE",
+          tier: "free",
+          badge: "Foundational Dialogue",
+          desc: "Socrates examines justice, the philosopher king, the allegory of the cave, and the ideal state."
+        },
+        {
+          id: "pg-84",
+          title: "Frankenstein; Or, The Modern Prometheus",
+          author: "Mary Wollstonecraft Shelley",
+          category: "gothic",
+          rating: 4.8,
+          cover: "/covers/pg-84.jpg",
+          price: "FREE",
+          tier: "free",
+          badge: "Gothic Classic",
+          desc: "A young scientist animates life from death, unleashing tragic questions of creation and consequence."
+        },
+        {
+          id: "pg-345",
+          title: "Dracula",
+          author: "Bram Stoker",
+          category: "gothic",
+          rating: 4.8,
+          cover: "/covers/pg-345.jpg",
+          price: "FREE",
+          tier: "free",
+          badge: "Dark Romance",
+          desc: "The Transylvanian Count journeys to England in the definitive vampire horror masterpiece."
+        },
+        {
+          id: "pg-35",
+          title: "The Time Machine",
+          author: "H.G. Wells",
+          category: "scifi",
+          rating: 4.7,
+          cover: "/covers/pg-35.jpg",
+          price: "FREE",
+          tier: "free",
+          badge: "Speculative Pioneer",
+          desc: "A Victorian scientist travels 800,000 years into humanity's haunting future of Eloi and Morlocks."
+        },
+        {
+          id: "pg-36",
+          title: "The War of the Worlds",
+          author: "H.G. Wells",
+          category: "scifi",
+          rating: 4.8,
+          cover: "/covers/pg-36.jpg",
+          price: "FREE",
+          tier: "free",
+          badge: "First Contact",
+          desc: "Martian fighting machines devastate London in this immortal alien invasion chronicle."
+        },
+        {
+          id: "pg-11",
+          title: "Alice's Adventures in Wonderland",
+          author: "Lewis Carroll",
+          category: "illustrated",
+          rating: 4.8,
+          cover: "/covers/pg-11.jpg",
+          price: "FREE",
+          tier: "free",
+          badge: "Illustrated Edition",
+          desc: "Fall down the rabbit hole with John Tenniel's historic engravings and whimsical riddles."
+        },
+        {
+          id: "pg-1342",
+          title: "Pride and Prejudice",
+          author: "Jane Austen",
+          category: "classics",
+          rating: 4.9,
+          cover: "/covers/pg-1342.jpg",
+          price: "FREE",
+          tier: "free",
+          badge: "Romantic Classic",
+          desc: "The sharp wit and battle of hearts between Elizabeth Bennet and Fitzwilliam Darcy."
+        },
+        {
+          id: "pg-4300",
+          title: "Ulysses",
+          author: "James Joyce",
+          category: "classics",
+          rating: 4.7,
+          cover: "/covers/pg-4300.jpg",
+          price: "FREE",
+          tier: "free",
+          badge: "Modernist Giant",
+          desc: "A day in the life of Leopold Bloom through Dublin, written in revolutionary stream of consciousness."
+        },
+        {
+          id: "bestseller-1",
+          title: "Atomic Habits & Daily Mastery",
+          author: "James Clear & Curators",
+          category: "philosophy",
+          rating: 4.9,
+          cover: "/covers/bestseller-1.jpg",
+          price: "$4.99",
+          tier: "paid",
+          badge: "Bestseller",
+          desc: "Proven systems for tiny daily changes that yield compound life-altering results."
+        },
+        {
+          id: "bestseller-12",
+          title: "The Art of War",
+          author: "Sun Tzu",
+          category: "manga",
+          rating: 4.9,
+          cover: "/covers/bestseller-12.jpg",
+          price: "$3.99",
+          tier: "paid",
+          badge: "Eastern Strategy",
+          desc: "Ancient Chinese military treatise on strategic deception, adaptability, and sovereign warfare."
+        },
+        {
+          id: "bestseller-2",
+          title: "The Psychology of Money",
+          author: "Morgan Housel",
+          category: "philosophy",
+          rating: 4.8,
+          cover: "/covers/bestseller-2.jpg",
+          price: "$4.99",
+          tier: "paid",
+          badge: "Financial Lore",
+          desc: "Timeless lessons on wealth, greed, and happiness through behavioral economics."
+        },
+        {
+          id: "bestseller-15",
+          title: "Beyond Good and Evil",
+          author: "Friedrich Nietzsche",
+          category: "philosophy",
+          rating: 4.8,
+          cover: "/covers/bestseller-15.jpg",
+          price: "$4.99",
+          tier: "paid",
+          badge: "Philosophical Vault",
+          desc: "Nietzsche dismantles conventional morality and summons free spirits to creative sovereign power."
+        }
+      ];
+
+      // Try expanding with window.FREE_BOOKS or window.BOOK_CATALOG if defined
+      try {
+        if (window.FREE_BOOKS && Array.isArray(window.FREE_BOOKS)) {
+          window.FREE_BOOKS.forEach(function(b) {
+            if (!MASTER_CATALOG.some(function(m) { return m.id === b.id; })) {
+              MASTER_CATALOG.push({
+                id: b.id,
+                title: b.title,
+                author: b.author || "Classical Author",
+                category: b.category ? b.category.toLowerCase() : "classics",
+                rating: b.rating || 4.8,
+                cover: b.coverUrl || b.cover || ("/covers/" + b.id + ".jpg"),
+                price: b.price || "FREE",
+                tier: b.tier || "free",
+                badge: b.rankBadge || "Curated Edition",
+                desc: b.subtitle || (b.title + " in full unabridged edition.")
+              });
+            }
+          });
+        }
+      } catch (e) {}
+
+      var currentFilter = 'all';
+      var currentSort = 'featured';
+      var searchQuery = '';
+
+      // Check URL parameters (e.g. ?category=philosophy or ?q=homer)
+      var urlParams = new URLSearchParams(window.location.search);
+      var categoryParam = urlParams.get('category');
+      var queryParam = urlParams.get('q');
+      if (categoryParam) currentFilter = categoryParam.toLowerCase();
+      if (queryParam) {
+        searchQuery = queryParam.toLowerCase();
+        var searchInput = document.getElementById('browse-search-input');
+        if (searchInput) searchInput.value = queryParam;
+      }
+
+      // Sync active filter pill in UI
+      var pills = document.querySelectorAll('.browse-pill');
+      pills.forEach(function(pill) {
+        if (pill.getAttribute('data-filter') === currentFilter) {
+          pills.forEach(function(p) { p.classList.remove('active'); });
+          pill.classList.add('active');
+        }
+        pill.addEventListener('click', function() {
+          pills.forEach(function(p) { p.classList.remove('active'); });
+          pill.classList.add('active');
+          currentFilter = pill.getAttribute('data-filter');
+          renderBooks();
+        });
+      });
+
+      // Search listeners
+      var searchInput = document.getElementById('browse-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', function(e) {
+          searchQuery = (e.target.value || '').trim().toLowerCase();
+          renderBooks();
+        });
+      }
+
+      // Sort listener
+      var sortSelect = document.getElementById('browse-sort-select');
+      if (sortSelect) {
+        sortSelect.addEventListener('change', function(e) {
+          currentSort = e.target.value;
+          renderBooks();
+        });
+      }
+
+      function getFilteredBooks() {
+        return MASTER_CATALOG.filter(function(book) {
+          // Category match
+          var catMatch = false;
+          if (currentFilter === 'all') catMatch = true;
+          else if (currentFilter === 'free') catMatch = (book.tier === 'free' || book.price === 'FREE');
+          else if (book.category && book.category.indexOf(currentFilter) !== -1) catMatch = true;
+          else if (book.badge && book.badge.toLowerCase().indexOf(currentFilter) !== -1) catMatch = true;
+
+          // Search match
+          var searchMatch = true;
+          if (searchQuery) {
+            var fullText = (book.title + ' ' + book.author + ' ' + (book.desc || '')).toLowerCase();
+            searchMatch = fullText.indexOf(searchQuery) !== -1;
+          }
+
+          return catMatch && searchMatch;
+        }).sort(function(a, b) {
+          if (currentSort === 'rating') return (b.rating || 0) - (a.rating || 0);
+          if (currentSort === 'alpha') return a.title.localeCompare(b.title);
+          if (currentSort === 'price') {
+            if (a.tier === 'free' && b.tier !== 'free') return -1;
+            if (b.tier === 'free' && a.tier !== 'free') return 1;
+            return 0;
+          }
+          return 0; // featured default
+        });
+      }
+
+      function renderBooks() {
+        var grid = document.getElementById('browse-books-grid');
+        if (!grid) return;
+        var list = getFilteredBooks();
+
+        if (list.length === 0) {
+          grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #64748b;">' +
+            '<div style="font-size: 2.2rem; margin-bottom: 12px;">📚</div>' +
+            '<h3 style="font-size: 1.25rem; font-family: Playfair Display, serif; color: #0f172a; margin-bottom: 8px;">No titles found</h3>' +
+            '<p style="font-size: 0.9rem;">Try adjusting your search query or switching category filters.</p>' +
+          '</div>';
+          return;
+        }
+
+        grid.innerHTML = list.map(function(b) {
+          var isPaid = b.tier === 'paid' || (b.price && b.price !== 'FREE');
+          var coverSrc = b.cover || '/logo-seal.png?v=3';
+          return '<article class="browse-card" data-book-id="' + b.id + '">' +
+            '<div class="browse-card-cover-wrap">' +
+              '<span class="browse-card-badge">' + (b.badge || 'Classic') + '</span>' +
+              '<span class="browse-card-price ' + (isPaid ? 'paid' : '') + '">' + (b.price || 'FREE') + '</span>' +
+              '<img src="' + coverSrc + '" alt="' + b.title + '" class="browse-card-cover" loading="lazy" onerror="this.src=\'/logo-seal.png?v=3\';">' +
+            '</div>' +
+            '<div class="browse-card-body">' +
+              '<div class="browse-card-rating">★ ' + (b.rating || 4.9).toFixed(1) + '</div>' +
+              '<h3 class="browse-card-title">' + b.title + '</h3>' +
+              '<div class="browse-card-author">By ' + b.author + '</div>' +
+              '<p class="browse-card-desc">' + (b.desc || 'Unabridged classic preserved with archival fidelity.') + '</p>' +
+              '<div class="browse-card-actions">' +
+                '<a href="/?book=' + b.id + '" class="browse-btn-primary">Read Now</a>' +
+                '<button type="button" class="browse-btn-secondary" title="Save to My Library" onclick="saveToLibrary(\'' + b.id + '\')">' +
+                  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      window.saveToLibrary = function(id) {
+        try {
+          var lib = JSON.parse(localStorage.getItem('lirea_saved_library_v1') || '[]');
+          if (lib.indexOf(id) === -1) {
+            lib.push(id);
+            localStorage.setItem('lirea_saved_library_v1', JSON.stringify(lib));
+          }
+          var badge = document.getElementById('browse-lib-badge');
+          if (badge) badge.textContent = lib.length || 1;
+          alert('Book added to your sacred reading library!');
+        } catch (e) {}
+      };
+
+      // Initial render
+      renderBooks();
+
+      // Sync active avatar if user is logged in
+      try {
+        var rawUser = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
+        if (rawUser) {
+          var u = JSON.parse(rawUser);
+          if (u && (u.picture || u.avatar)) {
+            var img = document.getElementById('browse-avatar-img');
+            if (img) img.src = u.picture || u.avatar;
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

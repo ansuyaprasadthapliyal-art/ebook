@@ -26599,6 +26599,85 @@ html.dark .dribbble-search-wrap {
   border-color: #334155 !important;
 }
 
+/* ==========================================================================
+   INTRO LUXURY SEAL LOADER (Zero Black Screen Fallback & Smooth Entrance)
+   ========================================================================== */
+.intro-luxury-loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: center;
+}
+
+.intro-seal-pulse-glow {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 163, 89, 0.28) 0%, rgba(212, 163, 89, 0.05) 55%, transparent 75%);
+  animation: lireaAuraPulse 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.intro-seal-pulse-img {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  animation: lireaSealPulse 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 24px rgba(212, 163, 89, 0.65));
+}
+
+.intro-brand-pulse-title {
+  margin-top: 16px;
+  font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.28em;
+  color: #f7dfa5;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.intro-brand-pulse-sub {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  color: rgba(247, 223, 165, 0.7);
+  text-transform: uppercase;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+@keyframes lireaSealPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes lireaAuraPulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.8;
+  }
+}
+
+
 .dribbble-search-wrap:focus-within {
   width: 330px !important;
   background: #ffffff !important;
@@ -27092,3 +27171,82 @@ html.dark .dribbble-search-wrap {
   background: #1e293b !important;
   border-color: #334155 !important;
 }
+
+/* ==========================================================================
+   INTRO LUXURY SEAL LOADER (Zero Black Screen Fallback & Smooth Entrance)
+   ========================================================================== */
+.intro-luxury-loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: center;
+}
+
+.intro-seal-pulse-glow {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 163, 89, 0.28) 0%, rgba(212, 163, 89, 0.05) 55%, transparent 75%);
+  animation: lireaAuraPulse 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.intro-seal-pulse-img {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  animation: lireaSealPulse 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 24px rgba(212, 163, 89, 0.65));
+}
+
+.intro-brand-pulse-title {
+  margin-top: 16px;
+  font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.28em;
+  color: #f7dfa5;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.intro-brand-pulse-sub {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  color: rgba(247, 223, 165, 0.7);
+  text-transform: uppercase;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+@keyframes lireaSealPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes lireaAuraPulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.8;
+  }
+}
+

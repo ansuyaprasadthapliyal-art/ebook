@@ -28,16 +28,6 @@ if (typeof document !== 'undefined') {
       initMasterAdmin();
       init3DBookCarousel();
       initNotifications();
-
-      const catBtn = document.getElementById('nav-categories-btn');
-      if (catBtn) {
-        catBtn.addEventListener('click', () => {
-          const target = document.getElementById('ph-paid-filter-pills') || document.getElementById('ph-free-filter-pills') || document.querySelector('.ph-genre-pills');
-          if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-        });
-      }
     });
   } else {
     initBookImporter();
@@ -46,15 +36,5 @@ if (typeof document !== 'undefined') {
     initMasterAdmin();
     init3DBookCarousel();
     initNotifications();
-
-    const catBtn = document.getElementById('nav-categories-btn');
-    if (catBtn) {
-      catBtn.addEventListener('click', () => {
-        const target = document.getElementById('ph-paid-filter-pills') || document.getElementById('ph-free-filter-pills') || document.querySelector('.ph-genre-pills');
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      });
-    }
   }
 }
