@@ -14,7 +14,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta http-equiv="Permissions-Policy" content="autoplay=*, speaker-selection=*">
-  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,600&family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,600&family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,600&family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  </noscript>
   <link rel="manifest" href="manifest.json?v=3">
   <meta name="theme-color" content="#0d1117">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -51,43 +54,64 @@
   }
   </script>
 
-        <link rel="preload" as="video" href="videos/laptop/scene-3-silk.mp4?v=2" type="video/mp4" media="(min-width: 681px)">
-    <link rel="preload" as="video" href="videos/mobile/scene-2-petals.mp4?v=2" type="video/mp4" media="(max-width: 680px)">
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+        <link rel="preload" as="image" href="videos/posters/scene-3-silk.jpg" media="(min-width: 681px)">
+  <link rel="preload" as="image" href="videos/posters/scene-2-petals.jpg" media="(max-width: 680px)">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 </head>
 <body>
 
   <!-- ========================================================
-       INTRO VIDEO (Responsive 16:9 Laptop/Tablet & 9:16 Mobile)
-       Starts immediately with sound at 0ms before book bundle loads
+       INTRO VIDEO (Direct 0ms Instant Playback — Videos Only)
+       Exact First-Frame Poster at 0ms + Native Autoplay
        ======================================================== -->
-    <div id="intro-container" class="intro-container">
-    <div class="intro-luxury-loader" id="intro-luxury-loader" aria-hidden="true">
-      <div class="intro-seal-pulse-glow"></div>
-      <img src="logo-seal.png?v=3" alt="Liréa" class="intro-seal-pulse-img">
-      <div class="intro-brand-pulse-title">Liréa Books</div>
-      <div class="intro-brand-pulse-sub">Curated Literary Editions</div>
-    </div>
-    <video 
-      id="intro-video" 
-      class="intro-video" 
-      playsinline 
-      webkit-playsinline
-      autoplay 
-      muted
-      fetchpriority="high"
-      preload="auto"
-      src="videos/laptop/scene-3-silk.mp4?v=2">
-      Your browser does not support HTML5 video.
-    </video>
+  <script>
+    (function () {
+      var w = window.innerWidth || 1024;
+      var h = window.innerHeight || 768;
+      var shortSide = Math.min(w, h);
+      var isMobile = (w < 680 || shortSide <= 540) && !(/iPad|Tablet/i.test(navigator.userAgent || ''));
+      var pool = isMobile
+        ? [
+            { video: 'videos/mobile/scene-2-petals.mp4?v=4', poster: 'videos/posters/scene-2-petals.jpg' },
+            { video: 'videos/mobile/scene-6-curtains.mp4?v=4', poster: 'videos/posters/scene-6-curtains.jpg' },
+            { video: 'videos/mobile/scene-5-wax.mp4?v=4', poster: 'videos/posters/scene-5-wax.jpg' },
+            { video: 'videos/mobile/scene-3-ink.mp4?v=4', poster: 'videos/posters/scene-3-ink.jpg' },
+            { video: 'videos/mobile/scene-4-clock.mp4?v=4', poster: 'videos/posters/scene-4-clock.jpg' },
+            { video: 'videos/mobile/scene-1-sparks.mp4?v=4', poster: 'videos/posters/scene-1-sparks.jpg' }
+          ]
+        : [
+            { video: 'videos/laptop/scene-3-silk.mp4?v=4', poster: 'videos/posters/scene-3-silk.jpg' },
+            { video: 'videos/laptop/scene-1-lotus.mp4?v=4', poster: 'videos/posters/scene-1-lotus.jpg' },
+            { video: 'videos/laptop/scene-4-light.mp4?v=4', poster: 'videos/posters/scene-4-light.jpg' },
+            { video: 'videos/laptop/scene-5-wax-reveal.mp4?v=4', poster: 'videos/posters/scene-5-wax-reveal.jpg' },
+            { video: 'videos/laptop/scene-2-gold-dust.mp4?v=4', poster: 'videos/posters/scene-2-gold-dust.jpg' }
+          ];
+      var lastKey = isMobile ? 'ebook_mobile_last_video_v4' : 'ebook_widescreen_last_video_v4';
+      var lastVid = null;
+      try { lastVid = localStorage.getItem(lastKey); } catch (e) {}
+      var candidates = (pool.length > 1 && lastVid) ? pool.filter(function (x) { return x.video !== lastVid; }) : pool;
+      var chosen = candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
+      try { localStorage.setItem(lastKey, chosen.video); } catch (e) {}
+
+      window.__lireaVideo = chosen;
+    })();
+  </script>
+  <div id="intro-container" class="intro-container">
+    <script>
+      (function() {
+        var c = window.__lireaVideo || { video: 'videos/laptop/scene-3-silk.mp4?v=4', poster: 'videos/posters/scene-3-silk.jpg' };
+        document.write('<video id="intro-video" class="intro-video" playsinline webkit-playsinline autoplay muted preload="auto" poster="' + c.poster + '" src="' + c.video + '">Your browser does not support HTML5 video.</video>');
+      })();
+    </script>
+    <noscript>
+      <video id="intro-video" class="intro-video" playsinline webkit-playsinline autoplay muted preload="auto" poster="videos/posters/scene-3-silk.jpg" src="videos/laptop/scene-3-silk.mp4?v=4"></video>
+    </noscript>
   </div>
   <script>
     (function () {
       var v = document.getElementById('intro-video');
       var container = document.getElementById('intro-container');
-      var loader = document.getElementById('intro-luxury-loader');
-      
       if (!v) return;
 
       document.body.classList.add('intro-playing');
@@ -113,49 +137,6 @@
         return;
       }
 
-      var w = window.innerWidth || 1024;
-      var h = window.innerHeight || 768;
-      var shortSide = Math.min(w, h);
-      var isMobile = (w < 680 || shortSide <= 540) && !(/iPad|Tablet/i.test(navigator.userAgent || ''));
-      var pool = isMobile
-        ? [
-            'videos/mobile/scene-1-sparks.mp4?v=2',
-            'videos/mobile/scene-2-petals.mp4?v=2',
-            'videos/mobile/scene-3-ink.mp4?v=2',
-            'videos/mobile/scene-4-clock.mp4?v=2',
-            'videos/mobile/scene-5-wax.mp4?v=2',
-            'videos/mobile/scene-6-curtains.mp4?v=2'
-          ]
-        : [
-            'videos/laptop/scene-1-lotus.mp4?v=2',
-            'videos/laptop/scene-2-gold-dust.mp4?v=2',
-            'videos/laptop/scene-3-silk.mp4?v=2',
-            'videos/laptop/scene-4-light.mp4?v=2',
-            'videos/laptop/scene-5-wax-reveal.mp4?v=2'
-          ];
-      var lastKey = isMobile ? 'ebook_mobile_last_video_v2' : 'ebook_widescreen_last_video_v2';
-      var lastVid = null;
-      try { lastVid = localStorage.getItem(lastKey); } catch (e) {}
-      var candidates = (pool.length > 1 && lastVid) ? pool.filter(function (x) { return x !== lastVid; }) : pool;
-      var chosen = candidates[Math.floor(Math.random() * candidates.length)];
-      try { localStorage.setItem(lastKey, chosen); } catch (e) {}
-
-      window.__lireaIntroBootstrapped = chosen;
-      window.__lireaIntroAutoplayState = 'pending';
-      v.defaultMuted = true;
-      v.muted = true;
-      v.volume = 0;
-      v.preload = 'auto';
-      v.setAttribute('muted', '');
-      v.setAttribute('playsinline', '');
-      v.setAttribute('webkit-playsinline', '');
-      
-      if (v.getAttribute('src') !== chosen) {
-        v.setAttribute('src', chosen);
-        v.src = chosen;
-        v.load();
-      }
-
       var hasEntered = false;
       function triggerEnter() {
         if (hasEntered) return;
@@ -175,65 +156,25 @@
         }
       }
 
-      function hideLoader() {
-        if (loader) {
-          loader.style.opacity = '0';
-          loader.style.pointerEvents = 'none';
-          setTimeout(function() { if (loader) loader.style.display = 'none'; }, 400);
-        }
-      }
-
-      v.addEventListener('playing', function() {
-        window.__lireaIntroAutoplayState = 'playing';
-        hideLoader();
-        if (bufferFallbackTimer) clearTimeout(bufferFallbackTimer);
-      });
-      v.addEventListener('timeupdate', function() {
-        if (v.currentTime > 0.05) {
-          hideLoader();
-          if (bufferFallbackTimer) clearTimeout(bufferFallbackTimer);
-        }
-      });
-
+      // Video plays continuously through to its natural completion
       v.addEventListener('ended', triggerEnter);
-      v.addEventListener('error', function() { triggerEnter(); });
+      v.addEventListener('error', triggerEnter);
 
+      // Tap / click anywhere on screen allows instant entrance
       if (container) {
-        container.addEventListener('click', function() {
-          triggerEnter();
-        }, { once: true });
+        container.addEventListener('click', triggerEnter, { once: true });
       }
 
-      // Maximum buffer protection: if video takes > 1.4s, enter bookstore immediately
-      var bufferFallbackTimer = setTimeout(function() {
-        if (!hasEntered && window.__lireaIntroAutoplayState !== 'playing') {
-          console.log('[Intro] 1.4s buffer limit reached - entering bookstore');
-          triggerEnter();
-        }
-      }, 1400);
-
-      function startSmoothPlay() {
-        if (v.ended || hasEntered) return;
-        var p = v.play();
-        if (p && typeof p.then === 'function') {
-          p.then(function () {
-            window.__lireaIntroAutoplayState = 'playing';
-            hideLoader();
-          }).catch(function () {
-            v.muted = true;
-            v.defaultMuted = true;
-            var retry = v.play();
-            if (retry && typeof retry.catch === 'function') {
-              retry.catch(function () {});
-            }
-          });
-        }
+      // Direct start
+      v.defaultMuted = true;
+      v.muted = true;
+      var playPromise = v.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(function () {
+          v.muted = true;
+          v.play().catch(function () {});
+        });
       }
-
-      v.addEventListener('loadedmetadata', startSmoothPlay, { once: true });
-      v.addEventListener('canplay', startSmoothPlay, { once: true });
-      v.addEventListener('loadeddata', startSmoothPlay, { once: true });
-      startSmoothPlay();
     })();
   </script>
 
@@ -3878,14 +3819,14 @@
 
   <!-- PDF Text Extraction Engine, On-Demand 310-Book Catalog, Real Cover Registry & Cover Discovery Studio -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-  <script src="/books/trending_100_catalog.js"></script>
-  <script src="/books/illustrated_100_catalog.js"></script>
-  <script src="/books/bestsellers_100_catalog.js"></script>
-  <script src="/books/manga_comics_100_catalog.js"></script>
-  <script src="/books/the_attention_advantage.js"></script>
-  <script src="/books/free_paid_catalog.js"></script>
-  <script src="/covers/cover_registry.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+  <script src="/books/trending_100_catalog.js" defer></script>
+  <script src="/books/illustrated_100_catalog.js" defer></script>
+  <script src="/books/bestsellers_100_catalog.js" defer></script>
+  <script src="/books/manga_comics_100_catalog.js" defer></script>
+  <script src="/books/the_attention_advantage.js" defer></script>
+  <script src="/books/free_paid_catalog.js" defer></script>
+  <script src="/covers/cover_registry.js" defer></script>
   <script type="module" src="/src/main.js"></script>
   <script src="/cover_engine.js" defer></script>
   <!-- Mandatory Non-Optional Regional & Language Preferences Modal -->
