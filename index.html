@@ -437,7 +437,6 @@
             <button type="button" class="ph-nav-link" id="nav-bestsellers-btn" data-nav-mode="paid" title="Bestsellers">Bestsellers</button>
             <button type="button" class="ph-nav-link" id="nav-library-link-btn" data-nav-mode="recent" title="My Library">
               <span>My Library</span>
-              <span class="ph-nav-badge" id="cart-badge-count-nav">1</span>
             </button>
           </nav>
 
@@ -458,13 +457,13 @@
           <!-- Section 5 & 6: Cart & Profile (with Notification Bell) -->
           <div class="ph-nav-actions">
             <!-- Cart Icon Button -->
-            <button type="button" class="lirea-nav-icon-btn lirea-nav-cart-btn" id="topbar-cart-btn" data-nav-mode="recent" title="Cart / Saved Books" aria-label="Shopping Cart">
+            <button type="button" class="lirea-nav-icon-btn lirea-nav-cart-btn" id="topbar-cart-btn" title="Shopping Cart" aria-label="Shopping Cart">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                 <line x1="3" y1="6" x2="21" y2="6"></line>
                 <path d="M16 10a4 4 0 0 1-8 0"></path>
               </svg>
-              <span class="ph-nav-badge lirea-cart-badge" id="cart-badge-count">1</span>
+              <span class="ph-nav-badge lirea-cart-badge" id="cart-badge-count" style="display:none;">0</span>
             </button>
 
             <!-- Notification Bell -->
@@ -560,66 +559,128 @@
         </div>
       </header>
 
-    <!-- Slide-out Cart Drawer -->
-    <div id="cart-drawer-backdrop" class="cart-drawer-backdrop" aria-hidden="true"></div>
-    <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping Cart" aria-hidden="true">
-      <div class="cart-drawer-header">
-        <div class="cart-drawer-title-row">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          <h3>Your Cart</h3>
-          <span id="cart-drawer-count" class="cart-drawer-count">0 items</span>
+    <!-- ========================================================
+         LIRÉA LUXURY DIGITAL EBOOK SHOPPING CART (Figma Reference Design)
+         - 2-Column Responsive Layout
+         - Digital Ebook Platform & Single Purchase License
+         - Instant Cloud Delivery & Razorpay Checkout Integration
+         ======================================================== -->
+    <div id="lirea-digital-cart-modal" class="lirea-cart-modal" role="dialog" aria-modal="true" aria-hidden="true" style="display:none;">
+      <div class="lirea-cart-backdrop" id="lirea-cart-backdrop"></div>
+      <div class="lirea-cart-container">
+        <!-- Top Action Bar -->
+        <div class="lirea-cart-topbar">
+          <button type="button" class="lirea-cart-back-btn" id="lirea-cart-continue-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span>Continue Shopping</span>
+          </button>
+          <button type="button" class="lirea-cart-close-x" id="lirea-cart-close-btn" aria-label="Close Cart">✕</button>
         </div>
-        <button type="button" id="close-cart-drawer-btn" class="cart-drawer-close" aria-label="Close Cart">✕</button>
-      </div>
 
-      <div id="cart-drawer-items" class="cart-drawer-items">
-        <!-- Rendered dynamically by app.js -->
-      </div>
+        <!-- Cart Content: Two Column Layout -->
+        <div class="lirea-cart-content" id="lirea-cart-content">
+          <!-- LEFT COLUMN: Cart Items & Notes -->
+          <div class="lirea-cart-main-col">
+            <!-- Shopping Cart Card -->
+            <div class="lirea-cart-card">
+              <div class="lirea-cart-card-header">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                <h2 class="lirea-cart-card-title">Shopping Cart (<span id="lirea-cart-item-count">0 items</span>)</h2>
+              </div>
 
-      <div id="cart-empty-state" class="cart-empty-state" style="display:none;">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <path d="M16 10a4 4 0 0 1-8 0"></path>
-        </svg>
-        <p>Your cart is empty.</p>
-        <span>Browse our 50 collector paid editions and add them to your collection.</span>
-      </div>
+              <!-- Empty State (Shown when cart is empty) -->
+              <div class="lirea-cart-empty-view" id="lirea-cart-empty-view" style="display:none;">
+                <div class="lirea-cart-empty-icon">🛍️</div>
+                <h3>Your Shopping Cart is Empty</h3>
+                <p>You have not added any digital editions to your collection yet. Browse our curated master library to discover timeless literary editions.</p>
+                <button type="button" class="lirea-cart-btn-primary" id="lirea-cart-empty-browse-btn">
+                  Explore Master Library
+                </button>
+              </div>
 
-      <div class="cart-drawer-footer">
-        <div class="cart-billing-region-pill" id="cart-region-pill">
-          <span id="cart-region-flag">&#x1F1EE;&#x1F1F3;</span>
-          <span id="cart-region-text">Billed in INR (&#x20B9;)</span>
-          <button type="button" id="cart-change-region-btn" class="cart-change-region-link">Change</button>
-        </div>
-        <div class="cart-summary-row">
-          <span>Subtotal</span>
-          <strong id="cart-subtotal-val">&#x20B9;0.00</strong>
-        </div>
-        <div class="cart-summary-row muted">
-          <span>Estimated Regional Tax</span>
-          <span>Included</span>
-        </div>
-        <div class="cart-summary-row total">
-          <span>Total</span>
-          <strong id="cart-total-val">&#x20B9;0.00</strong>
-        </div>
-        <button type="button" id="cart-checkout-btn" class="cart-checkout-btn">
-          <span>Complete Purchase</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
-        <div class="cart-guarantee-note">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-          <span>Immediate Access &bull; Google Sync &bull; Secure Checkout</span>
+              <!-- Items List (Rendered dynamically) -->
+              <div class="lirea-cart-items-list" id="lirea-cart-items-list"></div>
+            </div>
+
+            <!-- Special Instructions Card (Matching Figma) -->
+            <div class="lirea-cart-card" id="lirea-cart-instructions-card">
+              <div class="lirea-cart-card-header-sub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                <span>Special Instructions</span>
+              </div>
+              <p class="lirea-cart-subtext">Add a note or personal study dedication to your order (optional):</p>
+              <textarea class="lirea-cart-textarea" id="lirea-cart-note-input" rows="3" placeholder="Any special requests, study dedication, or reading notes..."></textarea>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Promo, Summary, Guarantees & Quote -->
+          <div class="lirea-cart-side-col">
+            <!-- Promo Code Card (Matching Figma) -->
+            <div class="lirea-cart-card">
+              <div class="lirea-cart-card-header-sub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                <span>Promo Code</span>
+              </div>
+              <div class="lirea-cart-promo-row">
+                <input type="text" class="lirea-cart-promo-input" id="lirea-cart-promo-input" placeholder="Enter promo code">
+                <button type="button" class="lirea-cart-promo-btn" id="lirea-cart-promo-apply-btn">Apply</button>
+              </div>
+              <div class="lirea-cart-promo-hint">Try: <code>LIREA10</code>, <code>READER20</code>, or <code>FIRST20</code></div>
+              <div id="lirea-cart-promo-feedback" class="lirea-cart-promo-feedback" style="display:none;"></div>
+            </div>
+
+            <!-- Order Summary Card (Matching Figma) -->
+            <div class="lirea-cart-card">
+              <h3 class="lirea-cart-card-title-sm">Order Summary</h3>
+              <div class="lirea-cart-summary-line">
+                <span>Subtotal (<span id="lirea-cart-subtotal-items">0 items</span>)</span>
+                <strong id="lirea-cart-subtotal-val">$0.00</strong>
+              </div>
+              <div class="lirea-cart-summary-line">
+                <span>Estimated Tax</span>
+                <span id="lirea-cart-tax-val">$0.00</span>
+              </div>
+              <div class="lirea-cart-summary-line digital-free">
+                <span>Digital Delivery</span>
+                <span class="lirea-cart-badge-free">Instant Cloud Access (Free)</span>
+              </div>
+              <div class="lirea-cart-summary-total">
+                <span>Total</span>
+                <strong id="lirea-cart-total-val">$0.00</strong>
+              </div>
+              <button type="button" class="lirea-cart-checkout-btn" id="lirea-cart-proceed-checkout-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                <span>Proceed to Checkout</span>
+              </button>
+            </div>
+
+            <!-- Platform Guarantees (Matching Figma Free Shipping / Secure card) -->
+            <div class="lirea-cart-card lirea-cart-trust-card">
+              <div class="lirea-cart-trust-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                <div>
+                  <strong>Instant Digital Delivery</strong>
+                  <p>Unlocks directly in your personal library immediately upon purchase.</p>
+                </div>
+              </div>
+              <div class="lirea-cart-trust-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <div>
+                  <strong>Single Sovereign Purchase</strong>
+                  <p>1 permanent digital license with cross-device cloud sync. No recurring fees.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Editorial Quote Box (Matching Figma Quote Card) -->
+            <div class="lirea-cart-quote-card">
+              <p class="lirea-cart-quote-text">“Each piece is carefully curated with devotion to literary beauty and intellectual sovereignty.”</p>
+              <span class="lirea-cart-quote-author">— Liréa Editorial Collection</span>
+            </div>
+          </div>
         </div>
       </div>
-    </aside>
+    </div>
 
       <!-- Hidden Top 30 eBook Categories Vault (Same interactive gallery pattern as Themes) -->
       <section id="categories-vault-section" class="theme-effects-vault" hidden>
@@ -1299,93 +1360,6 @@
             </div>
           </div>
         </div>
-
-        <!-- ========================================================
-             8. POPULATED CART FLOW MODAL (/cart/)
-             ======================================================== -->
-        <div id="blocksy-cart-modal" class="blocksy-cart-modal" role="dialog" aria-modal="true" aria-hidden="true">
-          <div class="blocksy-modal-content" style="max-width: 1000px;">
-            <button type="button" class="blocksy-modal-close-btn" id="close-cart-modal-btn" aria-label="Close">✕</button>
-
-            <!-- 10-Minute Urgency Reservation Banner -->
-            <div class="blocksy-cart-urgency-banner" id="cart-urgency-banner">
-              <span>🔥</span>
-              <span>Hurry up! Your selected items are in high demand! Your cart will be reserved for <strong id="cart-urgency-timer">09:57</strong> minutes.</span>
-            </div>
-
-            <!-- Free Shipping Progress -->
-            <div class="blocksy-cart-progress-box">
-              <div class="blocksy-cart-progress-label">Add <strong>$22.00</strong> more to get free shipping!</div>
-              <div class="blocksy-cart-progress-bar">
-                <div class="blocksy-cart-progress-fill" style="width: 56%;"></div>
-              </div>
-            </div>
-
-            <div class="blocksy-cart-layout">
-              <div>
-                <table class="blocksy-cart-table">
-                  <thead>
-                    <tr>
-                      <th>Product</th>
-                      <th>Price</th>
-                      <th>Quantity</th>
-                      <th>Subtotal</th>
-                      <th></th>
-                    </tr>
-                  </thead>
-                  <tbody id="blocksy-cart-tbody">
-                    <tr>
-                      <td>
-                        <div class="blocksy-cart-item-row">
-                          <img src="covers/blocksy-astral-journey.png" alt="Astral Journey" class="blocksy-cart-item-thumb">
-                          <div>
-                            <strong style="color:#111827; font-size:14px;">Astral Journey</strong>
-                            <div style="font-size:12px; color:#6b7280;">Hardcover Edition</div>
-                          </div>
-                        </div>
-                      </td>
-                      <td style="font-weight:700;">$28.00</td>
-                      <td>
-                        <div class="blocksy-qty-picker">
-                          <button type="button" class="blocksy-qty-btn" id="cart-qty-minus">-</button>
-                          <input type="text" class="blocksy-qty-input" id="cart-qty-input" value="1" readonly>
-                          <button type="button" class="blocksy-qty-btn" id="cart-qty-plus">+</button>
-                        </div>
-                      </td>
-                      <td style="font-weight:800; color:#111827;" id="cart-item-subtotal">$28.00</td>
-                      <td>
-                        <button type="button" id="cart-item-remove-btn" style="background:transparent; border:none; cursor:pointer; color:#9ca3af; font-size:16px;">✕</button>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <!-- Cart Totals Card -->
-              <div class="blocksy-cart-totals-card">
-                <h3 class="blocksy-cart-totals-title">Cart totals</h3>
-                <div class="blocksy-cart-totals-row">
-                  <span>Subtotal</span>
-                  <strong id="cart-totals-sub">$28.00</strong>
-                </div>
-                <div class="blocksy-cart-totals-row">
-                  <span>Shipping</span>
-                  <span>Flat rate: $5.00</span>
-                </div>
-                <div class="blocksy-cart-totals-row total">
-                  <span>Total</span>
-                  <strong style="color:var(--blocksy-primary, #f25c05);" id="cart-totals-grand">$33.00</strong>
-                </div>
-                <button type="button" class="blocksy-btn-primary" id="cart-proceed-checkout-btn" style="width:100%; justify-content:center; margin-top:18px;">
-                  <span>Proceed to checkout</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
 
         <!-- Empty Home Canvas (Hidden) -->
         <div id="home-empty-section" class="home-empty-section" style="display:none;"></div>

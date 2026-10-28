@@ -27250,3 +27250,479 @@ html.dark .dribbble-search-wrap {
   }
 }
 
+
+/* ==========================================================================
+   LIRÉA LUXURY DIGITAL EBOOK CART (Figma Botanical Reference Design)
+   - 2-Column Responsive Layout
+   - Single Digital License per Ebook (No multiple copies)
+   - Instant Digital Delivery (No physical shipping)
+   - Empty State with Master Library Action
+   - Promo Code & Order Summary with Razorpay Integration
+   ========================================================================== */
+.lirea-cart-modal {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 3000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 24px !important;
+  box-sizing: border-box !important;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease !important;
+}
+
+.lirea-cart-modal.open {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.lirea-cart-backdrop {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: rgba(15, 23, 42, 0.65) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+.lirea-cart-container {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  max-width: 1120px !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  background: #fbfaf8 !important;
+  border-radius: 24px !important;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+  padding: 32px 36px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.lirea-cart-topbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 24px !important;
+}
+
+.lirea-cart-back-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: transparent !important;
+  border: none !important;
+  font-family: inherit !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+  cursor: pointer !important;
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+.lirea-cart-back-btn:hover {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+.lirea-cart-close-x {
+  background: #f1f5f9 !important;
+  border: none !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.1rem !important;
+  color: #64748b !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.lirea-cart-close-x:hover {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+.lirea-cart-content {
+  display: grid !important;
+  grid-template-columns: 1.6fr 1fr !important;
+  gap: 28px !important;
+  align-items: start !important;
+}
+
+.lirea-cart-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  border-radius: 18px !important;
+  padding: 24px 28px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02) !important;
+  margin-bottom: 20px !important;
+}
+
+.lirea-cart-card-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-bottom: 20px !important;
+  padding-bottom: 16px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+.lirea-cart-card-title {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  color: #0f172a !important;
+}
+
+.lirea-cart-card-header-sub {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin-bottom: 12px !important;
+}
+
+.lirea-cart-subtext {
+  font-size: 0.84rem !important;
+  color: #64748b !important;
+  margin: 0 0 12px 0 !important;
+}
+
+.lirea-cart-textarea {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+  font-family: inherit !important;
+  font-size: 0.88rem !important;
+  color: #1e293b !important;
+  resize: vertical !important;
+  outline: none !important;
+}
+.lirea-cart-textarea:focus {
+  border-color: #b45309 !important;
+}
+
+/* Item Row */
+.lirea-cart-item-row {
+  display: grid !important;
+  grid-template-columns: 80px 1fr auto !important;
+  gap: 18px !important;
+  padding: 20px 0 !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  align-items: center !important;
+}
+.lirea-cart-item-row:last-child {
+  border-bottom: none !important;
+  padding-bottom: 4px !important;
+}
+
+.lirea-cart-item-thumb {
+  width: 80px !important;
+  height: 108px !important;
+  object-fit: cover !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12) !important;
+  background: #f1f5f9 !important;
+}
+
+.lirea-cart-item-info {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.lirea-cart-item-title {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin: 0 !important;
+  line-height: 1.3 !important;
+}
+
+.lirea-cart-item-meta {
+  font-size: 0.82rem !important;
+  color: #64748b !important;
+}
+
+.lirea-cart-license-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  background: #f0fdf4 !important;
+  color: #15803d !important;
+  border: 1px solid #bbf7d0 !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+  margin-top: 4px !important;
+  width: fit-content !important;
+}
+
+.lirea-cart-item-right {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  height: 100% !important;
+  gap: 14px !important;
+}
+
+.lirea-cart-item-price {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+
+.lirea-cart-remove-btn {
+  background: transparent !important;
+  border: none !important;
+  color: #dc2626 !important;
+  font-size: 0.80rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 4px 6px !important;
+  border-radius: 6px !important;
+  transition: all 0.16s ease !important;
+}
+.lirea-cart-remove-btn:hover {
+  background: #fef2f2 !important;
+}
+
+/* Empty View */
+.lirea-cart-empty-view {
+  text-align: center !important;
+  padding: 48px 20px !important;
+}
+.lirea-cart-empty-icon {
+  font-size: 3rem !important;
+  margin-bottom: 12px !important;
+}
+.lirea-cart-empty-view h3 {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: 1.35rem !important;
+  color: #0f172a !important;
+  margin: 0 0 8px 0 !important;
+}
+.lirea-cart-empty-view p {
+  color: #64748b !important;
+  font-size: 0.92rem !important;
+  max-width: 440px !important;
+  margin: 0 auto 24px auto !important;
+  line-height: 1.5 !important;
+}
+.lirea-cart-btn-primary {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 12px 24px !important;
+  border-radius: 10px !important;
+  font-size: 0.90rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: background 0.2s ease !important;
+}
+.lirea-cart-btn-primary:hover {
+  background: #b45309 !important;
+}
+
+/* Promo Box */
+.lirea-cart-promo-row {
+  display: flex !important;
+  gap: 8px !important;
+}
+.lirea-cart-promo-input {
+  flex: 1 !important;
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  padding: 10px 14px !important;
+  font-family: inherit !important;
+  font-size: 0.88rem !important;
+  color: #0f172a !important;
+  outline: none !important;
+}
+.lirea-cart-promo-btn {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 10px 18px !important;
+  font-size: 0.86rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: background 0.2s ease !important;
+}
+.lirea-cart-promo-btn:hover {
+  background: #b45309 !important;
+}
+.lirea-cart-promo-hint {
+  font-size: 0.76rem !important;
+  color: #64748b !important;
+  margin-top: 8px !important;
+}
+.lirea-cart-promo-hint code {
+  background: #f1f5f9 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  color: #b45309 !important;
+  font-weight: 600 !important;
+}
+.lirea-cart-promo-feedback {
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  margin-top: 8px !important;
+}
+
+/* Order Summary */
+.lirea-cart-card-title-sm {
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  margin: 0 0 16px 0 !important;
+  color: #0f172a !important;
+}
+.lirea-cart-summary-line {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  font-size: 0.90rem !important;
+  color: #475569 !important;
+  margin-bottom: 10px !important;
+}
+.lirea-cart-summary-line strong {
+  color: #0f172a !important;
+}
+.lirea-cart-badge-free {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  padding: 2px 8px !important;
+  border-radius: 9999px !important;
+}
+.lirea-cart-summary-total {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  padding-top: 14px !important;
+  margin-top: 14px !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+.lirea-cart-summary-total strong {
+  font-size: 1.45rem !important;
+  font-family: 'Playfair Display', Georgia, serif !important;
+}
+
+.lirea-cart-checkout-btn {
+  width: 100% !important;
+  margin-top: 18px !important;
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 14px 20px !important;
+  border-radius: 12px !important;
+  font-family: inherit !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.2) !important;
+  transition: all 0.2s ease !important;
+}
+.lirea-cart-checkout-btn:hover {
+  background: #b45309 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(180, 83, 9, 0.28) !important;
+}
+
+/* Trust Badges */
+.lirea-cart-trust-card {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+}
+.lirea-cart-trust-item {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  margin-bottom: 14px !important;
+}
+.lirea-cart-trust-item:last-child {
+  margin-bottom: 0 !important;
+}
+.lirea-cart-trust-item strong {
+  display: block !important;
+  font-size: 0.86rem !important;
+  color: #0f172a !important;
+  margin-bottom: 2px !important;
+}
+.lirea-cart-trust-item p {
+  font-size: 0.78rem !important;
+  color: #64748b !important;
+  margin: 0 !important;
+}
+
+/* Quote Card */
+.lirea-cart-quote-card {
+  padding: 16px 20px !important;
+  border-left: 3px solid #b45309 !important;
+  background: rgba(180, 83, 9, 0.04) !important;
+  border-radius: 0 12px 12px 0 !important;
+}
+.lirea-cart-quote-text {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-style: italic !important;
+  font-size: 0.85rem !important;
+  color: #334155 !important;
+  line-height: 1.5 !important;
+  margin: 0 0 6px 0 !important;
+}
+.lirea-cart-quote-author {
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  color: #b45309 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+@media (max-width: 860px) {
+  .lirea-cart-content {
+    grid-template-columns: 1fr !important;
+  }
+  .lirea-cart-container {
+    padding: 20px 16px !important;
+    max-height: 95vh !important;
+  }
+}

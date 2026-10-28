@@ -138,7 +138,7 @@ function saveJSONSafe(key, val) {
   } catch (e) {}
 }
 
-let cartBookIds = loadJSONSafe(CART_STORAGE_KEY, []);
+let cartBookIds = loadJSONSafe(CART_STORAGE_KEY, []).filter(id => id !== 'astral-journey' && id !== 'book-1');
 let wishlistBookIds = loadJSONSafe(WISHLIST_STORAGE_KEY, []);
 if (typeof window !== 'undefined') {
   window.cartBookIds = cartBookIds;
@@ -326,12 +326,50 @@ export function clearCart() {
   }
 }
 
+
+let appliedPromoDiscount = 0;
+let appliedPromoCode = '';
+
+export function openCartDrawer() {
+  const modal = document.getElementById('lirea-digital-cart-modal');
+  if (!modal) return;
+  modal.style.display = 'flex';
+  setTimeout(() => {
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+  }, 10);
+  renderCartDrawer();
+}
+
+export function closeCartDrawer() {
+  const modal = document.getElementById('lirea-digital-cart-modal');
+  if (modal) {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    setTimeout(() => {
+      modal.style.display = 'none';
+    }, 280);
+  }
+}
+
 export function updateCartBadge() {
-  const badge = document.getElementById('cart-badge-count');
   const count = cartBookIds.length;
+  const badge = document.getElementById('cart-badge-count');
   if (badge) {
     badge.textContent = String(count);
     badge.style.display = count > 0 ? 'flex' : 'none';
+  }
+
+  const browseBadge = document.getElementById('browse-cart-count');
+  if (browseBadge) {
+    browseBadge.textContent = String(count);
+    browseBadge.style.display = count > 0 ? 'inline-block' : 'none';
+  }
+
+  const catBadge = document.getElementById('cat-cart-count');
+  if (catBadge) {
+    catBadge.textContent = String(count);
+    catBadge.style.display = count > 0 ? 'inline-block' : 'none';
   }
 
   const bottomBadge = document.getElementById('gpb-bottom-cart-badge');
@@ -340,102 +378,122 @@ export function updateCartBadge() {
     bottomBadge.style.display = count > 0 ? 'inline-block' : 'none';
   }
 
-  const drawerCount = document.getElementById('cart-drawer-count');
-  if (drawerCount) {
-    drawerCount.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+  const itemCountEl = document.getElementById('lirea-cart-item-count');
+  if (itemCountEl) {
+    itemCountEl.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
   }
-}
 
-export function openCartDrawer() {
-  const drawer = document.getElementById('cart-drawer');
-  const backdrop = document.getElementById('cart-drawer-backdrop');
-  if (!drawer) return;
-  drawer.classList.add('open');
-  drawer.setAttribute('aria-hidden', 'false');
-  if (backdrop) {
-    backdrop.classList.add('active');
-    backdrop.setAttribute('aria-hidden', 'false');
-  }
-  renderCartDrawer();
-}
-
-export function closeCartDrawer() {
-  const drawer = document.getElementById('cart-drawer');
-  const backdrop = document.getElementById('cart-drawer-backdrop');
-  if (drawer) {
-    drawer.classList.remove('open');
-    drawer.setAttribute('aria-hidden', 'true');
-  }
-  if (backdrop) {
-    backdrop.classList.remove('active');
-    backdrop.setAttribute('aria-hidden', 'true');
+  const subtotalItemsEl = document.getElementById('lirea-cart-subtotal-items');
+  if (subtotalItemsEl) {
+    subtotalItemsEl.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
   }
 }
 
 export function renderCartDrawer() {
-  const itemsContainer = document.getElementById('cart-drawer-items');
-  const emptyState = document.getElementById('cart-empty-state');
-  const subtotalEl = document.getElementById('cart-subtotal-val');
-  const totalEl = document.getElementById('cart-total-val');
-  if (!itemsContainer) return;
+  const itemsContainer = document.getElementById('lirea-cart-items-list');
+  const emptyView = document.getElementById('lirea-cart-empty-view');
+  const instructionsCard = document.getElementById('lirea-cart-instructions-card');
+  const subtotalEl = document.getElementById('lirea-cart-subtotal-val');
+  const taxEl = document.getElementById('lirea-cart-tax-val');
+  const totalEl = document.getElementById('lirea-cart-total-val');
+  const checkoutBtn = document.getElementById('lirea-cart-proceed-checkout-btn');
 
   updateCartBadge();
 
   if (cartBookIds.length === 0) {
-    itemsContainer.innerHTML = '';
-    if (emptyState) emptyState.style.display = 'flex';
+    if (itemsContainer) itemsContainer.innerHTML = '';
+    if (emptyView) emptyView.style.display = 'block';
+    if (instructionsCard) instructionsCard.style.display = 'none';
     if (subtotalEl) subtotalEl.textContent = formatPrice(0);
+    if (taxEl) taxEl.textContent = formatPrice(0);
     if (totalEl) totalEl.textContent = formatPrice(0);
+    if (checkoutBtn) {
+      checkoutBtn.disabled = true;
+      checkoutBtn.style.opacity = '0.5';
+      checkoutBtn.style.cursor = 'not-allowed';
+    }
     return;
   }
 
-  if (emptyState) emptyState.style.display = 'none';
+  if (emptyView) emptyView.style.display = 'none';
+  if (instructionsCard) instructionsCard.style.display = 'block';
+  if (checkoutBtn) {
+    checkoutBtn.disabled = false;
+    checkoutBtn.style.opacity = '1';
+    checkoutBtn.style.cursor = 'pointer';
+  }
 
-  const books = window.libraryBooks || [];
+  const books = window.libraryBooks || window.FREE_BOOKS || [];
   let totalUsd = 0;
-  itemsContainer.innerHTML = cartBookIds.map(bookId => {
-    const book = books.find(b => b.id === bookId);
-    if (!book) return '';
-    const usd = parseUsdNumeric(book.price);
-    totalUsd += usd;
-    const localizedPrice = formatPrice(book.price);
 
-    return `
-      <div class="cart-item-card" data-cart-item="${book.id}">
-        <div class="cart-item-thumb" style="background: ${book.coverGradient || '#19322c'};">
-          <span>${String(book.format || 'PDF')}</span>
+  if (itemsContainer) {
+    itemsContainer.innerHTML = cartBookIds.map(bookId => {
+      let book = books.find(b => b.id === bookId);
+      if (!book && window.PAID_BOOKS) {
+        book = window.PAID_BOOKS.find(b => b.id === bookId);
+      }
+      if (!book) {
+        // Fallback book object
+        book = {
+          id: bookId,
+          title: 'Collector Literary Edition',
+          author: 'Liréa Archival Masters',
+          cover: 'logo-seal.png?v=3',
+          price: 4.99
+        };
+      }
+
+      const usd = parseUsdNumeric(book.price);
+      totalUsd += usd;
+      const localizedPrice = formatPrice(book.price);
+      const coverUrl = book.cover || book.coverUrl || 'logo-seal.png?v=3';
+
+      return `
+        <div class="lirea-cart-item-row" data-cart-book="${book.id}">
+          <img src="${coverUrl}" alt="${book.title}" class="lirea-cart-item-thumb" onerror="this.src='/logo-seal.png?v=3';">
+          <div class="lirea-cart-item-info">
+            <h3 class="lirea-cart-item-title">${book.title}</h3>
+            <div class="lirea-cart-item-meta">By ${book.author || 'Classical Author'} &bull; Digital Ebook Edition</div>
+            <div class="lirea-cart-license-pill">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>1 Digital License (Single Purchase)</span>
+            </div>
+          </div>
+          <div class="lirea-cart-item-right">
+            <div class="lirea-cart-item-price">${localizedPrice}</div>
+            <button type="button" class="lirea-cart-remove-btn" data-remove-cart-id="${book.id}" aria-label="Remove ${book.title}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span>Remove</span>
+            </button>
+          </div>
         </div>
-        <div class="cart-item-details">
-          <h4 class="cart-item-title">${String(book.title || '')}</h4>
-          <p class="cart-item-author">${String(book.author || '')}</p>
-          <div class="cart-item-price">${String(localizedPrice)}</div>
-        </div>
-        <button type="button" class="cart-item-remove-btn" data-remove-id="${book.id}" aria-label="Remove ${String(book.title)}" title="Remove">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="3 6 5 6 21 6"></polyline>
-            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-          </svg>
-        </button>
-      </div>
-    `;
-  }).join('');
+      `;
+    }).join('');
 
-  const formattedTotal = formatPrice(totalUsd);
-  if (subtotalEl) subtotalEl.textContent = formattedTotal;
-  if (totalEl) totalEl.textContent = formattedTotal;
-
-  itemsContainer.querySelectorAll('[data-remove-id]').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const id = btn.getAttribute('data-remove-id');
-      removeFromCart(id);
+    // Wire remove buttons
+    itemsContainer.querySelectorAll('[data-remove-cart-id]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute('data-remove-cart-id');
+        removeFromCart(id);
+      });
     });
-  });
+  }
+
+  // Calculate discounts if promo applied
+  let finalTotalUsd = totalUsd;
+  if (appliedPromoDiscount > 0) {
+    finalTotalUsd = Math.max(0, totalUsd * (1 - appliedPromoDiscount));
+  }
+
+  const formattedSubtotal = formatPrice(totalUsd);
+  const formattedTotal = formatPrice(finalTotalUsd);
+
+  if (subtotalEl) subtotalEl.textContent = formattedSubtotal;
+  if (taxEl) taxEl.textContent = formatPrice(0) + ' (Included)';
+  if (totalEl) totalEl.textContent = formattedTotal;
 }
 
-// ========================================================
-// RAZORPAY STANDARD CHECKOUT INTEGRATION
-// ========================================================
 export function launchRazorpayPayment({
   amountUsd,
   bookIds = [],
@@ -1163,14 +1221,68 @@ export function initRegionalCartModule() {
 
   // Cart Drawer Events
   const cartBtn = document.getElementById('topbar-cart-btn');
-  const closeCartBtn = document.getElementById('close-cart-drawer-btn');
-  const cartBackdrop = document.getElementById('cart-drawer-backdrop');
-  const checkoutBtn = document.getElementById('cart-checkout-btn');
+  const closeCartBtn = document.getElementById('lirea-cart-close-btn');
+  const continueBtn = document.getElementById('lirea-cart-continue-btn');
+  const cartBackdrop = document.getElementById('lirea-cart-backdrop');
+  const checkoutBtn = document.getElementById('lirea-cart-proceed-checkout-btn');
+  const emptyBrowseBtn = document.getElementById('lirea-cart-empty-browse-btn');
+  const promoApplyBtn = document.getElementById('lirea-cart-promo-apply-btn');
+  const promoInput = document.getElementById('lirea-cart-promo-input');
+  const promoFeedback = document.getElementById('lirea-cart-promo-feedback');
 
-  if (cartBtn) cartBtn.addEventListener('click', openCartDrawer);
+  if (cartBtn) cartBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    openCartDrawer();
+  });
   if (closeCartBtn) closeCartBtn.addEventListener('click', closeCartDrawer);
+  if (continueBtn) continueBtn.addEventListener('click', closeCartDrawer);
   if (cartBackdrop) cartBackdrop.addEventListener('click', closeCartDrawer);
-  if (checkoutBtn) checkoutBtn.addEventListener('click', checkoutCart);
+  if (emptyBrowseBtn) {
+    emptyBrowseBtn.addEventListener('click', () => {
+      closeCartDrawer();
+      window.location.href = '/browse.html';
+    });
+  }
+  if (checkoutBtn) checkoutBtn.addEventListener('click', () => {
+    if (cartBookIds.length === 0) return;
+    const books = window.libraryBooks || window.FREE_BOOKS || [];
+    let totalUsd = 0;
+    cartBookIds.forEach(id => {
+      const b = books.find(x => x.id === id);
+      totalUsd += parseUsdNumeric(b ? b.price : 4.99);
+    });
+    let finalUsd = appliedPromoDiscount > 0 ? totalUsd * (1 - appliedPromoDiscount) : totalUsd;
+    closeCartDrawer();
+    launchRazorpayPayment({
+      amountUsd: finalUsd,
+      bookIds: [...cartBookIds],
+      title: `Liréa Digital Ebook Checkout (${cartBookIds.length} ${cartBookIds.length === 1 ? 'Title' : 'Titles'})`,
+      description: 'Single digital purchase with lifetime cloud sync'
+    });
+  });
+
+  if (promoApplyBtn && promoInput) {
+    promoApplyBtn.addEventListener('click', () => {
+      const code = (promoInput.value || '').trim().toUpperCase();
+      if (!code) return;
+      if (code === 'LIREA10' || code === 'FIRST20' || code === 'READER20' || code === 'SOVEREIGN') {
+        appliedPromoCode = code;
+        appliedPromoDiscount = code === 'READER20' || code === 'FIRST20' ? 0.20 : 0.10;
+        if (promoFeedback) {
+          promoFeedback.style.display = 'block';
+          promoFeedback.style.color = '#15803d';
+          promoFeedback.textContent = `✓ Promo code ${code} applied (${Math.round(appliedPromoDiscount * 100)}% OFF)!`;
+        }
+        renderCartDrawer();
+      } else {
+        if (promoFeedback) {
+          promoFeedback.style.display = 'block';
+          promoFeedback.style.color = '#dc2626';
+          promoFeedback.textContent = 'Invalid promo code. Try LIREA10 or READER20.';
+        }
+      }
+    });
+  }
 
   // Hero Banner Buttons
   const heroExploreBtn = document.getElementById('hero-explore-btn');
