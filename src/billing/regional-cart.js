@@ -328,7 +328,7 @@ export function clearCart() {
 
 
 let appliedPromoDiscount = 0;
-let appliedPromoCode = '';
+let appliedPromoCode = "";
 
 export function openCartDrawer() {
   const modal = document.getElementById('lirea-digital-cart-modal');
