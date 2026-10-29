@@ -27,7 +27,7 @@ export class ThreeDBookCarousel {
     this.gap = options.gap ?? 3.7;
     this.curve = options.curve ?? 0.6;
     this.baseRotation = options.baseRotation ?? 59;
-    this.offsetY = options.offsetY ?? 0;
+    this.offsetY = options.offsetY ?? 0.7;
 
     this.dragSpeed = options.dragSpeed ?? 1.6;
     this.momentum = options.momentum ?? 0.92;

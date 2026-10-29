@@ -217,7 +217,7 @@ export function init3DBookCarousel() {
     gap: 3.7,
     curve: 0.6,
     baseRotation: 59,
-    offsetY: 0,
+    offsetY: 0.7,
     cameraZ: 13.5,
     fov: 50,
     tiltAngle: 2,
