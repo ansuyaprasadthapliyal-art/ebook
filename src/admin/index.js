@@ -22,9 +22,13 @@ export function initMasterAdmin() {
   trackSiteTelemetry();
   initStorefrontPresence();
 
-  // If user opens app directly with #admin-erp
+  // If user opens app directly with #admin or #admin-erp
   if (typeof window !== 'undefined') {
-    if (window.location.hash === '#admin-erp' || window.location.hash === '#admin') {
+    if (window.location.hash === '#admin' || window.location.hash === '#admin-dashboard') {
+      window.location.href = 'admin.html';
+      return;
+    }
+    if (window.location.hash === '#admin-erp') {
       const session = getStoredAdminSession();
       if (session) {
         showAdminERP();
@@ -32,5 +36,13 @@ export function initMasterAdmin() {
         openAdminGateModal();
       }
     }
+
+    // Global Admin Shortcut: Ctrl+Shift+A (or Cmd+Shift+A)
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        window.location.href = 'admin.html';
+      }
+    });
   }
 }

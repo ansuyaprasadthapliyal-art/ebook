@@ -17,6 +17,7 @@ export default defineConfig({
         about: resolve(__dirname, 'about.html'),
         contact: resolve(__dirname, 'contact.html'),
         verify_otp: resolve(__dirname, 'verify-otp.html'),
+        admin: resolve(__dirname, 'admin.html'),
       },
     },
   },
