@@ -1365,19 +1365,19 @@ export function initRegionalCartModule() {
     if (typeof originalSyncHost === 'function') {
       originalSyncHost(userObj);
     }
-    if (userObj && userObj.email) {
-      checkMandatoryRegionalPreferences();
+    if (userObj && userObj.email && !getBillingPreferences()) {
+      setBillingPreferences('IN', 'en');
     }
   };
 
   updateTopbarRegionBadge();
   updateCartBadge();
 
-  // If already signed in with Google on startup and preferences not yet chosen, trigger mandatory prompt
+  // If already signed in with Google on startup and preferences not yet chosen, initialize defaults seamlessly
   setTimeout(() => {
     const active = (window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || window.currentUser;
     if (active && active.email && !getBillingPreferences()) {
-      checkMandatoryRegionalPreferences();
+      setBillingPreferences('IN', 'en');
     }
   }, 1000);
 

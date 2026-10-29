@@ -14383,6 +14383,20 @@ body {
 }
 
 /* Mandatory Regional & Language Preferences Modal */
+.regional-preference-modal[style*="display: none"],
+.regional-preference-modal[style*="display:none"],
+.regional-preference-modal[aria-hidden="true"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+.regional-preference-modal[aria-hidden="true"] .regional-modal-backdrop,
+.regional-preference-modal[style*="display:none"] .regional-modal-backdrop {
+  display: none !important;
+  pointer-events: none !important;
+}
+
 .regional-preference-modal {
   position: fixed;
   inset: 0;
