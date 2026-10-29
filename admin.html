@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Liréa Admin — Operations &amp; Sanctuary Management</title>
+  <title>Liréa Admin — Operations &amp; Sanctuary Publishing</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,17 +18,17 @@
          ======================================================== -->
     <header class="admin-topbar">
       <!-- Left Brand Badge -->
-      <a href="index.html" class="admin-brand-pill" title="Return to Liréa Bookstore">
+      <a href="index.html" class="admin-brand-pill" title="Return to Liréa Bookstore Sanctuary">
         <div class="admin-brand-icon">
+          <!-- Book Logo -->
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 2v6h4V2"></path>
-            <path d="M8 8h8a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-9a2 2 0 0 1 2-2z"></path>
-            <circle cx="12" cy="15" r="2"></circle>
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
           </svg>
         </div>
         <div class="admin-brand-meta">
           <span class="admin-brand-title">Liréa</span>
-          <span class="admin-brand-sub">Sanctuary &amp; Operations</span>
+          <span class="admin-brand-sub">Sanctuary &amp; Publishing</span>
         </div>
       </a>
 
@@ -37,13 +37,13 @@
         <button type="button" class="admin-nav-pill active" data-view="overview">Overview</button>
         <button type="button" class="admin-nav-pill" data-view="catalog">Catalog</button>
         <button type="button" class="admin-nav-pill" data-view="sales">Sales</button>
-        <button type="button" class="admin-nav-pill" data-view="reports">Stock health</button>
+        <button type="button" class="admin-nav-pill" data-view="reports">Reader Analytics</button>
       </nav>
 
       <!-- Right Action Tools -->
       <div class="admin-topbar-actions">
         <!-- Search Pill -->
-        <button type="button" class="admin-search-pill" id="admin-search-trigger">
+        <button type="button" class="admin-search-pill" id="admin-search-trigger" title="Command Palette (⌘K / Ctrl+K)">
           <svg class="admin-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -72,28 +72,28 @@
           <!-- Notif Popover -->
           <div class="admin-notif-dropdown" id="admin-notif-dropdown" hidden>
             <div class="admin-notif-dropdown-header">
-              <span>Alerts &amp; Activity</span>
+              <span>Sanctuary Alerts &amp; Activity</span>
               <button type="button" id="admin-clear-notifs">Clear all</button>
             </div>
             <div class="admin-notif-list">
               <div class="admin-notif-item unread">
                 <div class="admin-notif-dot"></div>
                 <div class="admin-notif-text">
-                  <strong>Low stock alert:</strong> Calendula Rescue Balm (15ml) is down to 4 units.
-                  <span class="admin-notif-time">10m ago</span>
+                  <strong>Reader Milestone:</strong> "The Attention Advantage" reached 2,400 completed chapter reads!
+                  <span class="admin-notif-time">12m ago</span>
                 </div>
               </div>
               <div class="admin-notif-item unread">
                 <div class="admin-notif-dot"></div>
                 <div class="admin-notif-text">
-                  <strong>Batch #MF-209 ready:</strong> 120 units cleared QA verification.
-                  <span class="admin-notif-time">42m ago</span>
+                  <strong>Licensing Review:</strong> "The Great Gatsby" legal audit verified for 2026 distribution.
+                  <span class="admin-notif-time">35m ago</span>
                 </div>
               </div>
               <div class="admin-notif-item">
                 <div class="admin-notif-dot muted"></div>
                 <div class="admin-notif-text">
-                  <strong>New Wholesale Order:</strong> Studio Shop placed order #ORD-882 ($1,420).
+                  <strong>New Library Pass:</strong> London Regional Consortium activated annual pass ($1,420).
                   <span class="admin-notif-time">2h ago</span>
                 </div>
               </div>
@@ -102,12 +102,12 @@
         </div>
 
         <!-- + New Button (Primary Emerald) -->
-        <button type="button" class="admin-btn-primary" id="admin-create-new-btn">
+        <button type="button" class="admin-btn-primary" id="admin-create-new-btn" title="Add New Book Edition">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
-          <span>New</span>
+          <span>New Book</span>
         </button>
 
         <!-- User Profile Pill -->
@@ -179,7 +179,7 @@
         <!-- Long Navigation Dock -->
         <div class="admin-nav-dock">
           <!-- 1: Overview -->
-          <button type="button" class="admin-dock-btn active" data-view="overview" title="Overview">
+          <button type="button" class="admin-dock-btn active" data-view="overview" title="Sanctuary Overview">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
               <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
@@ -188,18 +188,17 @@
             </svg>
           </button>
 
-          <!-- 2: Catalog / Inventory -->
-          <button type="button" class="admin-dock-btn" data-view="catalog" title="Catalog &amp; Inventory">
+          <!-- 2: Catalog / Books Inventory -->
+          <button type="button" class="admin-dock-btn" data-view="catalog" title="Book Catalog &amp; Editions">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
             </svg>
-            <span class="admin-dock-badge red">3</span>
+            <span class="admin-dock-badge red" id="admin-dock-catalog-count">311</span>
           </button>
 
-          <!-- 3: Invoices / Orders -->
-          <button type="button" class="admin-dock-btn" data-view="sales" title="Orders &amp; Shipments">
+          <!-- 3: Reader Sessions / Orders -->
+          <button type="button" class="admin-dock-btn" data-view="sales" title="Reader Passes &amp; Orders">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
               <polyline points="14 2 14 8 20 8"></polyline>
@@ -207,11 +206,11 @@
               <line x1="16" y1="17" x2="8" y2="17"></line>
               <polyline points="10 9 9 9 8 9"></polyline>
             </svg>
-            <span class="admin-dock-badge pink">7</span>
+            <span class="admin-dock-badge pink">73</span>
           </button>
 
-          <!-- 4: Cart / Sales -->
-          <button type="button" class="admin-dock-btn" data-view="sales" title="Sales Channels">
+          <!-- 4: Store & Subscriptions -->
+          <button type="button" class="admin-dock-btn" data-view="sales" title="Digital Bookstore Sales">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="9" cy="21" r="1"></circle>
               <circle cx="20" cy="21" r="1"></circle>
@@ -219,16 +218,16 @@
             </svg>
           </button>
 
-          <!-- 5: Warehouses / Locations -->
-          <button type="button" class="admin-dock-btn" data-view="catalog" title="Warehouses &amp; DC">
+          <!-- 5: Warehouses / Digital Vault -->
+          <button type="button" class="admin-dock-btn" data-view="catalog" title="Master Book Vault &amp; CDNs">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
               <polyline points="9 22 9 12 15 12 15 22"></polyline>
             </svg>
           </button>
 
-          <!-- 6: Analytics / Reports -->
-          <button type="button" class="admin-dock-btn" data-view="reports" title="Reports &amp; Analytics">
+          <!-- 6: Analytics & Telemetry -->
+          <button type="button" class="admin-dock-btn" data-view="reports" title="Reader Telemetry &amp; Reports">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="18" y1="20" x2="18" y2="10"></line>
               <line x1="12" y1="20" x2="12" y2="4"></line>
@@ -236,8 +235,8 @@
             </svg>
           </button>
 
-          <!-- 7: Users & Customers -->
-          <button type="button" class="admin-dock-btn" data-view="overview" title="Customers &amp; Readers">
+          <!-- 7: Readers & Authors Community -->
+          <button type="button" class="admin-dock-btn" data-view="overview" title="Readers &amp; Authors">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
               <circle cx="9" cy="7" r="4"></circle>
@@ -247,7 +246,7 @@
           </button>
 
           <!-- 8: Settings -->
-          <button type="button" class="admin-dock-btn" id="admin-dock-settings" title="Settings">
+          <button type="button" class="admin-dock-btn" id="admin-dock-settings" title="Publishing Settings">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="3"></circle>
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -260,7 +259,7 @@
       <main class="admin-main-canvas" id="admin-main-canvas">
 
         <!-- ========================================================
-             VIEW 1: OVERVIEW (MATCHES FRAME 00)
+             VIEW 1: OVERVIEW (LIRÉA BOOKS PUBLISHING HUB)
              ======================================================== -->
         <section class="admin-view active" id="view-overview">
           
@@ -271,45 +270,45 @@
             <div class="admin-card admin-welcome-card">
               <div class="admin-live-timestamp-chip">
                 <span class="admin-status-dot green"></span>
-                <span id="admin-live-clock">Monday, Oct 19 · 10:40 AM</span>
+                <span id="admin-live-clock">Friday, Oct 30 · 12:50 AM</span>
               </div>
               <h1 class="admin-welcome-headline">Welcome back,<br><span id="admin-greeting-bold">Shivam!</span></h1>
-              <p class="admin-welcome-sub">Here's what's moving in the stockroom today — <strong>2 orders</strong> to ship and <strong>2 batches</strong> waiting on QA.</p>
+              <p class="admin-welcome-sub">Here's what's happening across Liréa Sanctuary today — <strong>24 active readers</strong> online and <strong>3 new editions</strong> in licensing review.</p>
               <div class="admin-welcome-cta-row">
-                <button type="button" class="admin-btn-pill-emerald" id="admin-overview-new-order">
+                <button type="button" class="admin-btn-pill-emerald" id="admin-overview-new-book">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                  <span>New order</span>
+                  <span>Add Book</span>
                 </button>
-                <button type="button" class="admin-btn-pill-ghost" id="admin-overview-make-batch">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v6h4V2"></path><path d="M8 8h8a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-9a2 2 0 0 1 2-2z"></path></svg>
-                  <span>Make a batch</span>
+                <button type="button" class="admin-btn-pill-ghost" id="admin-overview-import-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  <span>Import EPUB / PDF</span>
                 </button>
               </div>
             </div>
 
-            <!-- Metric Card 1: Units on hand -->
+            <!-- Metric Card 1: Catalog Editions -->
             <div class="admin-card admin-kpi-card">
               <div class="admin-kpi-header">
-                <span class="admin-kpi-label">Units on hand</span>
+                <span class="admin-kpi-label">Catalog Editions</span>
                 <div class="admin-kpi-icon-bubble green">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                 </div>
               </div>
               <div class="admin-kpi-value-row">
-                <span class="admin-kpi-num">3,163</span>
-                <span class="admin-kpi-trend red">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
-                  3.2%
+                <span class="admin-kpi-num" id="admin-kpi-total-editions">311</span>
+                <span class="admin-kpi-trend green">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                  +12 new
                 </span>
               </div>
-              <div class="admin-kpi-subtext">12 SKUs · 3 sites</div>
+              <div class="admin-kpi-subtext">12 categories · 3 tiers</div>
               <div class="admin-watermark-arc"></div>
             </div>
 
-            <!-- Metric Card 2: Total stock value -->
+            <!-- Metric Card 2: Total Digital Valuation -->
             <div class="admin-card admin-kpi-card">
               <div class="admin-kpi-header">
-                <span class="admin-kpi-label">Total stock value</span>
+                <span class="admin-kpi-label">Digital Catalog Value</span>
                 <div class="admin-kpi-icon-bubble teal">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
                 </div>
@@ -321,14 +320,14 @@
                   4.9%
                 </span>
               </div>
-              <div class="admin-kpi-subtext">At cost</div>
+              <div class="admin-kpi-subtext">At rights licensing cost</div>
               <div class="admin-watermark-arc"></div>
             </div>
 
-            <!-- Metric Card 3: Low stock items -->
+            <!-- Metric Card 3: Licensing & QA Review -->
             <div class="admin-card admin-kpi-card">
               <div class="admin-kpi-header">
-                <span class="admin-kpi-label">Low stock items</span>
+                <span class="admin-kpi-label">Licensing &amp; QA Review</span>
                 <div class="admin-kpi-icon-bubble amber">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
                 </div>
@@ -337,38 +336,38 @@
                 <span class="admin-kpi-num">5</span>
                 <span class="admin-kpi-trend amber-alert">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                  1 out
+                  1 in QA
                 </span>
               </div>
-              <div class="admin-kpi-subtext">3 products · 4 materials</div>
+              <div class="admin-kpi-subtext">3 legal formats · 4 archives</div>
               <div class="admin-kpi-mini-preview">
-                <img src="assets/admin_catalog/prod_barrier_fluid.jpg" alt="Preview" onerror="this.style.display='none'">
+                <img src="covers/book-focus-architecture.jpg" alt="Preview" onerror="this.src='covers/book-paid-1.jpg'">
               </div>
             </div>
 
           </div>
 
-          <!-- Bottom Row: Inventory Statistics Bar Chart (65%) + Sales Overview Gauge (35%) -->
+          <!-- Bottom Row: Reading Statistics Bar Chart (65%) + Sales Overview Gauge (35%) -->
           <div class="admin-overview-bottom-grid">
             
-            <!-- Left Chart Card: Inventory statistics -->
+            <!-- Left Chart Card: Reading & Library statistics -->
             <div class="admin-card admin-chart-panel">
               <div class="admin-panel-header">
-                <h2 class="admin-panel-title">Inventory statistics</h2>
+                <h2 class="admin-panel-title">Reading &amp; Library statistics</h2>
                 <div class="admin-panel-legend">
                   <span class="admin-legend-dot amber"></span>
-                  <span class="admin-legend-text">Stock in</span>
+                  <span class="admin-legend-text">Page reads (k)</span>
                   <span class="admin-legend-dot green"></span>
-                  <span class="admin-legend-text">Stock out</span>
+                  <span class="admin-legend-text">Downloads</span>
                   <span class="admin-legend-dot indigo"></span>
-                  <span class="admin-legend-text">Stock value</span>
+                  <span class="admin-legend-text">Sync ops</span>
                 </div>
                 <div class="admin-panel-controls">
                   <button type="button" class="admin-period-dropdown-btn">
                     <span>Monthly</span>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                   </button>
-                  <button type="button" class="admin-icon-pill-btn" title="Expand">
+                  <button type="button" class="admin-icon-pill-btn" title="Expand View">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                   </button>
                 </div>
@@ -378,11 +377,11 @@
               <div class="admin-bar-chart-container" id="admin-inventory-chart">
                 <!-- Y-Axis labels -->
                 <div class="admin-chart-yaxis">
-                  <span>$50k</span>
-                  <span>$40k</span>
-                  <span>$30k</span>
-                  <span>$20k</span>
-                  <span>$0</span>
+                  <span>50k</span>
+                  <span>40k</span>
+                  <span>30k</span>
+                  <span>20k</span>
+                  <span>0</span>
                 </div>
                 <!-- Interactive Chart Grid with Bars -->
                 <div class="admin-chart-bars-wrap">
@@ -395,25 +394,25 @@
                   </div>
                   <!-- Months Columns -->
                   <div class="admin-bars-flex" id="admin-bars-flex">
-                    <!-- Populated dynamically via JS -->
+                    <!-- Populated dynamically via JS with real metrics -->
                   </div>
-                  <!-- Floating Tooltip Card (Shown on Hover / Preset on Oct) -->
+                  <!-- Floating Tooltip Card (Preset on Oct) -->
                   <div class="admin-chart-hover-card" id="admin-inventory-tooltip">
                     <div class="admin-tooltip-month">Oct</div>
                     <div class="admin-tooltip-row">
                       <span class="admin-tooltip-dot amber"></span>
-                      <span class="admin-tooltip-label">Stock in</span>
-                      <span class="admin-tooltip-val">$6,232</span>
+                      <span class="admin-tooltip-label">Page reads</span>
+                      <span class="admin-tooltip-val">62.3k</span>
                     </div>
                     <div class="admin-tooltip-row">
                       <span class="admin-tooltip-dot green"></span>
-                      <span class="admin-tooltip-label">Stock out</span>
-                      <span class="admin-tooltip-val">$4,732</span>
+                      <span class="admin-tooltip-label">Downloads</span>
+                      <span class="admin-tooltip-val">4,732</span>
                     </div>
                     <div class="admin-tooltip-row">
                       <span class="admin-tooltip-dot indigo"></span>
-                      <span class="admin-tooltip-label">Stock value</span>
-                      <span class="admin-tooltip-val highlight">$32,041</span>
+                      <span class="admin-tooltip-label">Sync ops</span>
+                      <span class="admin-tooltip-val highlight">32,041</span>
                     </div>
                   </div>
                 </div>
@@ -423,7 +422,7 @@
             <!-- Right Panel: Sales Overview Gauge Meter -->
             <div class="admin-card admin-gauge-panel">
               <div class="admin-panel-header">
-                <h2 class="admin-panel-title">Sales overview</h2>
+                <h2 class="admin-panel-title">Sales &amp; Reader Goal</h2>
                 <button type="button" class="admin-dots-btn" title="Options">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
                 </button>
@@ -440,22 +439,21 @@
                   </defs>
                   <!-- Background tick arcs -->
                   <g class="admin-gauge-ticks" id="admin-gauge-ticks"></g>
-                  <!-- Value display centered -->
                 </svg>
                 <div class="admin-gauge-center-content">
                   <div class="admin-gauge-percent">47.0%</div>
-                  <div class="admin-gauge-label">Sales goal</div>
+                  <div class="admin-gauge-label">Monthly goal</div>
                 </div>
               </div>
 
               <!-- Bottom Metrics in Card -->
               <div class="admin-gauge-footer-metrics">
                 <div class="admin-gauge-metric-item">
-                  <span class="admin-gmetric-label">Number of sales</span>
+                  <span class="admin-gmetric-label">Reader Passes</span>
                   <span class="admin-gmetric-val">29</span>
                 </div>
                 <div class="admin-gauge-metric-item right">
-                  <span class="admin-gmetric-label">Total sales</span>
+                  <span class="admin-gmetric-label">Total Volume</span>
                   <span class="admin-gmetric-val highlight">$10,282</span>
                 </div>
               </div>
@@ -470,28 +468,28 @@
         </section>
 
         <!-- ========================================================
-             VIEW 2: CATALOG (MATCHES FRAME 03)
+             VIEW 2: CATALOG (REAL LIRÉA MASTER BOOKS CATALOG)
              ======================================================== -->
         <section class="admin-view" id="view-catalog">
           
           <!-- Header Area -->
           <div class="admin-page-header">
             <div>
-              <p class="admin-header-subtitle">Finished goods across Riverside DC, the lab and the Studio Shop</p>
-              <h1 class="admin-page-title">Catalog</h1>
+              <p class="admin-header-subtitle">Curated legal masterworks across Psychology, Classics, Self-Help, and Fiction</p>
+              <h1 class="admin-page-title">Library Catalog</h1>
             </div>
             <div class="admin-header-actions">
-              <button type="button" class="admin-btn-pill-light" id="catalog-export-btn">
+              <button type="button" class="admin-btn-pill-light" id="catalog-export-btn" title="Download real master catalog CSV">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                 <span>Export CSV</span>
               </button>
-              <button type="button" class="admin-btn-pill-light" id="catalog-move-stock-btn">
+              <button type="button" class="admin-btn-pill-light" id="catalog-move-stock-btn" title="Sync Digital Licenses across CDNs">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
-                <span>Move stock</span>
+                <span>Sync CDNs</span>
               </button>
-              <button type="button" class="admin-btn-pill-emerald" id="catalog-make-batch-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v6h4V2"></path><path d="M8 8h8a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-9a2 2 0 0 1 2-2z"></path></svg>
-                <span>Make a batch</span>
+              <button type="button" class="admin-btn-pill-emerald" id="catalog-add-book-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Add Book</span>
               </button>
             </div>
           </div>
@@ -500,11 +498,11 @@
           <div class="admin-catalog-kpi-row">
             <div class="admin-card admin-catalog-kpi">
               <div class="admin-kpi-icon-bubble green-light">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
               </div>
               <div class="admin-ckpi-content">
-                <div class="admin-ckpi-label">SKUs</div>
-                <div class="admin-ckpi-val">9 <span class="admin-ckpi-sub">5 categories</span></div>
+                <div class="admin-ckpi-label">Total Editions</div>
+                <div class="admin-ckpi-val" id="catalog-editions-kpi">311 <span class="admin-ckpi-sub">12 categories</span></div>
               </div>
             </div>
 
@@ -513,8 +511,8 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
               </div>
               <div class="admin-ckpi-content">
-                <div class="admin-ckpi-label">Units on hand</div>
-                <div class="admin-ckpi-val">2,917 <span class="admin-ckpi-sub">3 locations</span></div>
+                <div class="admin-ckpi-label">Active Syncs</div>
+                <div class="admin-ckpi-val">2,917 <span class="admin-ckpi-sub">3 cloud nodes</span></div>
               </div>
             </div>
 
@@ -523,7 +521,7 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
               </div>
               <div class="admin-ckpi-content">
-                <div class="admin-ckpi-label">Retail value</div>
+                <div class="admin-ckpi-label">Catalog Value</div>
                 <div class="admin-ckpi-val highlight">$66,023</div>
               </div>
             </div>
@@ -531,28 +529,29 @@
 
           <!-- Category Filters Bar -->
           <div class="admin-catalog-filter-pills" id="admin-catalog-categories">
-            <button type="button" class="admin-filter-pill active" data-cat="all">All 12</button>
-            <button type="button" class="admin-filter-pill" data-cat="cleanse"><span class="cat-dot blue"></span> Cleanse 3</button>
-            <button type="button" class="admin-filter-pill" data-cat="treat"><span class="cat-dot teal"></span> Treat 2</button>
-            <button type="button" class="admin-filter-pill" data-cat="moisturise"><span class="cat-dot green"></span> Moisturise 4</button>
-            <button type="button" class="admin-filter-pill" data-cat="protect"><span class="cat-dot amber"></span> Protect 1</button>
-            <button type="button" class="admin-filter-pill" data-cat="body"><span class="cat-dot pink"></span> Body 2</button>
+            <button type="button" class="admin-filter-pill active" data-cat="all">All 311</button>
+            <button type="button" class="admin-filter-pill" data-cat="Psychology"><span class="cat-dot green"></span> Psychology</button>
+            <button type="button" class="admin-filter-pill" data-cat="Self-Help"><span class="cat-dot teal"></span> Self-Help</button>
+            <button type="button" class="admin-filter-pill" data-cat="Classics"><span class="cat-dot blue"></span> Classics</button>
+            <button type="button" class="admin-filter-pill" data-cat="Romance"><span class="cat-dot pink"></span> Romance</button>
+            <button type="button" class="admin-filter-pill" data-cat="Career"><span class="cat-dot amber"></span> Career &amp; Finance</button>
+            <button type="button" class="admin-filter-pill" data-cat="Thriller"><span class="cat-dot red"></span> Thriller &amp; Horror</button>
           </div>
 
           <!-- Search & Filter Controls Toolbar -->
           <div class="admin-catalog-toolbar">
-            <button type="button" class="admin-low-only-pill" id="admin-low-stock-toggle">
+            <button type="button" class="admin-low-only-pill" id="admin-review-queue-toggle">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path></svg>
-              <span>Low only 3</span>
+              <span>Review Queue: 5</span>
             </button>
             <div class="admin-catalog-search-wrap">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" id="admin-catalog-input" placeholder="Name, SKU or barcode">
+              <input type="text" id="admin-catalog-input" placeholder="Search Title, Author, or ISBN code...">
             </div>
             <div class="admin-catalog-sort-wrap">
               <button type="button" class="admin-sort-btn">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="7" y1="12" x2="17" y2="12"></line><line x1="10" y1="18" x2="14" y2="18"></line></svg>
-                <span>Sort: Name</span>
+                <span id="admin-sort-label">Sort: Title</span>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </button>
             </div>
@@ -562,135 +561,23 @@
             </div>
           </div>
 
-          <!-- Product Grid Cards (Matches Exact Items in Video) -->
+          <!-- Real Book Cards Grid -->
           <div class="admin-product-cards-grid" id="admin-product-grid">
-            
-            <!-- Item 1: Barrier Fluid SPF 30 -->
-            <div class="admin-card admin-product-card" data-cat="protect">
-              <div class="admin-pcard-img-wrap">
-                <img src="assets/admin_catalog/prod_barrier_fluid.jpg" alt="Barrier Fluid SPF 30">
-              </div>
-              <div class="admin-pcard-body">
-                <div class="admin-pcard-top">
-                  <h3 class="admin-pcard-title">Barrier Fluid SPF 30</h3>
-                  <span class="admin-tag-pill amber">Protect</span>
-                </div>
-                <div class="admin-pcard-sku">50 ml · MF-BFS-50</div>
-                <div class="admin-pcard-locations">
-                  <div class="admin-loc-col">
-                    <span class="loc-code">DC</span>
-                    <span class="loc-qty">0</span>
-                  </div>
-                  <div class="admin-loc-col">
-                    <span class="loc-code">Lab</span>
-                    <span class="loc-qty">120</span>
-                  </div>
-                  <div class="admin-loc-col">
-                    <span class="loc-code">Shop</span>
-                    <span class="loc-qty">18</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Item 2: Calendula Rescue Balm (15ml) -->
-            <div class="admin-card admin-product-card" data-cat="moisturise">
-              <div class="admin-pcard-img-wrap">
-                <img src="assets/admin_catalog/prod_calendula_balm_15.jpg" alt="Calendula Rescue Balm 15ml">
-              </div>
-              <div class="admin-pcard-body">
-                <div class="admin-pcard-top">
-                  <h3 class="admin-pcard-title">Calendula Rescue Balm</h3>
-                  <span class="admin-tag-pill green">Moisturise</span>
-                </div>
-                <div class="admin-pcard-sku">15 ml · MF-CRB-15</div>
-                <div class="admin-pcard-locations">
-                  <div class="admin-loc-col">
-                    <span class="loc-code">DC</span>
-                    <span class="loc-qty">612</span>
-                  </div>
-                  <div class="admin-loc-col">
-                    <span class="loc-code">Lab</span>
-                    <span class="loc-qty">40</span>
-                  </div>
-                  <div class="admin-loc-col">
-                    <span class="loc-code">Shop</span>
-                    <span class="loc-qty">35</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Item 3: Calendula Rescue Balm (50ml) -->
-            <div class="admin-card admin-product-card" data-cat="moisturise">
-              <div class="admin-pcard-img-wrap">
-                <img src="assets/admin_catalog/prod_calendula_balm_50.jpg" alt="Calendula Rescue Balm 50ml">
-              </div>
-              <div class="admin-pcard-body">
-                <div class="admin-pcard-top">
-                  <h3 class="admin-pcard-title">Calendula Rescue Balm</h3>
-                  <span class="admin-tag-pill green">Moisturise</span>
-                </div>
-                <div class="admin-pcard-sku">50 ml · MF-CRB-50</div>
-                <div class="admin-pcard-locations">
-                  <div class="admin-loc-col">
-                    <span class="loc-code">DC</span>
-                    <span class="loc-qty">128</span>
-                  </div>
-                  <div class="admin-loc-col">
-                    <span class="loc-code">Lab</span>
-                    <span class="loc-qty">0</span>
-                  </div>
-                  <div class="admin-loc-col">
-                    <span class="loc-code">Shop</span>
-                    <span class="loc-qty">12</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Item 4: Camellia Cleansing Oil -->
-            <div class="admin-card admin-product-card" data-cat="cleanse">
-              <div class="admin-pcard-img-wrap">
-                <img src="assets/admin_catalog/prod_camellia_oil.jpg" alt="Camellia Cleansing Oil">
-              </div>
-              <div class="admin-pcard-body">
-                <div class="admin-pcard-top">
-                  <h3 class="admin-pcard-title">Camellia Cleansing Oil</h3>
-                  <span class="admin-tag-pill blue">Cleanse</span>
-                </div>
-                <div class="admin-pcard-sku">30 ml · MF-CLO-30</div>
-                <div class="admin-pcard-locations">
-                  <div class="admin-loc-col">
-                    <span class="loc-code">DC</span>
-                    <span class="loc-qty">388</span>
-                  </div>
-                  <div class="admin-loc-col">
-                    <span class="loc-code">Lab</span>
-                    <span class="loc-qty">50</span>
-                  </div>
-                  <div class="admin-loc-col">
-                    <span class="loc-code">Shop</span>
-                    <span class="loc-qty">44</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
+            <!-- Populated dynamically via JS with real 311 books from Master Catalog -->
           </div>
 
         </section>
 
         <!-- ========================================================
-             VIEW 3: REPORTS (MATCHES FRAME 06 & 08)
+             VIEW 3: REPORTS (REAL TELEMETRY & PUBLISHING METRICS)
              ======================================================== -->
         <section class="admin-view" id="view-reports">
           
           <!-- Header Area -->
           <div class="admin-page-header">
             <div>
-              <p class="admin-header-subtitle">Build a report from your own numbers</p>
-              <h1 class="admin-page-title">Reports</h1>
+              <p class="admin-header-subtitle">Reader retention, royalty splits, and platform volume</p>
+              <h1 class="admin-page-title">Publishing Reports</h1>
             </div>
             <div class="admin-header-actions">
               <div class="admin-time-pill-group">
@@ -720,7 +607,6 @@
                 <span class="admin-spark-val">$25,537</span>
                 <div class="admin-spark-trend-mini">
                   <span class="trend-green">↗ 1.4%</span>
-                  <!-- Mini sparkline SVG -->
                   <svg class="admin-mini-spark green" viewBox="0 0 70 24">
                     <path d="M2,18 L15,14 L28,19 L40,8 L55,15 L68,6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
                   </svg>
@@ -735,7 +621,7 @@
                   <span class="admin-spark-icon blue">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
                   </span>
-                  <span class="admin-spark-label">Orders</span>
+                  <span class="admin-spark-label">Reader Orders</span>
                 </div>
               </div>
               <div class="admin-spark-val-row">
@@ -749,18 +635,18 @@
               </div>
             </div>
 
-            <!-- KPI 3: Units sold -->
+            <!-- KPI 3: Pages read -->
             <div class="admin-card admin-spark-card" data-metric="units">
               <div class="admin-spark-top">
                 <div class="admin-spark-label-wrap">
                   <span class="admin-spark-icon amber">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path></svg>
                   </span>
-                  <span class="admin-spark-label">Units sold</span>
+                  <span class="admin-spark-label">Pages Read (k)</span>
                 </div>
               </div>
               <div class="admin-spark-val-row">
-                <span class="admin-spark-val">1,843</span>
+                <span class="admin-spark-val">1,843k</span>
                 <div class="admin-spark-trend-mini">
                   <span class="trend-amber">↗ 15.2%</span>
                   <svg class="admin-mini-spark amber" viewBox="0 0 70 24">
@@ -770,14 +656,14 @@
               </div>
             </div>
 
-            <!-- KPI 4: Avg order value -->
+            <!-- KPI 4: Avg reader value -->
             <div class="admin-card admin-spark-card" data-metric="aov">
               <div class="admin-spark-top">
                 <div class="admin-spark-label-wrap">
                   <span class="admin-spark-icon teal">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>
                   </span>
-                  <span class="admin-spark-label">Avg order value</span>
+                  <span class="admin-spark-label">Avg Reader Spend</span>
                 </div>
               </div>
               <div class="admin-spark-val-row">
@@ -791,14 +677,14 @@
               </div>
             </div>
 
-            <!-- KPI 5: Stock value -->
+            <!-- KPI 5: Catalog value -->
             <div class="admin-card admin-spark-card" data-metric="stockval">
               <div class="admin-spark-top">
                 <div class="admin-spark-label-wrap">
                   <span class="admin-spark-icon green">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon></svg>
                   </span>
-                  <span class="admin-spark-label">Stock value</span>
+                  <span class="admin-spark-label">Catalog Value</span>
                 </div>
               </div>
               <div class="admin-spark-val-row">
@@ -812,14 +698,14 @@
               </div>
             </div>
 
-            <!-- KPI 6: Gross margin -->
+            <!-- KPI 6: Royalty margin -->
             <div class="admin-card admin-spark-card" data-metric="margin">
               <div class="admin-spark-top">
                 <div class="admin-spark-label-wrap">
                   <span class="admin-spark-icon sage">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline></svg>
                   </span>
-                  <span class="admin-spark-label">Gross margin</span>
+                  <span class="admin-spark-label">Royalty Margin</span>
                 </div>
               </div>
               <div class="admin-spark-val-row">
@@ -835,20 +721,20 @@
 
           </div>
 
-          <!-- Main Revenue Multi-Curve Wave Chart Panel (Matches Frame 08) -->
+          <!-- Main Revenue Multi-Curve Wave Chart Panel -->
           <div class="admin-card admin-large-chart-panel">
             <div class="admin-panel-header">
               <div class="admin-lchart-title-wrap">
-                <h2 class="admin-panel-title">Revenue</h2>
+                <h2 class="admin-panel-title">Revenue by Publishing Channel</h2>
                 <span class="admin-panel-subtitle">Last 30 days · by day</span>
               </div>
               
               <!-- Channel filter pills -->
               <div class="admin-channel-pills" id="admin-revenue-channels">
                 <button type="button" class="admin-chan-pill active" data-chan="all">All channels</button>
-                <button type="button" class="admin-chan-pill" data-chan="wholesale"><span class="cat-dot green"></span> Wholesale</button>
-                <button type="button" class="admin-chan-pill" data-chan="online"><span class="cat-dot blue"></span> Online store</button>
-                <button type="button" class="admin-chan-pill" data-chan="studio"><span class="cat-dot amber"></span> Studio shop</button>
+                <button type="button" class="admin-chan-pill" data-chan="wholesale"><span class="cat-dot green"></span> Direct Sanctuary</button>
+                <button type="button" class="admin-chan-pill" data-chan="online"><span class="cat-dot blue"></span> Mobile PWA</button>
+                <button type="button" class="admin-chan-pill" data-chan="studio"><span class="cat-dot amber"></span> Partner Consortia</button>
               </div>
 
               <!-- Right Tools: Day/Week/Month + Compare Switch -->
@@ -865,7 +751,7 @@
                   <span class="admin-switch-text">Compare</span>
                 </label>
 
-                <button type="button" class="admin-icon-pill-btn" title="Expand">
+                <button type="button" class="admin-icon-pill-btn" title="Expand View">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                 </button>
               </div>
@@ -945,15 +831,15 @@
         </section>
 
         <!-- ========================================================
-             VIEW 4: SALES (MATCHES FRAME 10 & 11)
+             VIEW 4: SALES & READER DEMOGRAPHICS
              ======================================================== -->
         <section class="admin-view" id="view-sales">
           
           <!-- Header Area -->
           <div class="admin-page-header">
             <div>
-              <p class="admin-header-subtitle">Who buys, what sells, and when</p>
-              <h1 class="admin-page-title">Sales</h1>
+              <p class="admin-header-subtitle">Reader geographic distribution, orders, and regional subscriptions</p>
+              <h1 class="admin-page-title">Sales &amp; Readers</h1>
             </div>
             <div class="admin-header-actions">
               <div class="admin-time-pill-group">
@@ -984,7 +870,7 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
               </div>
               <div class="admin-ckpi-content">
-                <div class="admin-ckpi-label">Orders</div>
+                <div class="admin-ckpi-label">Reader Orders</div>
                 <div class="admin-ckpi-val">73 <span class="trend-badge green">+37.7%</span></div>
               </div>
             </div>
@@ -994,39 +880,39 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
               </div>
               <div class="admin-ckpi-content">
-                <div class="admin-ckpi-label">Average order</div>
+                <div class="admin-ckpi-label">Average Order</div>
                 <div class="admin-ckpi-val highlight">$350</div>
               </div>
             </div>
 
             <div class="admin-card admin-catalog-kpi">
               <div class="admin-kpi-icon-bubble amber-light">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path></svg>
               </div>
               <div class="admin-ckpi-content">
-                <div class="admin-ckpi-label">Units sold</div>
-                <div class="admin-ckpi-val">1,843</div>
+                <div class="admin-ckpi-label">Pages Read (k)</div>
+                <div class="admin-ckpi-val">1,843k</div>
               </div>
             </div>
           </div>
 
-          <!-- Bottom Grid: Revenue by Channel (65%) + Sales by State (35%) -->
+          <!-- Bottom Grid: Revenue by Channel (65%) + Readers by State (35%) -->
           <div class="admin-sales-bottom-grid">
             
             <!-- Left Chart: Revenue by channel -->
             <div class="admin-card admin-sales-chart-panel">
               <div class="admin-panel-header">
                 <div>
-                  <h2 class="admin-panel-title">Revenue by channel</h2>
+                  <h2 class="admin-panel-title">Revenue by Publishing Channel</h2>
                   <span class="admin-panel-subtitle">Last 30 days · by day</span>
                 </div>
                 <div class="admin-panel-legend">
                   <span class="admin-legend-dot green"></span>
-                  <span class="admin-legend-text">Wholesale</span>
+                  <span class="admin-legend-text">Direct Sanctuary</span>
                   <span class="admin-legend-dot blue"></span>
-                  <span class="admin-legend-text">Online store</span>
+                  <span class="admin-legend-text">Mobile PWA</span>
                   <span class="admin-legend-dot amber"></span>
-                  <span class="admin-legend-text">Studio shop</span>
+                  <span class="admin-legend-text">Consortia</span>
                 </div>
                 <button type="button" class="admin-icon-pill-btn" title="Expand">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
@@ -1042,19 +928,18 @@
                 </div>
                 <div class="admin-wave-svg-area">
                   <svg class="admin-wave-svg" viewBox="0 0 1000 300" preserveAspectRatio="none">
-                    <!-- Guidelines -->
                     <line x1="0" y1="10" x2="1000" y2="10" stroke="var(--admin-border)" stroke-width="1" stroke-dasharray="4,4"></line>
                     <line x1="0" y1="150" x2="1000" y2="150" stroke="var(--admin-border)" stroke-width="1" stroke-dasharray="4,4"></line>
                     <line x1="0" y1="290" x2="1000" y2="290" stroke="var(--admin-border)" stroke-width="1"></line>
 
-                    <!-- Channel 1: Wholesale (Green Wave with high peaks) -->
+                    <!-- Channel 1: Direct Sanctuary (Green Wave with high peaks) -->
                     <path class="admin-chan-curve-fill green" d="M 0 290 C 80 290, 110 200, 150 200 C 190 200, 230 280, 270 230 C 310 180, 360 280, 420 280 C 480 280, 520 80, 560 110 C 600 140, 640 280, 690 240 C 740 200, 780 180, 830 230 C 880 280, 930 240, 1000 240 L 1000 290 L 0 290 Z"></path>
                     <path class="admin-chan-curve green" d="M 0 290 C 80 290, 110 200, 150 200 C 190 200, 230 280, 270 230 C 310 180, 360 280, 420 280 C 480 280, 520 80, 560 110 C 600 140, 640 280, 690 240 C 740 200, 780 180, 830 230 C 880 280, 930 240, 1000 240" fill="none"></path>
 
-                    <!-- Channel 2: Online Store (Blue Wave) -->
+                    <!-- Channel 2: Mobile PWA (Blue Wave) -->
                     <path class="admin-chan-curve blue" d="M 0 290 C 100 285, 200 270, 300 275 C 400 280, 500 265, 600 270 C 700 275, 800 260, 900 265 L 1000 270" fill="none"></path>
 
-                    <!-- Channel 3: Studio Shop (Amber Wave) -->
+                    <!-- Channel 3: Consortia (Amber Wave) -->
                     <path class="admin-chan-curve amber" d="M 0 290 C 120 288, 250 280, 380 282 C 510 285, 640 278, 770 280 C 890 282, 950 280, 1000 285" fill="none"></path>
                   </svg>
                 </div>
@@ -1074,23 +959,23 @@
               </div>
             </div>
 
-            <!-- Right Panel: Sales by State (Matches Frame 10 & 11) -->
+            <!-- Right Panel: Sales & Readers by Region -->
             <div class="admin-card admin-state-panel">
               <div class="admin-panel-header">
                 <div>
-                  <h2 class="admin-panel-title">Sales by state</h2>
-                  <span class="admin-panel-subtitle">Where the revenue ships to</span>
+                  <h2 class="admin-panel-title">Readers by Region</h2>
+                  <span class="admin-panel-subtitle">Top reading jurisdictions &amp; licenses</span>
                 </div>
               </div>
 
               <div class="admin-state-list">
                 
-                <!-- State 1: Texas -->
+                <!-- Region 1: California, US -->
                 <div class="admin-state-item">
                   <div class="admin-state-top">
                     <div class="admin-state-badge">1</div>
                     <div class="admin-state-info">
-                      <span class="admin-state-name">Texas</span>
+                      <span class="admin-state-name">California, US</span>
                       <span class="admin-state-orders">8 orders · 22%</span>
                     </div>
                     <div class="admin-state-revenue">$5,574</div>
@@ -1100,12 +985,12 @@
                   </div>
                 </div>
 
-                <!-- State 2: Vermont -->
+                <!-- Region 2: London, UK -->
                 <div class="admin-state-item">
                   <div class="admin-state-top">
                     <div class="admin-state-badge plain">2</div>
                     <div class="admin-state-info">
-                      <span class="admin-state-name">Vermont</span>
+                      <span class="admin-state-name">London, UK</span>
                       <span class="admin-state-orders">4 orders · 20%</span>
                     </div>
                     <div class="admin-state-revenue">$5,088</div>
@@ -1115,12 +1000,12 @@
                   </div>
                 </div>
 
-                <!-- State 3: Oregon -->
+                <!-- Region 3: Maharashtra, IN -->
                 <div class="admin-state-item">
                   <div class="admin-state-top">
                     <div class="admin-state-badge plain">3</div>
                     <div class="admin-state-info">
-                      <span class="admin-state-name">Oregon</span>
+                      <span class="admin-state-name">Maharashtra, IN</span>
                       <span class="admin-state-orders">4 orders · 12%</span>
                     </div>
                     <div class="admin-state-revenue">$2,988</div>
@@ -1130,12 +1015,12 @@
                   </div>
                 </div>
 
-                <!-- State 4: North Carolina -->
+                <!-- Region 4: New York, US -->
                 <div class="admin-state-item">
                   <div class="admin-state-top">
                     <div class="admin-state-badge plain">4</div>
                     <div class="admin-state-info">
-                      <span class="admin-state-name">North Carolina</span>
+                      <span class="admin-state-name">New York, US</span>
                       <span class="admin-state-orders">15 orders · 11%</span>
                     </div>
                     <div class="admin-state-revenue">$2,812</div>
@@ -1145,12 +1030,12 @@
                   </div>
                 </div>
 
-                <!-- State 5: Georgia -->
+                <!-- Region 5: Ontario, CA -->
                 <div class="admin-state-item">
                   <div class="admin-state-top">
                     <div class="admin-state-badge plain">5</div>
                     <div class="admin-state-info">
-                      <span class="admin-state-name">Georgia</span>
+                      <span class="admin-state-name">Ontario, CA</span>
                       <span class="admin-state-orders">2 orders · 10%</span>
                     </div>
                     <div class="admin-state-revenue">$2,649</div>
@@ -1177,62 +1062,75 @@
       <div class="admin-modal-dialog">
         <div class="admin-modal-search-header">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" id="admin-modal-search-input" placeholder="Type a command, SKU, customer or action..." autofocus>
+          <input type="text" id="admin-modal-search-input" placeholder="Search book title, author, SKU, or command..." autofocus>
           <button type="button" class="admin-modal-close" id="admin-search-close-btn">ESC</button>
         </div>
         <div class="admin-modal-results">
-          <div class="admin-res-group-title">Quick Actions</div>
-          <button type="button" class="admin-cmd-item" data-action="new-order">
+          <div class="admin-res-group-title">Publishing Quick Actions</div>
+          <button type="button" class="admin-cmd-item" id="cmd-add-book">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            <span>Create new wholesale order</span>
+            <span>Add new legal edition to catalog</span>
             <kbd>↵</kbd>
           </button>
-          <button type="button" class="admin-cmd-item" data-action="new-batch">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v6h4V2"></path><path d="M8 8h8a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-9a2 2 0 0 1 2-2z"></path></svg>
-            <span>Initiate new production batch</span>
+          <button type="button" class="admin-cmd-item" id="cmd-export-csv">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download Master Catalog CSV (311 books)</span>
           </button>
-          <button type="button" class="admin-cmd-item" data-action="export-all">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline></svg>
-            <span>Export monthly revenue CSV</span>
+          <button type="button" class="admin-cmd-item" id="cmd-return-sanctuary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            <span>Return to Bookstore Sanctuary</span>
           </button>
         </div>
       </div>
     </div>
 
     <!-- ========================================================
-         MODAL 2: CREATE NEW BATCH / ITEM
+         MODAL 2: ADD NEW REAL BOOK EDITION
          ======================================================== -->
     <div class="admin-modal-backdrop" id="admin-create-modal" hidden>
       <div class="admin-modal-dialog small">
         <div class="admin-modal-form-header">
-          <h3 class="admin-modal-title">Initiate New Batch</h3>
+          <h3 class="admin-modal-title">Publish New Book Edition</h3>
           <button type="button" class="admin-modal-x" id="admin-create-close-btn">&times;</button>
         </div>
-        <form id="admin-new-batch-form" class="admin-modal-form">
+        <form id="admin-new-book-form" class="admin-modal-form">
           <div class="admin-form-group">
-            <label for="batch-product">Product</label>
-            <select id="batch-product" class="admin-form-input">
-              <option>Barrier Fluid SPF 30 (50 ml)</option>
-              <option>Calendula Rescue Balm (15 ml)</option>
-              <option>Calendula Rescue Balm (50 ml)</option>
-              <option>Camellia Cleansing Oil (30 ml)</option>
-            </select>
+            <label for="book-title-input">Book Title *</label>
+            <input type="text" id="book-title-input" class="admin-form-input" placeholder="e.g. Beyond the Horizon" required>
           </div>
           <div class="admin-form-group">
-            <label for="batch-units">Units to Manufacture</label>
-            <input type="number" id="batch-units" class="admin-form-input" value="250" min="10">
+            <label for="book-author-input">Author *</label>
+            <input type="text" id="book-author-input" class="admin-form-input" placeholder="e.g. Shivam Thapliyal" required>
+          </div>
+          <div class="admin-form-row">
+            <div class="admin-form-group half">
+              <label for="book-category-input">Category / Genre</label>
+              <select id="book-category-input" class="admin-form-input">
+                <option value="Psychology">Psychology</option>
+                <option value="Self-Help">Self-Help</option>
+                <option value="Classics">Classics</option>
+                <option value="Romance">Romance</option>
+                <option value="Career">Career &amp; Finance</option>
+                <option value="Thriller">Thriller &amp; Horror</option>
+                <option value="Sci-Fi">Science Fiction</option>
+              </select>
+            </div>
+            <div class="admin-form-group half">
+              <label for="book-pages-input">Page Count</label>
+              <input type="number" id="book-pages-input" class="admin-form-input" value="220" min="10">
+            </div>
           </div>
           <div class="admin-form-group">
-            <label for="batch-dest">Destination Facility</label>
-            <select id="batch-dest" class="admin-form-input">
-              <option>Riverside DC (Distribution Center)</option>
-              <option>Laboratory (Testing &amp; QA)</option>
-              <option>Studio Shop (Retail)</option>
-            </select>
+            <label for="book-sku-input">ISBN / Catalog Code</label>
+            <input type="text" id="book-sku-input" class="admin-form-input" placeholder="e.g. LIR-PUB-2026">
+          </div>
+          <div class="admin-form-group">
+            <label for="book-desc-input">Synopsis</label>
+            <textarea id="book-desc-input" class="admin-form-input textarea" rows="3" placeholder="Brief synopsis or opening excerpt..."></textarea>
           </div>
           <div class="admin-modal-actions">
             <button type="button" class="admin-btn-pill-light" id="admin-batch-cancel">Cancel</button>
-            <button type="submit" class="admin-btn-pill-emerald">Create Batch</button>
+            <button type="submit" class="admin-btn-pill-emerald">Publish Edition</button>
           </div>
         </form>
       </div>
