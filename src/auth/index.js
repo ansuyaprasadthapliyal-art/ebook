@@ -1121,14 +1121,16 @@ export class LireaGoogleAuthManager {
       }
     } else {
       if (dropAvatar) {
-        dropAvatar.textContent = 'G';
-        dropAvatar.style.background = '#4285F4';
-        dropAvatar.style.color = '#ffffff';
+        dropAvatar.innerHTML = '<img src="assets/avatars/avatar-02.png" alt="Guest Reader" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">';
+        dropAvatar.style.background = 'transparent';
       }
-      if (dropName) dropName.textContent = 'Not signed in';
-      if (dropEmail) dropEmail.textContent = 'Choose or add a Google account';
+      if (dropName) dropName.textContent = 'Guest Reader';
+      if (dropEmail) dropEmail.textContent = 'Sign in to save books & sync';
       if (signoutAllBtn) {
-        signoutAllBtn.style.display = this.rememberedAccounts.length > 0 ? 'flex' : 'none';
+        signoutAllBtn.style.display = 'flex';
+      }
+      if (signoutLabel) {
+        signoutLabel.textContent = 'Sign in with Google';
       }
     }
 
@@ -1193,28 +1195,17 @@ export class LireaGoogleAuthManager {
       topbarPill.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        const isAuthed = Boolean(this.currentUser && this.currentUser.email && this.currentUser.email !== 'reader@lirea.local');
-        if (isAuthed) {
-          if (dropdown) {
-            const isHidden = dropdown.hasAttribute('hidden');
-            if (isHidden) {
-              this.renderSwitcherUI();
-              dropdown.removeAttribute('hidden');
-              topbarPill.setAttribute('aria-expanded', 'true');
-            } else {
-              dropdown.setAttribute('hidden', '');
-              topbarPill.setAttribute('aria-expanded', 'false');
-            }
-          }
-        } else {
-          const authGate = document.getElementById('google-auth-gate');
-          if (authGate) {
-            authGate.classList.add('open', 'active');
-            authGate.style.removeProperty('display');
-            authGate.style.display = 'flex';
-            authGate.setAttribute('aria-hidden', 'false');
+        if (dropdown) {
+          const isHidden = dropdown.hasAttribute('hidden') || dropdown.style.display === 'none';
+          if (isHidden) {
+            this.renderSwitcherUI();
+            dropdown.removeAttribute('hidden');
+            dropdown.style.display = 'block';
+            topbarPill.setAttribute('aria-expanded', 'true');
           } else {
-            this.signInWithGoogle();
+            dropdown.setAttribute('hidden', '');
+            dropdown.style.display = 'none';
+            topbarPill.setAttribute('aria-expanded', 'false');
           }
         }
       });
@@ -1295,6 +1286,56 @@ export class LireaGoogleAuthManager {
           window.switchNavMode('profile');
         } else {
           window.location.href = '/profile.html';
+        }
+      });
+    }
+
+    // Wire new dropdown items
+    const popoverLibBtn = document.getElementById('popover-library-btn');
+    if (popoverLibBtn && !popoverLibBtn._gBound) {
+      popoverLibBtn._gBound = true;
+      popoverLibBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (dropdown) { dropdown.setAttribute('hidden', ''); dropdown.style.display = 'none'; }
+        const target = document.getElementById('ph-free-books-section') || document.getElementById('bookshelf-grid');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else window.location.href = '/browse.html?category=free';
+      });
+    }
+
+    const popoverAvatarBtn = document.getElementById('popover-choose-avatar-btn');
+    if (popoverAvatarBtn && !popoverAvatarBtn._gBound) {
+      popoverAvatarBtn._gBound = true;
+      popoverAvatarBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (dropdown) { dropdown.setAttribute('hidden', ''); dropdown.style.display = 'none'; }
+        const avModal = document.getElementById('lirea-avatar-modal');
+        if (avModal) {
+          avModal.style.setProperty('display', 'flex', 'important');
+          avModal.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('avatar-modal-open');
+        }
+      });
+    }
+
+    const popoverRegionBtn = document.getElementById('popover-region-btn');
+    if (popoverRegionBtn && !popoverRegionBtn._gBound) {
+      popoverRegionBtn._gBound = true;
+      popoverRegionBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (dropdown) { dropdown.setAttribute('hidden', ''); dropdown.style.display = 'none'; }
+        if (typeof window.checkMandatoryRegionalPreferences === 'function') {
+          window.checkMandatoryRegionalPreferences(true);
+        } else {
+          const regModal = document.getElementById('regional-preference-modal');
+          if (regModal) {
+            regModal.style.removeProperty('display');
+            regModal.style.display = 'flex';
+            regModal.setAttribute('aria-hidden', 'false');
+          }
         }
       });
     }

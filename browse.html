@@ -426,11 +426,53 @@
 
         <!-- Profile Avatar Button -->
         <div class="ph-account-wrap" id="browse-auth-wrap">
-          <a href="/profile.html" class="ph-nav-login-glass-btn ph-unified-auth-pill" id="browse-profile-link" title="Profile">
+          <button type="button" class="ph-nav-login-glass-btn ph-unified-auth-pill" id="browse-profile-btn" title="Profile" aria-label="Profile and Account Menu">
             <span class="ph-avatar-wrap">
               <img id="browse-avatar-img" src="/assets/avatars/avatar-02.png" alt="User Profile" class="ph-avatar-img">
             </span>
-          </a>
+            <svg class="ph-auth-pill-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <!-- Luxury Micro-Popover Dropdown -->
+          <div id="browse-dropdown-panel" class="account-dropdown-panel lirea-micro-popover" role="dialog" aria-label="Account Menu" style="display:none;">
+            <div class="lirea-popover-header">
+              <div class="lirea-popover-user-row">
+                <div class="lirea-popover-avatar-wrap">
+                  <span id="browse-dropdown-avatar" class="lirea-popover-avatar">
+                    <img id="browse-dropdown-avatar-img" src="/assets/avatars/avatar-02.png" alt="User Profile" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
+                  </span>
+                </div>
+                <div class="lirea-popover-meta">
+                  <div id="browse-dropdown-user-name" class="lirea-popover-name">Reader</div>
+                  <div id="browse-dropdown-user-email" class="lirea-popover-email">reader@lireabooks.me</div>
+                </div>
+              </div>
+              <button type="button" id="browse-switcher-close-btn" class="lirea-popover-close-btn" aria-label="Close menu" title="Close">✕</button>
+            </div>
+
+            <div class="lirea-popover-actions">
+              <a href="/profile.html" class="lirea-popover-action-btn" title="My Profile & Settings">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>My Profile &amp; Settings</span>
+              </a>
+              <a href="/?view=library" class="lirea-popover-action-btn" title="My Library">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>My Library</span>
+              </a>
+              <a href="/about.html" class="lirea-popover-action-btn" title="About Liréa">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span>About Lir&eacute;a</span>
+              </a>
+              <a href="/contact.html" class="lirea-popover-action-btn" title="Contact Us">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>Contact Us</span>
+              </a>
+              <button type="button" id="browse-signout-btn" class="lirea-popover-signout-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <span id="browse-signout-label">Sign out</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -868,6 +910,32 @@
             '</div>' +
           '</article>';
         }).join('');
+      }
+
+      // Profile Dropdown Toggle
+      var browseProfileBtn = document.getElementById('browse-profile-btn');
+      var browseDropdown = document.getElementById('browse-dropdown-panel');
+      var browseCloseBtn = document.getElementById('browse-switcher-close-btn');
+      if (browseProfileBtn && browseDropdown) {
+        browseProfileBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var isHidden = browseDropdown.style.display === 'none';
+          browseDropdown.style.display = isHidden ? 'block' : 'none';
+        });
+        if (browseCloseBtn) {
+          browseCloseBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            browseDropdown.style.display = 'none';
+          });
+        }
+        document.addEventListener('click', function(e) {
+          if (browseDropdown && browseDropdown.style.display !== 'none') {
+            if (!browseDropdown.contains(e.target) && !browseProfileBtn.contains(e.target)) {
+              browseDropdown.style.display = 'none';
+            }
+          }
+        });
       }
 
       window.saveToLibrary = function(id) {

@@ -22174,9 +22174,8 @@ html.dark .lirea-hero-stage-16-9 {
   object-fit: cover !important;
 }
 
-.ph-unified-auth-pill.is-authenticated .ph-auth-pill-username,
 .ph-unified-auth-pill.is-authenticated .ph-auth-pill-chevron {
-  display: none !important;
+  display: inline-block !important;
 }
 
 
@@ -23928,16 +23927,12 @@ body::-webkit-scrollbar,
    MANDATORY AUTHENTICATION HARDWALL (Zero Bypass)
    ======================================================== */
 #main-site {
-  display: none !important;
+  display: grid;
+  visibility: visible;
+  pointer-events: auto;
 }
 
-#main-site.authenticated-active {
-  display: grid !important;
-}
-
-html.unauthenticated #main-site,
-body.unauthenticated #main-site,
-html:not(.authenticated) #main-site:not(.authenticated-active) {
+body.intro-playing #main-site {
   display: none !important;
   visibility: hidden !important;
   pointer-events: none !important;
