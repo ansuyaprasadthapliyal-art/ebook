@@ -16608,12 +16608,21 @@ if (closeDetailsBtn) {
 // USER PROFILE & ACCOUNT SETTINGS CONTROLLER (Reference Design)
 // ========================================================
 function renderProfileSettingsView() {
-  const user = (typeof window !== 'undefined' && window.currentUser)
+  let user = (typeof window !== 'undefined' && window.currentUser)
     || (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser)
     || null;
 
+  if (!user) {
+    try {
+      const raw = localStorage.getItem('lirea_active_google_account_v1') || 
+                  localStorage.getItem('lirea_google_user_v1') || 
+                  localStorage.getItem('lirea_current_user');
+      if (raw) user = JSON.parse(raw);
+    } catch (e) {}
+  }
+
   const currentEmail = (user && user.email) || 'alexarawles@gmail.com';
-  const currentName = (user && user.name) || 'Alexa Rawles';
+  const currentName = (user && user.name) || (currentEmail && currentEmail.includes('@') ? currentEmail.split('@')[0] : 'Alexa Rawles');
   const firstName = currentName.split(' ')[0] || currentName;
   const currentPic = (user && user.picture) || 'assets/avatars/avatar-02.png';
 

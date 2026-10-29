@@ -27805,3 +27805,25 @@ header.ph-navbar,
   opacity: 1 !important;
   animation: none !important;
 }
+
+
+/* Ensure pure-circle profile avatar pill without cut-off chevron artifact */
+.ph-unified-auth-pill {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
+.ph-unified-auth-pill .ph-auth-pill-chevron,
+.ph-unified-auth-pill.is-authenticated .ph-auth-pill-chevron,
+.ph-auth-pill-chevron {
+  display: none !important;
+}
+
