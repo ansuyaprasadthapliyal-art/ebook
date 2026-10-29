@@ -12,6 +12,8 @@ import './pwa/os-integration.js';
 import './reader/xray.js';
 import './search/library-search.js';
 import './reader/index.js';
+import './mobile/mobile-app.css';
+import './mobile/mobile-app.js';
 import { initBookImporter } from './importer/book-importer.js';
 import { initBlocksyStore } from './blocksy/blocksy-store.js';
 import { initDesktopHero } from './hero/desktop-hero.js';
