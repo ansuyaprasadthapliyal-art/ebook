@@ -3315,14 +3315,16 @@ function renderBookshelf() {
     }
   }
 
-  paidGrid.classList.remove('gpb-carousel-track');
-  paidGrid.classList.add('bookshelf-grid');
-  paidGrid.innerHTML = paidBooks.length > 0
-    ? paidBooks.map(cardRenderer).join('')
-    : `<div class="empty-state">No matching paid collector editions found in this category.</div>`;
+  if (paidGrid) {
+    paidGrid.classList.remove('gpb-carousel-track');
+    paidGrid.classList.add('bookshelf-grid');
+    paidGrid.innerHTML = paidBooks.length > 0
+      ? paidBooks.map(cardRenderer).join('')
+      : `<div class="empty-state">No matching paid collector editions found in this category.</div>`;
+  }
 
   // FREE BOOKS SECTION: Category-wise Horizontal Shelves when viewing All Categories (or Full Category Grid when View All is clicked)
-  const useCategoryHorizontalShelves = activeCategoryFilter === 'all' && !q && !freeGrid.classList.contains('list-mode');
+  const useCategoryHorizontalShelves = activeCategoryFilter === 'all' && !q && freeGrid && !freeGrid.classList.contains('list-mode');
 
   if (useCategoryHorizontalShelves) {
     freeGrid.classList.add('lirea-category-shelves-mode');
@@ -3372,9 +3374,11 @@ function renderBookshelf() {
       `;
     }).join('');
 
-    freeGrid.innerHTML = shelvesHtml || `<div class="empty-state">No matching free books found.</div>`;
-    bindCategoryShelfInteractions(freeGrid);
-  } else {
+    if (freeGrid) {
+      freeGrid.innerHTML = shelvesHtml || `<div class="empty-state">No matching free books found.</div>`;
+      bindCategoryShelfInteractions(freeGrid);
+    }
+  } else if (freeGrid) {
     freeGrid.classList.remove('lirea-category-shelves-mode');
     const singleCatBanner = activeCategoryFilter !== 'all'
       ? `
