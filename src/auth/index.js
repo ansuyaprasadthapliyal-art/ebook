@@ -1116,9 +1116,7 @@ export class LireaGoogleAuthManager {
       if (dropEmail) dropEmail.textContent = active.email;
       if (signoutAllBtn) signoutAllBtn.style.display = 'flex';
       if (signoutLabel) {
-        signoutLabel.textContent = this.rememberedAccounts.length > 1
-          ? 'Sign out of all accounts'
-          : 'Sign out';
+        signoutLabel.textContent = 'Sign out of all accounts';
       }
     } else {
       if (dropAvatar) {
