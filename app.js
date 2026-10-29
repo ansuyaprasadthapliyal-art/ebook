@@ -419,13 +419,17 @@ function finishIntro(instant = false) {
     }, 600);
   }
 
+  if (mainSite) {
+    mainSite.style.removeProperty('display');
+    mainSite.style.display = 'grid';
+    mainSite.style.visibility = 'visible';
+  }
+
   if (authenticated) {
     document.documentElement.classList.remove('unauthenticated');
     document.body.classList.remove('unauthenticated');
     if (mainSite) {
       mainSite.classList.add('authenticated-active');
-      mainSite.style.removeProperty('display');
-      mainSite.style.display = 'grid';
     }
     activateHomeTabAfterIntro();
     closeGoogleAuthGate();
@@ -434,11 +438,10 @@ function finishIntro(instant = false) {
     document.body.classList.add('unauthenticated');
     if (mainSite) {
       mainSite.classList.remove('authenticated-active');
-      mainSite.style.setProperty('display', 'none', 'important');
     }
-    const shelfGrid = document.getElementById('bookshelf-grid');
-    if (shelfGrid) shelfGrid.innerHTML = '';
-    openGoogleAuthGate();
+    activateHomeTabAfterIntro();
+    renderGoogleAuthUI();
+    closeGoogleAuthGate();
   }
 }
 window.finishIntro = finishIntro;
@@ -12570,44 +12573,45 @@ function bindUIEvents() {
   const signoutGoogleBtn = document.getElementById('signout-google-btn');
 
   if (googleTopbarBtn && accountDropdown) {
-    googleTopbarBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      let activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || (typeof window !== 'undefined' && window.currentUser);
-      if (!activeUser) {
-        try {
-          const stored = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
-          if (stored) activeUser = JSON.parse(stored);
-        } catch (e) {}
-      }
-      const isAuthed = Boolean(activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local');
+    if (!googleTopbarBtn._lireaClickBound) {
+      googleTopbarBtn._lireaClickBound = true;
+      googleTopbarBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
 
-      if (!isAuthed) {
-        // Guest user clicking the Login pill opens the luxury auth gate modal
-        const authGate = document.getElementById('google-auth-gate');
-        if (authGate) {
-          authGate.classList.add('open', 'active');
-          authGate.style.removeProperty('display');
-          authGate.style.display = 'flex';
-          authGate.setAttribute('aria-hidden', 'false');
-          return;
-        }
-      }
-
-      // Signed-in user clicking pill toggles the account dropdown panel
-      const isHidden = accountDropdown.hasAttribute('hidden');
-      if (isHidden) {
         renderGoogleAuthUI();
-        accountDropdown.removeAttribute('hidden');
-        googleTopbarBtn.setAttribute('aria-expanded', 'true');
-      } else {
+        if (typeof window !== 'undefined' && window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.renderSwitcherUI === 'function') {
+          try { window.__lireaGoogleAuth.renderSwitcherUI(); } catch (err) {}
+        }
+
+        const isHidden = accountDropdown.hasAttribute('hidden') || accountDropdown.style.display === 'none';
+        if (isHidden) {
+          accountDropdown.removeAttribute('hidden');
+          accountDropdown.style.display = 'block';
+          googleTopbarBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          accountDropdown.setAttribute('hidden', '');
+          accountDropdown.style.display = 'none';
+          googleTopbarBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    const closeBtn = document.getElementById('account-switcher-close-btn');
+    if (closeBtn && !closeBtn._lireaCloseBound) {
+      closeBtn._lireaCloseBound = true;
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         accountDropdown.setAttribute('hidden', '');
-        googleTopbarBtn.setAttribute('aria-expanded', 'false');
-      }
-    });
+        accountDropdown.style.display = 'none';
+        if (googleTopbarBtn) googleTopbarBtn.setAttribute('aria-expanded', 'false');
+      });
+    }
 
     document.addEventListener('click', (e) => {
-      if (!accountDropdown.hasAttribute('hidden') && !accountDropdown.contains(e.target) && !googleTopbarBtn.contains(e.target)) {
+      if (!accountDropdown.hasAttribute('hidden') && accountDropdown.style.display !== 'none' && !accountDropdown.contains(e.target) && !googleTopbarBtn.contains(e.target)) {
         accountDropdown.setAttribute('hidden', '');
+        accountDropdown.style.display = 'none';
         googleTopbarBtn.setAttribute('aria-expanded', 'false');
       }
     });
@@ -12644,13 +12648,13 @@ function bindUIEvents() {
         document.body.classList.add('unauthenticated');
         if (mainSite) {
           mainSite.classList.remove('authenticated-active');
-          mainSite.style.setProperty('display', 'none', 'important');
+          mainSite.style.removeProperty('display');
+          mainSite.style.display = 'grid';
+          mainSite.style.visibility = 'visible';
         }
-        const bookshelfGrid = document.getElementById('bookshelf-grid');
-        if (bookshelfGrid) bookshelfGrid.innerHTML = '';
         renderGoogleAuthUI();
-        if (typeof openGoogleAuthGate === 'function') {
-          openGoogleAuthGate();
+        if (typeof renderBookshelf === 'function') {
+          renderBookshelf();
         }
         if (typeof showGpbToast === 'function') {
           showGpbToast('You have signed out successfully. Please sign in to continue.');

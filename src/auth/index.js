@@ -1005,13 +1005,14 @@ export class LireaGoogleAuthManager {
     const mainSite = document.getElementById('main-site');
     if (mainSite) {
       mainSite.classList.remove('authenticated-active');
-      mainSite.style.setProperty('display', 'none', 'important');
+      mainSite.style.removeProperty('display');
+      mainSite.style.display = 'grid';
+      mainSite.style.visibility = 'visible';
     }
 
-    const bookshelfGrid = document.getElementById('bookshelf-grid');
-    if (bookshelfGrid) bookshelfGrid.innerHTML = '';
-    const continueCard = document.getElementById('continue-reading-card');
-    if (continueCard) continueCard.innerHTML = '';
+    if (typeof window.renderBookshelf === 'function') {
+      try { window.renderBookshelf(); } catch (e) {}
+    }
 
     if (typeof window !== 'undefined') {
       if (typeof window.renderGoogleAuthUI === 'function') {
@@ -1190,8 +1191,8 @@ export class LireaGoogleAuthManager {
     const signoutAllBtn = document.getElementById('account-signout-all-btn');
 
     const topbarPill = document.getElementById('google-topbar-btn');
-    if (topbarPill && !topbarPill._gBound) {
-      topbarPill._gBound = true;
+    if (topbarPill && !topbarPill._lireaClickBound) {
+      topbarPill._lireaClickBound = true;
       topbarPill.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -1271,7 +1272,21 @@ export class LireaGoogleAuthManager {
       signoutAllBtn._gBound = true;
       signoutAllBtn.addEventListener('click', async (e) => {
         e.stopPropagation();
-        await this.signOutAllAccounts(true);
+        if (dropdown) {
+          dropdown.setAttribute('hidden', '');
+          dropdown.style.display = 'none';
+        }
+        if (this.currentUser && this.currentUser.email && this.currentUser.email !== 'reader@lirea.local') {
+          await this.signOutAllAccounts(true);
+        } else {
+          const authGate = document.getElementById('google-auth-gate');
+          if (authGate) {
+            authGate.classList.add('open', 'active');
+            authGate.style.removeProperty('display');
+            authGate.style.display = 'flex';
+            authGate.setAttribute('aria-hidden', 'false');
+          }
+        }
       });
     }
 
