@@ -20921,12 +20921,11 @@ footer.blocksy-mega-footer,
   justify-content: flex-start !important;
   box-sizing: border-box;
   overflow: hidden;
-  padding: clamp(74px, 8.5vh, 88px) clamp(12px, 3vw, 24px) clamp(12px, 2vh, 20px) !important;
+  padding: clamp(92px, 11.5vh, 112px) clamp(12px, 3vw, 24px) clamp(20px, 2.5vh, 28px) !important;
   text-align: center;
 }
 
 [data-app-theme="dark"] .lirea-hero-stage-16-9,
-[data-theme="dark"] .lirea-hero-stage-16-9,
 [data-theme="dark"] .lirea-hero-stage-16-9,
 html.dark .lirea-hero-stage-16-9 {
   background: radial-gradient(circle at 50% 25%, #1a1e27 0%, #11141a 60%, #0b0d11 100%);
@@ -20939,7 +20938,7 @@ html.dark .lirea-hero-stage-16-9 {
   justify-content: center;
   max-width: 820px;
   width: 100%;
-  margin: 0 auto 0 !important;
+  margin: 0 auto 12px auto !important;
   z-index: 2;
   text-align: center;
 }
@@ -20947,7 +20946,7 @@ html.dark .lirea-hero-stage-16-9 {
 .lirea-hero-header-wrap .lirea-hero-headline {
   align-items: center;
   text-align: center;
-  margin: 0 0 clamp(10px, 1.8vh, 14px) 0 !important;
+  margin: 0 0 clamp(12px, 2vh, 16px) 0 !important;
 }
 
 .lirea-hero-header-wrap .lirea-headline-line {
@@ -26261,27 +26260,27 @@ html.dark .lirea-3d-carousel-sub {
   position: relative;
   width: 100%;
   max-width: 1440px;
-  height: 520px;
+  height: 530px;
   display: flex;
   align-items: center;
   justify-content: center;
   user-select: none;
   -webkit-user-select: none;
-  margin: -65px auto 0 auto !important;
+  margin: -30px auto 0 auto !important;
   z-index: 1;
 }
 
 @media (max-width: 1024px) {
   .lirea-3d-stage-wrapper {
     height: 480px;
-    margin-top: -45px !important;
+    margin-top: -20px !important;
   }
 }
 
 @media (max-width: 640px) {
   .lirea-3d-stage-wrapper {
     height: 420px;
-    margin-top: -30px !important;
+    margin-top: -10px !important;
   }
 }
 
