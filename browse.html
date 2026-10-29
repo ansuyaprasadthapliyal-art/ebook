@@ -394,11 +394,11 @@
       <nav class="ph-nav-menu" aria-label="Main Navigation">
         <a href="/browse.html" class="ph-nav-link active" id="nav-browse-btn" title="Browse All Books">Browse</a>
         <a href="/categories.html" class="ph-nav-link" id="nav-categories-btn" title="Categories">Categories</a>
-        <a href="/?view=bestsellers" class="ph-nav-link" id="nav-bestsellers-btn" title="Bestsellers">Bestsellers</a>
-        <a href="/?view=library" class="ph-nav-link" id="nav-library-link-btn" title="My Library">
+        <button type="button" class="ph-nav-link" id="nav-bestsellers-btn" title="Bestsellers">Bestsellers</button>
+        <button type="button" class="ph-nav-link" id="nav-library-link-btn" title="My Library">
           <span>My Library</span>
           <span class="ph-nav-badge" id="browse-lib-badge">1</span>
-        </a>
+        </button>
       </nav>
 
       <!-- Search Bar -->
@@ -765,6 +765,40 @@
         sortSelect.addEventListener('change', function(e) {
           currentSort = e.target.value;
           renderBooks();
+        });
+      }
+
+      // Topbar Bestsellers & My Library without page refresh
+      var navBestsellers = document.getElementById('nav-bestsellers-btn');
+      if (navBestsellers) {
+        navBestsellers.addEventListener('click', function(e) {
+          e.preventDefault();
+          currentFilter = 'all';
+          currentSort = 'rating';
+          searchQuery = 'bestseller';
+          var sInp = document.getElementById('browse-search-input');
+          if (sInp) sInp.value = 'bestseller';
+          renderBooks();
+          var mainGrid = document.getElementById('browse-books-grid');
+          if (mainGrid) mainGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      var navLibrary = document.getElementById('nav-library-link-btn');
+      if (navLibrary) {
+        navLibrary.addEventListener('click', function(e) {
+          e.preventDefault();
+          currentFilter = 'free';
+          searchQuery = '';
+          var sInp = document.getElementById('browse-search-input');
+          if (sInp) sInp.value = '';
+          var pills = document.querySelectorAll('.browse-pill');
+          pills.forEach(function(p) {
+            p.classList.toggle('active', p.getAttribute('data-filter') === 'free');
+          });
+          renderBooks();
+          var mainGrid = document.getElementById('browse-books-grid');
+          if (mainGrid) mainGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       }
 

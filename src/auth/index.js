@@ -1187,6 +1187,51 @@ export class LireaGoogleAuthManager {
     const addAnotherBtn = document.getElementById('account-add-another-btn');
     const signoutAllBtn = document.getElementById('account-signout-all-btn');
 
+    const topbarPill = document.getElementById('google-topbar-btn');
+    if (topbarPill && !topbarPill._gBound) {
+      topbarPill._gBound = true;
+      topbarPill.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isAuthed = Boolean(this.currentUser && this.currentUser.email && this.currentUser.email !== 'reader@lirea.local');
+        if (isAuthed) {
+          if (dropdown) {
+            const isHidden = dropdown.hasAttribute('hidden');
+            if (isHidden) {
+              this.renderSwitcherUI();
+              dropdown.removeAttribute('hidden');
+              topbarPill.setAttribute('aria-expanded', 'true');
+            } else {
+              dropdown.setAttribute('hidden', '');
+              topbarPill.setAttribute('aria-expanded', 'false');
+            }
+          }
+        } else {
+          const authGate = document.getElementById('google-auth-gate');
+          if (authGate) {
+            authGate.classList.add('open', 'active');
+            authGate.style.removeProperty('display');
+            authGate.style.display = 'flex';
+            authGate.setAttribute('aria-hidden', 'false');
+          } else {
+            this.signInWithGoogle();
+          }
+        }
+      });
+    }
+
+    if (!window._accountDropdownOutsideBound) {
+      window._accountDropdownOutsideBound = true;
+      document.addEventListener('click', (e) => {
+        if (dropdown && !dropdown.hasAttribute('hidden')) {
+          if (!dropdown.contains(e.target) && (!topbarPill || !topbarPill.contains(e.target))) {
+            dropdown.setAttribute('hidden', '');
+            if (topbarPill) topbarPill.setAttribute('aria-expanded', 'false');
+          }
+        }
+      });
+    }
+
     if (closeBtn && !closeBtn._gBound) {
       closeBtn._gBound = true;
       closeBtn.addEventListener('click', (e) => {

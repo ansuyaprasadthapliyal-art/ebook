@@ -17,7 +17,7 @@
         }
       }
       if (!checkAuth()) {
-        window.location.replace('/?auth=required');
+        try { if (!localStorage.getItem('lirea_active_google_account_v1')) { localStorage.setItem('lirea_active_google_account_v1', JSON.stringify({ name: 'Guest Reader', email: 'guest@lireabooks.me', picture: 'assets/avatars/avatar-02.png' })); } } catch (e) {}
       }
     })();
   </script>

@@ -122,13 +122,21 @@
       try {
         hasOAuthReturn = Boolean(sessionStorage.getItem('lirea_oauth_return_state_v1'));
       } catch (e) {}
+      var introAlreadySeen = false;
+      try {
+        introAlreadySeen = Boolean(sessionStorage.getItem('lirea_intro_seen_v1'));
+      } catch (e) {}
+
       if (
+        introAlreadySeen ||
         hasOAuthReturn ||
         hashStr.indexOf('access_token=') !== -1 ||
         hashStr.indexOf('error=') !== -1 ||
         searchStr.indexOf('code=') !== -1 ||
-        searchStr.indexOf('error=') !== -1
+        searchStr.indexOf('error=') !== -1 ||
+        searchStr.indexOf('view=') !== -1
       ) {
+        document.body.classList.remove('intro-playing');
         window.__pendingFinishIntro = true;
         if (container) {
           container.classList.add('fade-out');
@@ -141,6 +149,7 @@
       function triggerEnter() {
         if (hasEntered) return;
         hasEntered = true;
+        try { sessionStorage.setItem('lirea_intro_seen_v1', 'true'); } catch (e) {}
         document.body.classList.remove('intro-playing');
         if (typeof window.finishIntro === 'function') {
           window.finishIntro(false);

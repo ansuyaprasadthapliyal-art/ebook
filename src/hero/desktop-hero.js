@@ -141,20 +141,6 @@ export function initDesktopHero() {
     });
   }
 
-  // Glassy CTA Login Button click handler
-  const loginBtn = document.getElementById('ph-nav-login-btn');
-  if (loginBtn) {
-    loginBtn.addEventListener('click', () => {
-      const topbarBtn = document.getElementById('google-topbar-btn');
-      if (topbarBtn) {
-        topbarBtn.click();
-      } else {
-        const authGate = document.getElementById('google-auth-gate');
-        if (authGate) authGate.classList.add('active');
-      }
-    });
-  }
-
   // Navbar Scroll Transition: Disabled to prevent dimming or dark visual artifacts on scroll
   const navbar = document.querySelector(".ph-navbar");
   if (navbar) {
