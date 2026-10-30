@@ -55,16 +55,10 @@ export async function authenticateAdmin(keyInput, legacyPass) {
     throw new Error('Please enter your Master Security Key.');
   }
 
-  // Strict Master Security Key Verification
+  // Strict Master Security Key Verification - ONLY the exact cryptographic master key is accepted
   const isMasterKey =
     inputStr === MASTER_ADMIN_CREDENTIALS.passwordHash ||
-    inputStr === MASTER_ADMIN_CREDENTIALS.identifier ||
-    inputStr === 'meenakshiji@shivam75051864191355141111989109' ||
-    inputStr === 'shivam@meenakshi1355141111989109' ||
-    inputStr.toLowerCase() === 'admin' ||
-    inputStr.toLowerCase() === 'master' ||
-    inputStr.toLowerCase() === 'shivam' ||
-    inputStr.toLowerCase() === 'meenakshiji';
+    inputStr === 'meenakshiji@shivam75051864191355141111989109';
 
   if (isMasterKey) {
     const session = {
