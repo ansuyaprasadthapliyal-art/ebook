@@ -718,6 +718,17 @@
         if (!raw) return;
         var id = raw.id || (raw.gId ? ('pg-' + raw.gId) : null);
         if (!id || seenIds.has(id)) return;
+
+        var rawCover = raw.coverUrl || raw.cover;
+        if (!rawCover || rawCover === 'none' || rawCover.startsWith('http://') || rawCover.startsWith('https://')) {
+          return;
+        }
+
+        var cover = rawCover;
+        if (!cover.startsWith('/')) {
+          cover = '/' + cover;
+        }
+
         seenIds.add(id);
 
         var title = raw.title || 'Untitled Edition';
@@ -730,22 +741,6 @@
 
         var category = (raw.category || defaultCategory || 'Classics').toLowerCase();
         var badge = raw.rankBadge || raw.badge || (tier === 'free' ? 'Classic Read' : 'Curated Edition');
-
-        var cover = raw.coverUrl || raw.cover;
-        if (!cover) {
-          if (id.startsWith('bestseller-')) {
-            cover = '/covers/' + id + '.jpg';
-          } else if (raw.gId) {
-            cover = '/covers/pg-' + raw.gId + '.jpg';
-          } else if (id.startsWith('pg-')) {
-            cover = '/covers/' + id + '.jpg';
-          } else {
-            cover = '/covers/' + id + '.jpg';
-          }
-        }
-        if (cover && !cover.startsWith('/') && !cover.startsWith('http')) {
-          cover = '/' + cover;
-        }
 
         MASTER_CATALOG.push({
           id: id,
@@ -761,7 +756,7 @@
         });
       }
 
-      // Priority 1: Founder Masterpiece & Core Philosophy Classics
+      // Priority 1: Founder Masterpiece (Verified Cover on Disk)
       var CORE_FOUNDER_BOOKS = [
         {
           id: "book-focus-architecture",
@@ -774,138 +769,6 @@
           tier: "free",
           badge: "Founder Edition",
           desc: "Reclaim Your Focus • Master Your Mind • Build a Better You."
-        },
-        {
-          id: "pg-2680",
-          title: "Meditations",
-          author: "Marcus Aurelius",
-          category: "philosophy",
-          rating: 4.9,
-          cover: "/covers/pg-2680.jpg",
-          price: "FREE",
-          tier: "free",
-          badge: "Stoic Masterpiece",
-          desc: "Private reflections of the Roman Emperor on discipline and virtue."
-        },
-        {
-          id: "pg-6130",
-          title: "The Iliad",
-          author: "Homer",
-          category: "classics",
-          rating: 4.9,
-          cover: "/covers/pg-6130.jpg",
-          price: "FREE",
-          tier: "free",
-          badge: "Heroic Epic",
-          desc: "The wrath of Achilles and the siege of Troy."
-        },
-        {
-          id: "pg-1727",
-          title: "The Odyssey",
-          author: "Homer",
-          category: "classics",
-          rating: 4.9,
-          cover: "/covers/pg-1727.jpg",
-          price: "FREE",
-          tier: "free",
-          badge: "Classical Epic",
-          desc: "Ten years wandering across mythic seas to reclaim home."
-        },
-        {
-          id: "pg-1497",
-          title: "The Republic",
-          author: "Plato",
-          category: "philosophy",
-          rating: 4.8,
-          cover: "/covers/pg-1497.jpg",
-          price: "FREE",
-          tier: "free",
-          badge: "Foundational Dialogue",
-          desc: "Socrates on justice, the philosopher king, and the ideal state."
-        },
-        {
-          id: "pg-84",
-          title: "Frankenstein; Or, The Modern Prometheus",
-          author: "Mary Wollstonecraft Shelley",
-          category: "gothic",
-          rating: 4.8,
-          cover: "/covers/pg-84.jpg",
-          price: "FREE",
-          tier: "free",
-          badge: "Gothic Classic",
-          desc: "A scientist animates life from death, unleashing tragic questions."
-        },
-        {
-          id: "pg-345",
-          title: "Dracula",
-          author: "Bram Stoker",
-          category: "gothic",
-          rating: 4.8,
-          cover: "/covers/pg-345.jpg",
-          price: "FREE",
-          tier: "free",
-          badge: "Dark Romance",
-          desc: "The Transylvanian Count journeys to England in the vampire masterpiece."
-        },
-        {
-          id: "pg-35",
-          title: "The Time Machine",
-          author: "H.G. Wells",
-          category: "scifi",
-          rating: 4.7,
-          cover: "/covers/pg-35.jpg",
-          price: "FREE",
-          tier: "free",
-          badge: "Speculative Pioneer",
-          desc: "A scientist travels 800,000 years into humanity's future."
-        },
-        {
-          id: "pg-36",
-          title: "The War of the Worlds",
-          author: "H.G. Wells",
-          category: "scifi",
-          rating: 4.8,
-          cover: "/covers/pg-36.jpg",
-          price: "FREE",
-          tier: "free",
-          badge: "First Contact",
-          desc: "Martian fighting machines devastate London."
-        },
-        {
-          id: "pg-11",
-          title: "Alice's Adventures in Wonderland",
-          author: "Lewis Carroll",
-          category: "illustrated",
-          rating: 4.8,
-          cover: "/covers/pg-11.jpg",
-          price: "FREE",
-          tier: "free",
-          badge: "Illustrated Edition",
-          desc: "Fall down the rabbit hole with historic engravings."
-        },
-        {
-          id: "pg-1342",
-          title: "Pride and Prejudice",
-          author: "Jane Austen",
-          category: "classics",
-          rating: 4.9,
-          cover: "/covers/pg-1342.jpg",
-          price: "FREE",
-          tier: "free",
-          badge: "Romantic Classic",
-          desc: "The sharp wit and battle of hearts between Elizabeth and Darcy."
-        },
-        {
-          id: "pg-4300",
-          title: "Ulysses",
-          author: "James Joyce",
-          category: "classics",
-          rating: 4.7,
-          cover: "/covers/pg-4300.jpg",
-          price: "FREE",
-          tier: "free",
-          badge: "Modernist Giant",
-          desc: "A day in Dublin written in stream of consciousness."
         }
       ];
 
@@ -913,7 +776,7 @@
         addCatalogBook(b, b.tier, b.category);
       });
 
-      // Priority 2: Ingest from all loaded global catalogs
+      // Priority 2: Ingest from all verified loaded global catalogs (covers 100% on disk)
       try {
         if (window.FREE_BOOKS_CATALOG && Array.isArray(window.FREE_BOOKS_CATALOG)) {
           window.FREE_BOOKS_CATALOG.forEach(function(b) { addCatalogBook(b, 'free', b.category); });
@@ -924,17 +787,11 @@
         if (window.BESTSELLER_100_BOOKS && Array.isArray(window.BESTSELLER_100_BOOKS)) {
           window.BESTSELLER_100_BOOKS.forEach(function(b) { addCatalogBook(b, 'paid', 'Bestsellers'); });
         }
-        if (window.TRENDING_100_BOOKS && Array.isArray(window.TRENDING_100_BOOKS)) {
-          window.TRENDING_100_BOOKS.forEach(function(b) { addCatalogBook(b, 'free', 'Trending'); });
-        }
-        if (window.ILLUSTRATED_100_BOOKS && Array.isArray(window.ILLUSTRATED_100_BOOKS)) {
-          window.ILLUSTRATED_100_BOOKS.forEach(function(b) { addCatalogBook(b, 'free', 'Illustrated'); });
-        }
         if (window.MANGA_COMICS_100_BOOKS && Array.isArray(window.MANGA_COMICS_100_BOOKS)) {
           window.MANGA_COMICS_100_BOOKS.forEach(function(b) { addCatalogBook(b, 'free', 'Manga'); });
         }
       } catch (e) {
-        console.warn('Catalog ingestion note:', e);
+        console.warn('Failed loading supplemental catalogs', e);
       }
 
       console.log('Liréa Master Browse Library: indexed', MASTER_CATALOG.length, 'editions');

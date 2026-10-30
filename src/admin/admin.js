@@ -195,7 +195,7 @@ function initInventoryBarChart() {
     stock: 6,
     inText: '0',
     outText: '0',
-    stockText: '311 Editions Ready'
+    stockText: '401 Editions Ready'
   }));
 
   barsWrap.innerHTML = '';
@@ -219,7 +219,7 @@ function initInventoryBarChart() {
         tooltip.querySelector('.admin-tooltip-month').textContent = `${d.m} (Pre-Launch)`;
         tooltip.querySelectorAll('.admin-tooltip-val')[0].textContent = '0';
         tooltip.querySelectorAll('.admin-tooltip-val')[1].textContent = '0';
-        tooltip.querySelectorAll('.admin-tooltip-val')[2].textContent = '311 Editions Indexed';
+        tooltip.querySelectorAll('.admin-tooltip-val')[2].textContent = '401 Editions Indexed';
         
         const rect = col.getBoundingClientRect();
         const parentRect = barsWrap.getBoundingClientRect();
@@ -292,7 +292,7 @@ function initRealCatalogEngine() {
   ALL_BOOKS = baseBooks;
 
   // Update counters
-  const totalCount = 311 + (ALL_BOOKS.length > 24 ? ALL_BOOKS.length - 24 : 0);
+  const totalCount = ALL_BOOKS.length;
   const totalEditionsKpi = document.getElementById('admin-kpi-total-editions');
   if (totalEditionsKpi) totalEditionsKpi.textContent = totalCount;
   
@@ -316,7 +316,7 @@ function renderCatalogGrid(books) {
     grid.innerHTML = `
       <div style="grid-column: 1 / -1; padding: 48px; text-align: center; color: var(--admin-text-muted);">
         <p style="font-size: 1.1rem; font-weight: 600;">No book editions matched your filter.</p>
-        <p style="font-size: 0.85rem; margin-top: 6px;">Try adjusting your search query or selecting "All 311".</p>
+        <p style="font-size: 0.85rem; margin-top: 6px;">Try adjusting your search query or selecting "All 401".</p>
       </div>
     `;
     return;
@@ -425,7 +425,7 @@ function setupCatalogInteractivity() {
 
   if (syncBtn) {
     syncBtn.addEventListener('click', () => {
-      alert('Digital CDN Sync initiated: 311 edition licenses verified and updated across Riverside, London, and Tokyo endpoints.');
+      alert('Digital CDN Sync initiated: 401 edition licenses verified and updated across Riverside, London, and Tokyo endpoints.');
     });
   }
 
@@ -666,7 +666,7 @@ function initModalsAndPopovers() {
       
       // Update counts
       const countEl = document.getElementById('admin-kpi-total-editions');
-      if (countEl) countEl.textContent = 311 + ALL_BOOKS.length - 24;
+      if (countEl) countEl.textContent = ALL_BOOKS.length;
 
       closeCreateModal();
       createForm.reset();
