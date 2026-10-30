@@ -170,50 +170,65 @@
     }
 
     /* Grid of Books */
+    /* Grid of Books - Compact Modern Layout */
     .browse-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 20px 16px;
+    }
+
+    @media (max-width: 640px) {
+      .browse-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px 10px;
+      }
     }
 
     .browse-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
       position: relative;
     }
 
     .browse-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
       border-color: #cbd5e1;
     }
 
     .browse-card-cover-wrap {
       width: 100%;
-      height: 320px;
+      height: 220px;
       background: #f8fafc;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 20px;
+      padding: 10px;
       box-sizing: border-box;
+    }
+
+    @media (max-width: 640px) {
+      .browse-card-cover-wrap {
+        height: 180px;
+        padding: 6px;
+      }
     }
 
     .browse-card-cover {
       max-height: 100%;
       max-width: 100%;
       object-fit: contain;
-      border-radius: 6px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(0, 0, 0, 0.08);
-      transition: transform 0.3s ease;
+      border-radius: 4px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.06);
+      transition: transform 0.25s ease;
     }
 
     .browse-card:hover .browse-card-cover {
@@ -222,29 +237,35 @@
 
     .browse-card-badge {
       position: absolute;
-      top: 14px;
-      left: 14px;
-      background: rgba(15, 23, 42, 0.85);
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.82);
       color: #ffffff;
-      font-size: 0.70rem;
+      font-size: 0.60rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 3px 6px;
+      border-radius: 4px;
       backdrop-filter: blur(8px);
+      max-width: 110px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 2;
     }
 
     .browse-card-price {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 8px;
+      right: 8px;
       background: #01875f;
       color: #ffffff;
-      font-size: 0.72rem;
+      font-size: 0.62rem;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 3px 6px;
+      border-radius: 4px;
+      z-index: 2;
     }
 
     .browse-card-price.paid {
@@ -252,58 +273,56 @@
     }
 
     .browse-card-body {
-      padding: 20px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       flex: 1;
+      gap: 3px;
+    }
+
+    @media (max-width: 640px) {
+      .browse-card-body {
+        padding: 8px 10px 10px;
+      }
     }
 
     .browse-card-rating {
       display: flex;
       align-items: center;
-      gap: 4px;
-      font-size: 0.80rem;
+      gap: 3px;
+      font-size: 0.72rem;
       font-weight: 700;
       color: #d97706;
-      margin-bottom: 6px;
     }
 
     .browse-card-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.20rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      margin: 0 0 6px 0;
+      margin: 0;
       color: var(--text-title);
-      line-height: 1.3;
+      line-height: 1.25;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      min-height: 2.3em;
     }
 
     .browse-card-author {
-      font-size: 0.86rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
-      margin: 0 0 12px 0;
+      margin: 0;
       font-weight: 500;
-    }
-
-    .browse-card-desc {
-      font-size: 0.82rem;
-      color: #64748b;
-      line-height: 1.5;
-      margin: 0 0 18px 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
+      white-space: nowrap;
       overflow: hidden;
-      flex: 1;
+      text-overflow: ellipsis;
     }
 
     .browse-card-actions {
       display: flex;
-      gap: 10px;
-      margin-top: auto;
+      gap: 6px;
+      margin-top: 8px;
     }
 
     .browse-btn-primary {
@@ -311,14 +330,17 @@
       background: var(--text-title);
       color: #ffffff;
       border: none;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.84rem;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
       text-align: center;
       text-decoration: none;
       transition: background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .browse-btn-primary:hover {
@@ -329,19 +351,59 @@
       background: #f1f5f9;
       color: var(--text-title);
       border: 1px solid #cbd5e1;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.84rem;
+      padding: 7px 8px;
+      border-radius: 6px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: all 0.2s ease;
+      flex-shrink: 0;
     }
 
     .browse-btn-secondary:hover {
       background: #e2e8f0;
       border-color: #94a3b8;
+    }
+
+    /* Progressive Load More Section */
+    .browse-load-more-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 48px;
+      text-align: center;
+    }
+
+    .browse-count-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .browse-load-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--text-title);
+      border: 1px solid #cbd5e1;
+      padding: 12px 28px;
+      border-radius: 9999px;
+      font-size: 0.90rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .browse-load-more-btn:hover {
+      background: var(--text-title);
+      color: #ffffff;
+      border-color: var(--text-title);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
     }
 
     /* Footer */
@@ -523,6 +585,17 @@
     <div class="browse-grid" id="browse-books-grid">
       <!-- Dynamically populated by JS from catalog data -->
     </div>
+
+    <!-- Progressive Load More Section -->
+    <div id="browse-load-more-wrap" class="browse-load-more-wrap">
+      <div id="browse-count-label" class="browse-count-label">Showing 36 of 750+ Master Editions</div>
+      <button type="button" id="browse-load-more-btn" class="browse-load-more-btn">
+        <span>Load More Titles</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+    </div>
   </main>
 
   <footer class="browse-footer">
@@ -551,8 +624,59 @@
 
   <script>
     (function() {
-      // 1. Initial Master Dataset Fallback
-      var MASTER_CATALOG = [
+      // 1. Unified Master Dataset Aggregator across all catalogs
+      var MASTER_CATALOG = [];
+      var seenIds = new Set();
+
+      function addCatalogBook(raw, defaultTier, defaultCategory) {
+        if (!raw) return;
+        var id = raw.id || (raw.gId ? ('pg-' + raw.gId) : null);
+        if (!id || seenIds.has(id)) return;
+        seenIds.add(id);
+
+        var title = raw.title || 'Untitled Edition';
+        var author = raw.cleanAuthor || raw.author || 'Classical Author';
+        author = author.replace(/\s*\(\d+.*?\)$/, ''); // Strip trailing parenthetical years
+
+        var tier = raw.tier || defaultTier || (raw.price === 'FREE' ? 'free' : 'paid');
+        var price = raw.price || (tier === 'free' ? 'FREE' : '$4.99');
+        var rating = parseFloat(raw.rating) || (4.7 + (Math.abs(id.split('').reduce(function(a,c){ return a + c.charCodeAt(0); }, 0)) % 4)/10);
+
+        var category = (raw.category || defaultCategory || 'Classics').toLowerCase();
+        var badge = raw.rankBadge || raw.badge || (tier === 'free' ? 'Classic Read' : 'Curated Edition');
+
+        var cover = raw.coverUrl || raw.cover;
+        if (!cover) {
+          if (id.startsWith('bestseller-')) {
+            cover = '/covers/' + id + '.jpg';
+          } else if (raw.gId) {
+            cover = '/covers/pg-' + raw.gId + '.jpg';
+          } else if (id.startsWith('pg-')) {
+            cover = '/covers/' + id + '.jpg';
+          } else {
+            cover = '/covers/' + id + '.jpg';
+          }
+        }
+        if (cover && !cover.startsWith('/') && !cover.startsWith('http')) {
+          cover = '/' + cover;
+        }
+
+        MASTER_CATALOG.push({
+          id: id,
+          title: title,
+          author: author,
+          category: category,
+          rating: rating,
+          cover: cover,
+          price: price,
+          tier: tier,
+          badge: badge,
+          desc: raw.subtitle || raw.desc || (title + ' in unabridged edition.')
+        });
+      }
+
+      // Priority 1: Founder Masterpiece & Core Philosophy Classics
+      var CORE_FOUNDER_BOOKS = [
         {
           id: "book-focus-architecture",
           title: "The Attention Advantage",
@@ -563,7 +687,7 @@
           price: "FREE",
           tier: "free",
           badge: "Founder Edition",
-          desc: "Reclaim Your Focus • Master Your Mind • Build a Better You. Foundations of cognitive sovereignty."
+          desc: "Reclaim Your Focus • Master Your Mind • Build a Better You."
         },
         {
           id: "pg-2680",
@@ -575,7 +699,7 @@
           price: "FREE",
           tier: "free",
           badge: "Stoic Masterpiece",
-          desc: "Private reflections of the Roman Emperor on personal virtue, discipline, and mortal duty."
+          desc: "Private reflections of the Roman Emperor on discipline and virtue."
         },
         {
           id: "pg-6130",
@@ -587,7 +711,7 @@
           price: "FREE",
           tier: "free",
           badge: "Heroic Epic",
-          desc: "The wrath of Achilles and the siege of Troy, ancient Greek poetry of honor and mortality."
+          desc: "The wrath of Achilles and the siege of Troy."
         },
         {
           id: "pg-1727",
@@ -599,7 +723,7 @@
           price: "FREE",
           tier: "free",
           badge: "Classical Epic",
-          desc: "Ten years wandering across perilous mythic seas to reclaim home, wife, and kingdom."
+          desc: "Ten years wandering across mythic seas to reclaim home."
         },
         {
           id: "pg-1497",
@@ -611,7 +735,7 @@
           price: "FREE",
           tier: "free",
           badge: "Foundational Dialogue",
-          desc: "Socrates examines justice, the philosopher king, the allegory of the cave, and the ideal state."
+          desc: "Socrates on justice, the philosopher king, and the ideal state."
         },
         {
           id: "pg-84",
@@ -623,7 +747,7 @@
           price: "FREE",
           tier: "free",
           badge: "Gothic Classic",
-          desc: "A young scientist animates life from death, unleashing tragic questions of creation and consequence."
+          desc: "A scientist animates life from death, unleashing tragic questions."
         },
         {
           id: "pg-345",
@@ -635,7 +759,7 @@
           price: "FREE",
           tier: "free",
           badge: "Dark Romance",
-          desc: "The Transylvanian Count journeys to England in the definitive vampire horror masterpiece."
+          desc: "The Transylvanian Count journeys to England in the vampire masterpiece."
         },
         {
           id: "pg-35",
@@ -647,7 +771,7 @@
           price: "FREE",
           tier: "free",
           badge: "Speculative Pioneer",
-          desc: "A Victorian scientist travels 800,000 years into humanity's haunting future of Eloi and Morlocks."
+          desc: "A scientist travels 800,000 years into humanity's future."
         },
         {
           id: "pg-36",
@@ -659,7 +783,7 @@
           price: "FREE",
           tier: "free",
           badge: "First Contact",
-          desc: "Martian fighting machines devastate London in this immortal alien invasion chronicle."
+          desc: "Martian fighting machines devastate London."
         },
         {
           id: "pg-11",
@@ -671,7 +795,7 @@
           price: "FREE",
           tier: "free",
           badge: "Illustrated Edition",
-          desc: "Fall down the rabbit hole with John Tenniel's historic engravings and whimsical riddles."
+          desc: "Fall down the rabbit hole with historic engravings."
         },
         {
           id: "pg-1342",
@@ -683,7 +807,7 @@
           price: "FREE",
           tier: "free",
           badge: "Romantic Classic",
-          desc: "The sharp wit and battle of hearts between Elizabeth Bennet and Fitzwilliam Darcy."
+          desc: "The sharp wit and battle of hearts between Elizabeth and Darcy."
         },
         {
           id: "pg-4300",
@@ -695,83 +819,45 @@
           price: "FREE",
           tier: "free",
           badge: "Modernist Giant",
-          desc: "A day in the life of Leopold Bloom through Dublin, written in revolutionary stream of consciousness."
-        },
-        {
-          id: "bestseller-1",
-          title: "Atomic Habits & Daily Mastery",
-          author: "James Clear & Curators",
-          category: "philosophy",
-          rating: 4.9,
-          cover: "/covers/bestseller-1.jpg",
-          price: "$4.99",
-          tier: "paid",
-          badge: "Bestseller",
-          desc: "Proven systems for tiny daily changes that yield compound life-altering results."
-        },
-        {
-          id: "bestseller-12",
-          title: "The Art of War",
-          author: "Sun Tzu",
-          category: "manga",
-          rating: 4.9,
-          cover: "/covers/bestseller-12.jpg",
-          price: "$3.99",
-          tier: "paid",
-          badge: "Eastern Strategy",
-          desc: "Ancient Chinese military treatise on strategic deception, adaptability, and sovereign warfare."
-        },
-        {
-          id: "bestseller-2",
-          title: "The Psychology of Money",
-          author: "Morgan Housel",
-          category: "philosophy",
-          rating: 4.8,
-          cover: "/covers/bestseller-2.jpg",
-          price: "$4.99",
-          tier: "paid",
-          badge: "Financial Lore",
-          desc: "Timeless lessons on wealth, greed, and happiness through behavioral economics."
-        },
-        {
-          id: "bestseller-15",
-          title: "Beyond Good and Evil",
-          author: "Friedrich Nietzsche",
-          category: "philosophy",
-          rating: 4.8,
-          cover: "/covers/bestseller-15.jpg",
-          price: "$4.99",
-          tier: "paid",
-          badge: "Philosophical Vault",
-          desc: "Nietzsche dismantles conventional morality and summons free spirits to creative sovereign power."
+          desc: "A day in Dublin written in stream of consciousness."
         }
       ];
 
-      // Try expanding with window.FREE_BOOKS or window.BOOK_CATALOG if defined
+      CORE_FOUNDER_BOOKS.forEach(function(b) {
+        addCatalogBook(b, b.tier, b.category);
+      });
+
+      // Priority 2: Ingest from all loaded global catalogs
       try {
-        if (window.FREE_BOOKS && Array.isArray(window.FREE_BOOKS)) {
-          window.FREE_BOOKS.forEach(function(b) {
-            if (!MASTER_CATALOG.some(function(m) { return m.id === b.id; })) {
-              MASTER_CATALOG.push({
-                id: b.id,
-                title: b.title,
-                author: b.author || "Classical Author",
-                category: b.category ? b.category.toLowerCase() : "classics",
-                rating: b.rating || 4.8,
-                cover: b.coverUrl || b.cover || ("/covers/" + b.id + ".jpg"),
-                price: b.price || "FREE",
-                tier: b.tier || "free",
-                badge: b.rankBadge || "Curated Edition",
-                desc: b.subtitle || (b.title + " in full unabridged edition.")
-              });
-            }
-          });
+        if (window.FREE_BOOKS_CATALOG && Array.isArray(window.FREE_BOOKS_CATALOG)) {
+          window.FREE_BOOKS_CATALOG.forEach(function(b) { addCatalogBook(b, 'free', b.category); });
         }
-      } catch (e) {}
+        if (window.PAID_BOOKS_CATALOG && Array.isArray(window.PAID_BOOKS_CATALOG)) {
+          window.PAID_BOOKS_CATALOG.forEach(function(b) { addCatalogBook(b, 'paid', b.category); });
+        }
+        if (window.BESTSELLER_100_BOOKS && Array.isArray(window.BESTSELLER_100_BOOKS)) {
+          window.BESTSELLER_100_BOOKS.forEach(function(b) { addCatalogBook(b, 'paid', 'Bestsellers'); });
+        }
+        if (window.TRENDING_100_BOOKS && Array.isArray(window.TRENDING_100_BOOKS)) {
+          window.TRENDING_100_BOOKS.forEach(function(b) { addCatalogBook(b, 'free', 'Trending'); });
+        }
+        if (window.ILLUSTRATED_100_BOOKS && Array.isArray(window.ILLUSTRATED_100_BOOKS)) {
+          window.ILLUSTRATED_100_BOOKS.forEach(function(b) { addCatalogBook(b, 'free', 'Illustrated'); });
+        }
+        if (window.MANGA_COMICS_100_BOOKS && Array.isArray(window.MANGA_COMICS_100_BOOKS)) {
+          window.MANGA_COMICS_100_BOOKS.forEach(function(b) { addCatalogBook(b, 'free', 'Manga'); });
+        }
+      } catch (e) {
+        console.warn('Catalog ingestion note:', e);
+      }
+
+      console.log('Liréa Master Browse Library: indexed', MASTER_CATALOG.length, 'editions');
 
       var currentFilter = 'all';
       var currentSort = 'featured';
       var searchQuery = '';
+      var PAGE_SIZE = 36;
+      var displayedCount = 36;
 
       // Check URL parameters (e.g. ?category=philosophy or ?q=homer)
       var urlParams = new URLSearchParams(window.location.search);
@@ -795,6 +881,7 @@
           pills.forEach(function(p) { p.classList.remove('active'); });
           pill.classList.add('active');
           currentFilter = pill.getAttribute('data-filter');
+          displayedCount = PAGE_SIZE; // Reset batch on filter change
           renderBooks();
         });
       });
@@ -804,6 +891,7 @@
       if (searchInput) {
         searchInput.addEventListener('input', function(e) {
           searchQuery = (e.target.value || '').trim().toLowerCase();
+          displayedCount = PAGE_SIZE; // Reset batch on search
           renderBooks();
         });
       }
@@ -813,6 +901,16 @@
       if (sortSelect) {
         sortSelect.addEventListener('change', function(e) {
           currentSort = e.target.value;
+          displayedCount = PAGE_SIZE; // Reset batch on sort
+          renderBooks();
+        });
+      }
+
+      // Load More button listener
+      var loadMoreBtn = document.getElementById('browse-load-more-btn');
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', function() {
+          displayedCount += PAGE_SIZE;
           renderBooks();
         });
       }
@@ -825,6 +923,7 @@
           currentFilter = 'all';
           currentSort = 'rating';
           searchQuery = 'bestseller';
+          displayedCount = PAGE_SIZE;
           var sInp = document.getElementById('browse-search-input');
           if (sInp) sInp.value = 'bestseller';
           renderBooks();
@@ -839,6 +938,7 @@
           e.preventDefault();
           currentFilter = 'free';
           searchQuery = '';
+          displayedCount = PAGE_SIZE;
           var sInp = document.getElementById('browse-search-input');
           if (sInp) sInp.value = '';
           var pills = document.querySelectorAll('.browse-pill');
@@ -882,41 +982,63 @@
 
       function renderBooks() {
         var grid = document.getElementById('browse-books-grid');
+        var loadMoreWrap = document.getElementById('browse-load-more-wrap');
+        var countLabel = document.getElementById('browse-count-label');
+        var loadMoreBtn = document.getElementById('browse-load-more-btn');
         if (!grid) return;
-        var list = getFilteredBooks();
 
-        if (list.length === 0) {
+        var fullList = getFilteredBooks();
+
+        if (fullList.length === 0) {
           grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #64748b;">' +
             '<div style="font-size: 2.2rem; margin-bottom: 12px;">📚</div>' +
             '<h3 style="font-size: 1.25rem; font-family: Playfair Display, serif; color: #0f172a; margin-bottom: 8px;">No titles found</h3>' +
             '<p style="font-size: 0.9rem;">Try adjusting your search query or switching category filters.</p>' +
           '</div>';
+          if (loadMoreWrap) loadMoreWrap.style.display = 'none';
           return;
         }
 
-        grid.innerHTML = list.map(function(b) {
+        var visibleList = fullList.slice(0, displayedCount);
+
+        grid.innerHTML = visibleList.map(function(b) {
           var isPaid = b.tier === 'paid' || (b.price && b.price !== 'FREE');
           var coverSrc = b.cover || '/logo-seal.png?v=3';
+          var cleanTitle = (b.title || '').replace(/"/g, '&quot;');
+          var cleanAuthor = (b.author || '').replace(/"/g, '&quot;');
+
           return '<article class="browse-card" data-book-id="' + b.id + '">' +
             '<div class="browse-card-cover-wrap">' +
               '<span class="browse-card-badge">' + (b.badge || 'Classic') + '</span>' +
               '<span class="browse-card-price ' + (isPaid ? 'paid' : '') + '">' + (b.price || 'FREE') + '</span>' +
-              '<img src="' + coverSrc + '" alt="' + b.title + '" class="browse-card-cover" loading="lazy" onerror="this.src=\'/logo-seal.png?v=3\';">' +
+              '<img src="' + coverSrc + '" alt="' + cleanTitle + '" class="browse-card-cover" loading="lazy" onerror="this.onerror=null;this.src=\'/logo-seal.png?v=3\';">' +
             '</div>' +
             '<div class="browse-card-body">' +
-              '<div class="browse-card-rating">★ ' + (b.rating || 4.9).toFixed(1) + '</div>' +
-              '<h3 class="browse-card-title">' + b.title + '</h3>' +
-              '<div class="browse-card-author">By ' + b.author + '</div>' +
-              '<p class="browse-card-desc">' + (b.desc || 'Unabridged classic preserved with archival fidelity.') + '</p>' +
+              '<div class="browse-card-rating">★ ' + (b.rating || 4.8).toFixed(1) + '</div>' +
+              '<h3 class="browse-card-title" title="' + cleanTitle + '">' + b.title + '</h3>' +
+              '<div class="browse-card-author" title="' + cleanAuthor + '">By ' + b.author + '</div>' +
               '<div class="browse-card-actions">' +
                 '<a href="/?book=' + b.id + '" class="browse-btn-primary">Read Now</a>' +
                 '<button type="button" class="browse-btn-secondary" title="Save to My Library" onclick="saveToLibrary(\'' + b.id + '\')">' +
-                  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>' +
+                  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>' +
                 '</button>' +
               '</div>' +
             '</div>' +
           '</article>';
         }).join('');
+
+        // Update progressive load more controls
+        if (loadMoreWrap && countLabel && loadMoreBtn) {
+          loadMoreWrap.style.display = 'flex';
+          countLabel.textContent = 'Showing ' + visibleList.length + ' of ' + fullList.length + ' Master Editions';
+          if (visibleList.length >= fullList.length) {
+            loadMoreBtn.style.display = 'none';
+          } else {
+            loadMoreBtn.style.display = 'inline-flex';
+            var remaining = fullList.length - visibleList.length;
+            loadMoreBtn.querySelector('span').textContent = 'Load More Titles (' + remaining + ' remaining)';
+          }
+        }
       }
 
       // Profile Dropdown Toggle
