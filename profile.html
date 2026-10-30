@@ -45,6 +45,212 @@
       max-width: 1040px;
     }
   
+    /* Your Purchases & Sanctuary Component */
+    .profile-purchases-container {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .profile-purchases-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .profile-purchases-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .profile-purchases-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0;
+    }
+    .profile-purchases-sub {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin: 2px 0 0 0;
+    }
+    .profile-purchases-badge {
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      border: 1px solid #fde68a;
+    }
+    .profile-purchases-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .profile-p-tab {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .profile-p-tab.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .profile-book-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .profile-book-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      transition: all 0.2s ease;
+    }
+    .profile-book-item:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .profile-book-thumb {
+      width: 48px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+    .profile-book-details {
+      flex: 1;
+      min-width: 0;
+    }
+    .profile-badge-in-progress {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #2563eb;
+      margin-bottom: 2px;
+    }
+    .profile-badge-purchased {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 2px;
+    }
+    .profile-badge-free {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 2px;
+    }
+    .profile-badge-paid {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 2px;
+    }
+    .profile-book-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 2px 0;
+    }
+    .profile-book-author {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+    .profile-book-sub, .profile-book-desc {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .profile-progress-bar {
+      width: 100%;
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 2px;
+      margin: 6px 0 4px 0;
+      overflow: hidden;
+    }
+    .profile-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+    }
+    .profile-progress-text {
+      font-size: 0.72rem;
+      color: #b45309;
+      font-weight: 600;
+    }
+    .profile-btn-continue {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+    }
+    .profile-btn-read {
+      background: #059669;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .profile-btn-free {
+      background: #10b981;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+    }
+    .profile-btn-buy {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+    }
     /* Hide scrollbars globally */
     html, body, * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
     html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
@@ -212,6 +418,155 @@
         </button>
       </div>
 
+      <!-- Dedicated Your Purchases Section -->
+      <div class="profile-purchases-container" id="profile-purchases-container">
+        <div class="profile-purchases-header">
+          <div class="profile-purchases-title-row">
+            <span style="font-size: 22px;">🛍️</span>
+            <div>
+              <h2 class="profile-purchases-title">Your Purchases &amp; Sanctuary</h2>
+              <p class="profile-purchases-sub">Active reading progress, unlocked editions &amp; book store</p>
+            </div>
+          </div>
+          <span class="profile-purchases-badge">Synced</span>
+        </div>
+
+        <!-- Segmented Tab Switcher -->
+        <div class="profile-purchases-tabs" role="tablist">
+          <button type="button" class="profile-p-tab active" data-ptab="recent">
+            <span>📖 Recent Reads</span>
+          </button>
+          <button type="button" class="profile-p-tab" data-ptab="purchased">
+            <span>💎 Purchased</span>
+          </button>
+          <button type="button" class="profile-p-tab" data-ptab="available">
+            <span>📚 Books to Buy</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Recent Books with Continue button -->
+        <div class="profile-p-panel active" id="profile-p-panel-recent">
+          <div class="profile-book-list">
+            <div class="profile-book-item">
+              <img src="covers/book-focus-architecture.jpg?v=prev2" alt="The Attention Advantage" class="profile-book-thumb" onerror="this.src='covers/cover-fallback.svg'">
+              <div class="profile-book-details">
+                <div class="profile-badge-in-progress">📖 In Progress · 68%</div>
+                <h3 class="profile-book-title">The Attention Advantage</h3>
+                <div class="profile-book-author">Shivam Thapliyal &bull; Chapter 4</div>
+                <div class="profile-progress-bar"><div class="profile-progress-fill" style="width: 68%;"></div></div>
+                <div class="profile-progress-text">Page 42 of 175 · ~14 mins left</div>
+              </div>
+              <a href="/?read=book-focus-architecture&page=42" class="profile-btn-continue">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>Continue</span>
+              </a>
+            </div>
+
+            <div class="profile-book-item">
+              <img src="covers/book-paid-15.jpg" alt="Meditations" class="profile-book-thumb" onerror="this.src='covers/cover-fallback.svg'">
+              <div class="profile-book-details">
+                <div class="profile-badge-in-progress">📖 In Progress · 32%</div>
+                <h3 class="profile-book-title">Meditations</h3>
+                <div class="profile-book-author">Marcus Aurelius &bull; Book IV</div>
+                <div class="profile-progress-bar"><div class="profile-progress-fill" style="width: 32%;"></div></div>
+                <div class="profile-progress-text">Page 65 of 204 · ~25 mins left</div>
+              </div>
+              <a href="/?read=bestseller-76&page=65" class="profile-btn-continue">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>Continue</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Purchased Books -->
+        <div class="profile-p-panel" id="profile-p-panel-purchased" style="display:none;">
+          <div class="profile-book-list">
+            <div class="profile-book-item">
+              <img src="covers/book-focus-architecture.jpg?v=prev2" alt="The Attention Advantage" class="profile-book-thumb" onerror="this.src='covers/cover-fallback.svg'">
+              <div class="profile-book-details">
+                <div class="profile-badge-purchased">✓ Lifetime Unlocked</div>
+                <h3 class="profile-book-title">The Attention Advantage</h3>
+                <div class="profile-book-author">Shivam Thapliyal &bull; 175 Pages</div>
+                <div class="profile-book-sub">Premier Master Edition &bull; Permanent License</div>
+              </div>
+              <a href="/?read=book-focus-architecture" class="profile-btn-read">
+                <span>Read Now</span>
+              </a>
+            </div>
+
+            <div class="profile-book-item">
+              <img src="covers/book-paid-2.jpg" alt="Think and Grow Rich" class="profile-book-thumb" onerror="this.src='covers/cover-fallback.svg'">
+              <div class="profile-book-details">
+                <div class="profile-badge-purchased">✓ Purchased &amp; Owned</div>
+                <h3 class="profile-book-title">Think and Grow Rich</h3>
+                <div class="profile-book-author">Napoleon Hill &bull; 238 Pages</div>
+                <div class="profile-book-sub">Gold Collector Edition &bull; Permanent License</div>
+              </div>
+              <a href="/?read=bestseller-30" class="profile-btn-read">
+                <span>Read Now</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Books to be Purchased (Prominently shows FREE option) -->
+        <div class="profile-p-panel" id="profile-p-panel-available" style="display:none;">
+          <div class="profile-book-list">
+            <div class="profile-book-item">
+              <img src="covers/book-free-9.jpg" alt="The Art of War" class="profile-book-thumb" onerror="this.src='covers/cover-fallback.svg'">
+              <div class="profile-book-details">
+                <span class="profile-badge-free">🌿 100% FREE</span>
+                <h3 class="profile-book-title">The Art of War</h3>
+                <div class="profile-book-author">Sun Tzu &bull; 112 Pages</div>
+                <div class="profile-book-desc">Ancient Chinese tactical and psychological masterpiece.</div>
+              </div>
+              <a href="/?read=bestseller-78" class="profile-btn-free">
+                <span>Read Free</span>
+              </a>
+            </div>
+
+            <div class="profile-book-item">
+              <img src="covers/book-paid-6.jpg" alt="The Adventures of Sherlock Holmes" class="profile-book-thumb" onerror="this.src='covers/cover-fallback.svg'">
+              <div class="profile-book-details">
+                <span class="profile-badge-free">🌿 100% FREE</span>
+                <h3 class="profile-book-title">The Adventures of Sherlock Holmes</h3>
+                <div class="profile-book-author">Sir Arthur Conan Doyle &bull; 307 Pages</div>
+                <div class="profile-book-desc">Twelve classic Victorian detective cases with Dr. Watson.</div>
+              </div>
+              <a href="/?read=bestseller-155" class="profile-btn-free">
+                <span>Read Free</span>
+              </a>
+            </div>
+
+            <div class="profile-book-item">
+              <img src="covers/book-paid-5.jpg" alt="The Great Gatsby" class="profile-book-thumb" onerror="this.src='covers/cover-fallback.svg'">
+              <div class="profile-book-details">
+                <span class="profile-badge-paid">💎 Paid Edition &bull; $12.99</span>
+                <h3 class="profile-book-title">The Great Gatsby</h3>
+                <div class="profile-book-author">F. Scott Fitzgerald &bull; 180 Pages</div>
+                <div class="profile-book-desc">Lavish portrait of the Jazz Age and obsessed love.</div>
+              </div>
+              <a href="/?book=bestseller-1" class="profile-btn-buy">
+                <span>Buy $12.99</span>
+              </a>
+            </div>
+
+            <div class="profile-book-item">
+              <img src="covers/book-paid-4.jpg" alt="The Richest Man in Babylon" class="profile-book-thumb" onerror="this.src='covers/cover-fallback.svg'">
+              <div class="profile-book-details">
+                <span class="profile-badge-paid">💎 Paid Edition &bull; $9.99</span>
+                <h3 class="profile-book-title">The Richest Man in Babylon</h3>
+                <div class="profile-book-author">George S. Clason &bull; 144 Pages</div>
+                <div class="profile-book-desc">Ancient Babylonian financial parables for lifelong wealth.</div>
+              </div>
+              <a href="/?book=bestseller-47" class="profile-btn-buy">
+                <span>Buy $9.99</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
       <!-- Return Navigation Bar -->
       <div class="profile-card-footer-nav">
         <a href="/" class="profile-back-store-btn" id="profile-return-library-btn" style="text-decoration:none;">
@@ -478,6 +833,24 @@
       if (saveAvatarModalBtn) saveAvatarModalBtn.addEventListener('click', saveAvatarSelection);
       const backdropEl = document.getElementById('lirea-avatar-backdrop');
       if (backdropEl) backdropEl.addEventListener('click', closeAvatarModal);
+
+      // Handle profile purchases tabs
+      document.querySelectorAll('.profile-p-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const mode = tab.getAttribute('data-ptab');
+          document.querySelectorAll('.profile-p-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          document.querySelectorAll('.profile-p-panel').forEach(p => {
+            p.classList.remove('active');
+            p.style.display = 'none';
+          });
+          const panel = document.getElementById('profile-p-panel-' + mode);
+          if (panel) {
+            panel.classList.add('active');
+            panel.style.display = 'block';
+          }
+        });
+      });
 
       // Choose Avatar button opens the direct avatars modal
       const openAvatarBtn = document.getElementById('profile-open-avatar-picker-btn');

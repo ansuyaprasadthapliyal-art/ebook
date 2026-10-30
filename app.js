@@ -3240,9 +3240,17 @@ function renderBookshelf() {
   if (heroCarouselSection) {
     heroCarouselSection.style.display = (isHome && !q) ? 'block' : 'none';
   }
+  const hero169Section = document.getElementById('lirea-desktop-hero-16-9');
+  if (hero169Section && activeNavMode === 'recent') {
+    hero169Section.style.display = 'none';
+  }
   const spotlightCard = document.getElementById('gpb-spotlight-card');
   if (spotlightCard) {
-    spotlightCard.style.display = (isHome && !q) ? 'flex' : 'none';
+    spotlightCard.style.display = (isHome && !q && activeNavMode !== 'recent') ? 'flex' : 'none';
+  }
+  const desktopLib = document.getElementById('lirea-desktop-library-section');
+  if (desktopLib) {
+    desktopLib.style.display = (activeNavMode === 'recent') ? 'block' : 'none';
   }
   if (libraryMasterHeader) {
     libraryMasterHeader.style.display = 'none';
@@ -10051,21 +10059,62 @@ function bindUIEvents() {
   if (libraryNavBtn) {
     libraryNavBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      const target = document.getElementById('ph-free-books-section') || document.getElementById('bookshelf-grid');
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const desktopLib = document.getElementById('lirea-desktop-library-section');
+      const hero169 = document.getElementById('lirea-desktop-hero-16-9');
+      const spot = document.getElementById('gpb-spotlight-card');
+      if (desktopLib) {
+        desktopLib.style.display = 'block';
+        if (hero169) hero169.style.display = 'none';
+        if (spot) spot.style.display = 'none';
+        desktopLib.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        const target = document.getElementById('ph-free-books-section') || document.getElementById('bookshelf-grid');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   }
 
-  // URL View parameter handler (e.g. ?view=bestsellers or ?view=library)
+  // Desktop Library Tab Switcher ([Recent] [Purchased] [Free])
+  document.addEventListener('click', (e) => {
+    const dTab = e.target.closest('.lirea-desktop-lib-tab');
+    if (dTab) {
+      const targetMode = dTab.getAttribute('data-dtab');
+      document.querySelectorAll('.lirea-desktop-lib-tab').forEach(t => t.classList.remove('active'));
+      dTab.classList.add('active');
+
+      document.querySelectorAll('.lirea-dtab-panel').forEach(p => {
+        p.classList.remove('active');
+        p.style.display = 'none';
+      });
+
+      const panel = document.getElementById(`lirea-dtab-panel-${targetMode}`);
+      if (panel) {
+        panel.classList.add('active');
+        panel.style.display = 'block';
+      }
+    }
+  });
+
+  // URL View parameter handler (e.g. ?view=bestsellers or ?view=library or ?view=recent)
   try {
     const urlView = new URLSearchParams(window.location.search).get('view');
     if (urlView === 'bestsellers') {
       setTimeout(() => {
         document.getElementById('ph-bestsellers-100-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 500);
-    } else if (urlView === 'library') {
+    } else if (urlView === 'library' || urlView === 'recent') {
       setTimeout(() => {
-        document.getElementById('ph-free-books-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const desktopLib = document.getElementById('lirea-desktop-library-section');
+        const hero169 = document.getElementById('lirea-desktop-hero-16-9');
+        const spot = document.getElementById('gpb-spotlight-card');
+        if (desktopLib) {
+          desktopLib.style.display = 'block';
+          if (hero169) hero169.style.display = 'none';
+          if (spot) spot.style.display = 'none';
+          desktopLib.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          document.getElementById('ph-free-books-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }, 500);
     }
   } catch (e) {}

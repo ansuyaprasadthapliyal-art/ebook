@@ -1160,4 +1160,283 @@
   .lma-menu-signout svg:first-child {
     color: #ef4444;
   }
+
+  /* 11. Profile "Your Purchases & Sanctuary" Component */
+  .lma-purchases-container {
+    background: #141720;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+
+  .lma-purchases-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .lma-purchases-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .lma-purchases-icon {
+    font-size: 22px;
+  }
+
+  .lma-purchases-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 2px 0;
+  }
+
+  .lma-purchases-sub {
+    font-size: 11px;
+    color: #9ca3af;
+    margin: 0;
+  }
+
+  .lma-purchases-counter-badge {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fbbf24;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 9999px;
+  }
+
+  /* Segmented Tabs */
+  .lma-purchases-tabs {
+    display: flex;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+
+  .lma-p-tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #9ca3af;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 8px 4px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+
+  .lma-p-tab.active {
+    background: #6366f1;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+  }
+
+  /* Recent Items */
+  .lma-recent-list,
+  .lma-purchased-list,
+  .lma-available-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .lma-recent-item,
+  .lma-purchased-item,
+  .lma-available-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #1a1e28;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+
+  .lma-recent-thumb,
+  .lma-purchased-thumb,
+  .lma-available-thumb {
+    width: 48px;
+    height: 70px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  }
+
+  .lma-recent-details,
+  .lma-purchased-details,
+  .lma-available-details {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .lma-recent-badge {
+    font-size: 10px;
+    font-weight: 700;
+    color: #60a5fa;
+    margin-bottom: 2px;
+  }
+
+  .lma-recent-title,
+  .lma-purchased-title,
+  .lma-available-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 2px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lma-recent-author,
+  .lma-purchased-author,
+  .lma-available-author {
+    font-size: 11px;
+    color: #9ca3af;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lma-recent-progress-bar-wrap {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    margin: 6px 0 4px 0;
+    overflow: hidden;
+  }
+
+  .lma-recent-progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #a855f7);
+    border-radius: 2px;
+  }
+
+  .lma-recent-loc {
+    font-size: 10px;
+    color: #818cf8;
+  }
+
+  .lma-recent-continue-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+  }
+
+  /* Purchased Tags */
+  .lma-purchased-tag {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #34d399;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+  }
+
+  .lma-purchased-sub {
+    font-size: 10px;
+    color: #f59e0b;
+    margin-top: 2px;
+  }
+
+  .lma-purchased-read-btn {
+    background: #6366f1;
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Available Books & Explicit Free Badges */
+  .lma-available-badge-row {
+    margin-bottom: 2px;
+  }
+
+  .lma-badge-free {
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #10b981;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+  }
+
+  .lma-badge-paid {
+    background: rgba(245, 158, 11, 0.2);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #fbbf24;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .lma-available-desc {
+    font-size: 10.5px;
+    color: #6b7280;
+    margin: 3px 0 0 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .lma-btn-claim-free {
+    background: #059669;
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35);
+  }
+
+  .lma-btn-buy-paid {
+    background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+  }
 }

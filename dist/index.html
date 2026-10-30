@@ -57,11 +57,11 @@
   <link rel="preload" as="image" href="/assets/scene-2-petals-C3XXHsMD.jpg" media="(max-width: 680px)">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script type="module" crossorigin src="/assets/main-DUeT5ew-.js"></script>
+  <script type="module" crossorigin src="/assets/main-C6wWIEvm.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/supabase-Bj5kIqkA.js">
-  <link rel="stylesheet" crossorigin href="/assets/main-DNvHNL_l.css">
-  <link rel="stylesheet" crossorigin href="/assets/style-Cr4dHt7P.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-CL9P48_S.css">
+  <link rel="stylesheet" crossorigin href="/assets/style-DwJWSj1D.css">
 </head>
 <body>
 
@@ -747,6 +747,246 @@
             <!-- Central 3D Interactive Book Carousel -->
             <div class="lirea-3d-stage-wrapper">
               <div id="lirea-3d-carousel-stage" class="lirea-3d-carousel-stage" tabindex="0" role="region" aria-label="Interactive 3D Book Gallery"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================
+             LAPTOP & TABLET "MY LIBRARY" SECTION: CONTINUE READING & SHELVES
+             Prominent Continue Reading Banner & Categorized Shelves for Laptops/Tablets
+             ======================================================== -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10" id="lirea-desktop-library-section" style="display:none;" aria-label="My Library & Continue Reading">
+          <!-- Continue Reading Spotlight Hero Card -->
+          <div class="lirea-continue-hero-card">
+            <div class="lirea-continue-card-badge-row">
+              <span class="lirea-continue-chip-ribbon">📖 CONTINUE READING</span>
+              <span class="lirea-continue-chip-sync">⚡ Synced Across Devices</span>
+            </div>
+            <div class="lirea-continue-hero-content">
+              <div class="lirea-continue-cover-box">
+                <img src="/assets/book-focus-architecture-BRP2fnnb.jpg?v=prev2" alt="The Attention Advantage" class="lirea-continue-cover-img" id="lirea-laptop-continue-cover" onerror="this.src='covers/cover-fallback.svg'">
+                <div class="lirea-continue-cover-status">68% READ</div>
+              </div>
+              <div class="lirea-continue-details-box">
+                <div class="lirea-continue-tier-tag">★ PREMIER MASTER EDITION &bull; UNABRIDGED</div>
+                <h2 class="lirea-continue-book-heading" id="lirea-laptop-continue-title">The Attention Advantage</h2>
+                <p class="lirea-continue-book-sub" id="lirea-laptop-continue-sub">By Shivam Thapliyal &bull; Chapter 4: The Neuro-Architecture of Flow</p>
+                
+                <div class="lirea-continue-progress-container">
+                  <div class="lirea-continue-progress-meta">
+                    <span class="font-bold text-amber-500">Page 42 of 175 (68% Completed)</span>
+                    <span class="text-xs text-stone-400">~14 mins left in chapter</span>
+                  </div>
+                  <div class="lirea-continue-bar-track">
+                    <div class="lirea-continue-bar-fill" style="width: 68%;"></div>
+                  </div>
+                </div>
+
+                <div class="lirea-continue-btn-group">
+                  <button type="button" class="lirea-continue-play-btn" id="lirea-laptop-continue-btn" onclick="if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture', 42);">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <span>Continue Reading</span>
+                  </button>
+                  <button type="button" class="lirea-continue-toc-btn" onclick="if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture', 1);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                    <span>Table of Contents</span>
+                  </button>
+                  <button type="button" class="lirea-continue-start-btn" onclick="if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture', 1);">
+                    <span>Start Over</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Library Sub-Shelves Header & Tabs -->
+          <div class="flex items-center justify-between border-b border-paper-border pb-3 mt-8 mb-6">
+            <div class="flex items-center gap-2 sm:gap-3" id="lirea-desktop-lib-tabs">
+              <button type="button" class="lirea-desktop-lib-tab active" data-dtab="recent">
+                <span>📖 Recent Reading (3)</span>
+              </button>
+              <button type="button" class="lirea-desktop-lib-tab" data-dtab="purchased">
+                <span>💎 Purchased Editions (2)</span>
+              </button>
+              <button type="button" class="lirea-desktop-lib-tab" data-dtab="free">
+                <span>🌿 Free Reads (350+)</span>
+              </button>
+            </div>
+            <button type="button" class="text-xs font-semibold text-paper-caramel hover:underline" onclick="if(window.switchNavMode) window.switchNavMode('home'); else window.location.href='/';">
+              &larr; Back to Full Catalog
+            </button>
+          </div>
+
+          <!-- Panel: Recent Books Grid -->
+          <div id="lirea-dtab-panel-recent" class="lirea-dtab-panel active">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="lirea-desktop-recent-grid">
+              <!-- Recent Book 1 -->
+              <div class="lirea-lib-card">
+                <div class="lirea-lib-card-cover-wrap">
+                  <img src="/assets/book-focus-architecture-BRP2fnnb.jpg?v=prev2" alt="The Attention Advantage" class="lirea-lib-card-cover" onerror="this.src='covers/cover-fallback.svg'">
+                  <span class="lirea-lib-card-badge">68% Done</span>
+                </div>
+                <div class="lirea-lib-card-meta">
+                  <span class="lirea-lib-card-tag">🧠 Mindset &bull; Free Edition</span>
+                  <h3 class="lirea-lib-card-title">The Attention Advantage</h3>
+                  <p class="lirea-lib-card-author">Shivam Thapliyal &bull; Chapter 4</p>
+                  <div class="lirea-lib-card-bar"><div class="lirea-lib-card-fill" style="width: 68%;"></div></div>
+                  <div class="lirea-lib-card-actions">
+                    <button type="button" class="lirea-lib-card-btn-continue" onclick="if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture', 42);">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                      <span>Continue</span>
+                    </button>
+                    <button type="button" class="lirea-lib-card-btn-sec" onclick="if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture', 1);">Details</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recent Book 2 -->
+              <div class="lirea-lib-card">
+                <div class="lirea-lib-card-cover-wrap">
+                  <img src="/assets/book-paid-15-B2eg_fK_.jpg" alt="Meditations" class="lirea-lib-card-cover" onerror="this.src='covers/cover-fallback.svg'">
+                  <span class="lirea-lib-card-badge">32% Done</span>
+                </div>
+                <div class="lirea-lib-card-meta">
+                  <span class="lirea-lib-card-tag">⚔️ Philosophy &bull; Free Classic</span>
+                  <h3 class="lirea-lib-card-title">Meditations</h3>
+                  <p class="lirea-lib-card-author">Marcus Aurelius &bull; Book IV</p>
+                  <div class="lirea-lib-card-bar"><div class="lirea-lib-card-fill" style="width: 32%;"></div></div>
+                  <div class="lirea-lib-card-actions">
+                    <button type="button" class="lirea-lib-card-btn-continue" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-76', 65);">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                      <span>Continue</span>
+                    </button>
+                    <button type="button" class="lirea-lib-card-btn-sec" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-76', 1);">Details</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recent Book 3 -->
+              <div class="lirea-lib-card">
+                <div class="lirea-lib-card-cover-wrap">
+                  <img src="/assets/book-paid-2-DsSvwXH5.jpg" alt="Think and Grow Rich" class="lirea-lib-card-cover" onerror="this.src='covers/cover-fallback.svg'">
+                  <span class="lirea-lib-card-badge">45% Done</span>
+                </div>
+                <div class="lirea-lib-card-meta">
+                  <span class="lirea-lib-card-tag">💎 Purchased Collector Edition</span>
+                  <h3 class="lirea-lib-card-title">Think and Grow Rich</h3>
+                  <p class="lirea-lib-card-author">Napoleon Hill &bull; Step 3</p>
+                  <div class="lirea-lib-card-bar"><div class="lirea-lib-card-fill" style="width: 45%;"></div></div>
+                  <div class="lirea-lib-card-actions">
+                    <button type="button" class="lirea-lib-card-btn-continue" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-30', 88);">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                      <span>Continue</span>
+                    </button>
+                    <button type="button" class="lirea-lib-card-btn-sec" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-30', 1);">Details</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel: Purchased Editions Grid -->
+          <div id="lirea-dtab-panel-purchased" class="lirea-dtab-panel" style="display:none;">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="lirea-desktop-purchased-grid">
+              <!-- Purchased 1 -->
+              <div class="lirea-lib-card">
+                <div class="lirea-lib-card-cover-wrap">
+                  <img src="/assets/book-focus-architecture-BRP2fnnb.jpg?v=prev2" alt="The Attention Advantage" class="lirea-lib-card-cover" onerror="this.src='covers/cover-fallback.svg'">
+                  <span class="lirea-lib-card-badge" style="background:#059669;">✓ Unlocked</span>
+                </div>
+                <div class="lirea-lib-card-meta">
+                  <span class="lirea-lib-card-tag" style="color:#059669;">✓ Lifetime Sanctuary Access</span>
+                  <h3 class="lirea-lib-card-title">The Attention Advantage</h3>
+                  <p class="lirea-lib-card-author">Shivam Thapliyal &bull; 175 Pages</p>
+                  <p class="text-xs text-stone-500 mt-1">Full premier edition with unrestricted offline &amp; audio access.</p>
+                  <div class="lirea-lib-card-actions mt-3">
+                    <button type="button" class="lirea-lib-card-btn-read" onclick="if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture');">
+                      <span>Read Now</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Purchased 2 -->
+              <div class="lirea-lib-card">
+                <div class="lirea-lib-card-cover-wrap">
+                  <img src="/assets/book-paid-2-DsSvwXH5.jpg" alt="Think and Grow Rich" class="lirea-lib-card-cover" onerror="this.src='covers/cover-fallback.svg'">
+                  <span class="lirea-lib-card-badge" style="background:#059669;">✓ Owned</span>
+                </div>
+                <div class="lirea-lib-card-meta">
+                  <span class="lirea-lib-card-tag" style="color:#059669;">✓ Permanent License</span>
+                  <h3 class="lirea-lib-card-title">Think and Grow Rich</h3>
+                  <p class="lirea-lib-card-author">Napoleon Hill &bull; 238 Pages</p>
+                  <p class="text-xs text-stone-500 mt-1">Full 200+ page collector edition with restored typography.</p>
+                  <div class="lirea-lib-card-actions mt-3">
+                    <button type="button" class="lirea-lib-card-btn-read" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-30');">
+                      <span>Read Now</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel: Claimed Free Editions Grid -->
+          <div id="lirea-dtab-panel-free" class="lirea-dtab-panel" style="display:none;">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="lirea-desktop-free-grid">
+              <!-- Free 1 -->
+              <div class="lirea-lib-card">
+                <div class="lirea-lib-card-cover-wrap">
+                  <img src="/assets/book-free-9-D6Tgiuv7.jpg" alt="The Art of War" class="lirea-lib-card-cover" onerror="this.src='covers/cover-fallback.svg'">
+                  <span class="lirea-lib-card-badge" style="background:#10b981;">🌿 100% Free</span>
+                </div>
+                <div class="lirea-lib-card-meta">
+                  <span class="lirea-lib-card-tag" style="color:#10b981;">🌿 Zero Subscription &bull; Free</span>
+                  <h3 class="lirea-lib-card-title">The Art of War</h3>
+                  <p class="lirea-lib-card-author">Sun Tzu &bull; 112 Pages</p>
+                  <p class="text-xs text-stone-500 mt-1">Masterwork on tactics, psychology, and strategic patience.</p>
+                  <div class="lirea-lib-card-actions mt-3">
+                    <button type="button" class="lirea-lib-card-btn-free" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-78');">
+                      <span>Read Free</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Free 2 -->
+              <div class="lirea-lib-card">
+                <div class="lirea-lib-card-cover-wrap">
+                  <img src="/assets/book-paid-6-yInA9Rz9.jpg" alt="The Adventures of Sherlock Holmes" class="lirea-lib-card-cover" onerror="this.src='covers/cover-fallback.svg'">
+                  <span class="lirea-lib-card-badge" style="background:#10b981;">🌿 100% Free</span>
+                </div>
+                <div class="lirea-lib-card-meta">
+                  <span class="lirea-lib-card-tag" style="color:#10b981;">🌿 Zero Subscription &bull; Free</span>
+                  <h3 class="lirea-lib-card-title">The Adventures of Sherlock Holmes</h3>
+                  <p class="lirea-lib-card-author">Sir Arthur Conan Doyle &bull; 307 Pages</p>
+                  <p class="text-xs text-stone-500 mt-1">Twelve classic Victorian detective cases with Dr. Watson.</p>
+                  <div class="lirea-lib-card-actions mt-3">
+                    <button type="button" class="lirea-lib-card-btn-free" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-155');">
+                      <span>Read Free</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Free 3 -->
+              <div class="lirea-lib-card">
+                <div class="lirea-lib-card-cover-wrap">
+                  <img src="/assets/book-free-12-juxXntx1.jpg" alt="The Time Machine" class="lirea-lib-card-cover" onerror="this.src='covers/cover-fallback.svg'">
+                  <span class="lirea-lib-card-badge" style="background:#10b981;">🌿 100% Free</span>
+                </div>
+                <div class="lirea-lib-card-meta">
+                  <span class="lirea-lib-card-tag" style="color:#10b981;">🌿 Zero Subscription &bull; Free</span>
+                  <h3 class="lirea-lib-card-title">The Time Machine</h3>
+                  <p class="lirea-lib-card-author">H. G. Wells &bull; 118 Pages</p>
+                  <p class="text-xs text-stone-500 mt-1">Pioneering journey to the year 802,701 AD.</p>
+                  <div class="lirea-lib-card-actions mt-3">
+                    <button type="button" class="lirea-lib-card-btn-free" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-67');">
+                      <span>Read Free</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>

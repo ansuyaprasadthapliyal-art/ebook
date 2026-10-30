@@ -117,13 +117,15 @@ export function openAdminGateModal() {
   if (errDiv) errDiv.style.display = 'none';
   if (pass) {
     pass.value = '';
-    // Prevent any browser autofill from popping in
-    setTimeout(() => {
-      if (pass) {
-        pass.value = '';
-        pass.focus();
-      }
-    }, 40);
+    // Aggressively neutralize any browser password manager autofill
+    [20, 100, 300].forEach(delay => {
+      setTimeout(() => {
+        if (pass && pass.value && pass.dataset.userTyped !== 'true') {
+          pass.value = '';
+        }
+        if (delay === 20) pass.focus();
+      }, delay);
+    });
   }
 }
 
@@ -193,17 +195,18 @@ function createAdminGateModal() {
         text-align: center; font-weight: 500;
       "></div>
 
-      <!-- Sacrificial inputs to neutralize browser password manager autofill -->
-      <form id="admin-gate-form" autocomplete="off" style="display: flex; flex-direction: column; gap: 18px;">
-        <input type="text" name="fake_username_prevent_autofill" style="display:none!important;position:absolute;left:-9999px;" tabindex="-1" autocomplete="off">
-        <input type="password" name="fake_password_prevent_autofill" style="display:none!important;position:absolute;left:-9999px;" tabindex="-1" autocomplete="new-password">
-
+      <!-- Secure Non-Form Container to prevent browser password managers from auto-filling saved credentials -->
+      <div id="admin-gate-form" style="display: flex; flex-direction: column; gap: 18px;">
         <div>
           <label for="admin-gate-password" style="display: block; font-size: 0.82rem; font-weight: 600; color: #e5e7eb; margin-bottom: 8px; letter-spacing: 0.2px;">
             Master Security Key
           </label>
           <div style="position: relative;">
-            <input type="password" id="admin-gate-password" name="master_sec_token" required autocomplete="new-password"
+            <input type="password" id="admin-gate-password" name="lirea_sys_key_token" required
+              autocomplete="new-password"
+              data-lpignore="true"
+              data-1p-ignore="true"
+              data-form-type="other"
               placeholder="Enter Master Security Key..."
               value=""
               style="
@@ -220,7 +223,7 @@ function createAdminGateModal() {
           </div>
         </div>
 
-        <button type="submit" id="admin-gate-submit-btn" style="
+        <button type="button" id="admin-gate-submit-btn" style="
           margin-top: 6px; width: 100%; padding: 14px; border-radius: 12px; border: none;
           background: linear-gradient(135deg, #f25c05 0%, #ea580c 50%, #d97706 100%);
           color: #ffffff; font-weight: 700; font-size: 0.96rem; cursor: pointer;
@@ -228,7 +231,7 @@ function createAdminGateModal() {
         ">
           Unlock Master Dashboard
         </button>
-      </form>
+      </div>
     </div>
   `;
 
@@ -240,6 +243,11 @@ function createAdminGateModal() {
 
   const toggleBtn = el.querySelector('#admin-gate-toggle-visibility');
   const passInput = el.querySelector('#admin-gate-password');
+  if (passInput) {
+    passInput.addEventListener('input', () => {
+      passInput.dataset.userTyped = 'true';
+    });
+  }
   if (toggleBtn && passInput) {
     toggleBtn.addEventListener('click', () => {
       const isPass = passInput.type === 'password';
@@ -248,30 +256,38 @@ function createAdminGateModal() {
     });
   }
 
-  const form = el.querySelector('#admin-gate-form');
   const errDiv = el.querySelector('#admin-gate-error');
   const submitBtn = el.querySelector('#admin-gate-submit-btn');
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  const doSubmit = async () => {
     errDiv.style.display = 'none';
     submitBtn.disabled = true;
     submitBtn.style.opacity = '0.7';
     submitBtn.textContent = 'Verifying Security Key...';
 
-    const passVal = (passInput ? passInput.value : '').trim();
+    const key = passInput.value;
 
     try {
-      await authenticateAdmin(passVal);
+      await authenticateAdmin(key);
       closeAdminGateModal();
       showAdminERP();
     } catch (err) {
-      errDiv.textContent = err.message || 'Authentication failed.';
+      errDiv.textContent = err.message || 'Access Denied: Invalid Security Key.';
       errDiv.style.display = 'block';
+      passInput.value = '';
+      passInput.focus();
     } finally {
       submitBtn.disabled = false;
       submitBtn.style.opacity = '1';
       submitBtn.textContent = 'Unlock Master Dashboard';
+    }
+  };
+
+  submitBtn.addEventListener('click', doSubmit);
+  passInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      doSubmit();
     }
   });
 

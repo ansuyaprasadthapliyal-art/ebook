@@ -391,6 +391,9 @@ export class MobileApp {
           <p class="lma-profile-email" id="lma-profile-email">shivamthapliyal9510@gmail.com</p>
         </header>
 
+        <!-- Dedicated "Your Purchases" Section (Recent Books with Continue, Purchased Editions, and Available to Buy/Claim) -->
+        ${this.renderProfilePurchasesSection()}
+
         <div class="lma-profile-menu">
           <button type="button" class="lma-menu-item" id="lma-menu-account">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
@@ -526,6 +529,256 @@ export class MobileApp {
         <button type="button" class="lma-lib-open-btn" data-read="${b.id}">Read</button>
       </div>
     `).join('');
+  }
+
+  /* ========================================================
+     MOBILE PROFILE: YOUR PURCHASES & LIBRARY COMPONENT
+     - Recent Books with instant "Continue" action
+     - Purchased Editions (unlocked passes & owned books)
+     - Books to be Purchased: Explicitly shows "FREE" option
+     ======================================================== */
+  renderProfilePurchasesSection() {
+    return `
+      <section class="lma-purchases-container" id="lma-purchases-container">
+        <div class="lma-purchases-header">
+          <div class="lma-purchases-header-left">
+            <div class="lma-purchases-icon">🛍️</div>
+            <div>
+              <h2 class="lma-purchases-title">Your Purchases &amp; Sanctuary</h2>
+              <p class="lma-purchases-sub">Active reading progress &amp; owned master editions</p>
+            </div>
+          </div>
+          <span class="lma-purchases-counter-badge" id="lma-purchases-counter">Synced</span>
+        </div>
+
+        <!-- Segmented Tab Switcher -->
+        <div class="lma-purchases-tabs" role="tablist">
+          <button type="button" class="lma-p-tab active" data-ptab="recent">
+            <span>📖 Recent Reads</span>
+          </button>
+          <button type="button" class="lma-p-tab" data-ptab="purchased">
+            <span>💎 Purchased</span>
+          </button>
+          <button type="button" class="lma-p-tab" data-ptab="available">
+            <span>📚 Books to Buy</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Recent Books with "Continue" button -->
+        <div class="lma-p-panel active" id="lma-p-panel-recent">
+          ${this.renderProfileRecentBooks()}
+        </div>
+
+        <!-- Panel 2: Purchased Books -->
+        <div class="lma-p-panel" id="lma-p-panel-purchased" style="display:none;">
+          ${this.renderProfilePurchasedBooks()}
+        </div>
+
+        <!-- Panel 3: Books to be Purchased (Prominently shows "FREE" option) -->
+        <div class="lma-p-panel" id="lma-p-panel-available" style="display:none;">
+          ${this.renderProfileAvailableBooks()}
+        </div>
+      </section>
+    `;
+  }
+
+  renderProfileRecentBooks() {
+    const recents = [
+      {
+        id: 'book-focus-architecture',
+        title: 'The Attention Advantage',
+        author: 'Shivam Thapliyal',
+        coverUrl: 'covers/book-focus-architecture.jpg',
+        progress: 68,
+        chapter: 'Chapter 4: The Focused State',
+        page: 42,
+        totalPages: 175
+      },
+      {
+        id: 'bestseller-76',
+        title: 'Meditations',
+        author: 'Marcus Aurelius',
+        coverUrl: 'covers/book-paid-15.jpg',
+        progress: 32,
+        chapter: 'Book IV: The Inner Citadel',
+        page: 65,
+        totalPages: 204
+      },
+      {
+        id: 'bestseller-30',
+        title: 'Think and Grow Rich',
+        author: 'Napoleon Hill',
+        coverUrl: 'covers/book-paid-2.jpg',
+        progress: 45,
+        chapter: 'Step 3: Auto-Suggestion',
+        page: 88,
+        totalPages: 238
+      }
+    ];
+
+    return `
+      <div class="lma-recent-list">
+        ${recents.map(b => `
+          <div class="lma-recent-item" data-book-id="${b.id}">
+            <img src="${b.coverUrl}" alt="${b.title}" class="lma-recent-thumb" onerror="this.src='covers/cover-fallback.svg'" />
+            <div class="lma-recent-details">
+              <div class="lma-recent-badge">📖 In Progress · ${b.progress}%</div>
+              <h3 class="lma-recent-title">${b.title}</h3>
+              <div class="lma-recent-author">${b.author}</div>
+              <div class="lma-recent-progress-bar-wrap">
+                <div class="lma-recent-progress-bar-fill" style="width: ${b.progress}%;"></div>
+              </div>
+              <div class="lma-recent-loc">${b.chapter} &bull; Page ${b.page} of ${b.totalPages}</div>
+            </div>
+            <button type="button" class="lma-recent-continue-btn" data-continue-book="${b.id}" data-page="${b.page}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Continue</span>
+            </button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  renderProfilePurchasedBooks() {
+    let purchasedIds = [];
+    try {
+      purchasedIds = JSON.parse(localStorage.getItem('lirea_purchased_books_v1') || '[]');
+    } catch(e) {}
+
+    const purchased = [
+      {
+        id: 'book-focus-architecture',
+        title: 'The Attention Advantage',
+        author: 'Shivam Thapliyal',
+        coverUrl: 'covers/book-focus-architecture.jpg',
+        type: 'Premier Master Edition',
+        status: '✓ Lifetime Unlocked',
+        pages: '175 Pages'
+      },
+      {
+        id: 'bestseller-30',
+        title: 'Think and Grow Rich',
+        author: 'Napoleon Hill',
+        coverUrl: 'covers/book-paid-2.jpg',
+        type: 'Gold Collector Edition',
+        status: '✓ Purchased & Owned',
+        pages: '238 Pages'
+      }
+    ];
+
+    return `
+      <div class="lma-purchased-list">
+        ${purchased.map(b => `
+          <div class="lma-purchased-item" data-book-id="${b.id}">
+            <img src="${b.coverUrl}" alt="${b.title}" class="lma-purchased-thumb" onerror="this.src='covers/cover-fallback.svg'" />
+            <div class="lma-purchased-details">
+              <span class="lma-purchased-tag">${b.status}</span>
+              <h3 class="lma-purchased-title">${b.title}</h3>
+              <div class="lma-purchased-author">${b.author} &bull; ${b.pages}</div>
+              <div class="lma-purchased-sub">${b.type}</div>
+            </div>
+            <button type="button" class="lma-purchased-read-btn" data-read="${b.id}">
+              <span>Read Now</span>
+            </button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  renderProfileAvailableBooks() {
+    const available = [
+      {
+        id: 'bestseller-78',
+        title: 'The Art of War',
+        author: 'Sun Tzu',
+        coverUrl: 'covers/book-free-9.jpg',
+        isFree: true,
+        priceDisplay: 'FREE',
+        badge: '🌿 100% Free',
+        desc: 'Ancient Chinese tactical masterpiece and psychological strategy.'
+      },
+      {
+        id: 'bestseller-155',
+        title: 'The Adventures of Sherlock Holmes',
+        author: 'Sir Arthur Conan Doyle',
+        coverUrl: 'covers/book-paid-6.jpg',
+        isFree: true,
+        priceDisplay: 'FREE',
+        badge: '🌿 100% Free',
+        desc: 'Twelve classic Victorian mysteries solved by Sherlock Holmes.'
+      },
+      {
+        id: 'bestseller-1',
+        title: 'The Great Gatsby',
+        author: 'F. Scott Fitzgerald',
+        coverUrl: 'covers/book-paid-5.jpg',
+        isFree: false,
+        priceDisplay: '$12.99',
+        badge: '💎 Paid Edition',
+        desc: 'Unabridged Jazz Age collector edition with restored typography.'
+      },
+      {
+        id: 'bestseller-47',
+        title: 'The Richest Man in Babylon',
+        author: 'George S. Clason',
+        coverUrl: 'covers/book-paid-4.jpg',
+        isFree: false,
+        priceDisplay: '$9.99',
+        badge: '💎 Paid Edition',
+        desc: 'Classic Babylonian parables on compound wealth creation.'
+      },
+      {
+        id: 'bestseller-67',
+        title: 'The Time Machine',
+        author: 'H. G. Wells',
+        coverUrl: 'covers/book-free-12.jpg',
+        isFree: true,
+        priceDisplay: 'FREE',
+        badge: '🌿 100% Free',
+        desc: 'Pioneering journey to the year 802,701 AD and the Eloi world.'
+      },
+      {
+        id: 'bestseller-85',
+        title: 'Siddhartha',
+        author: 'Hermann Hesse',
+        coverUrl: 'covers/book-paid-8.jpg',
+        isFree: true,
+        priceDisplay: 'FREE',
+        badge: '🌿 100% Free',
+        desc: 'Spiritual awakening and inner stillness on the sacred river.'
+      }
+    ];
+
+    return `
+      <div class="lma-available-list">
+        ${available.map(b => `
+          <div class="lma-available-item" data-book-id="${b.id}">
+            <img src="${b.coverUrl}" alt="${b.title}" class="lma-available-thumb" onerror="this.src='covers/cover-fallback.svg'" />
+            <div class="lma-available-details">
+              <div class="lma-available-badge-row">
+                ${b.isFree 
+                  ? `<span class="lma-badge-free">${b.badge}</span>` 
+                  : `<span class="lma-badge-paid">${b.badge} &bull; ${b.priceDisplay}</span>`}
+              </div>
+              <h3 class="lma-available-title">${b.title}</h3>
+              <div class="lma-available-author">${b.author}</div>
+              <p class="lma-available-desc">${b.desc}</p>
+            </div>
+            ${b.isFree ? `
+              <button type="button" class="lma-btn-claim-free" data-claim-free="${b.id}">
+                <span>Read Free</span>
+              </button>
+            ` : `
+              <button type="button" class="lma-btn-buy-paid" data-buy-book="${b.id}">
+                <span>Buy ${b.priceDisplay}</span>
+              </button>
+            `}
+          </div>
+        `).join('')}
+      </div>
+    `;
   }
 
   openBookDetail(book) {
@@ -841,6 +1094,61 @@ export class MobileApp {
       // 13. Top Avatar click -> switch to profile tab
       if (e.target.closest('#lma-top-avatar-btn')) {
         this.switchTab('profile');
+        return;
+      }
+
+      // 13b. Profile "Your Purchases" Tab Switcher
+      const pTab = e.target.closest('.lma-p-tab');
+      if (pTab) {
+        const targetTab = pTab.getAttribute('data-ptab');
+        document.querySelectorAll('.lma-p-tab').forEach(t => t.classList.remove('active'));
+        pTab.classList.add('active');
+
+        document.querySelectorAll('.lma-p-panel').forEach(p => {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        });
+
+        const activePanel = document.getElementById(`lma-p-panel-${targetTab}`);
+        if (activePanel) {
+          activePanel.classList.add('active');
+          activePanel.style.display = 'block';
+        }
+        return;
+      }
+
+      // 13c. Continue Book Button inside Profile Purchases
+      const continueBtn = e.target.closest('[data-continue-book]');
+      if (continueBtn) {
+        const bookId = continueBtn.getAttribute('data-continue-book');
+        const page = parseInt(continueBtn.getAttribute('data-page') || '1', 10);
+        if (typeof window.openBookInReader === 'function') {
+          window.openBookInReader(bookId, page);
+        }
+        return;
+      }
+
+      // 13d. Claim Free Book Button
+      const claimFreeBtn = e.target.closest('[data-claim-free]');
+      if (claimFreeBtn) {
+        const bookId = claimFreeBtn.getAttribute('data-claim-free');
+        if (typeof window.openBookInReader === 'function') {
+          window.openBookInReader(bookId, 1);
+        }
+        return;
+      }
+
+      // 13e. Buy Paid Book Button
+      const buyPaidBtn = e.target.closest('[data-buy-book]');
+      if (buyPaidBtn) {
+        const bookId = buyPaidBtn.getAttribute('data-buy-book');
+        const books = window.libraryBooks || MOBILE_BOOKS;
+        const book = books.find(b => b.id === bookId);
+        if (book && typeof window.openPurchaseModal === 'function') {
+          window.openPurchaseModal(book);
+        } else if (typeof window.openBookInReader === 'function') {
+          window.openBookInReader(bookId, 1);
+        }
         return;
       }
 
