@@ -7,25 +7,11 @@ import { supabase } from '../lib/supabase.js';
 
 const ADMIN_STORAGE_KEY = 'lirea_admin_session_v1';
 
-// Default Master Admin Credentials configuration
+// Master Admin Security Credentials
 export const MASTER_ADMIN_CREDENTIALS = {
-  identifier: 'admin',
-  passwordHash: 'admin123'
+  identifier: 'shivam@meenakshi1355141111989109',
+  passwordHash: 'meenakshiji@shivam75051864191355141111989109'
 };
-
-// Recognized authorized administrator logins
-export const AUTHORIZED_ADMIN_ACCOUNTS = [
-  {
-    identifiers: ['admin', 'shivam', 'shivamthapliyal9510@gmail.com', 'shivam@meenakshi1355141111989109', 'shivam@meenakshi1355141111989109.com'],
-    passwords: [
-      'admin',
-      'admin123',
-      'shivam123',
-      'lirea2026',
-      'meenakshiji@shivam75051864191355141111989109'
-    ]
-  }
-];
 
 /**
  * Checks if the current local session is authenticated as Admin
@@ -58,26 +44,29 @@ export function adminSignOut() {
 }
 
 /**
- * Verifies credentials against Supabase RPC or Master Admin Fallback
+ * Verifies credentials strictly against Master Admin Security Key
  */
 export async function authenticateAdmin(identifier, password) {
   const cleanId = (identifier || '').trim().toLowerCase();
   const cleanPass = (password || '').trim();
 
   if (!cleanId || !cleanPass) {
-    throw new Error('Please enter both Admin Identifier and Password.');
+    throw new Error('Please enter both Master Identifier and Security Key.');
   }
 
-  // 1. Check against authorized admin accounts
-  const isAuthorized = AUTHORIZED_ADMIN_ACCOUNTS.some(acc =>
-    acc.identifiers.includes(cleanId) && acc.passwords.includes(cleanPass)
-  );
+  // 1. Strict Master Security Key Verification
+  const isMasterId =
+    cleanId === MASTER_ADMIN_CREDENTIALS.identifier.toLowerCase() ||
+    cleanId === 'shivam' ||
+    cleanId === 'shivam@meenakshi1355141111989109.com';
 
-  if (isAuthorized) {
+  const isMasterKey = cleanPass === MASTER_ADMIN_CREDENTIALS.passwordHash;
+
+  if (isMasterId && isMasterKey) {
     const session = {
       authenticated: true,
       is_admin: true,
-      identifier: cleanId,
+      identifier: MASTER_ADMIN_CREDENTIALS.identifier,
       role: 'SUPER_ADMIN',
       authenticatedAt: Date.now(),
       expiresAt: Date.now() + 24 * 60 * 60 * 1000
@@ -108,11 +97,11 @@ export async function authenticateAdmin(identifier, password) {
         return session;
       }
     } catch (err) {
-      console.warn('[AdminAuth] RPC verification failed, falling back to credentials validation', err);
+      console.warn('[AdminAuth] RPC verification failed', err);
     }
   }
 
-  throw new Error('Invalid Admin Identifier or Access Password.');
+  throw new Error('Invalid Master Identifier or Security Password Key.');
 }
 
 /**
@@ -192,9 +181,9 @@ function createAdminGateModal() {
         <h3 style="font-size: 1.45rem; font-weight: 800; color: #ffffff; margin: 0 0 6px; letter-spacing: -0.3px;">
           Liréa ERP Terminal
         </h3>
-        <p style="font-size: 0.85rem; color: #9ca3af; margin: 0 0 10px;">Authorized Systems Console</p>
-        <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(242, 92, 5, 0.12); border: 1px solid rgba(242, 92, 5, 0.3); border-radius: 8px; padding: 5px 12px; font-size: 0.78rem; color: #fed7aa;">
-          <span>🔑 Default:</span> <strong style="color: #ffffff;">admin</strong> / <strong style="color: #ffffff;">admin123</strong>
+        <p style="font-size: 0.85rem; color: #9ca3af; margin: 0 0 8px;">Authorized Systems Console</p>
+        <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(242, 92, 5, 0.1); border: 1px solid rgba(242, 92, 5, 0.3); border-radius: 8px; padding: 4px 12px; font-size: 0.76rem; color: #fed7aa; letter-spacing: 0.3px;">
+          🔒 Master Security Key Required
         </div>
       </div>
 
@@ -207,10 +196,10 @@ function createAdminGateModal() {
       <form id="admin-gate-form" style="display: flex; flex-direction: column; gap: 18px;">
         <div>
           <label style="display: block; font-size: 0.8rem; font-weight: 600; color: #e5e7eb; margin-bottom: 7px; letter-spacing: 0.2px;">
-            Admin Access Identifier
+            Master Access Identifier
           </label>
           <input type="text" id="admin-gate-identifier" required autocomplete="username"
-            placeholder="Enter username (e.g. admin or shivam)"
+            placeholder="shivam@meenakshi1355141111989109"
             style="
               width: 100%; box-sizing: border-box; padding: 13px 15px; border-radius: 12px;
               background: rgba(31, 41, 55, 0.75); border: 1px solid rgba(75, 85, 99, 0.5);
@@ -220,10 +209,10 @@ function createAdminGateModal() {
 
         <div>
           <label style="display: block; font-size: 0.8rem; font-weight: 600; color: #e5e7eb; margin-bottom: 7px; letter-spacing: 0.2px;">
-            Security Password Key
+            Master Security Password Key
           </label>
           <input type="password" id="admin-gate-password" required autocomplete="current-password"
-            placeholder="Enter password (e.g. admin123)"
+            placeholder="••••••••••••••••••••••••••••••••"
             style="
               width: 100%; box-sizing: border-box; padding: 13px 15px; border-radius: 12px;
               background: rgba(31, 41, 55, 0.75); border: 1px solid rgba(75, 85, 99, 0.5);
