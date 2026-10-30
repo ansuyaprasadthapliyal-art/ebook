@@ -187,20 +187,16 @@ function initInventoryBarChart() {
   const tooltip = document.getElementById('admin-inventory-tooltip');
   if (!barsWrap) return;
 
-  const monthsData = [
-    { m: 'Jan', inVal: 20, outVal: 15, stock: 45, inText: '28.4k', outText: '1,800', stockText: '18,400' },
-    { m: 'Feb', inVal: 28, outVal: 22, stock: 52, inText: '34.2k', outText: '2,400', stockText: '21,000' },
-    { m: 'Mar', inVal: 15, outVal: 30, stock: 40, inText: '19.8k', outText: '3,500', stockText: '19,200' },
-    { m: 'Apr', inVal: 35, outVal: 20, stock: 65, inText: '48.1k', outText: '2,300', stockText: '24,500' },
-    { m: 'May', inVal: 22, outVal: 18, stock: 48, inText: '32.6k', outText: '2,100', stockText: '22,800' },
-    { m: 'Jun', inVal: 40, outVal: 35, stock: 75, inText: '54.2k', outText: '4,100', stockText: '28,400' },
-    { m: 'Jul', inVal: 25, outVal: 24, stock: 50, inText: '38.0k', outText: '2,900', stockText: '23,100' },
-    { m: 'Aug', inVal: 30, outVal: 28, stock: 58, inText: '42.7k', outText: '3,200', stockText: '25,600' },
-    { m: 'Sep', inVal: 18, outVal: 15, stock: 38, inText: '29.4k', outText: '1,900', stockText: '20,300' },
-    { m: 'Oct', inVal: 48, outVal: 38, stock: 85, inText: '62.3k', outText: '4,732', stockText: '32,041' },
-    { m: 'Nov', inVal: 24, outVal: 20, stock: 46, inText: '35.9k', outText: '2,300', stockText: '22,400' },
-    { m: 'Dec', inVal: 32, outVal: 28, stock: 60, inText: '46.8k', outText: '3,100', stockText: '26,100' }
-  ];
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthsData = months.map(m => ({
+    m,
+    inVal: 0,
+    outVal: 0,
+    stock: 6,
+    inText: '0',
+    outText: '0',
+    stockText: '311 Editions Ready'
+  }));
 
   barsWrap.innerHTML = '';
 
@@ -211,19 +207,19 @@ function initInventoryBarChart() {
 
     col.innerHTML = `
       <div class="admin-bar-group">
-        <div class="admin-bar in" style="height: ${d.inVal * 1.5}px;"></div>
-        <div class="admin-bar out" style="height: ${d.outVal * 1.5}px;"></div>
-        <div class="admin-bar val" style="height: ${d.stock * 1.8}px;"></div>
+        <div class="admin-bar in" style="height: 0px;"></div>
+        <div class="admin-bar out" style="height: 0px;"></div>
+        <div class="admin-bar val" style="height: ${d.stock * 2}px; opacity: 0.35;"></div>
       </div>
       <span class="admin-month-label">${d.m}</span>
     `;
 
     col.addEventListener('mouseenter', () => {
       if (tooltip) {
-        tooltip.querySelector('.admin-tooltip-month').textContent = d.m;
-        tooltip.querySelectorAll('.admin-tooltip-val')[0].textContent = d.inText;
-        tooltip.querySelectorAll('.admin-tooltip-val')[1].textContent = d.outText;
-        tooltip.querySelectorAll('.admin-tooltip-val')[2].textContent = d.stockText;
+        tooltip.querySelector('.admin-tooltip-month').textContent = `${d.m} (Pre-Launch)`;
+        tooltip.querySelectorAll('.admin-tooltip-val')[0].textContent = '0';
+        tooltip.querySelectorAll('.admin-tooltip-val')[1].textContent = '0';
+        tooltip.querySelectorAll('.admin-tooltip-val')[2].textContent = '311 Editions Indexed';
         
         const rect = col.getBoundingClientRect();
         const parentRect = barsWrap.getBoundingClientRect();
@@ -244,7 +240,7 @@ function initRadialGauge() {
   if (!ticksGroup) return;
 
   const totalTicks = 38;
-  const activeTicks = Math.round(totalTicks * 0.47); // 47%
+  const activeTicks = 0; // 0.0% Pre-launch progress
   const cx = 130;
   const cy = 130;
   const rInner = 80;
@@ -261,7 +257,7 @@ function initRadialGauge() {
     const x2 = cx + rOuter * Math.cos(angleRad);
     const y2 = cy - rOuter * Math.sin(angleRad);
 
-    const isActive = i <= activeTicks;
+    const isActive = i <= activeTicks && activeTicks > 0;
     const color = isActive ? '#10b981' : 'var(--admin-border)';
     const strokeWidth = 2.4;
 
