@@ -437,8 +437,88 @@
       .browse-title { font-size: 2.1rem; }
       .browse-controls { flex-direction: column; align-items: stretch; }
       .browse-sort-wrap { justify-content: space-between; }
-      .browse-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
-      .browse-card-cover-wrap { height: 260px; padding: 12px; }
+    }
+
+    @media (max-width: 640px) {
+      html, body {
+        background-color: #0d1117 !important;
+        color: #f1f5f9 !important;
+      }
+      .browse-main {
+        padding-top: 84px !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+      }
+      .browse-title {
+        font-size: 1.85rem !important;
+        color: #ffffff !important;
+      }
+      .browse-subtitle {
+        color: #94a3b8 !important;
+        font-size: 0.90rem !important;
+      }
+      .browse-badge {
+        background: rgba(245, 158, 11, 0.15) !important;
+        color: #f59e0b !important;
+      }
+      .browse-pill {
+        background: #161d27 !important;
+        color: #94a3b8 !important;
+        border-color: #212c3d !important;
+      }
+      .browse-pill.active {
+        background: #ffffff !important;
+        color: #0b0f17 !important;
+      }
+      .browse-sort-select {
+        background: #161d27 !important;
+        color: #f1f5f9 !important;
+        border-color: #212c3d !important;
+      }
+      .browse-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px 10px !important;
+      }
+      .browse-card {
+        background: #161d27 !important;
+        border-color: #212c3d !important;
+      }
+      .browse-card-cover-wrap {
+        height: 180px !important;
+        background: #0d1117 !important;
+        padding: 6px !important;
+      }
+      .browse-card-title {
+        color: #ffffff !important;
+      }
+      .browse-card-author {
+        color: #94a3b8 !important;
+      }
+      .browse-btn-primary {
+        background: #2563eb !important;
+        color: #ffffff !important;
+      }
+      .browse-btn-secondary {
+        background: #212c3d !important;
+        color: #ffffff !important;
+        border-color: transparent !important;
+      }
+      .browse-load-more-btn {
+        background: #161d27 !important;
+        color: #ffffff !important;
+        border-color: #212c3d !important;
+      }
+      .browse-count-label {
+        color: #94a3b8 !important;
+      }
+      .browse-footer {
+        background: #0d1117 !important;
+        border-top-color: #212c3d !important;
+        color: #64748b !important;
+      }
+      .browse-footer a {
+        color: #94a3b8 !important;
+      }
     }
   </style>
 </head>
