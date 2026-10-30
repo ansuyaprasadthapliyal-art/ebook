@@ -181,10 +181,7 @@ function createAdminGateModal() {
         <h3 style="font-size: 1.45rem; font-weight: 800; color: #ffffff; margin: 0 0 6px; letter-spacing: -0.3px;">
           Liréa ERP Terminal
         </h3>
-        <p style="font-size: 0.85rem; color: #9ca3af; margin: 0 0 8px;">Authorized Systems Console</p>
-        <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(242, 92, 5, 0.1); border: 1px solid rgba(242, 92, 5, 0.3); border-radius: 8px; padding: 4px 12px; font-size: 0.76rem; color: #fed7aa; letter-spacing: 0.3px;">
-          🔒 Master Security Key Required
-        </div>
+        <p style="font-size: 0.85rem; color: #9ca3af; margin: 0;">Authorized Systems Console</p>
       </div>
 
       <div id="admin-gate-error" style="
@@ -196,10 +193,10 @@ function createAdminGateModal() {
       <form id="admin-gate-form" style="display: flex; flex-direction: column; gap: 18px;">
         <div>
           <label style="display: block; font-size: 0.8rem; font-weight: 600; color: #e5e7eb; margin-bottom: 7px; letter-spacing: 0.2px;">
-            Master Access Identifier
+            Access Identifier
           </label>
-          <input type="text" id="admin-gate-identifier" required autocomplete="username"
-            placeholder="shivam@meenakshi1355141111989109"
+          <input type="text" id="admin-gate-identifier" required autocomplete="off"
+            placeholder=""
             style="
               width: 100%; box-sizing: border-box; padding: 13px 15px; border-radius: 12px;
               background: rgba(31, 41, 55, 0.75); border: 1px solid rgba(75, 85, 99, 0.5);
@@ -209,10 +206,10 @@ function createAdminGateModal() {
 
         <div>
           <label style="display: block; font-size: 0.8rem; font-weight: 600; color: #e5e7eb; margin-bottom: 7px; letter-spacing: 0.2px;">
-            Master Security Password Key
+            Security Password Key
           </label>
-          <input type="password" id="admin-gate-password" required autocomplete="current-password"
-            placeholder="••••••••••••••••••••••••••••••••"
+          <input type="password" id="admin-gate-password" required autocomplete="off"
+            placeholder=""
             style="
               width: 100%; box-sizing: border-box; padding: 13px 15px; border-radius: 12px;
               background: rgba(31, 41, 55, 0.75); border: 1px solid rgba(75, 85, 99, 0.5);
