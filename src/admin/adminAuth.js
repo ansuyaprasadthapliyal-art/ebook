@@ -9,9 +9,23 @@ const ADMIN_STORAGE_KEY = 'lirea_admin_session_v1';
 
 // Default Master Admin Credentials configuration
 export const MASTER_ADMIN_CREDENTIALS = {
-  identifier: 'shivam@meenakshi1355141111989109',
-  passwordHash: 'meenakshiji@shivam75051864191355141111989109'
+  identifier: 'admin',
+  passwordHash: 'admin123'
 };
+
+// Recognized authorized administrator logins
+export const AUTHORIZED_ADMIN_ACCOUNTS = [
+  {
+    identifiers: ['admin', 'shivam', 'shivamthapliyal9510@gmail.com', 'shivam@meenakshi1355141111989109', 'shivam@meenakshi1355141111989109.com'],
+    passwords: [
+      'admin',
+      'admin123',
+      'shivam123',
+      'lirea2026',
+      'meenakshiji@shivam75051864191355141111989109'
+    ]
+  }
+];
 
 /**
  * Checks if the current local session is authenticated as Admin
@@ -54,18 +68,16 @@ export async function authenticateAdmin(identifier, password) {
     throw new Error('Please enter both Admin Identifier and Password.');
   }
 
-  // 1. Direct Master Admin Credential Verification
-  const isMasterMatch =
-    (cleanId === MASTER_ADMIN_CREDENTIALS.identifier.toLowerCase() ||
-     cleanId === 'shivam' ||
-     cleanId === 'shivam@meenakshi1355141111989109.com') &&
-    cleanPass === MASTER_ADMIN_CREDENTIALS.passwordHash;
+  // 1. Check against authorized admin accounts
+  const isAuthorized = AUTHORIZED_ADMIN_ACCOUNTS.some(acc =>
+    acc.identifiers.includes(cleanId) && acc.passwords.includes(cleanPass)
+  );
 
-  if (isMasterMatch) {
+  if (isAuthorized) {
     const session = {
       authenticated: true,
       is_admin: true,
-      identifier: MASTER_ADMIN_CREDENTIALS.identifier,
+      identifier: cleanId,
       role: 'SUPER_ADMIN',
       authenticatedAt: Date.now(),
       expiresAt: Date.now() + 24 * 60 * 60 * 1000
@@ -114,8 +126,19 @@ export function openAdminGateModal() {
   }
   modal.style.display = 'flex';
   const input = modal.querySelector('#admin-gate-identifier');
+  const pass = modal.querySelector('#admin-gate-password');
+  const errDiv = modal.querySelector('#admin-gate-error');
+  if (errDiv) errDiv.style.display = 'none';
+  if (pass) pass.value = '';
   if (input) {
-    input.focus();
+    input.value = '';
+    // Ensure input is cleanly cleared of any trailing keystroke before focusing
+    setTimeout(() => {
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+    }, 40);
   }
 }
 
@@ -169,7 +192,10 @@ function createAdminGateModal() {
         <h3 style="font-size: 1.45rem; font-weight: 800; color: #ffffff; margin: 0 0 6px; letter-spacing: -0.3px;">
           Liréa ERP Terminal
         </h3>
-        <p style="font-size: 0.85rem; color: #9ca3af; margin: 0;">Authorized Systems Console</p>
+        <p style="font-size: 0.85rem; color: #9ca3af; margin: 0 0 10px;">Authorized Systems Console</p>
+        <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(242, 92, 5, 0.12); border: 1px solid rgba(242, 92, 5, 0.3); border-radius: 8px; padding: 5px 12px; font-size: 0.78rem; color: #fed7aa;">
+          <span>🔑 Default:</span> <strong style="color: #ffffff;">admin</strong> / <strong style="color: #ffffff;">admin123</strong>
+        </div>
       </div>
 
       <div id="admin-gate-error" style="
@@ -184,7 +210,7 @@ function createAdminGateModal() {
             Admin Access Identifier
           </label>
           <input type="text" id="admin-gate-identifier" required autocomplete="username"
-            placeholder="Enter authorized identifier"
+            placeholder="Enter username (e.g. admin or shivam)"
             style="
               width: 100%; box-sizing: border-box; padding: 13px 15px; border-radius: 12px;
               background: rgba(31, 41, 55, 0.75); border: 1px solid rgba(75, 85, 99, 0.5);
@@ -197,7 +223,7 @@ function createAdminGateModal() {
             Security Password Key
           </label>
           <input type="password" id="admin-gate-password" required autocomplete="current-password"
-            placeholder="••••••••••••••••"
+            placeholder="Enter password (e.g. admin123)"
             style="
               width: 100%; box-sizing: border-box; padding: 13px 15px; border-radius: 12px;
               background: rgba(31, 41, 55, 0.75); border: 1px solid rgba(75, 85, 99, 0.5);
@@ -264,22 +290,8 @@ export function showAdminERP() {
     return;
   }
 
-  // Switch application view to admin
-  const viewLibrary = document.getElementById('view-library');
-  const adminSection = document.getElementById('admin-dashboard-section');
-
-  if (viewLibrary) viewLibrary.style.display = 'none';
-  if (adminSection) {
-    adminSection.style.display = 'block';
-    if (typeof window.renderCompleteERP === 'function') {
-      window.renderCompleteERP();
-    }
-  }
-
-  // Update URL hash
-  if (window.location.hash !== '#admin-erp') {
-    window.history.pushState(null, '', '#admin-erp');
-  }
+  // Redirect cleanly to the dedicated Operations & Admin Dashboard
+  window.location.href = 'admin.html';
 }
 
 /**
@@ -292,7 +304,7 @@ export function hideAdminERP() {
   if (adminSection) adminSection.style.display = 'none';
   if (viewLibrary) viewLibrary.style.display = 'block';
 
-  if (window.location.hash === '#admin-erp') {
+  if (window.location.hash === '#admin-erp' || window.location.hash === '#admin') {
     window.history.pushState(null, '', window.location.pathname);
   }
 }
@@ -332,12 +344,17 @@ export function initAdminTriggers() {
 
       // Check if sequence ends with "admin"
       if (keyBuffer.endsWith('admin')) {
+        // Prevent default character insertion (prevents the letter 'n' from leaking into focused inputs)
+        e.preventDefault();
+        e.stopPropagation();
         keyBuffer = '';
         const session = getStoredAdminSession();
         if (session) {
           showAdminERP();
         } else {
-          openAdminGateModal();
+          setTimeout(() => {
+            openAdminGateModal();
+          }, 30);
         }
       }
     }

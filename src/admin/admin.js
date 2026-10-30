@@ -693,6 +693,16 @@ function initModalsAndPopovers() {
     });
   }
 
+  // Sign out button
+  const signoutBtn = document.getElementById('admin-signout-btn');
+  if (signoutBtn) {
+    signoutBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      localStorage.removeItem('lirea_admin_session_v1');
+      window.location.href = 'index.html';
+    });
+  }
+
   // Notifications Dropdown
   const notifBtn = document.getElementById('admin-notif-btn');
   const notifDropdown = document.getElementById('admin-notif-dropdown');
