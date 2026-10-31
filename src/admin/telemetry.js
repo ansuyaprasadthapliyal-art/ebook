@@ -25,14 +25,6 @@ export async function trackSiteTelemetry() {
   } catch (e) {
     // LocalStorage blocked
   }
-
-  if (supabase) {
-    try {
-      await supabase.rpc('increment_site_traffic', { is_new_visitor: isNew });
-    } catch (err) {
-      console.warn('[Telemetry] Traffic RPC fallback', err);
-    }
-  }
 }
 
 /**
