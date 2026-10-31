@@ -411,11 +411,11 @@ export class MobileApp {
         ${this.renderProfilePurchasesSection()}
 
         <div class="lma-profile-menu">
-          <a href="/login.html" class="lma-menu-item" id="lma-menu-signin" style="background:rgba(2,132,199,0.15);color:#38bdf8;text-decoration:none;font-weight:700;">
+          <button type="button" class="lma-menu-item" id="lma-menu-signin" onclick="if (typeof window.openGoogleAuthGate === 'function') { window.openGoogleAuthGate(true); }" style="background:rgba(2,132,199,0.15);color:#38bdf8;border:none;font-weight:700;cursor:pointer;width:100%;text-align:left;">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
             <span>Sign In / Create Account</span>
             <svg class="lma-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </a>
+          </button>
           <button type="button" class="lma-menu-item" id="lma-menu-account">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
             <span>Account Settings</span>
