@@ -2622,6 +2622,10 @@ function renderGoogleAuthUI() {
   const dropAvatar = document.getElementById('dropdown-avatar');
   const dropName = document.getElementById('dropdown-user-name');
   const dropEmail = document.getElementById('dropdown-user-email');
+  const popoverSigninBtn = document.getElementById('popover-signin-btn');
+  const changeAvatarBtn = document.getElementById('change-avatar-trigger-btn');
+  const signoutBtn = document.getElementById('account-signout-all-btn');
+  const editBadge = document.getElementById('dropdown-avatar-edit-badge');
 
   let activeUser = currentUser || (typeof window !== 'undefined' && window.currentUser) || (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser);
   if (!activeUser) {
@@ -2663,14 +2667,46 @@ function renderGoogleAuthUI() {
     }
     if (dropEmail) {
       dropEmail.textContent = activeUser.email;
+      dropEmail.title = activeUser.email;
+    }
+    if (popoverSigninBtn) {
+      popoverSigninBtn.style.setProperty('display', 'none', 'important');
+    }
+    if (changeAvatarBtn) {
+      changeAvatarBtn.style.setProperty('display', 'flex', 'important');
+    }
+    if (signoutBtn) {
+      signoutBtn.style.setProperty('display', 'flex', 'important');
+    }
+    if (editBadge) {
+      editBadge.style.setProperty('display', 'flex', 'important');
     }
   } else {
     if (avatarEl) {
       avatarEl.innerHTML = `<img id="google-topbar-avatar-img" src="assets/avatars/avatar-02.png" alt="Profile" class="ph-avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
     }
     if (nameEl) nameEl.textContent = 'Sign in';
-    if (dropName) dropName.textContent = 'Not signed in';
-    if (dropEmail) dropEmail.textContent = 'Choose or add an account';
+    if (dropAvatar) {
+      dropAvatar.innerHTML = `<img src="assets/avatars/avatar-02.png" alt="Guest" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+      dropAvatar.style.background = 'transparent';
+    }
+    if (dropName) dropName.textContent = 'Guest Reader';
+    if (dropEmail) {
+      dropEmail.textContent = 'Sign in to sync your library';
+      dropEmail.title = 'Sign in to sync your library';
+    }
+    if (popoverSigninBtn) {
+      popoverSigninBtn.style.setProperty('display', 'flex', 'important');
+    }
+    if (changeAvatarBtn) {
+      changeAvatarBtn.style.setProperty('display', 'none', 'important');
+    }
+    if (signoutBtn) {
+      signoutBtn.style.setProperty('display', 'none', 'important');
+    }
+    if (editBadge) {
+      editBadge.style.setProperty('display', 'none', 'important');
+    }
   }
 
   if (typeof window !== 'undefined' && window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.renderSwitcherUI === 'function') {
