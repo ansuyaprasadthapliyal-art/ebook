@@ -1,6 +1,6 @@
 {
-  "name": "Liréa — Digital Book Sanctuary",
-  "short_name": "Liréa",
+  "name": "Liréa Books",
+  "short_name": "Liréa Books",
   "id": "index.html",
   "start_url": "index.html",
   "scope": "./",
@@ -45,8 +45,12 @@
     {
       "action": "/",
       "accept": {
-        "application/epub+zip": [".epub"],
-        "application/pdf": [".pdf"]
+        "application/epub+zip": [
+          ".epub"
+        ],
+        "application/pdf": [
+          ".pdf"
+        ]
       }
     }
   ],
@@ -58,7 +62,12 @@
       "files": [
         {
           "name": "book",
-          "accept": [".pdf", ".epub", "application/pdf", "application/epub+zip"]
+          "accept": [
+            ".pdf",
+            ".epub",
+            "application/pdf",
+            "application/epub+zip"
+          ]
         }
       ]
     }
