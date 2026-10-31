@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check your inbox — Liréa Books</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: none !important;
+    }
+    *::-webkit-scrollbar {
+      display: none !important;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #0d131f;
+      background-image: radial-gradient(circle at 50% 50%, rgba(30, 41, 59, 0.7) 0%, rgba(13, 19, 31, 0.95) 100%), url('/assets/otp-starry-bg-2qeqfUEO.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 24px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Outer Glow */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      background: rgba(13, 19, 31, 0.55);
+      z-index: 0;
+    }
+
+    /* Main Card Container */
+    .otp-modal-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1060px;
+      min-height: 590px;
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.3);
+      display: flex;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Left Side - Form Area */
+    .otp-panel-left {
+      flex: 1.08;
+      padding: 38px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: #ffffff;
+    }
+
+    .otp-brand-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .otp-brand-logo-icon {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .otp-brand-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #0f172a;
+    }
+
+    /* Form Content Centered Block */
+    .otp-form-content {
+      width: 100%;
+      max-width: 420px;
+      margin: 18px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .otp-shield-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    .otp-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .otp-subtitle {
+      font-size: 0.92rem;
+      color: #64748b;
+      margin-bottom: 24px;
+      line-height: 1.45;
+      max-width: 360px;
+    }
+
+    .otp-email-target {
+      font-weight: 600;
+      color: #1e293b;
+      word-break: break-all;
+    }
+
+    /* Feedback message banner */
+    .otp-feedback {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      display: none;
+      line-height: 1.4;
+      text-align: left;
+    }
+    .otp-feedback.error {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+    .otp-feedback.success {
+      display: block;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #15803d;
+    }
+    .otp-feedback.info {
+      display: block;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+    }
+    .otp-feedback.warning {
+      display: block;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #b45309;
+    }
+
+    /* Circuit Breaker Shake Animation */
+    @keyframes otpShake {
+      0%, 100% { transform: translateX(0); }
+      15%, 55%, 85% { transform: translateX(-7px); }
+      35%, 75% { transform: translateX(7px); }
+    }
+    .otp-boxes-cluster.shaking {
+      animation: otpShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* 4-Dash-4 Segmented 8-Digit Box Theme */
+    .otp-boxes-cluster {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-bottom: 22px;
+    }
+
+    .otp-box-segment {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .otp-dash-separator {
+      color: #94a3b8;
+      font-size: 1.15rem;
+      font-weight: 300;
+      padding: 0 1px;
+      -webkit-user-select: none;
+         -moz-user-select: none;
+              user-select: none;
+    }
+
+    .otp-digit-input {
+      width: 38px;
+      height: 52px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+      text-align: center;
+      outline: none;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      -webkit-appearance: none;
+      -moz-appearance: none;
+           appearance: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .otp-digit-input:hover {
+      border-color: #cbd5e1;
+    }
+
+    .otp-digit-input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15), 0 2px 8px rgba(99, 102, 241, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .otp-digit-input.filled {
+      border-color: #4f46e5;
+      background: #fafafa;
+    }
+
+    /* Verify Button */
+    .otp-verify-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+      margin-bottom: 16px;
+    }
+
+    .otp-verify-btn:hover:not(:disabled) {
+      background: #1e293b;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+    }
+
+    .otp-verify-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Resend timer text */
+    .otp-resend-row {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin-bottom: 14px;
+    }
+
+    .otp-resend-link {
+      background: none;
+      border: none;
+      color: #4f46e5;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.15s ease;
+      padding: 0;
+      font-family: inherit;
+    }
+
+    .otp-resend-link:hover:not(:disabled) {
+      color: #4338ca;
+    }
+
+    .otp-resend-link:disabled {
+      color: #94a3b8;
+      text-decoration: none;
+      cursor: not-allowed;
+    }
+
+    .otp-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #0f172a;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      margin-top: 4px;
+    }
+
+    .otp-back-link:hover {
+      color: #4f46e5;
+      transform: translateX(-2px);
+    }
+
+    /* Bottom footer */
+    .otp-footer-row {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #64748b;
+      padding-top: 14px;
+    }
+
+    .otp-signup-link {
+      color: #4f46e5;
+      font-weight: 600;
+      text-decoration: none;
+      margin-left: 4px;
+    }
+    .otp-signup-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Right Side - Visual Artwork & Glassmorphism Showcase */
+    .otp-panel-right {
+      flex: 1.12;
+      margin: 12px;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      background-image: url('/assets/otp-starry-bg-2qeqfUEO.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px;
+      color: #ffffff;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Vignette overlay */
+    .otp-panel-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.1) 40%, rgba(15, 23, 42, 0.85) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .otp-visual-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Top Capsule Badge */
+    .otp-two-step-pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 20px;
+    }
+
+    /* Frosted Glass Notification Card (No fake numbers! Shows real-time entered code) */
+    .otp-glass-notify-card {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 18px;
+      padding: 18px 20px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+      margin-bottom: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .otp-notify-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .otp-notify-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .otp-notify-icon-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .otp-notify-titles h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .otp-notify-titles span {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .otp-notify-time {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 500;
+    }
+
+    /* Frosted Preview Digit Capsules (Mirrors ONLY what user types) */
+    .otp-preview-digits-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      justify-content: space-between;
+    }
+
+    .otp-preview-capsule {
+      flex: 1;
+      height: 34px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      transition: all 0.2s ease;
+    }
+
+    .otp-preview-capsule.active-val {
+      background: rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 255, 255, 0.6);
+      color: #ffffff;
+    }
+
+    /* New Sign-in Glass Pill */
+    .otp-glass-session-card {
+      align-self: flex-end;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: 10px 16px;
+      max-width: 280px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      margin-left: auto;
+      margin-bottom: auto;
+    }
+
+    .otp-session-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .otp-session-info h5 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .otp-session-info span {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* Bottom Overlay Headline */
+    .otp-bottom-overlay {
+      margin-top: auto;
+      padding-top: 24px;
+    }
+
+    .otp-bottom-overlay h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .otp-bottom-overlay p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.45;
+      max-width: 360px;
+    }
+
+    /* Reset Password View (Revealed when OTP is approved) */
+    #reset-password-section {
+      display: none;
+      width: 100%;
+    }
+
+    .reset-input-group {
+      width: 100%;
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .reset-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .reset-input-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .reset-field {
+      width: 100%;
+      height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      padding: 0 42px 0 16px;
+      font-size: 0.95rem;
+      color: #0f172a;
+      outline: none;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .reset-field:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Responsive Adaptation */
+    @media (max-width: 900px) {
+      .otp-modal-card {
+        flex-direction: column;
+        max-width: 500px;
+        min-height: auto;
+      }
+      .otp-panel-right {
+        display: none;
+      }
+      .otp-panel-left {
+        padding: 36px 24px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      body {
+        padding: 10px;
+      }
+      .otp-modal-card {
+        border-radius: 20px;
+      }
+      .otp-panel-left {
+        padding: 26px 14px;
+      }
+      .otp-digit-input {
+        width: 32px;
+        height: 44px;
+        font-size: 1.15rem;
+        border-radius: 7px;
+      }
+      .otp-boxes-cluster, .otp-box-segment {
+        gap: 3px;
+      }
+      .otp-title {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
+  <link rel="manifest" href="/manifest.json?v=5">
+  <script type="module" crossorigin src="/assets/verify_otp-CRRl0nWC.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/supabase-Bj5kIqkA.js">
+</head>
+<body>
+
+  <!-- Modal Card -->
+  <div class="otp-modal-card">
+    
+    <!-- LEFT PANEL: OTP Input & Password Reset Form -->
+    <div class="otp-panel-left">
+      <!-- Top Brand Header -->
+      <div class="otp-brand-header">
+        <div class="otp-brand-logo-icon">
+          <!-- Geometric 4-Petal Clover Logo matching reference -->
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4Z" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M20 4C17.79 4 16 5.79 16 8C16 10.21 17.79 12 20 12C22.21 12 24 10.21 24 8C24 5.79 22.21 4 20 4Z" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M12 12C9.79 12 8 13.79 8 16C8 18.21 9.79 20 12 20C14.21 20 16 18.21 16 16C16 13.79 14.21 12 12 12Z" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M20 12C17.79 12 16 13.79 16 16C16 18.21 17.79 20 20 20C22.21 20 24 18.21 24 16C24 13.79 22.21 12 20 12Z" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="otp-brand-name">Liréa Books</span>
+      </div>
+
+      <!-- SECTION 1: VERIFY OTP CODE -->
+      <div id="otp-verify-section" class="otp-form-content">
+        <!-- Shield Badge Icon -->
+        <div class="otp-shield-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+
+        <h1 class="otp-title">Check your inbox</h1>
+        <p class="otp-subtitle">
+          We sent an 8-digit verification code to <span id="display-email" class="otp-email-target">reader@gmail.com</span>.
+        </p>
+
+        <!-- Status Feedback -->
+        <div id="otp-feedback-msg" class="otp-feedback"></div>
+
+        <!-- 4-Dash-4 Segmented 8-Digit Box Theme Input Row -->
+        <div class="otp-boxes-cluster" id="otp-inputs-row">
+          <div class="otp-box-segment">
+            <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="0" autocomplete="off" aria-label="Digit 1">
+            <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="1" autocomplete="off" aria-label="Digit 2">
+            <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="2" autocomplete="off" aria-label="Digit 3">
+            <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="3" autocomplete="off" aria-label="Digit 4">
+          </div>
+          <span class="otp-dash-separator">—</span>
+          <div class="otp-box-segment">
+            <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="4" autocomplete="off" aria-label="Digit 5">
+            <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="5" autocomplete="off" aria-label="Digit 6">
+            <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="6" autocomplete="off" aria-label="Digit 7">
+            <input type="text" class="otp-digit-input" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="7" autocomplete="off" aria-label="Digit 8">
+          </div>
+        </div>
+
+        <!-- Verify Button -->
+        <button type="button" id="btn-verify-otp" class="otp-verify-btn">
+          Verify code
+        </button>
+
+        <!-- Resend Countdown Row -->
+        <div class="otp-resend-row">
+          Didn't get a code? 
+          <span id="countdown-label" style="font-weight: 600; color: #4f46e5;">Resend in 0:42</span>
+          <button type="button" id="btn-resend-code" class="otp-resend-link" style="display: none;">Resend code</button>
+        </div>
+
+        <!-- Back to login -->
+        <a href="/" class="otp-back-link">
+          ← Back to log in
+        </a>
+      </div>
+
+      <!-- SECTION 2: CREATE NEW PASSWORD (Smoothly revealed upon genuine Supabase OTP verification) -->
+      <div id="reset-password-section" class="otp-form-content">
+        <!-- Key/Lock Badge Icon -->
+        <div class="otp-shield-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+
+        <h1 class="otp-title">Create New Password</h1>
+        <p class="otp-subtitle">
+          Your code has been verified. Enter your new password below to secure your library.
+        </p>
+
+        <!-- Status Feedback -->
+        <div id="reset-feedback-msg" class="otp-feedback"></div>
+
+        <div class="reset-input-group">
+          <label for="new-password" class="reset-label">New Password</label>
+          <div class="reset-input-wrap">
+            <input type="password" id="new-password" class="reset-field" placeholder="••••••••••••" autocomplete="new-password">
+            <button type="button" class="toggle-pass-btn" data-target="new-password" aria-label="Toggle password visibility">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="reset-input-group">
+          <label for="confirm-password" class="reset-label">Confirm New Password</label>
+          <div class="reset-input-wrap">
+            <input type="password" id="confirm-password" class="reset-field" placeholder="••••••••••••" autocomplete="new-password">
+            <button type="button" class="toggle-pass-btn" data-target="confirm-password" aria-label="Toggle password visibility">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" id="btn-save-password" class="otp-verify-btn">
+          Save Password & Enter
+        </button>
+
+        <a href="/" class="otp-back-link">
+          ← Back to log in
+        </a>
+      </div>
+
+      <!-- Bottom Sign up Row -->
+      <div class="otp-footer-row">
+        Don't have an account? <a href="/#signup" class="otp-signup-link">Sign up</a>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: Atmospheric Cosmic Starlight Showcase -->
+    <div class="otp-panel-right">
+      <div class="otp-visual-inner">
+        <!-- Top Pill Badge -->
+        <div class="otp-two-step-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="10" r="3"></circle>
+            <path d="M12 2a8 8 0 0 0-8 8c0 5 8 12 8 12s8-7 8-12a8 8 0 0 0-8-8z"></path>
+          </svg>
+          Two-step verification
+        </div>
+
+        <!-- Floating Glass Notification Card (No fake numbers! Shows real-time entered code) -->
+        <div class="otp-glass-notify-card">
+          <div class="otp-notify-header">
+            <div class="otp-notify-left">
+              <div class="otp-notify-icon-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              <div class="otp-notify-titles">
+                <h4>Security Verification</h4>
+                <span>Code sent to your Gmail</span>
+              </div>
+            </div>
+            <span class="otp-notify-time">Live</span>
+          </div>
+
+          <!-- Frosted Preview Capsules (Displays dots or real-time entered digits) -->
+          <div class="otp-preview-digits-row">
+            <div class="otp-preview-capsule" id="prev-0">•</div>
+            <div class="otp-preview-capsule" id="prev-1">•</div>
+            <div class="otp-preview-capsule" id="prev-2">•</div>
+            <div class="otp-preview-capsule" id="prev-3">•</div>
+            <span style="color: rgba(255,255,255,0.4); font-size: 0.9rem; user-select: none;">—</span>
+            <div class="otp-preview-capsule" id="prev-4">•</div>
+            <div class="otp-preview-capsule" id="prev-5">•</div>
+            <div class="otp-preview-capsule" id="prev-6">•</div>
+            <div class="otp-preview-capsule" id="prev-7">•</div>
+          </div>
+        </div>
+
+        <!-- Floating Security Session Pill -->
+        <div class="otp-glass-session-card">
+          <div class="otp-session-check">✓</div>
+          <div class="otp-session-info">
+            <h5>New sign-in</h5>
+            <span id="device-session-info">Browser on Device · Secure</span>
+          </div>
+        </div>
+
+        <!-- Bottom Overlay Headline -->
+        <div class="otp-bottom-overlay">
+          <h3>One quick check</h3>
+          <p>Enter the code from your inbox to keep your account safe.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Client-side Logic (Importing real Supabase client) -->
+</body>
+</html>
