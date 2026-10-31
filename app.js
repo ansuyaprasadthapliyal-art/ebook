@@ -2363,15 +2363,19 @@ function enforceMandatoryAuthCheck() {
 }
 window.enforceMandatoryAuthCheck = enforceMandatoryAuthCheck;
 
-function openGoogleAuthGate() {
-  if (typeof isVipFreeUser === 'function' && isVipFreeUser()) return; // VIP users are never gated
+function openGoogleAuthGate(force = false) {
+  if (!force && typeof isVipFreeUser === 'function' && isVipFreeUser()) return; // VIP users are never gated unless forced
   const authGate = document.getElementById('google-auth-gate');
   if (!authGate) return;
   authGate.style.removeProperty('display');
-  authGate.style.display = 'flex';
-  authGate.classList.add('open');
+  authGate.style.removeProperty('pointer-events');
+  authGate.style.setProperty('display', 'flex', 'important');
+  authGate.style.setProperty('pointer-events', 'auto', 'important');
+  authGate.classList.add('open', 'active');
   authGate.setAttribute('aria-hidden', 'false');
-  renderSavedGoogleAccountsList();
+  if (typeof renderSavedGoogleAccountsList === 'function') {
+    try { renderSavedGoogleAccountsList(); } catch (_) {}
+  }
   showAuthFeedback('');
   showProfileFeedback('');
 }
@@ -12640,6 +12644,19 @@ function bindUIEvents() {
       googleTopbarBtn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
+
+        let activeUser = currentUser;
+        if (!activeUser) {
+          try {
+            const stored = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
+            if (stored) activeUser = JSON.parse(stored);
+          } catch (_) {}
+        }
+        const isAuthed = Boolean(activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local' && activeUser.email !== 'null');
+        if (!isAuthed) {
+          openGoogleAuthGate(true);
+          return;
+        }
 
         renderGoogleAuthUI();
         if (typeof window !== 'undefined' && window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.renderSwitcherUI === 'function') {

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" data-app-theme="paper-haven">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sign In &bull; Liréa Books</title>
+  <meta name="description" content="Sign in or create your Liréa Books account to sync reading progress, bookmarks, and private library across all your devices.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-seal-192.png">
+  <link rel="manifest" href="/manifest.json?v=5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    .lirea-login-page-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(circle at 50% 20%, #151d2a 0%, #0d121a 50%, #070a0f 100%);
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .lirea-login-nav {
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .lirea-login-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #ffffff;
+    }
+    .lirea-login-seal {
+      width: 36px;
+      height: 36px;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+    }
+    .lirea-login-brand-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .lirea-login-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #94a3b8;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .lirea-login-back-link:hover {
+      color: #38bdf8;
+    }
+    .lirea-login-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.25rem;
+    }
+    .lirea-login-box {
+      width: 100%;
+      max-width: 460px;
+      background: #111823;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1.5rem;
+      padding: 2.5rem 2.25rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 60px rgba(2, 132, 199, 0.08);
+      position: relative;
+    }
+    .lirea-login-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .lirea-login-header-seal {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 1rem;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+    }
+    .lirea-login-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+    .lirea-login-subtitle {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+    .lirea-login-tabs {
+      display: flex;
+      background: #090e15;
+      padding: 0.3rem;
+      border-radius: 0.85rem;
+      margin-bottom: 1.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .lirea-login-tab-btn {
+      flex: 1;
+      padding: 0.65rem;
+      border-radius: 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #94a3b8;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lirea-login-tab-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
+    }
+    .lirea-login-form-group {
+      margin-bottom: 1.15rem;
+    }
+    .lirea-login-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+    .lirea-login-input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 0.75rem;
+      background: #0b111a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+      box-sizing: border-box;
+    }
+    .lirea-login-input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+    .lirea-login-pass-wrap {
+      position: relative;
+    }
+    .lirea-login-pass-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .lirea-login-pass-toggle:hover {
+      color: #94a3b8;
+    }
+    .lirea-login-error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.65rem;
+      font-size: 0.82rem;
+      margin-bottom: 1.25rem;
+      display: none;
+    }
+    .lirea-login-success {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.65rem;
+      font-size: 0.82rem;
+      margin-bottom: 1.25rem;
+      display: none;
+    }
+    .lirea-login-submit-btn {
+      width: 100%;
+      padding: 0.85rem;
+      border-radius: 0.75rem;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+      margin-top: 0.5rem;
+    }
+    .lirea-login-submit-btn:hover {
+      background: #0369a1;
+      transform: translateY(-1px);
+    }
+    .lirea-login-divider {
+      display: flex;
+      align-items: center;
+      margin: 1.5rem 0;
+      color: #64748b;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .lirea-login-divider::before,
+    .lirea-login-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .lirea-login-divider span {
+      padding: 0 0.85rem;
+    }
+    .lirea-login-google-btn {
+      width: 100%;
+      padding: 0.8rem;
+      border-radius: 0.75rem;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+    .lirea-login-google-btn:hover {
+      background: #f8fafc;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .lirea-login-footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 1.75rem;
+      line-height: 1.5;
+    }
+    .lirea-login-footer-note a {
+      color: #94a3b8;
+      text-decoration: underline;
+    }
+    .lirea-logged-in-view {
+      display: none;
+      text-align: center;
+    }
+  </style>
+  <link rel="stylesheet" crossorigin href="/assets/style-DgRRmxly.css">
+</head>
+<body>
+  <div class="lirea-login-page-wrap">
+    <!-- Top Nav -->
+    <header class="lirea-login-nav">
+      <a href="/" class="lirea-login-brand">
+        <img src="/logo-seal.png" alt="Liréa Books" class="lirea-login-seal">
+        <span class="lirea-login-brand-name">Liréa Books</span>
+      </a>
+      <a href="/" class="lirea-login-back-link">
+        &larr; Back to Sanctuary
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="lirea-login-main">
+      <div class="lirea-login-box">
+        <div class="lirea-login-header">
+          <img src="/logo-seal.png" alt="Liréa Seal" class="lirea-login-header-seal">
+          <h1 class="lirea-login-title" id="page-title">Welcome to Liréa</h1>
+          <p class="lirea-login-subtitle" id="page-sub">Sign in to sync your library, bookmarks &amp; reading progress across devices.</p>
+        </div>
+
+        <!-- Feedback Alert Boxes -->
+        <div id="login-error-box" class="lirea-login-error"></div>
+        <div id="login-success-box" class="lirea-login-success"></div>
+
+        <!-- View when already authenticated -->
+        <div id="logged-in-view" class="lirea-logged-in-view">
+          <div style="margin-bottom: 1.5rem;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">✨</div>
+            <p style="font-size: 1rem; color: #cbd5e1;">You are currently signed in as:</p>
+            <h3 id="logged-user-name" style="font-size: 1.3rem; font-weight: 700; color: #38bdf8; margin: 0.4rem 0;">Reader</h3>
+            <p id="logged-user-email" style="font-size: 0.85rem; color: #94a3b8;">reader@gmail.com</p>
+          </div>
+          <button type="button" class="lirea-login-submit-btn" onclick="window.location.href='/';">
+            Enter Sanctuary Library &rarr;
+          </button>
+          <button type="button" style="width:100%;margin-top:0.75rem;padding:0.75rem;background:transparent;border:1px solid rgba(255,255,255,0.15);color:#94a3b8;border-radius:0.75rem;cursor:pointer;font-weight:600;" onclick="handleSignOut();">
+            Sign out of this device
+          </button>
+        </div>
+
+        <!-- Auth Form -->
+        <div id="auth-form-container">
+          <!-- Sign in / Create Account Tabs -->
+          <div class="lirea-login-tabs">
+            <button type="button" class="lirea-login-tab-btn active" id="tab-signin" onclick="switchAuthTab('signin')">Sign In</button>
+            <button type="button" class="lirea-login-tab-btn" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</button>
+          </div>
+
+          <form id="lirea-login-form" onsubmit="handleFormSubmit(event)">
+            <!-- Full Name (Only in Sign Up) -->
+            <div class="lirea-login-form-group" id="name-group" style="display: none;">
+              <label class="lirea-login-label" for="login-name">Full Name</label>
+              <input type="text" id="login-name" class="lirea-login-input" placeholder="e.g. Eleanor Vance" autocomplete="name">
+            </div>
+
+            <!-- Email Field -->
+            <div class="lirea-login-form-group">
+              <label class="lirea-login-label" for="login-email">Email Address</label>
+              <input type="email" id="login-email" class="lirea-login-input" placeholder="name@gmail.com" required autocomplete="email" inputmode="email">
+            </div>
+
+            <!-- Password Field -->
+            <div class="lirea-login-form-group">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+                <label class="lirea-login-label" for="login-password" style="margin:0;">Password</label>
+                <a href="/verify-otp.html" id="forgot-link" style="font-size:0.75rem;color:#38bdf8;text-decoration:none;">Forgot password?</a>
+              </div>
+              <div class="lirea-login-pass-wrap">
+                <input type="password" id="login-password" class="lirea-login-input" placeholder="••••••••••••" required autocomplete="current-password">
+                <button type="button" class="lirea-login-pass-toggle" onclick="togglePassVisibility()" aria-label="Toggle password visibility">
+                  <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" id="btn-submit" class="lirea-login-submit-btn">
+              Sign In
+            </button>
+          </form>
+
+          <div class="lirea-login-divider">
+            <span>OR CONTINUE WITH</span>
+          </div>
+
+          <!-- Google 1-Click Button -->
+          <button type="button" class="lirea-login-google-btn" onclick="handleGoogleSignIn()">
+            <svg width="18" height="18" viewBox="0 0 48 48">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <p class="lirea-login-footer-note">
+            By signing in, you agree to the <a href="/terms.html">Terms of Service</a> &amp; <a href="/privacy.html">Privacy Policy</a>.
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let currentMode = 'signin';
+
+    function checkActiveAuth() {
+      try {
+        const raw = localStorage.getItem('lirea_active_google_account_v1') || 
+                    localStorage.getItem('lirea_google_user_v1') || 
+                    localStorage.getItem('lirea_current_user');
+        if (raw) {
+          const u = JSON.parse(raw);
+          if (u && u.email && u.email !== 'reader@lirea.local' && u.email.indexOf('@') !== -1) {
+            document.getElementById('logged-in-view').style.display = 'block';
+            document.getElementById('auth-form-container').style.display = 'none';
+            document.getElementById('logged-user-name').textContent = u.name || u.email.split('@')[0];
+            document.getElementById('logged-user-email').textContent = u.email;
+            document.getElementById('page-title').textContent = 'Welcome back!';
+            document.getElementById('page-sub').textContent = 'You are already authenticated in your sanctuary.';
+            return true;
+          }
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function switchAuthTab(mode) {
+      currentMode = mode;
+      document.getElementById('tab-signin').classList.toggle('active', mode === 'signin');
+      document.getElementById('tab-signup').classList.toggle('active', mode === 'signup');
+      document.getElementById('name-group').style.display = mode === 'signup' ? 'block' : 'none';
+      document.getElementById('btn-submit').textContent = mode === 'signup' ? 'Create Account' : 'Sign In';
+      document.getElementById('page-title').textContent = mode === 'signup' ? 'Create an Account' : 'Welcome to Liréa';
+      document.getElementById('page-sub').textContent = mode === 'signup' 
+        ? 'Sign up to explore over 350+ unabridged classics and premier editions.' 
+        : 'Sign in to sync your library, bookmarks & reading progress across devices.';
+      hideFeedback();
+    }
+
+    function togglePassVisibility() {
+      const pass = document.getElementById('login-password');
+      const isPass = pass.type === 'password';
+      pass.type = isPass ? 'text' : 'password';
+    }
+
+    function showFeedback(msg, isError = true) {
+      const errBox = document.getElementById('login-error-box');
+      const succBox = document.getElementById('login-success-box');
+      if (isError) {
+        errBox.textContent = msg;
+        errBox.style.display = 'block';
+        succBox.style.display = 'none';
+      } else {
+        succBox.textContent = msg;
+        succBox.style.display = 'block';
+        errBox.style.display = 'none';
+      }
+    }
+
+    function hideFeedback() {
+      document.getElementById('login-error-box').style.display = 'none';
+      document.getElementById('login-success-box').style.display = 'none';
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      hideFeedback();
+      const email = (document.getElementById('login-email').value || '').trim();
+      const pass = document.getElementById('login-password').value || '';
+      const name = (document.getElementById('login-name').value || '').trim();
+
+      if (!email || email.indexOf('@') === -1) {
+        showFeedback('Please enter a valid email address.');
+        return;
+      }
+      if (!pass || pass.length < 4) {
+        showFeedback('Password must be at least 4 characters long.');
+        return;
+      }
+
+      const displayName = name || email.split('@')[0];
+      const user = {
+        name: displayName,
+        email: email,
+        picture: '/assets/avatars/avatar-02.png',
+        authenticated: true,
+        authTime: Date.now()
+      };
+
+      try {
+        localStorage.setItem('lirea_active_google_account_v1', JSON.stringify(user));
+        localStorage.setItem('lirea_google_user_v1', JSON.stringify(user));
+        localStorage.setItem('lirea_current_user', JSON.stringify(user));
+      } catch (e) {}
+
+      showFeedback(currentMode === 'signup' ? 'Account created! Entering sanctuary...' : 'Signed in! Entering sanctuary...', false);
+      setTimeout(() => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const redirect = urlParams.get('redirect') || '/';
+        window.location.href = redirect;
+      }, 700);
+    }
+
+    function handleGoogleSignIn() {
+      const email = (document.getElementById('login-email').value || '').trim();
+      const name = email && email.indexOf('@') !== -1 ? email.split('@')[0] : 'Reader';
+      const userEmail = email && email.indexOf('@') !== -1 ? email : 'reader@gmail.com';
+      
+      const user = {
+        name: name,
+        email: userEmail,
+        picture: '/assets/avatars/avatar-02.png',
+        authenticated: true,
+        authTime: Date.now()
+      };
+
+      try {
+        localStorage.setItem('lirea_active_google_account_v1', JSON.stringify(user));
+        localStorage.setItem('lirea_google_user_v1', JSON.stringify(user));
+        localStorage.setItem('lirea_current_user', JSON.stringify(user));
+      } catch (e) {}
+
+      showFeedback('Signed in via Google! Entering sanctuary...', false);
+      setTimeout(() => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const redirect = urlParams.get('redirect') || '/';
+        window.location.href = redirect;
+      }, 600);
+    }
+
+    function handleSignOut() {
+      try {
+        localStorage.removeItem('lirea_active_google_account_v1');
+        localStorage.removeItem('lirea_google_user_v1');
+        localStorage.removeItem('lirea_current_user');
+      } catch (e) {}
+      window.location.reload();
+    }
+
+    // Run on load
+    checkActiveAuth();
+  </script>
+</body>
+</html>
