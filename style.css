@@ -29413,3 +29413,698 @@ header.ph-navbar,
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   }
 }
+
+
+/* ========================================================
+   LIRÉA E-COMMERCE STOREFRONT (FIGMA MEGAMART STYLING)
+   ======================================================== */
+
+.lirea-ecommerce-store {
+  margin-top: 1.5rem;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Category Quick Nav Strip */
+.lirea-ecom-cat-strip {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  padding-bottom: 1rem;
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-cat-strip,
+[data-app-theme="obsidian-slate"] .lirea-ecom-cat-strip {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.lirea-ecom-cat-scroll {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.25rem 0.1rem;
+}
+.lirea-ecom-cat-scroll::-webkit-scrollbar {
+  display: none;
+}
+.lirea-ecom-pill {
+  white-space: nowrap;
+  padding: 0.55rem 1.15rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-pill,
+[data-app-theme="obsidian-slate"] .lirea-ecom-pill {
+  background: #151f2e;
+  color: #cbd5e1;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.lirea-ecom-pill:hover {
+  border-color: #0284c7;
+  color: #0284c7;
+  transform: translateY(-1px);
+}
+.lirea-ecom-pill.active {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+
+/* Hero Promotional Banner */
+.lirea-ecom-hero-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: linear-gradient(135deg, #0a111c 0%, #101c2e 50%, #162842 100%);
+  color: #ffffff;
+  padding: 3rem 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  margin-bottom: 3.5rem;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+@media (max-width: 1024px) {
+  .lirea-ecom-hero-banner {
+    flex-direction: column;
+    padding: 2.25rem 2rem;
+    gap: 2rem;
+    text-align: center;
+  }
+}
+.lirea-ecom-hero-bg-glow {
+  position: absolute;
+  top: -30%;
+  right: 15%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.18) 0%, rgba(16, 185, 129, 0.08) 50%, transparent 70%);
+  pointer-events: none;
+  filter: blur(50px);
+}
+.lirea-ecom-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+}
+.lirea-ecom-hero-badge {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(2, 132, 199, 0.2);
+  border: 1px solid rgba(2, 132, 199, 0.4);
+  color: #38bdf8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+.lirea-ecom-hero-heading {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+@media (max-width: 640px) {
+  .lirea-ecom-hero-heading {
+    font-size: 1.85rem;
+  }
+}
+.lirea-ecom-hero-sub {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin-bottom: 1.75rem;
+}
+.lirea-ecom-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+@media (max-width: 1024px) {
+  .lirea-ecom-hero-actions {
+    justify-content: center;
+  }
+}
+.lirea-ecom-hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 0.85rem;
+  background: #0284c7;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+  transition: all 0.25s ease;
+}
+.lirea-ecom-hero-btn-primary:hover {
+  background: #0369a1;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.5);
+}
+.lirea-ecom-hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 1.6rem;
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.25s ease;
+}
+.lirea-ecom-hero-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+.lirea-ecom-hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 2rem;
+}
+@media (max-width: 1024px) {
+  .lirea-ecom-hero-dots {
+    justify-content: center;
+  }
+}
+.lirea-ecom-hero-dots .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.25);
+  transition: all 0.3s ease;
+}
+.lirea-ecom-hero-dots .dot.active {
+  width: 24px;
+  background: #38bdf8;
+}
+
+/* 3D Book Visual Stack */
+.lirea-ecom-hero-visual {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+.lirea-ecom-book-showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 320px;
+  height: 240px;
+}
+.lirea-ecom-book-stack {
+  position: absolute;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  transition: all 0.4s ease;
+}
+.lirea-ecom-book-stack img {
+  width: 140px;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+.lirea-ecom-book-stack.back-left {
+  left: 20px;
+  transform: rotate(-10deg) scale(0.9);
+  z-index: 1;
+  opacity: 0.85;
+}
+.lirea-ecom-book-stack.center-main {
+  transform: scale(1.08);
+  z-index: 3;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+}
+.lirea-ecom-book-stack.back-right {
+  right: 20px;
+  transform: rotate(10deg) scale(0.9);
+  z-index: 2;
+  opacity: 0.85;
+}
+.lirea-ecom-book-tag {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(4px);
+  color: #38bdf8;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+/* Sections */
+.lirea-ecom-section {
+  margin-bottom: 3.5rem;
+}
+.lirea-ecom-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-section-header,
+[data-app-theme="obsidian-slate"] .lirea-ecom-section-header {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.lirea-ecom-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.lirea-ecom-section-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #059669;
+  text-transform: uppercase;
+}
+.lirea-ecom-section-title {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-section-title,
+[data-app-theme="obsidian-slate"] .lirea-ecom-section-title {
+  color: #f8fafc;
+}
+.lirea-ecom-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0284c7;
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: all 0.2s ease;
+}
+.lirea-ecom-view-all:hover {
+  color: #0369a1;
+  transform: translateX(3px);
+}
+
+/* E-Commerce Product Grid */
+.lirea-ecom-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+@media (max-width: 1200px) {
+  .lirea-ecom-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .lirea-ecom-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .lirea-ecom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+}
+
+/* E-Commerce Product Card */
+.lirea-ecom-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.15rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-card,
+[data-app-theme="obsidian-slate"] .lirea-ecom-card {
+  background: #111a26;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.lirea-ecom-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px -5px rgba(0, 0, 0, 0.12), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border-color: #cbd5e1;
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-card:hover,
+[data-app-theme="obsidian-slate"] .lirea-ecom-card:hover {
+  border-color: rgba(2, 132, 199, 0.4);
+  box-shadow: 0 14px 28px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* Discount / Free Badge */
+.lirea-ecom-card-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.45rem;
+}
+.lirea-ecom-badge-free {
+  background: #059669;
+  color: #ffffff;
+}
+.lirea-ecom-badge-deal {
+  background: #d97706;
+  color: #ffffff;
+}
+
+/* Card Cover Image Container */
+.lirea-ecom-cover-container {
+  background: #f8fafc;
+  border-radius: 0.85rem;
+  padding: 1rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  margin-bottom: 0.85rem;
+  overflow: hidden;
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-cover-container,
+[data-app-theme="obsidian-slate"] .lirea-ecom-cover-container {
+  background: #0b111a;
+}
+.lirea-ecom-cover-img {
+  max-height: 100%;
+  width: auto;
+  max-width: 85%;
+  object-fit: cover;
+  border-radius: 0.45rem;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  transition: transform 0.35s ease;
+}
+.lirea-ecom-card:hover .lirea-ecom-cover-img {
+  transform: scale(1.06) rotate(1deg);
+}
+
+/* Card Info */
+.lirea-ecom-card-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.lirea-ecom-category-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0284c7;
+  margin-bottom: 0.25rem;
+}
+.lirea-ecom-book-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+  margin-bottom: 0.2rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 2.5rem;
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-book-title,
+[data-app-theme="obsidian-slate"] .lirea-ecom-book-title {
+  color: #f8fafc;
+}
+.lirea-ecom-book-author {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-bottom: 0.45rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-book-author,
+[data-app-theme="obsidian-slate"] .lirea-ecom-book-author {
+  color: #94a3b8;
+}
+.lirea-ecom-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.65rem;
+}
+.lirea-ecom-stars {
+  color: #f59e0b;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+.lirea-ecom-rating-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #334155;
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-rating-num,
+[data-app-theme="obsidian-slate"] .lirea-ecom-rating-num {
+  color: #e2e8f0;
+}
+.lirea-ecom-reviews-num {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+/* Pricing Row */
+.lirea-ecom-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(226, 232, 240, 0.8);
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-price-row,
+[data-app-theme="obsidian-slate"] .lirea-ecom-price-row {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.lirea-ecom-price-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+.lirea-ecom-price-current {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-price-current,
+[data-app-theme="obsidian-slate"] .lirea-ecom-price-current {
+  color: #f8fafc;
+}
+.lirea-ecom-price-orig {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+.lirea-ecom-save-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #059669;
+  background: rgba(5, 150, 105, 0.1);
+  padding: 0.15rem 0.45rem;
+  border-radius: 9999px;
+}
+
+/* Card Action Button */
+.lirea-ecom-btn-read {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1rem;
+  border-radius: 0.65rem;
+  background: #0f172a;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-btn-read,
+[data-app-theme="obsidian-slate"] .lirea-ecom-btn-read {
+  background: #0284c7;
+}
+.lirea-ecom-card:hover .lirea-ecom-btn-read {
+  background: #0284c7;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+}
+
+/* Categories Circular Row */
+.lirea-ecom-categories-row {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 0.5rem 0;
+}
+@media (max-width: 1024px) {
+  .lirea-ecom-categories-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+@media (max-width: 600px) {
+  .lirea-ecom-categories-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+.lirea-ecom-cat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.lirea-ecom-cat-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 0.65rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-cat-circle,
+[data-app-theme="obsidian-slate"] .lirea-ecom-cat-circle {
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.lirea-ecom-cat-card:hover .lirea-ecom-cat-circle {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 10px 20px rgba(2, 132, 199, 0.25);
+  border-color: #0284c7;
+}
+.lirea-ecom-cat-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+  margin-bottom: 0.2rem;
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-cat-title,
+[data-app-theme="obsidian-slate"] .lirea-ecom-cat-title {
+  color: #f8fafc;
+}
+.lirea-ecom-cat-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+/* Trust / Value Props Strip */
+.lirea-ecom-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 2rem;
+  border-radius: 1.25rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  margin-top: 1rem;
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-trust-grid,
+[data-app-theme="obsidian-slate"] .lirea-ecom-trust-grid {
+  background: #0f1724;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+@media (max-width: 1024px) {
+  .lirea-ecom-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .lirea-ecom-trust-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+}
+.lirea-ecom-trust-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+.lirea-ecom-trust-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+  padding: 0.65rem;
+  border-radius: 0.85rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-trust-icon,
+[data-app-theme="obsidian-slate"] .lirea-ecom-trust-icon {
+  background: #151f2e;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.lirea-ecom-trust-text h4 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-trust-text h4,
+[data-app-theme="obsidian-slate"] .lirea-ecom-trust-text h4 {
+  color: #f8fafc;
+}
+.lirea-ecom-trust-text p {
+  font-size: 0.78rem;
+  color: #64748b;
+  line-height: 1.45;
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-trust-text p,
+[data-app-theme="obsidian-slate"] .lirea-ecom-trust-text p {
+  color: #94a3b8;
+}

@@ -17297,3 +17297,51 @@ function renderComicPanelPageHTML(book, pageObj, pageNumber) {
     </div>
   `;
 }
+
+
+// ========================================================
+// E-COMMERCE STOREFRONT CONTROLLER (FIGMA MEGAMART LOGIC)
+// ========================================================
+(function initEcommerceStorefront() {
+  function setup() {
+    const pills = document.querySelectorAll('#lirea-ecom-cat-pills .lirea-ecom-pill');
+    if (!pills.length) return;
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const cat = pill.getAttribute('data-ecom-cat');
+        if (!cat) return;
+
+        if (cat === 'all') {
+          document.querySelectorAll('.lirea-ecom-card').forEach(c => c.style.display = 'flex');
+        } else if (cat === 'free') {
+          const target = document.getElementById('ph-free-books-section');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          let visibleCount = 0;
+          document.querySelectorAll('.lirea-ecom-card').forEach(c => {
+            const catLabel = c.querySelector('.lirea-ecom-category-label')?.textContent || '';
+            const title = c.querySelector('.lirea-ecom-book-title')?.textContent || '';
+            if (catLabel.toLowerCase().includes(cat.toLowerCase()) || title.toLowerCase().includes(cat.toLowerCase())) {
+              c.style.display = 'flex';
+              visibleCount++;
+            } else {
+              c.style.display = 'none';
+            }
+          });
+          if (visibleCount === 0) {
+            document.querySelectorAll('.lirea-ecom-card').forEach(c => c.style.display = 'flex');
+          }
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();

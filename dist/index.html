@@ -59,11 +59,11 @@
   <link rel="preload" as="image" href="/assets/book-focus-architecture-BRP2fnnb.jpg" media="(max-width: 680px)">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script type="module" crossorigin src="/assets/main-CC10Zd6e.js"></script>
+  <script type="module" crossorigin src="/assets/main-DBdiO4NW.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/supabase-Bj5kIqkA.js">
-  <link rel="stylesheet" crossorigin href="/assets/main-DiHdmUQ_.css">
-  <link rel="stylesheet" crossorigin href="/assets/style-Co5bwKtq.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-C-9fzSsO.css">
+  <link rel="stylesheet" crossorigin href="/assets/style-DgRRmxly.css">
 </head>
 <body>
 
@@ -995,576 +995,494 @@
           </div>
         </section>
 
-<section id="gpb-spotlight-card" class="gpb-spotlight-card max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8" style="display:flex; cursor:pointer;" onclick="if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture');" aria-label="Premier Edition">
-          <div class="gpb-spotlight-meta">
-            <span class="gpb-spotlight-badge">&#9733; PREMIER MASTER EDITION &#9733; UNABRIDGED</span>
-            <h2 class="gpb-spotlight-title">The Attention Advantage</h2>
-            <p class="gpb-spotlight-sub">Reclaim Your Focus &bull; Master Your Mind &bull; Build a Better You &bull; By Shivam Thapliyal</p>
-            <div class="gpb-spotlight-rating-row">
-              <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-              <span>5.0 (2,480 ratings)</span>
-              <span id="gpb-spotlight-pages">175 Pages (52,500+ Words)</span>
-              <span id="gpb-spotlight-price" style="background:#01875f; color:#ffffff; padding:3px 12px; border-radius:14px; font-weight:700; font-size:12px;">100% Free Access</span>
-            </div>
-            <div class="gpb-spotlight-actions">
-              <button type="button" class="gpb-spotlight-btn-primary" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture');">
-                Read Now
-              </button>
-              <button type="button" class="gpb-spotlight-btn-secondary" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture', 1);">
-                View Contents
-              </button>
-            </div>
-          </div>
-          <div class="gpb-spotlight-cover-art">
-            <img src="/assets/book-focus-architecture-BRP2fnnb.jpg?v=prev2" alt="The Attention Advantage by Shivam Thapliyal" onerror="this.src='covers/cover-fallback.svg'">
-          </div>
-        </section>
 
         <!-- ========================================================
-             UNIVERSAL TIER SWITCHER BAR (ALL / FREE / PAID / MANGA)
+             MODERN E-COMMERCE STOREFRONT (FIGMA MEGAMART ARCHITECTURE)
+             Replaces old hero cards, shelves, and footers on scroll
              ======================================================== -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10" id="ph-tier-switcher-bar">
-          <div class="bg-paper-light/80 border border-paper-border/80 backdrop-blur-md rounded-2xl p-2.5 sm:p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-            <div class="flex flex-wrap items-center gap-2" id="tier-switch-pills">
-              <button type="button" class="ph-tier-pill active px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-paper-caramel text-white shadow-sm transition-all flex items-center gap-2" data-tier-view="all">
-                <span>🌟 All Collections</span>
-              </button>
-              <button type="button" class="ph-tier-pill px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-paper-border text-paper-text hover:border-emerald-500 hover:text-emerald-700 transition-all flex items-center gap-2" data-tier-view="free">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                <span>🌿 Free Reads (350+)</span>
-              </button>
-              <button type="button" class="ph-tier-pill px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-paper-border text-paper-text hover:border-amber-500 hover:text-amber-700 transition-all flex items-center gap-2" data-tier-view="paid">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                <span>💎 Paid eBooks (150)</span>
-              </button>
-              <button type="button" class="ph-tier-pill px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-paper-border text-paper-text hover:border-indigo-500 hover:text-indigo-700 transition-all flex items-center gap-2" data-tier-view="manga">
-                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
-                <span>🎨 Manga &amp; Comics</span>
+        <div id="lirea-ecommerce-store" class="lirea-ecommerce-store max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-20">
+
+          <!-- 1. Quick Category Nav Strip (Pill Filters) -->
+          <div class="lirea-ecom-cat-strip">
+            <div class="lirea-ecom-cat-scroll" id="lirea-ecom-cat-pills">
+              <button type="button" class="lirea-ecom-pill active" onclick="if(window.switchNavMode) window.switchNavMode('all');">✨ All Books</button>
+              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">🌿 Top Free (350+)</button>
+              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/browse.html?category=Philosophy';">📜 Philosophy</button>
+              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/browse.html?category=Psychology';">🧠 Psychology &amp; Focus</button>
+              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/browse.html?category=Classics';">🏛️ Classic Literature</button>
+              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/browse.html?category=Strategy';">⚔️ Strategy &amp; Power</button>
+              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/browse.html?category=Sci-Fi';">🌌 Sci-Fi &amp; Time Travel</button>
+              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/browse.html?category=Mythology';">⚡ Epics &amp; Mythology</button>
+              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/browse.html?category=Manga';">🎨 Manga &amp; Comics</button>
+            </div>
+          </div>
+
+          <!-- 2. Hero Promotional Banner Card (MegaMart Dark Curved Banner) -->
+          <div class="lirea-ecom-hero-banner">
+            <div class="lirea-ecom-hero-bg-glow"></div>
+            <div class="lirea-ecom-hero-content">
+              <span class="lirea-ecom-hero-badge">★ FEATURED SPOTLIGHT &bull; 100% UNABRIDGED CLASSICS</span>
+              <h2 class="lirea-ecom-hero-heading">READ ANYWHERE.<br>ZERO DISTRACTIONS.</h2>
+              <p class="lirea-ecom-hero-sub">Over 350+ legal editions, philosophy treatises, and premier founder releases. Read completely free in interactive 3D with Whispersync offline sync.</p>
+              <div class="lirea-ecom-hero-actions">
+                <button type="button" class="lirea-ecom-hero-btn-primary" onclick="if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture');">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span>Start Reading Free</span>
+                </button>
+                <button type="button" class="lirea-ecom-hero-btn-secondary" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
+                  <span>Explore Free Reads</span>
+                </button>
+              </div>
+              <div class="lirea-ecom-hero-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+            </div>
+            <div class="lirea-ecom-hero-visual">
+              <div class="lirea-ecom-book-showcase">
+                <div class="lirea-ecom-book-stack back-left">
+                  <img src="/assets/book-paid-15-B2eg_fK_.jpg" alt="Meditations" onerror="this.src='covers/cover-fallback.svg'">
+                </div>
+                <div class="lirea-ecom-book-stack center-main">
+                  <img src="/assets/book-focus-architecture-BRP2fnnb.jpg?v=prev2" alt="The Attention Advantage" onerror="this.src='covers/cover-fallback.svg'">
+                  <div class="lirea-ecom-book-tag">★ PREMIER EDITION</div>
+                </div>
+                <div class="lirea-ecom-book-stack back-right">
+                  <img src="/assets/book-free-9-D6Tgiuv7.jpg" alt="The Art of War" onerror="this.src='covers/cover-fallback.svg'">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. TOP FREE BOOKS ROW (Explicit user requirement: "and keep top free books also") -->
+          <section class="lirea-ecom-section" id="ph-free-books-section">
+            <div class="lirea-ecom-section-header">
+              <div class="lirea-ecom-header-left">
+                <span class="lirea-ecom-section-eyebrow">🌿 100% FREE EDITIONS &bull; ZERO SUBSCRIPTION</span>
+                <h2 class="lirea-ecom-section-title">Top Free Books</h2>
+              </div>
+              <button type="button" class="lirea-ecom-view-all" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?tier=free';">
+                <span>View All (350+)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
               </button>
             </div>
-            <div class="text-xs text-paper-muted hidden md:flex items-center gap-3 font-medium">
-              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Zero Subscription</span>
-              <span>&bull;</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span> 1-Click Buy / Sample</span>
+            <div class="lirea-ecom-grid" id="lirea-ecom-free-grid">
+
+        <div class="lirea-ecom-card group" data-book-id="book-focus-architecture" onclick="if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture');">
+          <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
+          <div class="lirea-ecom-cover-container">
+            <img src="/assets/book-focus-architecture-BRP2fnnb.jpg?v=prev2" alt="The Attention Advantage" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+          </div>
+          <div class="lirea-ecom-card-info">
+            <span class="lirea-ecom-category-label">Psychology & Focus</span>
+            <h3 class="lirea-ecom-book-title" title="The Attention Advantage">The Attention Advantage</h3>
+            <p class="lirea-ecom-book-author">Shivam Thapliyal</p>
+            <div class="lirea-ecom-rating-row">
+              <span class="lirea-ecom-stars">★★★★★</span>
+              <span class="lirea-ecom-rating-num">5.0</span>
+              <span class="lirea-ecom-reviews-num">(2,480)</span>
             </div>
+            <div class="lirea-ecom-price-row">
+              <div class="lirea-ecom-price-group">
+                <span class="lirea-ecom-price-current">₹0</span>
+                <span class="lirea-ecom-price-orig">₹499</span>
+              </div>
+              <span class="lirea-ecom-save-pill">Save ₹499 (100%)</span>
+            </div>
+            <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture');">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              <span>Read Now</span>
+            </button>
           </div>
         </div>
 
-        <!-- ========================================================
-             DEDICATED FREE READS SANCTUARY SECTION
-             ======================================================== -->
-        <section class="ph-recommended-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" id="ph-free-books-section">
-          <div class="ph-section-header flex items-baseline justify-between mb-6 pb-3 border-b border-paper-border">
-            <div>
-              <div class="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-emerald-700 uppercase tracking-wider mb-2">
-                🌿 100% Free Reads &bull; No Fees or Subscription
-              </div>
-              <h2 class="ph-section-title font-serif text-2xl sm:text-3xl font-bold text-paper-text">Free Reads Sanctuary</h2>
-              <p class="text-xs sm:text-sm text-paper-muted mt-1">Over 350 timeless classics, philosophy treatises, manga legends &amp; open-license comics — read completely free</p>
+        <div class="lirea-ecom-card group" data-book-id="bestseller-78" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-78');">
+          <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
+          <div class="lirea-ecom-cover-container">
+            <img src="/assets/book-free-9-D6Tgiuv7.jpg" alt="The Art of War" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+          </div>
+          <div class="lirea-ecom-card-info">
+            <span class="lirea-ecom-category-label">Strategy & Tactics</span>
+            <h3 class="lirea-ecom-book-title" title="The Art of War">The Art of War</h3>
+            <p class="lirea-ecom-book-author">Sun Tzu</p>
+            <div class="lirea-ecom-rating-row">
+              <span class="lirea-ecom-stars">★★★★★</span>
+              <span class="lirea-ecom-rating-num">4.9</span>
+              <span class="lirea-ecom-reviews-num">(1,840)</span>
             </div>
-            <button type="button" class="ph-see-all text-xs sm:text-sm font-semibold text-paper-caramel hover:text-paper-caramel-hover transition-colors" id="btn-view-all-free" data-nav-mode="free">Browse All Free &rsaquo;</button>
-          </div>
-
-          <!-- Free Reads Genre Filter Pills -->
-          <div class="ph-genre-pills flex flex-wrap items-center gap-2 mb-8" id="ph-free-filter-pills">
-            <button type="button" class="ph-filter-pill active px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-700 text-white shadow-sm transition-all" data-free-genre="all">
-              All Free (350+)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-emerald-600 hover:text-emerald-700 transition-all" data-free-genre="classics">
-              Literary Classics (75)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-emerald-600 hover:text-emerald-700 transition-all" data-free-genre="philosophy">
-              Philosophy &amp; Wisdom (75)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-emerald-600 hover:text-emerald-700 transition-all" data-free-genre="comic">
-              Golden Age Comics (85)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-emerald-600 hover:text-emerald-700 transition-all" data-free-genre="manga">
-              Classic Manga &amp; Webtoons (15)
-            </button>
-          </div>
-
-          <!-- Free Reads Dynamic Grid -->
-          <div class="ph-bestsellers-grid ph-free-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="ph-free-grid">
-            <!-- Populated dynamically by app.js -->
-          </div>
-
-          <!-- Load More Free Books Control -->
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 pt-6 border-t border-paper-border/50" id="ph-free-load-more-container">
-            <button type="button" class="ph-btn-primary ph-caramel-btn !py-3 !px-8 text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all flex items-center gap-2" id="btn-load-more-free">
-              <span>Show More Free Books</span>
-              <span class="ph-arrow text-base leading-none">&darr;</span>
-            </button>
-            <span class="text-xs text-paper-muted" id="ph-free-count-note">Showing curated collection &bull; 100% Free Literature</span>
-          </div>
-        </section>
-
-        <!-- ========================================================
-             DEDICATED PREMIUM & PAID EBOOKS SECTION
-             ======================================================== -->
-        <section class="ph-recommended-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" id="ph-paid-books-section">
-          <div class="ph-section-header flex items-baseline justify-between mb-6 pb-3 border-b border-paper-border">
-            <div>
-              <div class="inline-flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-amber-700 uppercase tracking-wider mb-2">
-                💎 Premium &amp; Paid Editions &bull; Unabridged Collector Volumes
+            <div class="lirea-ecom-price-row">
+              <div class="lirea-ecom-price-group">
+                <span class="lirea-ecom-price-current">₹0</span>
+                <span class="lirea-ecom-price-orig">₹299</span>
               </div>
-              <h2 class="ph-section-title font-serif text-2xl sm:text-3xl font-bold text-paper-text">Premium &amp; Paid eBooks</h2>
-              <p class="text-xs sm:text-sm text-paper-muted mt-1">Modern bestselling masterclasses, wealth &amp; mindset strategies, and psychological thrillers with free sample reading</p>
+              <span class="lirea-ecom-save-pill">Save ₹299 (100%)</span>
             </div>
-            <button type="button" class="ph-see-all text-xs sm:text-sm font-semibold text-paper-caramel hover:text-paper-caramel-hover transition-colors" id="btn-view-all-paid" data-nav-mode="paid">Browse All Paid &rsaquo;</button>
-          </div>
-
-          <!-- Paid eBooks Genre Filter Pills -->
-          <div class="ph-genre-pills flex flex-wrap items-center gap-2 mb-8" id="ph-paid-filter-pills">
-            <button type="button" class="ph-filter-pill active px-4 py-1.5 rounded-full text-xs font-semibold bg-amber-600 text-white shadow-sm transition-all" data-paid-genre="all">
-              All Paid (150)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-amber-600 hover:text-amber-700 transition-all" data-paid-genre="mindset">
-              Mindset &amp; Habits (75)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-amber-600 hover:text-amber-700 transition-all" data-paid-genre="mystery">
-              Thrillers &amp; Mystery (75)
+            <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('bestseller-78');">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              <span>Read Now</span>
             </button>
           </div>
+        </div>
 
-          <!-- Paid eBooks Dynamic Grid -->
-          <div class="ph-bestsellers-grid ph-paid-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="ph-paid-grid">
-            <!-- Populated dynamically by app.js -->
+        <div class="lirea-ecom-card group" data-book-id="bestseller-76" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-76');">
+          <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
+          <div class="lirea-ecom-cover-container">
+            <img src="/assets/book-paid-15-B2eg_fK_.jpg" alt="Meditations" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
           </div>
-
-          <!-- Load More Paid Books Control -->
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 pt-6 border-t border-paper-border/50" id="ph-paid-load-more-container">
-            <button type="button" class="ph-btn-primary ph-caramel-btn !py-3 !px-8 text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all flex items-center gap-2" id="btn-load-more-paid">
-              <span>Show More Paid eBooks</span>
-              <span class="ph-arrow text-base leading-none">&darr;</span>
-            </button>
-            <span class="text-xs text-paper-muted" id="ph-paid-count-note">Showing curated collection &bull; Premium Paid eBooks with Free Sample Previews</span>
-          </div>
-        </section>
-
-        <section class="ph-recommended-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" id="ph-illustrated-100-section">
-          <div class="ph-section-header flex items-baseline justify-between mb-6 pb-3 border-b border-paper-border">
-            <div>
-              <div class="inline-flex items-center gap-1.5 bg-paper-caramel/10 border border-paper-caramel/25 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-paper-caramel uppercase tracking-wider mb-2">
-                Verified Public Domain Collection
-              </div>
-              <h2 class="ph-section-title font-serif text-2xl sm:text-3xl font-bold text-paper-text">100 Illustrated Classics</h2>
-              <p class="text-xs sm:text-sm text-paper-muted mt-1">Complete unabridged masterpieces with authentic embedded woodcuts, maps, ciphers &amp; plates</p>
+          <div class="lirea-ecom-card-info">
+            <span class="lirea-ecom-category-label">Philosophy & Stoicism</span>
+            <h3 class="lirea-ecom-book-title" title="Meditations">Meditations</h3>
+            <p class="lirea-ecom-book-author">Marcus Aurelius</p>
+            <div class="lirea-ecom-rating-row">
+              <span class="lirea-ecom-stars">★★★★★</span>
+              <span class="lirea-ecom-rating-num">5.0</span>
+              <span class="lirea-ecom-reviews-num">(3,120)</span>
             </div>
-            <button type="button" class="ph-see-all text-xs sm:text-sm font-semibold text-paper-caramel hover:text-paper-caramel-hover transition-colors" id="btn-view-all-100" data-nav-mode="free">Browse All 100 &rsaquo;</button>
-          </div>
-
-          <!-- Genre Filter Pills -->
-          <div class="ph-genre-pills flex flex-wrap items-center gap-2 mb-8" id="ph-catalog-filter-pills">
-            <button type="button" class="ph-filter-pill active px-4 py-1.5 rounded-full text-xs font-semibold bg-paper-caramel text-white shadow-sm transition-all" data-genre="all">
-              All 100 Classics
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-genre="fantasy">
-              Fantasy &amp; Fairy Tales (25)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-genre="adventure">
-              Adventure, Sci-Fi &amp; Ciphers (25)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-genre="classics">
-              World Literature (25)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-genre="science">
-              Science &amp; Strategy (25)
-            </button>
-          </div>
-
-          <div class="ph-recommended-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Book 1: Alice's Adventures in Wonderland -->
-            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-19033" data-book-slug="alice-in-wonderland">
-              <div class="ph-cover-frame">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgNDUwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQ1MCI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZC1hbGljZS1pbi13b25kZXJsYW5kIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4NCiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmOGY1ZWUiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y4ZjVlZSIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+DQogICAgPC9saW5lYXJHcmFkaWVudD4NCiAgPC9kZWZzPg0KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyYWQtYWxpY2UtaW4td29uZGVybGFuZCkiLz4NCiAgPHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iMjc2IiBoZWlnaHQ9IjQyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDljYmI2IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNCwyIi8+DQogIDxyZWN0IHg9IjE4IiB5PSIxOCIgd2lkdGg9IjI2NCIgaGVpZ2h0PSI0MTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q5Y2JiNiIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iNTIiIGZvbnQtZmFtaWx5PSInSW50ZXInLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjgiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIyLjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNiNDUzMDkiPjEwMCUgUFVCTElDIERPTUFJTiDigKIgNDIgRU5HUkFWSU5HUzwvdGV4dD4NCiAgDQogIDxsaW5lIHgxPSI2MCIgeTE9IjcwIiB4Mj0iMjQwIiB5Mj0iNzAiIHN0cm9rZT0iI2Q5Y2JiNiIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iMTYwIiBmb250LWZhbWlseT0iJ1BsYXlmYWlyIERpc3BsYXknLCBHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyNyIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjAuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzFlMjkzYiI+QWxpY2UncyBBZHZlbnR1cmVzPC90ZXh0Pg0KICA8dGV4dCB4PSIxNTAiIHk9IjE5NiIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZvbnQtc3R5bGU9Iml0YWxpYyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2I0NTMwOSI+aW4gV29uZGVybGFuZDwvdGV4dD4NCiAgDQogIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjI0NSIgcj0iMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I0NTMwOSIgc3Ryb2tlLXdpZHRoPSIxIi8+DQogIDxwYXRoIGQ9Ik0gMTQzIDI0NSBMIDE1NyAyNDUgTSAxNTAgMjM4IEwgMTUwIDI1MiIgc3Ryb2tlPSIjYjQ1MzA5IiBzdHJva2Utd2lkdGg9IjEiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iMjk1IiBmb250LWZhbWlseT0iJ0ludGVyJywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI5IiBmb250LXdlaWdodD0iNjAwIiBsZXR0ZXItc3BhY2luZz0iMS41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYjQ1MzA5Ij5JTExVU1RSQVRFRCBFRElUSU9OPC90ZXh0Pg0KICA8dGV4dCB4PSIxNTAiIHk9IjMxNSIgZm9udC1mYW1pbHk9IidJbnRlcicsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMWUyOTNiIiBvcGFjaXR5PSIwLjgiPkFydGh1ciBSYWNraGFtICYgVGVubmllbCBFZGl0aW9uPC90ZXh0Pg0KICANCiAgPGxpbmUgeDE9IjYwIiB5MT0iMzYwIiB4Mj0iMjQwIiB5Mj0iMzYwIiBzdHJva2U9IiNkOWNiYjYiIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjM5OCIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxLjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxZTI5M2IiPkxld2lzIENhcnJvbGw8L3RleHQ+DQo8L3N2Zz4=" alt="Alice's Adventures in Wonderland" class="ph-book-img blocksy-card-img" loading="eager">
+            <div class="lirea-ecom-price-row">
+              <div class="lirea-ecom-price-group">
+                <span class="lirea-ecom-price-current">₹0</span>
+                <span class="lirea-ecom-price-orig">₹399</span>
               </div>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.9</span>
-                    <span class="text-xs text-paper-muted">42 Woodcuts</span>
-                  </div>
-                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="Alice's Adventures in Wonderland">Alice's Adventures in Wonderland</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Lewis Carroll</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-19033">
-                    <span>Read Free</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 2: Treasure Island -->
-            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-27780" data-book-slug="treasure-island">
-              <div class="ph-cover-frame">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgNDUwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQ1MCI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZC10cmVhc3VyZS1pc2xhbmQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBmMTcyYSIvPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMGYxNzJhIiBzdG9wLW9wYWNpdHk9IjAuOTUiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZC10cmVhc3VyZS1pc2xhbmQpIi8+DQogIDxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjI3NiIgaGVpZ2h0PSI0MjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjQsMiIvPg0KICA8cmVjdCB4PSIxOCIgeT0iMTgiIHdpZHRoPSIyNjQiIGhlaWdodD0iNDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjUyIiBmb250LWZhbWlseT0iJ0ludGVyJywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI4IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMi4yIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZjU5ZTBiIj5NQVAgT0YgVFJFQVNVUkUgSVNMQU5EICYgT0lMIFBMQVRFUzwvdGV4dD4NCiAgDQogIDxsaW5lIHgxPSI2MCIgeTE9IjcwIiB4Mj0iMjQwIiB5Mj0iNzAiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iMTYwIiBmb250LWZhbWlseT0iJ1BsYXlmYWlyIERpc3BsYXknLCBHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyNyIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjAuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2Y4ZmFmYyI+VHJlYXN1cmU8L3RleHQ+DQogIDx0ZXh0IHg9IjE1MCIgeT0iMTk2IiBmb250LWZhbWlseT0iJ1BsYXlmYWlyIERpc3BsYXknLCBHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjYwMCIgZm9udC1zdHlsZT0iaXRhbGljIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZjU5ZTBiIj5Jc2xhbmQ8L3RleHQ+DQogIA0KICA8Y2lyY2xlIGN4PSIxNTAiIGN5PSIyNDUiIHI9IjE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMSIvPg0KICA8cGF0aCBkPSJNIDE0MyAyNDUgTCAxNTcgMjQ1IE0gMTUwIDIzOCBMIDE1MCAyNTIiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIxIi8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjI5NSIgZm9udC1mYW1pbHk9IidJbnRlcicsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOSIgZm9udC13ZWlnaHQ9IjYwMCIgbGV0dGVyLXNwYWNpbmc9IjEuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2Y1OWUwYiI+SUxMVVNUUkFURUQgRURJVElPTjwvdGV4dD4NCiAgPHRleHQgeD0iMTUwIiB5PSIzMTUiIGZvbnQtZmFtaWx5PSInSW50ZXInLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2Y4ZmFmYyIgb3BhY2l0eT0iMC44Ij5OLkMuIFd5ZXRoIElsbHVzdHJhdGVkIENsYXNzaWM8L3RleHQ+DQogIA0KICA8bGluZSB4MT0iNjAiIHkxPSIzNjAiIHgyPSIyNDAiIHkyPSIzNjAiIHN0cm9rZT0iIzMzNDE1NSIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iMzk4IiBmb250LWZhbWlseT0iJ1BsYXlmYWlyIERpc3BsYXknLCBHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjEuMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2Y4ZmFmYyI+Um9iZXJ0IExvdWlzIFN0ZXZlbnNvbjwvdGV4dD4NCjwvc3ZnPg==" alt="Treasure Island" class="ph-book-img blocksy-card-img" loading="eager">
-              </div>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 5.0</span>
-                    <span class="text-xs text-paper-muted">Treasure Map</span>
-                  </div>
-                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="Treasure Island">Treasure Island</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Robert Louis Stevenson</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-27780">
-                    <span>Read Free</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 3: Twenty Thousand Leagues Under the Seas -->
-            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-2488" data-book-slug="twenty-thousand-leagues">
-              <div class="ph-cover-frame">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgNDUwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQ1MCI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZC10d2VudHktdGhvdXNhbmQtbGVhZ3VlcyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMGM0YTZlIi8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwYzRhNmUiIHN0b3Atb3BhY2l0eT0iMC45NSIvPg0KICAgIDwvbGluZWFyR3JhZGllbnQ+DQogIDwvZGVmcz4NCiAgPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmFkLXR3ZW50eS10aG91c2FuZC1sZWFndWVzKSIvPg0KICA8cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIyNzYiIGhlaWdodD0iNDI2IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMjg0YzciIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI0LDIiLz4NCiAgPHJlY3QgeD0iMTgiIHk9IjE4IiB3aWR0aD0iMjY0IiBoZWlnaHQ9IjQxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDI4NGM3IiBzdHJva2Utd2lkdGg9IjAuOCIvPg0KICANCiAgPHRleHQgeD0iMTUwIiB5PSI1MiIgZm9udC1mYW1pbHk9IidJbnRlcicsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjIuMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzM4YmRmOCI+MTExIE9SSUdJTkFMIFdPT0RDVVQgRU5HUkFWSU5HUzwvdGV4dD4NCiAgDQogIDxsaW5lIHgxPSI2MCIgeTE9IjcwIiB4Mj0iMjQwIiB5Mj0iNzAiIHN0cm9rZT0iIzAyODRjNyIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iMTYwIiBmb250LWZhbWlseT0iJ1BsYXlmYWlyIERpc3BsYXknLCBHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyNyIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjAuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2YwZjlmZiI+MjAsMDAwIExlYWd1ZXM8L3RleHQ+DQogIDx0ZXh0IHg9IjE1MCIgeT0iMTk2IiBmb250LWZhbWlseT0iJ1BsYXlmYWlyIERpc3BsYXknLCBHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjYwMCIgZm9udC1zdHlsZT0iaXRhbGljIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMzhiZGY4Ij5VbmRlciB0aGUgU2VhczwvdGV4dD4NCiAgDQogIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjI0NSIgcj0iMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIxIi8+DQogIDxwYXRoIGQ9Ik0gMTQzIDI0NSBMIDE1NyAyNDUgTSAxNTAgMjM4IEwgMTUwIDI1MiIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjEiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iMjk1IiBmb250LWZhbWlseT0iJ0ludGVyJywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI5IiBmb250LXdlaWdodD0iNjAwIiBsZXR0ZXItc3BhY2luZz0iMS41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMzhiZGY4Ij5JTExVU1RSQVRFRCBFRElUSU9OPC90ZXh0Pg0KICA8dGV4dCB4PSIxNTAiIHk9IjMxNSIgZm9udC1mYW1pbHk9IidJbnRlcicsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZjBmOWZmIiBvcGFjaXR5PSIwLjgiPsOJZG91YXJkIFJpb3UgV29vZGN1dCBFZGl0aW9uPC90ZXh0Pg0KICANCiAgPGxpbmUgeDE9IjYwIiB5MT0iMzYwIiB4Mj0iMjQwIiB5Mj0iMzYwIiBzdHJva2U9IiMwMjg0YzciIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjM5OCIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxLjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmMGY5ZmYiPkp1bGVzIFZlcm5lPC90ZXh0Pg0KPC9zdmc+" alt="Twenty Thousand Leagues Under the Seas" class="ph-book-img blocksy-card-img" loading="eager">
-              </div>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.9</span>
-                    <span class="text-xs text-paper-muted">111 Engravings</span>
-                  </div>
-                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="Twenty Thousand Leagues Under the Seas">Twenty Thousand Leagues Under the Seas</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Jules Verne</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-2488">
-                    <span>Read Free</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 4: The Adventures of Sherlock Holmes -->
-            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-48320" data-book-slug="sherlock-holmes">
-              <div class="ph-cover-frame">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgNDUwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQ1MCI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZC1zaGVybG9jay1ob2xtZXMiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFjMTkxNyIvPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMWMxOTE3IiBzdG9wLW9wYWNpdHk9IjAuOTUiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZC1zaGVybG9jay1ob2xtZXMpIi8+DQogIDxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjI3NiIgaGVpZ2h0PSI0MjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ0NDAzYyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjQsMiIvPg0KICA8cmVjdCB4PSIxOCIgeT0iMTgiIHdpZHRoPSIyNjQiIGhlaWdodD0iNDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0NDQwM2MiIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjUyIiBmb250LWZhbWlseT0iJ0ludGVyJywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI4IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMi4yIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZTJlOGYwIj4xMDQgT1JJR0lOQUwgU1RSQU5EIElMTFVTVFJBVElPTlM8L3RleHQ+DQogIA0KICA8bGluZSB4MT0iNjAiIHkxPSI3MCIgeDI9IjI0MCIgeTI9IjcwIiBzdHJva2U9IiM0NDQwM2MiIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjE2MCIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSIwLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmOGZhZmMiPlRoZSBBZHZlbnR1cmVzIG9mPC90ZXh0Pg0KICA8dGV4dCB4PSIxNTAiIHk9IjE5NiIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZvbnQtc3R5bGU9Iml0YWxpYyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2UyZThmMCI+U2hlcmxvY2sgSG9sbWVzPC90ZXh0Pg0KICANCiAgPGNpcmNsZSBjeD0iMTUwIiBjeT0iMjQ1IiByPSIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjEiLz4NCiAgPHBhdGggZD0iTSAxNDMgMjQ1IEwgMTU3IDI0NSBNIDE1MCAyMzggTCAxNTAgMjUyIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMSIvPg0KICANCiAgPHRleHQgeD0iMTUwIiB5PSIyOTUiIGZvbnQtZmFtaWx5PSInSW50ZXInLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjkiIGZvbnQtd2VpZ2h0PSI2MDAiIGxldHRlci1zcGFjaW5nPSIxLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNlMmU4ZjAiPklMTFVTVFJBVEVEIEVESVRJT048L3RleHQ+DQogIDx0ZXh0IHg9IjE1MCIgeT0iMzE1IiBmb250LWZhbWlseT0iJ0ludGVyJywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuOCI+U2lkbmV5IFBhZ2V0IFN0cmFuZCBFZGl0aW9uPC90ZXh0Pg0KICANCiAgPGxpbmUgeDE9IjYwIiB5MT0iMzYwIiB4Mj0iMjQwIiB5Mj0iMzYwIiBzdHJva2U9IiM0NDQwM2MiIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjM5OCIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxLjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmOGZhZmMiPkFydGh1ciBDb25hbiBEb3lsZTwvdGV4dD4NCjwvc3ZnPg==" alt="The Adventures of Sherlock Holmes" class="ph-book-img blocksy-card-img" loading="eager">
-              </div>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 5.0</span>
-                    <span class="text-xs text-paper-muted">104 Strand Plates</span>
-                  </div>
-                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="The Adventures of Sherlock Holmes">The Adventures of Sherlock Holmes</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Arthur Conan Doyle</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-48320">
-                    <span>Read Free</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 5: The Wonderful Wizard of Oz -->
-            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-43936" data-book-slug="wizard-of-oz">
-              <div class="ph-cover-frame">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgNDUwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQ1MCI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZC13aXphcmQtb2Ytb3oiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzE0NTMyZCIvPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTQ1MzJkIiBzdG9wLW9wYWNpdHk9IjAuOTUiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZC13aXphcmQtb2Ytb3opIi8+DQogIDxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjI3NiIgaGVpZ2h0PSI0MjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE2YTM0YSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjQsMiIvPg0KICA8cmVjdCB4PSIxOCIgeT0iMTgiIHdpZHRoPSIyNjQiIGhlaWdodD0iNDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNmEzNGEiIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjUyIiBmb250LWZhbWlseT0iJ0ludGVyJywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI4IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMi4yIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNGFkZTgwIj4yNCBDT0xPUiBQTEFURVMgJiAxMzAgVFdPLUNPTE9SIEFSVDwvdGV4dD4NCiAgDQogIDxsaW5lIHgxPSI2MCIgeTE9IjcwIiB4Mj0iMjQwIiB5Mj0iNzAiIHN0cm9rZT0iIzE2YTM0YSIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iMTYwIiBmb250LWZhbWlseT0iJ1BsYXlmYWlyIERpc3BsYXknLCBHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyNyIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjAuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2YwZmRmNCI+VGhlIFdvbmRlcmZ1bDwvdGV4dD4NCiAgPHRleHQgeD0iMTUwIiB5PSIxOTYiIGZvbnQtZmFtaWx5PSInUGxheWZhaXIgRGlzcGxheScsIEdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNjAwIiBmb250LXN0eWxlPSJpdGFsaWMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM0YWRlODAiPldpemFyZCBvZiBPejwvdGV4dD4NCiAgDQogIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjI0NSIgcj0iMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhZGU4MCIgc3Ryb2tlLXdpZHRoPSIxIi8+DQogIDxwYXRoIGQ9Ik0gMTQzIDI0NSBMIDE1NyAyNDUgTSAxNTAgMjM4IEwgMTUwIDI1MiIgc3Ryb2tlPSIjNGFkZTgwIiBzdHJva2Utd2lkdGg9IjEiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iMjk1IiBmb250LWZhbWlseT0iJ0ludGVyJywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI5IiBmb250LXdlaWdodD0iNjAwIiBsZXR0ZXItc3BhY2luZz0iMS41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNGFkZTgwIj5JTExVU1RSQVRFRCBFRElUSU9OPC90ZXh0Pg0KICA8dGV4dCB4PSIxNTAiIHk9IjMxNSIgZm9udC1mYW1pbHk9IidJbnRlcicsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZjBmZGY0IiBvcGFjaXR5PSIwLjgiPlcuVy4gRGVuc2xvdyBGaXJzdCBFZGl0aW9uPC90ZXh0Pg0KICANCiAgPGxpbmUgeDE9IjYwIiB5MT0iMzYwIiB4Mj0iMjQwIiB5Mj0iMzYwIiBzdHJva2U9IiMxNmEzNGEiIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjM5OCIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxLjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmMGZkZjQiPkwuIEZyYW5rIEJhdW08L3RleHQ+DQo8L3N2Zz4=" alt="The Wonderful Wizard of Oz" class="ph-book-img blocksy-card-img" loading="lazy">
-              </div>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.8</span>
-                    <span class="text-xs text-paper-muted">24 Color Plates</span>
-                  </div>
-                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="The Wonderful Wizard of Oz">The Wonderful Wizard of Oz</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : L. Frank Baum</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-43936">
-                    <span>Read Free</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 6: The Count of Monte Cristo -->
-            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-1184" data-book-slug="monte-cristo">
-              <div class="ph-cover-frame">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgNDUwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQ1MCI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZC1tb250ZS1jcmlzdG8iIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzQ1MGEwYSIvPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNDUwYTBhIiBzdG9wLW9wYWNpdHk9IjAuOTUiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZC1tb250ZS1jcmlzdG8pIi8+DQogIDxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjI3NiIgaGVpZ2h0PSI0MjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk5MWIxYiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjQsMiIvPg0KICA8cmVjdCB4PSIxOCIgeT0iMTgiIHdpZHRoPSIyNjQiIGhlaWdodD0iNDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiM5OTFiMWIiIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjUyIiBmb250LWZhbWlseT0iJ0ludGVyJywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI4IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMi4yIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZjg3MTcxIj40ODAgRlJFTkNIIFdPT0RDVVQgRU5HUkFWSU5HUzwvdGV4dD4NCiAgDQogIDxsaW5lIHgxPSI2MCIgeTE9IjcwIiB4Mj0iMjQwIiB5Mj0iNzAiIHN0cm9rZT0iIzk5MWIxYiIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iMTYwIiBmb250LWZhbWlseT0iJ1BsYXlmYWlyIERpc3BsYXknLCBHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyNyIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjAuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZlZjJmMiI+VGhlIENvdW50IG9mPC90ZXh0Pg0KICA8dGV4dCB4PSIxNTAiIHk9IjE5NiIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZvbnQtc3R5bGU9Iml0YWxpYyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2Y4NzE3MSI+TW9udGUgQ3Jpc3RvPC90ZXh0Pg0KICANCiAgPGNpcmNsZSBjeD0iMTUwIiBjeT0iMjQ1IiByPSIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjg3MTcxIiBzdHJva2Utd2lkdGg9IjEiLz4NCiAgPHBhdGggZD0iTSAxNDMgMjQ1IEwgMTU3IDI0NSBNIDE1MCAyMzggTCAxNTAgMjUyIiBzdHJva2U9IiNmODcxNzEiIHN0cm9rZS13aWR0aD0iMSIvPg0KICANCiAgPHRleHQgeD0iMTUwIiB5PSIyOTUiIGZvbnQtZmFtaWx5PSInSW50ZXInLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjkiIGZvbnQtd2VpZ2h0PSI2MDAiIGxldHRlci1zcGFjaW5nPSIxLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmODcxNzEiPklMTFVTVFJBVEVEIEVESVRJT048L3RleHQ+DQogIDx0ZXh0IHg9IjE1MCIgeT0iMzE1IiBmb250LWZhbWlseT0iJ0ludGVyJywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI4LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZWYyZjIiIG9wYWNpdHk9IjAuOCI+VW5hYnJpZGdlZCBJbGx1c3RyYXRlZCBNYXN0ZXJwaWVjZTwvdGV4dD4NCiAgDQogIDxsaW5lIHgxPSI2MCIgeTE9IjM2MCIgeDI9IjI0MCIgeTI9IjM2MCIgc3Ryb2tlPSIjOTkxYjFiIiBzdHJva2Utd2lkdGg9IjAuOCIvPg0KICANCiAgPHRleHQgeD0iMTUwIiB5PSIzOTgiIGZvbnQtZmFtaWx5PSInUGxheWZhaXIgRGlzcGxheScsIEdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMS4yIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmVmMmYyIj5BbGV4YW5kcmUgRHVtYXM8L3RleHQ+DQo8L3N2Zz4=" alt="The Count of Monte Cristo" class="ph-book-img blocksy-card-img" loading="lazy">
-              </div>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 5.0</span>
-                    <span class="text-xs text-paper-muted">480 Engravings</span>
-                  </div>
-                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="The Count of Monte Cristo">The Count of Monte Cristo</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Alexandre Dumas</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-1184">
-                    <span>Read Free</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 7: Journey to the Center of the Earth -->
-            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-4791" data-book-slug="journey-center-earth">
-              <div class="ph-cover-frame">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgNDUwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQ1MCI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZC1qb3VybmV5LWNlbnRlci1lYXJ0aCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjkyNTI0Ii8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMyOTI1MjQiIHN0b3Atb3BhY2l0eT0iMC45NSIvPg0KICAgIDwvbGluZWFyR3JhZGllbnQ+DQogIDwvZGVmcz4NCiAgPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmFkLWpvdXJuZXktY2VudGVyLWVhcnRoKSIvPg0KICA8cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIyNzYiIGhlaWdodD0iNDI2IiBmaWxsPSJub25lIiBzdHJva2U9IiM3ODcxNmMiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI0LDIiLz4NCiAgPHJlY3QgeD0iMTgiIHk9IjE4IiB3aWR0aD0iMjY0IiBoZWlnaHQ9IjQxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzg3MTZjIiBzdHJva2Utd2lkdGg9IjAuOCIvPg0KICANCiAgPHRleHQgeD0iMTUwIiB5PSI1MiIgZm9udC1mYW1pbHk9IidJbnRlcicsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjIuMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZiYmYyNCI+NTYgRU5HUkFWSU5HUyArIFJVTklDIENJUEhFUiBDSEFSVFM8L3RleHQ+DQogIA0KICA8bGluZSB4MT0iNjAiIHkxPSI3MCIgeDI9IjI0MCIgeTI9IjcwIiBzdHJva2U9IiM3ODcxNmMiIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjE2MCIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSIwLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmYWZhZjkiPkpvdXJuZXkgdG8gdGhlPC90ZXh0Pg0KICA8dGV4dCB4PSIxNTAiIHk9IjE5NiIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZvbnQtc3R5bGU9Iml0YWxpYyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZiYmYyNCI+Q2VudGVyIG9mIHRoZSBFYXJ0aDwvdGV4dD4NCiAgDQogIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjI0NSIgcj0iMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZiYmYyNCIgc3Ryb2tlLXdpZHRoPSIxIi8+DQogIDxwYXRoIGQ9Ik0gMTQzIDI0NSBMIDE1NyAyNDUgTSAxNTAgMjM4IEwgMTUwIDI1MiIgc3Ryb2tlPSIjZmJiZjI0IiBzdHJva2Utd2lkdGg9IjEiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iMjk1IiBmb250LWZhbWlseT0iJ0ludGVyJywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI5IiBmb250LXdlaWdodD0iNjAwIiBsZXR0ZXItc3BhY2luZz0iMS41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmJiZjI0Ij5JTExVU1RSQVRFRCBFRElUSU9OPC90ZXh0Pg0KICA8dGV4dCB4PSIxNTAiIHk9IjMxNSIgZm9udC1mYW1pbHk9IidJbnRlcicsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmFmYWY5IiBvcGFjaXR5PSIwLjgiPlJ1bmljIENpcGhlciAmIEVuZ3JhdmluZ3M8L3RleHQ+DQogIA0KICA8bGluZSB4MT0iNjAiIHkxPSIzNjAiIHgyPSIyNDAiIHkyPSIzNjAiIHN0cm9rZT0iIzc4NzE2YyIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iMzk4IiBmb250LWZhbWlseT0iJ1BsYXlmYWlyIERpc3BsYXknLCBHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjEuMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZhZmFmOSI+SnVsZXMgVmVybmU8L3RleHQ+DQo8L3N2Zz4=" alt="Journey to the Center of the Earth" class="ph-book-img blocksy-card-img" loading="lazy">
-              </div>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.9</span>
-                    <span class="text-xs text-paper-muted">Runic Ciphers</span>
-                  </div>
-                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="Journey to the Center of the Earth">Journey to the Center of the Earth</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Jules Verne</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-4791">
-                    <span>Read Free</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 8: The Jungle Book -->
-            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-236" data-book-slug="jungle-book">
-              <div class="ph-cover-frame">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgNDUwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQ1MCI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZC1qdW5nbGUtYm9vayIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDY0ZTNiIi8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwNjRlM2IiIHN0b3Atb3BhY2l0eT0iMC45NSIvPg0KICAgIDwvbGluZWFyR3JhZGllbnQ+DQogIDwvZGVmcz4NCiAgPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmFkLWp1bmdsZS1ib29rKSIvPg0KICA8cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIyNzYiIGhlaWdodD0iNDI2IiBmaWxsPSJub25lIiBzdHJva2U9IiMwNTk2NjkiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI0LDIiLz4NCiAgPHJlY3QgeD0iMTgiIHk9IjE4IiB3aWR0aD0iMjY0IiBoZWlnaHQ9IjQxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDU5NjY5IiBzdHJva2Utd2lkdGg9IjAuOCIvPg0KICANCiAgPHRleHQgeD0iMTUwIiB5PSI1MiIgZm9udC1mYW1pbHk9IidJbnRlcicsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjIuMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzM0ZDM5OSI+MzUgUExBVEVTICYgQ0hBUFRFUiBIRUFEUElFQ0VTPC90ZXh0Pg0KICANCiAgPGxpbmUgeDE9IjYwIiB5MT0iNzAiIHgyPSIyNDAiIHkyPSI3MCIgc3Ryb2tlPSIjMDU5NjY5IiBzdHJva2Utd2lkdGg9IjAuOCIvPg0KICANCiAgPHRleHQgeD0iMTUwIiB5PSIxNjAiIGZvbnQtZmFtaWx5PSInUGxheWZhaXIgRGlzcGxheScsIEdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iMC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZWNmZGY1Ij5UaGUgSnVuZ2xlPC90ZXh0Pg0KICA8dGV4dCB4PSIxNTAiIHk9IjE5NiIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZvbnQtc3R5bGU9Iml0YWxpYyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzM0ZDM5OSI+Qm9vazwvdGV4dD4NCiAgDQogIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjI0NSIgcj0iMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM0ZDM5OSIgc3Ryb2tlLXdpZHRoPSIxIi8+DQogIDxwYXRoIGQ9Ik0gMTQzIDI0NSBMIDE1NyAyNDUgTSAxNTAgMjM4IEwgMTUwIDI1MiIgc3Ryb2tlPSIjMzRkMzk5IiBzdHJva2Utd2lkdGg9IjEiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iMjk1IiBmb250LWZhbWlseT0iJ0ludGVyJywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI5IiBmb250LXdlaWdodD0iNjAwIiBsZXR0ZXItc3BhY2luZz0iMS41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMzRkMzk5Ij5JTExVU1RSQVRFRCBFRElUSU9OPC90ZXh0Pg0KICA8dGV4dCB4PSIxNTAiIHk9IjMxNSIgZm9udC1mYW1pbHk9IidJbnRlcicsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZWNmZGY1IiBvcGFjaXR5PSIwLjgiPkouTC4gS2lwbGluZyAmIERyYWtlIEVkaXRpb248L3RleHQ+DQogIA0KICA8bGluZSB4MT0iNjAiIHkxPSIzNjAiIHgyPSIyNDAiIHkyPSIzNjAiIHN0cm9rZT0iIzA1OTY2OSIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iMzk4IiBmb250LWZhbWlseT0iJ1BsYXlmYWlyIERpc3BsYXknLCBHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjEuMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2VjZmRmNSI+UnVkeWFyZCBLaXBsaW5nPC90ZXh0Pg0KPC9zdmc+" alt="The Jungle Book" class="ph-book-img blocksy-card-img" loading="lazy">
-              </div>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.9</span>
-                    <span class="text-xs text-paper-muted">35 Plates</span>
-                  </div>
-                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="The Jungle Book">The Jungle Book</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Rudyard Kipling</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-236">
-                    <span>Read Free</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 9: Pride and Prejudice -->
-            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-42671" data-book-slug="pride-and-prejudice">
-              <div class="ph-cover-frame">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgNDUwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQ1MCI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZC1wcmlkZS1hbmQtcHJlanVkaWNlIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4NCiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZGY0ZmYiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2ZkZjRmZiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+DQogICAgPC9saW5lYXJHcmFkaWVudD4NCiAgPC9kZWZzPg0KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyYWQtcHJpZGUtYW5kLXByZWp1ZGljZSkiLz4NCiAgPHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iMjc2IiBoZWlnaHQ9IjQyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjBhYmZjIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNCwyIi8+DQogIDxyZWN0IHg9IjE4IiB5PSIxOCIgd2lkdGg9IjI2NCIgaGVpZ2h0PSI0MTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YwYWJmYyIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iNTIiIGZvbnQtZmFtaWx5PSInSW50ZXInLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjgiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIyLjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNhMjFjYWYiPjE2MCBQRUFDT0NLIFBFTiAmIElOSyBJTExVU1RSQVRJT05TPC90ZXh0Pg0KICANCiAgPGxpbmUgeDE9IjYwIiB5MT0iNzAiIHgyPSIyNDAiIHkyPSI3MCIgc3Ryb2tlPSIjZjBhYmZjIiBzdHJva2Utd2lkdGg9IjAuOCIvPg0KICANCiAgPHRleHQgeD0iMTUwIiB5PSIxNjAiIGZvbnQtZmFtaWx5PSInUGxheWZhaXIgRGlzcGxheScsIEdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iMC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjM2IwNzY0Ij5QcmlkZSBhbmQ8L3RleHQ+DQogIDx0ZXh0IHg9IjE1MCIgeT0iMTk2IiBmb250LWZhbWlseT0iJ1BsYXlmYWlyIERpc3BsYXknLCBHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjYwMCIgZm9udC1zdHlsZT0iaXRhbGljIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYTIxY2FmIj5QcmVqdWRpY2U8L3RleHQ+DQogIA0KICA8Y2lyY2xlIGN4PSIxNTAiIGN5PSIyNDUiIHI9IjE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMjFjYWYiIHN0cm9rZS13aWR0aD0iMSIvPg0KICA8cGF0aCBkPSJNIDE0MyAyNDUgTCAxNTcgMjQ1IE0gMTUwIDIzOCBMIDE1MCAyNTIiIHN0cm9rZT0iI2EyMWNhZiIgc3Ryb2tlLXdpZHRoPSIxIi8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjI5NSIgZm9udC1mYW1pbHk9IidJbnRlcicsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOSIgZm9udC13ZWlnaHQ9IjYwMCIgbGV0dGVyLXNwYWNpbmc9IjEuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2EyMWNhZiI+SUxMVVNUUkFURUQgRURJVElPTjwvdGV4dD4NCiAgPHRleHQgeD0iMTUwIiB5PSIzMTUiIGZvbnQtZmFtaWx5PSInSW50ZXInLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzNiMDc2NCIgb3BhY2l0eT0iMC44Ij5IdWdoIFRob21zb24gUGVhY29jayBFZGl0aW9uPC90ZXh0Pg0KICANCiAgPGxpbmUgeDE9IjYwIiB5MT0iMzYwIiB4Mj0iMjQwIiB5Mj0iMzYwIiBzdHJva2U9IiNmMGFiZmMiIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjM5OCIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxLjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMzYjA3NjQiPkphbmUgQXVzdGVuPC90ZXh0Pg0KPC9zdmc+" alt="Pride and Prejudice" class="ph-book-img blocksy-card-img" loading="lazy">
-              </div>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 5.0</span>
-                    <span class="text-xs text-paper-muted">160 Peacock Art</span>
-                  </div>
-                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="Pride and Prejudice">Pride and Prejudice</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Jane Austen</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-42671">
-                    <span>Read Free</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 10: Grimms' Fairy Tales -->
-            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-5314" data-book-slug="grimms-fairy-tales">
-              <div class="ph-cover-frame">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgNDUwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQ1MCI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZC1ncmltbXMtZmFpcnktdGFsZXMiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzMxMmU4MSIvPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMzEyZTgxIiBzdG9wLW9wYWNpdHk9IjAuOTUiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZC1ncmltbXMtZmFpcnktdGFsZXMpIi8+DQogIDxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjI3NiIgaGVpZ2h0PSI0MjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzYzNjZmMSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjQsMiIvPg0KICA8cmVjdCB4PSIxOCIgeT0iMTgiIHdpZHRoPSIyNjQiIGhlaWdodD0iNDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiM2MzY2ZjEiIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjUyIiBmb250LWZhbWlseT0iJ0ludGVyJywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI4IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iMi4yIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjODE4Y2Y4Ij40MCBDT0xPUiBQTEFURVMgJiA1NSBJTksgRFJBV0lOR1M8L3RleHQ+DQogIA0KICA8bGluZSB4MT0iNjAiIHkxPSI3MCIgeDI9IjI0MCIgeTI9IjcwIiBzdHJva2U9IiM2MzY2ZjEiIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjE2MCIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSIwLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNlMGU3ZmYiPkdyaW1tcycgRmFpcnk8L3RleHQ+DQogIDx0ZXh0IHg9IjE1MCIgeT0iMTk2IiBmb250LWZhbWlseT0iJ1BsYXlmYWlyIERpc3BsYXknLCBHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjYwMCIgZm9udC1zdHlsZT0iaXRhbGljIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjODE4Y2Y4Ij5UYWxlczwvdGV4dD4NCiAgDQogIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjI0NSIgcj0iMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzgxOGNmOCIgc3Ryb2tlLXdpZHRoPSIxIi8+DQogIDxwYXRoIGQ9Ik0gMTQzIDI0NSBMIDE1NyAyNDUgTSAxNTAgMjM4IEwgMTUwIDI1MiIgc3Ryb2tlPSIjODE4Y2Y4IiBzdHJva2Utd2lkdGg9IjEiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iMjk1IiBmb250LWZhbWlseT0iJ0ludGVyJywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI5IiBmb250LXdlaWdodD0iNjAwIiBsZXR0ZXItc3BhY2luZz0iMS41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjODE4Y2Y4Ij5JTExVU1RSQVRFRCBFRElUSU9OPC90ZXh0Pg0KICA8dGV4dCB4PSIxNTAiIHk9IjMxNSIgZm9udC1mYW1pbHk9IidJbnRlcicsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZTBlN2ZmIiBvcGFjaXR5PSIwLjgiPldhbHRlciBDcmFuZSAmIEFydGh1ciBSYWNraGFtPC90ZXh0Pg0KICANCiAgPGxpbmUgeDE9IjYwIiB5MT0iMzYwIiB4Mj0iMjQwIiB5Mj0iMzYwIiBzdHJva2U9IiM2MzY2ZjEiIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjM5OCIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxLjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNlMGU3ZmYiPkphY29iICYgV2lsaGVsbSBHcmltbTwvdGV4dD4NCjwvc3ZnPg==" alt="Grimms' Fairy Tales" class="ph-book-img blocksy-card-img" loading="lazy">
-              </div>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.8</span>
-                    <span class="text-xs text-paper-muted">40 Color Plates</span>
-                  </div>
-                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="Grimms' Fairy Tales">Grimms' Fairy Tales</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Brothers Grimm</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-5314">
-                    <span>Read Free</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 11: Flatland -->
-            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-45506" data-book-slug="flatland">
-              <div class="ph-cover-frame">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgNDUwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQ1MCI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZC1mbGF0bGFuZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMTgxODFiIi8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxODE4MWIiIHN0b3Atb3BhY2l0eT0iMC45NSIvPg0KICAgIDwvbGluZWFyR3JhZGllbnQ+DQogIDwvZGVmcz4NCiAgPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmFkLWZsYXRsYW5kKSIvPg0KICA8cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIyNzYiIGhlaWdodD0iNDI2IiBmaWxsPSJub25lIiBzdHJva2U9IiMzZjNmNDYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI0LDIiLz4NCiAgPHJlY3QgeD0iMTgiIHk9IjE4IiB3aWR0aD0iMjY0IiBoZWlnaHQ9IjQxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2YzZjQ2IiBzdHJva2Utd2lkdGg9IjAuOCIvPg0KICANCiAgPHRleHQgeD0iMTUwIiB5PSI1MiIgZm9udC1mYW1pbHk9IidJbnRlcicsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOCIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjIuMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ExYTFhYSI+QUxMIDMwKyAyRC8zRCBHRU9NRVRSSUMgRElBR1JBTVM8L3RleHQ+DQogIA0KICA8bGluZSB4MT0iNjAiIHkxPSI3MCIgeDI9IjI0MCIgeTI9IjcwIiBzdHJva2U9IiMzZjNmNDYiIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjE2MCIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI4MDAiIGxldHRlci1zcGFjaW5nPSIwLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiPkZsYXRsYW5kPC90ZXh0Pg0KICA8dGV4dCB4PSIxNTAiIHk9IjE5NiIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZvbnQtc3R5bGU9Iml0YWxpYyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ExYTFhYSI+QSBSb21hbmNlIG9mIE1hbnkgRGltZW5zaW9uczwvdGV4dD4NCiAgDQogIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjI0NSIgcj0iMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ExYTFhYSIgc3Ryb2tlLXdpZHRoPSIxIi8+DQogIDxwYXRoIGQ9Ik0gMTQzIDI0NSBMIDE1NyAyNDUgTSAxNTAgMjM4IEwgMTUwIDI1MiIgc3Ryb2tlPSIjYTFhMWFhIiBzdHJva2Utd2lkdGg9IjEiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iMjk1IiBmb250LWZhbWlseT0iJ0ludGVyJywgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI5IiBmb250LXdlaWdodD0iNjAwIiBsZXR0ZXItc3BhY2luZz0iMS41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYTFhMWFhIj5JTExVU1RSQVRFRCBFRElUSU9OPC90ZXh0Pg0KICA8dGV4dCB4PSIxNTAiIHk9IjMxNSIgZm9udC1mYW1pbHk9IidJbnRlcicsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjgiPk9yaWdpbmFsIEdlb21ldHJpYyBFZGl0aW9uPC90ZXh0Pg0KICANCiAgPGxpbmUgeDE9IjYwIiB5MT0iMzYwIiB4Mj0iMjQwIiB5Mj0iMzYwIiBzdHJva2U9IiMzZjNmNDYiIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjM5OCIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxLjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiPkVkd2luIEEuIEFiYm90dDwvdGV4dD4NCjwvc3ZnPg==" alt="Flatland" class="ph-book-img blocksy-card-img" loading="lazy">
-              </div>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 4.9</span>
-                    <span class="text-xs text-paper-muted">30+ Math Diagrams</span>
-                  </div>
-                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="Flatland: A Romance of Many Dimensions">Flatland: A Romance of Many Dimensions</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Edwin A. Abbott</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-45506">
-                    <span>Read Free</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 12: The Art of War -->
-            <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="pg-17405" data-book-slug="art-of-war">
-              <div class="ph-cover-frame">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgNDUwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQ1MCI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZC1hcnQtb2Ytd2FyIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4NCiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM3ZjFkMWQiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzdmMWQxZCIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+DQogICAgPC9saW5lYXJHcmFkaWVudD4NCiAgPC9kZWZzPg0KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyYWQtYXJ0LW9mLXdhcikiLz4NCiAgPHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iMjc2IiBoZWlnaHQ9IjQyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjkxYzFjIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNCwyIi8+DQogIDxyZWN0IHg9IjE4IiB5PSIxOCIgd2lkdGg9IjI2NCIgaGVpZ2h0PSI0MTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I5MWMxYyIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iNTIiIGZvbnQtZmFtaWx5PSInSW50ZXInLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjgiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIyLjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmY2E1YTUiPlRBQ1RJQ0FMIEZPUk1BVElPTiAmIENISU5FU0UgTUFQUzwvdGV4dD4NCiAgDQogIDxsaW5lIHgxPSI2MCIgeTE9IjcwIiB4Mj0iMjQwIiB5Mj0iNzAiIHN0cm9rZT0iI2I5MWMxYyIgc3Ryb2tlLXdpZHRoPSIwLjgiLz4NCiAgDQogIDx0ZXh0IHg9IjE1MCIgeT0iMTYwIiBmb250LWZhbWlseT0iJ1BsYXlmYWlyIERpc3BsYXknLCBHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyNyIgZm9udC13ZWlnaHQ9IjgwMCIgbGV0dGVyLXNwYWNpbmc9IjAuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZjFmMiI+VGhlIEFydCBvZiBXYXI8L3RleHQ+DQogIDx0ZXh0IHg9IjE1MCIgeT0iMTk2IiBmb250LWZhbWlseT0iJ1BsYXlmYWlyIERpc3BsYXknLCBHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjYwMCIgZm9udC1zdHlsZT0iaXRhbGljIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmNhNWE1Ij5MaW9uZWwgR2lsZXMgQW5ub3RhdGVkIEVkaXRpb248L3RleHQ+DQogIA0KICA8Y2lyY2xlIGN4PSIxNTAiIGN5PSIyNDUiIHI9IjE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmY2E1YTUiIHN0cm9rZS13aWR0aD0iMSIvPg0KICA8cGF0aCBkPSJNIDE0MyAyNDUgTCAxNTcgMjQ1IE0gMTUwIDIzOCBMIDE1MCAyNTIiIHN0cm9rZT0iI2ZjYTVhNSIgc3Ryb2tlLXdpZHRoPSIxIi8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjI5NSIgZm9udC1mYW1pbHk9IidJbnRlcicsIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOSIgZm9udC13ZWlnaHQ9IjYwMCIgbGV0dGVyLXNwYWNpbmc9IjEuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZjYTVhNSI+SUxMVVNUUkFURUQgRURJVElPTjwvdGV4dD4NCiAgPHRleHQgeD0iMTUwIiB5PSIzMTUiIGZvbnQtZmFtaWx5PSInSW50ZXInLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjguNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZjFmMiIgb3BhY2l0eT0iMC44Ij5UYWN0aWNhbCAmIFN0cmF0ZWdpYyBDb21tZW50YXJ5PC90ZXh0Pg0KICANCiAgPGxpbmUgeDE9IjYwIiB5MT0iMzYwIiB4Mj0iMjQwIiB5Mj0iMzYwIiBzdHJva2U9IiNiOTFjMWMiIHN0cm9rZS13aWR0aD0iMC44Ii8+DQogIA0KICA8dGV4dCB4PSIxNTAiIHk9IjM5OCIgZm9udC1mYW1pbHk9IidQbGF5ZmFpciBEaXNwbGF5JywgR2VvcmdpYSwgc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxLjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYxZjIiPlN1biBUenU8L3RleHQ+DQo8L3N2Zz4=" alt="The Art of War" class="ph-book-img blocksy-card-img" loading="lazy">
-              </div>
-              <div class="flex flex-col flex-1 justify-between">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ 5.0</span>
-                    <span class="text-xs text-paper-muted">Tactical Maps</span>
-                  </div>
-                  <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-1 group-hover:text-paper-caramel transition-colors" title="The Art of War">The Art of War</h3>
-                  <p class="ph-book-author text-xs text-paper-muted mt-0.5 mb-3">By : Sun Tzu</p>
-                </div>
-                <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
-                  <span class="ph-book-price font-serif text-sm font-bold text-emerald-700">Free Reading</span>
-                  <button type="button" class="ph-btn-add-cart blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="pg-17405">
-                    <span>Read Free</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Load More / Expand Gallery Control -->
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 pt-6 border-t border-paper-border/50" id="ph-load-more-container">
-            <button type="button" class="ph-btn-primary ph-caramel-btn !py-3 !px-8 text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all flex items-center gap-2" id="btn-load-more-illustrated">
-              <span>Show All 100 Illustrated Editions</span>
-              <span class="ph-arrow text-base leading-none">&darr;</span>
-            </button>
-            <span class="text-xs text-paper-muted" id="ph-catalog-count-note">Showing curated collection &bull; 100% legal public-domain classics</span>
-          </div>
-        </section>
-
-        <!-- ========================================================
-             4. TOP 300 ALL-TIME BESTSELLERS SHOWCASE
-             ======================================================== -->
-        <section class="ph-recommended-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" id="ph-bestsellers-100-section">
-          <div class="ph-section-header flex items-baseline justify-between mb-6 pb-3 border-b border-paper-border">
-            <div>
-              <div class="inline-flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-amber-600 uppercase tracking-wider mb-2">
-                ★ Global Literary Phenomenon
-              </div>
-              <h2 class="ph-section-title font-serif text-2xl sm:text-3xl font-bold text-paper-text">300 All-Time Bestsellers</h2>
-              <p class="text-xs sm:text-sm text-paper-muted mt-1">World-renowned masterpieces, psychology, timeless philosophy &amp; record-shattering page turners</p>
+              <span class="lirea-ecom-save-pill">Save ₹399 (100%)</span>
             </div>
-            <button type="button" class="ph-see-all text-xs sm:text-sm font-semibold text-paper-caramel hover:text-paper-caramel-hover transition-colors" id="btn-view-all-bestsellers">Browse All 300 &rsaquo;</button>
-          </div>
-
-          <!-- Bestseller Genre Filter Pills -->
-          <div class="ph-genre-pills flex flex-wrap items-center gap-2 mb-8" id="ph-bestseller-filter-pills">
-            <button type="button" class="ph-filter-pill active px-4 py-1.5 rounded-full text-xs font-semibold bg-paper-caramel text-white shadow-sm transition-all" data-bestseller-genre="all">
-              All 300 Bestsellers
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-bestseller-genre="classics">
-              Literary Giants (75)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-bestseller-genre="mindset">
-              Mindset &amp; Psychology (75)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-bestseller-genre="mystery">
-              Mystery &amp; Thriller (75)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-bestseller-genre="philosophy">
-              Philosophy &amp; Wisdom (75)
+            <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('bestseller-76');">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              <span>Read Now</span>
             </button>
           </div>
+        </div>
 
-          <div class="ph-bestsellers-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="ph-bestsellers-grid">
-            <!-- Populated dynamically by app.js with Top 300 Bestsellers -->
+        <div class="lirea-ecom-card group" data-book-id="bestseller-67" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-67');">
+          <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
+          <div class="lirea-ecom-cover-container">
+            <img src="/assets/book-free-12-juxXntx1.jpg" alt="The Time Machine" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
           </div>
-
-          <!-- Load More Bestsellers Control -->
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 pt-6 border-t border-paper-border/50" id="ph-bestsellers-load-more-container">
-            <button type="button" class="ph-btn-primary ph-caramel-btn !py-3 !px-8 text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all flex items-center gap-2" id="btn-load-more-bestsellers">
-              <span>Show All 300 Bestsellers</span>
-              <span class="ph-arrow text-base leading-none">&darr;</span>
-            </button>
-            <span class="text-xs text-paper-muted" id="ph-bestsellers-count-note">Showing curated collection &bull; Top 300 All-Time Bestsellers</span>
-          </div>
-        </section>
-
-        <!-- ========================================================
-             5. TOP 100 COMICS, MANGA & WEBTOONS SHOWCASE (100% Legal & Open Licensed)
-             ======================================================== -->
-        <section class="ph-recommended-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" id="ph-manga-comics-section">
-          <div class="ph-section-header flex items-baseline justify-between mb-6 pb-3 border-b border-paper-border">
-            <div>
-              <div class="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-emerald-700 uppercase tracking-wider mb-2">
-                ★ 100% Copyright-Free &amp; Open Licensed
-              </div>
-              <h2 class="ph-section-title font-serif text-2xl sm:text-3xl font-bold text-paper-text">100 Comics, Manga &amp; Webtoons</h2>
-              <p class="text-xs sm:text-sm text-paper-muted mt-1">Golden Age comic masterpieces, vintage Japanese manga legends &amp; open-source vertical webtoons</p>
+          <div class="lirea-ecom-card-info">
+            <span class="lirea-ecom-category-label">Sci-Fi & Speculative</span>
+            <h3 class="lirea-ecom-book-title" title="The Time Machine">The Time Machine</h3>
+            <p class="lirea-ecom-book-author">H. G. Wells</p>
+            <div class="lirea-ecom-rating-row">
+              <span class="lirea-ecom-stars">★★★★★</span>
+              <span class="lirea-ecom-rating-num">4.8</span>
+              <span class="lirea-ecom-reviews-num">(1,250)</span>
             </div>
-            <button type="button" class="ph-see-all text-xs sm:text-sm font-semibold text-paper-caramel hover:text-paper-caramel-hover transition-colors" id="btn-view-all-manga" data-nav-mode="free">Browse All 100 &rsaquo;</button>
+            <div class="lirea-ecom-price-row">
+              <div class="lirea-ecom-price-group">
+                <span class="lirea-ecom-price-current">₹0</span>
+                <span class="lirea-ecom-price-orig">₹349</span>
+              </div>
+              <span class="lirea-ecom-save-pill">Save ₹349 (100%)</span>
+            </div>
+            <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('bestseller-67');">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              <span>Read Now</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lirea-ecom-card group" data-book-id="bestseller-102" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-102');">
+          <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
+          <div class="lirea-ecom-cover-container">
+            <img src="/assets/book-free-10-papchOkW.jpg" alt="Dr. Jekyll and Mr. Hyde" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+          </div>
+          <div class="lirea-ecom-card-info">
+            <span class="lirea-ecom-category-label">Classic Mystery</span>
+            <h3 class="lirea-ecom-book-title" title="Dr. Jekyll and Mr. Hyde">Dr. Jekyll and Mr. Hyde</h3>
+            <p class="lirea-ecom-book-author">Robert Louis Stevenson</p>
+            <div class="lirea-ecom-rating-row">
+              <span class="lirea-ecom-stars">★★★★★</span>
+              <span class="lirea-ecom-rating-num">4.8</span>
+              <span class="lirea-ecom-reviews-num">(1,420)</span>
+            </div>
+            <div class="lirea-ecom-price-row">
+              <div class="lirea-ecom-price-group">
+                <span class="lirea-ecom-price-current">₹0</span>
+                <span class="lirea-ecom-price-orig">₹299</span>
+              </div>
+              <span class="lirea-ecom-save-pill">Save ₹299 (100%)</span>
+            </div>
+            <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('bestseller-102');">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              <span>Read Now</span>
+            </button>
+          </div>
+        </div>
+            </div>
+          </section>
+
+          <!-- 4. SHOP FROM TOP CATEGORIES (Figma MegaMart Circular Category Badges) -->
+          <section class="lirea-ecom-section">
+            <div class="lirea-ecom-section-header">
+              <div class="lirea-ecom-header-left">
+                <span class="lirea-ecom-section-eyebrow">🎯 CURATED COLLECTIONS</span>
+                <h2 class="lirea-ecom-section-title">Shop From Top Categories</h2>
+              </div>
+              <button type="button" class="lirea-ecom-view-all" onclick="window.location.href='/categories.html';">
+                <span>View All Categories</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+            <div class="lirea-ecom-categories-row">
+
+        <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=All%20Books';">
+          <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #e0f2fe, #bae6fd);">
+            <span>✨</span>
+          </div>
+          <span class="lirea-ecom-cat-title">All Books</span>
+          <span class="lirea-ecom-cat-count">400+ Books</span>
+        </div>
+
+        <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Top%20Free';">
+          <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #dcfce7, #bbf7d0);">
+            <span>🌿</span>
+          </div>
+          <span class="lirea-ecom-cat-title">Top Free</span>
+          <span class="lirea-ecom-cat-count">350+ Books</span>
+        </div>
+
+        <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Philosophy';">
+          <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #fef3c7, #fde68a);">
+            <span>📜</span>
+          </div>
+          <span class="lirea-ecom-cat-title">Philosophy</span>
+          <span class="lirea-ecom-cat-count">48 Books</span>
+        </div>
+
+        <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Psychology';">
+          <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #f3e8ff, #e9d5ff);">
+            <span>🧠</span>
+          </div>
+          <span class="lirea-ecom-cat-title">Psychology</span>
+          <span class="lirea-ecom-cat-count">35 Books</span>
+        </div>
+
+        <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Classic%20Fiction';">
+          <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #fed7aa, #fdba74);">
+            <span>🏛️</span>
+          </div>
+          <span class="lirea-ecom-cat-title">Classic Fiction</span>
+          <span class="lirea-ecom-cat-count">120 Books</span>
+        </div>
+
+        <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Strategy';">
+          <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #ffe4e6, #fecdd3);">
+            <span>⚔️</span>
+          </div>
+          <span class="lirea-ecom-cat-title">Strategy</span>
+          <span class="lirea-ecom-cat-count">28 Books</span>
+        </div>
+
+        <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Sci-Fi';">
+          <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #cffafe, #a5f3fc);">
+            <span>🌌</span>
+          </div>
+          <span class="lirea-ecom-cat-title">Sci-Fi</span>
+          <span class="lirea-ecom-cat-count">42 Books</span>
+        </div>
+
+        <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Epics%20%26%20Myth';">
+          <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #fef08a, #fde047);">
+            <span>⚡</span>
+          </div>
+          <span class="lirea-ecom-cat-title">Epics & Myth</span>
+          <span class="lirea-ecom-cat-count">36 Books</span>
+        </div>
+            </div>
+          </section>
+
+          <!-- 5. BESTSELLING MASTER EDITIONS (Figma Deal / Brand Showcase Row) -->
+          <section class="lirea-ecom-section" id="ph-bestsellers-100-section">
+            <div class="lirea-ecom-section-header">
+              <div class="lirea-ecom-header-left">
+                <span class="lirea-ecom-section-eyebrow">💎 BESTSELLING MASTERWORKS &bull; RESTORED TEXTS</span>
+                <h2 class="lirea-ecom-section-title">Bestselling Master Editions</h2>
+              </div>
+              <button type="button" class="lirea-ecom-view-all" onclick="window.location.href='/browse.html?tier=bestseller';">
+                <span>View All (100+)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+            <div class="lirea-ecom-grid" id="ph-bestsellers-grid">
+
+        <div class="lirea-ecom-card group" data-book-id="bestseller-155" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-155');">
+          <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
+          <div class="lirea-ecom-cover-container">
+            <img src="/assets/book-paid-6-yInA9Rz9.jpg" alt="Adventures of Sherlock Holmes" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+          </div>
+          <div class="lirea-ecom-card-info">
+            <span class="lirea-ecom-category-label">Detective Mystery</span>
+            <h3 class="lirea-ecom-book-title" title="Adventures of Sherlock Holmes">Adventures of Sherlock Holmes</h3>
+            <p class="lirea-ecom-book-author">Sir Arthur Conan Doyle</p>
+            <div class="lirea-ecom-rating-row">
+              <span class="lirea-ecom-stars">★★★★★</span>
+              <span class="lirea-ecom-rating-num">4.9</span>
+              <span class="lirea-ecom-reviews-num">(2,900)</span>
+            </div>
+            <div class="lirea-ecom-price-row">
+              <div class="lirea-ecom-price-group">
+                <span class="lirea-ecom-price-current">₹0</span>
+                <span class="lirea-ecom-price-orig">₹449</span>
+              </div>
+              <span class="lirea-ecom-save-pill">Save ₹449 (100%)</span>
+            </div>
+            <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('bestseller-155');">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              <span>Read Now</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lirea-ecom-card group" data-book-id="bestseller-30" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-30');">
+          <div class="lirea-ecom-card-badge lirea-ecom-badge-deal">67% OFF</div>
+          <div class="lirea-ecom-cover-container">
+            <img src="/assets/book-paid-2-DsSvwXH5.jpg" alt="Think and Grow Rich" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+          </div>
+          <div class="lirea-ecom-card-info">
+            <span class="lirea-ecom-category-label">Mindset & Wealth</span>
+            <h3 class="lirea-ecom-book-title" title="Think and Grow Rich">Think and Grow Rich</h3>
+            <p class="lirea-ecom-book-author">Napoleon Hill</p>
+            <div class="lirea-ecom-rating-row">
+              <span class="lirea-ecom-stars">★★★★★</span>
+              <span class="lirea-ecom-rating-num">4.9</span>
+              <span class="lirea-ecom-reviews-num">(4,120)</span>
+            </div>
+            <div class="lirea-ecom-price-row">
+              <div class="lirea-ecom-price-group">
+                <span class="lirea-ecom-price-current">₹99</span>
+                <span class="lirea-ecom-price-orig">₹299</span>
+              </div>
+              <span class="lirea-ecom-save-pill">Save ₹200 (67%)</span>
+            </div>
+            <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('bestseller-30');">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              <span>Read Now</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lirea-ecom-card group" data-book-id="bestseller-110" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-110');">
+          <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
+          <div class="lirea-ecom-cover-container">
+            <img src="/assets/book-free-1-DE0WMzKT.jpg" alt="The Picture of Dorian Gray" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+          </div>
+          <div class="lirea-ecom-card-info">
+            <span class="lirea-ecom-category-label">Gothic Philosophy</span>
+            <h3 class="lirea-ecom-book-title" title="The Picture of Dorian Gray">The Picture of Dorian Gray</h3>
+            <p class="lirea-ecom-book-author">Oscar Wilde</p>
+            <div class="lirea-ecom-rating-row">
+              <span class="lirea-ecom-stars">★★★★★</span>
+              <span class="lirea-ecom-rating-num">4.9</span>
+              <span class="lirea-ecom-reviews-num">(1,980)</span>
+            </div>
+            <div class="lirea-ecom-price-row">
+              <div class="lirea-ecom-price-group">
+                <span class="lirea-ecom-price-current">₹0</span>
+                <span class="lirea-ecom-price-orig">₹349</span>
+              </div>
+              <span class="lirea-ecom-save-pill">Save ₹349 (100%)</span>
+            </div>
+            <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('bestseller-110');">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              <span>Read Now</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lirea-ecom-card group" data-book-id="bestseller-88" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-88');">
+          <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
+          <div class="lirea-ecom-cover-container">
+            <img src="/assets/book-paid-5-1dsy6DIo.jpg" alt="Beyond Good and Evil" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+          </div>
+          <div class="lirea-ecom-card-info">
+            <span class="lirea-ecom-category-label">Moral Philosophy</span>
+            <h3 class="lirea-ecom-book-title" title="Beyond Good and Evil">Beyond Good and Evil</h3>
+            <p class="lirea-ecom-book-author">Friedrich Nietzsche</p>
+            <div class="lirea-ecom-rating-row">
+              <span class="lirea-ecom-stars">★★★★★</span>
+              <span class="lirea-ecom-rating-num">4.9</span>
+              <span class="lirea-ecom-reviews-num">(1,670)</span>
+            </div>
+            <div class="lirea-ecom-price-row">
+              <div class="lirea-ecom-price-group">
+                <span class="lirea-ecom-price-current">₹0</span>
+                <span class="lirea-ecom-price-orig">₹399</span>
+              </div>
+              <span class="lirea-ecom-save-pill">Save ₹399 (100%)</span>
+            </div>
+            <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('bestseller-88');">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              <span>Read Now</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lirea-ecom-card group" data-book-id="bestseller-120" onclick="if(typeof openBookInReader==='function')openBookInReader('bestseller-120');">
+          <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
+          <div class="lirea-ecom-cover-container">
+            <img src="/assets/book-free-11-CwTJG8W7.jpg" alt="Walden; or, Life in the Woods" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+          </div>
+          <div class="lirea-ecom-card-info">
+            <span class="lirea-ecom-category-label">Nature & Transcendence</span>
+            <h3 class="lirea-ecom-book-title" title="Walden; or, Life in the Woods">Walden; or, Life in the Woods</h3>
+            <p class="lirea-ecom-book-author">Henry David Thoreau</p>
+            <div class="lirea-ecom-rating-row">
+              <span class="lirea-ecom-stars">★★★★★</span>
+              <span class="lirea-ecom-rating-num">4.8</span>
+              <span class="lirea-ecom-reviews-num">(1,120)</span>
+            </div>
+            <div class="lirea-ecom-price-row">
+              <div class="lirea-ecom-price-group">
+                <span class="lirea-ecom-price-current">₹0</span>
+                <span class="lirea-ecom-price-orig">₹349</span>
+              </div>
+              <span class="lirea-ecom-save-pill">Save ₹349 (100%)</span>
+            </div>
+            <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('bestseller-120');">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              <span>Read Now</span>
+            </button>
+          </div>
+        </div>
+            </div>
+          </section>
+
+          <!-- 6. VALUE PROPOSITION & TRUST BADGES (MegaMart Trust Row) -->
+          <div class="lirea-ecom-trust-grid">
+            <div class="lirea-ecom-trust-card">
+              <div class="lirea-ecom-trust-icon">⚡</div>
+              <div class="lirea-ecom-trust-text">
+                <h4>Instant 3D Reader</h4>
+                <p>Interactive page physics, typography controls &amp; Night Light mode.</p>
+              </div>
+            </div>
+            <div class="lirea-ecom-trust-card">
+              <div class="lirea-ecom-trust-icon">🌿</div>
+              <div class="lirea-ecom-trust-text">
+                <h4>100% Free Sanctuary</h4>
+                <p>Over 350+ unabridged classics with zero fees, subscriptions, or ads.</p>
+              </div>
+            </div>
+            <div class="lirea-ecom-trust-card">
+              <div class="lirea-ecom-trust-icon">🔄</div>
+              <div class="lirea-ecom-trust-text">
+                <h4>Whispersync Cloud</h4>
+                <p>Your reading place and bookmarks sync across Laptop, Tablet &amp; Phone.</p>
+              </div>
+            </div>
+            <div class="lirea-ecom-trust-card">
+              <div class="lirea-ecom-trust-icon">📴</div>
+              <div class="lirea-ecom-trust-text">
+                <h4>Offline PWA App</h4>
+                <p>Install on desktop or mobile and read without an internet connection.</p>
+              </div>
+            </div>
           </div>
 
-          <!-- Manga & Comics Genre Filter Pills -->
-          <div class="ph-genre-pills flex flex-wrap items-center gap-2 mb-8" id="ph-manga-filter-pills">
-            <button type="button" class="ph-filter-pill active px-4 py-1.5 rounded-full text-xs font-semibold bg-paper-caramel text-white shadow-sm transition-all" data-manga-genre="all">
-              All 100 Comics &amp; Manga
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-manga-genre="scifi">
-              Sci-Fi &amp; Cosmic (15)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-manga-genre="horror">
-              Horror &amp; Gothic (15)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-manga-genre="crime">
-              Crime &amp; Noir (15)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-manga-genre="adventure">
-              Action &amp; Jungle (15)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-manga-genre="superhero">
-              Superheroes &amp; Classics (25)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-manga-genre="manga">
-              Classic Manga Legends (10)
-            </button>
-            <button type="button" class="ph-filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white border border-paper-border text-paper-text hover:border-paper-caramel hover:text-paper-caramel transition-all" data-manga-genre="webtoon">
-              Open Webtoons (5)
-            </button>
-          </div>
+        </div>
+        <!-- (No footer rendered - clean ending) -->
 
-          <div class="ph-bestsellers-grid ph-manga-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="ph-manga-grid">
-            <!-- Populated dynamically by app.js with Top 100 Comics, Manga & Webtoons -->
-          </div>
-
-          <!-- Load More Manga Control -->
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 pt-6 border-t border-paper-border/50" id="ph-manga-load-more-container">
-            <button type="button" class="ph-btn-primary ph-caramel-btn !py-3 !px-8 text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all flex items-center gap-2" id="btn-load-more-manga">
-              <span>Show All 100 Comics &amp; Manga</span>
-              <span class="ph-arrow text-base leading-none">&darr;</span>
-            </button>
-            <span class="text-xs text-paper-muted" id="ph-manga-count-note">Showing curated collection &bull; Top 100 Legal Comics, Manga &amp; Webtoons</span>
-          </div>
-        </section>
 
         
 
