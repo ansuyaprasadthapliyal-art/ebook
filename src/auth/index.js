@@ -1049,6 +1049,9 @@ export class LireaGoogleAuthManager {
     const dropAvatar = document.getElementById('dropdown-avatar');
     const dropName = document.getElementById('dropdown-user-name');
     const dropEmail = document.getElementById('dropdown-user-email');
+    const popoverSigninBtn = document.getElementById('popover-signin-btn');
+    const changeAvatarBtn = document.getElementById('change-avatar-trigger-btn');
+    const editBadge = document.getElementById('dropdown-avatar-edit-badge');
     const otherListEl = document.getElementById('account-switcher-other-list');
     const listWrapEl = document.getElementById('account-switcher-list-wrap');
     const toggleChevronBtn = document.getElementById('account-list-toggle-btn');
@@ -1099,7 +1102,7 @@ export class LireaGoogleAuthManager {
     }
 
     // 2. Update Active Account Header in Switcher Card
-    if (active && active.email) {
+    if (isAuthed) {
       if (activeCard) activeCard.removeAttribute('hidden');
       const initial = String(active.name || active.email || 'G').trim().charAt(0).toUpperCase();
       const bg = active.avatarColor || pickAvatarColor(active.email);
@@ -1113,8 +1116,22 @@ export class LireaGoogleAuthManager {
         }
       }
       if (dropName) dropName.textContent = active.name;
-      if (dropEmail) dropEmail.textContent = active.email;
-      if (signoutAllBtn) signoutAllBtn.style.display = 'flex';
+      if (dropEmail) {
+        dropEmail.textContent = active.email;
+        dropEmail.title = active.email;
+      }
+      if (popoverSigninBtn) {
+        popoverSigninBtn.style.setProperty('display', 'none', 'important');
+      }
+      if (changeAvatarBtn) {
+        changeAvatarBtn.style.setProperty('display', 'flex', 'important');
+      }
+      if (signoutAllBtn) {
+        signoutAllBtn.style.setProperty('display', 'flex', 'important');
+      }
+      if (editBadge) {
+        editBadge.style.setProperty('display', 'flex', 'important');
+      }
       if (signoutLabel) {
         signoutLabel.textContent = 'Sign out of all accounts';
       }
@@ -1124,9 +1141,21 @@ export class LireaGoogleAuthManager {
         dropAvatar.style.background = 'transparent';
       }
       if (dropName) dropName.textContent = 'Guest Reader';
-      if (dropEmail) dropEmail.textContent = 'Sign in to save books & sync';
+      if (dropEmail) {
+        dropEmail.textContent = 'Sign in to sync your library';
+        dropEmail.title = 'Sign in to sync your library';
+      }
+      if (popoverSigninBtn) {
+        popoverSigninBtn.style.setProperty('display', 'flex', 'important');
+      }
+      if (changeAvatarBtn) {
+        changeAvatarBtn.style.setProperty('display', 'none', 'important');
+      }
       if (signoutAllBtn) {
-        signoutAllBtn.style.display = 'flex';
+        signoutAllBtn.style.setProperty('display', 'none', 'important');
+      }
+      if (editBadge) {
+        editBadge.style.setProperty('display', 'none', 'important');
       }
       if (signoutLabel) {
         signoutLabel.textContent = 'Sign in with Google';
