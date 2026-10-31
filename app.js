@@ -1368,31 +1368,37 @@ function buildCompleteLibraryCatalog() {
       _fullLoaded: Boolean(fullBundle[item.id])
     });
   });
-  // TIER 2.5: Comics & Manga (Disabled per user requirement)
-  const mangaExtra = [];
+  // TIER 2.5: 100 Verified Public Domain Masterpieces
+  const new100Extra = (typeof window !== 'undefined' && Array.isArray(window.NEW_100_BESTSELLERS_CATALOG))
+    ? window.NEW_100_BESTSELLERS_CATALOG
+    : [];
 
-  mangaExtra.forEach((item) => {
+  new100Extra.forEach((item) => {
     if (!item || !item.id) return;
+    const catMatch = catById[item.category] || fallbackCat;
     tryAddBook({
       id: item.id,
       number: item.number,
       title: item.title,
-      author: item.author || 'Renowned Comic Creator',
-      format: item.format || 'Graphic Comic',
-      category: item.category || 'Comics & Manga',
-      genreGroup: item.genreGroup || 'manga',
-      rankBadge: item.rankBadge || '★ Iconic Comic',
-      tier: 'free',
-      price: 'FREE',
-      pages: item.pages || 48,
+      author: item.author || 'Renowned Author',
+      format: item.format || 'Digital Classic Edition',
+      category: item.category || 'Classics',
+      genreGroup: item.genreGroup || 'classics',
+      genreLabel: item.genreLabel || item.category,
+      rankBadge: item.rankBadge || '★ Classic Edition',
+      tier: item.tier || 'paid',
+      price: item.price || (item.tier === 'free' ? 'FREE' : '$4.99'),
+      priceBadge: item.priceBadge || item.price,
+      pages: item.pages || 250,
       year: item.year,
       rating: item.rating || 5.0,
-      visuals: item.visuals || 'Full Color Panels',
+      visuals: item.visuals || 'Unabridged Classical Text',
       customCoverUrl: item.coverUrl,
       coverUrl: item.coverUrl,
-      coverGradient: 'linear-gradient(135deg, #1d4e5f, #0b161e)',
+      coverGradient: catMatch ? catMatch.swatch : fallbackCat.swatch,
       chapters: item.chapters,
-      _fullLoaded: Boolean(fullBundle[item.id])
+      desc: item.desc,
+      _fullLoaded: true
     });
   });
 

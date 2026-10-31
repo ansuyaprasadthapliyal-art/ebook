@@ -708,6 +708,7 @@
   <script src="/books/bestsellers_100_catalog.js"></script>
   <script src="/books/trending_100_catalog.js"></script>
   <script src="/books/illustrated_100_catalog.js"></script>
+  <script src="/books/new_100_bestsellers_catalog.js"></script>
   
   <script>
     (function() {
@@ -788,7 +789,8 @@
         if (window.BESTSELLER_100_BOOKS && Array.isArray(window.BESTSELLER_100_BOOKS)) {
           window.BESTSELLER_100_BOOKS.forEach(function(b) { addCatalogBook(b, 'paid', 'Bestsellers'); });
         }
-        );
+        if (window.NEW_100_BESTSELLERS_CATALOG && Array.isArray(window.NEW_100_BESTSELLERS_CATALOG)) {
+          window.NEW_100_BESTSELLERS_CATALOG.forEach(function(b) { addCatalogBook(b, b.tier, b.category); });
         }
       } catch (e) {
         console.warn('Failed loading supplemental catalogs', e);

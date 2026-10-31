@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450">
+  <defs>
+    <linearGradient id="bgGrad_92" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2331" />
+      <stop offset="100%" stop-color="#0d121c" />
+    </linearGradient>
+    <linearGradient id="goldGrad_92" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c5a059" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="100%" height="100%" fill="url(#bgGrad_92)" />
+
+  <!-- Outer Elegant Border -->
+  <rect x="12" y="12" width="276" height="426" fill="none" stroke="#c5a059" stroke-width="1.8" opacity="0.8" rx="4" />
+  <rect x="18" y="18" width="264" height="414" fill="none" stroke="#c5a059" stroke-width="0.75" opacity="0.4" rx="2" />
+
+  <!-- Corner Flourishes -->
+  <circle cx="24" cy="24" r="3" fill="#c5a059" opacity="0.7" />
+  <circle cx="276" cy="24" r="3" fill="#c5a059" opacity="0.7" />
+  <circle cx="24" cy="426" r="3" fill="#c5a059" opacity="0.7" />
+  <circle cx="276" cy="426" r="3" fill="#c5a059" opacity="0.7" />
+
+  <!-- Header Category / Edition -->
+  <text x="150" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" fill="#cccccc" text-anchor="middle" letter-spacing="2.5" text-transform="uppercase" opacity="0.85">
+    LIRÉA MASTER CLASSIC
+  </text>
+  <line x1="100" y1="62" x2="200" y2="62" stroke="#c5a059" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Genre Tag -->
+  <rect x="50" y="74" width="200" height="18" fill="#c5a059" opacity="0.15" rx="9" />
+  <text x="150" y="86.5" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#ffffff" text-anchor="middle" letter-spacing="1">
+    JAZZ AGE TRAGEDY
+  </text>
+
+  <!-- Book Title -->
+  <text font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="22" font-weight="bold" fill="url(#goldGrad_92)" text-anchor="middle">
+    <tspan x="150" y="130">The Beautiful and</tspan><tspan x="150" y="162">Damned</tspan>
+  </text>
+
+  <!-- Decorative Center Medallion -->
+  <g transform="translate(150, 275)" opacity="0.8">
+    <circle cx="0" cy="0" r="18" fill="none" stroke="#c5a059" stroke-width="1" />
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#c5a059" stroke-width="0.5" stroke-dasharray="2 2" />
+    <path d="M-6,0 L6,0 M0,-6 L0,6" stroke="#c5a059" stroke-width="1" />
+  </g>
+
+  <!-- Author Name -->
+  <line x1="80" y1="322" x2="220" y2="322" stroke="#c5a059" stroke-width="0.8" opacity="0.5" />
+  <text x="150" y="342" font-family="'Cinzel', Georgia, serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">
+    F. SCOTT FITZGERALD
+  </text>
+  <text x="150" y="358" font-family="system-ui, sans-serif" font-size="9" fill="#cccccc" text-anchor="middle" letter-spacing="1" opacity="0.8">
+    1922 • Unabridged Edition
+  </text>
+
+  <!-- Bottom Badge -->
+  <rect x="65" y="392" width="170" height="22" fill="#000000" opacity="0.4" rx="11" />
+  <text x="150" y="406.5" font-family="system-ui, sans-serif" font-size="9" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="1">
+    ★ PREMIUM
+  </text>
+</svg>
