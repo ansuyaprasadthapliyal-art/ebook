@@ -1368,10 +1368,8 @@ function buildCompleteLibraryCatalog() {
       _fullLoaded: Boolean(fullBundle[item.id])
     });
   });
-  // TIER 2.5: 100 Legal Comics, Manga & Webtoons Master Catalog
-  const mangaExtra = (typeof window !== 'undefined' && Array.isArray(window.MANGA_COMICS_100_BOOKS))
-    ? window.MANGA_COMICS_100_BOOKS
-    : [];
+  // TIER 2.5: Comics & Manga (Disabled per user requirement)
+  const mangaExtra = [];
 
   mangaExtra.forEach((item) => {
     if (!item || !item.id) return;
@@ -3024,8 +3022,7 @@ const CATEGORY_COMPANION_MAP = {
   'Sci-Fi': ['Science', 'Thriller', 'Horror'],
   'Psychology': ['Self-Help', 'Philosophy', 'Health'],
   'Classics': ['Historical', 'Romance', 'Cinema'],
-  'Manga': ['Mythology', 'Philosophy', 'Sci-Fi', 'Thriller'],
-  'Geopolitics': ['Historical', 'Law', 'Business'],
+    'Geopolitics': ['Historical', 'Law', 'Business'],
   'Young Adult': ['Children', 'Romance', 'Sci-Fi'],
   'Health': ['Self-Help', 'Psychology', 'Science', 'Spirituality'],
   'Career': ['Self-Help', 'Business', 'Finance', 'Biography'],
@@ -16397,7 +16394,7 @@ if (closeDetailsBtn) {
       freeGrid.innerHTML = itemsToRender.map(createFreeCardHTML).join('');
 
       if (freeCountNote) {
-        freeCountNote.textContent = `Showing ${itemsToRender.length} of ${filtered.length} free books & comics`;
+        freeCountNote.textContent = `Showing ${itemsToRender.length} of ${filtered.length} free classic editions`;
       }
 
       if (loadMoreFreeBtn) {

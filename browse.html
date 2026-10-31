@@ -655,8 +655,7 @@
         <button type="button" class="browse-pill" data-filter="gothic">Gothic & Mystery</button>
         <button type="button" class="browse-pill" data-filter="scifi">Sci-Fi & Speculative</button>
         <button type="button" class="browse-pill" data-filter="illustrated">Illustrated Folios</button>
-        <button type="button" class="browse-pill" data-filter="manga">Manga & Lore</button>
-        <button type="button" class="browse-pill" data-filter="free">Free Reads</button>
+                <button type="button" class="browse-pill" data-filter="free">Free Reads</button>
       </div>
 
       <div class="browse-sort-wrap">
@@ -709,8 +708,7 @@
   <script src="/books/bestsellers_100_catalog.js"></script>
   <script src="/books/trending_100_catalog.js"></script>
   <script src="/books/illustrated_100_catalog.js"></script>
-  <script src="/books/manga_comics_100_catalog.js"></script>
-
+  
   <script>
     (function() {
       // 1. Unified Master Dataset Aggregator across all catalogs
@@ -790,8 +788,7 @@
         if (window.BESTSELLER_100_BOOKS && Array.isArray(window.BESTSELLER_100_BOOKS)) {
           window.BESTSELLER_100_BOOKS.forEach(function(b) { addCatalogBook(b, 'paid', 'Bestsellers'); });
         }
-        if (window.MANGA_COMICS_100_BOOKS && Array.isArray(window.MANGA_COMICS_100_BOOKS)) {
-          window.MANGA_COMICS_100_BOOKS.forEach(function(b) { addCatalogBook(b, 'free', 'Manga'); });
+        );
         }
       } catch (e) {
         console.warn('Failed loading supplemental catalogs', e);
