@@ -199,23 +199,23 @@ export class MobileApp {
   }
 
   syncUserSession() {
-    const defaultUser = {
-      name: 'Shivam Thapliyal',
-      email: 'shivamthapliyal9510@gmail.com',
-      picture: 'assets/avatars/avatar-02.png'
-    };
     if (typeof window !== 'undefined') {
-      window.currentUser = window.currentUser || defaultUser;
-      window.__lireaGoogleAuth = window.__lireaGoogleAuth || {};
-      if (!window.__lireaGoogleAuth.currentUser) {
-        window.__lireaGoogleAuth.currentUser = defaultUser;
+      let activeUser = null;
+      try {
+        const stored = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
+        if (stored) activeUser = JSON.parse(stored);
+      } catch (_) {}
+      if (activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local') {
+        window.currentUser = activeUser;
+        window.__lireaGoogleAuth = window.__lireaGoogleAuth || {};
+        window.__lireaGoogleAuth.currentUser = activeUser;
       }
     }
   }
 
   updateUserGreeting() {
     const activeUserStr = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
-    let firstName = 'Shivam';
+    let firstName = 'Reader';
     let avatarUrl = 'assets/avatars/avatar-02.png';
 
     if (activeUserStr) {
@@ -403,14 +403,19 @@ export class MobileApp {
       <div id="lma-screen-profile" class="lma-screen ${this.activeTab === 'profile' ? 'active' : ''}">
         <header class="lma-profile-header">
           <img src="assets/avatars/avatar-02.png" alt="Profile Avatar" class="lma-profile-big-avatar" id="lma-profile-big-avatar" />
-          <h1 class="lma-profile-name" id="lma-profile-fullname">Shivam Thapliyal</h1>
-          <p class="lma-profile-email" id="lma-profile-email">shivamthapliyal9510@gmail.com</p>
+          <h1 class="lma-profile-name" id="lma-profile-fullname">Reader</h1>
+          <p class="lma-profile-email" id="lma-profile-email">Sign in to sync your library</p>
         </header>
 
         <!-- Dedicated "Your Purchases" Section (Recent Books with Continue, Purchased Editions, and Available to Buy/Claim) -->
         ${this.renderProfilePurchasesSection()}
 
         <div class="lma-profile-menu">
+          <a href="/login.html" class="lma-menu-item" id="lma-menu-signin" style="background:rgba(2,132,199,0.15);color:#38bdf8;text-decoration:none;font-weight:700;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+            <span>Sign In / Create Account</span>
+            <svg class="lma-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
           <button type="button" class="lma-menu-item" id="lma-menu-account">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
             <span>Account Settings</span>

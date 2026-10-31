@@ -1835,7 +1835,7 @@ function isDeviceRememberedForAccount(email) {
 }
 
 async function fetchAccountsFromServer() {
-  if (window.location.protocol === 'file:' || !window.location.host) return;
+  if (window.location.protocol === 'file:' || !window.location.host || window.location.hostname.includes('lireabooks.me') || window.location.hostname.endsWith('github.io')) return;
   try {
     const res = await fetch('/api/accounts', { cache: 'no-store' });
     if (!res.ok) return;
@@ -1897,7 +1897,7 @@ async function fetchAccountsFromServer() {
 async function syncAccountsToServer() {
   saveJSON(STORAGE_KEYS.accountsDb, accountsDb);
   rebuildSavedAccountsListFromDb();
-  if (window.location.protocol === 'file:' || !window.location.host) return;
+  if (window.location.protocol === 'file:' || !window.location.host || window.location.hostname.includes('lireabooks.me') || window.location.hostname.endsWith('github.io')) return;
   try {
     await fetch('/api/accounts', {
       method: 'POST',
