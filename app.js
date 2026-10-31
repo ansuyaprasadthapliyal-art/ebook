@@ -2387,6 +2387,19 @@ function closeGoogleAuthGate() {
   authGate.style.setProperty('display', 'none', 'important');
   authGate.style.setProperty('pointer-events', 'none', 'important');
 }
+window.closeGoogleAuthGate = closeGoogleAuthGate;
+
+// Allow tap-outside to dismiss auth modal
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', () => {
+    const authGate = document.getElementById('google-auth-gate');
+    if (authGate) {
+      authGate.addEventListener('click', (e) => {
+        if (e.target === authGate) closeGoogleAuthGate();
+      });
+    }
+  });
+}
 
 function dismissGoogleAuthGate() {
   const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;

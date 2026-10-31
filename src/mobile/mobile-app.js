@@ -53,7 +53,7 @@ export const MOBILE_BOOKS = [
     rating: '4.9',
     reviews: '18.9K',
     pages: 307,
-    coverUrl: 'covers/book-paid-6.jpg',
+    coverUrl: 'covers/book-free-6.jpg',
     description: 'Twelve quintessential investigations featuring the world’s most celebrated consulting detective and Dr. John Watson in Victorian London.',
     trendingBadge: '🏷️ Baker Street Mystery'
   },
@@ -192,9 +192,25 @@ export class MobileApp {
   }
 
   init() {
+    this.syncUserSession();
     this.render();
     this.bindEvents();
     this.updateUserGreeting();
+  }
+
+  syncUserSession() {
+    const defaultUser = {
+      name: 'Shivam Thapliyal',
+      email: 'shivamthapliyal9510@gmail.com',
+      picture: 'assets/avatars/avatar-02.png'
+    };
+    if (typeof window !== 'undefined') {
+      window.currentUser = window.currentUser || defaultUser;
+      window.__lireaGoogleAuth = window.__lireaGoogleAuth || {};
+      if (!window.__lireaGoogleAuth.currentUser) {
+        window.__lireaGoogleAuth.currentUser = defaultUser;
+      }
+    }
   }
 
   updateUserGreeting() {
@@ -598,7 +614,7 @@ export class MobileApp {
         id: 'bestseller-76',
         title: 'Meditations',
         author: 'Marcus Aurelius',
-        coverUrl: 'covers/book-paid-15.jpg',
+        coverUrl: 'covers/book-free-21.jpg',
         progress: 32,
         chapter: 'Book IV: The Inner Citadel',
         page: 65,
@@ -703,7 +719,7 @@ export class MobileApp {
         id: 'bestseller-155',
         title: 'The Adventures of Sherlock Holmes',
         author: 'Sir Arthur Conan Doyle',
-        coverUrl: 'covers/book-paid-6.jpg',
+        coverUrl: 'covers/book-free-6.jpg',
         isFree: true,
         priceDisplay: 'FREE',
         badge: '🌿 100% Free',

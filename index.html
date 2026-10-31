@@ -21,6 +21,7 @@
   <link rel="manifest" href="manifest.json?v=3">
   <meta name="theme-color" content="#0d1117">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Liréa">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -55,7 +56,7 @@
   </script>
 
         <link rel="preload" as="image" href="videos/posters/scene-3-silk.jpg" media="(min-width: 681px)">
-  <link rel="preload" as="image" href="videos/posters/scene-2-petals.jpg" media="(max-width: 680px)">
+  <link rel="preload" as="image" href="covers/book-focus-architecture.jpg" media="(max-width: 680px)">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 </head>
@@ -193,6 +194,8 @@
        ======================================================== -->
   <div id="google-auth-gate" class="lirea-auth-overlay" aria-hidden="true">
     <div class="lirea-auth-card">
+      <!-- Modal Close Button -->
+      <button type="button" id="lirea-auth-close-btn" class="lirea-auth-close-btn" aria-label="Close" onclick="typeof closeGoogleAuthGate === 'function' ? closeGoogleAuthGate() : (document.getElementById('google-auth-gate').style.display='none')">✕</button>
       <!-- LEFT COLUMN: AUTHENTICATION FORM -->
       <div class="lirea-auth-form-col">
         <!-- Top Brand Pill (Matching Reference "Crextio" pill) -->

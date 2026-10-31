@@ -21,6 +21,7 @@
   <link rel="manifest" href="/assets/manifest-CGIjezQn.json?v=3">
   <meta name="theme-color" content="#0d1117">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Liréa">
   <link rel="icon" type="image/x-icon" href="/assets/favicon-D2r4M1wB.ico">
@@ -54,14 +55,14 @@
   </script>
 
         <link rel="preload" as="image" href="/assets/scene-3-silk-dUGvv1YZ.jpg" media="(min-width: 681px)">
-  <link rel="preload" as="image" href="/assets/scene-2-petals-C3XXHsMD.jpg" media="(max-width: 680px)">
+  <link rel="preload" as="image" href="/assets/book-focus-architecture-BRP2fnnb.jpg" media="(max-width: 680px)">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script type="module" crossorigin src="/assets/main-C6wWIEvm.js"></script>
+  <script type="module" crossorigin src="/assets/main-CC10Zd6e.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/supabase-Bj5kIqkA.js">
-  <link rel="stylesheet" crossorigin href="/assets/main-CL9P48_S.css">
-  <link rel="stylesheet" crossorigin href="/assets/style-DwJWSj1D.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-DiHdmUQ_.css">
+  <link rel="stylesheet" crossorigin href="/assets/style-Co5bwKtq.css">
 </head>
 <body>
 
@@ -197,6 +198,8 @@
        ======================================================== -->
   <div id="google-auth-gate" class="lirea-auth-overlay" aria-hidden="true">
     <div class="lirea-auth-card">
+      <!-- Modal Close Button -->
+      <button type="button" id="lirea-auth-close-btn" class="lirea-auth-close-btn" aria-label="Close" onclick="typeof closeGoogleAuthGate === 'function' ? closeGoogleAuthGate() : (document.getElementById('google-auth-gate').style.display='none')">✕</button>
       <!-- LEFT COLUMN: AUTHENTICATION FORM -->
       <div class="lirea-auth-form-col">
         <!-- Top Brand Pill (Matching Reference "Crextio" pill) -->
