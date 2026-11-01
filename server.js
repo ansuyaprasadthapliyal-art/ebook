@@ -11,7 +11,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 3000;
 
 // Middlewares
 app.use(cors());
@@ -108,8 +108,8 @@ app.use(express.static(staticDir));
 app.use(express.static(__dirname));
 
 // Fallback for SPA routing if needed
-app.get('*', (req, res, next) => {
-  if (req.path.startsWith('/api/')) return next();
+app.use((req, res, next) => {
+  if (req.method !== 'GET' || req.path.startsWith('/api/')) return next();
   const indexPath = path.join(staticDir, 'index.html');
   res.sendFile(indexPath, (err) => {
     if (err) res.sendFile(path.join(__dirname, 'index.html'));

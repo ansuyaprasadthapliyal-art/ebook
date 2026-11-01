@@ -2211,7 +2211,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 5,
     "rankBadge": "★ #1 Supreme Strategy Text",
     "visuals": "Bamboo Strip Military Treatises",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg",
     "chapters": [
       {
         "title": "Chapter I · Laying Plans",
@@ -9362,7 +9362,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 4.9,
     "rankBadge": "★ Serenus Counsel on Tranquillity",
     "visuals": "De Tranquillitate Animi",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -9534,7 +9534,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 4.9,
     "rankBadge": "★ Duty to the Laws of the State",
     "visuals": "Prison Cell Dawn Dialogue",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -9706,7 +9706,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 4.9,
     "rankBadge": "★ Man Is by Nature a Political Animal",
     "visuals": "Lyceum Constitution Archive",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -9878,7 +9878,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 4.8,
     "rankBadge": "★ Roman Eloquence & Statesmanship",
     "visuals": "De Oratore Dialogues",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -10050,7 +10050,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 5,
     "rankBadge": "★ Ren, Li & Filial Rectitude",
     "visuals": "Spring and Autumn Dialogues",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -10222,7 +10222,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 5,
     "rankBadge": "★ Radical Doubt to Certainty",
     "visuals": "Six Metaphysical Meditations",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -10394,7 +10394,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 4.9,
     "rankBadge": "★ Empiricism & Cause-Effect Doubt",
     "visuals": "Scottish Enlightenment Text",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -10566,7 +10566,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 4.9,
     "rankBadge": "★ Blind Striving of the Will",
     "visuals": "Aesthetic Contemplation & Release",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -10738,7 +10738,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 4.9,
     "rankBadge": "★ Master vs. Slave Morality",
     "visuals": "Three Inquiries into Conscience",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -10910,7 +10910,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 4.9,
     "rankBadge": "★ The Knight of Faith & Abraham",
     "visuals": "Johannes de Silentio Reflections",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -11082,7 +11082,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 5,
     "rankBadge": "★ Gifford Lectures on Human Nature",
     "visuals": "Mysticism & Conversion Studies",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -11254,7 +11254,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 5,
     "rankBadge": "★ Mind Is the Forerunner of All Things",
     "visuals": "Pali Canon Core Verses",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -11426,7 +11426,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 5,
     "rankBadge": "★ Pilgrimage to Universal Brotherhood",
     "visuals": "Historic Civil Rights Odyssey",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
