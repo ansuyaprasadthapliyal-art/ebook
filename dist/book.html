@@ -1121,6 +1121,8 @@
       }
     }
   </style>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/razorpay-checkout-D87-Umdy.js"></script>
 </head>
 <body>
 
@@ -1487,6 +1489,9 @@
   <script src="/books/new_100_bestsellers_catalog.js"></script>
   <script src="/books/the_attention_advantage.js"></script>
 
+  <!-- Razorpay Standard Web Checkout Integration -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
   <!-- Product Detail Page Hydration Logic -->
   <script>
     (function() {
@@ -1667,27 +1672,72 @@
           discountBadge.style.display = 'inline';
           discountBadge.textContent = '50% OFF';
         }
-        if (primaryCtaText) primaryCtaText.textContent = 'Buy Now (Instant Access)';
-        if (primaryCtaBtn) {
-          primaryCtaBtn.href = '#';
-          primaryCtaBtn.onclick = function(e) {
-            e.preventDefault();
-            // Add to cart and trigger cart checkout
-            try {
-              var cart = JSON.parse(localStorage.getItem('lirea_cart') || '[]');
-              if (!cart.some(function(item) { return item.id === book.id; })) {
-                cart.push({
-                  id: book.id,
-                  title: book.title,
-                  author: book.author,
-                  price: book.price,
-                  cover: book.cover
-                });
-                localStorage.setItem('lirea_cart', JSON.stringify(cart));
+        // Check if book was already purchased
+        var purchasedList = [];
+        try {
+          purchasedList = JSON.parse(localStorage.getItem('lirea_purchased_books_v1') || '[]');
+        } catch (_) {}
+        var isPurchased = Array.isArray(purchasedList) && purchasedList.includes(book.id);
+
+        if (isPurchased) {
+          if (primaryCtaText) primaryCtaText.textContent = 'Start Reading (Purchased)';
+          if (primaryCtaBtn) {
+            primaryCtaBtn.href = '/?book=' + encodeURIComponent(book.id);
+            primaryCtaBtn.onclick = null;
+          }
+        } else {
+          if (primaryCtaText) primaryCtaText.textContent = 'Buy Now (Instant Access)';
+          if (primaryCtaBtn) {
+            primaryCtaBtn.href = '#';
+            primaryCtaBtn.onclick = function(e) {
+              e.preventDefault();
+
+              // Calculate paise amount (min 100 paise)
+              var paise = 49900; // default ₹499
+              if (book.price) {
+                var cleanPrice = String(book.price).replace(/[^0-9.]/g, '');
+                var numPrice = parseFloat(cleanPrice);
+                if (!isNaN(numPrice) && numPrice > 0) {
+                  if (String(book.price).includes('₹')) {
+                    paise = Math.round(numPrice * 100);
+                  } else {
+                    // USD converted to INR paise (~₹83 rate)
+                    paise = Math.round(numPrice * 83 * 100);
+                  }
+                }
               }
-            } catch (err) {}
-            window.location.href = '/?view=library';
-          };
+              if (paise < 100) paise = 100;
+
+              primaryCtaText.textContent = 'Opening Secure Checkout...';
+
+              if (typeof window.openRazorpayCheckout === 'function') {
+                window.openRazorpayCheckout({
+                  amount: paise,
+                  currency: 'INR',
+                  bookId: book.id,
+                  bookTitle: book.title,
+                  description: 'Unabridged digital collector edition by ' + book.author,
+                  onSuccess: function(res) {
+                    showToast('🎉 Payment Verified! "' + book.title + '" is now unlocked.');
+                    primaryCtaText.textContent = 'Start Reading (Unlocked)';
+                    primaryCtaBtn.href = '/?book=' + encodeURIComponent(book.id);
+                    primaryCtaBtn.onclick = null;
+                  },
+                  onFailure: function(err) {
+                    showToast('Payment incomplete: ' + (err.description || err.message || 'Payment failed'));
+                    primaryCtaText.textContent = 'Buy Now (Instant Access)';
+                  },
+                  onDismiss: function() {
+                    showToast('Checkout was cancelled. You can purchase whenever ready.');
+                    primaryCtaText.textContent = 'Buy Now (Instant Access)';
+                  }
+                });
+              } else {
+                showToast('Initializing payment gateway, please retry in a second...');
+                primaryCtaText.textContent = 'Buy Now (Instant Access)';
+              }
+            };
+          }
         }
         if (cartCtaBtn) {
           cartCtaBtn.style.display = 'inline-flex';

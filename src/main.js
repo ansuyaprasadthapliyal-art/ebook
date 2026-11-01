@@ -2,6 +2,7 @@
 import './styles/tailwind.css';
 import '../style.css';
 import './billing/regional-cart.js';
+import './billing/razorpay-checkout.js';
 import '../app.js';
 import './lib/supabase.js';
 import './auth/index.js';

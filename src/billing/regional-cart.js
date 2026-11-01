@@ -524,104 +524,176 @@ export function launchRazorpayPayment({
   // Convert USD to target currency
   const targetAmount = amountUsd * exchangeRate;
   const subunitMultiplier = (currencyCode === 'JPY') ? 1 : 100;
-  let finalSubunitAmount = Math.round(targetAmount * subunitMultiplier);
+  let finalSubunitAmount = Math.max(100, Math.round(targetAmount * subunitMultiplier));
   if (currencyCode === 'INR' && prefs.roundRule === 'clean99') {
     const roundedRupees = Math.max(99, Math.round(targetAmount / 100) * 100 - 1);
     finalSubunitAmount = roundedRupees * 100;
   }
 
-  const options = {
-    key: window.__RAZORPAY_KEY_ID || 'rzp_test_1DP5mmOlF5G5ag', // Default Razorpay integration key
-    amount: finalSubunitAmount,
-    currency: currencyCode,
-    name: 'Liréa Books',
-    description: title,
-    image: window.location.origin + '/logo-seal.png',
-    handler: function (response) {
-      const paymentId = response.razorpay_payment_id || ('pay_' + Math.random().toString(36).substring(2, 10));
+  const keyId = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_RAZORPAY_KEY_ID) ||
+    (typeof window !== 'undefined' && (window.__VITE_RAZORPAY_KEY_ID || window.__RAZORPAY_KEY_ID)) ||
+    'rzp_test_TuouLYYLh28rXC';
 
-      // Grant ownership of books
-      const purchased = window.purchasedBookIds || [];
-      bookIds.forEach(id => {
-        if (!purchased.includes(id)) {
-          purchased.push(id);
-        }
-      });
-      window.purchasedBookIds = purchased;
+  if (typeof window.showGpbToast === 'function') {
+    window.showGpbToast('Initiating secure Razorpay checkout...');
+  }
 
-      if (typeof window.saveUserPurchasedBooks === 'function') {
-        window.saveUserPurchasedBooks();
+  // STEP 1: BACKEND - Call /api/create-order to generate real Razorpay order_id if backend is available
+  fetch('/api/create-order', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      amount: finalSubunitAmount,
+      currency: currencyCode,
+      receipt: `rcpt_cart_${Date.now()}`,
+      notes: {
+        book_ids: bookIds.join(','),
+        title: title,
+        platform: 'Liréa Books Digital Sanctuary'
+      }
+    })
+  })
+    .then(async (res) => {
+      if (res.ok) return res.json();
+      return null;
+    })
+    .catch(() => null)
+    .then((orderData) => {
+      // STEP 2: FRONTEND - Open Razorpay Modal (with order_id if generated)
+      const options = {
+        key: keyId,
+        amount: orderData?.amount || finalSubunitAmount,
+        currency: orderData?.currency || currencyCode,
+        ...(orderData?.order_id ? { order_id: orderData.order_id } : {}),
+        name: 'Liréa Books',
+        description: title,
+        image: window.location.origin + '/logo-seal.png',
+        handler: async function (response) {
+          // STEP 3: BACKEND - Verify payment signature
+          try {
+            if (typeof window.showGpbToast === 'function') {
+              window.showGpbToast('Verifying payment signature with server...');
+            }
+
+            const verifyRes = await fetch('/api/verify-payment', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+              }),
+            });
+
+            const verifyData = await verifyRes.json();
+            if (!verifyRes.ok || !verifyData.success) {
+              throw new Error(verifyData.message || 'Payment signature verification failed. Ownership was not granted.');
+            }
+
+            const paymentId = response.razorpay_payment_id;
+
+            // Grant ownership of books only after verification succeeds
+            const purchased = window.purchasedBookIds || [];
+            bookIds.forEach((id) => {
+              if (!purchased.includes(id)) {
+                purchased.push(id);
+              }
+            });
+            window.purchasedBookIds = purchased;
+
+            if (typeof window.saveUserPurchasedBooks === 'function') {
+              window.saveUserPurchasedBooks();
+            } else {
+              saveJSONSafe('lirea_purchased_books_v1', purchased);
+            }
+
+            // Remove from cart if present
+            bookIds.forEach((id) => removeFromCart(id));
+
+            // Dismiss sample mode if active
+            if (window.__lireaSampleMode) {
+              window.__lireaSampleMode = false;
+              const banner = document.getElementById('reader-sample-banner');
+              if (banner) banner.style.display = 'none';
+              const paywall = document.getElementById('reader-sample-paywall');
+              if (paywall) paywall.style.display = 'none';
+            }
+
+            if (typeof window.showGpbToast === 'function') {
+              window.showGpbToast(`Payment Verified! Unlocked with Razorpay (${paymentId})`);
+            }
+
+            if (typeof window.dispatchKindleWhispersyncDelivery === 'function') {
+              window.dispatchKindleWhispersyncDelivery(bookIds, response);
+            }
+
+            if (typeof window.renderBookshelf === 'function') {
+              window.renderBookshelf();
+            }
+
+            if (typeof onSuccess === 'function') {
+              onSuccess(response);
+            }
+          } catch (verifyErr) {
+            console.error('[Razorpay Signature Verification Error]:', verifyErr);
+            if (typeof window.showGpbToast === 'function') {
+              window.showGpbToast(`Payment verification error: ${verifyErr.message}`);
+            }
+            if (typeof onFailure === 'function') {
+              onFailure({ error: 'SignatureVerificationFailed', message: verifyErr.message });
+            }
+          }
+        },
+        prefill: {
+          name: activeUser.name || 'Reader',
+          email: activeUser.email,
+          contact: activeUser.phone || activeUser.phoneNumber || '',
+        },
+        notes: {
+          book_ids: bookIds.join(','),
+          platform: 'Liréa Books Digital Sanctuary',
+        },
+        theme: {
+          color: '#19322c',
+        },
+        modal: {
+          ondismiss: function () {
+            console.log('[Razorpay Checkout]: Modal dismissed by user');
+            if (typeof window.showGpbToast === 'function') {
+              window.showGpbToast('Payment checkout was cancelled.');
+            }
+            if (typeof onFailure === 'function') {
+              onFailure({ error: 'Checkout dismissed' });
+            }
+          },
+        },
+      };
+
+      if (typeof window.Razorpay === 'function') {
+        const rzp = new window.Razorpay(options);
+        rzp.on('payment.failed', function (resp) {
+          console.warn('[Razorpay Payment Failed Event]:', resp.error);
+          if (typeof window.showGpbToast === 'function') {
+            window.showGpbToast(`Payment failed: ${resp.error.description}`);
+          }
+          if (typeof onFailure === 'function') {
+            onFailure(resp.error);
+          }
+        });
+        rzp.open();
       } else {
-        saveJSONSafe('lirea_purchased_books_v1', purchased);
+        throw new Error('Razorpay checkout.js script not loaded');
       }
-
-      // Remove from cart if present
-      bookIds.forEach(id => removeFromCart(id));
-
-      // Dismiss sample mode if active
-      if (window.__lireaSampleMode) {
-        window.__lireaSampleMode = false;
-        const banner = document.getElementById('reader-sample-banner');
-        if (banner) banner.style.display = 'none';
-        const paywall = document.getElementById('reader-sample-paywall');
-        if (paywall) paywall.style.display = 'none';
-      }
-
+    })
+    .catch((err) => {
+      console.error('[Razorpay Checkout Error]:', err);
       if (typeof window.showGpbToast === 'function') {
-        window.showGpbToast(`Payment Successful! Unlocked with Razorpay (${paymentId})`);
-      }
-
-      if (typeof window.dispatchKindleWhispersyncDelivery === 'function') {
-        window.dispatchKindleWhispersyncDelivery(bookIds, response);
-      }
-
-      if (typeof window.renderBookshelf === 'function') {
-        window.renderBookshelf();
-      }
-
-      if (typeof onSuccess === 'function') {
-        onSuccess(response);
-      }
-    },
-    prefill: {
-      name: activeUser.name || 'Reader',
-      email: activeUser.email,
-      contact: activeUser.phone || activeUser.phoneNumber || ''
-    },
-    notes: {
-      book_ids: bookIds.join(','),
-      platform: 'Liréa Books Digital Sanctuary'
-    },
-    theme: {
-      color: '#19322c'
-    },
-    modal: {
-      ondismiss: function () {
-        if (typeof onFailure === 'function') {
-          onFailure({ error: 'Checkout dismissed' });
-        }
-      }
-    }
-  };
-
-  if (typeof window.Razorpay === 'function') {
-    const rzp = new window.Razorpay(options);
-    rzp.on('payment.failed', function (resp) {
-      if (typeof window.showGpbToast === 'function') {
-        window.showGpbToast(`Payment failed: ${resp.error.description}`);
+        window.showGpbToast(`Checkout Error: ${err.message}`);
       }
       if (typeof onFailure === 'function') {
-        onFailure(resp.error);
+        onFailure({ error: 'OrderCreationFailed', message: err.message });
       }
     });
-    rzp.open();
-  } else {
-    // Elegant fallback simulation if Razorpay script is blocked or offline
-    const confirmed = window.confirm(`[Razorpay Secure Checkout]\nTotal: ${formatPrice(amountUsd)}\nComplete payment with UPI, Cards, or NetBanking?`);
-    if (confirmed) {
-      options.handler({ razorpay_payment_id: 'pay_rzp_mock_' + Date.now() });
-    }
-  }
 }
 
 // Cart Drawer Checkout with Razorpay

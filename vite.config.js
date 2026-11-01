@@ -1,8 +1,62 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
+import dotenv from 'dotenv';
+import { createRazorpayOrder, verifyRazorpaySignature } from './api/razorpay-service.js';
+
+dotenv.config();
+
+function razorpayDevApiPlugin() {
+  return {
+    name: 'razorpay-dev-api',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        if (req.url === '/api/create-order' && req.method === 'POST') {
+          let body = '';
+          req.on('data', (chunk) => { body += chunk; });
+          req.on('end', async () => {
+            try {
+              const data = body ? JSON.parse(body) : {};
+              const result = await createRazorpayOrder(data);
+              res.setHeader('Content-Type', 'application/json');
+              res.writeHead(200);
+              res.end(JSON.stringify(result));
+            } catch (err) {
+              res.setHeader('Content-Type', 'application/json');
+              res.writeHead(err.statusCode || 500);
+              res.end(JSON.stringify({ error: err.name || 'Error', message: err.message }));
+            }
+          });
+          return;
+        }
+
+        if (req.url === '/api/verify-payment' && req.method === 'POST') {
+          let body = '';
+          req.on('data', (chunk) => { body += chunk; });
+          req.on('end', () => {
+            try {
+              const data = body ? JSON.parse(body) : {};
+              const result = verifyRazorpaySignature(data);
+              res.setHeader('Content-Type', 'application/json');
+              res.writeHead(result.statusCode || 200);
+              res.end(JSON.stringify(result));
+            } catch (err) {
+              res.setHeader('Content-Type', 'application/json');
+              res.writeHead(500);
+              res.end(JSON.stringify({ error: err.name || 'Error', message: err.message }));
+            }
+          });
+          return;
+        }
+
+        next();
+      });
+    },
+  };
+}
 
 export default defineConfig({
   base: '/',
+  plugins: [razorpayDevApiPlugin()],
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
