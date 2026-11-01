@@ -883,7 +883,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 4.9,
     "rankBadge": "★ Vampire Lore Blueprint",
     "visuals": "Transylvanian Castle Maps",
-    "coverUrl": "covers/book-paid-20.jpg",
+    "coverUrl": "covers/dracula.jpg?v=ol1",
     "chapters": [
       {
         "title": "Chapter I · Jonathan Harker's Journal",
@@ -2154,7 +2154,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 5,
     "rankBadge": "★ The Emperor's Personal Journal",
     "visuals": "Roman Imperial Wax Tablet Folio",
-    "coverUrl": "covers/book-free-21.jpg",
+    "coverUrl": "covers/meditations.jpg?v=ol1",
     "chapters": [
       {
         "title": "Book I · Debts and Lessons",
@@ -2186,7 +2186,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 5,
     "rankBadge": "★ Epistulae Morales ad Lucilium",
     "visuals": "Ancient Roman Papyrus Manuscripts",
-    "coverUrl": "covers/book-paid-21.jpg",
+    "coverUrl": "covers/letters-from-a-stoic.jpg?v=ol1",
     "chapters": [
       {
         "title": "Letter I · On Saving Time",
@@ -2211,7 +2211,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 5,
     "rankBadge": "★ #1 Supreme Strategy Text",
     "visuals": "Bamboo Strip Military Treatises",
-    "coverUrl": "covers/art-of-war.jpg",
+    "coverUrl": "covers/art-of-war.jpg?v=ol1",
     "chapters": [
       {
         "title": "Chapter I · Laying Plans",
@@ -2244,7 +2244,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 5,
     "rankBadge": "★ The Foundation of Western Thought",
     "visuals": "The Allegory of the Cave Engravings",
-    "coverUrl": "covers/book-free-16.jpg",
+    "coverUrl": "covers/the-republic.jpg?v=ol1",
     "chapters": [
       {
         "title": "Book I · What is Justice?",
@@ -2357,7 +2357,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 5,
     "rankBadge": "★ 100+ Million Copies in 100+ Languages",
     "visuals": "Orphalese Harbor Original Paintings",
-    "coverUrl": "covers/the-prophet.jpg",
+    "coverUrl": "covers/the-prophet.jpg?v=ol1",
     "chapters": [
       {
         "title": "Chapter I · The Coming of the Ship",
@@ -2382,7 +2382,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 4.9,
     "rankBadge": "★ 65+ Million Copies Sold",
     "visuals": "Andalusian Pastoral & Pyramids Folio",
-    "coverUrl": "covers/the-alchemist.jpg",
+    "coverUrl": "covers/the-alchemist.jpg?v=ol1",
     "chapters": [
       {
         "title": "Prologue · The Myth of Narcissus",
