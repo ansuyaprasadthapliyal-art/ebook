@@ -524,6 +524,7 @@
   <meta name="apple-mobile-web-app-title" content="Liréa Books">
   <meta name="application-name" content="Liréa Books">
   <link rel="manifest" href="/manifest.json?v=5">
+  <link rel="stylesheet" href="/styles/tactile-ui.css">
 </head>
 <body>
 
@@ -963,9 +964,15 @@
               '<h3 class="browse-card-title" title="' + cleanTitle + '"><a href="/book.html?id=' + encodeURIComponent(b.id) + '" style="color:inherit;text-decoration:none;">' + b.title + '</a></h3>' +
               '<div class="browse-card-author" title="' + cleanAuthor + '">By ' + b.author + '</div>' +
               '<div class="browse-card-actions">' +
-                '<a href="/book.html?id=' + encodeURIComponent(b.id) + '" class="browse-btn-primary">View Edition</a>' +
-                '<button type="button" class="browse-btn-secondary" title="Save to My Library" onclick="saveToLibrary(\'' + b.id + '\')">' +
-                  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>' +
+                '<a href="/book.html?id=' + encodeURIComponent(b.id) + '" class="btn-tactile btn-tactile-obsidian tactile-sm" style="flex:1;display:grid;">' +
+                  '<span class="tactile-base"></span>' +
+                  '<span class="tactile-face" style="width:100%;justify-content:center;">View Edition</span>' +
+                '</a>' +
+                '<button type="button" class="btn-tactile btn-tactile-parchment tactile-sm" style="width:34px;display:grid;" title="Save to My Library" onclick="saveToLibrary(\'' + b.id + '\')">' +
+                  '<span class="tactile-base"></span>' +
+                  '<span class="tactile-face" style="padding-inline:0;width:100%;justify-content:center;">' +
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>' +
+                  '</span>' +
                 '</button>' +
               '</div>' +
             '</div>' +
@@ -1041,5 +1048,6 @@
       } catch (e) {}
     })();
   </script>
+  <script src="/components/receipt-printer.js" defer></script>
 </body>
 </html>

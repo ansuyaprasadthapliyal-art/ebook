@@ -634,6 +634,17 @@ export function launchRazorpayPayment({
             if (typeof onSuccess === 'function') {
               onSuccess(response);
             }
+
+            // Trigger Tactile Vintage Thermal Receipt Printer
+            if (window.LireaReceiptPrinter && typeof window.LireaReceiptPrinter.print === 'function') {
+              window.LireaReceiptPrinter.print({
+                orderId: paymentId || response.razorpay_order_id || 'RZP-' + Date.now().toString(36).toUpperCase(),
+                bookId: bookIds[0] || 'cart-order',
+                title: title,
+                price: (currencyCode === 'INR' ? '₹' : '$') + (finalSubunitAmount / 100).toFixed(2),
+                format: bookIds.length > 1 ? `${bookIds.length} Digital Editions` : 'Unabridged Masterpiece Edition'
+              });
+            }
           } catch (verifyErr) {
             console.error('[Razorpay Signature Verification Error]:', verifyErr);
             if (typeof window.showGpbToast === 'function') {
