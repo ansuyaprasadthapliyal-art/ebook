@@ -1649,7 +1649,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "author":  "Seneca",
                          "edition":  "1890 Edition",
                          "publisher":  "Original 1890 Publisher Edition",
-                         "localCoverUrl":  "covers/book-paid-21.jpg?v=prev1",
+                         "localCoverUrl":  "covers/book-paid-21.jpg?v=stoic1",
                          "remoteCoverUrl":  "https://is1-ssl.mzstatic.com/image/thumb/Publication19/v4/e9/64/65/e96465d6-027c-ab4c-3c74-c5dffcfb08ca/mzm.yukxriej.jpg/1000x1500bb.jpg",
                          "sourceWebsite":  "Publisher Ultra-HD Book Cover Catalog",
                          "sourceType":  "Public Domain / High-Res Archival Cover",
@@ -1661,7 +1661,7 @@ window.LIREA_REAL_COVER_REGISTRY = {
                          "alternatives":  [
                                               {
                                                   "label":  "Official HD Cover",
-                                                  "url":  "covers/book-paid-21.jpg?v=prev1",
+                                                  "url":  "covers/book-paid-21.jpg?v=stoic1",
                                                   "remoteUrl":  "https://is1-ssl.mzstatic.com/image/thumb/Publication19/v4/e9/64/65/e96465d6-027c-ab4c-3c74-c5dffcfb08ca/mzm.yukxriej.jpg/1000x1500bb.jpg",
                                                   "source":  "Publisher Ultra-HD Illustrated Cover Catalog"
                                               },

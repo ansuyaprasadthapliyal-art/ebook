@@ -1074,7 +1074,7 @@
     "rating": 5,
     "rankBadge": "★ Epistulae Morales ad Lucilium",
     "visuals": "Ancient Roman Papyrus Manuscripts",
-    "coverUrl": "covers/book-paid-21.jpg",
+    "coverUrl": "covers/book-paid-21.jpg?v=stoic1",
     "chapters": [
       {
         "title": "Letter I · On Saving Time",
@@ -1103,7 +1103,7 @@
     "rating": 5,
     "rankBadge": "★ #1 Supreme Strategy Text",
     "visuals": "Bamboo Strip Military Treatises",
-    "coverUrl": "covers/art-of-war.jpg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Chapter I · Laying Plans",
@@ -1269,7 +1269,7 @@
     "rating": 5,
     "rankBadge": "★ 100+ Million Copies in 100+ Languages",
     "visuals": "Orphalese Harbor Original Paintings",
-    "coverUrl": "covers/the-prophet.jpg",
+    "coverUrl": "covers/the-prophet.jpg?v=prophet1",
     "chapters": [
       {
         "title": "Chapter I · The Coming of the Ship",
@@ -1298,7 +1298,7 @@
     "rating": 4.9,
     "rankBadge": "★ 65+ Million Copies Sold",
     "visuals": "Andalusian Pastoral & Pyramids Folio",
-    "coverUrl": "covers/the-alchemist.jpg",
+    "coverUrl": "covers/the-alchemist.jpg?v=alchemist1",
     "chapters": [
       {
         "title": "Prologue · The Myth of Narcissus",
@@ -4200,7 +4200,7 @@
     "rating": 4.9,
     "rankBadge": "★ Serenus Counsel on Tranquillity",
     "visuals": "De Tranquillitate Animi",
-    "coverUrl": "covers/art-of-war.jpg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -4388,7 +4388,7 @@
     "rating": 4.9,
     "rankBadge": "★ Duty to the Laws of the State",
     "visuals": "Prison Cell Dawn Dialogue",
-    "coverUrl": "covers/art-of-war.jpg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -4576,7 +4576,7 @@
     "rating": 4.9,
     "rankBadge": "★ Man Is by Nature a Political Animal",
     "visuals": "Lyceum Constitution Archive",
-    "coverUrl": "covers/art-of-war.jpg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -4764,7 +4764,7 @@
     "rating": 4.8,
     "rankBadge": "★ Roman Eloquence & Statesmanship",
     "visuals": "De Oratore Dialogues",
-    "coverUrl": "covers/art-of-war.jpg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -4952,7 +4952,7 @@
     "rating": 5,
     "rankBadge": "★ Ren, Li & Filial Rectitude",
     "visuals": "Spring and Autumn Dialogues",
-    "coverUrl": "covers/art-of-war.jpg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -5140,7 +5140,7 @@
     "rating": 5,
     "rankBadge": "★ Radical Doubt to Certainty",
     "visuals": "Six Metaphysical Meditations",
-    "coverUrl": "covers/art-of-war.jpg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -5328,7 +5328,7 @@
     "rating": 4.9,
     "rankBadge": "★ Empiricism & Cause-Effect Doubt",
     "visuals": "Scottish Enlightenment Text",
-    "coverUrl": "covers/art-of-war.jpg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -5516,7 +5516,7 @@
     "rating": 4.9,
     "rankBadge": "★ Blind Striving of the Will",
     "visuals": "Aesthetic Contemplation & Release",
-    "coverUrl": "covers/art-of-war.jpg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -5704,7 +5704,7 @@
     "rating": 4.9,
     "rankBadge": "★ Master vs. Slave Morality",
     "visuals": "Three Inquiries into Conscience",
-    "coverUrl": "covers/art-of-war.jpg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -5892,7 +5892,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Knight of Faith & Abraham",
     "visuals": "Johannes de Silentio Reflections",
-    "coverUrl": "covers/art-of-war.jpg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -6080,7 +6080,7 @@
     "rating": 5,
     "rankBadge": "★ Gifford Lectures on Human Nature",
     "visuals": "Mysticism & Conversion Studies",
-    "coverUrl": "covers/art-of-war.jpg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -6268,7 +6268,7 @@
     "rating": 5,
     "rankBadge": "★ Mind Is the Forerunner of All Things",
     "visuals": "Pali Canon Core Verses",
-    "coverUrl": "covers/art-of-war.jpg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -6456,7 +6456,7 @@
     "rating": 5,
     "rankBadge": "★ Pilgrimage to Universal Brotherhood",
     "visuals": "Historic Civil Rights Odyssey",
-    "coverUrl": "covers/art-of-war.jpg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -7323,7 +7323,7 @@
     "rankBadge": "★ Phantoms & Apparitions",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-21.jpg?v=manga1",
+    "coverUrl": "covers/book-paid-21.jpg?v=stoic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
