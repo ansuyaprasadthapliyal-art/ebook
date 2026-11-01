@@ -4204,16 +4204,6 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
     return;
   }
 
-  // Page 2 (Right / Recto of Spread 1): Full-Bleed Authentic Book Cover
-  pages.push({
-    pageNumber: 2,
-    type: 'cover',
-    chapterIndex: -1,
-    chapterTitle: 'Cover',
-    runningHeader: '',
-    searchText: `${book.title} ${book.author} Front Cover`
-  });
-
   // Page 3 (Left of Spread 2): Title Page
   pages.push({
     pageNumber: 3,
@@ -5875,10 +5865,11 @@ function getRenderedPageContentHTML(book, pageNumber) {
         </div>
       `;
     } else {
+      const explicitCover = book.coverUrl || book.cover || (book.id ? `covers/${escapeHTML(book.id)}.jpg` : '');
       html = `
         <div class="lirea-reader-canonical-cover">
           <div class="lirea-clean-cover-wrap">
-            <img class="lirea-real-cover-img" src="covers/${escapeHTML(book.id)}.jpg" alt="${escapeHTML(book.title)}">
+            <img class="lirea-real-cover-img" src="${explicitCover}" alt="${escapeHTML(book.title)}">
           </div>
         </div>
       `;

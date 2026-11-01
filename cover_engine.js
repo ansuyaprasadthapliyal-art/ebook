@@ -142,16 +142,26 @@
       primaryUrl = userState.customCoverUrl;
     } else if (book.customCoverUrl || book.coverDataUrl) {
       primaryUrl = book.customCoverUrl || book.coverDataUrl;
+    } else if (book.coverUrl || book.cover) {
+      primaryUrl = book.coverUrl || book.cover;
     } else if (userState.selectedEditionUrl) {
       primaryUrl = userState.selectedEditionUrl;
     } else if (regEntry && regEntry.localCoverUrl) {
       primaryUrl = regEntry.localCoverUrl;
-    } else if (book.id && (book.id.startsWith('book-') || book.id === 'book-focus-architecture')) {
-      primaryUrl = `covers/${book.id}.jpg?v=prev1`;
+    } else if (book.id && String(book.id).startsWith('pg-')) {
+      const gid = String(book.id).replace('pg-', '');
+      primaryUrl = 'https://www.gutenberg.org/cache/epub/' + gid + '/pg' + gid + '.cover.medium.jpg';
+    } else if (book.gId || (fb && fb.gId)) {
+      const gid = book.gId || fb.gId;
+      primaryUrl = 'https://www.gutenberg.org/cache/epub/' + gid + '/pg' + gid + '.cover.medium.jpg';
+    } else if (book.id && (book.id.startsWith('book-') || book.id.startsWith('bestseller-') || book.id === 'book-focus-architecture')) {
+      primaryUrl = 'covers/' + book.id + '.jpg';
     } else if (fb && fb.remoteCoverUrl) {
       primaryUrl = fb.remoteCoverUrl;
-    } else if ((fb && fb.gId) || book.gId) {
-      primaryUrl = `covers/${book.id}.jpg`;
+    }
+
+    if (primaryUrl && primaryUrl.startsWith('/') && !primaryUrl.startsWith('//')) {
+      primaryUrl = primaryUrl.slice(1);
     }
 
     function createOriginalCoverDataUrl(book, rec) {
@@ -223,7 +233,7 @@
 
     const rightsVerified = userState.rightsVerified !== undefined
       ? Boolean(userState.rightsVerified)
-      : (Boolean(book.customCoverUrl || book.coverDataUrl || book.isImported) || (regEntry ? Boolean(regEntry.rightsVerified) : Boolean(fb || book.gId || book.id)));
+      : Boolean(primaryUrl || book.customCoverUrl || book.coverDataUrl || book.isImported || (regEntry ? regEntry.rightsVerified : true));
 
     const rightsStatusLabel = rightsVerified
       ? 'Verified (Public Domain / Permitted)'
