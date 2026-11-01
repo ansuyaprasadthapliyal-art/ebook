@@ -883,7 +883,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 4.9,
     "rankBadge": "★ Vampire Lore Blueprint",
     "visuals": "Transylvanian Castle Maps",
-    "coverUrl": "covers/book-free-110.jpg?v=prev1",
+    "coverUrl": "covers/book-paid-20.jpg",
     "chapters": [
       {
         "title": "Chapter I · Jonathan Harker's Journal",
@@ -2154,7 +2154,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 5,
     "rankBadge": "★ The Emperor's Personal Journal",
     "visuals": "Roman Imperial Wax Tablet Folio",
-    "coverUrl": "covers/book-paid-15.jpg?v=prev1",
+    "coverUrl": "covers/book-free-21.jpg",
     "chapters": [
       {
         "title": "Book I · Debts and Lessons",
@@ -2186,7 +2186,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 5,
     "rankBadge": "★ Epistulae Morales ad Lucilium",
     "visuals": "Ancient Roman Papyrus Manuscripts",
-    "coverUrl": "covers/book-free-132.jpg?v=prev1",
+    "coverUrl": "covers/book-paid-21.jpg",
     "chapters": [
       {
         "title": "Letter I · On Saving Time",
@@ -2244,7 +2244,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 5,
     "rankBadge": "★ The Foundation of Western Thought",
     "visuals": "The Allegory of the Cave Engravings",
-    "coverUrl": "covers/book-free-122.jpg?v=prev1",
+    "coverUrl": "covers/book-free-16.jpg",
     "chapters": [
       {
         "title": "Book I · What is Justice?",
@@ -2357,7 +2357,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 5,
     "rankBadge": "★ 100+ Million Copies in 100+ Languages",
     "visuals": "Orphalese Harbor Original Paintings",
-    "coverUrl": "covers/book-free-46.jpg?v=prev1",
+    "coverUrl": "covers/the-prophet.jpg",
     "chapters": [
       {
         "title": "Chapter I · The Coming of the Ship",
@@ -2382,7 +2382,7 @@ window.BESTSELLER_100_BOOKS = [
     "rating": 4.9,
     "rankBadge": "★ 65+ Million Copies Sold",
     "visuals": "Andalusian Pastoral & Pyramids Folio",
-    "coverUrl": "covers/book-free-46.jpg?v=prev1",
+    "coverUrl": "covers/the-alchemist.jpg",
     "chapters": [
       {
         "title": "Prologue · The Myth of Narcissus",
