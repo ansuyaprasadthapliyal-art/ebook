@@ -1912,6 +1912,31 @@
         }).join('');
       }
 
+      // 13b. User Auth Pill Sync & Profile Handling
+      var pdpProfileBtn = document.getElementById('pdp-profile-btn');
+      var pdpAvatarImg = document.getElementById('pdp-avatar-img');
+      try {
+        var storedUser = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
+        if (storedUser) {
+          var userObj = JSON.parse(storedUser);
+          if (userObj && userObj.picture && pdpAvatarImg) {
+            pdpAvatarImg.src = userObj.picture;
+          }
+        }
+      } catch (_) {}
+
+      if (pdpProfileBtn) {
+        pdpProfileBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          var stored = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
+          if (stored) {
+            window.location.href = '/profile.html';
+          } else {
+            window.location.href = '/#login';
+          }
+        });
+      }
+
       // 14. Search Bar Handler
       var searchInput = document.getElementById('pdp-search-input');
       var searchBtn = document.getElementById('pdp-search-submit-btn');

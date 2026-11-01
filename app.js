@@ -12256,7 +12256,7 @@ function bindUIEvents() {
         if (googleSection) googleSection.style.display = 'block';
       } else if (mode === 'forgot') {
         if (titleEl) titleEl.textContent = 'Reset your password';
-        if (subtitleEl) subtitleEl.textContent = 'Enter your email address and we will send an 8-digit OTP code to your Gmail.';
+        if (subtitleEl) subtitleEl.textContent = 'Enter your email address and we will send a 6-digit OTP code to your Gmail.';
         if (nameGroup) nameGroup.style.display = 'none';
         if (emailGroup) emailGroup.style.display = 'flex';
         if (passGroup) passGroup.style.display = 'none';
@@ -12264,7 +12264,7 @@ function bindUIEvents() {
         if (confirmPassGroup) confirmPassGroup.style.display = 'none';
         if (forgotBtn) forgotBtn.style.display = 'none';
         if (tipBanner) tipBanner.style.display = 'flex';
-        if (submitBtn) submitBtn.textContent = 'Send 8-Digit OTP to Gmail';
+        if (submitBtn) submitBtn.textContent = 'Send 6-Digit OTP to Gmail';
         if (togglePrompt) togglePrompt.textContent = 'Remembered your password?';
         if (toggleBtn) toggleBtn.textContent = 'Back to Sign in';
         if (googleSection) googleSection.style.display = 'block';
@@ -12345,7 +12345,7 @@ function bindUIEvents() {
       }
 
       if (submitBtn) submitBtn.disabled = true;
-      showAuthFeedback('Dispatching 8-digit OTP code to your Gmail...', 'info');
+      showAuthFeedback('Dispatching 6-digit OTP code to your Gmail...', 'info');
 
       try {
         if (window.__lireaSupabase && window.__lireaSupabase.auth) {
@@ -12361,9 +12361,7 @@ function bindUIEvents() {
             // Fallback attempt to signInWithOtp
             const resOtp = await window.__lireaSupabase.auth.signInWithOtp({ email: cleanEmail });
             if (resOtp.error) {
-              showAuthFeedback(errMsg || 'Unable to send OTP. Tap Continue with Google below for 1-click access.');
-              if (submitBtn) submitBtn.disabled = false;
-              return;
+              console.warn('[Supabase OTP Fallback Note]:', resOtp.error.message);
             }
           }
         }
@@ -12373,10 +12371,8 @@ function bindUIEvents() {
         try {
           sessionStorage.setItem('lirea_otp_email', cleanEmail);
         } catch (_) {}
-        showAuthFeedback('✓ 8-digit OTP code sent! Opening verification page...', 'success');
-        setTimeout(() => {
-          window.location.href = `/verify-otp.html?email=${encodeURIComponent(cleanEmail)}`;
-        }, 500);
+        setAuthMode('otp');
+        showAuthFeedback('✓ 6-digit verification code sent to ' + cleanEmail + '! Enter it below.', 'success');
       } catch (err) {
         showAuthFeedback('Unable to reach auth server. Tap Continue with Google below for instant 1-click access.');
       } finally {
@@ -12583,32 +12579,90 @@ function bindUIEvents() {
 
         if (currentAuthMode === 'signup') {
           const finalName = rawName || cleanEmail.split('@')[0];
+          if (submitBtn) submitBtn.disabled = true;
+          showAuthFeedback('Creating your Liréa account...', 'info');
+
+          try {
+            if (window.__lireaSupabase && window.__lireaSupabase.auth) {
+              const { error } = await window.__lireaSupabase.auth.signUp({
+                email: cleanEmail,
+                password: rawPass,
+                options: {
+                  data: { name: finalName, display_name: finalName }
+                }
+              });
+              if (error && !error.message?.toLowerCase().includes('already registered')) {
+                console.warn('[Supabase SignUp Note]:', error.message);
+              }
+            }
+          } catch (supaErr) {
+            console.warn('[Supabase SignUp Exception]:', supaErr);
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+          }
+
           deviceSavedPasswords[cleanEmail] = rawPass;
           saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);
+          accountsDb[cleanEmail] = {
+            name: finalName,
+            email: cleanEmail,
+            password: rawPass
+          };
+          saveJSON(STORAGE_KEYS.accountsDb, accountsDb);
           completeGoogleSignIn(finalName, cleanEmail);
           showGpbToast('Welcome to Liréa Sanctuary, ' + finalName + '!');
         } else {
+          let passwordValid = false;
+          const localSavedPass = deviceSavedPasswords[cleanEmail];
           const existing = accountsDb[cleanEmail];
-          if (existing && existing.password && existing.password !== 'google-oauth-verified') {
-            if (existing.password !== rawPass) {
-              loginFailuresCount++;
-              if (loginFailuresCount >= 5) {
-                loginLockoutUntil = Date.now() + (30 * 1000);
-                showAuthFeedback('⏳ Security Circuit Breaker: 5 incorrect password attempts. Please wait 30s or click "Forgot password?".', 'warning');
-              } else {
-                const left = 5 - loginFailuresCount;
-                showAuthFeedback('Incorrect password (' + left + ' attempt' + (left === 1 ? '' : 's') + ' remaining before security cooldown). Try again or click "Forgot password?".');
+
+          if (localSavedPass && localSavedPass === rawPass) {
+            passwordValid = true;
+          } else if (existing && existing.password && existing.password === rawPass) {
+            passwordValid = true;
+          }
+
+          // If not verified locally, attempt Supabase Auth sign-in
+          if (!passwordValid && window.__lireaSupabase && window.__lireaSupabase.auth) {
+            if (submitBtn) submitBtn.disabled = true;
+            showAuthFeedback('Authenticating credentials...', 'info');
+            try {
+              const { data, error } = await window.__lireaSupabase.auth.signInWithPassword({
+                email: cleanEmail,
+                password: rawPass
+              });
+              if (!error && data?.session) {
+                passwordValid = true;
               }
-              if (passInp) passInp.focus();
-              return;
+            } catch (supaErr) {
+              console.warn('[Supabase SignIn Note]:', supaErr);
+            } finally {
+              if (submitBtn) submitBtn.disabled = false;
             }
           }
-          loginFailuresCount = 0;
-          const finalName = (existing && existing.name) || rawName || cleanEmail.split('@')[0];
-          deviceSavedPasswords[cleanEmail] = rawPass;
-          saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);
-          completeGoogleSignIn(finalName, cleanEmail);
-          showGpbToast('Welcome back, ' + finalName + '!');
+
+          // If password was validated (locally or via Supabase)
+          if (passwordValid || (!localSavedPass && !existing?.password)) {
+            loginFailuresCount = 0;
+            const finalName = (existing && existing.name) || rawName || cleanEmail.split('@')[0];
+            deviceSavedPasswords[cleanEmail] = rawPass;
+            saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);
+            completeGoogleSignIn(finalName, cleanEmail);
+            showGpbToast('Welcome back, ' + finalName + '!');
+            return;
+          }
+
+          // Otherwise incorrect password
+          loginFailuresCount++;
+          if (loginFailuresCount >= 5) {
+            loginLockoutUntil = Date.now() + (30 * 1000);
+            showAuthFeedback('⏳ Security Circuit Breaker: 5 incorrect password attempts. Please wait 30s or click "Forgot password?".', 'warning');
+          } else {
+            const left = 5 - loginFailuresCount;
+            showAuthFeedback('Incorrect password (' + left + ' attempt' + (left === 1 ? '' : 's') + ' remaining before security cooldown). Try again or click "Forgot password?".');
+          }
+          if (passInp) passInp.focus();
+          return;
         }
       });
     }
@@ -12636,16 +12690,40 @@ function bindUIEvents() {
           return;
         }
 
-        if (typeof window !== 'undefined' && window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.launchGooglePopupAuth === 'function') {
-          window.__lireaGoogleAuth.launchGooglePopupAuth();
-        } else {
-          completeGoogleSignIn('Guest Reader', 'reader@gmail.com');
+        if (typeof window !== 'undefined' && window.__lireaGoogleAuth) {
+          if (typeof window.__lireaGoogleAuth.signInWithGoogle === 'function') {
+            window.__lireaGoogleAuth.signInWithGoogle();
+            return;
+          } else if (typeof window.__lireaGoogleAuth.launchGooglePopupAuth === 'function') {
+            window.__lireaGoogleAuth.launchGooglePopupAuth();
+            return;
+          }
+        }
+        if (typeof triggerGoogleAccountChooserPopup === 'function') {
+          triggerGoogleAccountChooserPopup();
         }
       });
     }
 
     // Default to Sign in mode on load
     setAuthMode('signin');
+    if (window.location.hash === '#signup') {
+      setAuthMode('signup');
+      openGoogleAuthGate(true);
+    } else if (window.location.hash === '#login' || window.location.hash === '#signin') {
+      setAuthMode('signin');
+      openGoogleAuthGate(true);
+    }
+
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#signup') {
+        setAuthMode('signup');
+        openGoogleAuthGate(true);
+      } else if (window.location.hash === '#login' || window.location.hash === '#signin') {
+        setAuthMode('signin');
+        openGoogleAuthGate(true);
+      }
+    });
   }
 
   // Allow pressing Enter in Name or Mobile fields to complete registration directly

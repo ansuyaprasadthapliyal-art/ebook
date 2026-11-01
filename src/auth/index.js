@@ -549,6 +549,10 @@ export class LireaGoogleAuthManager {
    * Starts Google OAuth sign-in with the project's existing Supabase client:
    * `supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } })`
    */
+  launchGooglePopupAuth(extraOptions = {}) {
+    return this.signInWithGoogle(extraOptions);
+  }
+
   async signInWithGoogle(extraOptions = {}) {
     if (this.isSigningInWithGoogle) {
       return { busy: true };
