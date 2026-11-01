@@ -952,18 +952,18 @@
           var cleanTitle = (b.title || '').replace(/"/g, '&quot;');
           var cleanAuthor = (b.author || '').replace(/"/g, '&quot;');
 
-          return '<article class="browse-card" data-book-id="' + b.id + '">' +
-            '<div class="browse-card-cover-wrap">' +
+          return '<article class="browse-card" data-book-id="' + b.id + '" onclick="if(!event.target.closest(\'button, a\')) window.location.href=\'/book.html?id=\' + encodeURIComponent(\'' + b.id + '\');" style="cursor:pointer;">' +
+            '<a href="/book.html?id=' + encodeURIComponent(b.id) + '" class="browse-card-cover-wrap" style="text-decoration:none;">' +
               '<span class="browse-card-badge">' + (b.badge || 'Classic') + '</span>' +
               '<span class="browse-card-price ' + (isPaid ? 'paid' : '') + '">' + (b.price || 'FREE') + '</span>' +
               '<img src="' + coverSrc + '" alt="' + cleanTitle + '" class="browse-card-cover" loading="lazy" onerror="this.onerror=null;this.src=\'/logo-seal.png?v=3\';">' +
-            '</div>' +
+            '</a>' +
             '<div class="browse-card-body">' +
               '<div class="browse-card-rating">★ ' + (b.rating || 4.8).toFixed(1) + '</div>' +
-              '<h3 class="browse-card-title" title="' + cleanTitle + '">' + b.title + '</h3>' +
+              '<h3 class="browse-card-title" title="' + cleanTitle + '"><a href="/book.html?id=' + encodeURIComponent(b.id) + '" style="color:inherit;text-decoration:none;">' + b.title + '</a></h3>' +
               '<div class="browse-card-author" title="' + cleanAuthor + '">By ' + b.author + '</div>' +
               '<div class="browse-card-actions">' +
-                '<a href="/?book=' + b.id + '" class="browse-btn-primary">Read Now</a>' +
+                '<a href="/book.html?id=' + encodeURIComponent(b.id) + '" class="browse-btn-primary">View Edition</a>' +
                 '<button type="button" class="browse-btn-secondary" title="Save to My Library" onclick="saveToLibrary(\'' + b.id + '\')">' +
                   '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>' +
                 '</button>' +

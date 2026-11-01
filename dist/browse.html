@@ -656,8 +656,7 @@
         <button type="button" class="browse-pill" data-filter="gothic">Gothic & Mystery</button>
         <button type="button" class="browse-pill" data-filter="scifi">Sci-Fi & Speculative</button>
         <button type="button" class="browse-pill" data-filter="illustrated">Illustrated Folios</button>
-        <button type="button" class="browse-pill" data-filter="manga">Manga & Lore</button>
-        <button type="button" class="browse-pill" data-filter="free">Free Reads</button>
+                <button type="button" class="browse-pill" data-filter="free">Free Reads</button>
       </div>
 
       <div class="browse-sort-wrap">
@@ -710,8 +709,8 @@
   <script src="/books/bestsellers_100_catalog.js"></script>
   <script src="/books/trending_100_catalog.js"></script>
   <script src="/books/illustrated_100_catalog.js"></script>
-  <script src="/books/manga_comics_100_catalog.js"></script>
-
+  <script src="/books/new_100_bestsellers_catalog.js"></script>
+  
   <script>
     (function() {
       // 1. Unified Master Dataset Aggregator across all catalogs
@@ -791,8 +790,8 @@
         if (window.BESTSELLER_100_BOOKS && Array.isArray(window.BESTSELLER_100_BOOKS)) {
           window.BESTSELLER_100_BOOKS.forEach(function(b) { addCatalogBook(b, 'paid', 'Bestsellers'); });
         }
-        if (window.MANGA_COMICS_100_BOOKS && Array.isArray(window.MANGA_COMICS_100_BOOKS)) {
-          window.MANGA_COMICS_100_BOOKS.forEach(function(b) { addCatalogBook(b, 'free', 'Manga'); });
+        if (window.NEW_100_BESTSELLERS_CATALOG && Array.isArray(window.NEW_100_BESTSELLERS_CATALOG)) {
+          window.NEW_100_BESTSELLERS_CATALOG.forEach(function(b) { addCatalogBook(b, b.tier, b.category); });
         }
       } catch (e) {
         console.warn('Failed loading supplemental catalogs', e);
@@ -954,18 +953,18 @@
           var cleanTitle = (b.title || '').replace(/"/g, '&quot;');
           var cleanAuthor = (b.author || '').replace(/"/g, '&quot;');
 
-          return '<article class="browse-card" data-book-id="' + b.id + '">' +
-            '<div class="browse-card-cover-wrap">' +
+          return '<article class="browse-card" data-book-id="' + b.id + '" onclick="if(!event.target.closest(\'button, a\')) window.location.href=\'/book.html?id=\' + encodeURIComponent(\'' + b.id + '\');" style="cursor:pointer;">' +
+            '<a href="/book.html?id=' + encodeURIComponent(b.id) + '" class="browse-card-cover-wrap" style="text-decoration:none;">' +
               '<span class="browse-card-badge">' + (b.badge || 'Classic') + '</span>' +
               '<span class="browse-card-price ' + (isPaid ? 'paid' : '') + '">' + (b.price || 'FREE') + '</span>' +
               '<img src="' + coverSrc + '" alt="' + cleanTitle + '" class="browse-card-cover" loading="lazy" onerror="this.onerror=null;this.src=\'/logo-seal.png?v=3\';">' +
-            '</div>' +
+            '</a>' +
             '<div class="browse-card-body">' +
               '<div class="browse-card-rating">★ ' + (b.rating || 4.8).toFixed(1) + '</div>' +
-              '<h3 class="browse-card-title" title="' + cleanTitle + '">' + b.title + '</h3>' +
+              '<h3 class="browse-card-title" title="' + cleanTitle + '"><a href="/book.html?id=' + encodeURIComponent(b.id) + '" style="color:inherit;text-decoration:none;">' + b.title + '</a></h3>' +
               '<div class="browse-card-author" title="' + cleanAuthor + '">By ' + b.author + '</div>' +
               '<div class="browse-card-actions">' +
-                '<a href="/?book=' + b.id + '" class="browse-btn-primary">Read Now</a>' +
+                '<a href="/book.html?id=' + encodeURIComponent(b.id) + '" class="browse-btn-primary">View Edition</a>' +
                 '<button type="button" class="browse-btn-secondary" title="Save to My Library" onclick="saveToLibrary(\'' + b.id + '\')">' +
                   '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>' +
                 '</button>' +
