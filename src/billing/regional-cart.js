@@ -138,7 +138,7 @@ function saveJSONSafe(key, val) {
   } catch (e) {}
 }
 
-let cartBookIds = loadJSONSafe(CART_STORAGE_KEY, []);
+let cartBookIds = loadJSONSafe(CART_STORAGE_KEY, []).filter(id => id !== 'astral-journey' && id !== 'book-1');
 let wishlistBookIds = loadJSONSafe(WISHLIST_STORAGE_KEY, []);
 if (typeof window !== 'undefined') {
   window.cartBookIds = cartBookIds;
@@ -326,12 +326,50 @@ export function clearCart() {
   }
 }
 
+
+let appliedPromoDiscount = 0;
+let appliedPromoCode = "";
+
+export function openCartDrawer() {
+  const modal = document.getElementById('lirea-digital-cart-modal');
+  if (!modal) return;
+  modal.style.display = 'flex';
+  setTimeout(() => {
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+  }, 10);
+  renderCartDrawer();
+}
+
+export function closeCartDrawer() {
+  const modal = document.getElementById('lirea-digital-cart-modal');
+  if (modal) {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    setTimeout(() => {
+      modal.style.display = 'none';
+    }, 280);
+  }
+}
+
 export function updateCartBadge() {
-  const badge = document.getElementById('cart-badge-count');
   const count = cartBookIds.length;
+  const badge = document.getElementById('cart-badge-count');
   if (badge) {
     badge.textContent = String(count);
     badge.style.display = count > 0 ? 'flex' : 'none';
+  }
+
+  const browseBadge = document.getElementById('browse-cart-count');
+  if (browseBadge) {
+    browseBadge.textContent = String(count);
+    browseBadge.style.display = count > 0 ? 'inline-block' : 'none';
+  }
+
+  const catBadge = document.getElementById('cat-cart-count');
+  if (catBadge) {
+    catBadge.textContent = String(count);
+    catBadge.style.display = count > 0 ? 'inline-block' : 'none';
   }
 
   const bottomBadge = document.getElementById('gpb-bottom-cart-badge');
@@ -340,102 +378,122 @@ export function updateCartBadge() {
     bottomBadge.style.display = count > 0 ? 'inline-block' : 'none';
   }
 
-  const drawerCount = document.getElementById('cart-drawer-count');
-  if (drawerCount) {
-    drawerCount.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+  const itemCountEl = document.getElementById('lirea-cart-item-count');
+  if (itemCountEl) {
+    itemCountEl.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
   }
-}
 
-export function openCartDrawer() {
-  const drawer = document.getElementById('cart-drawer');
-  const backdrop = document.getElementById('cart-drawer-backdrop');
-  if (!drawer) return;
-  drawer.classList.add('open');
-  drawer.setAttribute('aria-hidden', 'false');
-  if (backdrop) {
-    backdrop.classList.add('active');
-    backdrop.setAttribute('aria-hidden', 'false');
-  }
-  renderCartDrawer();
-}
-
-export function closeCartDrawer() {
-  const drawer = document.getElementById('cart-drawer');
-  const backdrop = document.getElementById('cart-drawer-backdrop');
-  if (drawer) {
-    drawer.classList.remove('open');
-    drawer.setAttribute('aria-hidden', 'true');
-  }
-  if (backdrop) {
-    backdrop.classList.remove('active');
-    backdrop.setAttribute('aria-hidden', 'true');
+  const subtotalItemsEl = document.getElementById('lirea-cart-subtotal-items');
+  if (subtotalItemsEl) {
+    subtotalItemsEl.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
   }
 }
 
 export function renderCartDrawer() {
-  const itemsContainer = document.getElementById('cart-drawer-items');
-  const emptyState = document.getElementById('cart-empty-state');
-  const subtotalEl = document.getElementById('cart-subtotal-val');
-  const totalEl = document.getElementById('cart-total-val');
-  if (!itemsContainer) return;
+  const itemsContainer = document.getElementById('lirea-cart-items-list');
+  const emptyView = document.getElementById('lirea-cart-empty-view');
+  const instructionsCard = document.getElementById('lirea-cart-instructions-card');
+  const subtotalEl = document.getElementById('lirea-cart-subtotal-val');
+  const taxEl = document.getElementById('lirea-cart-tax-val');
+  const totalEl = document.getElementById('lirea-cart-total-val');
+  const checkoutBtn = document.getElementById('lirea-cart-proceed-checkout-btn');
 
   updateCartBadge();
 
   if (cartBookIds.length === 0) {
-    itemsContainer.innerHTML = '';
-    if (emptyState) emptyState.style.display = 'flex';
+    if (itemsContainer) itemsContainer.innerHTML = '';
+    if (emptyView) emptyView.style.display = 'block';
+    if (instructionsCard) instructionsCard.style.display = 'none';
     if (subtotalEl) subtotalEl.textContent = formatPrice(0);
+    if (taxEl) taxEl.textContent = formatPrice(0);
     if (totalEl) totalEl.textContent = formatPrice(0);
+    if (checkoutBtn) {
+      checkoutBtn.disabled = true;
+      checkoutBtn.style.opacity = '0.5';
+      checkoutBtn.style.cursor = 'not-allowed';
+    }
     return;
   }
 
-  if (emptyState) emptyState.style.display = 'none';
+  if (emptyView) emptyView.style.display = 'none';
+  if (instructionsCard) instructionsCard.style.display = 'block';
+  if (checkoutBtn) {
+    checkoutBtn.disabled = false;
+    checkoutBtn.style.opacity = '1';
+    checkoutBtn.style.cursor = 'pointer';
+  }
 
-  const books = window.libraryBooks || [];
+  const books = window.libraryBooks || window.FREE_BOOKS || [];
   let totalUsd = 0;
-  itemsContainer.innerHTML = cartBookIds.map(bookId => {
-    const book = books.find(b => b.id === bookId);
-    if (!book) return '';
-    const usd = parseUsdNumeric(book.price);
-    totalUsd += usd;
-    const localizedPrice = formatPrice(book.price);
 
-    return `
-      <div class="cart-item-card" data-cart-item="${book.id}">
-        <div class="cart-item-thumb" style="background: ${book.coverGradient || '#19322c'};">
-          <span>${String(book.format || 'PDF')}</span>
+  if (itemsContainer) {
+    itemsContainer.innerHTML = cartBookIds.map(bookId => {
+      let book = books.find(b => b.id === bookId);
+      if (!book && window.PAID_BOOKS) {
+        book = window.PAID_BOOKS.find(b => b.id === bookId);
+      }
+      if (!book) {
+        // Fallback book object
+        book = {
+          id: bookId,
+          title: 'Collector Literary Edition',
+          author: 'Liréa Archival Masters',
+          cover: 'logo-seal.png?v=3',
+          price: 4.99
+        };
+      }
+
+      const usd = parseUsdNumeric(book.price);
+      totalUsd += usd;
+      const localizedPrice = formatPrice(book.price);
+      const coverUrl = book.cover || book.coverUrl || 'logo-seal.png?v=3';
+
+      return `
+        <div class="lirea-cart-item-row" data-cart-book="${book.id}">
+          <img src="${coverUrl}" alt="${book.title}" class="lirea-cart-item-thumb" onerror="this.src='/logo-seal.png?v=3';">
+          <div class="lirea-cart-item-info">
+            <h3 class="lirea-cart-item-title">${book.title}</h3>
+            <div class="lirea-cart-item-meta">By ${book.author || 'Classical Author'} &bull; Digital Ebook Edition</div>
+            <div class="lirea-cart-license-pill">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>1 Digital License (Single Purchase)</span>
+            </div>
+          </div>
+          <div class="lirea-cart-item-right">
+            <div class="lirea-cart-item-price">${localizedPrice}</div>
+            <button type="button" class="lirea-cart-remove-btn" data-remove-cart-id="${book.id}" aria-label="Remove ${book.title}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span>Remove</span>
+            </button>
+          </div>
         </div>
-        <div class="cart-item-details">
-          <h4 class="cart-item-title">${String(book.title || '')}</h4>
-          <p class="cart-item-author">${String(book.author || '')}</p>
-          <div class="cart-item-price">${String(localizedPrice)}</div>
-        </div>
-        <button type="button" class="cart-item-remove-btn" data-remove-id="${book.id}" aria-label="Remove ${String(book.title)}" title="Remove">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="3 6 5 6 21 6"></polyline>
-            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-          </svg>
-        </button>
-      </div>
-    `;
-  }).join('');
+      `;
+    }).join('');
 
-  const formattedTotal = formatPrice(totalUsd);
-  if (subtotalEl) subtotalEl.textContent = formattedTotal;
-  if (totalEl) totalEl.textContent = formattedTotal;
-
-  itemsContainer.querySelectorAll('[data-remove-id]').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const id = btn.getAttribute('data-remove-id');
-      removeFromCart(id);
+    // Wire remove buttons
+    itemsContainer.querySelectorAll('[data-remove-cart-id]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute('data-remove-cart-id');
+        removeFromCart(id);
+      });
     });
-  });
+  }
+
+  // Calculate discounts if promo applied
+  let finalTotalUsd = totalUsd;
+  if (appliedPromoDiscount > 0) {
+    finalTotalUsd = Math.max(0, totalUsd * (1 - appliedPromoDiscount));
+  }
+
+  const formattedSubtotal = formatPrice(totalUsd);
+  const formattedTotal = formatPrice(finalTotalUsd);
+
+  if (subtotalEl) subtotalEl.textContent = formattedSubtotal;
+  if (taxEl) taxEl.textContent = formatPrice(0) + ' (Included)';
+  if (totalEl) totalEl.textContent = formattedTotal;
 }
 
-// ========================================================
-// RAZORPAY STANDARD CHECKOUT INTEGRATION
-// ========================================================
 export function launchRazorpayPayment({
   amountUsd,
   bookIds = [],
@@ -466,104 +524,187 @@ export function launchRazorpayPayment({
   // Convert USD to target currency
   const targetAmount = amountUsd * exchangeRate;
   const subunitMultiplier = (currencyCode === 'JPY') ? 1 : 100;
-  let finalSubunitAmount = Math.round(targetAmount * subunitMultiplier);
+  let finalSubunitAmount = Math.max(100, Math.round(targetAmount * subunitMultiplier));
   if (currencyCode === 'INR' && prefs.roundRule === 'clean99') {
     const roundedRupees = Math.max(99, Math.round(targetAmount / 100) * 100 - 1);
     finalSubunitAmount = roundedRupees * 100;
   }
 
-  const options = {
-    key: window.__RAZORPAY_KEY_ID || 'rzp_test_1DP5mmOlF5G5ag', // Default Razorpay integration key
-    amount: finalSubunitAmount,
-    currency: currencyCode,
-    name: 'Liréa Books',
-    description: title,
-    image: window.location.origin + '/logo-seal.png',
-    handler: function (response) {
-      const paymentId = response.razorpay_payment_id || ('pay_' + Math.random().toString(36).substring(2, 10));
+  const keyId = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_RAZORPAY_KEY_ID) ||
+    (typeof window !== 'undefined' && (window.__VITE_RAZORPAY_KEY_ID || window.__RAZORPAY_KEY_ID)) ||
+    'rzp_test_TvJtweamIJ9PTu';
 
-      // Grant ownership of books
-      const purchased = window.purchasedBookIds || [];
-      bookIds.forEach(id => {
-        if (!purchased.includes(id)) {
-          purchased.push(id);
-        }
-      });
-      window.purchasedBookIds = purchased;
+  if (typeof window.showGpbToast === 'function') {
+    window.showGpbToast('Initiating secure Razorpay checkout...');
+  }
 
-      if (typeof window.saveUserPurchasedBooks === 'function') {
-        window.saveUserPurchasedBooks();
+  // STEP 1: BACKEND - Call /api/create-order to generate real Razorpay order_id if backend is available
+  fetch('/api/create-order', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      amount: finalSubunitAmount,
+      currency: currencyCode,
+      receipt: `rcpt_cart_${Date.now()}`,
+      notes: {
+        book_ids: bookIds.join(','),
+        title: title,
+        platform: 'Liréa Books Digital Sanctuary'
+      }
+    })
+  })
+    .then(async (res) => {
+      if (res.ok) return res.json();
+      return null;
+    })
+    .catch(() => null)
+    .then((orderData) => {
+      // STEP 2: FRONTEND - Open Razorpay Modal (with order_id if generated)
+      const options = {
+        key: keyId,
+        amount: orderData?.amount || finalSubunitAmount,
+        currency: orderData?.currency || currencyCode,
+        ...(orderData?.order_id ? { order_id: orderData.order_id } : {}),
+        name: 'Liréa Books',
+        description: title,
+        image: window.location.origin + '/logo-seal.png',
+        handler: async function (response) {
+          // STEP 3: BACKEND - Verify payment signature
+          try {
+            if (typeof window.showGpbToast === 'function') {
+              window.showGpbToast('Verifying payment signature with server...');
+            }
+
+            const verifyRes = await fetch('/api/verify-payment', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+              }),
+            });
+
+            const verifyData = await verifyRes.json();
+            if (!verifyRes.ok || !verifyData.success) {
+              throw new Error(verifyData.message || 'Payment signature verification failed. Ownership was not granted.');
+            }
+
+            const paymentId = response.razorpay_payment_id;
+
+            // Grant ownership of books only after verification succeeds
+            const purchased = window.purchasedBookIds || [];
+            bookIds.forEach((id) => {
+              if (!purchased.includes(id)) {
+                purchased.push(id);
+              }
+            });
+            window.purchasedBookIds = purchased;
+
+            if (typeof window.saveUserPurchasedBooks === 'function') {
+              window.saveUserPurchasedBooks();
+            } else {
+              saveJSONSafe('lirea_purchased_books_v1', purchased);
+            }
+
+            // Remove from cart if present
+            bookIds.forEach((id) => removeFromCart(id));
+
+            // Dismiss sample mode if active
+            if (window.__lireaSampleMode) {
+              window.__lireaSampleMode = false;
+              const banner = document.getElementById('reader-sample-banner');
+              if (banner) banner.style.display = 'none';
+              const paywall = document.getElementById('reader-sample-paywall');
+              if (paywall) paywall.style.display = 'none';
+            }
+
+            if (typeof window.showGpbToast === 'function') {
+              window.showGpbToast(`Payment Verified! Unlocked with Razorpay (${paymentId})`);
+            }
+
+            if (typeof window.dispatchKindleWhispersyncDelivery === 'function') {
+              window.dispatchKindleWhispersyncDelivery(bookIds, response);
+            }
+
+            if (typeof window.renderBookshelf === 'function') {
+              window.renderBookshelf();
+            }
+
+            if (typeof onSuccess === 'function') {
+              onSuccess(response);
+            }
+
+            // Trigger Tactile Vintage Thermal Receipt Printer
+            if (window.LireaReceiptPrinter && typeof window.LireaReceiptPrinter.print === 'function') {
+              window.LireaReceiptPrinter.print({
+                orderId: paymentId || response.razorpay_order_id || 'RZP-' + Date.now().toString(36).toUpperCase(),
+                bookId: bookIds[0] || 'cart-order',
+                title: title,
+                price: (currencyCode === 'INR' ? '₹' : '$') + (finalSubunitAmount / 100).toFixed(2),
+                format: bookIds.length > 1 ? `${bookIds.length} Digital Editions` : 'Unabridged Masterpiece Edition'
+              });
+            }
+          } catch (verifyErr) {
+            console.error('[Razorpay Signature Verification Error]:', verifyErr);
+            if (typeof window.showGpbToast === 'function') {
+              window.showGpbToast(`Payment verification error: ${verifyErr.message}`);
+            }
+            if (typeof onFailure === 'function') {
+              onFailure({ error: 'SignatureVerificationFailed', message: verifyErr.message });
+            }
+          }
+        },
+        prefill: {
+          name: activeUser.name || 'Reader',
+          email: activeUser.email,
+          contact: activeUser.phone || activeUser.phoneNumber || '',
+        },
+        notes: {
+          book_ids: bookIds.join(','),
+          platform: 'Liréa Books Digital Sanctuary',
+        },
+        theme: {
+          color: '#19322c',
+        },
+        modal: {
+          ondismiss: function () {
+            console.log('[Razorpay Checkout]: Modal dismissed by user');
+            if (typeof window.showGpbToast === 'function') {
+              window.showGpbToast('Payment checkout was cancelled.');
+            }
+            if (typeof onFailure === 'function') {
+              onFailure({ error: 'Checkout dismissed' });
+            }
+          },
+        },
+      };
+
+      if (typeof window.Razorpay === 'function') {
+        const rzp = new window.Razorpay(options);
+        rzp.on('payment.failed', function (resp) {
+          console.warn('[Razorpay Payment Failed Event]:', resp.error);
+          if (typeof window.showGpbToast === 'function') {
+            window.showGpbToast(`Payment failed: ${resp.error.description}`);
+          }
+          if (typeof onFailure === 'function') {
+            onFailure(resp.error);
+          }
+        });
+        rzp.open();
       } else {
-        saveJSONSafe('lirea_purchased_books_v1', purchased);
+        throw new Error('Razorpay checkout.js script not loaded');
       }
-
-      // Remove from cart if present
-      bookIds.forEach(id => removeFromCart(id));
-
-      // Dismiss sample mode if active
-      if (window.__lireaSampleMode) {
-        window.__lireaSampleMode = false;
-        const banner = document.getElementById('reader-sample-banner');
-        if (banner) banner.style.display = 'none';
-        const paywall = document.getElementById('reader-sample-paywall');
-        if (paywall) paywall.style.display = 'none';
-      }
-
+    })
+    .catch((err) => {
+      console.error('[Razorpay Checkout Error]:', err);
       if (typeof window.showGpbToast === 'function') {
-        window.showGpbToast(`Payment Successful! Unlocked with Razorpay (${paymentId})`);
-      }
-
-      if (typeof window.dispatchKindleWhispersyncDelivery === 'function') {
-        window.dispatchKindleWhispersyncDelivery(bookIds, response);
-      }
-
-      if (typeof window.renderBookshelf === 'function') {
-        window.renderBookshelf();
-      }
-
-      if (typeof onSuccess === 'function') {
-        onSuccess(response);
-      }
-    },
-    prefill: {
-      name: activeUser.name || 'Reader',
-      email: activeUser.email,
-      contact: activeUser.phone || activeUser.phoneNumber || ''
-    },
-    notes: {
-      book_ids: bookIds.join(','),
-      platform: 'Liréa Books Digital Sanctuary'
-    },
-    theme: {
-      color: '#19322c'
-    },
-    modal: {
-      ondismiss: function () {
-        if (typeof onFailure === 'function') {
-          onFailure({ error: 'Checkout dismissed' });
-        }
-      }
-    }
-  };
-
-  if (typeof window.Razorpay === 'function') {
-    const rzp = new window.Razorpay(options);
-    rzp.on('payment.failed', function (resp) {
-      if (typeof window.showGpbToast === 'function') {
-        window.showGpbToast(`Payment failed: ${resp.error.description}`);
+        window.showGpbToast(`Checkout Error: ${err.message}`);
       }
       if (typeof onFailure === 'function') {
-        onFailure(resp.error);
+        onFailure({ error: 'OrderCreationFailed', message: err.message });
       }
     });
-    rzp.open();
-  } else {
-    // Elegant fallback simulation if Razorpay script is blocked or offline
-    const confirmed = window.confirm(`[Razorpay Secure Checkout]\nTotal: ${formatPrice(amountUsd)}\nComplete payment with UPI, Cards, or NetBanking?`);
-    if (confirmed) {
-      options.handler({ razorpay_payment_id: 'pay_rzp_mock_' + Date.now() });
-    }
-  }
 }
 
 // Cart Drawer Checkout with Razorpay
@@ -1158,19 +1299,84 @@ export function initRegionalCartModule() {
     });
   }
 
+  const backdrop = modal?.querySelector('.regional-modal-backdrop');
+  if (backdrop) {
+    backdrop.addEventListener('click', () => {
+      setBillingPreferences(document.getElementById('regional-country-select')?.value || 'IN', document.getElementById('regional-language-select')?.value || 'en');
+      if (modal) {
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
+      }
+    });
+  }
+
   if (regionBtn) regionBtn.addEventListener('click', () => checkMandatoryRegionalPreferences(true));
   if (cartChangeBtn) cartChangeBtn.addEventListener('click', () => checkMandatoryRegionalPreferences(true));
 
   // Cart Drawer Events
   const cartBtn = document.getElementById('topbar-cart-btn');
-  const closeCartBtn = document.getElementById('close-cart-drawer-btn');
-  const cartBackdrop = document.getElementById('cart-drawer-backdrop');
-  const checkoutBtn = document.getElementById('cart-checkout-btn');
+  const closeCartBtn = document.getElementById('lirea-cart-close-btn');
+  const continueBtn = document.getElementById('lirea-cart-continue-btn');
+  const cartBackdrop = document.getElementById('lirea-cart-backdrop');
+  const checkoutBtn = document.getElementById('lirea-cart-proceed-checkout-btn');
+  const emptyBrowseBtn = document.getElementById('lirea-cart-empty-browse-btn');
+  const promoApplyBtn = document.getElementById('lirea-cart-promo-apply-btn');
+  const promoInput = document.getElementById('lirea-cart-promo-input');
+  const promoFeedback = document.getElementById('lirea-cart-promo-feedback');
 
-  if (cartBtn) cartBtn.addEventListener('click', openCartDrawer);
+  if (cartBtn) cartBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    openCartDrawer();
+  });
   if (closeCartBtn) closeCartBtn.addEventListener('click', closeCartDrawer);
+  if (continueBtn) continueBtn.addEventListener('click', closeCartDrawer);
   if (cartBackdrop) cartBackdrop.addEventListener('click', closeCartDrawer);
-  if (checkoutBtn) checkoutBtn.addEventListener('click', checkoutCart);
+  if (emptyBrowseBtn) {
+    emptyBrowseBtn.addEventListener('click', () => {
+      closeCartDrawer();
+      window.location.href = '/browse.html';
+    });
+  }
+  if (checkoutBtn) checkoutBtn.addEventListener('click', () => {
+    if (cartBookIds.length === 0) return;
+    const books = window.libraryBooks || window.FREE_BOOKS || [];
+    let totalUsd = 0;
+    cartBookIds.forEach(id => {
+      const b = books.find(x => x.id === id);
+      totalUsd += parseUsdNumeric(b ? b.price : 4.99);
+    });
+    let finalUsd = appliedPromoDiscount > 0 ? totalUsd * (1 - appliedPromoDiscount) : totalUsd;
+    closeCartDrawer();
+    launchRazorpayPayment({
+      amountUsd: finalUsd,
+      bookIds: [...cartBookIds],
+      title: `Liréa Digital Ebook Checkout (${cartBookIds.length} ${cartBookIds.length === 1 ? 'Title' : 'Titles'})`,
+      description: 'Single digital purchase with lifetime cloud sync'
+    });
+  });
+
+  if (promoApplyBtn && promoInput) {
+    promoApplyBtn.addEventListener('click', () => {
+      const code = (promoInput.value || '').trim().toUpperCase();
+      if (!code) return;
+      if (code === 'LIREA10' || code === 'FIRST20' || code === 'READER20' || code === 'SOVEREIGN') {
+        appliedPromoCode = code;
+        appliedPromoDiscount = code === 'READER20' || code === 'FIRST20' ? 0.20 : 0.10;
+        if (promoFeedback) {
+          promoFeedback.style.display = 'block';
+          promoFeedback.style.color = '#15803d';
+          promoFeedback.textContent = `✓ Promo code ${code} applied (${Math.round(appliedPromoDiscount * 100)}% OFF)!`;
+        }
+        renderCartDrawer();
+      } else {
+        if (promoFeedback) {
+          promoFeedback.style.display = 'block';
+          promoFeedback.style.color = '#dc2626';
+          promoFeedback.textContent = 'Invalid promo code. Try LIREA10 or READER20.';
+        }
+      }
+    });
+  }
 
   // Hero Banner Buttons
   const heroExploreBtn = document.getElementById('hero-explore-btn');
@@ -1195,7 +1401,10 @@ export function initRegionalCartModule() {
         videoModal.style.display = 'flex';
         videoModal.setAttribute('aria-hidden', 'false');
         if (ambientVideoEl) {
-          ambientVideoEl.currentTime = 0;
+        if (!ambientVideoEl.src) {
+          ambientVideoEl.src = 'videos/laptop/scene-1-lotus.mp4?v=3';
+        }
+        ambientVideoEl.currentTime = 0;
           ambientVideoEl.play().catch(() => {});
         }
       }
@@ -1219,14 +1428,9 @@ export function initRegionalCartModule() {
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (modal && modal.style.display !== 'none') {
-        const hasPrefs = Boolean(getBillingPreferences());
-        if (!hasPrefs) {
-          e.preventDefault();
-          e.stopPropagation();
-        } else {
-          modal.style.display = 'none';
-          modal.setAttribute('aria-hidden', 'true');
-        }
+        setBillingPreferences(document.getElementById('regional-country-select')?.value || 'IN', document.getElementById('regional-language-select')?.value || 'en');
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
       }
       if (videoModal && videoModal.style.display !== 'none') {
         closeVideoModal();
@@ -1244,19 +1448,19 @@ export function initRegionalCartModule() {
     if (typeof originalSyncHost === 'function') {
       originalSyncHost(userObj);
     }
-    if (userObj && userObj.email) {
-      checkMandatoryRegionalPreferences();
+    if (userObj && userObj.email && !getBillingPreferences()) {
+      setBillingPreferences('IN', 'en');
     }
   };
 
   updateTopbarRegionBadge();
   updateCartBadge();
 
-  // If already signed in with Google on startup and preferences not yet chosen, trigger mandatory prompt
+  // If already signed in with Google on startup and preferences not yet chosen, initialize defaults seamlessly
   setTimeout(() => {
     const active = (window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || window.currentUser;
     if (active && active.email && !getBillingPreferences()) {
-      checkMandatoryRegionalPreferences();
+      setBillingPreferences('IN', 'en');
     }
   }, 1000);
 
