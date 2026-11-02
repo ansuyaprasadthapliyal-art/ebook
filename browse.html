@@ -656,7 +656,7 @@
         <button type="button" class="browse-pill" data-filter="gothic">Gothic & Mystery</button>
         <button type="button" class="browse-pill" data-filter="scifi">Sci-Fi & Speculative</button>
         <button type="button" class="browse-pill" data-filter="illustrated">Illustrated Folios</button>
-                <button type="button" class="browse-pill" data-filter="free">Free Reads</button>
+                <button type="button" class="browse-pill" data-filter="deals">Deals Under ₹149</button>
       </div>
 
       <div class="browse-sort-wrap">
@@ -665,7 +665,7 @@
           <option value="featured">Featured / Curated</option>
           <option value="rating">Highest Rated</option>
           <option value="alpha">Title (A-Z)</option>
-          <option value="price">Free First</option>
+          <option value="price">Price: Low to High</option>
         </select>
       </div>
     </div>
@@ -738,12 +738,12 @@
         var author = raw.cleanAuthor || raw.author || 'Classical Author';
         author = author.replace(/\s*\(\d+.*?\)$/, ''); // Strip trailing parenthetical years
 
-        var tier = raw.tier || defaultTier || (raw.price === 'FREE' ? 'free' : 'paid');
-        var price = raw.price || (tier === 'free' ? 'FREE' : '$4.99');
+        var tier = 'paid';
+        var price = typeof raw.price === 'number' ? '₹' + raw.price : (raw.price || '₹149');
         var rating = parseFloat(raw.rating) || (4.7 + (Math.abs(id.split('').reduce(function(a,c){ return a + c.charCodeAt(0); }, 0)) % 4)/10);
 
         var category = (raw.category || defaultCategory || 'Classics').toLowerCase();
-        var badge = raw.rankBadge || raw.badge || (tier === 'free' ? 'Classic Read' : 'Curated Edition');
+        var badge = raw.rankBadge || raw.badge || 'Curated Edition';
 
         MASTER_CATALOG.push({
           id: id,
@@ -768,8 +768,8 @@
           category: "philosophy",
           rating: 5.0,
           cover: "/covers/book-focus-architecture.jpg?v=prev2",
-          price: "FREE",
-          tier: "free",
+          price: "₹399.00",
+          tier: "paid",
           badge: "Founder Edition",
           desc: "Reclaim Your Focus • Master Your Mind • Build a Better You."
         }
@@ -902,7 +902,7 @@
           // Category match
           var catMatch = false;
           if (currentFilter === 'all') catMatch = true;
-          else if (currentFilter === 'free') catMatch = (book.tier === 'free' || book.price === 'FREE');
+          else if (currentFilter === 'deals') catMatch = (typeof book.price === 'number' && book.price <= 149);
           else if (book.category && book.category.indexOf(currentFilter) !== -1) catMatch = true;
           else if (book.badge && book.badge.toLowerCase().indexOf(currentFilter) !== -1) catMatch = true;
 
@@ -948,7 +948,7 @@
         var visibleList = fullList.slice(0, displayedCount);
 
         grid.innerHTML = visibleList.map(function(b) {
-          var isPaid = b.tier === 'paid' || (b.price && b.price !== 'FREE');
+          var isPaid = true;
           var coverSrc = b.cover || '/logo-seal.png?v=3';
           var cleanTitle = (b.title || '').replace(/"/g, '&quot;');
           var cleanAuthor = (b.author || '').replace(/"/g, '&quot;');

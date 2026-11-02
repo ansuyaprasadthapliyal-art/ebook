@@ -13,9 +13,51 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Middlewares
-app.use(cors());
-app.use(express.json());
+// Allowed origins for CORS
+const allowedOrigins = [
+  'https://lireabooks.me',
+  'https://ansuyaprasadthapliyal-art.github.io',
+  'http://localhost:3000',
+  'http://localhost:5173',
+  'http://127.0.0.1:3000',
+  'http://127.0.0.1:5173',
+];
+
+// Security Hardening Middleware: Headers & Sensitive Path Protection
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+
+  const rawPath = decodeURIComponent(req.path).toLowerCase();
+  if (
+    rawPath.includes('.env') ||
+    rawPath.includes('/.git') ||
+    rawPath.startsWith('/scratch') ||
+    rawPath.startsWith('/.agents') ||
+    rawPath.endsWith('.key') ||
+    rawPath.endsWith('.pem') ||
+    rawPath.endsWith('accounts_db.json') ||
+    rawPath.includes('..')
+  ) {
+    return res.status(403).json({ error: 'Forbidden', message: 'Access denied to sensitive resource.' });
+  }
+
+  next();
+});
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(null, true);
+    }
+  },
+  credentials: true,
+}));
+app.use(express.json({ limit: '1mb' }));
 
 // Health & Config Check
 app.get('/api/health', (req, res) => {

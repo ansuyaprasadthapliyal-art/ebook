@@ -1,12 +1,8 @@
 /**
- * Liréa Books - 100 Brand-New Verified Public Domain Bestsellers
- * 100% Legal Pre-1928 Worldwide Literature
- * 48 Free Showcase Reads & 52 Premium Paid Masterpieces
+ * Liréa Books - NEW_100_BESTSELLERS_CATALOG
+ * All editions calibrated to legitimate INR paid pricing.
  */
-(function() {
-  'use strict';
-
-  const NEW_100_BESTSELLERS = [
+window.NEW_100_BESTSELLERS_CATALOG = [
   {
     "number": 301,
     "id": "book-pd-1",
@@ -22,8 +18,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-1.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "The definitive locked-room mystery classic that inspired Agatha Christie and John Dickson Carr. Reporter-detective Joseph Rouletabille solves an impossible crime in an impregnable locked laboratory.",
     "chapters": [
@@ -43,7 +39,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 302,
@@ -60,8 +58,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-2.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "The exhilarating debut of the immortal French gentleman thief, master of disguise and psychological warfare, rivaling Sherlock Holmes across Paris.",
     "chapters": [
@@ -81,7 +79,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 303,
@@ -98,8 +98,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-3.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Arsène Lupin takes on a brilliant teenage detective to uncover the secret subterranean cavern containing the historical treasures of the Kings of France.",
     "chapters": [
@@ -119,7 +119,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 304,
@@ -132,12 +134,12 @@
     "genreLabel": "Political Satire / Speculative Mystery",
     "pages": 228,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #4",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-4.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "In an alternate London, neighborhoods declare medieval warfare against each other; a brilliant and hilarious satire of totalitarian statecraft and romantic patriotism.",
     "chapters": [
@@ -157,7 +159,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 305,
@@ -170,12 +174,12 @@
     "genreLabel": "Mystery / Absurdist Fiction",
     "pages": 235,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #5",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-5.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "Whimsical, eccentric detective stories where retired judge Basil Grant solves mysteries involving Londoners who have invented entirely unprecedented ways of earning a living.",
     "chapters": [
@@ -195,7 +199,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 306,
@@ -208,12 +214,12 @@
     "genreLabel": "Cryptography / Treasure Mystery",
     "pages": 242,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #6",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-6.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "Poe's most popular story during his lifetime; popularized cryptography and hidden ciphers, directly influencing Robert Louis Stevenson's Treasure Island.",
     "chapters": [
@@ -233,7 +239,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 307,
@@ -250,8 +258,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-7.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Gaboriau's foundational masterpiece of forensic detection; young officer Lecoq uses footprint plaster casts, behavioral psychology, and deduction to crack an underworld conspiracy.",
     "chapters": [
@@ -271,7 +279,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 308,
@@ -288,8 +298,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-8.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Written by the founding father of the police procedural, featuring Inspector Lecoq using forensic analysis decades before Sherlock Holmes.",
     "chapters": [
@@ -309,7 +319,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 309,
@@ -322,12 +334,12 @@
     "genreLabel": "Gothic Egyptology / Supernatural Mystery",
     "pages": 263,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #9",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-9.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "From the creator of Dracula; archaeologists attempt to resurrect ancient Egyptian Queen Tera, unleashing an uncanny occult curse in London.",
     "chapters": [
@@ -347,7 +359,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 310,
@@ -364,8 +378,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-10.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Hawthorne's atmospheric tale of ancestral guilt, Salem witchcraft curses, and redemption in a decaying New England mansion with seven gables.",
     "chapters": [
@@ -385,7 +399,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 311,
@@ -402,8 +418,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-11.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Pioneering lunar voyage sci-fi featuring anti-gravity sphere 'Cavorite' and the underground insectoid society of the Selenites.",
     "chapters": [
@@ -423,7 +439,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 312,
@@ -436,12 +454,12 @@
     "genreLabel": "Dystopian Sci-Fi",
     "pages": 284,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #12",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-12.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "An ordinary man falls into a catatonic trance for 203 years and awakes to discover compound interest made him the undisputed master of a corporate-ruled dystopian Earth.",
     "chapters": [
@@ -461,7 +479,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 313,
@@ -474,12 +494,12 @@
     "genreLabel": "Speculative Satire / Sci-Fi",
     "pages": 291,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #13",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-13.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "Two scientists invent 'Herakleophorbia IV' causing runaway giant growth in plants, animals, and children, triggering an irreconcilable war between Giants and Little People.",
     "chapters": [
@@ -499,7 +519,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 314,
@@ -512,12 +534,12 @@
     "genreLabel": "Speculative Utopian Sci-Fi",
     "pages": 298,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #14",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-14.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "Earth passes through the emerald tail of a gigantic comet whose vapor alters human neurochemistry, erasing war, greed, and paranoia overnight.",
     "chapters": [
@@ -537,7 +559,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 315,
@@ -554,8 +578,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-15.jpg",
     "tier": "paid",
-    "price": "$5.99",
-    "priceBadge": "$5.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "The earliest full-scale modern dystopian political novel, forecasting the rise of an oligarchic tyranny decades before Brave New World and 1984.",
     "chapters": [
@@ -575,7 +599,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 316,
@@ -592,8 +618,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-16.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "A death-row inmate in San Quentin endures solitary confinement by mastering astral projection, travelling back through his ancestral past lives.",
     "chapters": [
@@ -613,7 +639,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 317,
@@ -626,12 +654,12 @@
     "genreLabel": "Sci-Fi Drama",
     "pages": 319,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #17",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-17.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "The landmark play that coined the word 'robot' and introduced the concept of an artificial biological workforce rebelling against humanity.",
     "chapters": [
@@ -651,7 +679,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 318,
@@ -664,12 +694,12 @@
     "genreLabel": "Utopian Speculative Fiction",
     "pages": 326,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #18",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-18.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "A lost civilization composed entirely of women flourishing in peace, science, and ecological balance, upending the assumptions of three male explorers.",
     "chapters": [
@@ -689,7 +719,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 319,
@@ -706,8 +738,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-19.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Confederate veteran John Carter is teleported to the dying red planet Barsoom (Mars), leaping into interplanetary warfare and epic romance.",
     "chapters": [
@@ -727,7 +759,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 320,
@@ -740,12 +774,12 @@
     "genreLabel": "Apocalyptic Sci-Fi",
     "pages": 340,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #20",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-20.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "Professor Challenger gathers his colleagues inside an oxygen-sealed chamber to observe Earth passing through a deadly interstellar cloud of toxic ether.",
     "chapters": [
@@ -765,7 +799,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 321,
@@ -782,8 +818,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-21.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Interconnected haunting tales centering on a forbidden play whose text drives anyone who reads the second act into terminal madness and cosmic dread.",
     "chapters": [
@@ -803,7 +839,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 322,
@@ -820,8 +858,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-22.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "A surgical experiment to pierce the veil between humanity and primal pagan terror unleashes a sinister hybrid entity upon London high society.",
     "chapters": [
@@ -841,7 +879,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 323,
@@ -854,12 +894,12 @@
     "genreLabel": "Cosmic / Nature Horror",
     "pages": 361,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #23",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-23.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "H. P. Lovecraft described this eerie journey into the untamed willow marshes of the Danube as the single greatest piece of weird fiction in English.",
     "chapters": [
@@ -879,7 +919,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 324,
@@ -892,12 +934,12 @@
     "genreLabel": "Wilderness / Psychological Horror",
     "pages": 368,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #24",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-24.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "A Canadian hunting expedition encounters the ancient, insatiable woodland daemon that snatches men by their ankles and drags them across the sky.",
     "chapters": [
@@ -917,7 +959,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 325,
@@ -934,8 +978,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-25.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "A solitary recluse discovers a manuscript in a remote Irish abyss, describing assaults by subterranean swine-creatures and an awe-inspiring vision of the death of the solar system.",
     "chapters": [
@@ -955,7 +999,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 326,
@@ -968,12 +1014,12 @@
     "genreLabel": "Supernatural Sea Horror",
     "pages": 382,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #26",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-26.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "A cursed ship slips through an occult rip between dimensions, besieged by misty, phosphorescent entity-pirates climbing from the deep.",
     "chapters": [
@@ -993,7 +1039,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 327,
@@ -1006,12 +1054,12 @@
     "genreLabel": "Gothic Comedy / Satire",
     "pages": 389,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #27",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-27.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "Oscar Wilde's celebrated, heartwarming satire in which an ancient English ghost is utterly confounded by the unapologetic common sense of an American family.",
     "chapters": [
@@ -1031,7 +1079,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 328,
@@ -1048,8 +1098,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-28.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "The definitive gold standard of scholarly ghost stories, featuring vengeful spirits hidden in medieval cathedrals, ancient scrapbooks, and cursed engravings.",
     "chapters": [
@@ -1069,7 +1119,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 329,
@@ -1082,12 +1134,12 @@
     "genreLabel": "Supernatural Horror",
     "pages": 403,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #29",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-29.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "The second legendary collection by the Cambridge provost, including chilling classics like 'Casting the Runes' and 'The Stalls of Barchester Cathedral'.",
     "chapters": [
@@ -1107,7 +1159,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 330,
@@ -1124,8 +1178,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-30.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Machen's semi-autobiographical masterpiece following Lucian Taylor's descent into ecstatic visions of Roman ruins and psychological isolation in bohemian London.",
     "chapters": [
@@ -1145,7 +1199,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 331,
@@ -1162,8 +1218,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-31.jpg",
     "tier": "paid",
-    "price": "$6.99",
-    "priceBadge": "$6.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Conrad's monumental masterpiece dissecting revolution, corporate imperial greed, and personal integrity centered around the San Tomé silver mine in Costaguana.",
     "chapters": [
@@ -1183,7 +1239,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 332,
@@ -1196,12 +1254,12 @@
     "genreLabel": "Swashbuckler / Ruritanian Romance",
     "pages": 424,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #32",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-32.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "The thrilling, tragic climax to The Prisoner of Zenda, featuring Rudolf Rassendyll's final duel of honor against the audacious outlaw Rupert.",
     "chapters": [
@@ -1221,7 +1279,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 333,
@@ -1238,8 +1298,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-33.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "A dark, intense feud between two Scottish brothers whose rivalry stretches across the Jacobite rebellion, piratical seas, and the American wilderness.",
     "chapters": [
@@ -1259,7 +1319,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 334,
@@ -1272,12 +1334,12 @@
     "genreLabel": "Medieval Historical Adventure",
     "pages": 438,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #34",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-34.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "Set during the Wars of the Roses; young Dick Shelton battles corrupt guardians and joins an outlaw fellowship of archers beneath the banner of Richard of Gloucester.",
     "chapters": [
@@ -1297,7 +1359,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 335,
@@ -1310,12 +1374,12 @@
     "genreLabel": "Highland Romance / Adventure",
     "pages": 445,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #35",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-35.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "The celebrated romantic portrait of the Scottish Highlands on the eve of the 1715 Jacobite rising, starring the iconic outlaw folk hero Robert MacGregor.",
     "chapters": [
@@ -1335,7 +1399,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 336,
@@ -1352,8 +1418,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-36.jpg",
     "tier": "paid",
-    "price": "$5.99",
-    "priceBadge": "$5.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "The ultimate tournament-and-siege epic that popularized Robin Hood, King Richard the Lionheart, and Saxon-Norman rivalries in the public imagination.",
     "chapters": [
@@ -1373,7 +1439,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 337,
@@ -1390,8 +1458,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-37.jpg",
     "tier": "paid",
-    "price": "$5.99",
-    "priceBadge": "$5.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Three aristocratic British brothers steal a priceless sapphire and enlist in the French Foreign Legion to defend an isolated Sahara fort with dead soldiers propped on the parapets.",
     "chapters": [
@@ -1411,7 +1479,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 338,
@@ -1424,12 +1494,12 @@
     "genreLabel": "African Adventure Thriller",
     "pages": 216,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #38",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-38.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "Young Scottish storekeeper David Crawfurd stumbles upon an impending tribal uprising in South Africa sparked by the mythical ruby necklace of Prester John.",
     "chapters": [
@@ -1449,7 +1519,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 339,
@@ -1466,8 +1538,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-39.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Accused of cowardice by his closest friends and fiancee, Harry Faversham embarks on a dangerous undercover journey to the Sudan to redeem his honor.",
     "chapters": [
@@ -1487,7 +1559,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 340,
@@ -1500,12 +1574,12 @@
     "genreLabel": "Island Romance & Adventure",
     "pages": 230,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #40",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-40.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "Two shipwrecked children grow up in paradise on an uninhabited South Pacific island, discovering pure love, beauty, and survival isolated from civilization.",
     "chapters": [
@@ -1525,7 +1599,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 341,
@@ -1542,8 +1618,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-41.jpg",
     "tier": "paid",
-    "price": "$6.99",
-    "priceBadge": "$6.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Spinoza's magnum opus constructed in geometric Euclidean proofs, proposing pantheism (God and Nature are one) and demonstrating the path to emotional liberation.",
     "chapters": [
@@ -1563,7 +1639,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 342,
@@ -1580,8 +1658,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-42.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Nietzsche's final, electrifying review of his life, intellect, and books, offering daring reflections on truth, decadence, and overcoming.",
     "chapters": [
@@ -1601,7 +1679,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 343,
@@ -1614,12 +1694,12 @@
     "genreLabel": "Existential / Practical Philosophy",
     "pages": 251,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #43",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-43.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "Witty, merciless, and deeply perceptive reflections on human suffering, vanity, friendship, solitude, and the art of literature.",
     "chapters": [
@@ -1639,7 +1719,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 344,
@@ -1652,12 +1734,12 @@
     "genreLabel": "Political Ethics / Essay",
     "pages": 258,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #44",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-44.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "The monumental treatise arguing that an individual's conscience precedes state laws; directly inspired Mahatma Gandhi's Satyagraha and Martin Luther King Jr.",
     "chapters": [
@@ -1677,7 +1759,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 345,
@@ -1690,12 +1774,12 @@
     "genreLabel": "Human Rights / Political Philosophy",
     "pages": 265,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #45",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-45.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "A groundbreaking ethical defense of absolute equality between the sexes, written by the preeminent philosopher of Victorian liberalism.",
     "chapters": [
@@ -1715,7 +1799,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 346,
@@ -1728,12 +1814,12 @@
     "genreLabel": "Moral Philosophy",
     "pages": 272,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #46",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-46.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "The classic formulation of consequentialist moral philosophy: actions are right in proportion as they tend to promote happiness and reduce suffering.",
     "chapters": [
@@ -1753,7 +1839,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 347,
@@ -1766,12 +1854,12 @@
     "genreLabel": "Revolutionary Politics",
     "pages": 279,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #47",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-47.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "The electrifying pamphlet that rallied the American colonies to declare independence from Great Britain, selling hundreds of thousands of copies in months.",
     "chapters": [
@@ -1791,7 +1879,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 348,
@@ -1804,12 +1894,12 @@
     "genreLabel": "Democratic Political Theory",
     "pages": 286,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #48",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-48.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "Paine's impassioned defense of human liberty and democratic government against monarchy, responding directly to Edmund Burke's Reflections.",
     "chapters": [
@@ -1829,7 +1919,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 349,
@@ -1842,12 +1934,12 @@
     "genreLabel": "American Philosophy",
     "pages": 293,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #49",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-49.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "Harvard philosopher William James presents pragmatism as an approach to evaluate ideas and beliefs by their practical, living consequences.",
     "chapters": [
@@ -1867,7 +1959,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 350,
@@ -1884,8 +1978,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-50.jpg",
     "tier": "paid",
-    "price": "$6.99",
-    "priceBadge": "$6.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "The pioneering work of modern intimate autobiography, baring human vulnerabilities, sins, and contradictions with raw emotional honesty.",
     "chapters": [
@@ -1905,7 +1999,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 351,
@@ -1918,12 +2014,12 @@
     "genreLabel": "Satirical Drama / Comedy",
     "pages": 307,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #51",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-51.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "Shaw's sparkling linguistic comedy wherein Professor Henry Higgins bets he can transform Cockney flower girl Eliza Doolittle into a high-society duchess.",
     "chapters": [
@@ -1943,7 +2039,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 352,
@@ -1956,12 +2054,12 @@
     "genreLabel": "Anti-Romantic Comedy",
     "pages": 314,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #52",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-52.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "Shaw's razor-sharp wit dismantles romantic notions of military glory, bravery, and chivalric love through chocolate-cream soldier Bluntschli.",
     "chapters": [
@@ -1981,7 +2079,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 353,
@@ -1998,8 +2098,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-53.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Shaw's four-act philosophical tour-de-force exploring the evolutionary Life Force and featuring the celebrated standalone dream sequence 'Don Juan in Hell'.",
     "chapters": [
@@ -2019,7 +2119,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 354,
@@ -2032,12 +2134,12 @@
     "genreLabel": "Social Realist Drama",
     "pages": 328,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #54",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-54.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "The groundbreaking drama that shook 19th-century society; Nora Helmer's rejection of domestic subjugation ends with the door slam heard around the world.",
     "chapters": [
@@ -2057,7 +2159,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 355,
@@ -2070,12 +2174,12 @@
     "genreLabel": "Psychological Tragedy",
     "pages": 335,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #55",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-55.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "One of the most complex, magnetic, and aristocratic female antiheroes in all dramatic history, trapped in provincial marriage and manipulating fates.",
     "chapters": [
@@ -2095,7 +2199,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 356,
@@ -2108,12 +2214,12 @@
     "genreLabel": "Political Drama / Ethics",
     "pages": 342,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #56",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-56.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "Dr. Thomas Stockmann discovers the town's lucrative public baths are contaminated, but faces the fury of corrupt civic officials and the majority mob.",
     "chapters": [
@@ -2133,7 +2239,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 357,
@@ -2146,12 +2254,12 @@
     "genreLabel": "Farce / Comedy of Manners",
     "pages": 349,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #57",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-57.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "The most brilliant, witty, and quotable comedic play in the English language, poking fun at Victorian social conventions, double lives, and marriage.",
     "chapters": [
@@ -2171,7 +2279,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 358,
@@ -2184,12 +2294,12 @@
     "genreLabel": "Symbolist Tragedy",
     "pages": 356,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #58",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-58.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "Wilde's poetic, sensuous drama depicting King Herod, John the Baptist, and Salomé's fateful Dance of the Seven Veils.",
     "chapters": [
@@ -2209,7 +2319,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 359,
@@ -2222,12 +2334,12 @@
     "genreLabel": "Epistolary Confession / Essay",
     "pages": 363,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #59",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-59.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "Wilde's moving letter from Reading Gaol, meditating on suffering, Christ, art, forgiveness, and the spiritual redemption of sorrow.",
     "chapters": [
@@ -2247,7 +2359,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 360,
@@ -2264,8 +2378,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-60.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "The immortal romantic swordsman with an enormous nose who lends his dazzling poetic brilliance to handsome Christian to woo Roxane.",
     "chapters": [
@@ -2285,7 +2399,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 361,
@@ -2298,12 +2414,12 @@
     "genreLabel": "Tragicomedy / Russian Classic",
     "pages": 377,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #61",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-61.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "Chekhov's poignant masterpiece capturing the decline of the Russian landed nobility as Madame Ranevskaya loses her ancestral estate and cherry trees.",
     "chapters": [
@@ -2323,7 +2439,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 362,
@@ -2336,12 +2454,12 @@
     "genreLabel": "Modernist Drama",
     "pages": 384,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #62",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-62.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "Revolutionary modern drama exploring artistic ambitions, unrequited love, and romantic disillusionment around an isolated country lake.",
     "chapters": [
@@ -2361,7 +2479,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 363,
@@ -2374,12 +2494,12 @@
     "genreLabel": "Russian Drama",
     "pages": 391,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #63",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-63.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "Heartbreaking, compassionate study of wasted lives, rural monotony, and the quiet dignity of enduring everyday struggle.",
     "chapters": [
@@ -2399,7 +2519,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 364,
@@ -2412,12 +2534,12 @@
     "genreLabel": "Russian Drama",
     "pages": 398,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #64",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-64.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "The yearning of three cultured sisters—Olga, Masha, and Irina—trapped in a dreary provincial garrison town, dreaming of returning to Moscow.",
     "chapters": [
@@ -2437,7 +2559,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 365,
@@ -2450,12 +2574,12 @@
     "genreLabel": "Psychological Novella",
     "pages": 405,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #65",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-65.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "Tolstoy's intense, controversial examination of sexual jealousy, hypocrisy in marriage, and the dangerous emotional power of music.",
     "chapters": [
@@ -2475,7 +2599,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 366,
@@ -2492,8 +2618,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-66.jpg",
     "tier": "paid",
-    "price": "$6.99",
-    "priceBadge": "$6.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Dostoevsky's prophetic and chilling portrait of revolutionary conspirators, fanaticism, and ideological chaos engulfing a Russian province.",
     "chapters": [
@@ -2513,7 +2639,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 367,
@@ -2526,12 +2654,12 @@
     "genreLabel": "Prison Memoir / Fiction",
     "pages": 419,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #67",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-67.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "Gripping semi-autobiographical account of Dostoevsky's four harsh years imprisoned in a Siberian katorga, exploring resilience and criminal souls.",
     "chapters": [
@@ -2551,7 +2679,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 368,
@@ -2568,8 +2698,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-68.jpg",
     "tier": "paid",
-    "price": "$5.99",
-    "priceBadge": "$5.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Gogol's hilarious, biting satirical tour of feudal Russia; the affable con man Chichikov travels the provinces buying deceased serfs still listed on census rolls.",
     "chapters": [
@@ -2589,7 +2719,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 369,
@@ -2602,12 +2734,12 @@
     "genreLabel": "Russian Gothic / Satirical Fiction",
     "pages": 433,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #69",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-69.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "'We all came out from under Gogol's Overcoat' - Dostoevsky. The birth of modern Russian literature following impoverished clerk Akaky Akakievich.",
     "chapters": [
@@ -2627,7 +2759,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 370,
@@ -2640,12 +2774,12 @@
     "genreLabel": "Psychological Romantic Novel",
     "pages": 440,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #70",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-70.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "The first great Russian psychological novel, portraying the disenchanted, charismatic, and emotionally detached antihero Pechorin in the Caucasus.",
     "chapters": [
@@ -2665,7 +2799,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 371,
@@ -2682,8 +2818,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-71.jpg",
     "tier": "paid",
-    "price": "$6.99",
-    "priceBadge": "$6.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Flaubert's towering panoramic novel tracing the romantic delusions of young Frédéric Moreau against the turbulent backdrop of the 1848 French Revolution.",
     "chapters": [
@@ -2703,7 +2839,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 372,
@@ -2720,8 +2858,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-72.jpg",
     "tier": "paid",
-    "price": "$5.99",
-    "priceBadge": "$5.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Set in a shabby Paris boarding house, an old vermicelli maker sacrifices his entire fortune for his ungrateful daughters, while student Rastignac seeks social power.",
     "chapters": [
@@ -2741,7 +2879,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 373,
@@ -2754,12 +2894,12 @@
     "genreLabel": "French Realism",
     "pages": 211,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #73",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-73.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "The tragic, moving clash between a pathologically miserly father who hoards gold in secret and his generous daughter's selfless first love.",
     "chapters": [
@@ -2779,7 +2919,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 374,
@@ -2796,8 +2938,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-74.jpg",
     "tier": "paid",
-    "price": "$6.99",
-    "priceBadge": "$6.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Visceral, electrifying masterpiece depicting the harrowing life of coal miners in northern France and their desperate, eruptive strike for human dignity.",
     "chapters": [
@@ -2817,7 +2959,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 375,
@@ -2834,8 +2978,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-75.jpg",
     "tier": "paid",
-    "price": "$5.99",
-    "priceBadge": "$5.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "The scandalous and mesmerizing rise of a Paris streetwalker who becomes the ultimate courtesan, bringing ruined dukes and statesmen to their knees.",
     "chapters": [
@@ -2855,7 +2999,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 376,
@@ -2872,8 +3018,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-76.jpg",
     "tier": "paid",
-    "price": "$6.99",
-    "priceBadge": "$6.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Praised by Balzac and Tolstoy as a work of supreme genius; young Fabrizio del Dongo's adventures at Waterloo and inside the intrigue-ridden Italian court of Parma.",
     "chapters": [
@@ -2893,7 +3039,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 377,
@@ -2910,8 +3058,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-77.jpg",
     "tier": "paid",
-    "price": "$5.99",
-    "priceBadge": "$5.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Inspired by the life of Paul Gauguin; a respectable London stockbroker abruptly abandons his wife and career to paint in poverty and passion in Tahiti.",
     "chapters": [
@@ -2931,7 +3079,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 378,
@@ -2948,8 +3098,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-78.jpg",
     "tier": "paid",
-    "price": "$6.99",
-    "priceBadge": "$6.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "One of the greatest coming-of-age epics in 20th-century literature; club-footed Philip Carey endures artistic failure and an obsessive, destructive love for waitress Mildred.",
     "chapters": [
@@ -2969,7 +3119,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 379,
@@ -2986,8 +3138,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-79.jpg",
     "tier": "paid",
-    "price": "$5.99",
-    "priceBadge": "$5.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "An uneducated sailor undertakes superhuman intellectual self-education to win an upper-class woman, achieving literary fame only to discover the hollow hypocrisy of the bourgeoisie.",
     "chapters": [
@@ -3007,7 +3159,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 380,
@@ -3024,8 +3178,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-80.jpg",
     "tier": "paid",
-    "price": "$5.99",
-    "priceBadge": "$5.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "The rise of ruthless, beautiful Undine Spragg, whose insatiable appetite for wealth and prestige bulldozes old-money New York and European aristocracy.",
     "chapters": [
@@ -3045,7 +3199,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 381,
@@ -3062,8 +3218,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-81.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Michael Henchard drunkenly sells his wife and baby at a fair, rebuilds himself into a respected mayor, but is relentlessly confronted by his hidden past.",
     "chapters": [
@@ -3083,7 +3239,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 382,
@@ -3096,12 +3254,12 @@
     "genreLabel": "Tragic Pastoral Romance",
     "pages": 274,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #82",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-82.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "The haunting expanse of Egdon Heath frames the passionate desires and tragic downfalls of fiery Eustacia Vye and idealistic Clym Yeobright.",
     "chapters": [
@@ -3121,7 +3279,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 383,
@@ -3138,8 +3298,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-83.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Lucy Honeychurch tours Florence and is caught between stiff English convention and the exuberant, unconventional passion of George Emerson.",
     "chapters": [
@@ -3159,7 +3319,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 384,
@@ -3176,8 +3338,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-84.jpg",
     "tier": "paid",
-    "price": "$5.99",
-    "priceBadge": "$5.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "'Only connect!' - Forster's masterwork on class relations, capitalism, and intellectual culture in England through the Schlegels and Wilcoxes.",
     "chapters": [
@@ -3197,7 +3359,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 385,
@@ -3210,12 +3374,12 @@
     "genreLabel": "Literary Drama",
     "pages": 295,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #85",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-85.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "Forster's debut novel exploring English propriety, family pride, and impulsive passions clashing in a picturesque Italian hill town.",
     "chapters": [
@@ -3235,7 +3399,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 386,
@@ -3248,12 +3414,12 @@
     "genreLabel": "Tragic New England Novella",
     "pages": 302,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #86",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-86.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
     "format": "Unabridged Digital Edition",
     "desc": "A bleak, stark winter masterpiece set in Massachusetts; trapped in a joyless marriage, Ethan falls desperately in love with his wife's lively cousin.",
     "chapters": [
@@ -3273,7 +3439,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 387,
@@ -3290,8 +3458,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-87.jpg",
     "tier": "paid",
-    "price": "$5.99",
-    "priceBadge": "$5.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "A naive rural girl migrates to Chicago and climbs to Broadway stardom while her married lover George Hurstwood spirals into tragic ruin.",
     "chapters": [
@@ -3311,7 +3479,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 388,
@@ -3328,8 +3498,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-88.jpg",
     "tier": "paid",
-    "price": "$6.99",
-    "priceBadge": "$6.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Ambitious Clyde Griffiths is seduced by the glittering American Dream and upper-class romance, leading to an agonizing murder trial and execution.",
     "chapters": [
@@ -3349,7 +3519,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 389,
@@ -3366,8 +3538,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-89.jpg",
     "tier": "paid",
-    "price": "$5.99",
-    "priceBadge": "$5.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Nobel laureate Sinclair Lewis's razor-sharp portrait of George F. Babbitt, satirizing Middle American conformity, materialism, and suburban complacency.",
     "chapters": [
@@ -3387,7 +3559,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 390,
@@ -3404,8 +3578,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-90.jpg",
     "tier": "paid",
-    "price": "$5.99",
-    "priceBadge": "$5.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Idealistic Carol Kennicott attempts to bring culture and reform to the narrow-minded, gossipy small town of Gopher Prairie, Minnesota.",
     "chapters": [
@@ -3425,7 +3599,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 391,
@@ -3442,8 +3618,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-91.jpg",
     "tier": "paid",
-    "price": "$5.99",
-    "priceBadge": "$5.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Fitzgerald's sensational debut novel that catapulted him to overnight stardom, chronicling the romantic illusions and disillusionment of the post-WWI generation.",
     "chapters": [
@@ -3463,7 +3639,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 392,
@@ -3480,8 +3658,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-92.jpg",
     "tier": "paid",
-    "price": "$5.99",
-    "priceBadge": "$5.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Anthony Patch and his glamorous wife Gloria navigate cafe society, alcoholism, and the corrosive anticipation of an inheritance.",
     "chapters": [
@@ -3501,7 +3679,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 393,
@@ -3518,8 +3698,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-93.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "A 19th-century New England engineer is knocked unconscious and wakes up in Camelot in 528 AD, outsmarting Merlin with modern industrial science.",
     "chapters": [
@@ -3539,7 +3719,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 394,
@@ -3552,12 +3734,12 @@
     "genreLabel": "Historical Adventure / Identity Swap",
     "pages": 358,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #94",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-94.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "London pauper Tom Canty and Prince Edward VI trade clothes on a whim, sparking an unforgettable journey through poverty and royal power.",
     "chapters": [
@@ -3577,7 +3759,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 395,
@@ -3590,12 +3774,12 @@
     "genreLabel": "Memoir / Travel Literature",
     "pages": 365,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #95",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-95.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "Mark Twain's affectionate, rollicking memoir of his days training as a steamboat pilot along the treacherous, majestic Mississippi River.",
     "chapters": [
@@ -3615,7 +3799,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 396,
@@ -3628,12 +3814,12 @@
     "genreLabel": "Children's Classic / Uplifting Fiction",
     "pages": 372,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #96",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-96.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "Orphan Mary Lennox discovers a neglected, walled garden on the Yorkshire Moors, bringing it and her ailing cousin back to vibrant life with the healing power of nature.",
     "chapters": [
@@ -3653,7 +3839,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 397,
@@ -3666,12 +3854,12 @@
     "genreLabel": "Novella of Manners",
     "pages": 379,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #97",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-97.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "A spirited, innocent American girl flouts European aristocratic social decorum in Rome, sparking scandal and heartbreaking tragedy.",
     "chapters": [
@@ -3691,7 +3879,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 398,
@@ -3704,12 +3894,12 @@
     "genreLabel": "Literary Suspense Novella",
     "pages": 386,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #98",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-98.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "An obsessive biographer rents rooms in a decaying Venetian palazzo to charm the elderly mistress of a deceased romantic poet and steal his letters.",
     "chapters": [
@@ -3729,7 +3919,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 399,
@@ -3746,8 +3938,8 @@
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-99.jpg",
     "tier": "paid",
-    "price": "$4.99",
-    "priceBadge": "$4.99",
+    "price": 129,
+    "priceBadge": "₹129",
     "format": "Unabridged Digital Edition",
     "desc": "Orphaned in the African jungle, Lord Greystoke is adopted by great apes and grows into Tarzan, peerless protector of the wilderness.",
     "chapters": [
@@ -3767,7 +3959,9 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   },
   {
     "number": 400,
@@ -3780,12 +3974,12 @@
     "genreLabel": "Pastoral Classic / Adventure",
     "pages": 400,
     "rating": 4.8,
-    "rankBadge": "★ Free Worldwide Classic #100",
+    "rankBadge": "★ Premier Collector Edition",
     "visuals": "Authentic Unabridged Classical Text",
     "coverUrl": "covers/new-pd-100.jpg",
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE",
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
     "format": "Unabridged Digital Edition",
     "desc": "Mole, Ratty, Badger, and the incorrigible Mr. Toad of Toad Hall embark on riverbank escapades, motor-car thefts, and reclaiming Toad Hall.",
     "chapters": [
@@ -3805,23 +3999,8 @@
           "Explore this complete unabridged classic across all your devices, synchronized with Liréa Whispersync and ambient reading audio."
         ]
       }
-    ]
+    ],
+    "isPaid": true,
+    "currency": "INR"
   }
 ];
-
-  if (typeof window !== 'undefined') {
-    window.NEW_100_BESTSELLERS_CATALOG = NEW_100_BESTSELLERS;
-
-    // Augment global free and paid collections seamlessly
-    if (window.FREE_BOOKS_CATALOG && Array.isArray(window.FREE_BOOKS_CATALOG)) {
-      NEW_100_BESTSELLERS.filter(b => b.tier === 'free').forEach(b => window.FREE_BOOKS_CATALOG.push(b));
-    }
-    if (window.PAID_BOOKS_CATALOG && Array.isArray(window.PAID_BOOKS_CATALOG)) {
-      NEW_100_BESTSELLERS.filter(b => b.tier === 'paid').forEach(b => window.PAID_BOOKS_CATALOG.push(b));
-    }
-  }
-
-  if (typeof module !== 'undefined' && module.exports) {
-    module.exports = NEW_100_BESTSELLERS;
-  }
-})();
