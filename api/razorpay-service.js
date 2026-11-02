@@ -46,6 +46,7 @@ export async function createRazorpayOrder({ amount, currency = 'INR', receipt, n
     amount: numericAmount,
     currency: (currency || 'INR').toUpperCase(),
     receipt: receipt || `rcpt_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+    payment_capture: 1,
     notes: {
       platform: 'Liréa Books Digital Sanctuary',
       ...notes,

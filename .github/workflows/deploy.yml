@@ -35,7 +35,7 @@ jobs:
         env:
           VITE_SUPABASE_URL: https://sftskqdgtwllhjtikmeo.supabase.co
           VITE_SUPABASE_ANON_KEY: sb_publishable_X5iWmXcz4yd7LIz6OKAciQ_fz8PfSyo
-          VITE_RAZORPAY_KEY_ID: rzp_test_TvJtweamIJ9PTu
+          VITE_RAZORPAY_KEY_ID: rzp_test_TvKxEUWOSrBOsy
         run: npm run build
 
       - name: Upload GitHub Pages artifact

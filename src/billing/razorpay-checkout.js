@@ -13,7 +13,7 @@ export function getRazorpayKeyId() {
     if (window.__RAZORPAY_KEY_ID) return window.__RAZORPAY_KEY_ID;
   }
   // Public test key fallback
-  return 'rzp_test_TvJtweamIJ9PTu';
+  return 'rzp_test_TvKxEUWOSrBOsy';
 }
 
 /**
@@ -130,8 +130,13 @@ export async function openRazorpayCheckout({
       image: window.location.origin + '/favicon.ico',
       prefill: {
         name: user.name || (user.email ? user.email.split('@')[0] : 'Reader'),
-        email: user.email || '',
-        contact: user.phone || user.contact || '',
+        email: user.email || 'reader@lireabooks.me',
+        contact: user.phone || user.contact || '9876543210',
+      },
+      readonly: {
+        contact: true,
+        email: true,
+        name: true,
       },
       notes: {
         book_id: bookId,
