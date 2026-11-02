@@ -17,13 +17,19 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-// Health Check
+// Health & Config Check
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
     service: 'Liréa Books Razorpay Gateway API',
     hasKeyId: Boolean(process.env.RAZORPAY_KEY_ID),
     hasKeySecret: Boolean(process.env.RAZORPAY_KEY_SECRET),
+  });
+});
+
+app.get('/api/config', (req, res) => {
+  res.json({
+    keyId: process.env.RAZORPAY_KEY_ID || process.env.VITE_RAZORPAY_KEY_ID || '',
   });
 });
 

@@ -532,7 +532,7 @@ export function launchRazorpayPayment({
 
   const keyId = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_RAZORPAY_KEY_ID) ||
     (typeof window !== 'undefined' && (window.__VITE_RAZORPAY_KEY_ID || window.__RAZORPAY_KEY_ID)) ||
-    'rzp_test_TuouLYYLh28rXC';
+    'rzp_test_TvJtweamIJ9PTu';
 
   if (typeof window.showGpbToast === 'function') {
     window.showGpbToast('Initiating secure Razorpay checkout...');
