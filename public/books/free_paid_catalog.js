@@ -22,9 +22,9 @@
   "visuals": "Sovereign Cognitive Architecture",
   "coverUrl": "covers/book-focus-architecture.jpg?v=prev2",
   "fullTextFile": "book-focus-architecture.json",
-  "tier": "free",
-  "price": "FREE",
-  "priceBadge": "FREE",
+  "tier": "paid",
+  "price": "₹399.00",
+  "priceBadge": "₹399",
   "format": "PDF",
   "chapters": [
     {
@@ -318,10 +318,10 @@
         ]
       }
     ],
-    "tier": "free",
-    "price": "FREE",
+    "tier": "paid",
+    "price": "₹129.00",
     "priceBadge": "FREE READ",
-    "isPaid": false
+    "isPaid": true
   },
   {
     "number": 2,
@@ -1056,10 +1056,10 @@
         ]
       }
     ],
-    "tier": "free",
-    "price": "FREE",
-    "priceBadge": "FREE READ",
-    "isPaid": false
+    "tier": "paid",
+    "price": "₹149.00",
+    "priceBadge": "₹149",
+    "isPaid": true
   },
   {
     "number": 77,
@@ -1926,10 +1926,10 @@
         ]
       }
     ],
-    "tier": "free",
-    "price": "FREE",
+    "tier": "paid",
+    "price": "₹89.00",
     "priceBadge": "FREE READ",
-    "isPaid": false
+    "isPaid": true
   },
   {
     "number": 104,
