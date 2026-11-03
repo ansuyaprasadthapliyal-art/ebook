@@ -191,6 +191,11 @@ export async function openRazorpayCheckout({
               }
             } catch (_) {}
 
+            // Trigger Wobnimo mascot celebration if active
+            if (window.LireaCompanion && typeof window.LireaCompanion.celebrate === 'function') {
+              window.LireaCompanion.celebrate(bookTitle);
+            }
+
             // Sync with Supabase if user is logged in
             if (window.__lireaSupabase) {
               try {
