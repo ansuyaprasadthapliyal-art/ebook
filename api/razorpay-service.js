@@ -6,8 +6,8 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 function getRazorpayInstance() {
-  const keyId = process.env.RAZORPAY_KEY_ID;
-  const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  const keyId = process.env.RAZORPAY_KEY_ID?.trim();
+  const keySecret = process.env.RAZORPAY_KEY_SECRET?.trim();
 
   if (!keyId || !keySecret) {
     const error = new Error('Razorpay API credentials missing. Ensure RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET are set in environment.');
@@ -78,7 +78,7 @@ export async function createRazorpayOrder({ amount, currency = 'INR', receipt, n
  * @returns {{success: boolean, statusCode: number, message: string}}
  */
 export function verifyRazorpaySignature({ razorpay_order_id, razorpay_payment_id, razorpay_signature }) {
-  const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  const keySecret = process.env.RAZORPAY_KEY_SECRET?.trim();
 
   if (!keySecret) {
     return {

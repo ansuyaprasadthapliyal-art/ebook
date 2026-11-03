@@ -12,8 +12,8 @@ export function getRazorpayKeyId() {
     if (window.__VITE_RAZORPAY_KEY_ID) return window.__VITE_RAZORPAY_KEY_ID;
     if (window.__RAZORPAY_KEY_ID) return window.__RAZORPAY_KEY_ID;
   }
-  // Public test key fallback
-  return 'rzp_test_TvKxEUWOSrBOsy';
+  // Public live key fallback
+  return 'rzp_live_TvftUjJp7RHhz6';
 }
 
 /**
