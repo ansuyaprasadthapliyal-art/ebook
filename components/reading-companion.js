@@ -1,110 +1,136 @@
 /**
  * Liréa Books — Wobnimo Reading Companion (Mochi the Scholar)
- * An interactive, state-aware 3D companion rendered via Wobnimo.
+ * An interactive, state-aware 3D companion rendered via Wobnimo WebGL shaders.
  */
 
 (function () {
   'use strict';
 
-  // Check if companion already loaded
   if (window.__LIREA_COMPANION_INITIALIZED) return;
   window.__LIREA_COMPANION_INITIALIZED = true;
 
-  // Load Wobnimo engine if custom element not defined
+  // Load Wobnimo engine
   if (!customElements.get('wobnimo-mascot')) {
     const script = document.createElement('script');
     script.type = 'module';
-    // Dual fallback: local vendor or official jsDelivr CDN
     script.src = '/vendor/wobnimo/wobnimo.js';
     script.onerror = () => {
       console.warn('[Wobnimo]: Local vendor path failed, falling back to CDN');
       const cdnScript = document.createElement('script');
       cdnScript.type = 'module';
-      cdnScript.src = 'https://cdn.jsdelivr.net/npm/wobnimo@latest/dist/wobnimo.js';
+      cdnScript.src = 'https://cdn.jsdelivr.net/npm/wobnimo@0.2/dist/wobnimo.js';
       document.head.appendChild(cdnScript);
     };
     document.head.appendChild(script);
   }
 
-  // Styles for the companion container, speech bubble, and controls
+  // Inject companion styles
   const styles = document.createElement('style');
   styles.textContent = `
     .lirea-companion-dock {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      z-index: 9999;
+      z-index: 99999;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
       pointer-events: none;
       user-select: none;
-      font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
     }
-    .lirea-companion-dock.minimized {
-      transform: translateY(70px) scale(0.85);
+    .lirea-companion-dock.minimized .lirea-companion-stage {
+      transform: scale(0.6) translateY(50px);
+      opacity: 0.6;
+    }
+    .lirea-companion-dock.minimized .lirea-companion-bubble {
+      display: none !important;
     }
     .lirea-companion-bubble {
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(217, 119, 6, 0.4);
-      color: #f1f5f9;
-      padding: 8px 14px;
-      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(217, 119, 6, 0.6);
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 14px 14px 2px 14px;
       font-size: 13px;
       font-weight: 500;
       margin-bottom: 8px;
-      max-width: 240px;
-      line-height: 1.4;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 0 15px rgba(217, 119, 6, 0.15);
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      max-width: 260px;
+      line-height: 1.45;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(217, 119, 6, 0.2);
       pointer-events: auto;
-      text-align: right;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(8px) scale(0.95);
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
     .lirea-companion-bubble.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
     .lirea-companion-stage {
       position: relative;
-      width: 120px;
-      height: 120px;
+      width: 130px;
+      height: 130px;
       pointer-events: auto;
       cursor: pointer;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.4));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-radius: 50%;
+      background: radial-gradient(circle at center, rgba(217, 119, 6, 0.12) 0%, transparent 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .lirea-companion-stage:hover {
-      transform: scale(1.06) translateY(-4px);
+      transform: scale(1.08) translateY(-4px);
     }
     .lirea-companion-stage:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
     wobnimo-mascot {
-      width: 100%;
-      height: 100%;
+      width: 130px;
+      height: 130px;
       display: block;
+    }
+    .lirea-companion-badge {
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(217, 119, 6, 0.5);
+      color: #fbbf24;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
     }
     .lirea-companion-toggle {
       position: absolute;
-      top: -4px;
-      right: -4px;
+      top: 0;
+      right: 0;
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(217, 119, 6, 0.5);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(217, 119, 6, 0.6);
       color: #cbd5e1;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 12px;
       cursor: pointer;
       opacity: 0;
       transition: opacity 0.2s, background 0.2s;
+      z-index: 10;
     }
     .lirea-companion-stage:hover .lirea-companion-toggle {
       opacity: 1;
@@ -119,14 +145,18 @@
         right: 16px;
       }
       .lirea-companion-stage {
-        width: 90px;
-        height: 90px;
+        width: 100px;
+        height: 100px;
+      }
+      wobnimo-mascot {
+        width: 100px;
+        height: 100px;
       }
     }
   `;
   document.head.appendChild(styles);
 
-  // Build DOM elements
+  // Build DOM
   const dock = document.createElement('div');
   dock.className = 'lirea-companion-dock';
   dock.setAttribute('role', 'complementary');
@@ -138,11 +168,15 @@
 
   const stage = document.createElement('div');
   stage.className = 'lirea-companion-stage';
-  stage.title = 'Mochi the Scholar · Liréa Reading Companion (Click to interact)';
+  stage.title = 'Mochi the Scholar (Click to talk)';
 
   const mascot = document.createElement('wobnimo-mascot');
   mascot.setAttribute('character', 'mochi');
   mascot.setAttribute('state', 'idle');
+
+  const badge = document.createElement('div');
+  badge.className = 'lirea-companion-badge';
+  badge.textContent = 'Scholar Mochi';
 
   const closeBtn = document.createElement('button');
   closeBtn.className = 'lirea-companion-toggle';
@@ -150,6 +184,7 @@
   closeBtn.title = 'Minimize Companion';
 
   stage.appendChild(mascot);
+  stage.appendChild(badge);
   stage.appendChild(closeBtn);
   dock.appendChild(bubble);
   dock.appendChild(stage);
@@ -161,11 +196,10 @@
     }
     document.body.appendChild(dock);
 
-    // Initial greeting bubble
     setTimeout(() => {
-      showBubble('Welcome to the sanctuary.');
-      setTimeout(hideBubble, 4500);
-    }, 1200);
+      showBubble('Welcome to the sanctuary. Tap me for reading wisdom!');
+      setTimeout(hideBubble, 5000);
+    }, 1500);
   }
   mount();
 
@@ -226,8 +260,7 @@
     }
   });
 
-  // Wire App State Hooks
-  // 1. Search focus -> listening
+  // App interaction hooks
   document.addEventListener('focusin', (e) => {
     if (e.target && (e.target.matches('input[type="search"]') || e.target.placeholder?.toLowerCase().includes('search'))) {
       setMascotState('listening', 'What wisdom do you seek?');
@@ -240,7 +273,6 @@
     }
   });
 
-  // 2. Buy Now clicked -> thinking
   document.addEventListener('click', (e) => {
     const buyBtn = e.target.closest('#pdp-primary-cta-btn, .buy-now-btn, [data-buy-btn]');
     if (buyBtn && buyBtn.innerText.includes('Buy')) {
@@ -253,7 +285,6 @@
     }
   });
 
-  // 3. Inactivity -> sleeping (after 2 minutes of quiet reading)
   let idleTimer = null;
   function resetIdle() {
     clearTimeout(idleTimer);
@@ -262,7 +293,7 @@
     }
     idleTimer = setTimeout(() => {
       setMascotState('sleeping', 'Zzz... peaceful reading.');
-    }, 120000); // 2 minutes
+    }, 120000);
   }
 
   ['mousemove', 'keydown', 'scroll', 'touchstart'].forEach(evt => {
@@ -270,7 +301,6 @@
   });
   resetIdle();
 
-  // Expose Global Controller for external events (e.g. Razorpay success)
   window.LireaCompanion = {
     setState: setMascotState,
     speak: showBubble,
