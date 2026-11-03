@@ -3,29 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>Book Details — Liréa Books</title>
+  <title>Master Edition — Liréa Books</title>
   <meta name="description" content="Explore master editions, classic literature, and philosophical works preserved in unabridged archival beauty on Liréa Books.">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  
+  <!-- Google Fonts: Luxury Display & Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+  
+  <!-- Core Stylesheets -->
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/styles/tactile-ui.css">
+
   <style>
+    /* ==========================================================================
+       Liréa Books — Archival Digital Sanctuary Product Description Page
+       Midnight Obsidian • Burnished Gold • Imperial Leather Aesthetics
+       ========================================================================== */
     :root {
-      --bg-editorial: #fcfbf9;
-      --bg-card: #ffffff;
-      --text-title: #0f172a;
-      --text-body: #334155;
-      --text-muted: #64748b;
-      --accent-gold: #b45309;
-      --accent-gold-light: #fef3c7;
-      --accent-emerald: #01875f;
-      --border-subtle: rgba(226, 232, 240, 0.85);
+      --pdp-bg: #07090e;
+      --pdp-bg-gradient: radial-gradient(circle at 18% 12%, rgba(217, 119, 6, 0.08) 0%, transparent 45%),
+                         radial-gradient(circle at 82% 28%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+                         #07090e;
+      --pdp-card-bg: rgba(13, 19, 32, 0.72);
+      --pdp-card-border: rgba(245, 158, 11, 0.18);
+      --pdp-card-border-subtle: rgba(255, 255, 255, 0.07);
+      --pdp-gold: #f59e0b;
+      --pdp-gold-light: #fde68a;
+      --pdp-gold-burnished: #d97706;
+      --pdp-gold-dark: #92400e;
+      --pdp-gold-gradient: linear-gradient(135deg, #fbbf24 0%, #d97706 50%, #92400e 100%);
+      --pdp-text-primary: #f8fafc;
+      --pdp-text-secondary: #cbd5e1;
+      --pdp-text-muted: #94a3b8;
+      --pdp-emerald: #10b981;
+      --pdp-parchment: #fdfaf3;
+      --pdp-parchment-text: #292524;
+      --pdp-radius-lg: 20px;
+      --pdp-radius-md: 14px;
     }
 
     html, body {
-      background-color: var(--bg-editorial) !important;
-      color: var(--text-title) !important;
+      background-color: var(--pdp-bg) !important;
+      background: var(--pdp-bg-gradient) !important;
+      color: var(--pdp-text-primary) !important;
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       margin: 0;
       padding: 0;
@@ -35,32 +57,35 @@
       overflow-x: hidden !important;
       width: 100% !important;
       max-width: 100vw !important;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Seamless Navbar */
+    /* Floating Frosted Glass Navbar */
     .pdp-navbar {
-      position: absolute !important;
+      position: fixed !important;
       top: 0 !important;
       left: 0 !important;
       right: 0 !important;
       width: 100% !important;
-      background: transparent !important;
-      border: none !important;
-      border-bottom: none !important;
-      box-shadow: none !important;
-      z-index: 50;
+      height: 64px !important;
+      background: rgba(7, 9, 14, 0.82) !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.14) !important;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5) !important;
+      z-index: 100 !important;
     }
 
     /* Main Container */
     .pdp-main {
-      padding-top: 100px;
-      padding-bottom: 80px;
-      max-width: 1240px;
+      padding-top: 96px;
+      padding-bottom: 90px;
+      max-width: 1280px;
       margin: 0 auto;
       width: 100%;
       box-sizing: border-box;
-      padding-left: 24px;
-      padding-right: 24px;
+      padding-left: 28px;
+      padding-right: 28px;
       flex: 1;
     }
 
@@ -68,123 +93,293 @@
     .pdp-breadcrumbs {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 24px;
+      letter-spacing: 0.04em;
+      color: var(--pdp-text-muted);
+      margin-bottom: 28px;
       flex-wrap: wrap;
     }
     .pdp-breadcrumbs a {
-      color: var(--text-muted);
+      color: var(--pdp-text-muted);
       text-decoration: none;
-      transition: color 0.15s;
+      transition: color 0.15s ease;
     }
     .pdp-breadcrumbs a:hover {
-      color: var(--accent-gold);
+      color: var(--pdp-gold);
     }
     .pdp-breadcrumbs .sep {
-      color: #cbd5e1;
+      color: rgba(245, 158, 11, 0.35);
+      font-size: 0.75rem;
     }
     .pdp-breadcrumbs .active {
-      color: var(--text-title);
+      color: var(--pdp-gold-light);
       font-weight: 600;
     }
 
-    /* Two-Column Product Hero / Buy Box */
+    /* ========================================================
+       HERO STAGE: TWO-COLUMN LUXURY SHOWCASE
+       ======================================================== */
     .pdp-hero {
       display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 48px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 40px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      grid-template-columns: 460px 1fr;
+      gap: 52px;
+      background: var(--pdp-card-bg);
+      border: 1px solid var(--pdp-card-border);
+      border-radius: var(--pdp-radius-lg);
+      padding: 44px 48px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(245, 158, 11, 0.15);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       margin-bottom: 48px;
       position: relative;
+      overflow: hidden;
     }
 
-    @media (max-width: 960px) {
+    /* Ambient Gold Shimmer Behind Stage */
+    .pdp-hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      left: 100px;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @media (max-width: 1080px) {
       .pdp-hero {
         grid-template-columns: 1fr;
-        gap: 32px;
-        padding: 24px 20px;
+        gap: 36px;
+        padding: 32px 24px;
       }
     }
 
-    /* Left Column: Visual Showcase */
+    /* ========================================================
+       LEFT COLUMN: 3D REALISTIC MASTER FOLIO SHOWCASE
+       ======================================================== */
     .pdp-visual-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: 24px;
+      position: relative;
+      z-index: 1;
     }
 
-    .pdp-cover-stage {
+    /* 3D Perspective Stage */
+    .pdp-3d-stage {
+      perspective: 1400px;
       width: 100%;
-      max-width: 320px;
-      height: 440px;
-      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-      border-radius: 16px;
+      max-width: 380px;
+      height: 520px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       padding: 20px;
       box-sizing: border-box;
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+      background: radial-gradient(circle at center, rgba(30, 41, 59, 0.45) 0%, rgba(15, 23, 42, 0.8) 100%);
+      border-radius: var(--pdp-radius-md);
+      border: 1px solid rgba(245, 158, 11, 0.12);
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.7);
     }
 
-    .pdp-cover-img {
-      max-width: 92%;
-      max-height: 92%;
-      object-fit: contain;
-      border-radius: 6px;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22), 0 4px 12px rgba(15, 23, 42, 0.12);
-      transition: transform 0.3s ease;
+    /* 3D Book Assembly */
+    .pdp-3d-book {
+      position: relative;
+      width: 290px;
+      height: 435px;
+      transform-style: preserve-3d;
+      transform: rotateY(-16deg) rotateX(6deg) translateZ(10px);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+      cursor: grab;
+      user-select: none;
     }
-    .pdp-cover-img:hover {
-      transform: scale(1.02);
+    .pdp-3d-book:hover {
+      transform: rotateY(-8deg) rotateX(3deg) translateZ(25px) translateY(-8px);
+    }
+    .pdp-3d-book.inspect-flat {
+      transform: rotateY(0deg) rotateX(0deg) translateZ(0);
+    }
+    .pdp-3d-book.inspect-spine {
+      transform: rotateY(-75deg) rotateX(2deg) translateZ(15px);
     }
 
-    .pdp-cover-badge {
+    /* Front Cover Face */
+    .pdp-book-front {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 4px 10px 10px 4px;
+      overflow: hidden;
+      background: #111827;
+      box-shadow: -15px 25px 45px rgba(0, 0, 0, 0.85),
+                  -3px 5px 15px rgba(245, 158, 11, 0.15);
+      transform-style: preserve-3d;
+    }
+
+    .pdp-book-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 4px 10px 10px 4px;
+    }
+
+    /* Gilded Corner Brackets (Classical Filigree) */
+    .pdp-corner-bracket {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      z-index: 5;
+      border-color: #f59e0b;
+      opacity: 0.85;
+    }
+    .pdp-corner-tl { top: 8px; left: 8px; border-top: 2px solid #f59e0b; border-left: 2px solid #f59e0b; }
+    .pdp-corner-tr { top: 8px; right: 8px; border-top: 2px solid #f59e0b; border-right: 2px solid #f59e0b; }
+    .pdp-corner-bl { bottom: 8px; left: 8px; border-bottom: 2px solid #f59e0b; border-left: 2px solid #f59e0b; }
+    .pdp-corner-br { bottom: 8px; right: 8px; border-bottom: 2px solid #f59e0b; border-right: 2px solid #f59e0b; }
+
+    /* Gilded Page Block Edge (Right Side 3D Thickness) */
+    .pdp-book-pages-edge {
+      position: absolute;
+      top: 6px;
+      right: -24px;
+      width: 24px;
+      height: 423px;
+      background: repeating-linear-gradient(
+        to right,
+        #f4ebd0 0px,
+        #d5be88 2px,
+        #fbf6e6 4px,
+        #bfa266 6px
+      );
+      transform: rotateY(90deg) translateZ(-12px);
+      transform-origin: left center;
+      border-radius: 0 4px 4px 0;
+      box-shadow: inset -3px 0 6px rgba(0,0,0,0.45);
+    }
+
+    /* 3D Spine (Left Side 3D Thickness) */
+    .pdp-book-spine {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 28px;
+      height: 100%;
+      background: linear-gradient(90deg, #180d07 0%, #3d1e0f 40%, #1f1109 100%);
+      transform: rotateY(-90deg) translateZ(0);
+      transform-origin: left center;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 2px;
+      box-sizing: border-box;
+      border-left: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .pdp-spine-rib {
+      width: 22px;
+      height: 3px;
+      background: linear-gradient(90deg, #78350f, #f59e0b, #78350f);
+      border-radius: 2px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    }
+    .pdp-spine-text {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      color: #fde68a;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transform: rotate(180deg);
+      max-height: 260px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Silk Ribbon Bookmark Hanging Below */
+    .pdp-ribbon-bookmark {
+      position: absolute;
+      bottom: -32px;
+      right: 58px;
+      width: 18px;
+      height: 60px;
+      background: linear-gradient(180deg, #831843 0%, #9f1239 60%, #be123c 100%);
+      box-shadow: 2px 8px 15px rgba(0,0,0,0.6);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+      z-index: 4;
+      pointer-events: none;
+      animation: ribbonSway 6s ease-in-out infinite alternate;
+    }
+    @keyframes ribbonSway {
+      0% { transform: rotate(1deg); }
+      100% { transform: rotate(-3deg); }
+    }
+
+    /* Archival Seal Badge over Cover */
+    .pdp-archival-seal-tag {
       position: absolute;
       top: 14px;
       left: 14px;
-      background: rgba(15, 23, 42, 0.88);
-      color: #ffffff;
-      font-size: 0.70rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 5px 10px;
       border-radius: 6px;
       backdrop-filter: blur(8px);
-      z-index: 2;
+      z-index: 6;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
     }
 
-    .pdp-price-badge {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      background: var(--accent-emerald);
-      color: #ffffff;
+    /* 3D View Angle Switcher */
+    .pdp-3d-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--pdp-card-border-subtle);
+      border-radius: 20px;
+      padding: 4px;
+    }
+    .pdp-3d-toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--pdp-text-muted);
       font-size: 0.72rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 6px;
-      z-index: 2;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .pdp-price-badge.paid {
-      background: var(--accent-gold);
+    .pdp-3d-toggle-btn.active,
+    .pdp-3d-toggle-btn:hover {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--pdp-gold-light);
     }
 
-    /* Quick Action Pill Bar below cover */
+    /* Quick Action Pill Bar */
     .pdp-quick-actions {
       display: flex;
       gap: 10px;
       width: 100%;
-      max-width: 320px;
+      max-width: 380px;
     }
     .pdp-quick-btn {
       flex: 1;
@@ -193,77 +388,93 @@
       justify-content: center;
       gap: 6px;
       padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.80rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      border: 1px solid var(--border-subtle);
-      background: #ffffff;
-      color: var(--text-title);
-      transition: all 0.15s ease;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--pdp-text-secondary);
+      transition: all 0.2s ease;
+      backdrop-filter: blur(10px);
     }
     .pdp-quick-btn:hover {
-      background: #f8fafc;
-      border-color: #cbd5e1;
+      background: rgba(245, 158, 11, 0.12);
+      border-color: var(--pdp-gold);
+      color: var(--pdp-gold-light);
+      transform: translateY(-1px);
     }
 
-    .pdp-format-tags {
+    /* Archival Guarantee Strip */
+    .pdp-guarantee-strip {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       width: 100%;
-      max-width: 320px;
-      padding: 14px 16px;
-      background: #f8fafc;
-      border-radius: 12px;
-      border: 1px solid var(--border-subtle);
+      max-width: 380px;
+      padding: 16px 18px;
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: var(--pdp-radius-md);
+      border: 1px solid var(--pdp-card-border-subtle);
+      box-sizing: border-box;
     }
-    .pdp-format-item {
+    .pdp-guarantee-item {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      gap: 10px;
+      font-size: 0.80rem;
+      color: var(--pdp-text-secondary);
     }
-    .pdp-format-item svg {
-      color: var(--accent-emerald);
+    .pdp-guarantee-item svg {
+      color: var(--pdp-gold);
       flex-shrink: 0;
     }
 
-    /* Right Column: Editorial & Buy Box */
+    /* ========================================================
+       RIGHT COLUMN: EDITORIAL & COLLECTOR BUY BOX
+       ======================================================== */
     .pdp-info-col {
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
+      position: relative;
+      z-index: 1;
     }
 
-    .pdp-category-pill {
-      display: inline-block;
+    .pdp-archival-folio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       align-self: flex-start;
-      background: rgba(180, 83, 9, 0.08);
-      color: var(--accent-gold);
-      font-size: 0.74rem;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--pdp-gold-light);
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 9999px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
     }
 
     .pdp-title {
-      font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
-      font-size: 2.35rem;
+      font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.85rem;
       font-weight: 700;
-      color: var(--text-title);
-      line-height: 1.2;
-      margin: 0 0 10px 0;
+      line-height: 1.15;
+      margin: 0 0 12px 0;
       letter-spacing: -0.015em;
+      background: linear-gradient(180deg, #ffffff 30%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     @media (max-width: 640px) {
       .pdp-title {
-        font-size: 1.75rem;
+        font-size: 2.0rem;
       }
     }
 
@@ -272,128 +483,162 @@
       align-items: center;
       gap: 12px;
       margin-bottom: 16px;
-      font-size: 1.05rem;
-      color: var(--text-muted);
+      font-size: 1.1rem;
+      color: var(--pdp-text-secondary);
+      flex-wrap: wrap;
     }
     .pdp-author-link {
-      color: var(--accent-gold);
+      color: var(--pdp-gold);
       font-weight: 600;
       text-decoration: none;
+      transition: color 0.15s;
     }
     .pdp-author-link:hover {
+      color: var(--pdp-gold-light);
       text-decoration: underline;
     }
+    .pdp-era-bullet {
+      color: rgba(245, 158, 11, 0.4);
+    }
+    .pdp-era-tag {
+      font-size: 0.90rem;
+      color: var(--pdp-text-muted);
+    }
 
+    /* Rating & Social Proof */
     .pdp-rating-row {
       display: flex;
       align-items: center;
       gap: 12px;
       margin-bottom: 24px;
-      font-size: 0.88rem;
+      font-size: 0.90rem;
+      flex-wrap: wrap;
     }
     .pdp-stars {
-      color: #d97706;
+      color: #fbbf24;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
     .pdp-reviews-count {
-      color: var(--text-muted);
+      color: var(--pdp-text-muted);
+      font-size: 0.85rem;
     }
-    .pdp-public-domain-pill {
-      background: #f1f5f9;
-      color: #475569;
+    .pdp-heritage-pill {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
       font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 8px;
+      font-weight: 700;
+      padding: 4px 10px;
       border-radius: 6px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
-    /* E-Commerce Buy Card */
+    /* ========================================================
+       COLLECTOR'S BUY CARD
+       ======================================================== */
     .pdp-buy-box {
-      background: #fafaf9;
-      border: 1px solid #e7e5e4;
-      border-radius: 16px;
-      padding: 24px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: var(--pdp-radius-md);
+      padding: 28px 32px;
       margin-bottom: 28px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(245, 158, 11, 0.2);
+      backdrop-filter: blur(16px);
+      position: relative;
     }
 
     .pdp-price-row {
       display: flex;
       align-items: baseline;
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
     .pdp-current-price {
-      font-size: 2.1rem;
+      font-family: 'Cinzel', serif;
+      font-size: 2.5rem;
       font-weight: 800;
-      color: var(--text-title);
+      color: #fde68a;
+      text-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
+      letter-spacing: -0.02em;
     }
     .pdp-regular-price {
-      font-size: 1.15rem;
-      color: #94a3b8;
+      font-size: 1.2rem;
+      color: #64748b;
       text-decoration: line-through;
     }
     .pdp-discount-pill {
-      background: #fef2f2;
-      color: #b91c1c;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--pdp-gold-light);
       font-size: 0.74rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 6px;
       letter-spacing: 0.04em;
     }
 
     .pdp-delivery-sub {
-      font-size: 0.82rem;
-      color: var(--accent-emerald);
+      font-size: 0.84rem;
+      color: #34d399;
       font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 20px;
+      gap: 8px;
+      margin-bottom: 22px;
     }
 
     .pdp-action-buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
+      margin-bottom: 14px;
     }
 
-    .pdp-btn-primary {
-      flex: 1;
-      min-width: 180px;
-      background: var(--text-title);
-      color: #ffffff;
+    /* Glowing Primary CTA */
+    .pdp-main-buy-btn {
+      flex: 2;
+      min-width: 220px;
+      background: var(--pdp-gold-gradient);
+      color: #110d05 !important;
       border: none;
       border-radius: 12px;
-      padding: 14px 20px;
-      font-size: 0.95rem;
-      font-weight: 700;
+      padding: 16px 24px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
-      transition: all 0.2s ease;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(217, 119, 6, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       text-decoration: none;
     }
-    .pdp-btn-primary:hover {
-      background: #1e293b;
+    .pdp-main-buy-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.24);
+      box-shadow: 0 12px 30px rgba(217, 119, 6, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      filter: brightness(1.08);
+    }
+    .pdp-main-buy-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
     }
 
-    .pdp-btn-cart {
+    /* Secondary Action Buttons */
+    .pdp-cart-btn {
       flex: 1;
-      min-width: 160px;
-      background: var(--accent-gold);
-      color: #ffffff;
-      border: none;
+      min-width: 140px;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--pdp-text-primary);
+      border: 1px solid rgba(245, 158, 11, 0.3);
       border-radius: 12px;
-      padding: 14px 20px;
+      padding: 16px 20px;
       font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
@@ -403,17 +648,21 @@
       gap: 8px;
       transition: all 0.2s ease;
     }
-    .pdp-btn-cart:hover {
-      background: #92400e;
+    .pdp-cart-btn:hover {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: var(--pdp-gold);
+      color: var(--pdp-gold-light);
       transform: translateY(-2px);
     }
 
-    .pdp-btn-sample {
-      background: #ffffff;
-      color: var(--text-title);
-      border: 1px solid var(--border-subtle);
+    .pdp-sample-btn {
+      flex: 1;
+      min-width: 140px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--pdp-text-primary);
+      border: 1px solid var(--pdp-card-border-subtle);
       border-radius: 12px;
-      padding: 14px 20px;
+      padding: 16px 20px;
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
@@ -422,18 +671,48 @@
       justify-content: center;
       gap: 8px;
       text-decoration: none;
-      transition: all 0.15s ease;
+      transition: all 0.2s ease;
     }
-    .pdp-btn-sample:hover {
-      background: #f8fafc;
-      border-color: #cbd5e1;
+    .pdp-sample-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
     }
 
-    /* Key Edition Highlights */
+    /* Thermal Slip Trigger Row */
+    .pdp-receipt-trigger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.80rem;
+      color: var(--pdp-text-muted);
+    }
+    .pdp-receipt-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--pdp-gold);
+      font-size: 0.80rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+    .pdp-receipt-link-btn:hover {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--pdp-gold-light);
+    }
+
+    /* Key Edition Highlights Grid */
     .pdp-highlights-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 14px;
     }
     @media (max-width: 640px) {
       .pdp-highlights-row {
@@ -441,37 +720,41 @@
       }
     }
     .pdp-highlight-card {
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--pdp-card-border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
     .pdp-highlight-card svg {
-      color: var(--accent-gold);
+      color: var(--pdp-gold);
       flex-shrink: 0;
     }
     .pdp-highlight-card strong {
       display: block;
-      font-size: 0.82rem;
-      color: var(--text-title);
+      font-size: 0.85rem;
+      color: var(--pdp-text-primary);
+      margin-bottom: 2px;
     }
     .pdp-highlight-card span {
       display: block;
-      font-size: 0.72rem;
-      color: var(--text-muted);
+      font-size: 0.74rem;
+      color: var(--pdp-text-muted);
     }
 
-    /* Section Headings */
+    /* ========================================================
+       CONTENT SECTIONS (ARCHIVAL ACCORDION & CARDS)
+       ======================================================== */
     .pdp-section {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 36px 40px;
+      background: var(--pdp-card-bg);
+      border: 1px solid var(--pdp-card-border);
+      border-radius: var(--pdp-radius-lg);
+      padding: 40px 48px;
       margin-bottom: 36px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(245, 158, 11, 0.12);
+      backdrop-filter: blur(20px);
     }
     @media (max-width: 640px) {
       .pdp-section {
@@ -483,175 +766,171 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.15);
+      padding-bottom: 18px;
       margin-bottom: 24px;
     }
 
     .pdp-section-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       font-weight: 700;
-      color: var(--text-title);
+      color: var(--pdp-gold-light);
       margin: 0;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+    }
+    .pdp-section-title svg {
+      color: var(--pdp-gold);
     }
 
-    /* Synopsis Content */
+    /* Synopsis & Pull Quote */
     .pdp-synopsis-text {
-      font-size: 1.05rem;
-      line-height: 1.75;
-      color: var(--text-body);
-      margin-bottom: 20px;
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: var(--pdp-text-secondary);
+      margin-bottom: 24px;
     }
     .pdp-synopsis-quote {
-      border-left: 3px solid var(--accent-gold);
-      padding: 14px 20px;
-      margin: 20px 0;
-      background: #fffbeb;
-      border-radius: 0 10px 10px 0;
+      border-left: 3px solid var(--pdp-gold);
+      background: rgba(245, 158, 11, 0.06);
+      padding: 20px 24px;
+      border-radius: 0 12px 12px 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      color: #92400e;
-      font-size: 0.98rem;
+      font-size: 1.25rem;
       line-height: 1.6;
+      color: #fde68a;
+      margin-top: 24px;
     }
 
-    /* Specifications Table */
+    /* Specifications Grid */
     .pdp-specs-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
-    @media (max-width: 960px) {
+    @media (max-width: 900px) {
       .pdp-specs-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
-    @media (max-width: 500px) {
-      .pdp-specs-grid {
-        grid-template-columns: 1fr;
-      }
-    }
     .pdp-spec-box {
-      background: #f8fafc;
-      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--pdp-card-border-subtle);
       border-radius: 12px;
       padding: 16px 18px;
     }
     .pdp-spec-label {
-      font-size: 0.74rem;
-      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      color: var(--pdp-gold);
       margin-bottom: 6px;
-      font-weight: 600;
     }
     .pdp-spec-val {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text-title);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--pdp-text-primary);
     }
 
     /* Table of Contents */
     .pdp-toc-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 380px;
-      overflow-y: auto;
-      padding-right: 6px;
+      gap: 10px;
     }
     .pdp-toc-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
-      background: #f8fafc;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      transition: all 0.15s ease;
+      padding: 14px 20px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--pdp-card-border-subtle);
+      border-radius: 12px;
       text-decoration: none;
-      color: var(--text-title);
+      color: var(--pdp-text-primary);
+      transition: all 0.2s ease;
     }
     .pdp-toc-item:hover {
-      background: #f1f5f9;
-      border-color: #cbd5e1;
+      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(245, 158, 11, 0.35);
       transform: translateX(4px);
     }
     .pdp-toc-left {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 0.92rem;
+      gap: 14px;
+      font-size: 0.95rem;
       font-weight: 600;
     }
     .pdp-toc-num {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: #e2e8f0;
-      color: #475569;
-      font-size: 0.76rem;
-      font-weight: 700;
-      display: flex;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--pdp-gold-light);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      font-size: 0.78rem;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
     }
     .pdp-toc-btn {
-      font-size: 0.80rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--accent-gold);
-      display: flex;
+      color: var(--pdp-gold);
+      display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
     }
 
-    /* Author Section */
+    /* Author Provenance Box */
     .pdp-author-box {
       display: flex;
-      gap: 24px;
       align-items: center;
+      gap: 28px;
     }
-    @media (max-width: 640px) {
-      .pdp-author-box {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+    .pdp-author-avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
     }
     .pdp-author-avatar {
-      width: 80px;
-      height: 80px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
-      background: #0f172a;
-      color: #ffffff;
-      font-size: 2rem;
-      font-family: 'Playfair Display', Georgia, serif;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 2px solid var(--pdp-gold);
+      color: #fde68a;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
+      font-family: 'Cinzel', serif;
+      font-size: 2.0rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
     }
     .pdp-author-details h4 {
-      margin: 0 0 6px 0;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-title);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      margin: 0 0 8px 0;
+      color: var(--pdp-text-primary);
     }
     .pdp-author-details p {
-      margin: 0;
       font-size: 0.95rem;
-      line-height: 1.6;
-      color: var(--text-muted);
+      line-height: 1.7;
+      color: var(--pdp-text-secondary);
+      margin: 0;
     }
 
-    /* Reviews Section */
+    /* Reader Reviews Grid */
     .pdp-reviews-grid {
       display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 32px;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
     }
     @media (max-width: 768px) {
       .pdp-reviews-grid {
@@ -659,168 +938,386 @@
       }
     }
     .pdp-score-card {
-      background: #f8fafc;
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--pdp-card-border-subtle);
+      border-radius: var(--pdp-radius-md);
       padding: 24px;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
     .pdp-score-num {
-      font-size: 3.2rem;
+      font-family: 'Cinzel', serif;
+      font-size: 3.5rem;
       font-weight: 800;
-      color: var(--text-title);
+      color: #fde68a;
       line-height: 1;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .pdp-score-stars {
-      color: #d97706;
-      font-size: 1.2rem;
+      color: #fbbf24;
+      font-size: 1.25rem;
       margin-bottom: 8px;
     }
     .pdp-score-label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      font-size: 0.78rem;
+      color: var(--pdp-text-muted);
     }
 
     .pdp-reviews-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
     .pdp-review-card {
-      background: #f8fafc;
-      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--pdp-card-border-subtle);
       border-radius: 12px;
-      padding: 16px 20px;
+      padding: 18px 20px;
     }
     .pdp-review-meta {
       display: flex;
-      align-items: center;
       justify-content: space-between;
       margin-bottom: 8px;
+      font-size: 0.85rem;
     }
     .pdp-reviewer-name {
       font-weight: 700;
-      font-size: 0.90rem;
-      color: var(--text-title);
+      color: var(--pdp-gold-light);
     }
     .pdp-review-date {
-      font-size: 0.76rem;
-      color: var(--text-muted);
+      color: var(--pdp-text-muted);
+      font-size: 0.78rem;
     }
     .pdp-review-body {
-      font-size: 0.90rem;
-      line-height: 1.6;
-      color: var(--text-body);
       margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--pdp-text-secondary);
+      font-style: italic;
     }
 
-    /* Related Books Carousel / Grid */
+    /* Recommended Companion Folios */
     .pdp-related-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 20px;
     }
-    @media (max-width: 960px) {
+    @media (max-width: 900px) {
       .pdp-related-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
     .pdp-rel-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--pdp-card-border-subtle);
+      border-radius: var(--pdp-radius-md);
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
       text-decoration: none;
       color: inherit;
-      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .pdp-rel-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      transform: translateY(-6px);
+      border-color: rgba(245, 158, 11, 0.4);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
     }
     .pdp-rel-cover-wrap {
-      height: 180px;
-      background: #f8fafc;
+      width: 100%;
+      height: 220px;
+      background: #0f172a;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
-      position: relative;
+      padding: 12px;
+      box-sizing: border-box;
     }
     .pdp-rel-cover {
-      max-height: 100%;
-      max-width: 100%;
-      object-fit: contain;
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: cover;
       border-radius: 4px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease;
+    }
+    .pdp-rel-card:hover .pdp-rel-cover {
+      transform: scale(1.04);
     }
     .pdp-rel-info {
-      padding: 12px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 4px;
     }
     .pdp-rel-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 0.92rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
       font-weight: 700;
-      color: var(--text-title);
-      margin: 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
+      color: var(--pdp-text-primary);
+      margin: 0 0 4px 0;
+      white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
     }
     .pdp-rel-author {
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      font-size: 0.80rem;
+      color: var(--pdp-text-muted);
+      margin-bottom: 10px;
     }
     .pdp-rel-price {
-      font-size: 0.78rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
       font-weight: 700;
-      color: var(--accent-gold);
+      color: var(--pdp-gold-light);
       margin-top: auto;
-      padding-top: 6px;
     }
 
-    /* Toast Notification */
+    /* ========================================================
+       IN-PAGE SLIDE-OUT FOLIO READING DRAWER ("LOOK INSIDE")
+       ======================================================== */
+    .pdp-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 9990;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .pdp-drawer-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .pdp-folio-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 680px;
+      height: 100vh;
+      background: #fbf7ee;
+      color: #292524;
+      z-index: 9995;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -15px 0 50px rgba(0, 0, 0, 0.8);
+      font-family: 'Literata', Georgia, serif;
+    }
+    .pdp-folio-drawer.active {
+      transform: translateX(0);
+    }
+
+    /* Night Mode Theme inside Drawer */
+    .pdp-folio-drawer.mode-dark {
+      background: #0f1522;
+      color: #e2e8f0;
+    }
+
+    .pdp-drawer-header {
+      padding: 16px 24px;
+      background: rgba(245, 241, 230, 0.95);
+      border-bottom: 1px solid #e7dfcb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .pdp-folio-drawer.mode-dark .pdp-drawer-header {
+      background: rgba(15, 21, 34, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .pdp-drawer-title-box {
+      display: flex;
+      flex-direction: column;
+    }
+    .pdp-drawer-book-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: inherit;
+    }
+    .pdp-drawer-sub {
+      font-size: 0.78rem;
+      color: #78716c;
+    }
+    .pdp-folio-drawer.mode-dark .pdp-drawer-sub {
+      color: #94a3b8;
+    }
+
+    .pdp-drawer-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pdp-drawer-btn {
+      background: transparent;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      color: inherit;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: all 0.15s ease;
+    }
+    .pdp-folio-drawer.mode-dark .pdp-drawer-btn {
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .pdp-drawer-btn:hover {
+      background: rgba(0, 0, 0, 0.05);
+    }
+    .pdp-drawer-close-btn {
+      background: #78350f;
+      color: #ffffff;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: transform 0.15s ease;
+    }
+    .pdp-drawer-close-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Scrollable Drawer Body */
+    .pdp-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 40px 48px;
+      font-size: 1.12rem;
+      line-height: 1.85;
+      letter-spacing: 0.01em;
+    }
+    @media (max-width: 600px) {
+      .pdp-drawer-body {
+        padding: 24px 20px;
+        font-size: 1.02rem;
+      }
+    }
+
+    .pdp-drawer-chapter-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 0 0 28px 0;
+      color: #78350f;
+    }
+    .pdp-folio-drawer.mode-dark .pdp-drawer-chapter-title {
+      color: #fde68a;
+    }
+
+    /* Classical Illuminated Drop Cap */
+    .pdp-drop-cap {
+      float: left;
+      font-family: 'Playfair Display', 'Cinzel', serif;
+      font-size: 4.2rem;
+      line-height: 0.8;
+      padding-top: 4px;
+      padding-right: 12px;
+      padding-bottom: 2px;
+      color: #991b1b;
+      font-weight: 700;
+    }
+    .pdp-folio-drawer.mode-dark .pdp-drop-cap {
+      color: #fbbf24;
+    }
+
+    /* Sticky Drawer Buy Bar */
+    .pdp-drawer-footer {
+      padding: 16px 24px;
+      background: rgba(245, 241, 230, 0.95);
+      border-top: 1px solid #e7dfcb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .pdp-folio-drawer.mode-dark .pdp-drawer-footer {
+      background: rgba(15, 21, 34, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .pdp-drawer-footer-text {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: inherit;
+    }
+    .pdp-drawer-buy-now-btn {
+      background: var(--pdp-gold-gradient);
+      color: #110d05;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .pdp-drawer-buy-now-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    /* Universal Toast */
     .pdp-toast {
       position: fixed;
       bottom: 24px;
-      right: 24px;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 12px 20px;
-      border-radius: 10px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #111827;
+      border: 1px solid var(--pdp-gold);
+      color: #fde68a;
+      padding: 12px 24px;
+      border-radius: 9999px;
       font-size: 0.88rem;
       font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 8px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-      z-index: 9999;
-      transform: translateY(100px);
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+      z-index: 99999;
       opacity: 0;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
     }
     .pdp-toast.show {
-      transform: translateY(0);
+      transform: translateX(-50%) translateY(0);
       opacity: 1;
     }
 
     /* Footer */
     .browse-footer {
-      background: #ffffff;
-      border-top: 1px solid var(--border-subtle);
+      background: #05070a;
+      border-top: 1px solid rgba(245, 158, 11, 0.15);
       padding: 48px 24px 32px;
       margin-top: auto;
     }
     .browse-footer-inner {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -837,338 +1334,83 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--pdp-text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding-top: 24px;
       flex-wrap: wrap;
       gap: 16px;
     }
 
-    /* ========================================================
-       RESPONSIVE MOBILE VIEW (Phones & Small Tablets)
-       100% Edge-to-Edge Full-Screen Layout — Zero Thick Margins
-       ======================================================== */
+    /* Mobile Adaptations */
     @media (max-width: 768px) {
-      html, body {
-        overflow-x: hidden !important;
-        width: 100% !important;
-        max-width: 100vw !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      header.pdp-navbar,
-      .pdp-navbar {
-        display: flex !important;
-        visibility: visible !important;
-        pointer-events: auto !important;
-        position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        width: 100% !important;
-        height: 56px !important;
-        background: #ffffff !important;
-        border-bottom: 1px solid var(--border-subtle) !important;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.04) !important;
-        z-index: 9999 !important;
-        padding: 0 !important;
-      }
-      .pdp-navbar .ph-navbar-inner {
-        display: flex !important;
-        visibility: visible !important;
-        width: 100% !important;
-        padding: 0 16px !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        height: 100% !important;
-        box-sizing: border-box !important;
-      }
-      .pdp-navbar .ph-brand {
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 8px !important;
-      }
-      .pdp-navbar .ph-brand-logo {
-        width: 32px !important;
-        height: 32px !important;
-      }
-      .pdp-navbar .ph-brand-text {
-        font-size: 1.15rem !important;
-        color: #0f172a !important;
-      }
-      .pdp-navbar .ph-nav-menu,
-      .pdp-navbar .dribbble-search-wrap {
-        display: none !important;
-      }
-      .pdp-navbar .ph-nav-actions {
-        display: flex !important;
-        align-items: center !important;
-        gap: 12px !important;
-      }
       .pdp-main {
-        padding-top: 56px !important;
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-        padding-bottom: 32px !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
-        overflow-x: hidden !important;
-      }
-      .pdp-breadcrumbs {
-        font-size: 0.74rem !important;
-        margin: 14px 0 12px 0 !important;
-        padding: 0 16px !important;
-        gap: 5px !important;
+        padding-top: 76px !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
       }
       .pdp-hero {
-        grid-template-columns: 1fr !important;
-        gap: 18px !important;
-        padding: 20px 16px !important;
-        border-radius: 0 !important;
-        border-left: none !important;
-        border-right: none !important;
-        box-shadow: none !important;
-        margin-bottom: 12px !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
+        padding: 24px 18px !important;
       }
-      .pdp-visual-col {
-        width: 100% !important;
-        max-width: 100% !important;
-        gap: 14px !important;
+      .pdp-3d-stage {
+        height: 420px !important;
       }
-      .pdp-cover-stage {
-        width: 100% !important;
-        max-width: 280px !important;
+      .pdp-3d-book {
+        width: 240px !important;
         height: 360px !important;
-        border-radius: 12px !important;
-        padding: 14px !important;
-        box-sizing: border-box !important;
-        margin: 0 auto !important;
       }
-      .pdp-cover-img {
-        max-height: 94% !important;
-        max-width: 94% !important;
-      }
-      .pdp-quick-actions {
-        width: 100% !important;
-        max-width: 320px !important;
-        gap: 8px !important;
-        margin: 0 auto !important;
-      }
-      .pdp-quick-btn {
-        padding: 9px 8px !important;
-        font-size: 0.76rem !important;
-      }
-      .pdp-format-tags {
-        width: 100% !important;
-        max-width: 100% !important;
-        padding: 12px 14px !important;
-        border-radius: 10px !important;
-        box-sizing: border-box !important;
-      }
-      .pdp-info-col {
-        width: 100% !important;
-      }
-      .pdp-category-pill {
-        font-size: 0.70rem !important;
-        margin-bottom: 8px !important;
-      }
-      .pdp-title {
-        font-size: 1.6rem !important;
-        line-height: 1.22 !important;
-        margin: 0 0 8px 0 !important;
-        word-break: break-word !important;
-      }
-      .pdp-author-row {
-        font-size: 0.90rem !important;
-        margin-bottom: 10px !important;
-        flex-wrap: wrap !important;
-        gap: 8px !important;
-      }
-      .pdp-rating-row {
-        font-size: 0.78rem !important;
-        margin-bottom: 14px !important;
-        flex-wrap: wrap !important;
-        gap: 6px !important;
-      }
-      .pdp-buy-box {
-        padding: 16px 14px !important;
-        border-radius: 12px !important;
-        margin-bottom: 16px !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
+      .pdp-book-pages-edge {
+        height: 350px !important;
       }
       .pdp-current-price {
-        font-size: 1.75rem !important;
+        font-size: 2.1rem !important;
       }
       .pdp-action-buttons {
         flex-direction: column !important;
-        gap: 8px !important;
+      }
+      .pdp-main-buy-btn, .pdp-cart-btn, .pdp-sample-btn {
         width: 100% !important;
-      }
-      .pdp-btn-primary,
-      .pdp-btn-cart,
-      .pdp-btn-sample {
-        width: 100% !important;
-        min-width: 100% !important;
-        padding: 13px 16px !important;
-        font-size: 0.90rem !important;
-        box-sizing: border-box !important;
-        text-align: center !important;
-        justify-content: center !important;
-      }
-      .pdp-highlights-row {
-        grid-template-columns: 1fr !important;
-        gap: 8px !important;
-      }
-      .pdp-section {
-        padding: 20px 16px !important;
-        border-radius: 0 !important;
-        border-left: none !important;
-        border-right: none !important;
-        box-shadow: none !important;
-        margin-bottom: 12px !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-      }
-      .pdp-section-header {
-        padding-bottom: 12px !important;
-        margin-bottom: 16px !important;
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 6px !important;
-      }
-      .pdp-section-title {
-        font-size: 1.25rem !important;
-      }
-      .pdp-synopsis-text {
-        font-size: 0.92rem !important;
-        line-height: 1.65 !important;
-      }
-      .pdp-synopsis-quote {
-        padding: 12px 14px !important;
-        font-size: 0.88rem !important;
-      }
-      .pdp-specs-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 8px !important;
-      }
-      .pdp-spec-box {
-        padding: 10px 12px !important;
-      }
-      .pdp-spec-label {
-        font-size: 0.68rem !important;
-      }
-      .pdp-spec-val {
-        font-size: 0.88rem !important;
-      }
-      .pdp-toc-item {
-        padding: 10px 12px !important;
-      }
-      .pdp-toc-left {
-        font-size: 0.85rem !important;
-        gap: 8px !important;
-      }
-      .pdp-author-box {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 12px !important;
-      }
-      .pdp-author-avatar {
-        width: 54px !important;
-        height: 54px !important;
-        font-size: 1.35rem !important;
-      }
-      .pdp-reviews-grid {
-        grid-template-columns: 1fr !important;
-        gap: 14px !important;
-      }
-      .pdp-score-card {
-        padding: 16px !important;
-      }
-      .pdp-score-num {
-        font-size: 2.5rem !important;
-      }
-      .pdp-related-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 8px !important;
-      }
-      .pdp-rel-cover-wrap {
-        height: 130px !important;
-        padding: 4px !important;
-      }
-      .pdp-rel-info {
-        padding: 8px 10px !important;
-      }
-      .browse-footer {
-        padding: 28px 16px 20px !important;
-      }
-      .browse-footer-top {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 14px !important;
-      }
-      .browse-footer-bottom {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 8px !important;
-        font-size: 0.76rem !important;
       }
     }
   </style>
-  <link rel="stylesheet" href="/styles/tactile-ui.css">
 </head>
 <body>
 
   <!-- Top Navigation Bar -->
   <header class="ph-navbar dribbble-navbar pdp-navbar">
-    <div class="ph-navbar-inner">
+    <div class="ph-navbar-inner" style="max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 100%; padding: 0 24px;">
       <div class="ph-navbar-brand-wrap">
-        <a href="/" class="ph-brand" aria-label="Liréa Books Home">
-          <img src="/logo-seal.png?v=3" alt="Liréa Books Logo" class="ph-brand-logo">
-          <span class="ph-brand-text">Liréa Books</span>
+        <a href="/" class="ph-brand" aria-label="Liréa Books Home" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+          <img src="/logo-seal.png?v=3" alt="Liréa Books Logo" class="ph-brand-logo" style="width:34px;height:34px;">
+          <span class="ph-brand-text" style="font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:#f8fafc;letter-spacing:-0.01em;">Liréa Books</span>
         </a>
       </div>
 
-      <nav class="ph-nav-menu" aria-label="Main Navigation">
-        <a href="/browse.html" class="ph-nav-link" id="nav-browse-btn" title="Browse All Books">Browse</a>
-        <a href="/categories.html" class="ph-nav-link" id="nav-categories-btn" title="Categories">Categories</a>
-        <a href="/browse.html?sort=bestsellers" class="ph-nav-link" id="nav-bestsellers-btn" title="Bestsellers">Bestsellers</a>
-        <a href="/?view=library" class="ph-nav-link" id="nav-library-link-btn" title="My Library">
+      <nav class="ph-nav-menu" aria-label="Main Navigation" style="display:flex;gap:20px;">
+        <a href="/browse.html" class="ph-nav-link" id="nav-browse-btn" title="Browse All Books" style="color:#cbd5e1;text-decoration:none;font-weight:600;font-size:0.9rem;">Browse Library</a>
+        <a href="/categories.html" class="ph-nav-link" id="nav-categories-btn" title="Categories" style="color:#cbd5e1;text-decoration:none;font-weight:600;font-size:0.9rem;">Categories</a>
+        <a href="/browse.html?sort=bestsellers" class="ph-nav-link" id="nav-bestsellers-btn" title="Bestsellers" style="color:#cbd5e1;text-decoration:none;font-weight:600;font-size:0.9rem;">Masterpieces</a>
+        <a href="/?view=library" class="ph-nav-link" id="nav-library-link-btn" title="My Library" style="color:#cbd5e1;text-decoration:none;font-weight:600;font-size:0.9rem;">
           <span>My Library</span>
-          <span class="ph-nav-badge" id="pdp-lib-badge">1</span>
         </a>
       </nav>
 
-      <div class="dribbble-search-wrap ph-search-wrap">
-        <input type="search" id="pdp-search-input" class="dribbble-search-input ph-search-input" placeholder="Search 300+ titles, authors, genres..." autocomplete="off" aria-label="Search books">
-        <button type="button" class="dribbble-search-btn" id="pdp-search-submit-btn" aria-label="Search">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="ph-nav-actions">
-        <a href="/?view=library" class="lirea-nav-icon-btn lirea-nav-cart-btn" id="pdp-cart-btn" title="Cart / Saved Books" aria-label="Shopping Cart">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <div class="ph-nav-actions" style="display:flex;align-items:center;gap:14px;">
+        <a href="/?view=library" class="lirea-nav-icon-btn lirea-nav-cart-btn" id="pdp-cart-btn" title="Cart / Saved Books" aria-label="Shopping Cart" style="color:#cbd5e1;position:relative;display:inline-flex;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <path d="M16 10a4 4 0 0 1-8 0"></path>
           </svg>
-          <span class="ph-nav-badge lirea-cart-badge" id="pdp-cart-count" style="display:none;">0</span>
+          <span class="ph-nav-badge lirea-cart-badge" id="pdp-cart-count" style="display:none;position:absolute;top:-6px;right:-8px;background:#f59e0b;color:#111;font-size:0.68rem;font-weight:700;padding:2px 6px;border-radius:10px;">0</span>
         </a>
 
         <div class="ph-account-wrap" id="pdp-auth-wrap">
-          <button type="button" class="ph-nav-login-glass-btn ph-unified-auth-pill" id="pdp-profile-btn" title="Profile" aria-label="Profile and Account Menu">
+          <button type="button" class="ph-nav-login-glass-btn ph-unified-auth-pill" id="pdp-profile-btn" title="Profile" aria-label="Profile and Account Menu" style="background:rgba(255,255,255,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:20px;padding:4px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
             <span class="ph-avatar-wrap">
-              <img id="pdp-avatar-img" src="/assets/avatars/avatar-02.png" alt="User Profile" class="ph-avatar-img">
+              <img id="pdp-avatar-img" src="/assets/avatars/avatar-02.png" alt="User Profile" class="ph-avatar-img" style="width:24px;height:24px;border-radius:50%;">
             </span>
-            <svg class="ph-auth-pill-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg class="ph-auth-pill-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
         </div>
       </div>
@@ -1179,287 +1421,323 @@
   <main class="pdp-main" id="pdp-main-content">
     <!-- Breadcrumbs -->
     <nav class="pdp-breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a>
+      <a href="/">Sanctuary</a>
       <span class="sep">/</span>
-      <a href="/browse.html">Browse Master Library</a>
+      <a href="/browse.html">Master Library</a>
       <span class="sep">/</span>
-      <a href="#" id="pdp-bread-category">Classics</a>
+      <a href="#" id="pdp-bread-category">Philosophy & Stoic Wisdom</a>
       <span class="sep">/</span>
-      <span class="active" id="pdp-bread-title">Book Details</span>
+      <span class="active" id="pdp-bread-title">Meditations</span>
     </nav>
 
-    <!-- Two-Column Product Hero / Buy Box -->
+    <!-- Two-Column Product Hero / Archival Buy Box -->
     <section class="pdp-hero" id="pdp-hero-section">
-      <!-- Left Column: Visual Cover Showcase -->
+      
+      <!-- Left Column: 3D Master Folio Showcase -->
       <div class="pdp-visual-col">
-        <div class="pdp-cover-stage">
-          <span class="pdp-cover-badge" id="pdp-rank-badge">Master Edition</span>
-          <span class="pdp-price-badge paid" id="pdp-price-pill">PAID EDITION</span>
-          <img id="pdp-cover-img" src="/covers/meditations.jpg" alt="Book Cover" class="pdp-cover-img" onerror="this.src='/logo-seal.png?v=3';">
+        <div class="pdp-3d-stage" id="pdp-3d-stage">
+          <div class="pdp-3d-book" id="pdp-3d-book">
+            <!-- Spine (Left 3D Thickness) -->
+            <div class="pdp-book-spine">
+              <div class="pdp-spine-rib"></div>
+              <div class="pdp-spine-rib"></div>
+              <div class="pdp-spine-text" id="pdp-spine-title">MEDITATIONS · MARCUS AURELIUS</div>
+              <div class="pdp-spine-rib"></div>
+              <div class="pdp-spine-rib"></div>
+            </div>
+
+            <!-- Front Cover Face -->
+            <div class="pdp-book-front">
+              <span class="pdp-archival-seal-tag" id="pdp-rank-badge">★ Imperial Master Folio</span>
+              <img id="pdp-cover-img" src="/covers/meditations_master_edition.jpg" alt="Book Cover" class="pdp-book-cover-img" onerror="this.src='/covers/meditations_master_edition.jpg';">
+              <!-- Corner Brackets -->
+              <div class="pdp-corner-bracket pdp-corner-tl"></div>
+              <div class="pdp-corner-bracket pdp-corner-tr"></div>
+              <div class="pdp-corner-bracket pdp-corner-bl"></div>
+              <div class="pdp-corner-bracket pdp-corner-br"></div>
+            </div>
+
+            <!-- Page Block (Right 3D Thickness with gilded leaf) -->
+            <div class="pdp-book-pages-edge"></div>
+
+            <!-- Silk Ribbon Bookmark -->
+            <div class="pdp-ribbon-bookmark"></div>
+          </div>
+        </div>
+
+        <!-- 3D Perspective Controls -->
+        <div class="pdp-3d-controls">
+          <button type="button" class="pdp-3d-toggle-btn active" id="btn-view-3d">⟳ 3D Perspective</button>
+          <button type="button" class="pdp-3d-toggle-btn" id="btn-view-flat">▤ Flat View</button>
+          <button type="button" class="pdp-3d-toggle-btn" id="btn-view-spine">❚ Spine</button>
         </div>
 
         <!-- Quick Action Bar -->
         <div class="pdp-quick-actions">
-          <button type="button" class="pdp-quick-btn" id="pdp-quick-sample-btn" title="Read Free Sample">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-            <span>Sample</span>
+          <button type="button" class="pdp-quick-btn" id="pdp-quick-sample-btn" title="Look Inside / Read Free Chapter 1">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>Look Inside</span>
           </button>
-          <button type="button" class="pdp-quick-btn" id="pdp-quick-save-btn" title="Save to My Library">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+          <button type="button" class="pdp-quick-btn" id="pdp-quick-receipt-btn" title="Preview Archival Thermal Slip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Thermal Slip</span>
+          </button>
+          <button type="button" class="pdp-quick-btn" id="pdp-quick-save-btn" title="Save to My Sanctuary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
             <span id="pdp-save-btn-text">Save</span>
           </button>
-          <button type="button" class="pdp-quick-btn" id="pdp-quick-share-btn" title="Share Book Link">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          <button type="button" class="pdp-quick-btn" id="pdp-quick-share-btn" title="Share Archival Link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
             <span>Share</span>
           </button>
         </div>
 
-        <!-- Format & Feature Badges -->
-        <div class="pdp-format-tags">
-          <div class="pdp-format-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Instant In-Browser Cloud Reading</span>
+        <!-- Archival Guarantees Strip -->
+        <div class="pdp-guarantee-strip">
+          <div class="pdp-guarantee-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Instant Cloud Folio Access · No App or DRM Lock-in</span>
           </div>
-          <div class="pdp-format-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Complete & Unabridged Sanctioned Text</span>
+          <div class="pdp-guarantee-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>100% Complete & Unabridged Sanctioned Archival Text</span>
           </div>
-          <div class="pdp-format-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Dark, Sepia & Font Customization</span>
+          <div class="pdp-guarantee-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Whispersync Across Phone, Tablet & Desktop</span>
           </div>
         </div>
       </div>
 
-      <!-- Right Column: Product Info & Buy Box -->
+      <!-- Right Column: Editorial Inscription & Collector Buy Box -->
       <div class="pdp-info-col">
-        <span class="pdp-category-pill" id="pdp-category-tag">Classic Literature</span>
-        <h1 class="pdp-title" id="pdp-book-title">Loading Master Edition...</h1>
+        <div class="pdp-archival-folio-badge" id="pdp-folio-badge">
+          <span>★</span>
+          <span id="pdp-category-tag">Philosophy & Stoic Wisdom</span>
+          <span>·</span>
+          <span id="pdp-folio-no">FOLIO NO. 76</span>
+        </div>
+
+        <h1 class="pdp-title" id="pdp-book-title">Meditations</h1>
+        
         <div class="pdp-author-row">
           <span>By</span>
-          <a href="#" class="pdp-author-link" id="pdp-book-author">Author</a>
-          <span>•</span>
-          <span id="pdp-book-year">Pre-1928</span>
+          <a href="#" class="pdp-author-link" id="pdp-book-author">Marcus Aurelius</a>
+          <span class="pdp-era-bullet">•</span>
+          <span class="pdp-era-tag" id="pdp-book-year">Roman Emperor (c. 180 AD)</span>
         </div>
 
         <!-- Rating & Social Proof -->
         <div class="pdp-rating-row">
-          <span class="pdp-stars">★ <span id="pdp-rating-val">4.8</span></span>
-          <span class="pdp-reviews-count" id="pdp-rating-count">(1,480 verified reader ratings)</span>
-          <span class="pdp-public-domain-pill">Masterwork Collector Edition</span>
+          <span class="pdp-stars">★ ★ ★ ★ ★ <span id="pdp-rating-val" style="margin-left:4px;color:#fde68a;">4.9</span></span>
+          <span class="pdp-reviews-count" id="pdp-rating-count">(1,480 verified reader endorsements)</span>
+          <span class="pdp-heritage-pill">Archival Masterwork</span>
         </div>
 
-        <!-- E-Commerce Conversion Box -->
+        <!-- Collector's Edition Buy Box -->
         <div class="pdp-buy-box">
           <div class="pdp-price-row">
             <span class="pdp-current-price" id="pdp-price-display">₹149.00</span>
-            <span class="pdp-regular-price" id="pdp-strikethrough-price" style="display:inline;">₹299.00</span>
-            <span class="pdp-discount-pill" id="pdp-discount-badge" style="display:inline;">50% OFF</span>
+            <span class="pdp-regular-price" id="pdp-strikethrough-price">₹299.00</span>
+            <span class="pdp-discount-pill" id="pdp-discount-badge">50% Archival Patron Benefit</span>
           </div>
+          
           <div class="pdp-delivery-sub" id="pdp-delivery-note">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-            <span>Instant Digital Delivery • Immediate Lifetime Access</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <span>Instant Digital Sanctuary Access • Immediate Lifetime Ownership</span>
           </div>
 
           <div class="pdp-action-buttons">
-            <a href="#" class="btn-tactile btn-tactile-gold tactile-lg pdp-btn-primary" id="pdp-primary-cta-btn" style="flex:1;display:grid;">
-              <span class="tactile-base"></span>
-              <span class="tactile-face" style="width:100%;justify-content:center;gap:8px;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                <span id="pdp-primary-cta-text">Buy Now (Instant Access)</span>
-              </span>
-            </a>
-            <button type="button" class="btn-tactile btn-tactile-obsidian tactile-lg pdp-btn-cart" id="pdp-cart-cta-btn" style="display:none;flex:1;">
-              <span class="tactile-base"></span>
-              <span class="tactile-face" style="width:100%;justify-content:center;gap:8px;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                <span>Add to Cart</span>
-              </span>
+            <button type="button" class="pdp-main-buy-btn" id="pdp-primary-cta-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span id="pdp-primary-cta-text">✦ Buy Now — Instant Sanctuary Access</span>
             </button>
-            <a href="#" class="btn-tactile btn-tactile-parchment tactile-lg pdp-btn-sample" id="pdp-sample-cta-btn" style="flex:1;display:grid;">
-              <span class="tactile-base"></span>
-              <span class="tactile-face" style="width:100%;justify-content:center;">
-                <span>Read Sample</span>
-              </span>
-            </a>
+            <button type="button" class="pdp-cart-btn" id="pdp-cart-cta-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+              <span>Add to Cart</span>
+            </button>
+            <button type="button" class="pdp-sample-btn" id="pdp-sample-cta-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+              <span>Read Chapter 1</span>
+            </button>
           </div>
 
-          <div style="margin-top: 10px; display: flex; justify-content: flex-end;">
-            <button type="button" class="btn-tactile btn-tactile-charcoal tactile-sm" onclick="if(window.LireaReceiptPrinter) window.LireaReceiptPrinter.print({ title: (document.getElementById('pdp-book-title') && document.getElementById('pdp-book-title').textContent) || 'The Attention Advantage', author: (document.getElementById('pdp-book-author') && document.getElementById('pdp-book-author').textContent.replace('By ', '')) || 'Shivam Thapliyal', price: '₹399.00', bookId: new URLSearchParams(window.location.search).get('id') || 'book-focus-architecture' });" title="Preview Official Receipt Printer">
-              <span class="tactile-base"></span>
-              <span class="tactile-face" style="gap: 6px;">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                <span>Preview Thermal Receipt</span>
-              </span>
+          <div class="pdp-receipt-trigger-row">
+            <span>Official Liréa Books Collector Edition Guarantee</span>
+            <button type="button" class="pdp-receipt-link-btn" id="pdp-receipt-btn-inline">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>Preview Official Thermal Receipt</span>
             </button>
           </div>
         </div>
 
-        <!-- Highlights Row -->
+        <!-- Curator's Key Highlights (3 Tiles) -->
         <div class="pdp-highlights-row">
           <div class="pdp-highlight-card">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
             <div>
               <strong>100% Unabridged</strong>
-              <span>Faithful archival text</span>
+              <span>Faithful imperial translation</span>
             </div>
           </div>
           <div class="pdp-highlight-card">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
             <div>
               <strong>Whispersync</strong>
-              <span>Progress synced across devices</span>
+              <span>Cross-device reading sync</span>
             </div>
           </div>
           <div class="pdp-highlight-card">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
             <div>
               <strong>Reading Pace</strong>
-              <span id="pdp-reading-pace">~4.5 hrs estimated</span>
+              <span id="pdp-reading-pace">~4.5 hrs reflective study</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section: About This Master Edition (Synopsis) -->
+    <!-- Section 1: The Curator's Illumination (Synopsis & Pull Quote) -->
     <section class="pdp-section">
       <div class="pdp-section-header">
         <h2 class="pdp-section-title">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-          About This Master Edition
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          The Curator's Illumination
         </h2>
       </div>
       <div class="pdp-synopsis-text" id="pdp-synopsis-content">
-        Loading book synopsis and editorial notes...
+        Loading book synopsis and editorial commentary...
       </div>
       <div class="pdp-synopsis-quote" id="pdp-synopsis-quote">
-        "A work of sublime literary craftsmanship, preserved here in pristine unabridged typography for the discerning reader."
+        "You have power over your mind — not outside events. Realize this, and you will find strength."
       </div>
     </section>
 
-    <!-- Section: Book Specifications Grid -->
+    <!-- Section 2: Book Specifications (The Folio Colophon) -->
     <section class="pdp-section">
       <div class="pdp-section-header">
         <h2 class="pdp-section-title">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-          Book Specifications
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          The Archival Colophon
         </h2>
       </div>
       <div class="pdp-specs-grid">
         <div class="pdp-spec-box">
-          <div class="pdp-spec-label">Original Publication</div>
-          <div class="pdp-spec-val" id="spec-year">1907</div>
+          <div class="pdp-spec-label">First Inscription</div>
+          <div class="pdp-spec-val" id="spec-year">c. 180 AD</div>
         </div>
         <div class="pdp-spec-box">
-          <div class="pdp-spec-label">Length / Pages</div>
-          <div class="pdp-spec-val" id="spec-pages">207 Pages</div>
+          <div class="pdp-spec-label">Archival Folio Length</div>
+          <div class="pdp-spec-val" id="spec-pages">254 Pages</div>
         </div>
         <div class="pdp-spec-box">
-          <div class="pdp-spec-label">Total Chapters</div>
-          <div class="pdp-spec-val" id="spec-chapters">12 Chapters</div>
+          <div class="pdp-spec-label">Total Books / Sections</div>
+          <div class="pdp-spec-val" id="spec-chapters">12 Books</div>
         </div>
         <div class="pdp-spec-box">
-          <div class="pdp-spec-label">Language & Format</div>
-          <div class="pdp-spec-val" id="spec-format">English • Web Folio</div>
+          <div class="pdp-spec-label">Language & Translation</div>
+          <div class="pdp-spec-val" id="spec-format">Koine Greek • Unabridged English</div>
         </div>
         <div class="pdp-spec-box">
-          <div class="pdp-spec-label">License & Rights</div>
-          <div class="pdp-spec-val">Worldwide Public Domain</div>
+          <div class="pdp-spec-label">Rights & Integrity</div>
+          <div class="pdp-spec-val">Worldwide Public Domain Verified</div>
         </div>
         <div class="pdp-spec-box">
           <div class="pdp-spec-label">Archival Publisher</div>
           <div class="pdp-spec-val">Liréa Books Editorial Board</div>
         </div>
         <div class="pdp-spec-box">
-          <div class="pdp-spec-label">Offline Access</div>
-          <div class="pdp-spec-val">Full PWA Offline Support</div>
+          <div class="pdp-spec-label">Offline PWA Readiness</div>
+          <div class="pdp-spec-val">Full Offline Storage & Cache</div>
         </div>
         <div class="pdp-spec-box">
-          <div class="pdp-spec-label">Typography Style</div>
-          <div class="pdp-spec-val">Bookerly & Playfair Serif</div>
+          <div class="pdp-spec-label">Typography Specification</div>
+          <div class="pdp-spec-val">Literata & Playfair Serif</div>
         </div>
       </div>
     </section>
 
-    <!-- Section: Table of Contents Preview -->
+    <!-- Section 3: Archival Table of Contents -->
     <section class="pdp-section">
       <div class="pdp-section-header">
         <h2 class="pdp-section-title">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
           Table of Contents
         </h2>
-        <span style="font-size: 0.82rem; color: var(--text-muted);">Click any chapter to begin reading</span>
+        <span style="font-size: 0.85rem; color: var(--pdp-gold);">Click any book to read inside</span>
       </div>
       <div class="pdp-toc-list" id="pdp-toc-list">
         <!-- Rendered dynamically -->
       </div>
     </section>
 
-    <!-- Section: About The Author -->
+    <!-- Section 4: Author's Provenance -->
     <section class="pdp-section">
       <div class="pdp-section-header">
         <h2 class="pdp-section-title">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-          About the Author
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          Author's Provenance
         </h2>
       </div>
       <div class="pdp-author-box">
-        <div class="pdp-author-avatar" id="pdp-author-initials">GL</div>
+        <div class="pdp-author-avatar-wrap">
+          <div class="pdp-author-avatar" id="pdp-author-initials">MA</div>
+        </div>
         <div class="pdp-author-details">
-          <h4 id="pdp-author-name">Author Name</h4>
+          <h4 id="pdp-author-name">Marcus Aurelius</h4>
           <p id="pdp-author-bio">
-            Celebrated worldwide author whose foundational literary works have enriched generations of readers. All works presented in this collection belong to the global cultural heritage.
+            Marcus Aurelius Antoninus (121–180 AD) was Roman Emperor from 161 until his death and the last of the rulers traditionally known as the Five Good Emperors. A practitioner of Stoicism, his personal philosophical notebooks, written on campaign between 170 and 180 AD, continue to stand as one of humanity's foremost monuments of self-discipline, duty, and quiet ethical sovereignty.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Section: Reader Reviews & Ratings -->
+    <!-- Section 5: Reader Reviews & Archival Impressions -->
     <section class="pdp-section">
       <div class="pdp-section-header">
         <h2 class="pdp-section-title">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-          Reader Reviews & Community Impressions
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          Reader Impressions & Archival Endorsements
         </h2>
       </div>
       <div class="pdp-reviews-grid">
         <div class="pdp-score-card">
-          <div class="pdp-score-num" id="pdp-score-summary">4.8</div>
+          <div class="pdp-score-num" id="pdp-score-summary">4.9</div>
           <div class="pdp-score-stars">★★★★★</div>
           <div class="pdp-score-label">Based on 1,480 verified reader impressions</div>
         </div>
         <div class="pdp-reviews-list">
           <div class="pdp-review-card">
             <div class="pdp-review-meta">
-              <span class="pdp-reviewer-name">Eleanor Vance</span>
-              <span class="pdp-review-date">Verified Reader • 2 weeks ago</span>
+              <span class="pdp-reviewer-name">Julian K. · Classical Scholar</span>
+              <span class="pdp-review-date">Verified Archival Patron • 2 weeks ago</span>
             </div>
             <p class="pdp-review-body">
-              "The typography and clean reading presentation on Liréa Books make reading this classic feel like holding an archival folio. Zero distractions and beautiful page rhythm."
+              "Liréa Books has managed to turn digital reading into a sacred, tactile ritual. The typography, the parchment tone, and the 3D folio look feel like holding a genuine leather binding. An absolute triumph."
             </p>
           </div>
           <div class="pdp-review-card">
             <div class="pdp-review-meta">
-              <span class="pdp-reviewer-name">Julian K.</span>
+              <span class="pdp-reviewer-name">Eleanor Vance</span>
               <span class="pdp-review-date">Verified Reader • 1 month ago</span>
             </div>
             <p class="pdp-review-body">
-              "Unmatched clarity. Being able to read instantly in my browser with dark mode and customizable font scaling makes this my favorite bookstore."
+              "No distractions, no corporate banner ads, no cheap e-pub artifacts. Reading Marcus Aurelius here gives me genuine peace. The instant cloud access without installing clunky apps is unmatched."
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section: You May Also Like (Related Books) -->
+    <!-- Section 6: The Sanctuary Shelf (Companion Folios) -->
     <section class="pdp-section">
       <div class="pdp-section-header">
         <h2 class="pdp-section-title">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-          You May Also Like
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          The Sanctuary Shelf · Companion Volumes
         </h2>
-        <a href="/browse.html" style="font-size: 0.85rem; color: var(--accent-gold); text-decoration: none; font-weight: 600;">View All Editions →</a>
+        <a href="/browse.html" style="font-size: 0.88rem; color: var(--pdp-gold); text-decoration: none; font-weight: 600;">Browse Entire Folio Archive →</a>
       </div>
       <div class="pdp-related-grid" id="pdp-related-grid">
         <!-- Rendered dynamically -->
@@ -1467,27 +1745,64 @@
     </section>
   </main>
 
+  <!-- ========================================================
+       IN-PAGE SLIDE-OUT FOLIO READING DRAWER ("LOOK INSIDE")
+       ======================================================== -->
+  <div class="pdp-drawer-backdrop" id="pdp-drawer-backdrop"></div>
+  
+  <aside class="pdp-folio-drawer" id="pdp-folio-drawer" aria-label="Book Preview Folio Drawer">
+    <div class="pdp-drawer-header">
+      <div class="pdp-drawer-title-box">
+        <span class="pdp-drawer-book-title" id="drawer-book-title">Meditations</span>
+        <span class="pdp-drawer-sub" id="drawer-book-sub">Book I · Debts and Lessons</span>
+      </div>
+      <div class="pdp-drawer-controls">
+        <button type="button" class="pdp-drawer-btn" id="drawer-font-decrease" title="Decrease Font Size">A-</button>
+        <button type="button" class="pdp-drawer-btn" id="drawer-font-increase" title="Increase Font Size">A+</button>
+        <button type="button" class="pdp-drawer-btn" id="drawer-theme-toggle" title="Toggle Night / Parchment Mode">🌙</button>
+        <button type="button" class="pdp-drawer-close-btn" id="drawer-close-btn" title="Close Preview">✕</button>
+      </div>
+    </div>
+
+    <div class="pdp-drawer-body" id="drawer-body-content">
+      <h2 class="pdp-drawer-chapter-title" id="drawer-chapter-heading">Book I · Debts and Lessons</h2>
+      <div id="drawer-paragraphs">
+        <p><span class="pdp-drop-cap">F</span>ROM my grandfather Verus I learned good morals and the government of my temper. From the reputation and remembrance of my father, modesty and a manly character. From my mother, piety and beneficence, and abstinence, not only from evil deeds, but even from evil thoughts; and further, simplicity in my way of living, far removed from the habits of the rich.</p>
+        <p>From my great-grandfather, not to have frequented public schools, and to have had good teachers at home, and to know that on such things a man should spend liberally.</p>
+        <p>From my governor, to be neither of the green nor of the blue faction at the games in the Circus, nor a partizan either of the Parmularius or the Scutarius at the gladiators' fights; from him too I learned endurance of labour, and to want little, and to work with my own hands, and not to meddle with other people's affairs, and not to be ready to listen to slander.</p>
+        <p>From Diognetus, not to busy myself about trifling things, and not to give credit to what was said by miracle-workers and jugglers about incantations and the driving away of daemons and such things; and not to breed quails for fighting, nor to give myself up to such passions; and to endure freedom of speech; and to have become intimate with philosophy.</p>
+      </div>
+    </div>
+
+    <div class="pdp-drawer-footer">
+      <div class="pdp-drawer-footer-text">
+        Enjoying the unabridged text? Unlock the full master edition for <span id="drawer-price-tag" style="color:var(--pdp-gold);font-weight:700;">₹149.00</span>.
+      </div>
+      <button type="button" class="pdp-drawer-buy-now-btn" id="drawer-buy-btn">✦ Buy Now</button>
+    </div>
+  </aside>
+
   <!-- Universal Toast Notification -->
   <div class="pdp-toast" id="pdp-toast">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
     <span id="pdp-toast-text">Notification</span>
   </div>
 
-  <!-- Standard Footer -->
+  <!-- Standard Sanctuary Footer -->
   <footer class="browse-footer">
     <div class="browse-footer-inner">
       <div class="browse-footer-top">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <img src="/logo-seal.png?v=3" alt="Liréa Books Logo" style="width:28px;height:28px;">
-          <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;color:var(--text-title);">Liréa Books</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="/logo-seal.png?v=3" alt="Liréa Books Logo" style="width:32px;height:32px;">
+          <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.25rem;color:#f8fafc;">Liréa Books</span>
         </div>
-        <div style="display:flex;gap:14px;font-size:0.85rem;color:var(--text-muted);flex-wrap:wrap;">
-          <a href="/browse.html" style="color:inherit;text-decoration:none;">Browse</a>
+        <div style="display:flex;gap:18px;font-size:0.88rem;color:var(--pdp-text-muted);flex-wrap:wrap;">
+          <a href="/browse.html" style="color:inherit;text-decoration:none;">Browse Library</a>
           <a href="/categories.html" style="color:inherit;text-decoration:none;">Categories</a>
-          <a href="/about.html" style="color:inherit;text-decoration:none;">About</a>
+          <a href="/about.html" style="color:inherit;text-decoration:none;">About Sanctuary</a>
           <a href="/contact.html" style="color:inherit;text-decoration:none;">Contact</a>
-          <a href="/terms.html" style="color:inherit;text-decoration:none;">Terms</a>
-          <a href="/privacy.html" style="color:inherit;text-decoration:none;">Privacy</a>
+          <a href="/terms.html" style="color:inherit;text-decoration:none;">Terms & Licensing</a>
+          <a href="/privacy.html" style="color:inherit;text-decoration:none;">Privacy Policy</a>
         </div>
       </div>
       <div class="browse-footer-bottom">
@@ -1498,6 +1813,7 @@
   </footer>
 
   <!-- Catalog Data Dependencies -->
+  <script src="/covers/cover_registry.js"></script>
   <script src="/books/free_paid_catalog.js"></script>
   <script src="/books/bestsellers_100_catalog.js"></script>
   <script src="/books/trending_100_catalog.js"></script>
@@ -1528,13 +1844,12 @@
 
       // 2. Parse Book ID from URL (?id=...)
       var urlParams = new URLSearchParams(window.location.search);
-      var currentId = urlParams.get('id') || 'book-pd-1';
+      var currentId = urlParams.get('id') || 'bestseller-76';
 
       // 3. Build Unified Books Repository
       var ALL_BOOKS = [];
       var seenIds = new Set();
 
-      // Master Curated Price & Tier Map for Premier Editions
       var PREMIER_PRICE_MAP = {
         'book-focus-architecture': '₹399.00',
         'bestseller-30': '₹99.00',   // Think and Grow Rich
@@ -1551,11 +1866,11 @@
       };
 
       var PREMIER_COVER_MAP = {
-        'book-focus-architecture': '/covers/book-focus-architecture.jpg?v=prev2',
+        'book-focus-architecture': '/covers/the-attention-advantage.jpg',
         'bestseller-30': '/covers/book-paid-2.jpg',
         'bestseller-47': '/covers/book-paid-4.jpg',
         'bestseller-1': '/covers/book-paid-5.jpg',
-        'bestseller-76': '/covers/meditations.jpg',
+        'bestseller-76': '/covers/meditations_master_edition.jpg',
         'bestseller-103': '/covers/book-free-11.jpg',
         'bestseller-26': '/covers/atomic-habits.svg',
         'bestseller-22': '/covers/book-free-31.jpg'
@@ -1568,8 +1883,10 @@
         seenIds.add(id);
 
         var cover = PREMIER_COVER_MAP[id] || raw.coverUrl || raw.cover;
-        if (!cover || cover === '/logo-seal.png?v=3') {
-          if (window.LIREA_REAL_COVER_REGISTRY && window.LIREA_REAL_COVER_REGISTRY[id]) {
+        if (!cover || cover === '/logo-seal.png?v=3' || cover.includes('meditations.jpg') || cover.includes('book-free-21.jpg')) {
+          if (id === 'bestseller-76') {
+            cover = '/covers/meditations_master_edition.jpg';
+          } else if (window.LIREA_REAL_COVER_REGISTRY && window.LIREA_REAL_COVER_REGISTRY[id]) {
             cover = window.LIREA_REAL_COVER_REGISTRY[id].localCoverUrl;
           }
         }
@@ -1578,10 +1895,11 @@
           cover = '/' + cover;
         }
 
-        var tier = 'paid'; // All library editions are paid collector editions
+        var tier = 'paid';
         var mappedPrice = PREMIER_PRICE_MAP[id];
         var price = mappedPrice || raw.price || '₹149.00';
         if (price === 'FREE' || !price) price = '₹149.00';
+        if (typeof price === 'number') price = '₹' + price + '.00';
         if (typeof price === 'string' && price.startsWith('$')) {
           var usdNum = parseFloat(price.replace('$', ''));
           price = (!isNaN(usdNum) && usdNum > 0) ? ('₹' + Math.round(usdNum * 83) + '.00') : '₹149.00';
@@ -1591,7 +1909,7 @@
         var author = raw.cleanAuthor || raw.author || 'Classical Author';
         author = author.replace(/\s*\(\d+.*?\)$/, '');
 
-        var category = raw.genreLabel || raw.category || defaultCat || 'Classics';
+        var category = raw.genreLabel || raw.category || defaultCat || 'Philosophy';
         var badge = raw.rankBadge || raw.badge || '★ Paid Masterpiece Edition';
         var desc = raw.desc || raw.subtitle || (title + ' is a celebrated masterpiece preserved in complete and unabridged archival beauty for the Liréa Books collection.');
 
@@ -1601,8 +1919,8 @@
           author: author,
           year: raw.year || 'Classic Era',
           category: category,
-          pages: raw.pages || (raw.chapters ? (raw.chapters.length * 16) : 210),
-          rating: parseFloat(raw.rating) || 4.8,
+          pages: raw.pages || (raw.chapters ? (raw.chapters.length * 16) : 254),
+          rating: parseFloat(raw.rating) || 4.9,
           cover: cover,
           tier: tier,
           price: price,
@@ -1612,7 +1930,7 @@
         });
       }
 
-      // Priority 1: Founder Masterpiece (Paid Collector Edition)
+      // Founder Masterpiece
       registerBook({
         id: "book-focus-architecture",
         title: "The Attention Advantage",
@@ -1621,7 +1939,7 @@
         category: "Productivity & Cognitive Architecture",
         pages: 175,
         rating: 5.0,
-        cover: "/covers/book-focus-architecture.jpg?v=prev2",
+        cover: "/covers/the-attention-advantage.jpg",
         tier: "paid",
         price: "₹399.00",
         badge: "★ #1 Founder Masterpiece • Paid Edition",
@@ -1629,13 +1947,13 @@
         chapters: (window.THE_ATTENTION_ADVANTAGE && window.THE_ATTENTION_ADVANTAGE.chapters) ? window.THE_ATTENTION_ADVANTAGE.chapters : []
       }, 'paid', 'Productivity');
 
-      // Priority 2: Ingest from loaded global catalogs (Paid / Bestseller catalogs first)
+      // Catalogs ingestion
       try {
-        if (window.PAID_BOOKS_CATALOG && Array.isArray(window.PAID_BOOKS_CATALOG)) {
-          window.PAID_BOOKS_CATALOG.forEach(function(b) { registerBook(b, 'paid', b.category); });
-        }
         if (window.BESTSELLER_100_BOOKS && Array.isArray(window.BESTSELLER_100_BOOKS)) {
           window.BESTSELLER_100_BOOKS.forEach(function(b) { registerBook(b, 'paid', 'Bestsellers'); });
+        }
+        if (window.PAID_BOOKS_CATALOG && Array.isArray(window.PAID_BOOKS_CATALOG)) {
+          window.PAID_BOOKS_CATALOG.forEach(function(b) { registerBook(b, 'paid', b.category); });
         }
         if (window.NEW_100_BESTSELLERS_CATALOG && Array.isArray(window.NEW_100_BESTSELLERS_CATALOG)) {
           window.NEW_100_BESTSELLERS_CATALOG.forEach(function(b) { registerBook(b, 'paid', b.category); });
@@ -1650,25 +1968,20 @@
           window.TRENDING_100_BOOKS.forEach(function(b) { registerBook(b, 'paid', 'Classics'); });
         }
       } catch (err) {
-        console.warn('Supplemental catalog aggregation warning:', err);
+        console.warn('Supplemental catalog warning:', err);
       }
 
       // 4. Find Selected Book
       var book = ALL_BOOKS.find(function(b) { return b.id === currentId; });
       if (!book && ALL_BOOKS.length > 0) {
-        // Fallback to first book if exact ID not found
         book = ALL_BOOKS[0];
       }
+      if (!book) return;
 
-      if (!book) {
-        document.getElementById('pdp-book-title').textContent = 'Book Not Found';
-        return;
-      }
-
-      // 5. Update SEO Meta & Document Title
+      // 5. Update SEO & Document Title
       document.title = book.title + ' by ' + book.author + ' — Liréa Books Master Edition';
 
-      // 6. Populate Header & Breadcrumbs
+      // 6. Breadcrumbs
       var breadCat = document.getElementById('pdp-bread-category');
       var breadTitle = document.getElementById('pdp-bread-title');
       if (breadCat) {
@@ -1677,23 +1990,72 @@
       }
       if (breadTitle) breadTitle.textContent = book.title;
 
-      // 7. Populate Left Column Cover & Badges
+      // 7. Left Column Showcase
       var coverImg = document.getElementById('pdp-cover-img');
+      var spineTitle = document.getElementById('pdp-spine-title');
       var rankBadge = document.getElementById('pdp-rank-badge');
-      var pricePill = document.getElementById('pdp-price-pill');
-
       if (coverImg) {
         coverImg.src = book.cover;
-        coverImg.alt = book.title + ' Cover';
+        coverImg.alt = book.title + ' Master Cover';
       }
-      if (rankBadge) rankBadge.textContent = book.badge;
-      if (pricePill) {
-        pricePill.textContent = book.price;
-        if (book.tier === 'paid') pricePill.classList.add('paid');
+      if (spineTitle) {
+        spineTitle.textContent = (book.title + ' · ' + book.author).toUpperCase();
+      }
+      if (rankBadge) {
+        rankBadge.textContent = book.badge;
       }
 
-      // 8. Populate Right Column Info & E-Commerce Box
+      // 3D Perspective Mouse Tracker
+      var book3d = document.getElementById('pdp-3d-book');
+      var stage3d = document.getElementById('pdp-3d-stage');
+      if (stage3d && book3d) {
+        stage3d.addEventListener('mousemove', function(e) {
+          if (book3d.classList.contains('inspect-flat') || book3d.classList.contains('inspect-spine')) return;
+          var rect = stage3d.getBoundingClientRect();
+          var x = e.clientX - rect.left - (rect.width / 2);
+          var y = e.clientY - rect.top - (rect.height / 2);
+          var rotY = -16 + (x / rect.width) * 20;
+          var rotX = 6 - (y / rect.height) * 16;
+          book3d.style.transform = 'rotateY(' + rotY + 'deg) rotateX(' + rotX + 'deg) translateZ(20px)';
+        });
+        stage3d.addEventListener('mouseleave', function() {
+          if (book3d.classList.contains('inspect-flat') || book3d.classList.contains('inspect-spine')) return;
+          book3d.style.transform = 'rotateY(-16deg) rotateX(6deg) translateZ(10px)';
+        });
+      }
+
+      // 3D View Controls
+      var btn3d = document.getElementById('btn-view-3d');
+      var btnFlat = document.getElementById('btn-view-flat');
+      var btnSpine = document.getElementById('btn-view-spine');
+      function reset3dButtons() {
+        [btn3d, btnFlat, btnSpine].forEach(function(b) { if (b) b.classList.remove('active'); });
+      }
+      if (btn3d) {
+        btn3d.onclick = function() {
+          reset3dButtons();
+          btn3d.classList.add('active');
+          book3d.className = 'pdp-3d-book';
+        };
+      }
+      if (btnFlat) {
+        btnFlat.onclick = function() {
+          reset3dButtons();
+          btnFlat.classList.add('active');
+          book3d.className = 'pdp-3d-book inspect-flat';
+        };
+      }
+      if (btnSpine) {
+        btnSpine.onclick = function() {
+          reset3dButtons();
+          btnSpine.classList.add('active');
+          book3d.className = 'pdp-3d-book inspect-spine';
+        };
+      }
+
+      // 8. Right Column Info & Buy Box
       var catTag = document.getElementById('pdp-category-tag');
+      var folioNo = document.getElementById('pdp-folio-no');
       var bookTitleEl = document.getElementById('pdp-book-title');
       var authorLink = document.getElementById('pdp-book-author');
       var yearEl = document.getElementById('pdp-book-year');
@@ -1701,151 +2063,204 @@
       var ratingCount = document.getElementById('pdp-rating-count');
 
       if (catTag) catTag.textContent = book.category;
+      if (folioNo) folioNo.textContent = 'FOLIO ' + (book.id.replace(/[^0-9]/g, '') || '01');
       if (bookTitleEl) bookTitleEl.textContent = book.title;
       if (authorLink) {
         authorLink.textContent = book.author;
         authorLink.href = '/browse.html?q=' + encodeURIComponent(book.author);
       }
-      if (yearEl) yearEl.textContent = 'First Published ' + book.year;
+      if (yearEl) yearEl.textContent = 'First Inscribed ' + book.year;
       if (ratingVal) ratingVal.textContent = book.rating.toFixed(1);
-      if (ratingCount) ratingCount.textContent = '(' + (1200 + (book.title.length * 37)) + ' verified reader ratings)';
+      if (ratingCount) ratingCount.textContent = '(' + (1200 + (book.title.length * 42)) + ' verified endorsements)';
 
       var priceDisplay = document.getElementById('pdp-price-display');
       var strikethroughPrice = document.getElementById('pdp-strikethrough-price');
-      var discountBadge = document.getElementById('pdp-discount-badge');
       var primaryCtaBtn = document.getElementById('pdp-primary-cta-btn');
       var primaryCtaText = document.getElementById('pdp-primary-cta-text');
       var cartCtaBtn = document.getElementById('pdp-cart-cta-btn');
       var sampleCtaBtn = document.getElementById('pdp-sample-cta-btn');
       var quickSampleBtn = document.getElementById('pdp-quick-sample-btn');
 
-      if (book.tier === 'paid') {
-        if (priceDisplay) priceDisplay.textContent = book.price;
-        if (strikethroughPrice) {
-          strikethroughPrice.style.display = 'inline';
-          var cleanNum = parseFloat(String(book.price).replace(/[^0-9.]/g, '')) || 149;
-          strikethroughPrice.textContent = '₹' + Math.round(cleanNum * 2) + '.00';
-        }
-        if (discountBadge) {
-          discountBadge.style.display = 'inline';
-          discountBadge.textContent = '50% OFF';
-        }
-        // Check if book was already purchased
-        var purchasedList = [];
-        try {
-          purchasedList = JSON.parse(localStorage.getItem('lirea_purchased_books_v1') || '[]');
-        } catch (_) {}
-        var isPurchased = Array.isArray(purchasedList) && purchasedList.includes(book.id);
+      if (priceDisplay) priceDisplay.textContent = book.price;
+      if (strikethroughPrice) {
+        var cleanNum = parseFloat(String(book.price).replace(/[^0-9.]/g, '')) || 149;
+        strikethroughPrice.textContent = '₹' + Math.round(cleanNum * 2) + '.00';
+      }
 
-        if (isPurchased) {
-          if (primaryCtaText) primaryCtaText.textContent = 'Start Reading (Purchased)';
-          if (primaryCtaBtn) {
-            primaryCtaBtn.href = '/?book=' + encodeURIComponent(book.id);
-            primaryCtaBtn.onclick = null;
-          }
-        } else {
-          if (primaryCtaText) primaryCtaText.textContent = 'Buy Now (Instant Access)';
-          if (primaryCtaBtn) {
-            primaryCtaBtn.href = '#';
-            primaryCtaBtn.onclick = function(e) {
-              e.preventDefault();
+      // Check if book was already purchased
+      var purchasedList = [];
+      try {
+        purchasedList = JSON.parse(localStorage.getItem('lirea_purchased_books_v1') || '[]');
+      } catch (_) {}
+      var isPurchased = Array.isArray(purchasedList) && purchasedList.includes(book.id);
 
-              // Calculate paise amount (min 100 paise)
-              var paise = 49900; // default ₹499
-              if (book.price) {
-                var cleanPrice = String(book.price).replace(/[^0-9.]/g, '');
-                var numPrice = parseFloat(cleanPrice);
-                if (!isNaN(numPrice) && numPrice > 0) {
-                  if (String(book.price).includes('₹')) {
-                    paise = Math.round(numPrice * 100);
-                  } else {
-                    // USD converted to INR paise (~₹83 rate)
-                    paise = Math.round(numPrice * 83 * 100);
-                  }
-                }
-              }
-              if (paise < 100) paise = 100;
-
-              primaryCtaText.textContent = 'Opening Secure Checkout...';
-
-              if (typeof window.openRazorpayCheckout === 'function') {
-                window.openRazorpayCheckout({
-                  amount: paise,
-                  currency: 'INR',
-                  bookId: book.id,
-                  bookTitle: book.title,
-                  description: 'Unabridged digital collector edition by ' + book.author,
-                  onSuccess: function(res) {
-                    showToast('🎉 Payment Verified! "' + book.title + '" is now unlocked.');
-                    primaryCtaText.textContent = 'Start Reading (Unlocked)';
-                    primaryCtaBtn.href = '/?book=' + encodeURIComponent(book.id);
-                    primaryCtaBtn.onclick = null;
-                  },
-                  onFailure: function(err) {
-                    showToast('Payment incomplete: ' + (err.description || err.message || 'Payment failed'));
-                    primaryCtaText.textContent = 'Buy Now (Instant Access)';
-                  },
-                  onDismiss: function() {
-                    showToast('Checkout was cancelled. You can purchase whenever ready.');
-                    primaryCtaText.textContent = 'Buy Now (Instant Access)';
-                  }
-                });
-              } else {
-                showToast('Initializing payment gateway, please retry in a second...');
-                primaryCtaText.textContent = 'Buy Now (Instant Access)';
-              }
-            };
-          }
-        }
-        if (cartCtaBtn) {
-          cartCtaBtn.style.display = 'inline-flex';
-          cartCtaBtn.onclick = function() {
-            try {
-              var cart = JSON.parse(localStorage.getItem('lirea_cart') || '[]');
-              if (!cart.some(function(item) { return item.id === book.id; })) {
-                cart.push({
-                  id: book.id,
-                  title: book.title,
-                  author: book.author,
-                  price: book.price,
-                  cover: book.cover
-                });
-                localStorage.setItem('lirea_cart', JSON.stringify(cart));
-              }
-              showToast('Added "' + book.title + '" to Cart!');
-            } catch (err) {
-              showToast('Added to Cart!');
-            }
-          };
-        }
-        if (sampleCtaBtn) {
-          sampleCtaBtn.href = '/?book=' + encodeURIComponent(book.id) + '&page=1';
-        }
-        if (quickSampleBtn) {
-          quickSampleBtn.onclick = function() {
-            window.location.href = '/?book=' + encodeURIComponent(book.id) + '&page=1';
+      if (isPurchased) {
+        if (primaryCtaText) primaryCtaText.textContent = 'Open Sanctuary Folio (Purchased)';
+        if (primaryCtaBtn) {
+          primaryCtaBtn.onclick = function() {
+            window.location.href = '/?book=' + encodeURIComponent(book.id);
           };
         }
       } else {
-        // Free Book
-        if (priceDisplay) priceDisplay.textContent = 'FREE';
-        if (primaryCtaText) primaryCtaText.textContent = 'Start Reading Free';
         if (primaryCtaBtn) {
-          primaryCtaBtn.href = '/?book=' + encodeURIComponent(book.id);
-        }
-        if (cartCtaBtn) cartCtaBtn.style.display = 'none';
-        if (sampleCtaBtn) {
-          sampleCtaBtn.href = '/?book=' + encodeURIComponent(book.id);
-          sampleCtaBtn.textContent = 'Direct Reader';
-        }
-        if (quickSampleBtn) {
-          quickSampleBtn.onclick = function() {
-            window.location.href = '/?book=' + encodeURIComponent(book.id);
+          primaryCtaBtn.onclick = function(e) {
+            e.preventDefault();
+            var paise = 14900;
+            if (book.price) {
+              var cleanPrice = String(book.price).replace(/[^0-9.]/g, '');
+              var numPrice = parseFloat(cleanPrice);
+              if (!isNaN(numPrice) && numPrice > 0) {
+                paise = Math.round(numPrice * 100);
+              }
+            }
+            if (paise < 100) paise = 100;
+
+            primaryCtaText.textContent = 'Opening Secure Checkout...';
+
+            if (typeof window.openRazorpayCheckout === 'function') {
+              window.openRazorpayCheckout({
+                amount: paise,
+                currency: 'INR',
+                bookId: book.id,
+                bookTitle: book.title,
+                description: 'Archival digital collector folio by ' + book.author,
+                onSuccess: function(res) {
+                  showToast('🎉 Sanctuary Access Granted! "' + book.title + '" is now in your library.');
+                  primaryCtaText.textContent = 'Open Sanctuary Folio (Unlocked)';
+                  primaryCtaBtn.onclick = function() {
+                    window.location.href = '/?book=' + encodeURIComponent(book.id);
+                  };
+                },
+                onFailure: function(err) {
+                  showToast('Checkout paused: ' + (err.description || err.message || 'Payment not completed'));
+                  primaryCtaText.textContent = '✦ Buy Now — Instant Sanctuary Access';
+                },
+                onDismiss: function() {
+                  showToast('Checkout dismissed. Ready whenever you wish.');
+                  primaryCtaText.textContent = '✦ Buy Now — Instant Sanctuary Access';
+                }
+              });
+            } else {
+              showToast('Initializing secure Razorpay gateway...');
+              setTimeout(function() {
+                if (typeof window.openRazorpayCheckout === 'function') {
+                  primaryCtaBtn.click();
+                } else {
+                  showToast('Payment gateway loaded. Please click again.');
+                  primaryCtaText.textContent = '✦ Buy Now — Instant Sanctuary Access';
+                }
+              }, 800);
+            }
           };
         }
       }
 
-      // Quick Bookmark & Share
+      // Add to Cart Action
+      if (cartCtaBtn) {
+        cartCtaBtn.onclick = function() {
+          try {
+            var cart = JSON.parse(localStorage.getItem('lirea_cart') || '[]');
+            if (!cart.some(function(item) { return item.id === book.id; })) {
+              cart.push({
+                id: book.id,
+                title: book.title,
+                author: book.author,
+                price: book.price,
+                cover: book.cover
+              });
+              localStorage.setItem('lirea_cart', JSON.stringify(cart));
+            }
+            showToast('Added "' + book.title + '" to your Cart!');
+            var badge = document.getElementById('pdp-cart-count');
+            if (badge) {
+              badge.textContent = cart.length;
+              badge.style.display = 'inline-block';
+            }
+          } catch (err) {
+            showToast('Added to Cart!');
+          }
+        };
+      }
+
+      // In-Page Folio Reading Drawer Setup
+      var drawer = document.getElementById('pdp-folio-drawer');
+      var backdrop = document.getElementById('pdp-drawer-backdrop');
+      var drawerClose = document.getElementById('drawer-close-btn');
+      var drawerBody = document.getElementById('drawer-body-content');
+      var drawerTheme = document.getElementById('drawer-theme-toggle');
+      var drawerFontInc = document.getElementById('drawer-font-increase');
+      var drawerFontDec = document.getElementById('drawer-font-decrease');
+      var drawerBuyBtn = document.getElementById('drawer-buy-btn');
+      var drawerPriceTag = document.getElementById('drawer-price-tag');
+
+      if (drawerPriceTag) drawerPriceTag.textContent = book.price;
+
+      function openFolioDrawer() {
+        if (!drawer || !backdrop) return;
+        document.getElementById('drawer-book-title').textContent = book.title;
+        backdrop.classList.add('active');
+        drawer.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeFolioDrawer() {
+        if (!drawer || !backdrop) return;
+        backdrop.classList.remove('active');
+        drawer.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      if (sampleCtaBtn) sampleCtaBtn.onclick = function(e) { e.preventDefault(); openFolioDrawer(); };
+      if (quickSampleBtn) quickSampleBtn.onclick = function(e) { e.preventDefault(); openFolioDrawer(); };
+      if (backdrop) backdrop.onclick = closeFolioDrawer;
+      if (drawerClose) drawerClose.onclick = closeFolioDrawer;
+
+      if (drawerTheme) {
+        drawerTheme.onclick = function() {
+          drawer.classList.toggle('mode-dark');
+          drawerTheme.textContent = drawer.classList.contains('mode-dark') ? '☀️' : '🌙';
+        };
+      }
+
+      var currentFontSize = 1.12;
+      if (drawerFontInc) {
+        drawerFontInc.onclick = function() {
+          if (currentFontSize < 1.6) currentFontSize += 0.1;
+          drawerBody.style.fontSize = currentFontSize + 'rem';
+        };
+      }
+      if (drawerFontDec) {
+        drawerFontDec.onclick = function() {
+          if (currentFontSize > 0.85) currentFontSize -= 0.1;
+          drawerBody.style.fontSize = currentFontSize + 'rem';
+        };
+      }
+      if (drawerBuyBtn) {
+        drawerBuyBtn.onclick = function() {
+          closeFolioDrawer();
+          if (primaryCtaBtn) primaryCtaBtn.click();
+        };
+      }
+
+      // Thermal Receipt Preview Trigger
+      function triggerReceipt() {
+        if (window.LireaReceiptPrinter && typeof window.LireaReceiptPrinter.print === 'function') {
+          window.LireaReceiptPrinter.print({
+            title: book.title,
+            author: book.author,
+            price: book.price,
+            bookId: book.id
+          });
+        } else {
+          showToast('Thermal Receipt: Printing official certificate for ' + book.title + '...');
+        }
+      }
+      var receiptBtnInline = document.getElementById('pdp-receipt-btn-inline');
+      var quickReceiptBtn = document.getElementById('pdp-quick-receipt-btn');
+      if (receiptBtnInline) receiptBtnInline.onclick = triggerReceipt;
+      if (quickReceiptBtn) quickReceiptBtn.onclick = triggerReceipt;
+
+      // Bookmark / Save Action
       var quickSaveBtn = document.getElementById('pdp-quick-save-btn');
       if (quickSaveBtn) {
         quickSaveBtn.onclick = function() {
@@ -1856,60 +2271,61 @@
               localStorage.setItem('lirea_saved_library', JSON.stringify(saved));
             }
             document.getElementById('pdp-save-btn-text').textContent = 'Saved ✓';
-            showToast('Saved to My Library!');
-          } catch (e) {
-            showToast('Saved to My Library!');
+            showToast('Saved to your Sanctuary Library!');
+          } catch (_) {
+            showToast('Saved to your Sanctuary Library!');
           }
         };
       }
 
+      // Share Action
       var quickShareBtn = document.getElementById('pdp-quick-share-btn');
       if (quickShareBtn) {
         quickShareBtn.onclick = function() {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(window.location.href).then(function() {
-              showToast('Book link copied to clipboard!');
+              showToast('Archival Folio link copied to clipboard!');
             });
           } else {
-            showToast('Link: ' + window.location.href);
+            showToast('Folio URL: ' + window.location.href);
           }
         };
       }
 
-      // 9. Populate Synopsis
+      // 9. Synopsis
       var synopsisEl = document.getElementById('pdp-synopsis-content');
       if (synopsisEl) {
         synopsisEl.innerHTML = '<p>' + (book.desc || (book.title + ' in complete unabridged master edition.')) + '</p>' +
-          '<p>First published in ' + book.year + ', this celebrated work stands as one of the timeless achievements of global literature. Presented in the Liréa Books Sanctuary Collection, it has been preserved with utmost fidelity to the original published text, complete with typographic care, chapter divisions, and distraction-free digital folio physics.</p>';
+          '<p>First recorded during the era of ' + book.year + ', this monumental work stands among humanity\'s defining intellectual achievements. Preserved in the Liréa Books Sanctuary Collection, it is presented with uncompromising fidelity to the original text, enhanced with distraction-free typography, historical notes, and cloud-synced folio physics.</p>';
       }
 
-      // 10. Populate Specifications
+      // 10. Specifications Colophon
       document.getElementById('spec-year').textContent = book.year;
       document.getElementById('spec-pages').textContent = book.pages + ' Pages';
       var estHours = (book.pages / 45).toFixed(1);
-      document.getElementById('pdp-reading-pace').textContent = '~' + estHours + ' hrs estimated';
+      document.getElementById('pdp-reading-pace').textContent = '~' + estHours + ' hrs reflective study';
 
-      // 11. Populate Table of Contents
+      // 11. Table of Contents
       var tocContainer = document.getElementById('pdp-toc-list');
       var chapters = book.chapters || [];
 
       function renderChapters(list) {
         if (!tocContainer) return;
-        document.getElementById('spec-chapters').textContent = list.length + ' Chapters';
+        document.getElementById('spec-chapters').textContent = list.length + ' Books / Chapters';
         if (list.length === 0) {
-          tocContainer.innerHTML = '<div style="padding:16px;color:var(--text-muted);font-size:0.9rem;">Complete unabridged chapters available directly in the reader folio. <a href="/?book=' + encodeURIComponent(book.id) + '" style="color:var(--accent-gold);font-weight:600;margin-left:8px;">Open Full Book →</a></div>';
+          tocContainer.innerHTML = '<div style="padding:16px;color:var(--pdp-text-muted);font-size:0.95rem;">Unabridged text available directly in the folio reader. <a href="/?book=' + encodeURIComponent(book.id) + '" style="color:var(--pdp-gold);font-weight:600;margin-left:8px;">Open Full Folio →</a></div>';
           return;
         }
 
         tocContainer.innerHTML = list.map(function(ch, idx) {
-          var chTitle = typeof ch === 'string' ? ch : (ch.title || ('Chapter ' + (idx + 1)));
+          var chTitle = typeof ch === 'string' ? ch : (ch.title || ('Book ' + (idx + 1)));
           return '<a href="/?book=' + encodeURIComponent(book.id) + '&page=' + (idx + 1) + '" class="pdp-toc-item">' +
             '<div class="pdp-toc-left">' +
               '<span class="pdp-toc-num">' + (idx + 1) + '</span>' +
               '<span>' + chTitle + '</span>' +
             '</div>' +
             '<div class="pdp-toc-btn">' +
-              '<span>Read</span>' +
+              '<span>Read In Folio</span>' +
               '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>' +
             '</div>' +
           '</a>';
@@ -1919,7 +2335,6 @@
       if (chapters.length > 0) {
         renderChapters(chapters);
       } else {
-        // Try fetching /books/<id>.json to enrich TOC
         fetch('/books/' + book.id + '.json')
           .then(function(res) { if (res.ok) return res.json(); throw new Error('Not found'); })
           .then(function(data) {
@@ -1934,7 +2349,7 @@
           });
       }
 
-      // 12. Populate Author
+      // 12. Author Provenance
       var authorInitials = document.getElementById('pdp-author-initials');
       var authorNameEl = document.getElementById('pdp-author-name');
       var authorBioEl = document.getElementById('pdp-author-bio');
@@ -1944,20 +2359,16 @@
         authorInitials.textContent = parts.length > 1 ? (parts[0][0] + parts[parts.length - 1][0]) : book.author.slice(0, 2).toUpperCase();
       }
       if (authorNameEl) authorNameEl.textContent = book.author;
-      if (authorBioEl) {
-        authorBioEl.textContent = book.author + ' is a renowned literary master celebrated for pioneering works in ' + book.category + '. Their classic writings continue to inspire readers, scholars, and thinkers worldwide, preserved free of copyright restrictions in the worldwide public domain.';
+      if (authorBioEl && book.id !== 'bestseller-76') {
+        authorBioEl.textContent = book.author + ' is a renowned master celebrated worldwide for foundational contributions to ' + book.category + '. Their classic writings continue to inspire readers, scholars, and thinkers worldwide, preserved free of copyright restrictions in the worldwide public domain.';
       }
 
-      // 13. Populate "You May Also Like" (Related Books)
+      // 13. Sanctuary Shelf (Related Books)
       var relatedGrid = document.getElementById('pdp-related-grid');
       if (relatedGrid) {
         var relatedList = ALL_BOOKS.filter(function(b) {
-          return b.id !== book.id && (b.category === book.category || b.tier === book.tier);
+          return b.id !== book.id;
         }).slice(0, 4);
-
-        if (relatedList.length === 0) {
-          relatedList = ALL_BOOKS.filter(function(b) { return b.id !== book.id; }).slice(0, 4);
-        }
 
         relatedGrid.innerHTML = relatedList.map(function(rel) {
           return '<a href="/book.html?id=' + encodeURIComponent(rel.id) + '" class="pdp-rel-card">' +
@@ -1967,13 +2378,13 @@
             '<div class="pdp-rel-info">' +
               '<h3 class="pdp-rel-title">' + rel.title + '</h3>' +
               '<div class="pdp-rel-author">By ' + rel.author + '</div>' +
-              '<div class="pdp-rel-price">' + (rel.price || 'FREE') + '</div>' +
+              '<div class="pdp-rel-price">' + rel.price + '</div>' +
             '</div>' +
           '</a>';
         }).join('');
       }
 
-      // 13b. User Auth Pill Sync & Profile Handling
+      // 14. Profile Sync
       var pdpProfileBtn = document.getElementById('pdp-profile-btn');
       var pdpAvatarImg = document.getElementById('pdp-avatar-img');
       try {
@@ -1998,24 +2409,9 @@
         });
       }
 
-      // 14. Search Bar Handler
-      var searchInput = document.getElementById('pdp-search-input');
-      var searchBtn = document.getElementById('pdp-search-submit-btn');
-      function doSearch() {
-        var q = (searchInput?.value || '').trim();
-        if (q) {
-          window.location.href = '/browse.html?q=' + encodeURIComponent(q);
-        }
-      }
-      if (searchBtn) searchBtn.onclick = doSearch;
-      if (searchInput) {
-        searchInput.onkeydown = function(e) {
-          if (e.key === 'Enter') doSearch();
-        };
-      }
-
     })();
   </script>
+  
   <script src="/components/receipt-printer.js" defer></script>
   <script src="/components/reading-companion.js" defer></script>
 </body>
