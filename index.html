@@ -446,7 +446,7 @@
 
           <!-- Section 1, 2, 3: Browse Categories, Bestsellers, My Library -->
           <nav class="ph-nav-menu" aria-label="Main Navigation">
-            <a href="browse.html" class="ph-nav-link" id="nav-browse-btn" title="Browse All Books">Browse</a>
+            <a href="/" class="ph-nav-link active" id="nav-home-btn" title="Home">Home</a>
             <a href="categories.html" class="ph-nav-link" id="nav-categories-btn" title="Categories">Categories</a>
             <button type="button" class="ph-nav-link" id="nav-bestsellers-btn" title="Bestsellers">Bestsellers</button>
             <button type="button" class="ph-nav-link" id="nav-library-link-btn" title="My Library">
@@ -768,12 +768,12 @@
               <button type="button" class="lirea-ecom-pill active" onclick="if(window.switchNavMode) window.switchNavMode('all');">✨ All Books</button>
               <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">⚡ Curated Masterworks</button>
               <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-deals-section')?.scrollIntoView({behavior:'smooth'});">🔥 Best Deals</button>
-              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/browse.html?category=Philosophy';">📜 Philosophy &amp; Stoicism</button>
-              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/browse.html?category=Psychology';">🧠 Psychology &amp; Focus</button>
-              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/browse.html?category=Classics';">🏛️ Classic Literature</button>
-              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/browse.html?category=Strategy';">⚔️ Strategy &amp; Power</button>
-              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/browse.html?category=Sci-Fi';">🌌 Sci-Fi &amp; Speculative</button>
-              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/browse.html?category=Mythology';">⚡ Epics &amp; Mythology</button>
+              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">📜 Philosophy &amp; Stoicism</button>
+              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">🧠 Psychology &amp; Focus</button>
+              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">🏛️ Classic Literature</button>
+              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">⚔️ Strategy &amp; Power</button>
+              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">🌌 Sci-Fi &amp; Speculative</button>
+              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">⚡ Epics &amp; Mythology</button>
             </div>
           </div>
 
@@ -823,7 +823,7 @@
                 <span class="lirea-ecom-section-eyebrow">🔥 EXCLUSIVE DEALS &bull; PREMIER EDITIONS</span>
                 <h2 class="lirea-ecom-section-title">Grab the Best Deals on eBooks</h2>
               </div>
-              <button type="button" class="lirea-ecom-view-all" onclick="window.location.href='/browse.html?tier=bestseller';">
+              <button type="button" class="lirea-ecom-view-all" onclick="document.getElementById('ph-deals-section')?.scrollIntoView({behavior:'smooth'});">
                 <span>View All Deals</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
               </button>
@@ -1017,7 +1017,7 @@
             </div>
             <div class="lirea-ecom-categories-row">
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=All%20Books';">
+              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #e0f2fe, #bae6fd);">
                   <span>✨</span>
                 </div>
@@ -1025,7 +1025,7 @@
                 <span class="lirea-ecom-cat-count">400+ Books</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Top%20Free';">
+              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #dcfce7, #bbf7d0);">
                   <span>🌿</span>
                 </div>
@@ -1033,7 +1033,7 @@
                 <span class="lirea-ecom-cat-count">350+ Books</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Philosophy';">
+              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #fef3c7, #fde68a);">
                   <span>📜</span>
                 </div>
@@ -1041,7 +1041,7 @@
                 <span class="lirea-ecom-cat-count">48 Books</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Psychology';">
+              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #f3e8ff, #e9d5ff);">
                   <span>🧠</span>
                 </div>
@@ -1049,7 +1049,7 @@
                 <span class="lirea-ecom-cat-count">35 Books</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Classic%20Fiction';">
+              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #fed7aa, #fdba74);">
                   <span>🏛️</span>
                 </div>
@@ -1057,7 +1057,7 @@
                 <span class="lirea-ecom-cat-count">120 Books</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Strategy';">
+              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #ffe4e6, #fecdd3);">
                   <span>⚔️</span>
                 </div>
@@ -1065,7 +1065,7 @@
                 <span class="lirea-ecom-cat-count">28 Books</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Sci-Fi';">
+              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #cffafe, #a5f3fc);">
                   <span>🌌</span>
                 </div>
@@ -1073,7 +1073,7 @@
                 <span class="lirea-ecom-cat-count">42 Books</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Epics%20%26%20Myth';">
+              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #fef08a, #fde047);">
                   <span>⚡</span>
                 </div>
@@ -1091,7 +1091,7 @@
                 <span class="lirea-ecom-section-eyebrow">🔥 POPULAR CLASSICS &bull; PREMIER DIGITAL EDITIONS</span>
                 <h2 class="lirea-ecom-section-title">Curated Masterpieces</h2>
               </div>
-              <button type="button" class="lirea-ecom-view-all" onclick="window.location.href='/browse.html';">
+              <button type="button" class="lirea-ecom-view-all" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
                 <span>View All (350+)</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
               </button>

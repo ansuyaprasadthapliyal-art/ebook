@@ -976,9 +976,9 @@
       </a>
 
       <nav class="pdp-nav-links">
-        <a href="/browse.html" class="pdp-nav-link">Browse</a>
+        <a href="/" class="pdp-nav-link">Home</a>
         <a href="/categories.html" class="pdp-nav-link">Categories</a>
-        <a href="/browse.html?sort=bestsellers" class="pdp-nav-link">Bestsellers</a>
+        <a href="/#bestsellers" class="pdp-nav-link">Bestsellers</a>
         <a href="/?view=library" class="pdp-nav-link">My Library</a>
       </nav>
 
@@ -1006,9 +1006,7 @@
     <nav class="pdp-breadcrumbs">
       <a href="/">Home</a>
       <span class="sep">›</span>
-      <a href="/browse.html">Books</a>
-      <span class="sep">›</span>
-      <a href="#" id="pdp-bread-category">Philosophy</a>
+      <a href="/categories.html" id="pdp-bread-category">Philosophy</a>
       <span class="sep">›</span>
       <span class="current" id="pdp-bread-title">Meditations</span>
     </nav>
@@ -1238,7 +1236,7 @@
     <section class="pdp-section">
       <div class="pdp-section-header">
         <h2 class="pdp-section-title">Similar books you may like</h2>
-        <a href="/browse.html" style="font-size:0.85rem;font-weight:600;color:var(--primary);text-decoration:none;">View all →</a>
+        <a href="/" style="font-size:0.85rem;font-weight:600;color:var(--primary);text-decoration:none;">View all books →</a>
       </div>
       <div class="pdp-similar-grid" id="pdp-similar-grid">
         <!-- Rendered dynamically -->
@@ -1284,7 +1282,7 @@
           <span style="font-weight:700;color:var(--text-heading);">Liréa Books</span>
         </div>
         <div class="pdp-footer-links">
-          <a href="/browse.html">Browse</a>
+          <a href="/">Home</a>
           <a href="/categories.html">Categories</a>
           <a href="/about.html">About</a>
           <a href="/contact.html">Contact</a>
@@ -1466,7 +1464,7 @@
       var breadTitle = document.getElementById('pdp-bread-title');
       if (breadCat) {
         breadCat.textContent = book.category;
-        breadCat.href = '/browse.html?category=' + encodeURIComponent(book.category.toLowerCase());
+        breadCat.href = '/categories.html';
       }
       if (breadTitle) breadTitle.textContent = book.title;
 
@@ -1488,7 +1486,7 @@
       if (titleEl) titleEl.textContent = book.title;
       if (authorEl) {
         authorEl.textContent = book.author;
-        authorEl.href = '/browse.html?q=' + encodeURIComponent(book.author);
+        authorEl.href = '/?q=' + encodeURIComponent(book.author);
       }
       if (ratingVal) ratingVal.textContent = book.rating.toFixed(1);
       if (ratingCount) ratingCount.textContent = '(' + (1200 + (book.title.length * 42)) + ' reviews)';
