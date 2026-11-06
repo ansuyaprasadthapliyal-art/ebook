@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "start": "node server.js",
-    "build": "vite build && node -e \"const fs=require('fs'); if(fs.existsSync('books')) fs.cpSync('books','dist/books',{recursive:true}); if(fs.existsSync('covers')) fs.cpSync('covers','dist/covers',{recursive:true});\"",
+    "build": "vite build",
     "preview": "vite preview",
     "supabase": "supabase"
   },
