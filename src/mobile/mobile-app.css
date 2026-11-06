@@ -29,8 +29,8 @@
   }
 
   body {
-    background-color: #111317 !important;
-    color: #ffffff !important;
+    background-color: #faf7f2 !important;
+    color: #0f172a !important;
     margin: 0 !important;
     padding-bottom: 84px !important;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
@@ -39,973 +39,568 @@
 
   .lirea-mobile-app {
     display: block !important;
+    visibility: visible !important;
     width: 100% !important;
     max-width: 100% !important;
     min-height: 100vh !important;
-    background: #111317 !important;
-    color: #ffffff !important;
+    background: #faf7f2 !important;
+    color: #0f172a !important;
     padding: 0 !important;
     box-sizing: border-box !important;
     position: relative !important;
     z-index: 100 !important;
   }
 
-  /* Screens */
-  .lma-screen {
-    display: none;
-    padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(150px + env(safe-area-inset-bottom, 0px)) 16px;
-    box-sizing: border-box;
-    width: 100%;
-    animation: lmaFadeIn 0.25s ease-out;
-  }
-
-  .lma-screen.active {
-    display: block;
-  }
-
-  @keyframes lmaFadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* 1. Header (Screen 1) */
-  .lma-header {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-bottom: 20px;
-    padding-top: max(8px, env(safe-area-inset-top, 0px));
-  }
-
-  .lma-header-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-  }
-
-  .lma-user-avatar-wrap {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 2px solid rgba(255, 255, 255, 0.15);
-    background: #1e222b;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .lma-user-avatar {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .lma-notif-btn {
-    position: relative;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: #1e222b;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    padding: 0;
-  }
-
-  .lma-notif-badge {
-    position: absolute;
-    top: 9px;
-    right: 10px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #ef4444;
-    border: 2px solid #1e222b;
-  }
-
-  .lma-greeting {
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.3px;
-    color: #ffffff;
-    margin: 0;
-    line-height: 1.25;
-  }
-
-  /* 2. Category Filter Pills */
-  .lma-category-row {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    padding-bottom: 12px;
-    margin-bottom: 16px;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .lma-category-row::-webkit-scrollbar {
-    display: none;
-  }
-
-  .lma-category-chip {
-    flex-shrink: 0;
-    padding: 8px 18px;
-    border-radius: 24px;
-    background: #1e222b;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #d1d5db;
-    font-size: 13.5px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .lma-category-chip.active {
-    background: #ffffff;
-    color: #111317;
-    border-color: #ffffff;
-    box-shadow: 0 4px 14px rgba(255, 255, 255, 0.2);
-  }
-
-  /* 3. Curated Book Cards Carousel */
-  .lma-curated-section {
-    margin-bottom: 28px;
-    width: 100%;
-  }
-
-  .lma-book-carousel-track {
-    display: flex;
-    gap: 16px;
-    overflow-x: auto;
-    padding: 4px 2px 14px 2px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .lma-book-carousel-track::-webkit-scrollbar {
-    display: none;
-  }
-
-  .lma-book-card {
-    flex: 0 0 148px;
-    scroll-snap-align: start;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    transition: transform 0.2s ease;
-  }
-
-  .lma-book-card:active {
-    transform: scale(0.97);
-  }
-
-  .lma-card-cover-wrap {
-    position: relative;
-    width: 148px;
-    height: 222px;
-    border-radius: 16px;
-    overflow: hidden;
-    background: #1e222b;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .lma-card-cover {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .lma-card-rating {
-    position: absolute;
-    bottom: 8px;
-    right: 8px;
-    background: rgba(18, 20, 24, 0.85);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
-    padding: 3px 8px;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    font-weight: 700;
-    color: #ffffff;
-  }
-
-  .lma-card-info {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .lma-card-title {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #ffffff;
-    line-height: 1.3;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-  }
-
-  .lma-card-author {
-    font-size: 12px;
-    color: #9ca3af;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  /* 4. Trending Now Section */
-  .lma-trending-section {
-    margin-bottom: 24px;
-  }
-
-  .lma-section-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
-  }
-
-  .lma-section-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: #ffffff;
-    margin: 0;
-  }
-
-  .lma-section-seeall {
-    background: none;
-    border: none;
-    color: #818cf8;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    padding: 0;
-  }
-
-  .lma-trending-cards-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .lma-trending-card {
-    background: #181b22;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 18px;
-    padding: 14px;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-  }
-
-  .lma-trending-card:active {
-    background: #1e222b;
-  }
-
-  .lma-trending-badge-tag {
-    font-size: 11px;
-    font-weight: 700;
-    color: #fbbf24;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 10px;
-    display: inline-block;
-  }
-
-  .lma-trending-body {
-    display: flex;
-    gap: 14px;
-  }
-
-  .lma-trending-thumb {
-    width: 82px;
-    height: 122px;
-    border-radius: 12px;
-    object-fit: cover;
-    flex-shrink: 0;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-  }
-
-  .lma-trending-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex: 1;
-    min-width: 0;
-  }
-
-  .lma-trending-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 3px;
-    line-height: 1.25;
-  }
-
-  .lma-trending-author {
-    font-size: 12.5px;
-    color: #9ca3af;
-    margin-bottom: 6px;
-  }
-
-  .lma-trending-desc {
-    font-size: 12px;
-    color: #6b7280;
-    line-height: 1.4;
-    margin: 0 0 10px 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .lma-trending-read-btn {
-    align-self: flex-start;
-    padding: 6px 16px;
-    background: #6366f1;
-    color: #ffffff;
-    border: none;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s ease;
-  }
-
-  .lma-trending-read-btn:hover {
-    background: #4f46e5;
-  }
-
-  /* 5. Floating "Continue Reading" Mini-Bar */
-  .lma-continue-bar {
-    position: fixed;
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-    left: 14px;
-    right: 14px;
-    background: rgba(28, 32, 42, 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 20px;
-    padding: 10px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    z-index: 1200;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    cursor: pointer;
-  }
-
-  .lma-continue-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-    flex: 1;
-  }
-
-  .lma-continue-thumb {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    object-fit: cover;
-    flex-shrink: 0;
-    border: 2px solid #6366f1;
-  }
-
-  .lma-continue-info {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .lma-continue-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: #ffffff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .lma-continue-sub {
-    font-size: 11px;
-    color: #9ca3af;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .lma-continue-btn {
-    flex-shrink: 0;
-    padding: 8px 16px;
-    background: #6366f1;
-    color: #ffffff;
-    border: none;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
-  }
-
-  /* 6. Fixed 4-Tab Bottom Navigation Bar */
-  .lma-bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: calc(64px + env(safe-area-inset-bottom, 0px));
-    background: rgba(18, 20, 24, 0.96);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    z-index: 1300;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    box-sizing: border-box;
-  }
-
-  .lma-tab-btn {
-    flex: 1;
-    height: 100%;
-    background: none;
-    border: none;
-    color: #6b7280;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    font-size: 11px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: color 0.2s ease;
-    padding: 0;
-  }
-
-  .lma-tab-btn.active {
-    color: #ffffff;
-    font-weight: 700;
-  }
-
-  .lma-tab-btn svg {
-    transition: transform 0.2s ease;
-  }
-
-  .lma-tab-btn.active svg {
-    stroke: #ffffff;
-    transform: scale(1.08);
-  }
-
-  /* 7. Screen 2: Mobile Book Detail Sheet Overlay */
-  .lma-detail-sheet {
-    position: fixed;
+  /* 1. Glassmorphic Sticky Header */
+  .lma-navbar {
+    position: sticky;
     top: 0;
     left: 0;
     right: 0;
-    bottom: 0;
-    background: #111317;
-    z-index: 2000;
-    overflow-y: auto;
-    display: none;
-    animation: lmaSheetUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .lma-detail-sheet.open {
-    display: block;
-  }
-
-  @keyframes lmaSheetUp {
-    from { transform: translateY(100%); }
-    to { transform: translateY(0); }
-  }
-
-  .lma-detail-inner {
-    padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(120px + env(safe-area-inset-bottom, 0px)) 16px;
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .lma-detail-topbar {
+    z-index: 999;
+    background: rgba(250, 247, 242, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    padding: max(10px, env(safe-area-inset-top, 0px)) 16px 10px;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+  }
+
+  .lma-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    color: #0f172a;
+  }
+
+  .lma-brand-logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .lma-brand-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #0f172a;
+  }
+
+  .lma-navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .lma-icon-btn {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #334155;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .lma-badge-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: #b45309;
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #faf7f2;
+  }
+
+  .lma-avatar-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1.5px solid #d97706;
+    padding: 0;
+    cursor: pointer;
+    background: #e2e8f0;
+  }
+
+  .lma-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Screens */
+  .lma-screen {
+    display: none;
+    padding: 16px 16px 120px;
+    width: 100%;
+    box-sizing: border-box;
+    animation: lmaFadeIn 0.2s ease-out;
+  }
+
+  .lma-screen.active {
+    display: block !important;
+  }
+
+  @keyframes lmaFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Greeting */
+  .lma-hero-greeting-box {
+    margin-bottom: 14px;
+  }
+
+  .lma-kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #b45309;
+    margin-bottom: 2px;
+  }
+
+  .lma-headline {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  /* Search Pill Bar */
+  .lma-search-pill-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    color: #94a3b8;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    cursor: pointer;
+  }
+
+  .lma-search-pill-bar span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Spotlight Card */
+  .lma-spotlight-card {
+    background: linear-gradient(135deg, #ffffff 0%, #fefcf6 60%, #fef3c7 100%);
+    border: 1px solid rgba(217, 119, 6, 0.25);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 24px rgba(180, 83, 9, 0.08);
+  }
+
+  .lma-spotlight-badge {
+    display: inline-block;
+    background: #fef3c7;
+    color: #b45309;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .lma-spotlight-grid {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .lma-spotlight-cover {
+    width: 88px;
+    height: 128px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+  }
+
+  .lma-spotlight-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+
+  .lma-spotlight-author {
+    font-size: 0.84rem;
+    color: #64748b;
+    margin-bottom: 6px;
+  }
+
+  .lma-spotlight-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .lma-stars {
+    color: #f59e0b;
+    font-size: 0.85rem;
+  }
+
+  .lma-score {
+    font-size: 0.78rem;
+    color: #64748b;
+    font-weight: 600;
+  }
+
+  .lma-spotlight-price-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lma-price-curr {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .lma-price-orig {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    text-decoration: line-through;
+  }
+
+  .lma-discount-pill {
+    background: #ecfdf5;
+    color: #059669;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .lma-spotlight-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .lma-btn-spotlight-primary {
+    background: #b45309;
+    color: #ffffff !important;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(180, 83, 9, 0.25);
+  }
+
+  .lma-btn-spotlight-secondary {
+    background: #ffffff;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+  }
+
+  /* Filter Chips */
+  .lma-filter-chips-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 22px;
+    scrollbar-width: none;
+  }
+  .lma-filter-chips-row::-webkit-scrollbar { display: none; }
+
+  .lma-chip {
+    white-space: nowrap;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  }
+
+  .lma-chip.active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+  }
+
+  /* Shelves */
+  .lma-shelf-section {
+    margin-bottom: 28px;
+  }
+
+  .lma-shelf-header {
+    display: flex;
+    align-items: flex-end;
     justify-content: space-between;
     margin-bottom: 12px;
   }
 
-  .lma-detail-back-btn,
-  .lma-detail-heart-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: #1e222b;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .lma-shelf-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .lma-shelf-subtitle {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin: 2px 0 0;
+  }
+
+  .lma-shelf-seeall {
+    background: none;
+    border: none;
+    color: #b45309;
+    font-size: 0.82rem;
+    font-weight: 700;
     cursor: pointer;
   }
 
-  .lma-detail-ambient-hero {
-    background: linear-gradient(180deg, #533924 0%, #2a1f16 100%);
-    border-radius: 24px;
-    padding: 28px 20px 24px 20px;
-    text-align: center;
-    margin-bottom: 20px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  .lma-shelf-carousel {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+    margin: 0 -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+    scrollbar-width: none;
+  }
+  .lma-shelf-carousel::-webkit-scrollbar { display: none; }
+
+  /* Book Cards */
+  .lma-card {
+    flex: 0 0 135px;
+    scroll-snap-align: start;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
   }
 
-  .lma-detail-cover-shadow-wrap {
-    width: 150px;
-    height: 225px;
-    margin: 0 auto 18px auto;
-    border-radius: 14px;
+  .lma-card-cover-box {
+    position: relative;
+    width: 135px;
+    height: 195px;
+    border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    background: #e2e8f0;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    margin-bottom: 8px;
   }
 
-  .lma-detail-cover {
+  .lma-card-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .lma-card-tag {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  }
+
+  .tag-free {
+    background: #059669;
+    color: #ffffff;
+  }
+
+  .tag-paid {
+    background: #0f172a;
+    color: #fef3c7;
+  }
+
+  .lma-card-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 2px;
+  }
+
+  .lma-card-author {
+    font-size: 0.76rem;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+  }
+
+  .lma-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.72rem;
+  }
+
+  .lma-card-stars {
+    color: #f59e0b;
+    font-weight: 700;
+  }
+
+  .lma-card-badge {
+    color: #64748b;
+    font-weight: 500;
+  }
+
+  /* Trust Row */
+  .lma-trust-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 24px;
+  }
+
+  .lma-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+
+  .lma-trust-icon {
+    font-size: 1.4rem;
+  }
+
+  .lma-trust-item strong {
     display: block;
+    font-size: 0.85rem;
+    color: #0f172a;
   }
 
-  .lma-detail-title {
-    font-size: 20px;
-    font-weight: 700;
-    color: #ffffff;
-    margin: 0 0 4px 0;
-  }
-
-  .lma-detail-author {
-    font-size: 14px;
-    color: #d1d5db;
+  .lma-trust-item p {
+    font-size: 0.76rem;
+    color: #64748b;
     margin: 0;
   }
 
-  .lma-detail-body-card {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .lma-detail-stats-row {
-    background: #181b22;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 18px;
-    padding: 14px 20px;
+  /* Search Screen */
+  .lma-search-input-wrap {
     display: flex;
     align-items: center;
-    justify-content: space-around;
+    gap: 10px;
+    background: #ffffff;
+    border: 1.5px solid #0f172a;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
   }
 
-  .lma-stat-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-  }
-
-  .lma-stat-num {
-    font-size: 15px;
-    font-weight: 700;
-    color: #ffffff;
-  }
-
-  .lma-stat-label {
-    font-size: 11px;
-    color: #9ca3af;
-  }
-
-  .lma-stat-divider {
-    width: 1px;
-    height: 28px;
-    background: rgba(255, 255, 255, 0.1);
-  }
-
-  .lma-detail-tags-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .lma-detail-tag {
-    padding: 6px 14px;
-    border-radius: 20px;
-    background: #1e222b;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #d1d5db;
-    font-size: 12px;
-    font-weight: 600;
-  }
-
-  .lma-detail-synopsis-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .lma-detail-section-title {
-    font-size: 17px;
-    font-weight: 700;
-    color: #ffffff;
-    margin: 0;
-  }
-
-  .lma-detail-desc {
-    font-size: 13.5px;
-    color: #9ca3af;
-    line-height: 1.6;
-    margin: 0;
-  }
-
-  .lma-detail-bottom-cta {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px)) 20px;
-    background: rgba(18, 20, 24, 0.95);
-    backdrop-filter: blur(16px);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    z-index: 2100;
-  }
-
-  .lma-detail-read-now-btn {
-    width: 100%;
-    padding: 15px 0;
-    background: #7c3aed;
-    color: #ffffff;
+  .lma-main-search-input {
+    flex: 1;
     border: none;
-    border-radius: 28px;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
-    transition: transform 0.15s ease, background-color 0.2s ease;
-  }
-
-  .lma-detail-read-now-btn:active {
-    transform: scale(0.98);
-    background: #6d28d9;
-  }
-
-  /* 8. Screen 3: Mobile Search View */
-  .lma-search-header-wrap {
-    margin-bottom: 20px;
-    padding-top: 8px;
-  }
-
-  .lma-search-input-box {
-    position: relative;
-    width: 100%;
-    display: flex;
-    align-items: center;
-  }
-
-  .lma-search-icon {
-    position: absolute;
-    left: 16px;
-    color: #9ca3af;
-    pointer-events: none;
-  }
-
-  .lma-search-input {
-    width: 100%;
-    background: #1e222b;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 26px;
-    padding: 13px 44px 13px 44px;
-    color: #ffffff;
-    font-size: 14.5px;
     outline: none;
-    box-sizing: border-box;
-    transition: border-color 0.2s ease;
+    font-size: 0.95rem;
+    color: #0f172a;
+    background: transparent;
   }
 
-  .lma-search-input:focus {
-    border-color: #6366f1;
-  }
-
-  .lma-search-clear-btn {
-    position: absolute;
-    right: 14px;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #374151;
-    color: #ffffff;
+  .lma-clear-btn {
+    background: #e2e8f0;
     border: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: #475569;
+    font-size: 1rem;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
-    cursor: pointer;
-    padding: 0;
   }
 
-  .lma-recent-searches-wrap {
-    margin-bottom: 24px;
-  }
-
-  .lma-recent-chips-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .lma-recent-chip {
-    padding: 7px 14px;
-    border-radius: 20px;
-    background: #181b22;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #d1d5db;
-    font-size: 13px;
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-  }
-
-  .lma-recent-chip-remove {
-    background: none;
-    border: none;
-    color: #9ca3af;
-    font-size: 15px;
-    padding: 0;
-    cursor: pointer;
-  }
-
-  .lma-hottest-searches-wrap {
-    margin-bottom: 28px;
-  }
-
-  .lma-hottest-grid {
+  .lma-search-results-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .lma-hottest-cat-card {
-    background: #181b22;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    padding: 12px;
-    cursor: pointer;
-  }
-
-  .lma-hottest-cat-header {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 10px;
-  }
-
-  .lma-hottest-items {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .lma-hottest-mini-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .lma-mini-thumb {
-    width: 34px;
-    height: 48px;
-    border-radius: 6px;
-    object-fit: cover;
-    flex-shrink: 0;
-  }
-
-  .lma-mini-text {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .lma-mini-title {
-    font-size: 12px;
-    font-weight: 700;
-    color: #ffffff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .lma-mini-author {
-    font-size: 10.5px;
-    color: #9ca3af;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .lma-top-authors-wrap {
-    margin-bottom: 24px;
-  }
-
-  .lma-authors-row {
-    display: flex;
     gap: 16px;
-    overflow-x: auto;
-    padding-bottom: 10px;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
   }
 
-  .lma-authors-row::-webkit-scrollbar {
-    display: none;
-  }
-
-  .lma-author-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-    cursor: pointer;
-    width: 72px;
-    text-align: center;
-  }
-
-  .lma-author-avatar {
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .lma-author-name {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: #ffffff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .lma-search-results-grid .lma-card {
+    flex: auto;
     width: 100%;
   }
 
-  .lma-search-results-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  .lma-search-results-grid .lma-card-cover-box {
+    width: 100%;
+    height: 210px;
   }
 
-  .lma-search-result-card {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: #181b22;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    padding: 10px 14px;
-    cursor: pointer;
+  /* Library Screen */
+  .lma-library-header {
+    margin-bottom: 18px;
   }
 
-  .lma-search-thumb {
-    width: 44px;
-    height: 64px;
-    border-radius: 8px;
-    object-fit: cover;
-    flex-shrink: 0;
+  .lma-library-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 4px;
   }
 
-  .lma-search-card-info {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .lma-search-card-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: #ffffff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .lma-search-card-author {
-    font-size: 12px;
-    color: #9ca3af;
-  }
-
-  .lma-search-card-meta {
-    font-size: 11px;
-    color: #fbbf24;
-    margin-top: 2px;
-  }
-
-  .lma-search-read-btn {
-    padding: 6px 14px;
-    border-radius: 18px;
-    background: #6366f1;
-    color: #ffffff;
-    border: none;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .lma-search-empty {
-    text-align: center;
-    padding: 40px 20px;
-    color: #9ca3af;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-
-  /* 9. Library View */
-  .lma-subpage-header {
-    margin-bottom: 20px;
-    padding-top: 8px;
-  }
-
-  .lma-subpage-title {
-    font-size: 24px;
-    font-weight: 700;
-    color: #ffffff;
-    margin: 0 0 4px 0;
-  }
-
-  .lma-subpage-sub {
-    font-size: 13px;
-    color: #9ca3af;
+  .lma-library-subtitle {
+    font-size: 0.82rem;
+    color: #64748b;
     margin: 0;
   }
 
@@ -1015,428 +610,201 @@
     gap: 12px;
   }
 
-  .lma-lib-item {
+  .lma-library-card {
     display: flex;
     align-items: center;
     gap: 14px;
-    background: #181b22;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
     padding: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    cursor: pointer;
   }
 
   .lma-lib-thumb {
     width: 52px;
     height: 76px;
-    border-radius: 8px;
     object-fit: cover;
-    flex-shrink: 0;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
   }
 
   .lma-lib-info {
     flex: 1;
     min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
   }
 
   .lma-lib-title {
-    font-size: 14px;
+    font-size: 0.92rem;
     font-weight: 700;
-    color: #ffffff;
+    color: #0f172a;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    margin-bottom: 2px;
   }
 
   .lma-lib-author {
-    font-size: 12px;
-    color: #9ca3af;
+    font-size: 0.80rem;
+    color: #64748b;
+    margin-bottom: 4px;
   }
 
-  .lma-lib-progress-wrap {
-    width: 100%;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 2px;
-    overflow: hidden;
-    margin-top: 4px;
-  }
-
-  .lma-lib-progress-bar {
-    height: 100%;
-    background: #6366f1;
-    border-radius: 2px;
-  }
-
-  .lma-lib-status {
-    font-size: 10.5px;
-    color: #818cf8;
-    margin-top: 2px;
-  }
-
-  .lma-lib-open-btn {
-    padding: 6px 14px;
-    border-radius: 18px;
-    background: #252b36;
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  /* 10. Profile View */
-  .lma-profile-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 20px 0 24px 0;
-  }
-
-  .lma-profile-big-avatar {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #6366f1;
-    margin-bottom: 12px;
-  }
-
-  .lma-profile-name {
-    font-size: 20px;
-    font-weight: 700;
-    color: #ffffff;
-    margin: 0 0 4px 0;
-  }
-
-  .lma-profile-email {
-    font-size: 13px;
-    color: #9ca3af;
-    margin: 0;
-  }
-
-  .lma-profile-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .lma-menu-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: #181b22;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    padding: 14px 18px;
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    text-align: left;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .lma-menu-item svg:first-child {
-    color: #818cf8;
-  }
-
-  .lma-menu-item span {
-    flex: 1;
-  }
-
-  .lma-chevron {
-    color: #6b7280;
-  }
-
-  .lma-menu-signout {
-    color: #ef4444;
-  }
-
-  .lma-menu-signout svg:first-child {
-    color: #ef4444;
-  }
-
-  /* 11. Profile "Your Purchases & Sanctuary" Component */
-  .lma-purchases-container {
-    background: #141720;
-    border: 1px solid rgba(245, 158, 11, 0.25);
-    border-radius: 20px;
-    padding: 16px;
-    margin-bottom: 20px;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
-  }
-
-  .lma-purchases-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .lma-purchases-header-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .lma-purchases-icon {
-    font-size: 22px;
-  }
-
-  .lma-purchases-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: #ffffff;
-    margin: 0 0 2px 0;
-  }
-
-  .lma-purchases-sub {
-    font-size: 11px;
-    color: #9ca3af;
-    margin: 0;
-  }
-
-  .lma-purchases-counter-badge {
-    background: rgba(245, 158, 11, 0.15);
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    color: #fbbf24;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 9999px;
-  }
-
-  /* Segmented Tabs */
-  .lma-purchases-tabs {
-    display: flex;
-    gap: 6px;
-    background: rgba(0, 0, 0, 0.25);
-    padding: 4px;
-    border-radius: 12px;
-    margin-bottom: 14px;
-  }
-
-  .lma-p-tab {
-    flex: 1;
-    background: transparent;
-    border: none;
-    color: #9ca3af;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 8px 4px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    text-align: center;
-  }
-
-  .lma-p-tab.active {
-    background: #6366f1;
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
-  }
-
-  /* Recent Items */
-  .lma-recent-list,
-  .lma-purchased-list,
-  .lma-available-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .lma-recent-item,
-  .lma-purchased-item,
-  .lma-available-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: #1a1e28;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 14px;
-    padding: 10px 12px;
-  }
-
-  .lma-recent-thumb,
-  .lma-purchased-thumb,
-  .lma-available-thumb {
-    width: 48px;
-    height: 70px;
-    border-radius: 6px;
-    object-fit: cover;
-    flex-shrink: 0;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-  }
-
-  .lma-recent-details,
-  .lma-purchased-details,
-  .lma-available-details {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .lma-recent-badge {
-    font-size: 10px;
-    font-weight: 700;
-    color: #60a5fa;
-    margin-bottom: 2px;
-  }
-
-  .lma-recent-title,
-  .lma-purchased-title,
-  .lma-available-title {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #ffffff;
-    margin: 0 0 2px 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .lma-recent-author,
-  .lma-purchased-author,
-  .lma-available-author {
-    font-size: 11px;
-    color: #9ca3af;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .lma-recent-progress-bar-wrap {
-    width: 100%;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 2px;
-    margin: 6px 0 4px 0;
-    overflow: hidden;
-  }
-
-  .lma-recent-progress-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #6366f1, #a855f7);
-    border-radius: 2px;
-  }
-
-  .lma-recent-loc {
-    font-size: 10px;
-    color: #818cf8;
-  }
-
-  .lma-recent-continue-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-    color: #ffffff;
-    border: none;
-    border-radius: 20px;
-    padding: 7px 12px;
-    font-size: 11.5px;
-    font-weight: 700;
-    cursor: pointer;
-    flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
-  }
-
-  /* Purchased Tags */
-  .lma-purchased-tag {
+  .lma-lib-badge {
     display: inline-block;
-    background: rgba(16, 185, 129, 0.15);
-    border: 1px solid rgba(16, 185, 129, 0.35);
-    color: #34d399;
-    font-size: 9.5px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 0.72rem;
     font-weight: 700;
     padding: 2px 6px;
     border-radius: 4px;
-    margin-bottom: 3px;
   }
 
-  .lma-purchased-sub {
-    font-size: 10px;
-    color: #f59e0b;
-    margin-top: 2px;
-  }
-
-  .lma-purchased-read-btn {
-    background: #6366f1;
+  .lma-lib-read-btn {
+    background: #0f172a;
     color: #ffffff;
     border: none;
-    border-radius: 20px;
-    padding: 7px 14px;
-    font-size: 11.5px;
+    font-size: 0.80rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  /* Profile Screen */
+  .lma-profile-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  }
+
+  .lma-profile-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 12px;
+    border: 2px solid #b45309;
+  }
+
+  .lma-profile-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 2px;
+  }
+
+  .lma-profile-email {
+    font-size: 0.84rem;
+    color: #64748b;
+    margin: 0 0 16px;
+  }
+
+  .lma-btn-signin {
+    background: #b45309;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 0.86rem;
     font-weight: 700;
     cursor: pointer;
-    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(180, 83, 9, 0.2);
   }
 
-  /* Available Books & Explicit Free Badges */
-  .lma-available-badge-row {
-    margin-bottom: 2px;
-  }
-
-  .lma-badge-free {
-    background: rgba(16, 185, 129, 0.2);
-    border: 1px solid rgba(16, 185, 129, 0.4);
-    color: #10b981;
-    font-size: 10px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 4px;
-    letter-spacing: 0.3px;
-  }
-
-  .lma-badge-paid {
-    background: rgba(245, 158, 11, 0.2);
-    border: 1px solid rgba(245, 158, 11, 0.4);
-    color: #fbbf24;
-    font-size: 10px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 4px;
-  }
-
-  .lma-available-desc {
-    font-size: 10.5px;
-    color: #6b7280;
-    margin: 3px 0 0 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
+  .lma-settings-list {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
     overflow: hidden;
   }
 
-  .lma-btn-claim-free {
-    background: #059669;
-    color: #ffffff;
-    border: none;
-    border-radius: 20px;
-    padding: 7px 12px;
-    font-size: 11px;
-    font-weight: 700;
+  .lma-settings-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #0f172a;
+    text-decoration: none;
+    font-size: 0.90rem;
+    font-weight: 600;
+    background: none;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    width: 100%;
     cursor: pointer;
-    flex-shrink: 0;
-    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35);
+    box-sizing: border-box;
+  }
+  .lma-settings-item:last-child {
+    border-bottom: none;
   }
 
-  .lma-btn-buy-paid {
-    background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
-    color: #ffffff;
+  /* Fixed Bottom Navigation Bar */
+  .lma-bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 99999 !important;
+    pointer-events: auto !important;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(226, 232, 240, 0.9);
+    padding: 8px 16px max(8px, env(safe-area-inset-bottom, 0px));
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.04);
+  }
+
+  /* Reposition Wobnimo companion dock above mobile bottom navigation bar */
+  .lirea-companion-dock {
+    bottom: 74px !important;
+    right: 12px !important;
+    transform: scale(0.85);
+    transform-origin: bottom right;
+    z-index: 9998 !important;
+  }
+
+  .lma-tab {
+    background: none;
     border: none;
-    border-radius: 20px;
-    padding: 7px 12px;
-    font-size: 11px;
-    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: #64748b;
+    font-size: 0.72rem;
+    font-weight: 600;
     cursor: pointer;
-    flex-shrink: 0;
-    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+    padding: 4px 12px;
+    border-radius: 12px;
+    transition: all 0.15s ease;
+  }
+
+  .lma-tab.active {
+    color: #b45309;
+    font-weight: 700;
+  }
+
+  .lma-tab.active svg {
+    stroke: #b45309;
+    stroke-width: 2.5;
+  }
+
+  .lma-empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 36px 16px;
+    color: #94a3b8;
+    font-size: 0.9rem;
   }
 }

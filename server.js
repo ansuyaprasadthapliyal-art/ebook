@@ -151,11 +151,10 @@ app.post('/api/verify-payment', (req, res) => {
 });
 
 // Serve static frontend files from 'dist' if present, otherwise project root
-// Serve static frontend files from project root, then public, then dist
-app.use(express.static(__dirname));
-app.use(express.static(path.resolve(__dirname, 'public')));
 const staticDir = path.resolve(__dirname, 'dist');
 app.use(express.static(staticDir));
+app.use(express.static(path.resolve(__dirname, 'public')));
+app.use(express.static(__dirname));
 
 // Fallback for SPA routing if needed
 app.use((req, res, next) => {

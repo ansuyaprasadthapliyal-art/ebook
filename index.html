@@ -184,7 +184,9 @@
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(function () {
           v.muted = true;
-          v.play().catch(function () {});
+          v.play().catch(function () {
+            triggerEnter();
+          });
         });
       }
     })();

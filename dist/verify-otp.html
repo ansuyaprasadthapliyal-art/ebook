@@ -2,6 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script>
+  // Redirect legacy standalone verify-otp page into the approved interactive modal flow
+  if (typeof window !== 'undefined') {
+    const email = new URLSearchParams(window.location.search).get('email');
+    if (email) {
+      try { sessionStorage.setItem('lirea_otp_email', email); } catch (_) {}
+    }
+    window.location.replace('/#login');
+  }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Check your inbox — Liréa Books</title>
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -649,9 +659,9 @@
     }
   </style>
   <link rel="manifest" href="/manifest.json?v=5">
-  <script type="module" crossorigin src="/assets/verify_otp-CRRl0nWC.js"></script>
+  <script type="module" crossorigin src="/assets/verify_otp-ZBlJAIOc.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="/assets/supabase-Bj5kIqkA.js">
+  <link rel="modulepreload" crossorigin href="/assets/supabase-C3pkm-Bd.js">
 </head>
 <body>
 
