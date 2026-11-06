@@ -70,7 +70,7 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <link rel="stylesheet" href="/styles/tactile-ui.css">
-  <script type="module" crossorigin src="/assets/main-DnibV4Sd.js"></script>
+  <script type="module" crossorigin src="/assets/main-DCt32lOI.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/razorpay-checkout-3t4ISzQ7.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-supabase-B12s50R_.js">
@@ -536,7 +536,7 @@
               <!-- Minimal Luxury Micro-Popover -->
               <div id="account-dropdown-panel" class="account-dropdown-panel lirea-micro-popover" role="dialog" aria-label="Account Menu" hidden>
                 <div class="lirea-popover-header">
-                  <div class="lirea-popover-user-row">
+                  <div class="lirea-popover-user-row" id="account-switcher-active-card">
                     <div class="lirea-popover-avatar-wrap">
                       <span id="dropdown-avatar" class="lirea-popover-avatar">G</span>
                       <button type="button" id="dropdown-avatar-edit-badge" class="lirea-popover-edit-badge" aria-label="Account Settings" title="Account Settings" data-nav-mode="profile">
@@ -547,8 +547,24 @@
                       <div id="dropdown-user-name" class="lirea-popover-name">Reader</div>
                       <div id="dropdown-user-email" class="lirea-popover-email">reader@lirea.local</div>
                     </div>
+                    <button type="button" id="account-list-toggle-btn" class="g-switcher-chevron-btn" aria-expanded="true" aria-label="Toggle accounts list" title="Toggle accounts list">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
                   </div>
                   <button type="button" id="account-switcher-close-btn" class="lirea-popover-close-btn" aria-label="Close menu" title="Close">✕</button>
+                </div>
+
+                <!-- Google Multi-Account Switcher List -->
+                <div id="account-switcher-list-wrap" class="g-switcher-list-wrap">
+                  <div id="account-switcher-other-list" class="g-switcher-other-list" hidden></div>
+                  <button type="button" id="account-add-another-btn" class="g-switcher-action-row" style="display:flex;align-items:center;gap:10px;padding:9px 16px;width:100%;border:none;background:none;cursor:pointer;font-size:13px;font-weight:600;color:#1a73e8;text-align:left;">
+                    <span class="g-switcher-action-icon add-icon" style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#e8f0fe;color:#1a73e8;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </span>
+                    <span>Add another account</span>
+                  </button>
+                  <button type="button" id="google-continue-oauth-btn" style="display:none;"></button>
+                  <button type="button" id="account-open-admin-btn" style="display:none;" data-nav-mode="admin"></button>
                 </div>
 
                 <div class="lirea-popover-actions">
@@ -583,12 +599,6 @@
                     </svg>
                     <span id="account-signout-label">Sign out of all accounts</span>
                   </button>
-                </div>
-
-                <!-- Hidden elements preserved for compatibility -->
-                <div id="account-switcher-list-wrap" style="display:none;" aria-hidden="true">
-                  <button type="button" id="google-continue-oauth-btn" style="display:none;"></button>
-                  <button type="button" id="account-open-admin-btn" style="display:none;" data-nav-mode="admin"></button>
                 </div>
               </div>
             </div>

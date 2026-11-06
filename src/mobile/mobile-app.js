@@ -27,10 +27,12 @@ export class MobileApp {
     this.updateUserGreeting();
     this.updateCartBadge();
 
-    // Sync catalogs if loaded asynchronously or deferred
+    // Sync catalogs if loaded asynchronously or deferred, but ONLY re-render if book count actually increased
+    let lastBookCount = this.getAllBooks().length;
     const syncCatalogs = () => {
       const all = this.getAllBooks();
-      if (all.length > 2) {
+      if (all.length > lastBookCount) {
+        lastBookCount = all.length;
         this.render();
         this.bindEvents();
         this.updateUserGreeting();
@@ -38,11 +40,8 @@ export class MobileApp {
       }
     };
 
-    window.addEventListener('load', syncCatalogs);
-    setTimeout(syncCatalogs, 50);
-    setTimeout(syncCatalogs, 200);
-    setTimeout(syncCatalogs, 500);
-    setTimeout(syncCatalogs, 1200);
+    window.addEventListener('load', syncCatalogs, { once: true });
+    setTimeout(syncCatalogs, 400);
   }
 
   getAllBooks() {
@@ -325,7 +324,7 @@ export class MobileApp {
         </div>
 
         <div id="lma-search-results-box" class="lma-search-results-grid">
-          ${this.renderSearchResults(allBooks.slice(0, 20))}
+          ${this.activeTab === 'search' ? this.renderSearchResults(allBooks.slice(0, 20)) : ''}
         </div>
       </div>
 
@@ -337,7 +336,7 @@ export class MobileApp {
         </div>
 
         <div class="lma-library-grid" id="lma-library-items">
-          ${this.renderLibraryGrid(allBooks)}
+          ${this.activeTab === 'library' ? this.renderLibraryGrid(allBooks) : ''}
         </div>
       </div>
 
@@ -450,7 +449,7 @@ export class MobileApp {
 
     return list.map(b => `
       <div class="lma-library-card" onclick="window.location.href='/book.html?id=' + encodeURIComponent('${b.id}');">
-        <img src="${b.cover}" alt="${b.title}" class="lma-lib-thumb" />
+        <img src="${b.cover}" alt="${b.title}" class="lma-lib-thumb" loading="lazy" decoding="async" />
         <div class="lma-lib-info">
           <div class="lma-lib-title">${b.title}</div>
           <div class="lma-lib-author">${b.author}</div>
@@ -540,8 +539,17 @@ export class MobileApp {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (tabName === 'search') {
+      const resultsBox = document.getElementById('lma-search-results-box');
+      if (resultsBox && !resultsBox.children.length) {
+        resultsBox.innerHTML = this.renderSearchResults(this.getAllBooks().slice(0, 20));
+      }
       const input = document.getElementById('lma-main-search-input');
       if (input) setTimeout(() => input.focus(), 150);
+    } else if (tabName === 'library') {
+      const libItems = document.getElementById('lma-library-items');
+      if (libItems && !libItems.children.length) {
+        libItems.innerHTML = this.renderLibraryGrid(this.getAllBooks());
+      }
     }
   }
 
