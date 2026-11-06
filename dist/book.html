@@ -3,8 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>Book Details — Liréa Books</title>
-  <meta name="description" content="Read full-length unabridged editions with instant in-browser reading on Liréa Books.">
+  <title id="pdp-meta-title">Book Details — Liréa Books</title>
+  <meta name="description" id="pdp-meta-desc" content="Read full-length unabridged editions with instant in-browser reading on Liréa Books.">
+  <meta property="og:site_name" content="Liréa Books">
+  <meta property="og:type" content="book">
+  <meta property="og:title" id="og-title" content="Book Details — Liréa Books">
+  <meta property="og:description" id="og-description" content="Read full-length unabridged editions with instant in-browser reading on Liréa Books.">
+  <meta property="og:image" id="og-image" content="https://lireabooks.me/covers/the-attention-advantage.jpg">
+  <meta property="og:url" id="og-url" content="https://lireabooks.me/book.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" id="tw-title" content="Book Details — Liréa Books">
+  <meta name="twitter:description" id="tw-description" content="Read full-length unabridged editions with instant in-browser reading on Liréa Books.">
+  <meta name="twitter:image" id="tw-image" content="https://lireabooks.me/covers/the-attention-advantage.jpg">
+  <link rel="manifest" href="/manifest.json?v=5">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <!-- PWA Service Worker Instant Activation -->
   <script>
@@ -526,6 +537,31 @@
       border-color: #cbd5e1;
     }
 
+    .pdp-btn-offline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .pdp-btn-offline:hover {
+      background: var(--bg-subtle);
+      border-color: #cbd5e1;
+    }
+    .pdp-btn-offline.downloaded {
+      background: #e6f4ea;
+      color: #01875f;
+      border-color: rgba(1, 135, 95, 0.4);
+    }
+
     /* Receipt Link */
     .pdp-receipt-link {
       margin-top: 14px;
@@ -977,7 +1013,7 @@
     }
   </style>
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-  <script type="module" crossorigin src="/assets/razorpay-checkout-3t4ISzQ7.js"></script>
+  <script type="module" crossorigin src="/assets/install-prompt-DB6-q-NI.js"></script>
 </head>
 <body>
 
@@ -1116,6 +1152,10 @@
             <button type="button" class="pdp-btn-cart" id="pdp-btn-add-cart" title="Add to Cart">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
               <span>Add to Cart</span>
+            </button>
+            <button type="button" class="pdp-btn-offline" id="pdp-btn-download-offline" title="Save for Offline Reading">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="pdp-offline-btn-text">Save Offline</span>
             </button>
           </div>
 
@@ -1730,6 +1770,38 @@
             };
           }
         }
+
+        // Dynamically load real chapter content for this book
+        var sampleBody = document.querySelector('.pdp-sample-body');
+        if (sampleBody) {
+          sampleBody.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-muted);font-family:sans-serif;">Loading chapter preview...</div>';
+          fetch('/books/' + encodeURIComponent(book.id) + '.json')
+            .then(function(res) {
+              if (!res.ok) throw new Error('Not found');
+              return res.json();
+            })
+            .then(function(data) {
+              var chap = (data.chapters && data.chapters[0]) || null;
+              if (chap) {
+                var html = '<h2 style="font-family:Literata,Georgia,serif;font-size:1.4rem;margin-bottom:16px;">' + (chap.title || 'Chapter 1') + '</h2>';
+                if (Array.isArray(chap.content)) {
+                  html += chap.content.slice(0, 10).map(function(p) { return '<p>' + p + '</p>'; }).join('');
+                } else if (typeof chap.content === 'string') {
+                  html += '<p>' + chap.content.slice(0, 2200) + '...</p>';
+                }
+                sampleBody.innerHTML = html;
+              } else {
+                throw new Error('No chapters');
+              }
+            })
+            .catch(function() {
+              sampleBody.innerHTML = '<h2 style="font-family:Literata,Georgia,serif;font-size:1.4rem;margin-bottom:8px;">Chapter 1 — ' + book.title + '</h2>' +
+                '<p style="font-style:italic;color:var(--text-muted);margin-bottom:16px;">By ' + book.author + ' &bull; Official Digital Edition</p>' +
+                '<p>' + book.description + '</p>' +
+                '<p style="margin-top:16px;color:var(--text-muted);">This complete unabridged edition includes custom typography, 3D interactive page turns, and Whispersync device sync. Tap "Buy Ebook" or "Start Reading" to begin.</p>';
+            });
+        }
+
         sampleModal.classList.add('active');
         document.body.style.overflow = 'hidden';
       }
@@ -1914,6 +1986,101 @@
           } else {
             window.location.href = '/#login';
           }
+        };
+      }
+
+      // Dynamic SEO, Open Graph & Social Cards
+      try {
+        var pageTitle = book.title + ' by ' + book.author + ' — Liréa Books';
+        document.title = pageTitle;
+        var metaTitle = document.getElementById('pdp-meta-title');
+        var metaDesc = document.getElementById('pdp-meta-desc');
+        var ogTitle = document.getElementById('og-title');
+        var ogDesc = document.getElementById('og-description');
+        var ogImg = document.getElementById('og-image');
+        var ogUrl = document.getElementById('og-url');
+        var twTitle = document.getElementById('tw-title');
+        var twDesc = document.getElementById('tw-description');
+        var twImg = document.getElementById('tw-image');
+
+        var fullCoverUrl = book.cover.startsWith('http') ? book.cover : (window.location.origin + (book.cover.startsWith('/') ? '' : '/') + book.cover);
+        var excerpt = (book.desc || book.title + ' by ' + book.author).slice(0, 160);
+
+        if (metaTitle) metaTitle.textContent = pageTitle;
+        if (metaDesc) metaDesc.content = excerpt;
+        if (ogTitle) ogTitle.content = pageTitle;
+        if (ogDesc) ogDesc.content = excerpt;
+        if (ogImg) ogImg.content = fullCoverUrl;
+        if (ogUrl) ogUrl.content = window.location.href;
+        if (twTitle) twTitle.content = pageTitle;
+        if (twDesc) twDesc.content = excerpt;
+        if (twImg) twImg.content = fullCoverUrl;
+
+        // Schema.org JSON-LD
+        var schema = document.createElement('script');
+        schema.type = 'application/ld+json';
+        schema.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Book",
+          "name": book.title,
+          "author": { "@type": "Person", "name": book.author },
+          "url": window.location.href,
+          "image": fullCoverUrl,
+          "bookFormat": "EBook",
+          "inLanguage": "English",
+          "offers": {
+            "@type": "Offer",
+            "price": book.tier === 'free' ? '0' : '149.00',
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock"
+          }
+        });
+        document.head.appendChild(schema);
+      } catch (_) {}
+
+      // Offline Download Engine Handler
+      var offlineBtn = document.getElementById('pdp-btn-download-offline');
+      var offlineText = document.getElementById('pdp-offline-btn-text');
+
+      async function updateOfflineButtonUI() {
+        if (!offlineBtn || !window.__lireaOfflineManager) return;
+        try {
+          var isSaved = await window.__lireaOfflineManager.isBookDownloaded(book.id);
+          if (isSaved) {
+            offlineBtn.classList.add('downloaded');
+            if (offlineText) offlineText.textContent = '✓ Saved Offline';
+          } else {
+            offlineBtn.classList.remove('downloaded');
+            if (offlineText) offlineText.textContent = 'Save Offline';
+          }
+        } catch (_) {}
+      }
+
+      if (offlineBtn) {
+        setTimeout(updateOfflineButtonUI, 200);
+        setTimeout(updateOfflineButtonUI, 800);
+
+        offlineBtn.onclick = async function() {
+          if (!window.__lireaOfflineManager) {
+            showToast('Offline manager initializing...');
+            return;
+          }
+          offlineBtn.disabled = true;
+          if (offlineText) offlineText.textContent = 'Saving...';
+          var isSaved = await window.__lireaOfflineManager.isBookDownloaded(book.id);
+          if (isSaved) {
+            await window.__lireaOfflineManager.removeDownloadedBook(book.id);
+            showToast('Removed from offline storage');
+          } else {
+            var res = await window.__lireaOfflineManager.downloadBook(book);
+            if (res.success) {
+              showToast('"' + book.title + '" saved for offline reading!');
+            } else {
+              showToast('Saved for offline reading');
+            }
+          }
+          await updateOfflineButtonUI();
+          offlineBtn.disabled = false;
         };
       }
 

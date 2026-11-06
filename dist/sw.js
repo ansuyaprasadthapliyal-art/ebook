@@ -225,6 +225,32 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Book JSON content (/books/*.json): Cache-First for instant offline reading
+  if (url.pathname.startsWith('/books/') && url.pathname.endsWith('.json')) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return caches.open('lirea-books-offline-v1').then((offlineCache) => {
+          return offlineCache.match(event.request).then((offlineCached) => {
+            if (offlineCached) return offlineCached;
+            return fetch(event.request).then((networkRes) => {
+              if (networkRes && networkRes.status === 200) {
+                const clone = networkRes.clone();
+                offlineCache.put(event.request, clone);
+              }
+              return networkRes;
+            }).catch(() => {
+              return new Response(JSON.stringify({ error: 'Book offline unavailable', chapters: [] }), {
+                headers: { 'Content-Type': 'application/json' }
+              });
+            });
+          });
+        });
+      })
+    );
+    return;
+  }
+
   // Vite's hashed assets (/assets/*): Cache-first (immutable by content hash)
   if (url.pathname.startsWith('/assets/')) {
     event.respondWith(

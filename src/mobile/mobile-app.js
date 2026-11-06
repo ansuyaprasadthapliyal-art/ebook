@@ -139,20 +139,48 @@ export class MobileApp {
 
   updateUserGreeting() {
     let name = 'Reader';
+    let fullName = 'Guest Reader';
+    let email = 'Sign in to sync your library across devices';
     let avatarUrl = '/assets/avatar-02-DVQcWAAk.png';
+    let isAuthenticated = false;
+
     try {
       const active = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
       if (active) {
         const user = JSON.parse(active);
-        if (user.name) name = user.name.split(' ')[0] || user.name;
+        if (user.name) {
+          name = user.name.split(' ')[0] || user.name;
+          fullName = user.name;
+        }
+        if (user.email) email = user.email;
         if (user.picture) avatarUrl = user.picture;
+        isAuthenticated = true;
       }
     } catch (_) {}
 
     const nameEl = document.getElementById('lma-greeting-name');
     const avatarEl = document.getElementById('lma-header-avatar-img');
+    const profNameEl = document.getElementById('lma-profile-full-name');
+    const profEmailEl = document.getElementById('lma-profile-email');
+    const profAvatarEl = document.getElementById('lma-profile-avatar-large');
+    const authBtn = document.getElementById('lma-profile-auth-action-btn');
+
     if (nameEl) nameEl.textContent = name;
     if (avatarEl) avatarEl.src = avatarUrl;
+    if (profNameEl) profNameEl.textContent = fullName;
+    if (profEmailEl) profEmailEl.textContent = email;
+    if (profAvatarEl) profAvatarEl.src = avatarUrl;
+    if (authBtn) {
+      if (isAuthenticated) {
+        authBtn.textContent = 'Switch or Manage Account';
+        authBtn.style.background = 'rgba(255, 255, 255, 0.08)';
+        authBtn.style.color = '#c9d1d9';
+      } else {
+        authBtn.textContent = 'Sign In with Google';
+        authBtn.style.background = 'var(--primary)';
+        authBtn.style.color = '#ffffff';
+      }
+    }
   }
 
   updateCartBadge() {
@@ -344,14 +372,18 @@ export class MobileApp {
       <div id="lma-screen-profile" class="lma-screen ${this.activeTab === 'profile' ? 'active' : ''}">
         <div class="lma-profile-card">
           <img src="/assets/avatar-02-DVQcWAAk.png" alt="Profile" class="lma-profile-avatar" id="lma-profile-avatar-large" />
-          <h2 class="lma-profile-name" id="lma-profile-full-name">Shivam Thapliyal</h2>
-          <p class="lma-profile-email" id="lma-profile-email">reader@lirea.local</p>
-          <button type="button" class="lma-btn-signin" onclick="if(typeof window.openGoogleAuthGate==='function'){window.openGoogleAuthGate(true);}">
+          <h2 class="lma-profile-name" id="lma-profile-full-name">Guest Reader</h2>
+          <p class="lma-profile-email" id="lma-profile-email">Sign in to sync your library across devices</p>
+          <button type="button" class="lma-btn-signin" id="lma-profile-auth-action-btn" onclick="if(window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.showGooglePrompt === 'function'){ window.__lireaGoogleAuth.showGooglePrompt(); } else if(typeof window.openGoogleAuthGate==='function'){window.openGoogleAuthGate(true);} else { window.location.href='/profile.html'; }">
             Sign In with Google
           </button>
         </div>
 
         <div class="lma-settings-list">
+          <button type="button" class="lma-settings-item lirea-pwa-install-trigger" onclick="if(window.__lireaInstallPrompt) window.__lireaInstallPrompt.triggerPrompt();">
+            <span>📲 Install Liréa App on Home Screen</span>
+            <span>&gt;</span>
+          </button>
           <a href="/categories.html" class="lma-settings-item">
             <span>📚 Browse All Categories</span>
             <span>&gt;</span>
@@ -441,25 +473,31 @@ export class MobileApp {
       savedIds = JSON.parse(localStorage.getItem('lirea_saved_library') || localStorage.getItem('lirea_wishlist_v1') || '[]');
     } catch (_) {}
 
-    let list = allBooks.filter(b => savedIds.includes(b.id));
+    const downloadedIds = Array.from(window.__lireaOfflineManager?.downloadedBooks || []);
+    const unionIds = Array.from(new Set([...savedIds, ...downloadedIds]));
+
+    let list = allBooks.filter(b => unionIds.includes(b.id));
     if (list.length === 0) {
       // Default to curated essentials
       list = allBooks.slice(0, 6);
     }
 
-    return list.map(b => `
-      <div class="lma-library-card" onclick="window.location.href='/book.html?id=' + encodeURIComponent('${b.id}');">
-        <img src="${b.cover}" alt="${b.title}" class="lma-lib-thumb" loading="lazy" decoding="async" />
-        <div class="lma-lib-info">
-          <div class="lma-lib-title">${b.title}</div>
-          <div class="lma-lib-author">${b.author}</div>
-          <div class="lma-lib-badge">${b.price}</div>
+    return list.map(b => {
+      const isDownloaded = downloadedIds.includes(b.id);
+      return `
+        <div class="lma-library-card" onclick="window.location.href='/book.html?id=' + encodeURIComponent('${b.id}');">
+          <img src="${b.cover}" alt="${b.title}" class="lma-lib-thumb" loading="lazy" decoding="async" />
+          <div class="lma-lib-info">
+            <div class="lma-lib-title">${b.title}</div>
+            <div class="lma-lib-author">${b.author}</div>
+            <div class="lma-lib-badge">${isDownloaded ? '✓ Offline Saved' : b.price}</div>
+          </div>
+          <button type="button" class="lma-lib-read-btn" onclick="event.stopPropagation(); window.location.href='/?book=' + encodeURIComponent('${b.id}');">
+            Read
+          </button>
         </div>
-        <button type="button" class="lma-lib-read-btn" onclick="event.stopPropagation(); window.location.href='/?book=' + encodeURIComponent('${b.id}');">
-          Read
-        </button>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   bindEvents() {
