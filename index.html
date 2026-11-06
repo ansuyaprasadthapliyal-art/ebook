@@ -34,6 +34,15 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-seal-512.png">
   <link rel="apple-touch-icon" href="/icon-seal-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-seal-192.png">
+  <!-- PWA Service Worker Instant Activation -->
+  <script>
+    window.__RAZORPAY_KEY_ID = 'rzp_live_TvftUjJp7RHhz6';
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js').catch(function() {});
+      });
+    }
+  </script>
   <link rel="stylesheet" href="/style.css">
 
   <!-- Google Play Books Structured Data Schema -->
@@ -100,25 +109,10 @@
       window.__lireaVideo = chosen;
     })();
   </script>
-  <div id="intro-container" class="intro-container">
-    <script>
-      (function() {
-        var c = window.__lireaVideo || { video: 'videos/laptop/scene-3-silk.mp4?v=4', poster: 'videos/posters/scene-3-silk.jpg' };
-        document.write('<video id="intro-video" class="intro-video" playsinline webkit-playsinline autoplay muted preload="auto" poster="' + c.poster + '" src="' + c.video + '">Your browser does not support HTML5 video.</video>');
-      })();
-    </script>
-    <noscript>
-      <video id="intro-video" class="intro-video" playsinline webkit-playsinline autoplay muted preload="auto" poster="videos/posters/scene-3-silk.jpg" src="videos/laptop/scene-3-silk.mp4?v=4"></video>
-    </noscript>
-  </div>
+  <div id="intro-container" class="intro-container"></div>
   <script>
     (function () {
-      var v = document.getElementById('intro-video');
       var container = document.getElementById('intro-container');
-      if (!v) return;
-
-      document.body.classList.add('intro-playing');
-
       var hashStr = window.location.hash || '';
       var searchStr = window.location.search || '';
       var hasOAuthReturn = false;
@@ -130,23 +124,42 @@
         introAlreadySeen = Boolean(sessionStorage.getItem('lirea_intro_seen_v1'));
       } catch (e) {}
 
-      if (
+      var w = window.innerWidth || 1024;
+      var isMobileDevice = w <= 768 || /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent || '');
+
+      var shouldSkip =
+        isMobileDevice ||
         introAlreadySeen ||
         hasOAuthReturn ||
         hashStr.indexOf('access_token=') !== -1 ||
         hashStr.indexOf('error=') !== -1 ||
         searchStr.indexOf('code=') !== -1 ||
         searchStr.indexOf('error=') !== -1 ||
-        searchStr.indexOf('view=') !== -1
-      ) {
+        searchStr.indexOf('view=') !== -1;
+
+      if (shouldSkip) {
         document.body.classList.remove('intro-playing');
         window.__pendingFinishIntro = true;
         if (container) {
-          container.classList.add('fade-out');
           container.style.display = 'none';
         }
         return;
       }
+
+      // Fast, non-blocking video initialization only when intro actually plays
+      var c = window.__lireaVideo || { video: 'videos/laptop/scene-3-silk.mp4?v=4', poster: 'videos/posters/scene-3-silk.jpg' };
+      var v = document.createElement('video');
+      v.id = 'intro-video';
+      v.className = 'intro-video';
+      v.playsInline = true;
+      v.autoplay = true;
+      v.muted = true;
+      v.preload = 'metadata';
+      v.poster = c.poster;
+      v.src = c.video;
+      if (container) container.appendChild(v);
+
+      document.body.classList.add('intro-playing');
 
       var hasEntered = false;
       function triggerEnter() {
@@ -168,16 +181,12 @@
         }
       }
 
-      // Video plays continuously through to its natural completion
       v.addEventListener('ended', triggerEnter);
       v.addEventListener('error', triggerEnter);
-
-      // Tap / click anywhere on screen allows instant entrance
       if (container) {
         container.addEventListener('click', triggerEnter, { once: true });
       }
 
-      // Direct start
       v.defaultMuted = true;
       v.muted = true;
       var playPromise = v.play();
@@ -319,7 +328,7 @@
       <!-- RIGHT COLUMN: USER UPLOADED LIBRARY SANCTUARY IMAGE -->
       <div class="lirea-auth-visual-col">
         <div class="lirea-auth-img-wrapper">
-          <img src="login-library-sanctuary.jpg" alt="Liréa Books Library Sanctuary" class="lirea-auth-bg-img" loading="eager">
+          <img src="login-library-sanctuary.jpg" alt="Liréa Books Library Sanctuary" class="lirea-auth-bg-img" loading="lazy" decoding="async">
           <div class="lirea-auth-img-overlay"></div>
 
           </div>
@@ -805,14 +814,14 @@
             <div class="lirea-ecom-hero-visual">
               <div class="lirea-ecom-book-showcase">
                 <div class="lirea-ecom-book-stack back-left">
-                  <img src="covers/book-paid-15.jpg" alt="Meditations" onerror="this.src='covers/cover-fallback.svg'">
+                  <img src="covers/book-paid-15.jpg" alt="Meditations" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
                 </div>
                 <div class="lirea-ecom-book-stack center-main">
-                  <img src="covers/book-focus-architecture.jpg?v=prev2" alt="The Attention Advantage" onerror="this.src='covers/cover-fallback.svg'">
+                  <img src="covers/book-focus-architecture.jpg?v=prev2" alt="The Attention Advantage" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
                   <div class="lirea-ecom-book-tag">★ PREMIER EDITION</div>
                 </div>
                 <div class="lirea-ecom-book-stack back-right">
-                  <img src="covers/book-free-9.jpg" alt="The Art of War" onerror="this.src='covers/cover-fallback.svg'">
+                  <img src="covers/book-free-9.jpg" alt="The Art of War" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
                 </div>
               </div>
             </div>
@@ -3558,15 +3567,13 @@
   <input type="file" id="file-import-input" style="display:none;" accept=".pdf,.epub,.txt,.md,.html" aria-hidden="true">
 
   <!-- PDF Text Extraction Engine, On-Demand 310-Book Catalog, Real Cover Registry & Cover Discovery Studio -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- Core Store Catalogs & Application Engine (Deferred & Optimized) -->
   <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
   <script src="/books/trending_100_catalog.js" defer></script>
   <script src="/books/illustrated_100_catalog.js" defer></script>
   <script src="/books/bestsellers_100_catalog.js" defer></script>
-    <script src="/books/the_attention_advantage.js" defer></script>
   <script src="/books/free_paid_catalog.js" defer></script>
   <script src="/books/new_100_bestsellers_catalog.js" defer></script>
-  <script src="/covers/cover_registry.js" defer></script>
   <script type="module" src="/src/main.js"></script>
   <script src="/cover_engine.js" defer></script>
   <script src="/components/receipt-printer.js" defer></script>

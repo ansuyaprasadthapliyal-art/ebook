@@ -275,7 +275,7 @@ export class MobileApp {
             <button type="button" class="lma-shelf-seeall" data-filter="free">See All &gt;</button>
           </div>
           <div class="lma-shelf-carousel" id="lma-free-carousel">
-            ${freeBooks.slice(0, 15).map(b => this.renderShelfCard(b)).join('')}
+            ${freeBooks.slice(0, 10).map(b => this.renderShelfCard(b)).join('')}
           </div>
         </section>
 
@@ -289,7 +289,7 @@ export class MobileApp {
             <button type="button" class="lma-shelf-seeall" data-filter="bestseller">See All &gt;</button>
           </div>
           <div class="lma-shelf-carousel" id="lma-paid-carousel">
-            ${paidBooks.slice(0, 15).map(b => this.renderShelfCard(b)).join('')}
+            ${paidBooks.slice(0, 10).map(b => this.renderShelfCard(b)).join('')}
           </div>
         </section>
 
@@ -414,7 +414,7 @@ export class MobileApp {
     return `
       <div class="lma-card" data-book-id="${b.id}" onclick="window.location.href='/book.html?id=' + encodeURIComponent('${b.id}');">
         <div class="lma-card-cover-box">
-          <img src="${b.cover}" alt="${b.title}" class="lma-card-img" loading="lazy" />
+          <img src="${b.cover}" alt="${b.title}" class="lma-card-img" loading="lazy" decoding="async" />
           <span class="lma-card-tag ${isFree ? 'tag-free' : 'tag-paid'}">${b.price}</span>
         </div>
         <div class="lma-card-details">

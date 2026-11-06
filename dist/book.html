@@ -6,6 +6,15 @@
   <title>Book Details — Liréa Books</title>
   <meta name="description" content="Read full-length unabridged editions with instant in-browser reading on Liréa Books.">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <!-- PWA Service Worker Instant Activation -->
+  <script>
+    window.__RAZORPAY_KEY_ID = 'rzp_live_TvftUjJp7RHhz6';
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js').catch(function() {});
+      });
+    }
+  </script>
   
   <!-- Modern Clean Typography (Apple Books & Google Play Books stack) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1022,7 +1031,7 @@
       <!-- Left Column: Clean High-Res 2D Cover -->
       <div class="pdp-cover-col">
         <div class="pdp-cover-wrapper">
-          <img id="pdp-cover-img" src="/assets/meditations-BqGUavRa.jpg" alt="Book Cover" class="pdp-cover-img">
+          <img id="pdp-cover-img" src="/assets/meditations-DUgURcKw.jpg" alt="Book Cover" class="pdp-cover-img">
         </div>
 
         <!-- Cover Quick Actions -->
@@ -1301,17 +1310,15 @@
     </div>
   </footer>
 
-  <!-- Catalog Data Dependencies -->
-  <script src="/covers/cover_registry.js"></script>
-  <script src="/books/free_paid_catalog.js"></script>
-  <script src="/books/bestsellers_100_catalog.js"></script>
-  <script src="/books/trending_100_catalog.js"></script>
-  <script src="/books/illustrated_100_catalog.js"></script>
-  <script src="/books/new_100_bestsellers_catalog.js"></script>
-  <script src="/books/the_attention_advantage.js"></script>
+  <!-- Core Catalogs (Optimized & Non-Blocking) -->
+  <script src="/books/free_paid_catalog.js" defer></script>
+  <script src="/books/bestsellers_100_catalog.js" defer></script>
+  <script src="/books/trending_100_catalog.js" defer></script>
+  <script src="/books/illustrated_100_catalog.js" defer></script>
+  <script src="/books/new_100_bestsellers_catalog.js" defer></script>
 
   <!-- Razorpay Web Checkout Integration -->
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 
   <!-- Product Detail Page Hydration Logic -->
   <script>
@@ -1371,8 +1378,8 @@
         if (!cover || cover === '/logo-seal.svg?v=3' || cover.includes('meditations.jpg') || cover.includes('book-free-21.jpg')) {
           if (id === 'bestseller-76') {
             cover = '/covers/meditations_master_edition.jpg';
-          } else if (window.LIREA_REAL_COVER_REGISTRY && window.LIREA_REAL_COVER_REGISTRY[id]) {
-            cover = window.LIREA_REAL_COVER_REGISTRY[id].localCoverUrl;
+          } else if (id && (id.startsWith('book-') || id.startsWith('bestseller-'))) {
+            cover = '/covers/' + id + '.jpg';
           }
         }
         if (!cover) cover = '/logo-seal.svg?v=3';

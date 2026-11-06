@@ -1,8 +1,8 @@
 // ========================================================
-// Liréa Service Worker (v5) — Vite Hashed Assets, Whispersync Background Sync & Web Share Target
+// Liréa Service Worker (v53) — Lightning Fast Speed, Cache-First Static Assets, Whispersync Background Sync & Web Share Target
 // ========================================================
 
-const CACHE_NAME = 'paper-haven-clean-v52';
+const CACHE_NAME = 'lirea-sanctuary-v53';
 const WHISPERSYNC_DB = 'lirea_whispersync_db';
 const WHISPERSYNC_STORE = 'lirea_sync_queue';
 const WHISPERSYNC_TAG = 'lirea-whispersync-queue';
@@ -13,7 +13,6 @@ const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/style.css',
-  '/app.js',
   '/manifest.json',
   '/manifest.webmanifest',
   '/favicon.ico',
@@ -130,11 +129,21 @@ async function handleWebShareTargetPost(request) {
   return Response.redirect('/?shared_import=1', 303);
 }
 
-// 1. Install: Precache shell & immediately take over
+// 1. Install: Precache shell resiliently & immediately take over
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(PRECACHE_URLS);
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await Promise.allSettled(
+        PRECACHE_URLS.map((url) =>
+          fetch(url, { cache: 'no-cache' })
+            .then((res) => {
+              if (res && res.status === 200) {
+                return cache.put(url, res);
+              }
+            })
+            .catch(() => {})
+        )
+      );
     }).then(() => self.skipWaiting())
   );
 });
@@ -144,7 +153,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys.filter((key) => key !== CACHE_NAME && key !== 'gpb-fonts-v1').map((key) => caches.delete(key))
       );
     }).then(() => self.clients.claim())
   );
@@ -184,7 +193,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Bypass non-GET requests or external API calls (e.g. Supabase, Google)
+  // Bypass non-GET requests or external API calls (e.g. Supabase, Google, Razorpay)
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) {
     return;
   }
@@ -194,18 +203,24 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation requests (HTML pages): Network-first with fast fallback to cached /index.html
-  if (event.request.mode === 'navigate') {
+  // Book covers & image assets: Cache-First for instant 0ms loads
+  if (url.pathname.startsWith('/covers/') || url.pathname.endsWith('.jpg') || url.pathname.endsWith('.png') || url.pathname.endsWith('.svg') || url.pathname.endsWith('.webp') || url.pathname.endsWith('.ico')) {
     event.respondWith(
-      fetch(event.request)
-        .then((networkResponse) => {
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200) {
             const clone = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
           }
           return networkResponse;
-        })
-        .catch(() => caches.match('/index.html').then((cached) => cached || caches.match('/')))
+        }).catch(() => {
+          if (url.pathname.startsWith('/covers/')) {
+            return caches.match('/covers/cover-fallback.svg');
+          }
+          return new Response('', { status: 404 });
+        });
+      })
     );
     return;
   }
@@ -229,7 +244,35 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // General static assets (CSS, JS, images, icons, manifest): Stale-While-Revalidate for 0ms loads
+  // Navigation requests (HTML pages): Stale-While-Revalidate with fast cached delivery
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      caches.match(event.request).then((cachedResponse) => {
+        const fetchPromise = fetch(event.request)
+          .then((networkResponse) => {
+            if (networkResponse && networkResponse.status === 200) {
+              const clone = networkResponse.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+            }
+            return networkResponse;
+          })
+          .catch(() => null);
+
+        // If we have a cached page, return it immediately for instant 0ms transition!
+        if (cachedResponse) {
+          return cachedResponse;
+        }
+
+        // Otherwise wait for network response, fallback to /index.html if offline
+        return fetchPromise.then((networkResponse) => {
+          return networkResponse || caches.match('/index.html') || caches.match('/');
+        });
+      })
+    );
+    return;
+  }
+
+  // General static assets (CSS, JS, manifests): Stale-While-Revalidate
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       const fetchPromise = fetch(event.request)
@@ -244,12 +287,8 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(() => null);
 
-      // Return cached copy instantly if present; otherwise await network response
       return cachedResponse || fetchPromise.then((networkResponse) => {
         if (networkResponse) return networkResponse;
-        if (url.pathname.endsWith('.html') || event.request.mode === 'navigate') {
-          return caches.match('/index.html');
-        }
         return new Response('Offline: Resource not in local cache', { status: 503, statusText: 'Offline' });
       });
     })
