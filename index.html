@@ -3594,7 +3594,7 @@
 
   <!-- PDF Text Extraction Engine, On-Demand 310-Book Catalog, Real Cover Registry & Cover Discovery Studio -->
   <!-- Core Store Catalogs & Application Engine (Deferred & Optimized) -->
-  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+  <!-- Razorpay Checkout is dynamically loaded on demand by src/billing/razorpay-checkout.js -->
   <script src="/books/trending_100_catalog.js" defer></script>
   <script src="/books/illustrated_100_catalog.js" defer></script>
   <script src="/books/bestsellers_100_catalog.js" defer></script>
@@ -3944,6 +3944,21 @@
 
   <script type="module" src="/src/pwa/offline-manager.js"></script>
   <script type="module" src="/src/pwa/install-prompt.js"></script>
-  <script src="/components/reading-companion.js" defer></script>
+  <!-- Wobnimo Reading Companion loaded during browser idle to ensure 0ms main thread impact -->
+  <script>
+    (function() {
+      function loadCompanion() {
+        const s = document.createElement('script');
+        s.src = '/components/reading-companion.js';
+        s.defer = true;
+        document.body.appendChild(s);
+      }
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadCompanion, { timeout: 3500 });
+      } else {
+        window.addEventListener('load', () => setTimeout(loadCompanion, 2000));
+      }
+    })();
+  </script>
 </body>
 </html>
