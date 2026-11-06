@@ -17,7 +17,7 @@ const PRECACHE_URLS = [
   '/manifest.json',
   '/manifest.webmanifest',
   '/favicon.ico',
-  '/logo-seal.png',
+  '/logo-seal.svg',
   '/icon-seal-192.png',
   '/icon-seal-512.png',
   '/icon-seal-maskable-192.png',

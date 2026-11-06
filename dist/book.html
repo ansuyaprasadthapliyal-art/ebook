@@ -976,7 +976,7 @@
   <header class="pdp-nav">
     <div class="pdp-nav-inner">
       <a href="/" class="pdp-brand">
-        <img src="/logo-seal.png?v=3" alt="Liréa Books" class="pdp-brand-logo">
+        <img src="/logo-seal.svg?v=3" alt="Liréa Books" class="pdp-brand-logo">
         <span>Liréa Books</span>
       </a>
 
@@ -1283,7 +1283,7 @@
     <div class="pdp-footer-inner">
       <div class="pdp-footer-row">
         <div style="display:flex;align-items:center;gap:10px;">
-          <img src="/logo-seal.png?v=3" alt="Liréa" style="width:26px;height:26px;">
+          <img src="/logo-seal.svg?v=3" alt="Liréa" style="width:26px;height:26px;">
           <span style="font-weight:700;color:var(--text-heading);">Liréa Books</span>
         </div>
         <div class="pdp-footer-links">
@@ -1368,14 +1368,14 @@
         seenIds.add(id);
 
         var cover = PREMIER_COVER_MAP[id] || raw.coverUrl || raw.cover;
-        if (!cover || cover === '/logo-seal.png?v=3' || cover.includes('meditations.jpg') || cover.includes('book-free-21.jpg')) {
+        if (!cover || cover === '/logo-seal.svg?v=3' || cover.includes('meditations.jpg') || cover.includes('book-free-21.jpg')) {
           if (id === 'bestseller-76') {
             cover = '/covers/meditations_master_edition.jpg';
           } else if (window.LIREA_REAL_COVER_REGISTRY && window.LIREA_REAL_COVER_REGISTRY[id]) {
             cover = window.LIREA_REAL_COVER_REGISTRY[id].localCoverUrl;
           }
         }
-        if (!cover) cover = '/logo-seal.png?v=3';
+        if (!cover) cover = '/logo-seal.svg?v=3';
         if (!cover.startsWith('/') && !cover.startsWith('http')) {
           cover = '/' + cover;
         }
@@ -1877,7 +1877,7 @@
 
         similarGrid.innerHTML = similarList.map(function(sim) {
           return '<a href="/book.html?id=' + encodeURIComponent(sim.id) + '" class="pdp-similar-card">' +
-            '<img src="' + sim.cover + '" alt="' + sim.title + '" class="pdp-similar-cover" loading="lazy" onerror="this.src=\'/logo-seal.png?v=3\';">' +
+            '<img src="' + sim.cover + '" alt="' + sim.title + '" class="pdp-similar-cover" loading="lazy" onerror="this.src=\'/logo-seal.svg?v=3\';">' +
             '<div class="pdp-similar-title">' + sim.title + '</div>' +
             '<div class="pdp-similar-author">' + sim.author + '</div>' +
             '<div class="pdp-similar-price">' + sim.price + '</div>' +

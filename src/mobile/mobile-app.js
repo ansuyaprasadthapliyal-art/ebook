@@ -69,7 +69,7 @@ export class MobileApp {
         }
       }
 
-      let cover = b.coverUrl || b.cover || '/logo-seal.png?v=3';
+      let cover = b.coverUrl || b.cover || '/logo-seal.svg?v=3';
       if (b.id === 'book-focus-architecture') cover = '/covers/the-attention-advantage.jpg';
       if (b.id === 'bestseller-76') cover = '/covers/meditations_master_edition.jpg';
       if (cover.includes('book-free-21.jpg')) cover = '/covers/meditations_master_edition.jpg';
@@ -179,7 +179,7 @@ export class MobileApp {
       <!-- Fixed Glassmorphic Mobile Header -->
       <header class="lma-navbar">
         <a href="/" class="lma-brand">
-          <img src="/logo-seal.png?v=3" alt="Liréa Books" class="lma-brand-logo" />
+          <img src="/logo-seal.svg?v=3" alt="Liréa Books" class="lma-brand-logo" />
           <span class="lma-brand-title">Liréa Books</span>
         </a>
 

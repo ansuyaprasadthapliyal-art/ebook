@@ -1,12 +1,12 @@
 # Graph Report - EBOOK  (2026-11-06)
 
 ## Corpus Check
-- 2019 files · ~121,884,756 words
+- 2019 files · ~121,913,978 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 38 file(s) not represented in the graph (top: .ttf 11, .css 9, (none) 8)
 
 ## Summary
-- 4405 nodes · 7290 edges · 347 communities (258 shown, 89 thin omitted)
+- 4407 nodes · 7293 edges · 344 communities (254 shown, 90 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 228 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
@@ -107,7 +107,7 @@
 - wt
 - Books he teaches from
 - LireaAvatarManager
-- ref_path
+- run_suite4_new_reader_full_books.cjs
 - Roast Room
 - book-importer.js
 - xray.js
@@ -157,7 +157,7 @@
 - ue
 - Me
 - step
-- ke
+- jiggle
 - step
 - step
 - Alex Hormozi seat: hot sheet
@@ -196,7 +196,7 @@
 - verify-kindle-storefront.mjs
 - run-repair-verification.mjs
 - update
-- jiggle
+- ReaderTrackingEmitter
 - update
 - jiggle
 - update
@@ -210,15 +210,15 @@
 - Warren Buffett: principles
 - Warren Buffett: voice
 - Live room files
-- run_suite1_suite2_suite3.cjs
+- ref_fs
 - test_soundscapes_and_translation.cjs
 - verify-kindle-devices.mjs
-- verify-kindle-insights.mjs
+- verify-kindle-search.mjs
 - verify-kindle-notebook.mjs
 - verify-kindle-recommendations.mjs
 - verify-redesign-features.mjs
 - update
-- next
+- jiggle
 - update
 - jiggle
 - update
@@ -242,9 +242,6 @@
 - Round prompts
 - Round 1
 - Round 2
-- razorpay-checkout.js
-- ReaderGestureController
-- run_suite5_vault_benchmark.cjs
 - verify-sample-and-razorpay.mjs
 - h0
 - public/sw.js
@@ -341,7 +338,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (347 total, 89 thin omitted)
+## Communities (344 total, 90 thin omitted)
 
 ### Community 0 - "app.js"
 Cohesion: 0.03
@@ -409,7 +406,7 @@ Nodes (39): Admitting mistakes, Advisors, bankers, and consultants, AI, Brand, B
 
 ### Community 18 - "ref_fs"
 Cohesion: 0.06
-Nodes (28): { chromium, webkit, firefox }, fs, path, SCREENSHOT_DIR, consoleErrors, distDir, mimeTypes, server (+20 more)
+Nodes (28): { chromium }, fs, path, screenshotDir, consoleErrors, distDir, mimeTypes, server (+20 more)
 
 ### Community 19 - "Positions: Paul Graham"
 Cohesion: 0.05
@@ -433,7 +430,7 @@ Nodes (35): runs-on, steps, concurrency, cancel-in-progress, group, environment,
 
 ### Community 24 - "package.json"
 Cohesion: 0.07
-Nodes (33): dependencies, cors@^2.8.6, dotenv@^18.0.9, express@^5.3.0, razorpay@^2.9.8, @supabase/supabase-js@^2.117.3, wobnimo@^0.2.0, description (+25 more)
+Nodes (36): dependencies, cors@^2.8.6, express@^5.3.0, razorpay@^2.9.8, @supabase/supabase-js@^2.117.3, three@^0.186.1, wobnimo@^0.2.0, description (+28 more)
 
 ### Community 25 - "e"
 Cohesion: 0.21
@@ -461,15 +458,15 @@ Nodes (29): 10. Scorecard (a handful of numbers), 11. The Accountability Chart (
 
 ### Community 31 - "vendor/wobnimo/element.js"
 Cohesion: 0.08
-Nodes (6): add(), delete(), finish(), program(), start(), stop()
+Nodes (8): add(), delete(), finish(), N0(), next(), program(), start(), stop()
 
 ### Community 32 - "vendor/wobnimo/react.js"
 Cohesion: 0.08
-Nodes (8): add(), De(), delete(), finish(), next(), program(), start(), stop()
+Nodes (10): add(), delete(), finish(), Je(), program(), start(), stop(), U0() (+2 more)
 
 ### Community 33 - "vendor/wobnimo/wobnimo.js"
-Cohesion: 0.07
-Nodes (11): add(), delete(), Fe(), finish(), next(), Pe(), program(), render() (+3 more)
+Cohesion: 0.08
+Nodes (9): add(), delete(), Fe(), finish(), Pe(), program(), render(), start() (+1 more)
 
 ### Community 34 - "public/vendor/wobnimo/index.js"
 Cohesion: 0.08
@@ -576,8 +573,8 @@ Cohesion: 0.08
 Nodes (24): AnchorSpec, Axis, BoneSpec, Channel, CharacterSpec, EmitterSpec, Expression, EyesSpec (+16 more)
 
 ### Community 60 - "reader/index.js"
-Cohesion: 0.16
-Nodes (16): modularReader, computeResponsiveLayout(), calculateBookWordMetrics(), estimateReadingTimeLeft(), formatTimeLeftHuman(), updateReaderProgressUI(), applyReaderSettingsToDOM(), getEffectiveAnimationMode() (+8 more)
+Cohesion: 0.13
+Nodes (16): ReaderGestureController, modularReader, calculateBookWordMetrics(), estimateReadingTimeLeft(), formatTimeLeftHuman(), updateReaderProgressUI(), applyReaderSettingsToDOM(), getEffectiveAnimationMode() (+8 more)
 
 ### Community 61 - "vendor/wobnimo/index.d.ts"
 Cohesion: 0.08
@@ -599,13 +596,9 @@ Nodes (23): 10. Launch fast and iterate *(unnamed; "quantum of utility" is his p
 Cohesion: 0.11
 Nodes (13): ALL_BOOKS, exportRealCatalogCSV(), initAdminNavigation(), initAdminTheme(), initLiveClock(), initModalsAndPopovers(), closeSearch(), openCreateModal() (+5 more)
 
-### Community 66 - "ref_mascot_dz91_ss_js"
-Cohesion: 0.16
-Nodes (4): MascotProps, ChatStatus, MascotProps, ChatStatus
-
 ### Community 67 - "ReaderTrackingEmitter"
-Cohesion: 0.11
-Nodes (12): 1. Project Mission & Identity, 1. `reader:page_view`, 2. `reader:page_turn`, 2. Repository File Architecture, 3. The 8 Chapters Summary, 4. Chapter Content Structure (JSON Format), 5. How GitHub Copilot Should Work with This Repository, 7. Reading Telemetry & Analytics Event Schema (Phase 1) (+4 more)
+Cohesion: 0.17
+Nodes (11): 1. Project Mission & Identity, 1. `reader:page_view`, 2. `reader:page_turn`, 2. Repository File Architecture, 3. The 8 Chapters Summary, 4. Chapter Content Structure (JSON Format), 5. How GitHub Copilot Should Work with This Repository, 7. Reading Telemetry & Analytics Event Schema (Phase 1) (+3 more)
 
 ### Community 68 - "council.mjs"
 Cohesion: 0.23
@@ -615,9 +608,9 @@ Nodes (22): bandFor(), briefBlock(), cardsBlock(), chairCruxes(), chairDraft(), 
 Cohesion: 0.14
 Nodes (22): applyReaderSettings(), applyWebsiteTheme(), ensureBookPagesBuilt(), deriveDescriptiveChapterTitle(), toSmartTitleCase(), ensureFullBookLoaded(), ensurePdfDocLoaded(), estimateWrappedLines() (+14 more)
 
-### Community 72 - "ThreeDBookCarousel"
-Cohesion: 0.15
-Nodes (4): three@^0.186.1, three, init3DBookCarousel(), ThreeDBookCarousel
+### Community 73 - "ModularReaderEngine"
+Cohesion: 0.30
+Nodes (3): ModularReaderEngine, applyLayoutToDOM(), computeResponsiveLayout()
 
 ### Community 74 - "initAdminDashboardEvents"
 Cohesion: 0.14
@@ -628,20 +621,20 @@ Cohesion: 0.05
 Nodes (14): Animated, BoneActing, Channels, CompiledCharacter, Listener, Mascot, MascotEvents, MascotOptions (+6 more)
 
 ### Community 76 - "public/vendor/wobnimo/element.d.ts"
-Cohesion: 0.22
-Nodes (4): HTMLElementTagNameMap, WobnimoMascotElement, HTMLElementTagNameMap, WobnimoMascotElement
+Cohesion: 0.15
+Nodes (6): HTMLElementTagNameMap, WobnimoMascotElement, ChatStatus, HTMLElementTagNameMap, WobnimoMascotElement, ChatStatus
 
 ### Community 77 - "server.js"
-Cohesion: 0.20
-Nodes (12): handler(), createRazorpayOrder(), getRazorpayInstance(), verifyRazorpaySignature(), handler(), dotenv, allowedOrigins, app (+4 more)
+Cohesion: 0.18
+Nodes (13): handler(), createRazorpayOrder(), getRazorpayInstance(), verifyRazorpaySignature(), handler(), dotenv@^18.0.9, dotenv, allowedOrigins (+5 more)
 
 ### Community 78 - "openBookInReader"
 Cohesion: 0.20
 Nodes (18): closeBookDownloadModal(), createBookCardHTML(), executeBookDownload(), getBooksForCategory(), getChapterTitleForPage(), getKindleRecommendations(), handleBookCardClick(), initBookDownloadModalListeners() (+10 more)
 
 ### Community 79 - "playwright-core"
-Cohesion: 0.12
-Nodes (14): playwright-core, lines, log(), record(), RESULTS_DIR, { chromium }, fs, path (+6 more)
+Cohesion: 0.11
+Nodes (15): playwright-core, lines, log(), record(), RESULTS_DIR, { chromium }, fs, path (+7 more)
 
 ### Community 80 - "add_seat.mjs"
 Cohesion: 0.11
@@ -656,8 +649,8 @@ Cohesion: 0.11
 Nodes (17): Books and courses she cites, Books: Sara Blakely, Building Sneex (2024), Chip Conley's Modern Elder Academy (midlife as transformation), Her own book, Her repeated talks, How to Be a No Limit Person (Wayne Dyer, cassette series), Mindset and fear (+9 more)
 
 ### Community 83 - "main.js"
-Cohesion: 0.28
-Nodes (3): initBlocksyStore(), updateCartUI(), initDesktopHero()
+Cohesion: 0.19
+Nodes (8): createBackendOrder(), getRazorpayKeyId(), loadRazorpayScript(), openRazorpayCheckout(), verifyBackendPayment(), initBlocksyStore(), updateCartUI(), initDesktopHero()
 
 ### Community 84 - "anchors.js"
 Cohesion: 0.20
@@ -715,9 +708,9 @@ Nodes (14): dt(), g(), jt(), k(), kt(), m(), p(), qt() (+6 more)
 Cohesion: 0.14
 Nodes (13): An Owner's Manual (1983 principles, booklet issued 1996, updated since), Berkshire Hathaway chairman's letters (1977 to 2024), "Berkshire: Past, Present and Future" (2014 letter, fiftieth anniversary), Books he teaches from, Common Stocks and Uncommon Profits (Philip Fisher, 1958), His own writing, Poor Charlie's Almanack (Charlie Munger's talks and essays), Security Analysis (Benjamin Graham and David Dodd, 1934) (+5 more)
 
-### Community 99 - "ref_path"
-Cohesion: 0.17
-Nodes (9): lines, log(), record(), RESULTS_DIR, { chromium }, fs, path, resultsDir (+1 more)
+### Community 99 - "run_suite4_new_reader_full_books.cjs"
+Cohesion: 0.33
+Nodes (5): { chromium }, fs, path, resultsDir, screenshotDir
 
 ### Community 100 - "Roast Room"
 Cohesion: 0.15
@@ -736,8 +729,8 @@ Cohesion: 0.24
 Nodes (4): globalLibrarySearch, GlobalLibrarySearchEngine, STOP_WORDS, stripHtml()
 
 ### Community 104 - "load"
-Cohesion: 0.20
-Nodes (12): ae(), constructor(), emit(), label(), listen(), load(), poke(), setSpec() (+4 more)
+Cohesion: 0.22
+Nodes (11): ae(), constructor(), emit(), label(), listen(), load(), poke(), setSpec() (+3 more)
 
 ### Community 105 - "manifest.json"
 Cohesion: 0.17
@@ -748,20 +741,20 @@ Cohesion: 0.17
 Nodes (11): background_color, description, display, icons, id, name, orientation, scope (+3 more)
 
 ### Community 107 - "load"
-Cohesion: 0.20
-Nodes (12): ae(), constructor(), emit(), it(), label(), listen(), load(), poke() (+4 more)
+Cohesion: 0.24
+Nodes (10): ae(), constructor(), emit(), label(), listen(), load(), poke(), setSpec() (+2 more)
 
 ### Community 108 - "getOrComputePagination"
 Cohesion: 0.29
 Nodes (6): balanceParagraphWidowsAndOrphans(), getOrComputePagination(), getPageTypographyBounds(), groupWordsIntoVisualLines(), paginateBookCooperative(), PaginationLRUCache
 
 ### Community 109 - "load"
-Cohesion: 0.24
-Nodes (10): ae(), constructor(), emit(), label(), listen(), load(), poke(), setSpec() (+2 more)
+Cohesion: 0.20
+Nodes (12): ae(), constructor(), emit(), it(), label(), listen(), load(), poke() (+4 more)
 
 ### Community 110 - "r0"
-Cohesion: 0.18
-Nodes (11): _e(), e0(), G0(), He(), r0(), t0(), U0(), Ue() (+3 more)
+Cohesion: 0.17
+Nodes (12): _e(), e0(), G0(), He(), it(), r0(), t0(), U0() (+4 more)
 
 ### Community 111 - "step"
 Cohesion: 0.25
@@ -792,8 +785,8 @@ Cohesion: 0.18
 Nodes (10): description, engines, node, name, private, scripts, smoke, start (+2 more)
 
 ### Community 118 - "r0"
-Cohesion: 0.17
-Nodes (12): _e(), e0(), G0(), He(), it(), r0(), t0(), U0() (+4 more)
+Cohesion: 0.18
+Nodes (11): _e(), e0(), G0(), He(), r0(), t0(), U0(), Ue() (+3 more)
 
 ### Community 119 - "step"
 Cohesion: 0.25
@@ -808,12 +801,12 @@ Cohesion: 0.20
 Nodes (11): ct(), De(), Ee(), Ft(), j(), Ke(), kt(), lt() (+3 more)
 
 ### Community 122 - "re"
-Cohesion: 0.18
-Nodes (11): _0(), ae(), ee(), H0(), Je(), Ke(), re(), U0() (+3 more)
+Cohesion: 0.29
+Nodes (7): _0(), ae(), ee(), H0(), Ke(), re(), Xe()
 
 ### Community 123 - "load"
-Cohesion: 0.22
-Nodes (10): constructor(), emit(), label(), listen(), load(), pe(), poke(), setSpec() (+2 more)
+Cohesion: 0.20
+Nodes (11): constructor(), emit(), label(), listen(), load(), pe(), poke(), setSpec() (+3 more)
 
 ### Community 124 - "cover_engine.js"
 Cohesion: 0.29
@@ -828,8 +821,8 @@ Cohesion: 0.29
 Nodes (10): De(), ee(), enter(), H(), hop(), K(), startShake(), step() (+2 more)
 
 ### Community 127 - "load"
-Cohesion: 0.24
-Nodes (10): ae(), constructor(), emit(), label(), listen(), load(), poke(), setSpec() (+2 more)
+Cohesion: 0.20
+Nodes (12): ae(), constructor(), emit(), label(), listen(), load(), poke(), setSpec() (+4 more)
 
 ### Community 128 - "update"
 Cohesion: 0.24
@@ -915,9 +908,9 @@ Nodes (10): render(), at(), et(), i0(), J0(), Me(), o0(), tt() (+2 more)
 Cohesion: 0.29
 Nodes (10): D0(), e0(), enter(), H(), hop(), startShake(), step(), T0() (+2 more)
 
-### Community 149 - "ke"
-Cohesion: 0.50
-Nodes (4): ke(), Q0(), Xe(), Z0()
+### Community 149 - "jiggle"
+Cohesion: 0.20
+Nodes (10): jiggle(), ke(), le(), point(), Q0(), se(), ve(), we() (+2 more)
 
 ### Community 150 - "step"
 Cohesion: 0.33
@@ -1020,16 +1013,16 @@ Cohesion: 0.25
 Nodes (6): { chromium }, contrastRatio(), fs, path, relativeLuminance(), SCREENSHOT_DIR
 
 ### Community 175 - "update"
-Cohesion: 0.32
-Nodes (8): burst(), emitContinuous(), G0(), J0(), D(), Ne(), pack(), update()
+Cohesion: 0.20
+Nodes (12): burst(), emitContinuous(), G0(), J0(), D(), Ne(), pack(), update() (+4 more)
 
 ### Community 176 - "step"
 Cohesion: 0.33
 Nodes (9): De(), enter(), hop(), ne(), O(), Q(), startShake(), step() (+1 more)
 
 ### Community 177 - "r0"
-Cohesion: 0.25
-Nodes (8): De(), _e(), e0(), r0(), st(), t0(), U0(), X0()
+Cohesion: 0.29
+Nodes (7): De(), _e(), e0(), r0(), t0(), U0(), X0()
 
 ### Community 178 - "Positions: Jeff Bezos"
 Cohesion: 0.25
@@ -1068,12 +1061,8 @@ Cohesion: 0.38
 Nodes (6): vite@^6.2.0, vite, launchBrowser(), openLocalPage(), RESULTS_DIR, runAllVerificationTests()
 
 ### Community 187 - "update"
-Cohesion: 0.38
-Nodes (7): _0(), burst(), emitContinuous(), Ne(), pack(), Q0(), update()
-
-### Community 188 - "jiggle"
-Cohesion: 0.29
-Nodes (7): be(), ge(), J(), jiggle(), K0(), point(), xe()
+Cohesion: 0.18
+Nodes (14): _0(), be(), burst(), emitContinuous(), ge(), J(), jiggle(), K0() (+6 more)
 
 ### Community 189 - "update"
 Cohesion: 0.38
@@ -1127,9 +1116,9 @@ Nodes (6): Go-to analogies, How he sounds, Signature phrases (verified in the co
 Cohesion: 0.29
 Nodes (6): council.json, cruxes.json, draft.json, Live room files, Order, verdict.json
 
-### Community 202 - "run_suite1_suite2_suite3.cjs"
-Cohesion: 0.29
-Nodes (5): { chromium }, fs, path, resultsDir, screenshotDir
+### Community 202 - "ref_fs"
+Cohesion: 0.11
+Nodes (13): lines, log(), record(), RESULTS_DIR, { chromium }, fs, path, resultsDir (+5 more)
 
 ### Community 203 - "test_soundscapes_and_translation.cjs"
 Cohesion: 0.33
@@ -1139,9 +1128,9 @@ Nodes (6): { chromium }, fs, gotoWithRetry(), OUT_FILE, path, testTranslationOnT
 Cohesion: 0.33
 Nodes (6): createStaticServer(), __dirname, distDir, __filename, mimeTypes, runKindleDevicesVerification()
 
-### Community 205 - "verify-kindle-insights.mjs"
+### Community 205 - "verify-kindle-search.mjs"
 Cohesion: 0.33
-Nodes (6): createStaticServer(), __dirname, distDir, __filename, mimeTypes, runKindleInsightsVerification()
+Nodes (6): createStaticServer(), __dirname, distDir, __filename, mimeTypes, runKindleSearchVerification()
 
 ### Community 206 - "verify-kindle-notebook.mjs"
 Cohesion: 0.33
@@ -1156,12 +1145,12 @@ Cohesion: 0.33
 Nodes (6): createStaticServer(), __dirname, distDir, __filename, mimeTypes, runRedesignVerification()
 
 ### Community 209 - "update"
-Cohesion: 0.18
-Nodes (14): _0(), be(), burst(), emitContinuous(), ge(), J(), jiggle(), K0() (+6 more)
+Cohesion: 0.38
+Nodes (7): _0(), burst(), emitContinuous(), Ne(), pack(), Q0(), update()
 
-### Community 210 - "next"
-Cohesion: 0.67
-Nodes (3): N0(), next(), V0()
+### Community 210 - "jiggle"
+Cohesion: 0.29
+Nodes (7): be(), ge(), J(), jiggle(), K0(), point(), xe()
 
 ### Community 211 - "update"
 Cohesion: 0.38
@@ -1172,8 +1161,8 @@ Cohesion: 0.29
 Nodes (7): J(), jiggle(), point(), v0(), x0(), y0(), Ye()
 
 ### Community 213 - "update"
-Cohesion: 0.19
-Nodes (13): burst(), _e(), emitContinuous(), jiggle(), le(), ot(), pack(), point() (+5 more)
+Cohesion: 0.38
+Nodes (7): burst(), _e(), emitContinuous(), ot(), pack(), update(), Y0()
 
 ### Community 214 - "reading-companion.js"
 Cohesion: 0.67
@@ -1254,14 +1243,6 @@ Nodes (5): Alex Hormozi (weight 3), Dan Martell (weight 3), Paul Graham (weight 
 ### Community 233 - "Round 2"
 Cohesion: 0.33
 Nodes (5): Alex Hormozi (weight 3), Dan Martell (weight 3), Paul Graham (weight 2), Round 2, Warren Buffett (weight 2)
-
-### Community 234 - "razorpay-checkout.js"
-Cohesion: 0.60
-Nodes (5): createBackendOrder(), getRazorpayKeyId(), loadRazorpayScript(), openRazorpayCheckout(), verifyBackendPayment()
-
-### Community 236 - "run_suite5_vault_benchmark.cjs"
-Cohesion: 0.33
-Nodes (5): { chromium }, fs, path, resultsDir, screenshotDir
 
 ### Community 237 - "verify-sample-and-razorpay.mjs"
 Cohesion: 0.33
@@ -1376,22 +1357,22 @@ Cohesion: 0.67
 Nodes (3): render(), Rt(), render()
 
 ## Knowledge Gaps
-- **89 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **90 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `l()` connect `e` to `public/vendor/wobnimo/cli.js`, `vendor/wobnimo/cli.js`, `He`, `i`?**
-  _High betweenness centrality (0.205) - this node is a cross-community bridge._
+  _High betweenness centrality (0.206) - this node is a cross-community bridge._
 - **Are the 7 inferred relationships involving `He()` (e.g. with `ar()` and `fr()`) actually correct?**
   _`He()` has 7 INFERRED edges - model-reasoned connections that need verification._
 - **Should `app.js` be split into smaller, more focused modules?**
   _Cohesion score 0.0296220633299285 - nodes in this community are weakly interconnected._
 - **Why does `c()` connect `e` to `step`, `He`, `i`, `step`, `step`, `step`, `step`, `step`, `step`, `step`?**
-  _High betweenness centrality (0.165) - this node is a cross-community bridge._
+  _High betweenness centrality (0.163) - this node is a cross-community bridge._
 - **Are the 5 inferred relationships involving `bindUIEvents()` (e.g. with `closeBookReader()` and `handleReaderSelectionUpdate()`) actually correct?**
   _`bindUIEvents()` has 5 INFERRED edges - model-reasoned connections that need verification._
 - **Should `public/vendor/wobnimo/cli.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.0558641975308642 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05809802012333658 - nodes in this community are weakly interconnected._
 - **Why does `@supabase/supabase-js` connect `package.json` to `erpDashboard.js`?**
-  _High betweenness centrality (0.165) - this node is a cross-community bridge._
+  _High betweenness centrality (0.158) - this node is a cross-community bridge._

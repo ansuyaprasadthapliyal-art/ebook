@@ -438,7 +438,7 @@ export function renderCartDrawer() {
           id: bookId,
           title: 'Collector Literary Edition',
           author: 'Liréa Archival Masters',
-          cover: 'logo-seal.png?v=3',
+          cover: 'logo-seal.svg?v=3',
           price: 4.99
         };
       }
@@ -446,11 +446,11 @@ export function renderCartDrawer() {
       const usd = parseUsdNumeric(book.price);
       totalUsd += usd;
       const localizedPrice = formatPrice(book.price);
-      const coverUrl = book.cover || book.coverUrl || 'logo-seal.png?v=3';
+      const coverUrl = book.cover || book.coverUrl || 'logo-seal.svg?v=3';
 
       return `
         <div class="lirea-cart-item-row" data-cart-book="${book.id}">
-          <img src="${coverUrl}" alt="${book.title}" class="lirea-cart-item-thumb" onerror="this.src='/logo-seal.png?v=3';">
+          <img src="${coverUrl}" alt="${book.title}" class="lirea-cart-item-thumb" onerror="this.src='/logo-seal.svg?v=3';">
           <div class="lirea-cart-item-info">
             <h3 class="lirea-cart-item-title">${book.title}</h3>
             <div class="lirea-cart-item-meta">By ${book.author || 'Classical Author'} &bull; Digital Ebook Edition</div>
@@ -567,7 +567,7 @@ export function launchRazorpayPayment({
         ...(orderData?.order_id ? { order_id: orderData.order_id } : {}),
         name: 'Liréa Books',
         description: title,
-        image: window.location.origin + '/logo-seal.png',
+        image: window.location.origin + '/logo-seal.svg',
         handler: async function (response) {
           // STEP 3: BACKEND - Verify payment signature
           try {
