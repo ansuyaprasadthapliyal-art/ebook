@@ -24,6 +24,7 @@ export class MobileApp {
   init() {
     this.render();
     this.bindEvents();
+    this.initLazyCovers();
     this.updateUserGreeting();
     this.updateCartBadge();
 
@@ -302,7 +303,7 @@ export class MobileApp {
             <button type="button" class="lma-shelf-seeall" data-filter="free">See All &gt;</button>
           </div>
           <div class="lma-shelf-carousel" id="lma-free-carousel">
-            ${freeBooks.slice(0, 10).map(b => this.renderShelfCard(b)).join('')}
+            ${freeBooks.slice(0, 10).map((b, idx) => this.renderShelfCard(b, idx)).join('')}
           </div>
         </section>
 
@@ -316,7 +317,7 @@ export class MobileApp {
             <button type="button" class="lma-shelf-seeall" data-filter="bestseller">See All &gt;</button>
           </div>
           <div class="lma-shelf-carousel" id="lma-paid-carousel">
-            ${paidBooks.slice(0, 10).map(b => this.renderShelfCard(b)).join('')}
+            ${paidBooks.slice(0, 10).map((b, idx) => this.renderShelfCard(b, idx)).join('')}
           </div>
         </section>
 
@@ -440,12 +441,18 @@ export class MobileApp {
     `;
   }
 
-  renderShelfCard(b) {
+  renderShelfCard(b, index = 0) {
     const isFree = b.tier === 'free';
+    const isLazy = index >= 3;
+    const placeholder = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 3'%3E%3Crect width='2' height='3' fill='%231a2230'/%3E%3C/svg%3E";
+    const srcAttr = isLazy
+      ? `src="${placeholder}" data-src="${b.cover}" class="lma-card-img lma-lazy-cover"`
+      : `src="${b.cover}" class="lma-card-img"`;
+
     return `
       <div class="lma-card" data-book-id="${b.id}" onclick="window.location.href='/book.html?id=' + encodeURIComponent('${b.id}');">
         <div class="lma-card-cover-box">
-          <img src="${b.cover}" alt="${b.title}" class="lma-card-img" loading="lazy" decoding="async" />
+          <img ${srcAttr} alt="${b.title}" loading="lazy" decoding="async" />
           <span class="lma-card-tag ${isFree ? 'tag-free' : 'tag-paid'}">${b.price}</span>
         </div>
         <div class="lma-card-details">
@@ -458,6 +465,34 @@ export class MobileApp {
         </div>
       </div>
     `;
+  }
+
+  initLazyCovers() {
+    const lazyImages = document.querySelectorAll('.lma-lazy-cover');
+    if (!lazyImages || lazyImages.length === 0) return;
+
+    if (!('IntersectionObserver' in window)) {
+      lazyImages.forEach(img => {
+        if (img.dataset.src) img.src = img.dataset.src;
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const img = entry.target;
+          if (img.dataset.src) {
+            img.src = img.dataset.src;
+            img.removeAttribute('data-src');
+            img.classList.remove('lma-lazy-cover');
+          }
+          obs.unobserve(img);
+        }
+      });
+    }, { rootMargin: '300px 0px' });
+
+    lazyImages.forEach(img => observer.observe(img));
   }
 
   renderSearchResults(books) {
@@ -589,6 +624,8 @@ export class MobileApp {
         libItems.innerHTML = this.renderLibraryGrid(this.getAllBooks());
       }
     }
+
+    setTimeout(() => this.initLazyCovers(), 50);
   }
 
   filterShelf(cat) {

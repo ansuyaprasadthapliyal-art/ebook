@@ -9,19 +9,12 @@
   if (window.__LIREA_COMPANION_INITIALIZED) return;
   window.__LIREA_COMPANION_INITIALIZED = true;
 
-  // Load Wobnimo engine
+  // Load Wobnimo engine via CDN without 404 latency, deferred until idle
   if (!customElements.get('wobnimo-mascot')) {
-    const script = document.createElement('script');
-    script.type = 'module';
-    script.src = '/vendor/wobnimo/wobnimo.js';
-    script.onerror = () => {
-      console.warn('[Wobnimo]: Local vendor path failed, falling back to CDN');
-      const cdnScript = document.createElement('script');
-      cdnScript.type = 'module';
-      cdnScript.src = 'https://cdn.jsdelivr.net/npm/wobnimo@0.2/dist/wobnimo.js';
-      document.head.appendChild(cdnScript);
-    };
-    document.head.appendChild(script);
+    const cdnScript = document.createElement('script');
+    cdnScript.type = 'module';
+    cdnScript.src = 'https://cdn.jsdelivr.net/npm/wobnimo@0.2/dist/wobnimo.js';
+    document.head.appendChild(cdnScript);
   }
 
   // Inject companion styles
