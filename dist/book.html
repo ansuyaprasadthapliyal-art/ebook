@@ -1013,7 +1013,8 @@
     }
   </style>
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-  <script type="module" crossorigin src="/assets/install-prompt-DB6-q-NI.js"></script>
+  <script type="module" crossorigin src="/assets/audio-controller-CTRTO9cO.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/audio-controller-DxhvvVzv.css">
 </head>
 <body>
 
@@ -1307,7 +1308,15 @@
           <h3 id="sample-modal-title">Meditations</h3>
           <span style="font-size:0.80rem;color:var(--text-muted);">Free Sample Preview</span>
         </div>
-        <button type="button" class="pdp-sample-close-btn" id="sample-modal-close">✕</button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" id="pdp-sample-tts-btn" class="pdp-action-pill-btn" style="padding:6px 12px;font-size:0.82rem;gap:4px;" title="Listen to Sample">
+            <span>🎧 Listen</span>
+          </button>
+          <button type="button" id="pdp-sample-quote-btn" class="pdp-action-pill-btn" style="padding:6px 12px;font-size:0.82rem;gap:4px;" title="Share Quote Card">
+            <span>✍️ Quote</span>
+          </button>
+          <button type="button" class="pdp-sample-close-btn" id="sample-modal-close">✕</button>
+        </div>
       </div>
       <div class="pdp-sample-body">
         <h2>Book I · Debts and Lessons</h2>
@@ -1810,9 +1819,44 @@
         if (!sampleModal) return;
         sampleModal.classList.remove('active');
         document.body.style.overflow = '';
+        if (window.__lireaTTSNarration) window.__lireaTTSNarration.stop();
+        if (window.__lireaAudioController) window.__lireaAudioController.hideDock();
+        var ttsBtnEl = document.getElementById('pdp-sample-tts-btn');
+        if (ttsBtnEl) ttsBtnEl.innerHTML = '<span>🎧 Listen</span>';
       }
 
       var sampleCoverBtn = document.getElementById('pdp-btn-sample-cover');
+      var sampleMainBtn = document.getElementById('pdp-btn-sample-main');
+      var sampleTtsBtn = document.getElementById('pdp-sample-tts-btn');
+      var sampleQuoteBtn = document.getElementById('pdp-sample-quote-btn');
+
+      if (sampleTtsBtn) {
+        sampleTtsBtn.onclick = function() {
+          if (window.__lireaTTSNarration) {
+            if (window.__lireaTTSNarration.isPlaying) {
+              window.__lireaTTSNarration.stop();
+              sampleTtsBtn.innerHTML = '<span>🎧 Listen</span>';
+            } else {
+              if (window.__lireaAudioController) window.__lireaAudioController.showDock();
+              window.__lireaTTSNarration.play();
+              sampleTtsBtn.innerHTML = '<span>⏸ Pause</span>';
+            }
+          }
+        };
+      }
+
+      if (sampleQuoteBtn) {
+        sampleQuoteBtn.onclick = function() {
+          var sel = window.getSelection().toString().trim();
+          var p = document.querySelector('.pdp-sample-body p');
+          var text = sel || (p ? p.innerText : book.description);
+          if (window.__lireaAudioController) {
+            window.__lireaAudioController.openQuoteModal(text);
+          }
+        };
+      }
+
+      if (sampleCoverBtn) sampleCoverBtn.onclick = openSample;
       var sampleMainBtn = document.getElementById('pdp-btn-sample-main');
       if (sampleCoverBtn) sampleCoverBtn.onclick = openSample;
       if (sampleMainBtn) sampleMainBtn.onclick = openSample;

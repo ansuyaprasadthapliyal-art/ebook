@@ -13,6 +13,7 @@ import './pwa/os-integration.js';
 import './reader/xray.js';
 import './search/library-search.js';
 import './reader/index.js';
+import './reader/audio-controller.js';
 import './mobile/mobile-app.css';
 import './mobile/mobile-app.js';
 import { initBookImporter } from './importer/book-importer.js';
