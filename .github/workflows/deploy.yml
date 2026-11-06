@@ -36,7 +36,10 @@ jobs:
           VITE_SUPABASE_URL: https://sftskqdgtwllhjtikmeo.supabase.co
           VITE_SUPABASE_ANON_KEY: sb_publishable_X5iWmXcz4yd7LIz6OKAciQ_fz8PfSyo
           VITE_RAZORPAY_KEY_ID: rzp_test_TvKxEUWOSrBOsy
-        run: npm run build
+        run: |
+          npm run build
+          cp -r books dist/books
+          cp -r covers dist/covers
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
