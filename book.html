@@ -1376,13 +1376,42 @@
           cover = '/' + cover;
         }
 
-        var mappedPrice = PREMIER_PRICE_MAP[id];
-        var price = mappedPrice || raw.price || '₹149.00';
-        if (price === 'FREE' || !price) price = '₹149.00';
-        if (typeof price === 'number') price = '₹' + price + '.00';
-        if (typeof price === 'string' && price.startsWith('$')) {
-          var usdNum = parseFloat(price.replace('$', ''));
-          price = (!isNaN(usdNum) && usdNum > 0) ? ('₹' + Math.round(usdNum * 83) + '.00') : '₹149.00';
+        // Tier and Price resolution
+        var isExplicitlyPaid = id === 'book-focus-architecture' || !!PREMIER_PRICE_MAP[id] || raw.tier === 'paid' || raw.isPaid === true;
+        var isExplicitlyFree = raw.tier === 'free' || raw.price === 'FREE' || raw.isPaid === false;
+
+        var tier = 'free';
+        var price = 'FREE';
+
+        if (PREMIER_PRICE_MAP[id] || id === 'book-focus-architecture') {
+          tier = 'paid';
+          var pVal = PREMIER_PRICE_MAP[id] || '₹399.00';
+          price = pVal.includes('.') ? pVal : (pVal + '.00');
+        } else if (isExplicitlyPaid && !isExplicitlyFree) {
+          tier = 'paid';
+          var rawP = raw.price || '₹149.00';
+          if (typeof rawP === 'number') {
+            price = '₹' + rawP + '.00';
+          } else if (typeof rawP === 'string') {
+            if (rawP.startsWith('$')) {
+              var usdNum = parseFloat(rawP.replace('$', ''));
+              price = (!isNaN(usdNum) && usdNum > 0) ? ('₹' + Math.round(usdNum * 83) + '.00') : '₹149.00';
+            } else if (rawP.startsWith('₹')) {
+              price = rawP.includes('.') ? rawP : (rawP + '.00');
+            } else if (!isNaN(parseFloat(rawP))) {
+              price = '₹' + parseFloat(rawP).toFixed(2);
+            } else {
+              price = '₹149.00';
+            }
+          } else {
+            price = '₹149.00';
+          }
+        } else if (defaultTier === 'paid' && !isExplicitlyFree) {
+          tier = 'paid';
+          price = '₹149.00';
+        } else {
+          tier = 'free';
+          price = 'FREE';
         }
 
         var title = raw.title || 'Untitled Book';
@@ -1390,7 +1419,7 @@
         author = author.replace(/\s*\(\d+.*?\)$/, '');
 
         var category = raw.genreLabel || raw.category || defaultCat || 'Classics';
-        var badge = raw.rankBadge || raw.badge || '★ Bestseller Edition';
+        var badge = raw.rankBadge || raw.badge || (tier === 'free' ? '★ Free Classic Edition' : '★ Bestseller Edition');
         var desc = raw.desc || raw.subtitle || (title + ' by ' + author + ' is an unabridged edition available on Liréa Books.');
 
         ALL_BOOKS.push({
@@ -1402,7 +1431,7 @@
           pages: raw.pages || (raw.chapters ? (raw.chapters.length * 16) : 254),
           rating: parseFloat(raw.rating) || 4.9,
           cover: cover,
-          tier: 'paid',
+          tier: tier,
           price: price,
           badge: badge,
           desc: desc,
@@ -1427,25 +1456,25 @@
         chapters: (window.THE_ATTENTION_ADVANTAGE && window.THE_ATTENTION_ADVANTAGE.chapters) ? window.THE_ATTENTION_ADVANTAGE.chapters : []
       }, 'paid', 'Productivity');
 
-      // 2. Load global catalogs
+      // 2. Load global catalogs with explicit free vs paid mapping
       try {
-        if (window.BESTSELLER_100_BOOKS && Array.isArray(window.BESTSELLER_100_BOOKS)) {
-          window.BESTSELLER_100_BOOKS.forEach(function(b) { registerBook(b, 'paid', 'Bestsellers'); });
-        }
         if (window.PAID_BOOKS_CATALOG && Array.isArray(window.PAID_BOOKS_CATALOG)) {
           window.PAID_BOOKS_CATALOG.forEach(function(b) { registerBook(b, 'paid', b.category); });
         }
+        if (window.FREE_BOOKS_CATALOG && Array.isArray(window.FREE_BOOKS_CATALOG)) {
+          window.FREE_BOOKS_CATALOG.forEach(function(b) { registerBook(b, 'free', b.category); });
+        }
+        if (window.BESTSELLER_100_BOOKS && Array.isArray(window.BESTSELLER_100_BOOKS)) {
+          window.BESTSELLER_100_BOOKS.forEach(function(b) { registerBook(b, b.tier || 'paid', 'Bestsellers'); });
+        }
         if (window.NEW_100_BESTSELLERS_CATALOG && Array.isArray(window.NEW_100_BESTSELLERS_CATALOG)) {
-          window.NEW_100_BESTSELLERS_CATALOG.forEach(function(b) { registerBook(b, 'paid', b.category); });
+          window.NEW_100_BESTSELLERS_CATALOG.forEach(function(b) { registerBook(b, b.tier || 'paid', b.category); });
         }
         if (window.ILLUSTRATED_100_BOOKS && Array.isArray(window.ILLUSTRATED_100_BOOKS)) {
-          window.ILLUSTRATED_100_BOOKS.forEach(function(b) { registerBook(b, 'paid', 'Illustrated'); });
-        }
-        if (window.FREE_BOOKS_CATALOG && Array.isArray(window.FREE_BOOKS_CATALOG)) {
-          window.FREE_BOOKS_CATALOG.forEach(function(b) { registerBook(b, 'paid', b.category); });
+          window.ILLUSTRATED_100_BOOKS.forEach(function(b) { registerBook(b, 'free', 'Illustrated'); });
         }
         if (window.TRENDING_100_BOOKS && Array.isArray(window.TRENDING_100_BOOKS)) {
-          window.TRENDING_100_BOOKS.forEach(function(b) { registerBook(b, 'paid', 'Classics'); });
+          window.TRENDING_100_BOOKS.forEach(function(b) { registerBook(b, 'free', 'Classics'); });
         }
       } catch (err) {
         console.warn('Catalog registration warning:', err);
@@ -1499,85 +1528,139 @@
       var estHours = (book.pages / 45).toFixed(1);
       document.getElementById('stat-duration').textContent = '~' + estHours + ' hr';
 
-      // Pricing & Buy
+      // Pricing & Buy Box UI Rendering
       var priceDisplay = document.getElementById('pdp-price-display');
       var strikethroughPrice = document.getElementById('pdp-strikethrough-price');
+      var discountTag = document.getElementById('pdp-discount-tag');
+      var guaranteeNote = document.querySelector('.pdp-guarantee-note span');
       var buyBtn = document.getElementById('pdp-btn-buy');
       var buyBtnText = document.getElementById('pdp-buy-btn-text');
       var cartBtn = document.getElementById('pdp-btn-add-cart');
 
-      if (priceDisplay) priceDisplay.textContent = book.price;
-      if (strikethroughPrice) {
-        var cleanNum = parseFloat(String(book.price).replace(/[^0-9.]/g, '')) || 149;
-        strikethroughPrice.textContent = '₹' + Math.round(cleanNum * 2) + '.00';
-      }
-      if (buyBtnText) buyBtnText.textContent = 'Buy Ebook — ' + book.price;
-
-      // Check purchased status
-      var purchasedList = [];
-      try {
-        purchasedList = JSON.parse(localStorage.getItem('lirea_purchased_books_v1') || '[]');
-      } catch (_) {}
-      var isPurchased = Array.isArray(purchasedList) && purchasedList.includes(book.id);
-
-      if (isPurchased) {
-        if (buyBtnText) buyBtnText.textContent = 'Read Now (Purchased)';
-        if (buyBtn) {
-          buyBtn.onclick = function() {
-            window.location.href = '/?book=' + encodeURIComponent(book.id);
-          };
+      if (book.tier === 'free') {
+        // FREE BOOK RENDERING
+        if (priceDisplay) {
+          priceDisplay.textContent = 'FREE';
+          priceDisplay.style.color = '#059669'; // Emerald green
         }
-      } else {
+        if (strikethroughPrice) {
+          strikethroughPrice.style.display = 'none';
+        }
+        if (discountTag) {
+          discountTag.textContent = '100% Free';
+          discountTag.style.background = '#ecfdf5';
+          discountTag.style.color = '#059669';
+          discountTag.style.display = 'inline-block';
+        }
+        if (guaranteeNote) {
+          guaranteeNote.textContent = 'Complete unabridged edition • 100% Free to read in browser';
+        }
+        if (badgeChip) {
+          badgeChip.textContent = 'Free Masterwork';
+        }
+        if (buyBtnText) {
+          buyBtnText.textContent = 'Start Reading Free';
+        }
         if (buyBtn) {
           buyBtn.onclick = function(e) {
             e.preventDefault();
-            var paise = 14900;
-            if (book.price) {
-              var cleanPrice = String(book.price).replace(/[^0-9.]/g, '');
-              var numPrice = parseFloat(cleanPrice);
-              if (!isNaN(numPrice) && numPrice > 0) {
-                paise = Math.round(numPrice * 100);
-              }
-            }
-            if (paise < 100) paise = 100;
-
-            buyBtnText.textContent = 'Opening Checkout...';
-
-            if (typeof window.openRazorpayCheckout === 'function') {
-              window.openRazorpayCheckout({
-                amount: paise,
-                currency: 'INR',
-                bookId: book.id,
-                bookTitle: book.title,
-                description: 'Complete unabridged ebook by ' + book.author,
-                onSuccess: function(res) {
-                  showToast('🎉 Success! "' + book.title + '" is now in your library.');
-                  buyBtnText.textContent = 'Read Now (Purchased)';
-                  buyBtn.onclick = function() {
-                    window.location.href = '/?book=' + encodeURIComponent(book.id);
-                  };
-                },
-                onFailure: function(err) {
-                  showToast('Payment incomplete: ' + (err.description || err.message || 'Cancelled'));
-                  buyBtnText.textContent = 'Buy Ebook — ' + book.price;
-                },
-                onDismiss: function() {
-                  showToast('Checkout dismissed.');
-                  buyBtnText.textContent = 'Buy Ebook — ' + book.price;
-                }
-              });
-            } else {
-              showToast('Loading secure checkout gateway...');
-              setTimeout(function() {
-                if (typeof window.openRazorpayCheckout === 'function') {
-                  buyBtn.click();
-                } else {
-                  showToast('Checkout ready. Please tap again.');
-                  buyBtnText.textContent = 'Buy Ebook — ' + book.price;
-                }
-              }, 600);
-            }
+            window.location.href = '/?book=' + encodeURIComponent(book.id);
           };
+        }
+        if (cartBtn) {
+          cartBtn.style.display = 'none'; // Free books don't need cart checkout
+        }
+      } else {
+        // PAID BOOK RENDERING
+        if (priceDisplay) {
+          priceDisplay.textContent = book.price;
+          priceDisplay.style.color = 'var(--text-heading)';
+        }
+        if (strikethroughPrice) {
+          strikethroughPrice.style.display = 'inline';
+          var cleanNum = parseFloat(String(book.price).replace(/[^0-9.]/g, '')) || 149;
+          strikethroughPrice.textContent = '₹' + Math.round(cleanNum * 2) + '.00';
+        }
+        if (discountTag) {
+          discountTag.style.display = 'inline-block';
+          discountTag.textContent = '50% off';
+          discountTag.style.background = '#eef2ff';
+          discountTag.style.color = 'var(--primary)';
+        }
+        if (guaranteeNote) {
+          guaranteeNote.textContent = 'Instant digital delivery • Verified Edition Guarantee';
+        }
+        if (cartBtn) {
+          cartBtn.style.display = 'inline-flex';
+        }
+
+        // Check purchased status
+        var purchasedList = [];
+        try {
+          purchasedList = JSON.parse(localStorage.getItem('lirea_purchased_books_v1') || '[]');
+        } catch (_) {}
+        var isPurchased = Array.isArray(purchasedList) && purchasedList.includes(book.id);
+
+        if (isPurchased) {
+          if (buyBtnText) buyBtnText.textContent = 'Read Now (Purchased)';
+          if (buyBtn) {
+            buyBtn.onclick = function() {
+              window.location.href = '/?book=' + encodeURIComponent(book.id);
+            };
+          }
+        } else {
+          if (buyBtnText) buyBtnText.textContent = 'Buy Ebook — ' + book.price;
+          if (buyBtn) {
+            buyBtn.onclick = function(e) {
+              e.preventDefault();
+              var paise = 14900;
+              if (book.price) {
+                var cleanPrice = String(book.price).replace(/[^0-9.]/g, '');
+                var numPrice = parseFloat(cleanPrice);
+                if (!isNaN(numPrice) && numPrice > 0) {
+                  paise = Math.round(numPrice * 100);
+                }
+              }
+              if (paise < 100) paise = 100;
+
+              buyBtnText.textContent = 'Opening Checkout...';
+
+              if (typeof window.openRazorpayCheckout === 'function') {
+                window.openRazorpayCheckout({
+                  amount: paise,
+                  currency: 'INR',
+                  bookId: book.id,
+                  bookTitle: book.title,
+                  description: 'Complete unabridged ebook by ' + book.author,
+                  onSuccess: function(res) {
+                    showToast('🎉 Success! "' + book.title + '" is now in your library.');
+                    buyBtnText.textContent = 'Read Now (Purchased)';
+                    buyBtn.onclick = function() {
+                      window.location.href = '/?book=' + encodeURIComponent(book.id);
+                    };
+                  },
+                  onFailure: function(err) {
+                    showToast('Payment incomplete: ' + (err.description || err.message || 'Cancelled'));
+                    buyBtnText.textContent = 'Buy Ebook — ' + book.price;
+                  },
+                  onDismiss: function() {
+                    showToast('Checkout dismissed.');
+                    buyBtnText.textContent = 'Buy Ebook — ' + book.price;
+                  }
+                });
+              } else {
+                showToast('Loading secure checkout gateway...');
+                setTimeout(function() {
+                  if (typeof window.openRazorpayCheckout === 'function') {
+                    buyBtn.click();
+                  } else {
+                    showToast('Checkout ready. Please tap again.');
+                    buyBtnText.textContent = 'Buy Ebook — ' + book.price;
+                  }
+                }, 600);
+              }
+            };
+          }
         }
       }
 
@@ -1618,7 +1701,24 @@
       function openSample() {
         if (!sampleModal) return;
         if (sampleModalTitle) sampleModalTitle.textContent = book.title;
-        if (sampleModalPrice) sampleModalPrice.textContent = book.price;
+        if (sampleModalPrice) {
+          sampleModalPrice.textContent = book.price;
+          sampleModalPrice.style.color = book.tier === 'free' ? '#059669' : 'var(--primary)';
+        }
+        if (sampleBuyBtn) {
+          if (book.tier === 'free') {
+            sampleBuyBtn.innerHTML = '<span>Start Reading Free</span>';
+            sampleBuyBtn.onclick = function() {
+              window.location.href = '/?book=' + encodeURIComponent(book.id);
+            };
+          } else {
+            sampleBuyBtn.innerHTML = '<span>Buy Ebook — ' + book.price + '</span>';
+            sampleBuyBtn.onclick = function() {
+              closeSample();
+              if (buyBtn) buyBtn.click();
+            };
+          }
+        }
         sampleModal.classList.add('active');
         document.body.style.overflow = 'hidden';
       }

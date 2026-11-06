@@ -1,8 +1,11 @@
 /**
- * Liréa Books - BESTSELLER_100_BOOKS
- * All editions calibrated to legitimate INR paid pricing.
+ * Liréa Books - 100 Premier Bestsellers & Classics Catalog
+ * Calibrated with explicit INR pricing and free tiers.
  */
-window.BESTSELLER_100_BOOKS = [
+(function() {
+  'use strict';
+
+  const BESTSELLER_100_BOOKS = [
   {
     "number": 1,
     "id": "book-focus-architecture",
@@ -747,10 +750,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -777,10 +780,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -806,10 +809,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -836,10 +839,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -866,10 +869,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -895,10 +898,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -924,10 +927,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -983,10 +986,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1012,10 +1015,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1042,10 +1045,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1082,8 +1085,8 @@ window.BESTSELLER_100_BOOKS = [
       }
     ],
     "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
+    "price": 199,
+    "priceBadge": "₹199",
     "isPaid": true,
     "currency": "INR"
   },
@@ -1113,8 +1116,8 @@ window.BESTSELLER_100_BOOKS = [
       }
     ],
     "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
+    "price": 99,
+    "priceBadge": "₹99",
     "isPaid": true,
     "currency": "INR"
   },
@@ -1171,8 +1174,8 @@ window.BESTSELLER_100_BOOKS = [
       }
     ],
     "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
+    "price": 149,
+    "priceBadge": "₹149",
     "isPaid": true,
     "currency": "INR"
   },
@@ -1230,8 +1233,8 @@ window.BESTSELLER_100_BOOKS = [
       }
     ],
     "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
+    "price": 99,
+    "priceBadge": "₹99",
     "isPaid": true,
     "currency": "INR"
   },
@@ -1260,8 +1263,8 @@ window.BESTSELLER_100_BOOKS = [
       }
     ],
     "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
+    "price": 99,
+    "priceBadge": "₹99",
     "isPaid": true,
     "currency": "INR"
   },
@@ -1289,8 +1292,8 @@ window.BESTSELLER_100_BOOKS = [
       }
     ],
     "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
+    "price": 99,
+    "priceBadge": "₹99",
     "isPaid": true,
     "currency": "INR"
   },
@@ -1406,8 +1409,8 @@ window.BESTSELLER_100_BOOKS = [
       }
     ],
     "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
+    "price": 99,
+    "priceBadge": "₹99",
     "isPaid": true,
     "currency": "INR"
   },
@@ -1436,8 +1439,8 @@ window.BESTSELLER_100_BOOKS = [
       }
     ],
     "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
+    "price": 99,
+    "priceBadge": "₹99",
     "isPaid": true,
     "currency": "INR"
   },
@@ -1465,8 +1468,8 @@ window.BESTSELLER_100_BOOKS = [
       }
     ],
     "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
+    "price": 99,
+    "priceBadge": "₹99",
     "isPaid": true,
     "currency": "INR"
   },
@@ -1494,8 +1497,8 @@ window.BESTSELLER_100_BOOKS = [
       }
     ],
     "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
+    "price": 149,
+    "priceBadge": "₹149",
     "isPaid": true,
     "currency": "INR"
   },
@@ -2581,10 +2584,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2619,10 +2622,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2656,10 +2659,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2692,10 +2695,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2722,10 +2725,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2752,10 +2755,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2782,10 +2785,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2819,10 +2822,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2849,10 +2852,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2888,10 +2891,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2918,10 +2921,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2948,10 +2951,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2978,10 +2981,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3008,10 +3011,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3038,10 +3041,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3068,10 +3071,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3097,10 +3100,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3126,10 +3129,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3155,10 +3158,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3185,10 +3188,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3215,10 +3218,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3245,10 +3248,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3274,10 +3277,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3304,10 +3307,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3352,10 +3355,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3400,10 +3403,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3496,10 +3499,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3544,10 +3547,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3592,10 +3595,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3640,10 +3643,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3688,10 +3691,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3736,10 +3739,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3784,10 +3787,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3832,10 +3835,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3880,10 +3883,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3928,10 +3931,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3976,10 +3979,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4024,10 +4027,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4072,10 +4075,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4120,10 +4123,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4168,10 +4171,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4216,10 +4219,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4264,10 +4267,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4312,10 +4315,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4360,10 +4363,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4408,10 +4411,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4456,10 +4459,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4504,10 +4507,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4552,10 +4555,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4600,10 +4603,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4648,10 +4651,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4696,10 +4699,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4744,10 +4747,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4792,10 +4795,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4840,10 +4843,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4888,10 +4891,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4936,10 +4939,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4984,10 +4987,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5032,10 +5035,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5080,10 +5083,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5128,10 +5131,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5176,10 +5179,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5224,10 +5227,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5272,10 +5275,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5320,10 +5323,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5368,10 +5371,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5416,10 +5419,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5464,10 +5467,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5512,10 +5515,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5560,10 +5563,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5608,10 +5611,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5656,10 +5659,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5704,10 +5707,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10602,10 +10605,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10650,10 +10653,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10698,10 +10701,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10746,10 +10749,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10794,10 +10797,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10842,10 +10845,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10890,10 +10893,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10938,10 +10941,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10986,10 +10989,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11034,10 +11037,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11082,10 +11085,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11130,10 +11133,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11178,10 +11181,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11226,10 +11229,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11274,10 +11277,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11322,10 +11325,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11370,10 +11373,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11418,10 +11421,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11466,10 +11469,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11514,10 +11517,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11562,10 +11565,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11610,10 +11613,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11658,10 +11661,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11706,10 +11709,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11754,10 +11757,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11802,10 +11805,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11850,10 +11853,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11898,10 +11901,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11946,10 +11949,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -11994,10 +11997,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12042,10 +12045,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12090,10 +12093,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12138,10 +12141,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12186,10 +12189,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12234,10 +12237,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12282,10 +12285,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12330,10 +12333,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12378,10 +12381,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12426,10 +12429,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12474,10 +12477,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12522,10 +12525,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12570,10 +12573,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12618,10 +12621,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12666,10 +12669,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12714,10 +12717,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12762,10 +12765,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12810,10 +12813,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12858,10 +12861,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12906,10 +12909,10 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -12954,10 +12957,19 @@ window.BESTSELLER_100_BOOKS = [
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   }
 ];
+
+  if (typeof window !== 'undefined') {
+    window.BESTSELLER_100_BOOKS = BESTSELLER_100_BOOKS;
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { BESTSELLER_100_BOOKS };
+  }
+})();
