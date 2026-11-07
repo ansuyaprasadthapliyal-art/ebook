@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_drac_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000000" />
+      <stop offset="50%" stop-color="#0f0505" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    <linearGradient id="acc_drac_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff0033" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#ff99aa" />
+    </linearGradient>
+    <radialGradient id="glow_drac_c" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#ff0033" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_drac_c)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_drac_c)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#ff0033" stroke-width="1.5" opacity="0.8" />
+  <text x="180" y="52" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#ff0033">VICTORIAN EPISTOLARY NOVEL</text>
+
+  <!-- Two Fang Punctures Dripping Blood -->
+  <g transform="translate(180, 205)">
+    <circle cx="-18" cy="-20" r="5" fill="#ff0033" />
+    <circle cx="18" cy="-20" r="5" fill="#ff0033" />
+    <line x1="-18" y1="-15" x2="-18" y2="35" stroke="#ff0033" stroke-width="3" stroke-linecap="round" />
+    <line x1="18" y1="-15" x2="18" y2="50" stroke="#ff0033" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="44" font-weight="900" letter-spacing="8" text-anchor="middle" fill="#ffffff">DRACULA</text>
+  <line x1="100" y1="390" x2="260" y2="390" stroke="#ff0033" stroke-width="1" />
+  <text x="180" y="435" font-family="'Cinzel', Georgia, serif" font-size="18" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#ff0033">BRAM STOKER</text>
+
+</svg>

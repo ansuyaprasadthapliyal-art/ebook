@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_mach_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111116" />
+      <stop offset="50%" stop-color="#1c1b24" />
+      <stop offset="100%" stop-color="#0a090e" />
+    </linearGradient>
+    <linearGradient id="acc_mach_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e76f51" />
+      <stop offset="50%" stop-color="#f4a261" />
+      <stop offset="100%" stop-color="#e9c46a" />
+    </linearGradient>
+    <radialGradient id="glow_mach_b" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#e76f51" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#111116" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_mach_b)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_mach_b)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#f4a261" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#f4a261">DE PRINCIPATIBUS • MASTERWORK</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#f4a261" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Dual Mask Silhouette: The Lion of Might and The Fox of Guile -->
+  <g transform="translate(180, 200)" stroke="#f4a261" fill="none">
+    <circle cx="0" cy="0" r="65" stroke-width="2" />
+    <circle cx="0" cy="0" r="55" stroke-dasharray="3,3" opacity="0.6" />
+    <!-- Lion Mane Crest & Fox Snout Geometry -->
+    <path d="M 0 -55 Q -40 0 0 55" stroke-width="2.5" stroke="#e76f51" />
+    <path d="M 0 -55 Q 40 0 0 55" stroke-width="2.5" stroke="#e9c46a" />
+    <polygon points="-15,-10 0,-30 15,-10" fill="#f4a261" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="34" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#ffffff">IL PRINCIPE</text>
+  <text x="180" y="375" font-family="'Cinzel', Georgia, serif" font-size="12" font-weight="600" letter-spacing="3" text-anchor="middle" fill="#f4a261">THE PRINCIPLES OF SOVEREIGN POWER</text>
+  <line x1="90" y1="405" x2="270" y2="405" stroke="#f4a261" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="445" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700" letter-spacing="2.5" text-anchor="middle" fill="url(#acc_mach_b)">NICCOLÒ MACHIAVELLI</text>
+  <text x="180" y="475" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">A PRINCE MUST IMITATE THE FOX AND THE LION</text>
+
+</svg>

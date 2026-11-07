@@ -1,0 +1,2744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Liréa Books — Masterwork Cover Studio & MCQ Selector</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .book-cover-frame {
+      aspect-ratio: 2 / 3;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .option-card:hover .book-cover-frame {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    .option-card.selected {
+      border-color: #d4af37 !important;
+      background: rgba(212, 175, 55, 0.08) !important;
+    }
+    .option-card.selected .check-badge {
+      display: flex !important;
+    }
+    .option-card.selected .radio-circle {
+      border-color: #d4af37 !important;
+      background-color: #d4af37 !important;
+    }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-3 sm:p-6 font-sans">
+
+  <!-- Header Container -->
+  <div class="max-w-6xl mx-auto bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 shadow-xl mb-8">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[var(--border)] pb-6 mb-6">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wider uppercase bg-[#d4af37]/20 text-[#d4af37] border border-[#d4af37]/40">
+            Interactive Visual Studio
+          </span>
+          <span class="text-xs text-[var(--muted-foreground)]">10 Masterworks • 30 Luxury Designs</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Cover Selection Studio &amp; MCQ Picker</h1>
+        <p class="text-sm text-[var(--muted-foreground)] mt-1 max-w-2xl">
+          Preview and select your preferred cover aesthetic for each of the 10 books currently lacking bespoke artwork. Click any option to choose, or click a cover to view it full size.
+        </p>
+      </div>
+
+      <!-- Preset Quick Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="applyPreset('A')" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#d4af37] text-black hover:bg-[#e2c275] transition shadow-sm">
+          Select All Option A (Gold Heritage)
+        </button>
+        <button onclick="applyPreset('B')" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[#d4af37] transition">
+          Select All Option B (Symbolic)
+        </button>
+        <button onclick="applyPreset('C')" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[#d4af37] transition">
+          Select All Option C (Noir/Modern)
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Jump Tabs Bar -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-6 scrollbar-none">
+      
+        <button onclick="scrollToBook(1)" id="tab-btn-1" class="whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-full bg-[var(--background)] border border-[var(--border)] hover:border-[#d4af37] transition flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded-full bg-[#d4af37]/20 text-[#d4af37] text-[11px] font-bold inline-flex items-center justify-center">1</span>
+          <span>The Republic</span>
+          <span id="tab-badge-1" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 hidden">A</span>
+        </button>
+      
+        <button onclick="scrollToBook(2)" id="tab-btn-2" class="whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-full bg-[var(--background)] border border-[var(--border)] hover:border-[#d4af37] transition flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded-full bg-[#d4af37]/20 text-[#d4af37] text-[11px] font-bold inline-flex items-center justify-center">2</span>
+          <span>The Prince</span>
+          <span id="tab-badge-2" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 hidden">A</span>
+        </button>
+      
+        <button onclick="scrollToBook(3)" id="tab-btn-3" class="whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-full bg-[var(--background)] border border-[var(--border)] hover:border-[#d4af37] transition flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded-full bg-[#d4af37]/20 text-[#d4af37] text-[11px] font-bold inline-flex items-center justify-center">3</span>
+          <span>The Book of Five Rings</span>
+          <span id="tab-badge-3" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 hidden">A</span>
+        </button>
+      
+        <button onclick="scrollToBook(4)" id="tab-btn-4" class="whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-full bg-[var(--background)] border border-[var(--border)] hover:border-[#d4af37] transition flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded-full bg-[#d4af37]/20 text-[#d4af37] text-[11px] font-bold inline-flex items-center justify-center">4</span>
+          <span>Frankenstein</span>
+          <span id="tab-badge-4" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 hidden">A</span>
+        </button>
+      
+        <button onclick="scrollToBook(5)" id="tab-btn-5" class="whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-full bg-[var(--background)] border border-[var(--border)] hover:border-[#d4af37] transition flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded-full bg-[#d4af37]/20 text-[#d4af37] text-[11px] font-bold inline-flex items-center justify-center">5</span>
+          <span>Dracula</span>
+          <span id="tab-badge-5" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 hidden">A</span>
+        </button>
+      
+        <button onclick="scrollToBook(6)" id="tab-btn-6" class="whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-full bg-[var(--background)] border border-[var(--border)] hover:border-[#d4af37] transition flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded-full bg-[#d4af37]/20 text-[#d4af37] text-[11px] font-bold inline-flex items-center justify-center">6</span>
+          <span>The Picture of Dorian Gray</span>
+          <span id="tab-badge-6" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 hidden">A</span>
+        </button>
+      
+        <button onclick="scrollToBook(7)" id="tab-btn-7" class="whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-full bg-[var(--background)] border border-[var(--border)] hover:border-[#d4af37] transition flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded-full bg-[#d4af37]/20 text-[#d4af37] text-[11px] font-bold inline-flex items-center justify-center">7</span>
+          <span>Siddhartha</span>
+          <span id="tab-badge-7" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 hidden">A</span>
+        </button>
+      
+        <button onclick="scrollToBook(8)" id="tab-btn-8" class="whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-full bg-[var(--background)] border border-[var(--border)] hover:border-[#d4af37] transition flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded-full bg-[#d4af37]/20 text-[#d4af37] text-[11px] font-bold inline-flex items-center justify-center">8</span>
+          <span>Walden: Life in the Woods</span>
+          <span id="tab-badge-8" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 hidden">A</span>
+        </button>
+      
+        <button onclick="scrollToBook(9)" id="tab-btn-9" class="whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-full bg-[var(--background)] border border-[var(--border)] hover:border-[#d4af37] transition flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded-full bg-[#d4af37]/20 text-[#d4af37] text-[11px] font-bold inline-flex items-center justify-center">9</span>
+          <span>The Richest Man in Babylon</span>
+          <span id="tab-badge-9" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 hidden">A</span>
+        </button>
+      
+        <button onclick="scrollToBook(10)" id="tab-btn-10" class="whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-full bg-[var(--background)] border border-[var(--border)] hover:border-[#d4af37] transition flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded-full bg-[#d4af37]/20 text-[#d4af37] text-[11px] font-bold inline-flex items-center justify-center">10</span>
+          <span>Dr. Jekyll and Mr. Hyde</span>
+          <span id="tab-badge-10" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 hidden">A</span>
+        </button>
+      
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] mb-2">
+      <span>Selection Progress</span>
+      <span id="progress-text" class="font-bold text-[#d4af37]">0 of 10 Selected</span>
+    </div>
+    <div class="w-full h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+      <div id="progress-bar" class="h-full bg-gradient-to-r from-[#d4af37] to-amber-500 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <!-- Book Sections Container -->
+  <div class="max-w-6xl mx-auto space-y-12 mb-16">
+    
+      <section id="book-section-1" class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 shadow-sm transition">
+        <!-- Book Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--border)] pb-4 mb-6">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#d4af37]/20 text-[#d4af37]">Philosophy & Wisdom</span>
+              <span class="text-xs text-[var(--muted-foreground)]">• c. 375 BC</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">
+              1. The Republic <span class="text-sm font-normal text-[var(--muted-foreground)]">by Plato</span>
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Justice, the Allegory of the Cave, and the Philosopher King.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Your Choice:</span>
+            <span id="choice-badge-1" class="px-3 py-1 rounded-lg text-xs font-bold bg-[var(--background)] border border-[var(--border)] text-[#d4af37]">
+              Not Selected
+            </span>
+          </div>
+        </div>
+
+        <!-- 3 MCQ Option Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+            <div id="card-1-A" onclick="selectOption(1, 'A')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('plato_the_republic_option_a.svg', 'The Republic - Option A: Classical Hellenic Folio')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_plato_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c1b33" />
+      <stop offset="50%" stop-color="#112240" />
+      <stop offset="100%" stop-color="#081120" />
+    </linearGradient>
+    <linearGradient id="acc_plato_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d082" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#aa7c11" />
+    </linearGradient>
+    <radialGradient id="glow_plato_a" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#f3d082" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0c1b33" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_plato_a)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_plato_a)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#d4af37" stroke-width="1.8" opacity="0.85" />
+  <rect x="22" y="22" width="316" height="496" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.4" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#d4af37">CLASSICAL PHILOSOPHY • FOLIO EDITION</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
+  
+  <g transform="translate(180, 205)" stroke="#d4af37" stroke-width="1.4" fill="none">
+    <!-- Parthenon Temple Facade -->
+    <polygon points="0,-75 -65,-40 65,-40" />
+    <line x1="-55" y1="-34" x2="55" y2="-34" stroke-width="2" />
+    <!-- 6 Columns -->
+    <line x1="-50" y1="-34" x2="-50" y2="45" />
+    <line x1="-30" y1="-34" x2="-30" y2="45" />
+    <line x1="-10" y1="-34" x2="-10" y2="45" />
+    <line x1="10" y1="-34" x2="10" y2="45" />
+    <line x1="30" y1="-34" x2="30" y2="45" />
+    <line x1="50" y1="-34" x2="50" y2="45" />
+    <rect x="-60" y="45" width="120" height="8" stroke-width="2" />
+  </g>
+
+  <text x="180" y="325" font-family="'Cinzel', Georgia, serif" font-size="16" font-weight="bold" letter-spacing="4" text-anchor="middle" fill="#d4af37">THE</text>
+  <text x="180" y="365" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="34" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#ffffff">REPUBLIC</text>
+  <line x1="90" y1="395" x2="270" y2="395" stroke="#d4af37" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="438" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#acc_plato_a)">PLATO</text>
+  <text x="180" y="468" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">JUSTICE, THE IDEAL CITY &amp; THE PHILOSOPHER KING</text>
+  <circle cx="180" cy="495" r="6" fill="#d4af37" />
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option A: Classical Hellenic Folio</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Parthenon temple pediment and Doric columns with gold laurel wreath on Mediterranean navy.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-1-B" onclick="selectOption(1, 'B')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('plato_the_republic_option_b.svg', 'The Republic - Option B: Allegory of the Cave')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_plato_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180e07" />
+      <stop offset="50%" stop-color="#2e190d" />
+      <stop offset="100%" stop-color="#0d0703" />
+    </linearGradient>
+    <linearGradient id="acc_plato_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb703" />
+      <stop offset="50%" stop-color="#fb8500" />
+      <stop offset="100%" stop-color="#ffd166" />
+    </linearGradient>
+    <radialGradient id="glow_plato_b" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#ffb703" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#180e07" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_plato_b)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_plato_b)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#ffb703" stroke-width="1.8" opacity="0.85" />
+  <rect x="22" y="22" width="316" height="496" fill="none" stroke="#fb8500" stroke-width="0.8" opacity="0.4" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#ffb703">THE ALLEGORY OF THE CAVE</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#ffb703" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Cave Archway opening into Radiant Sunlight -->
+  <g transform="translate(180, 200)">
+    <!-- Cave Silhouette Arch -->
+    <path d="M -80 70 Q -80 -60 0 -75 Q 80 -60 80 70 Z" fill="#0d0703" stroke="#ffb703" stroke-width="2" />
+    <!-- Blinding Sun Outside Cave -->
+    <circle cx="0" cy="-10" r="32" fill="#ffd166" opacity="0.9" />
+    <circle cx="0" cy="-10" r="50" fill="#ffb703" opacity="0.25" />
+    <!-- Solitary Figure Climbing Towards Light -->
+    <circle cx="0" cy="20" r="5" fill="#ffffff" />
+    <polygon points="0,25 -5,55 5,55" fill="#ffffff" />
+  </g>
+
+  <text x="180" y="335" font-family="'Cinzel', Georgia, serif" font-size="32" font-weight="900" letter-spacing="5" text-anchor="middle" fill="#ffffff">REPUBLIC</text>
+  <text x="180" y="365" font-family="'Cinzel', Georgia, serif" font-size="12" font-weight="600" letter-spacing="3" text-anchor="middle" fill="#ffb703">POLITEIA OF PLATO</text>
+  <line x1="90" y1="395" x2="270" y2="395" stroke="#ffb703" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="438" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#acc_plato_b)">PLATO</text>
+  <text x="180" y="468" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">FROM THE SHADOWS OF THE CAVE TO TRUTH</text>
+  <circle cx="180" cy="495" r="6" fill="#ffb703" />
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option B: Allegory of the Cave</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Atmospheric amber-and-charcoal cave silhouette opening into radiant solar enlightenment.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-1-C" onclick="selectOption(1, 'C')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('plato_the_republic_option_c.svg', 'The Republic - Option C: Harmonic Phi Minimalist')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_plato_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a192f" />
+      <stop offset="50%" stop-color="#172a45" />
+      <stop offset="100%" stop-color="#060d19" />
+    </linearGradient>
+    <linearGradient id="acc_plato_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#64ffda" />
+      <stop offset="50%" stop-color="#ccd6f6" />
+      <stop offset="100%" stop-color="#8892b0" />
+    </linearGradient>
+    <radialGradient id="glow_plato_c" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#64ffda" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0a192f" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_plato_c)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_plato_c)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#64ffda" stroke-width="1.5" opacity="0.8" />
+  <text x="180" y="52" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#64ffda">HELLENIC CLASSIC • PLATO</text>
+
+  <!-- Large Stylized Greek Phi Symbol of Harmony & Proportion -->
+  <g transform="translate(180, 205)" stroke="#64ffda" fill="none" stroke-width="2.5">
+    <circle cx="0" cy="0" r="55" />
+    <line x1="0" y1="-80" x2="0" y2="80" stroke-width="3" />
+    <circle cx="0" cy="0" r="30" stroke-dasharray="4,4" opacity="0.6" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="34" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#ffffff">THE REPUBLIC</text>
+  <text x="180" y="375" font-family="'Inter', sans-serif" font-size="10" font-weight="600" letter-spacing="3" text-anchor="middle" fill="#64ffda">TRANSLATED BY BENJAMIN JOWETT</text>
+  <line x1="100" y1="405" x2="260" y2="405" stroke="#64ffda" stroke-width="1" opacity="0.5" />
+  <text x="180" y="445" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#ffffff">PLATO</text>
+  <text x="180" y="475" font-family="'Inter', sans-serif" font-size="8" font-weight="500" letter-spacing="2" text-anchor="middle" fill="#8892b0">THE ARCHITECTURE OF HUMAN CONSCIOUSNESS</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option C: Harmonic Phi Minimalist</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Geometric Greek Phi symbol of proportion and harmonic balance on deep sapphire.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+        </div>
+      </section>
+    
+      <section id="book-section-2" class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 shadow-sm transition">
+        <!-- Book Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--border)] pb-4 mb-6">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#d4af37]/20 text-[#d4af37]">Strategy & Power</span>
+              <span class="text-xs text-[var(--muted-foreground)]">• 1532</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">
+              2. The Prince <span class="text-sm font-normal text-[var(--muted-foreground)]">by Niccolò Machiavelli</span>
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">The foundational treatise on political realism, power, and sovereign survival.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Your Choice:</span>
+            <span id="choice-badge-2" class="px-3 py-1 rounded-lg text-xs font-bold bg-[var(--background)] border border-[var(--border)] text-[#d4af37]">
+              Not Selected
+            </span>
+          </div>
+        </div>
+
+        <!-- 3 MCQ Option Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+            <div id="card-2-A" onclick="selectOption(2, 'A')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('machiavelli_the_prince_option_a.svg', 'The Prince - Option A: Florentine Crown & Dagger')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_mach_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#25080e" />
+      <stop offset="50%" stop-color="#3b0e18" />
+      <stop offset="100%" stop-color="#180408" />
+    </linearGradient>
+    <linearGradient id="acc_mach_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d082" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#e63946" />
+    </linearGradient>
+    <radialGradient id="glow_mach_a" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#f3d082" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#25080e" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_mach_a)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_mach_a)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#d4af37" stroke-width="1.8" opacity="0.85" />
+  <rect x="22" y="22" width="316" height="496" fill="none" stroke="#e63946" stroke-width="0.8" opacity="0.4" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#d4af37">FLORENTINE STATECRAFT • 1532</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Renaissance Golden Crown & Dagger of Power -->
+  <g transform="translate(180, 200)" stroke="#d4af37" fill="none">
+    <!-- Dagger Silhouette Vertical -->
+    <line x1="0" y1="-80" x2="0" y2="65" stroke-width="3" stroke="#ffffff" />
+    <line x1="-30" y1="-25" x2="30" y2="-25" stroke-width="3" stroke="#d4af37" />
+    <circle cx="0" cy="-80" r="6" fill="#d4af37" />
+    <!-- Royal Florentine Crown Surrounding Hilt -->
+    <polygon points="-45,-10 -25,-40 0,-20 25,-40 45,-10" fill="#3b0e18" stroke="#d4af37" stroke-width="2" />
+    <circle cx="-25" cy="-42" r="3" fill="#ffffff" />
+    <circle cx="0" cy="-22" r="3" fill="#ffffff" />
+    <circle cx="25" cy="-42" r="3" fill="#ffffff" />
+  </g>
+
+  <text x="180" y="325" font-family="'Cinzel', Georgia, serif" font-size="16" font-weight="bold" letter-spacing="4" text-anchor="middle" fill="#d4af37">THE</text>
+  <text x="180" y="365" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="38" font-weight="900" letter-spacing="5" text-anchor="middle" fill="#ffffff">PRINCE</text>
+  <line x1="90" y1="395" x2="270" y2="395" stroke="#d4af37" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="438" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700" letter-spacing="2.5" text-anchor="middle" fill="url(#acc_mach_a)">NICCOLÒ MACHIAVELLI</text>
+  <text x="180" y="468" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">IT IS BETTER TO BE FEARED THAN LOVED</text>
+  <circle cx="180" cy="495" r="6" fill="#d4af37" />
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option A: Florentine Crown & Dagger</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Renaissance golden crown enclosing a steel dagger on imperial crimson leather.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-2-B" onclick="selectOption(2, 'B')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('machiavelli_the_prince_option_b.svg', 'The Prince - Option B: The Lion & The Fox')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_mach_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111116" />
+      <stop offset="50%" stop-color="#1c1b24" />
+      <stop offset="100%" stop-color="#0a090e" />
+    </linearGradient>
+    <linearGradient id="acc_mach_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e76f51" />
+      <stop offset="50%" stop-color="#f4a261" />
+      <stop offset="100%" stop-color="#e9c46a" />
+    </linearGradient>
+    <radialGradient id="glow_mach_b" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#e76f51" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#111116" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_mach_b)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_mach_b)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#f4a261" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#f4a261">DE PRINCIPATIBUS • MASTERWORK</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#f4a261" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Dual Mask Silhouette: The Lion of Might and The Fox of Guile -->
+  <g transform="translate(180, 200)" stroke="#f4a261" fill="none">
+    <circle cx="0" cy="0" r="65" stroke-width="2" />
+    <circle cx="0" cy="0" r="55" stroke-dasharray="3,3" opacity="0.6" />
+    <!-- Lion Mane Crest & Fox Snout Geometry -->
+    <path d="M 0 -55 Q -40 0 0 55" stroke-width="2.5" stroke="#e76f51" />
+    <path d="M 0 -55 Q 40 0 0 55" stroke-width="2.5" stroke="#e9c46a" />
+    <polygon points="-15,-10 0,-30 15,-10" fill="#f4a261" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="34" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#ffffff">IL PRINCIPE</text>
+  <text x="180" y="375" font-family="'Cinzel', Georgia, serif" font-size="12" font-weight="600" letter-spacing="3" text-anchor="middle" fill="#f4a261">THE PRINCIPLES OF SOVEREIGN POWER</text>
+  <line x1="90" y1="405" x2="270" y2="405" stroke="#f4a261" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="445" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700" letter-spacing="2.5" text-anchor="middle" fill="url(#acc_mach_b)">NICCOLÒ MACHIAVELLI</text>
+  <text x="180" y="475" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">A PRINCE MUST IMITATE THE FOX AND THE LION</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option B: The Lion & The Fox</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Dual-mask emblem of sovereign might and tactical guile in terracotta gold.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-2-C" onclick="selectOption(2, 'C')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('machiavelli_the_prince_option_c.svg', 'The Prince - Option C: Italian Noir Minimalist')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_mach_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000000" />
+      <stop offset="50%" stop-color="#141414" />
+      <stop offset="100%" stop-color="#080808" />
+    </linearGradient>
+    <linearGradient id="acc_mach_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff0054" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#ffd166" />
+    </linearGradient>
+    <radialGradient id="glow_mach_c" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#ff0054" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_mach_c)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_mach_c)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#ff0054" stroke-width="1.5" opacity="0.8" />
+  <text x="180" y="52" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#ff0054">STRATEGY &amp; TACTICS • CLASSIC</text>
+
+  <!-- Sharp Minimalist Crown Cut in Half by Blood Red Line -->
+  <g transform="translate(180, 205)">
+    <polygon points="-50,20 -30,-40 0,-15 30,-40 50,20" fill="none" stroke="#ffffff" stroke-width="2" />
+    <line x1="-80" y1="0" x2="80" y2="0" stroke="#ff0054" stroke-width="3" />
+  </g>
+
+  <text x="180" y="335" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="40" font-weight="900" letter-spacing="6" text-anchor="middle" fill="#ffffff">THE PRINCE</text>
+  <line x1="100" y1="380" x2="260" y2="380" stroke="#ff0054" stroke-width="1.5" />
+  <text x="180" y="430" font-family="'Cinzel', Georgia, serif" font-size="18" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#ff0054">NICCOLÒ MACHIAVELLI</text>
+  <text x="180" y="465" font-family="'Inter', sans-serif" font-size="8.5" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">UNABRIDGED HISTORICAL EDITION</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option C: Italian Noir Minimalist</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Stark obsidian canvas sliced by a minimalist sovereign crown and crimson baseline.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+        </div>
+      </section>
+    
+      <section id="book-section-3" class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 shadow-sm transition">
+        <!-- Book Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--border)] pb-4 mb-6">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#d4af37]/20 text-[#d4af37]">Martial Strategy & Zen</span>
+              <span class="text-xs text-[var(--muted-foreground)]">• 1645</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">
+              3. The Book of Five Rings <span class="text-sm font-normal text-[var(--muted-foreground)]">by Miyamoto Musashi</span>
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Mastery of conflict, swordsmanship, and the five elements of victory.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Your Choice:</span>
+            <span id="choice-badge-3" class="px-3 py-1 rounded-lg text-xs font-bold bg-[var(--background)] border border-[var(--border)] text-[#d4af37]">
+              Not Selected
+            </span>
+          </div>
+        </div>
+
+        <!-- 3 MCQ Option Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+            <div id="card-3-A" onclick="selectOption(3, 'A')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('musashi_five_rings_option_a.svg', 'The Book of Five Rings - Option A: Samurai Daisho & Rings')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_mus_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117" />
+      <stop offset="50%" stop-color="#161b22" />
+      <stop offset="100%" stop-color="#090d12" />
+    </linearGradient>
+    <linearGradient id="acc_mus_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d082" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#e63946" />
+    </linearGradient>
+    <radialGradient id="glow_mus_a" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#f3d082" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_mus_a)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_mus_a)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#d4af37" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#d4af37">GO RIN NO SHO • 1645</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Samurai Daisho Crossed Katanas & 5 Concentric Rings -->
+  <g transform="translate(180, 200)" stroke="#d4af37" fill="none">
+    <!-- Five Elemental Rings (Earth, Water, Fire, Wind, Void) -->
+    <circle cx="0" cy="-35" r="16" stroke-width="1.5" />
+    <circle cx="-35" cy="0" r="16" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="16" stroke-width="2" stroke="#ffffff" />
+    <circle cx="35" cy="0" r="16" stroke-width="1.5" />
+    <circle cx="0" cy="35" r="16" stroke-width="1.5" />
+    <!-- Samurai Katana Blade Cutting Diagonally -->
+    <line x1="-75" y1="65" x2="75" y2="-65" stroke-width="2.5" stroke="#ffffff" />
+  </g>
+
+  <text x="180" y="325" font-family="'Cinzel', Georgia, serif" font-size="14" font-weight="bold" letter-spacing="4" text-anchor="middle" fill="#d4af37">THE BOOK OF</text>
+  <text x="180" y="365" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="34" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#ffffff">FIVE RINGS</text>
+  <line x1="90" y1="395" x2="270" y2="395" stroke="#d4af37" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="438" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#acc_mus_a)">MIYAMOTO MUSASHI</text>
+  <text x="180" y="468" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">EARTH • WATER • FIRE • WIND • VOID</text>
+  <circle cx="180" cy="495" r="6" fill="#d4af37" />
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option A: Samurai Daisho & Rings</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Crossed katanas slicing through the five elemental rings on midnight ink.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-3-B" onclick="selectOption(3, 'B')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('musashi_five_rings_option_b.svg', 'The Book of Five Rings - Option B: Zen Ensō Brushwork')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_mus_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f0507" />
+      <stop offset="50%" stop-color="#1f0c0f" />
+      <stop offset="100%" stop-color="#0a0305" />
+    </linearGradient>
+    <linearGradient id="acc_mus_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e63946" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#ffd166" />
+    </linearGradient>
+    <radialGradient id="glow_mus_b" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#e63946" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0f0507" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_mus_b)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_mus_b)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#e63946" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#ffd166">THE WAY OF THE SWORD</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#e63946" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Zen Enso Brush Circle & Crimson Sun -->
+  <g transform="translate(180, 200)">
+    <circle cx="0" cy="0" r="50" fill="#e63946" opacity="0.85" />
+    <!-- Dynamic Enso Circle Path -->
+    <path d="M 0 -65 C 45 -65 65 -25 60 25 C 55 60 20 65 -15 60 C -55 50 -65 0 -45 -45" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" />
+  </g>
+
+  <text x="180" y="335" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="32" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#ffffff">FIVE RINGS</text>
+  <text x="180" y="368" font-family="'Cinzel', Georgia, serif" font-size="12" font-weight="600" letter-spacing="3" text-anchor="middle" fill="#ffd166">THE STRATEGY OF THE UNCONQUERABLE</text>
+  <line x1="90" y1="398" x2="270" y2="398" stroke="#e63946" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="440" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#ffffff">MIYAMOTO MUSASHI</text>
+  <text x="180" y="470" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">THERE IS NOTHING OUTSIDE OF YOURSELF</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option B: Zen Ensō Brushwork</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Dynamic calligraphic Ensō brush circle over a deep crimson rising sun.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-3-C" onclick="selectOption(3, 'C')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('musashi_five_rings_option_c.svg', 'The Book of Five Rings - Option C: Torii Gate Minimalist')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_mus_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1a17" />
+      <stop offset="50%" stop-color="#122e28" />
+      <stop offset="100%" stop-color="#06120f" />
+    </linearGradient>
+    <linearGradient id="acc_mus_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#52b788" />
+      <stop offset="50%" stop-color="#d8f3dc" />
+      <stop offset="100%" stop-color="#b7e4c7" />
+    </linearGradient>
+    <radialGradient id="glow_mus_c" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#52b788" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0b1a17" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_mus_c)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_mus_c)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#52b788" stroke-width="1.5" opacity="0.8" />
+  <text x="180" y="52" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#52b788">JAPANESE STRATEGIC CLASSIC</text>
+
+  <!-- Geometric Torii Gate & Japanese Sun -->
+  <g transform="translate(180, 205)" stroke="#52b788" fill="none">
+    <line x1="-50" y1="-40" x2="50" y2="-40" stroke-width="3" stroke="#d8f3dc" />
+    <line x1="-42" y1="-25" x2="42" y2="-25" stroke-width="2" />
+    <line x1="-30" y1="-25" x2="-30" y2="55" stroke-width="3" />
+    <line x1="30" y1="-25" x2="30" y2="55" stroke-width="3" />
+    <circle cx="0" cy="15" r="18" fill="#52b788" fill-opacity="0.25" stroke-width="1.5" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="28" font-weight="900" letter-spacing="3" text-anchor="middle" fill="#ffffff">THE BOOK OF</text>
+  <text x="180" y="375" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="34" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#52b788">FIVE RINGS</text>
+  <line x1="100" y1="405" x2="260" y2="405" stroke="#52b788" stroke-width="1" opacity="0.5" />
+  <text x="180" y="445" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#ffffff">MIYAMOTO MUSASHI</text>
+  <text x="180" y="475" font-family="'Inter', sans-serif" font-size="8" font-weight="500" letter-spacing="2" text-anchor="middle" fill="#b7e4c7">DO NOTHING WHICH IS OF NO USE</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option C: Torii Gate Minimalist</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Geometric sacred Torii gate in bamboo green and silver on deep forest slate.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+        </div>
+      </section>
+    
+      <section id="book-section-4" class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 shadow-sm transition">
+        <!-- Book Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--border)] pb-4 mb-6">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#d4af37]/20 text-[#d4af37]">Gothic Sci-Fi</span>
+              <span class="text-xs text-[var(--muted-foreground)]">• 1818</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">
+              4. Frankenstein <span class="text-sm font-normal text-[var(--muted-foreground)]">by Mary Wollstonecraft Shelley</span>
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">The Modern Prometheus, galvanism, and the tragic price of human creation.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Your Choice:</span>
+            <span id="choice-badge-4" class="px-3 py-1 rounded-lg text-xs font-bold bg-[var(--background)] border border-[var(--border)] text-[#d4af37]">
+              Not Selected
+            </span>
+          </div>
+        </div>
+
+        <!-- 3 MCQ Option Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+            <div id="card-4-A" onclick="selectOption(4, 'A')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('shelley_frankenstein_option_a.svg', 'Frankenstein - Option A: Galvanic Laboratory Folio')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_frank_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051512" />
+      <stop offset="50%" stop-color="#0a2a22" />
+      <stop offset="100%" stop-color="#030c0a" />
+    </linearGradient>
+    <linearGradient id="acc_frank_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#52b788" />
+      <stop offset="50%" stop-color="#74c69d" />
+      <stop offset="100%" stop-color="#ffd166" />
+    </linearGradient>
+    <radialGradient id="glow_frank_a" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#52b788" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#051512" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_frank_a)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_frank_a)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#52b788" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#ffd166">THE MODERN PROMETHEUS • 1818</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#52b788" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Galvanic Spark & Laboratory Flask Silhouette -->
+  <g transform="translate(180, 200)">
+    <!-- Electric Lightning Bolts -->
+    <path d="M 0 -75 L -10 -25 L 12 -15 L -5 35 L 20 45 L 0 75" fill="none" stroke="#52b788" stroke-width="2.5" />
+    <circle cx="0" cy="0" r="55" fill="none" stroke="#74c69d" stroke-width="1" stroke-dasharray="3,3" opacity="0.6" />
+    <circle cx="0" cy="0" r="18" fill="#ffd166" opacity="0.75" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="34" font-weight="900" letter-spacing="5" text-anchor="middle" fill="#ffffff">FRANKENSTEIN</text>
+  <text x="180" y="375" font-family="'Cinzel', Georgia, serif" font-size="12" font-weight="600" letter-spacing="3" text-anchor="middle" fill="#52b788">OR, THE MODERN PROMETHEUS</text>
+  <line x1="90" y1="405" x2="270" y2="405" stroke="#52b788" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="445" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#acc_frank_a)">MARY SHELLEY</text>
+  <text x="180" y="475" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">BEWARE; FOR I AM FEARLESS, AND THEREFORE POWERFUL</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option A: Galvanic Laboratory Folio</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Gothic emerald canvas with electric lightning discharge arcing through laboratory glass.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-4-B" onclick="selectOption(4, 'B')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('shelley_frankenstein_option_b.svg', 'Frankenstein - Option B: Arctic Ice & Creature')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_frank_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08101a" />
+      <stop offset="50%" stop-color="#0f1d2e" />
+      <stop offset="100%" stop-color="#050a12" />
+    </linearGradient>
+    <linearGradient id="acc_frank_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#7dd3fc" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+    <radialGradient id="glow_frank_b" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#08101a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_frank_b)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_frank_b)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#7dd3fc">GOTHIC HORROR MASTERPIECE</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#38bdf8" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Towering Creature Silhouette Across Arctic Ice Crags -->
+  <g transform="translate(180, 200)">
+    <circle cx="0" cy="-20" r="50" fill="#38bdf8" opacity="0.2" />
+    <polygon points="-80,60 0,-15 80,60" fill="#08101a" stroke="#38bdf8" stroke-width="1.5" />
+    <!-- Creature Outline -->
+    <path d="M -15 25 L 0 -35 L 15 25 Z" fill="#ffffff" />
+    <circle cx="0" cy="-42" r="6" fill="#ffffff" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="34" font-weight="900" letter-spacing="5" text-anchor="middle" fill="#ffffff">FRANKENSTEIN</text>
+  <line x1="90" y1="390" x2="270" y2="390" stroke="#38bdf8" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="435" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#7dd3fc">MARY SHELLEY</text>
+  <text x="180" y="468" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">UNABRIDGED 1818 TEXT</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option B: Arctic Ice & Creature</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Atmospheric glacial blue with the creature silhouette climbing the ice floes of the Arctic.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-4-C" onclick="selectOption(4, 'C')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('shelley_frankenstein_option_c.svg', 'Frankenstein - Option C: Electrified Heart Monolith')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_frank_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000000" />
+      <stop offset="50%" stop-color="#121212" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    <linearGradient id="acc_frank_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f5d4" />
+      <stop offset="50%" stop-color="#7b2cbf" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+    <radialGradient id="glow_frank_c" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_frank_c)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_frank_c)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#00f5d4" stroke-width="1.5" opacity="0.8" />
+  <text x="180" y="52" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#00f5d4">SCIENCE FICTION ORIGINS</text>
+
+  <!-- Stylized Heart with Electrical Arc -->
+  <g transform="translate(180, 205)" stroke="#00f5d4" fill="none">
+    <circle cx="0" cy="0" r="50" stroke-width="1.5" stroke-dasharray="4,4" />
+    <path d="M 0 35 C -35 15 -45 -20 -15 -35 C 0 -15 0 -15 0 0 C 0 -15 0 -15 15 -35 C 45 -20 35 15 0 35 Z" stroke-width="2.5" fill="#7b2cbf" fill-opacity="0.3" />
+    <line x1="-30" y1="0" x2="30" y2="0" stroke="#ffffff" stroke-width="2" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="34" font-weight="900" letter-spacing="5" text-anchor="middle" fill="#ffffff">FRANKENSTEIN</text>
+  <line x1="100" y1="390" x2="260" y2="390" stroke="#00f5d4" stroke-width="1" />
+  <text x="180" y="435" font-family="'Cinzel', Georgia, serif" font-size="18" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#00f5d4">MARY WOLLSTONECRAFT SHELLEY</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option C: Electrified Heart Monolith</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Minimalist onyx canvas with an electrified circuit heart in electric cyan and violet.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+        </div>
+      </section>
+    
+      <section id="book-section-5" class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 shadow-sm transition">
+        <!-- Book Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--border)] pb-4 mb-6">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#d4af37]/20 text-[#d4af37]">Gothic Horror</span>
+              <span class="text-xs text-[var(--muted-foreground)]">• 1897</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">
+              5. Dracula <span class="text-sm font-normal text-[var(--muted-foreground)]">by Bram Stoker</span>
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">The eternal Transylvanian vampire legend across Victorian London and the Carpathians.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Your Choice:</span>
+            <span id="choice-badge-5" class="px-3 py-1 rounded-lg text-xs font-bold bg-[var(--background)] border border-[var(--border)] text-[#d4af37]">
+              Not Selected
+            </span>
+          </div>
+        </div>
+
+        <!-- 3 MCQ Option Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+            <div id="card-5-A" onclick="selectOption(5, 'A')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('stoker_dracula_option_a.svg', 'Dracula - Option A: Transylvanian Castle Blood Red')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_drac_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a0508" />
+      <stop offset="50%" stop-color="#2d080e" />
+      <stop offset="100%" stop-color="#0f0204" />
+    </linearGradient>
+    <linearGradient id="acc_drac_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e63946" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#ffd166" />
+    </linearGradient>
+    <radialGradient id="glow_drac_a" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#e63946" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#1a0508" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_drac_a)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_drac_a)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#d4af37" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#d4af37">GOTHIC HORROR FOLIO • 1897</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Transylvanian Castle Tor & Bats in Blood Moon -->
+  <g transform="translate(180, 200)" stroke="#d4af37" fill="none">
+    <!-- Blood Moon -->
+    <circle cx="0" cy="-20" r="45" fill="#e63946" stroke="none" opacity="0.75" />
+    <!-- Craggy Castle Silhouette -->
+    <polygon points="-65,65 -25,-10 -15,10 0,-30 15,10 25,-10 65,65" fill="#1a0508" stroke="#d4af37" stroke-width="1.8" />
+    <!-- Flying Bats -->
+    <path d="M -35 -40 Q -25 -50 -20 -40 Q -15 -50 -5 -40 Q -20 -35 -35 -40 Z" fill="#ffffff" stroke="none" />
+    <path d="M 20 -45 Q 28 -55 32 -45 Q 36 -55 45 -45 Q 32 -40 20 -45 Z" fill="#ffffff" stroke="none" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="44" font-weight="900" letter-spacing="8" text-anchor="middle" fill="#ffffff">DRACULA</text>
+  <line x1="90" y1="390" x2="270" y2="390" stroke="#d4af37" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="435" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#acc_drac_a)">BRAM STOKER</text>
+  <text x="180" y="468" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">THE BLOOD IS THE LIFE</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option A: Transylvanian Castle Blood Red</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Crimson velvet background with Castle Dracula perched on crags under a blood moon with bats.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-5-B" onclick="selectOption(5, 'B')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('stoker_dracula_option_b.svg', 'Dracula - Option B: Midnight Victorian Violet')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_drac_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a080d" />
+      <stop offset="50%" stop-color="#15101a" />
+      <stop offset="100%" stop-color="#060408" />
+    </linearGradient>
+    <linearGradient id="acc_drac_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9d4edd" />
+      <stop offset="50%" stop-color="#c77dff" />
+      <stop offset="100%" stop-color="#e0aaff" />
+    </linearGradient>
+    <radialGradient id="glow_drac_b" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#9d4edd" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0a080d" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_drac_b)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_drac_b)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#9d4edd" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#c77dff">THE CLASSIC VAMPIRE TALE</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#9d4edd" stroke-width="0.8" opacity="0.5" />
+
+  <g transform="translate(180, 200)" stroke="#c77dff" fill="none">
+    <circle cx="0" cy="0" r="60" stroke-width="1.5" />
+    <path d="M -50 -10 Q 0 -50 50 -10 Q 0 45 -50 -10 Z" stroke-width="2" fill="#15101a" />
+    <circle cx="0" cy="-5" r="8" fill="#e0aaff" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="44" font-weight="900" letter-spacing="8" text-anchor="middle" fill="#ffffff">DRACULA</text>
+  <line x1="90" y1="390" x2="270" y2="390" stroke="#9d4edd" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="435" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#c77dff">BRAM STOKER</text>
+  <text x="180" y="468" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">LISTEN TO THEM, THE CHILDREN OF THE NIGHT</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option B: Midnight Victorian Violet</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Ornate Gothic arch with bat crest in royal violet and amethyst.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-5-C" onclick="selectOption(5, 'C')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('stoker_dracula_option_c.svg', 'Dracula - Option C: Stark Onyx & Fangs')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_drac_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000000" />
+      <stop offset="50%" stop-color="#0f0505" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    <linearGradient id="acc_drac_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff0033" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#ff99aa" />
+    </linearGradient>
+    <radialGradient id="glow_drac_c" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#ff0033" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_drac_c)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_drac_c)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#ff0033" stroke-width="1.5" opacity="0.8" />
+  <text x="180" y="52" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#ff0033">VICTORIAN EPISTOLARY NOVEL</text>
+
+  <!-- Two Fang Punctures Dripping Blood -->
+  <g transform="translate(180, 205)">
+    <circle cx="-18" cy="-20" r="5" fill="#ff0033" />
+    <circle cx="18" cy="-20" r="5" fill="#ff0033" />
+    <line x1="-18" y1="-15" x2="-18" y2="35" stroke="#ff0033" stroke-width="3" stroke-linecap="round" />
+    <line x1="18" y1="-15" x2="18" y2="50" stroke="#ff0033" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="44" font-weight="900" letter-spacing="8" text-anchor="middle" fill="#ffffff">DRACULA</text>
+  <line x1="100" y1="390" x2="260" y2="390" stroke="#ff0033" stroke-width="1" />
+  <text x="180" y="435" font-family="'Cinzel', Georgia, serif" font-size="18" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#ff0033">BRAM STOKER</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option C: Stark Onyx & Fangs</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Jet-black minimalist canvas with dripping scarlet puncture marks and clean modern typography.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+        </div>
+      </section>
+    
+      <section id="book-section-6" class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 shadow-sm transition">
+        <!-- Book Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--border)] pb-4 mb-6">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#d4af37]/20 text-[#d4af37]">Aestheticism & Classics</span>
+              <span class="text-xs text-[var(--muted-foreground)]">• 1890</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">
+              6. The Picture of Dorian Gray <span class="text-sm font-normal text-[var(--muted-foreground)]">by Oscar Wilde</span>
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">The Faustian portrait, eternal youth, and the decay of the secret soul.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Your Choice:</span>
+            <span id="choice-badge-6" class="px-3 py-1 rounded-lg text-xs font-bold bg-[var(--background)] border border-[var(--border)] text-[#d4af37]">
+              Not Selected
+            </span>
+          </div>
+        </div>
+
+        <!-- 3 MCQ Option Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+            <div id="card-6-A" onclick="selectOption(6, 'A')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('wilde_dorian_gray_option_a.svg', 'The Picture of Dorian Gray - Option A: Gilded Rococo Portrait Frame')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_dor_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15091e" />
+      <stop offset="50%" stop-color="#230f33" />
+      <stop offset="100%" stop-color="#0e0514" />
+    </linearGradient>
+    <linearGradient id="acc_dor_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d082" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#e0aaff" />
+    </linearGradient>
+    <radialGradient id="glow_dor_a" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#f3d082" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#15091e" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_dor_a)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_dor_a)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#d4af37" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#d4af37">AESTHETIC FOLIO • 1890</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Ornate Gilded Rococo Picture Frame & Split Youth/Decay Silhouette -->
+  <g transform="translate(180, 200)" stroke="#d4af37" fill="none">
+    <!-- Frame -->
+    <rect x="-50" y="-60" width="100" height="120" stroke-width="2.5" />
+    <rect x="-42" y="-52" width="84" height="104" stroke-width="1" opacity="0.6" />
+    <!-- Split Face Profile -->
+    <circle cx="0" cy="-5" r="24" fill="#230f33" stroke="#d4af37" stroke-width="1.5" />
+    <line x1="0" y1="-29" x2="0" y2="19" stroke="#e0aaff" stroke-width="2" />
+  </g>
+
+  <text x="180" y="325" font-family="'Cinzel', Georgia, serif" font-size="14" font-weight="bold" letter-spacing="3" text-anchor="middle" fill="#d4af37">THE PICTURE OF</text>
+  <text x="180" y="365" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="30" font-weight="900" letter-spacing="3" text-anchor="middle" fill="#ffffff">DORIAN GRAY</text>
+  <line x1="90" y1="395" x2="270" y2="395" stroke="#d4af37" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="438" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#acc_dor_a)">OSCAR WILDE</text>
+  <text x="180" y="468" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">YOUTH IS THE ONLY THING WORTH HAVING</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option A: Gilded Rococo Portrait Frame</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Elaborate gold-embossed picture frame enclosing a split youthful and decayed silhouette on royal plum velvet.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-6-B" onclick="selectOption(6, 'B')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('wilde_dorian_gray_option_b.svg', 'The Picture of Dorian Gray - Option B: Art Nouveau Peacock')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_dor_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c1917" />
+      <stop offset="50%" stop-color="#152b27" />
+      <stop offset="100%" stop-color="#081210" />
+    </linearGradient>
+    <linearGradient id="acc_dor_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2ec4b6" />
+      <stop offset="50%" stop-color="#cbf3f0" />
+      <stop offset="100%" stop-color="#ffbf69" />
+    </linearGradient>
+    <radialGradient id="glow_dor_b" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#2ec4b6" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0c1917" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_dor_b)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_dor_b)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#2ec4b6" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#ffbf69">DECIMAL AESTHETICISM</text>
+
+  <g transform="translate(180, 200)" stroke="#2ec4b6" fill="none">
+    <circle cx="0" cy="0" r="55" stroke-width="2" />
+    <path d="M 0 -55 C -30 -20 -30 20 0 55 C 30 20 30 -20 0 -55 Z" stroke-width="1.8" fill="#152b27" />
+    <circle cx="0" cy="0" r="12" fill="#ffbf69" />
+  </g>
+
+  <text x="180" y="335" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="32" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#ffffff">DORIAN GRAY</text>
+  <line x1="90" y1="395" x2="270" y2="395" stroke="#2ec4b6" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="438" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#2ec4b6">OSCAR WILDE</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option B: Art Nouveau Peacock</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Decadent peacock motif with rich turquoise and poison yellow highlights.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-6-C" onclick="selectOption(6, 'C')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('wilde_dorian_gray_option_c.svg', 'The Picture of Dorian Gray - Option C: Velvet Violet Noir')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_dor_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000000" />
+      <stop offset="50%" stop-color="#10001a" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    <linearGradient id="acc_dor_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7209b7" />
+      <stop offset="50%" stop-color="#f72585" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+    <radialGradient id="glow_dor_c" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#7209b7" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_dor_c)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_dor_c)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#f72585" stroke-width="1.5" opacity="0.8" />
+  <text x="180" y="52" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#f72585">THE ONLY WAY TO GET RID OF TEMPTATION</text>
+
+  <g transform="translate(180, 205)">
+    <polygon points="-40,-50 40,-50 40,50 -40,50" fill="none" stroke="#7209b7" stroke-width="2" />
+    <line x1="-30" y1="0" x2="30" y2="0" stroke="#f72585" stroke-width="2" />
+  </g>
+
+  <text x="180" y="335" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="28" font-weight="900" letter-spacing="3" text-anchor="middle" fill="#ffffff">THE PICTURE OF</text>
+  <text x="180" y="370" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="32" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#f72585">DORIAN GRAY</text>
+  <text x="180" y="435" font-family="'Cinzel', Georgia, serif" font-size="18" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#ffffff">OSCAR WILDE</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option C: Velvet Violet Noir</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Deep black canvas with glowing magenta border and geometric Victorian portrait lines.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+        </div>
+      </section>
+    
+      <section id="book-section-7" class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 shadow-sm transition">
+        <!-- Book Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--border)] pb-4 mb-6">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#d4af37]/20 text-[#d4af37]">Spirituality & Philosophy</span>
+              <span class="text-xs text-[var(--muted-foreground)]">• 1922</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">
+              7. Siddhartha <span class="text-sm font-normal text-[var(--muted-foreground)]">by Hermann Hesse</span>
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">An Indic poem of self-realization, the sacred river, and inner unity.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Your Choice:</span>
+            <span id="choice-badge-7" class="px-3 py-1 rounded-lg text-xs font-bold bg-[var(--background)] border border-[var(--border)] text-[#d4af37]">
+              Not Selected
+            </span>
+          </div>
+        </div>
+
+        <!-- 3 MCQ Option Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+            <div id="card-7-A" onclick="selectOption(7, 'A')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('hesse_siddhartha_option_a.svg', 'Siddhartha - Option A: Sacred River Sunrise')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_sid_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#211006" />
+      <stop offset="50%" stop-color="#3b1d0a" />
+      <stop offset="100%" stop-color="#140803" />
+    </linearGradient>
+    <linearGradient id="acc_sid_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4a261" />
+      <stop offset="50%" stop-color="#e76f51" />
+      <stop offset="100%" stop-color="#e9c46a" />
+    </linearGradient>
+    <radialGradient id="glow_sid_a" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#f4a261" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#211006" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_sid_a)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_sid_a)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#f4a261" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#e9c46a">SPIRITUAL ODYSSEY • 1922</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#f4a261" stroke-width="0.8" opacity="0.5" />
+
+  <!-- River of Life & Rising Sun -->
+  <g transform="translate(180, 200)" stroke="#f4a261" fill="none">
+    <circle cx="0" cy="-20" r="40" fill="#e76f51" stroke="none" opacity="0.8" />
+    <path d="M -80 40 Q -40 20 0 40 T 80 40" stroke-width="2" stroke="#e9c46a" />
+    <path d="M -70 55 Q -35 35 0 55 T 70 55" stroke-width="1.5" opacity="0.7" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="38" font-weight="900" letter-spacing="6" text-anchor="middle" fill="#ffffff">SIDDHARTHA</text>
+  <line x1="90" y1="390" x2="270" y2="390" stroke="#f4a261" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="435" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#acc_sid_a)">HERMANN HESSE</text>
+  <text x="180" y="468" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">AN INDIC POEM • UNABRIDGED</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option A: Sacred River Sunrise</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Terracotta and warm saffron canvas with flowing river currents and morning sun.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-7-B" onclick="selectOption(7, 'B')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('hesse_siddhartha_option_b.svg', 'Siddhartha - Option B: Lotus Blossom & Meditation')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_sid_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1826" />
+      <stop offset="50%" stop-color="#142a40" />
+      <stop offset="100%" stop-color="#07101a" />
+    </linearGradient>
+    <linearGradient id="acc_sid_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#48cae4" />
+      <stop offset="50%" stop-color="#90e0ef" />
+      <stop offset="100%" stop-color="#ffd166" />
+    </linearGradient>
+    <radialGradient id="glow_sid_b" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#48cae4" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0a1826" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_sid_b)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_sid_b)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#48cae4" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#ffd166">THE RIVER OF ENLIGHTENMENT</text>
+
+  <g transform="translate(180, 200)" stroke="#48cae4" fill="none">
+    <circle cx="0" cy="0" r="55" stroke-width="1.5" opacity="0.6" />
+    <path d="M 0 30 C -25 15 -35 -15 0 -45 C 35 -15 25 15 0 30 Z" fill="#90e0ef" fill-opacity="0.2" stroke-width="2" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="38" font-weight="900" letter-spacing="6" text-anchor="middle" fill="#ffffff">SIDDHARTHA</text>
+  <text x="180" y="435" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#48cae4">HERMANN HESSE</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option B: Lotus Blossom & Meditation</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Celestial cerulean background with an open lotus petal floating on meditative waters.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-7-C" onclick="selectOption(7, 'C')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('hesse_siddhartha_option_c.svg', 'Siddhartha - Option C: Minimalist Zen Gold')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_sid_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#181512" />
+      <stop offset="50%" stop-color="#26221c" />
+      <stop offset="100%" stop-color="#100e0c" />
+    </linearGradient>
+    <linearGradient id="acc_sid_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2c275" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#aa7c11" />
+    </linearGradient>
+    <radialGradient id="glow_sid_c" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#e2c275" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#181512" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_sid_c)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_sid_c)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#e2c275" stroke-width="1.5" opacity="0.8" />
+  <text x="180" y="52" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#e2c275">WISDOM CANNOT BE IMPARTED</text>
+
+  <g transform="translate(180, 205)">
+    <circle cx="0" cy="0" r="45" fill="none" stroke="#e2c275" stroke-width="2.5" />
+    <circle cx="0" cy="0" r="8" fill="#ffffff" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="38" font-weight="900" letter-spacing="6" text-anchor="middle" fill="#ffffff">SIDDHARTHA</text>
+  <text x="180" y="435" font-family="'Cinzel', Georgia, serif" font-size="18" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#e2c275">HERMANN HESSE</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option C: Minimalist Zen Gold</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Antique parchment-black texture with a single gold-leaf Zen circle and white core.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+        </div>
+      </section>
+    
+      <section id="book-section-8" class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 shadow-sm transition">
+        <!-- Book Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--border)] pb-4 mb-6">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#d4af37]/20 text-[#d4af37]">Philosophy & Transcendentalism</span>
+              <span class="text-xs text-[var(--muted-foreground)]">• 1854</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">
+              8. Walden: Life in the Woods <span class="text-sm font-normal text-[var(--muted-foreground)]">by Henry David Thoreau</span>
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Living deliberately, simplicity, and communion with the deep Concord pines.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Your Choice:</span>
+            <span id="choice-badge-8" class="px-3 py-1 rounded-lg text-xs font-bold bg-[var(--background)] border border-[var(--border)] text-[#d4af37]">
+              Not Selected
+            </span>
+          </div>
+        </div>
+
+        <!-- 3 MCQ Option Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+            <div id="card-8-A" onclick="selectOption(8, 'A')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('thoreau_walden_option_a.svg', 'Walden: Life in the Woods - Option A: Walden Pond Pine Woods')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_wald_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#072017" />
+      <stop offset="50%" stop-color="#0e3a2b" />
+      <stop offset="100%" stop-color="#04140e" />
+    </linearGradient>
+    <linearGradient id="acc_wald_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e9c46a" />
+      <stop offset="50%" stop-color="#2a9d8f" />
+      <stop offset="100%" stop-color="#f4a261" />
+    </linearGradient>
+    <radialGradient id="glow_wald_a" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#e9c46a" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#072017" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_wald_a)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_wald_a)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#e9c46a" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#e9c46a">CONCORD CLASSIC • 1854</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#e9c46a" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Wooden Cabin in Pine Woods Beside Pond -->
+  <g transform="translate(180, 200)" stroke="#e9c46a" fill="none">
+    <polygon points="-30,30 0,0 30,30" stroke-width="2" />
+    <rect x="-24" y="30" width="48" height="30" stroke-width="2" />
+    <polygon points="-65,40 -50,0 -35,40" fill="#0e3a2b" stroke-width="1.2" />
+    <polygon points="35,40 50,0 65,40" fill="#0e3a2b" stroke-width="1.2" />
+    <path d="M -80 60 Q 0 45 80 60" stroke-width="2" stroke="#2a9d8f" />
+  </g>
+
+  <text x="180" y="335" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="40" font-weight="900" letter-spacing="6" text-anchor="middle" fill="#ffffff">WALDEN</text>
+  <text x="180" y="370" font-family="'Cinzel', Georgia, serif" font-size="12" font-weight="600" letter-spacing="3" text-anchor="middle" fill="#e9c46a">OR, LIFE IN THE WOODS</text>
+  <line x1="90" y1="400" x2="270" y2="400" stroke="#e9c46a" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="440" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700" letter-spacing="2.5" text-anchor="middle" fill="url(#acc_wald_a)">HENRY DAVID THOREAU</text>
+  <text x="180" y="470" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">I WENT TO THE WOODS TO LIVE DELIBERATELY</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option A: Walden Pond Pine Woods</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Forest green canvas with the rustic cabin nestled among pines reflected in the pond.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-8-B" onclick="selectOption(8, 'B')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('thoreau_walden_option_b.svg', 'Walden: Life in the Woods - Option B: Botanical Oak Leaf')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_wald_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111d13" />
+      <stop offset="50%" stop-color="#1c3020" />
+      <stop offset="100%" stop-color="#0a120b" />
+    </linearGradient>
+    <linearGradient id="acc_wald_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74c69d" />
+      <stop offset="50%" stop-color="#b7e4c7" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+    <radialGradient id="glow_wald_b" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#74c69d" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#111d13" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_wald_b)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_wald_b)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#74c69d" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#b7e4c7">TRANSCENDENTALIST REFLECTIONS</text>
+
+  <g transform="translate(180, 200)" stroke="#74c69d" fill="none">
+    <circle cx="0" cy="0" r="55" stroke-width="1.5" />
+    <path d="M 0 -45 Q -25 0 0 45 Q 25 0 0 -45" stroke-width="2" fill="#1c3020" />
+    <line x1="0" y1="-45" x2="0" y2="45" stroke-width="1.5" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="40" font-weight="900" letter-spacing="6" text-anchor="middle" fill="#ffffff">WALDEN</text>
+  <text x="180" y="435" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#74c69d">HENRY DAVID THOREAU</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option B: Botanical Oak Leaf</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Refined botanical silhouette of an oak leaf in sage green on dark spruce leather.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-8-C" onclick="selectOption(8, 'C')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('thoreau_walden_option_c.svg', 'Walden: Life in the Woods - Option C: Contemporary Naturalist')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_wald_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051512" />
+      <stop offset="50%" stop-color="#0a2a22" />
+      <stop offset="100%" stop-color="#030c0a" />
+    </linearGradient>
+    <linearGradient id="acc_wald_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#52b788" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#ffd166" />
+    </linearGradient>
+    <radialGradient id="glow_wald_c" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#52b788" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#051512" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_wald_c)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_wald_c)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#52b788" stroke-width="1.5" opacity="0.8" />
+  <text x="180" y="52" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#52b788">SIMPLIFY, SIMPLIFY, SIMPLIFY</text>
+
+  <g transform="translate(180, 205)">
+    <polygon points="0,-40 -35,35 35,35" fill="none" stroke="#52b788" stroke-width="2" />
+    <circle cx="0" cy="5" r="8" fill="#ffd166" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="36" font-weight="900" letter-spacing="5" text-anchor="middle" fill="#ffffff">WALDEN</text>
+  <text x="180" y="435" font-family="'Cinzel', Georgia, serif" font-size="18" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#52b788">HENRY DAVID THOREAU</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option C: Contemporary Naturalist</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Minimalist triangle lodge and golden sun with Thoreau's maxim "Simplify, Simplify".</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+        </div>
+      </section>
+    
+      <section id="book-section-9" class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 shadow-sm transition">
+        <!-- Book Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--border)] pb-4 mb-6">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#d4af37]/20 text-[#d4af37]">Finance & Prosperity</span>
+              <span class="text-xs text-[var(--muted-foreground)]">• 1926</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">
+              9. The Richest Man in Babylon <span class="text-sm font-normal text-[var(--muted-foreground)]">by George S. Clason</span>
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Ancient Babylonian financial laws and the timeless 7 Cures for a Lean Purse.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Your Choice:</span>
+            <span id="choice-badge-9" class="px-3 py-1 rounded-lg text-xs font-bold bg-[var(--background)] border border-[var(--border)] text-[#d4af37]">
+              Not Selected
+            </span>
+          </div>
+        </div>
+
+        <!-- 3 MCQ Option Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+            <div id="card-9-A" onclick="selectOption(9, 'A')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('clason_richest_man_babylon_option_a.svg', 'The Richest Man in Babylon - Option A: Step Ziggurat & Gold Sun')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_bab_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c1305" />
+      <stop offset="50%" stop-color="#33230a" />
+      <stop offset="100%" stop-color="#120c03" />
+    </linearGradient>
+    <linearGradient id="acc_bab_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d082" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#aa7c11" />
+    </linearGradient>
+    <radialGradient id="glow_bab_a" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#f3d082" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#1c1305" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_bab_a)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_bab_a)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#d4af37" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#d4af37">BABYLONIAN FINANCIAL PARABLES • 1926</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Ancient Step Ziggurat & Gold Sun of Abundance -->
+  <g transform="translate(180, 200)" stroke="#d4af37" fill="none">
+    <circle cx="0" cy="-35" r="30" fill="#d4af37" opacity="0.8" stroke="none" />
+    <!-- 4 Tiers of Ziggurat -->
+    <rect x="-15" y="-5" width="30" height="15" stroke-width="2" />
+    <rect x="-30" y="10" width="60" height="15" stroke-width="2" />
+    <rect x="-48" y="25" width="96" height="15" stroke-width="2" />
+    <rect x="-65" y="40" width="130" height="15" stroke-width="2" />
+  </g>
+
+  <text x="180" y="325" font-family="'Cinzel', Georgia, serif" font-size="14" font-weight="bold" letter-spacing="3" text-anchor="middle" fill="#d4af37">THE RICHEST MAN</text>
+  <text x="180" y="365" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="32" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#ffffff">IN BABYLON</text>
+  <line x1="90" y1="395" x2="270" y2="395" stroke="#d4af37" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="438" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#acc_bab_a)">GEORGE S. CLASON</text>
+  <text x="180" y="468" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">GOLD COMETH GLADLY TO HIM WHO SAVES</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option A: Step Ziggurat & Gold Sun</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Warm terracotta and antique gold canvas featuring the four-tiered ancient temple of Babylon.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-9-B" onclick="selectOption(9, 'B')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('clason_richest_man_babylon_option_b.svg', 'The Richest Man in Babylon - Option B: Golden Urn of Abundance')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_bab_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1d17" />
+      <stop offset="50%" stop-color="#13382c" />
+      <stop offset="100%" stop-color="#061410" />
+    </linearGradient>
+    <linearGradient id="acc_bab_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd166" />
+      <stop offset="50%" stop-color="#06d6a0" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+    <radialGradient id="glow_bab_b" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#ffd166" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0a1d17" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_bab_b)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_bab_b)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#ffd166" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#ffd166">SEVEN CURES FOR A LEAN PURSE</text>
+
+  <g transform="translate(180, 200)" stroke="#ffd166" fill="none">
+    <circle cx="0" cy="0" r="55" stroke-width="1.5" />
+    <path d="M -25 -20 L 25 -20 L 35 25 L -35 25 Z" fill="#ffd166" fill-opacity="0.25" stroke-width="2" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="28" font-weight="900" letter-spacing="3" text-anchor="middle" fill="#ffffff">THE RICHEST MAN</text>
+  <text x="180" y="375" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="34" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#ffd166">IN BABYLON</text>
+  <text x="180" y="435" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#ffffff">GEORGE S. CLASON</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option B: Golden Urn of Abundance</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Deep emerald banking canvas with an overflowing vessel of gold and sun rays.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-9-C" onclick="selectOption(9, 'C')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('clason_richest_man_babylon_option_c.svg', 'The Richest Man in Babylon - Option C: Cuneiform Geometry Modern')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_bab_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111116" />
+      <stop offset="50%" stop-color="#1f1e29" />
+      <stop offset="100%" stop-color="#0b0b0e" />
+    </linearGradient>
+    <linearGradient id="acc_bab_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0a96d" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#c27b38" />
+    </linearGradient>
+    <radialGradient id="glow_bab_c" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#e0a96d" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#111116" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_bab_c)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_bab_c)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#e0a96d" stroke-width="1.5" opacity="0.8" />
+  <text x="180" y="52" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#e0a96d">TIMELESS PROSPERITY SECRETS</text>
+
+  <g transform="translate(180, 205)">
+    <circle cx="0" cy="0" r="45" fill="none" stroke="#e0a96d" stroke-width="2" />
+    <polygon points="0,-25 25,0 0,25 -25,0" fill="#e0a96d" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="28" font-weight="900" letter-spacing="3" text-anchor="middle" fill="#ffffff">RICHEST MAN</text>
+  <text x="180" y="375" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="34" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#e0a96d">IN BABYLON</text>
+  <text x="180" y="435" font-family="'Cinzel', Georgia, serif" font-size="18" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#ffffff">GEORGE S. CLASON</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option C: Cuneiform Geometry Modern</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Charcoal slate with geometric diamond ingot in warm desert gold.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+        </div>
+      </section>
+    
+      <section id="book-section-10" class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 shadow-sm transition">
+        <!-- Book Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--border)] pb-4 mb-6">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#d4af37]/20 text-[#d4af37]">Victorian Psychological Thriller</span>
+              <span class="text-xs text-[var(--muted-foreground)]">• 1886</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">
+              10. Dr. Jekyll and Mr. Hyde <span class="text-sm font-normal text-[var(--muted-foreground)]">by Robert Louis Stevenson</span>
+            </h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">The profound duality of the human spirit in fog-veiled Victorian London.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Your Choice:</span>
+            <span id="choice-badge-10" class="px-3 py-1 rounded-lg text-xs font-bold bg-[var(--background)] border border-[var(--border)] text-[#d4af37]">
+              Not Selected
+            </span>
+          </div>
+        </div>
+
+        <!-- 3 MCQ Option Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+            <div id="card-10-A" onclick="selectOption(10, 'A')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('stevenson_jekyll_hyde_option_a.svg', 'Dr. Jekyll and Mr. Hyde - Option A: Gaslight Split Shadow')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_jek_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f0b14" />
+      <stop offset="50%" stop-color="#1c1426" />
+      <stop offset="100%" stop-color="#09070d" />
+    </linearGradient>
+    <linearGradient id="acc_jek_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#e0aaff" />
+    </linearGradient>
+    <radialGradient id="glow_jek_a" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0f0b14" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_jek_a)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_jek_a)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#d4af37" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#d4af37">VICTORIAN PSYCHOLOGICAL THRILLER • 1886</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Split Portrait Silhouette in London Gaslight -->
+  <g transform="translate(180, 200)" stroke="#d4af37" fill="none">
+    <circle cx="0" cy="0" r="55" stroke-width="2" />
+    <path d="M 0 -55 Q -30 0 0 55" stroke-width="2.5" stroke="#ffffff" />
+    <path d="M 0 -55 Q 35 0 0 55" stroke-width="2.5" stroke="#a855f7" />
+    <!-- Bubbling Chemical Flask -->
+    <path d="M -15 35 L 15 35 L 25 70 L -25 70 Z" fill="#1c1426" stroke-width="1.5" />
+  </g>
+
+  <text x="180" y="325" font-family="'Cinzel', Georgia, serif" font-size="14" font-weight="bold" letter-spacing="3" text-anchor="middle" fill="#d4af37">THE STRANGE CASE OF</text>
+  <text x="180" y="360" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="26" font-weight="900" letter-spacing="3" text-anchor="middle" fill="#ffffff">DR. JEKYLL &amp;</text>
+  <text x="180" y="390" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="30" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#a855f7">MR. HYDE</text>
+  <line x1="90" y1="415" x2="270" y2="415" stroke="#d4af37" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="450" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700" letter-spacing="2.5" text-anchor="middle" fill="url(#acc_jek_a)">ROBERT LOUIS STEVENSON</text>
+  <text x="180" y="478" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">MAN IS NOT TRULY ONE, BUT TRULY TWO</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option A: Gaslight Split Shadow</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Victorian purple velvet with a divided face silhouette and chemical alembic in gold foil.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-10-B" onclick="selectOption(10, 'B')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('stevenson_jekyll_hyde_option_b.svg', 'Dr. Jekyll and Mr. Hyde - Option B: Chemical Potion & Dual Face')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_jek_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051512" />
+      <stop offset="50%" stop-color="#0c2e27" />
+      <stop offset="100%" stop-color="#030d0b" />
+    </linearGradient>
+    <linearGradient id="acc_jek_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="50%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <radialGradient id="glow_jek_b" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#051512" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_jek_b)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_jek_b)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#10b981" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#f59e0b">THE DUAL NATURE OF MAN</text>
+
+  <g transform="translate(180, 200)" stroke="#10b981" fill="none">
+    <circle cx="0" cy="0" r="55" stroke-width="1.5" />
+    <path d="M 0 -45 Q -30 -10 -15 25 Q 0 50 15 25 Q 30 -10 0 -45" stroke-width="2" fill="#0c2e27" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="32" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#ffffff">DR. JEKYLL &amp;</text>
+  <text x="180" y="375" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="36" font-weight="900" letter-spacing="5" text-anchor="middle" fill="#10b981">MR. HYDE</text>
+  <text x="180" y="440" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#ffffff">ROBERT LOUIS STEVENSON</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option B: Chemical Potion & Dual Face</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Toxic emerald and absinthe green with vaporous swirls forming the monstrous second self.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+            <div id="card-10-C" onclick="selectOption(10, 'C')" class="option-card cursor-pointer relative bg-[var(--background)] border-2 border-[var(--border)] rounded-xl p-4 flex flex-col justify-between transition group hover:border-[#d4af37]/60">
+              
+              <!-- Check Badge -->
+              <div class="check-badge absolute top-3 right-3 hidden items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37] text-black text-[11px] font-extrabold shadow-md z-10">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>CHOSEN</span>
+              </div>
+
+              <!-- Cover Preview Frame -->
+              <div class="book-cover-frame w-full rounded-lg overflow-hidden relative cursor-zoom-in group-hover:ring-2 group-hover:ring-[#d4af37]/40 mb-4 bg-black" onclick="event.stopPropagation(); zoomCover('stevenson_jekyll_hyde_option_c.svg', 'Dr. Jekyll and Mr. Hyde - Option C: Minimalist Dual Noir')" title="Click to view full size">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_jek_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000000" />
+      <stop offset="50%" stop-color="#111111" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    <linearGradient id="acc_jek_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff0055" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#888888" />
+    </linearGradient>
+    <radialGradient id="glow_jek_c" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#ff0055" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_jek_c)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_jek_c)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#ff0055" stroke-width="1.5" opacity="0.8" />
+  <text x="180" y="52" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#ff0055">GOTHIC NOIR NOVELLA</text>
+
+  <g transform="translate(180, 205)">
+    <circle cx="0" cy="0" r="45" fill="none" stroke="#ffffff" stroke-width="2" />
+    <line x1="0" y1="-50" x2="0" y2="50" stroke="#ff0055" stroke-width="3" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="32" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#ffffff">JEKYLL &amp; HYDE</text>
+  <text x="180" y="435" font-family="'Cinzel', Georgia, serif" font-size="18" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#ff0055">R. L. STEVENSON</text>
+
+</svg>
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                  <span class="px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-semibold backdrop-blur-sm shadow flex items-center gap-1">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Zoom
+                  </span>
+                </div>
+              </div>
+
+              <!-- Option MCQ Info -->
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <div class="radio-circle w-4 h-4 rounded-full border-2 border-[var(--border)] transition flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-white opacity-0"></div>
+                  </div>
+                  <h3 class="text-sm font-bold tracking-tight text-[var(--foreground)]">Option C: Minimalist Dual Noir</h3>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Pure black canvas split down the center by a razor-sharp crimson transformation line.</p>
+              </div>
+
+              <!-- Select Button Bottom -->
+              <button type="button" class="mt-4 w-full py-1.5 text-xs font-semibold rounded-lg bg-[var(--card)] border border-[var(--border)] group-hover:border-[#d4af37] text-[var(--foreground)] transition">
+                Choose This Cover
+              </button>
+            </div>
+          
+        </div>
+      </section>
+    
+  </div>
+
+  <!-- Sticky Bottom Summary Bar -->
+  <div class="fixed bottom-0 left-0 right-0 bg-[var(--card)] border-t border-[var(--border)] py-4 px-6 shadow-2xl z-50 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#d4af37]/20 border border-[#d4af37]/40 flex items-center justify-center text-[#d4af37] font-bold text-lg">
+          ✓
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Your Selection Summary</h4>
+          <p id="summary-code" class="text-sm font-mono font-bold text-[#d4af37]">No options selected yet</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="copy-btn" onclick="copySummary()" class="px-5 py-2.5 rounded-xl bg-[#d4af37] text-black font-bold text-xs hover:bg-[#e2c275] transition shadow-md flex items-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span id="copy-text">Copy My Selection</span>
+        </button>
+        <button onclick="downloadConfig()" class="px-4 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-semibold hover:border-[#d4af37] transition">
+          Export JSON
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zoom Modal -->
+  <div id="zoom-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4" onclick="closeModal()">
+    <div class="relative max-w-md w-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 shadow-2xl flex flex-col items-center" onclick="event.stopPropagation()">
+      <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-sm font-bold hover:bg-red-500 hover:text-white transition">
+        ✕
+      </button>
+      <h3 id="modal-title" class="text-base font-bold mb-4 text-center"></h3>
+      <div id="modal-svg-container" class="w-full max-w-[320px] rounded-xl overflow-hidden shadow-2xl mb-4"></div>
+      <button onclick="closeModal()" class="px-6 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-bold hover:border-[#d4af37] transition">
+        Close Preview
+      </button>
+    </div>
+  </div>
+
+  <!-- Client Interactive JavaScript -->
+  <script>
+    const choices = {};
+    const totalBooks = 10;
+
+    function selectOption(bookNum, key) {
+      choices[bookNum] = key;
+      
+      // Update card UI
+      ['A', 'B', 'C'].forEach(k => {
+        const card = document.getElementById('card-' + bookNum + '-' + k);
+        if (card) {
+          if (k === key) {
+            card.classList.add('selected');
+          } else {
+            card.classList.remove('selected');
+          }
+        }
+      });
+
+      // Update badge
+      const badge = document.getElementById('choice-badge-' + bookNum);
+      if (badge) {
+        badge.textContent = 'Option ' + key + ' Chosen';
+        badge.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-[#d4af37]/20 border border-[#d4af37] text-[#d4af37]';
+      }
+
+      // Update tab badge
+      const tabBadge = document.getElementById('tab-badge-' + bookNum);
+      if (tabBadge) {
+        tabBadge.textContent = key;
+        tabBadge.classList.remove('hidden');
+      }
+
+      updateSummary();
+    }
+
+    function applyPreset(key) {
+      for (let i = 1; i <= totalBooks; i++) {
+        selectOption(i, key);
+      }
+    }
+
+    function updateSummary() {
+      const selectedCount = Object.keys(choices).length;
+      document.getElementById('progress-text').textContent = selectedCount + ' of ' + totalBooks + ' Selected';
+      document.getElementById('progress-bar').style.width = ((selectedCount / totalBooks) * 100) + '%';
+
+      const parts = [];
+      for (let i = 1; i <= totalBooks; i++) {
+        if (choices[i]) parts.push(i + choices[i]);
+      }
+
+      const summaryText = parts.length ? parts.join(', ') : 'No options selected yet';
+      document.getElementById('summary-code').textContent = summaryText;
+    }
+
+    function copySummary() {
+      const code = document.getElementById('summary-code').textContent;
+      if (!code || code.includes('No options')) {
+        alert('Please select at least one cover option first!');
+        return;
+      }
+      navigator.clipboard.writeText(code).then(() => {
+        const textSpan = document.getElementById('copy-text');
+        textSpan.textContent = 'Copied to Clipboard! ✓';
+        setTimeout(() => { textSpan.textContent = 'Copy My Selection'; }, 2000);
+      });
+    }
+
+    function downloadConfig() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(choices, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "lirea_cover_selection.json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    function scrollToBook(num) {
+      const el = document.getElementById('book-section-' + num);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Modal Zoom
+    function zoomCover(file, title) {
+      document.getElementById('modal-title').textContent = title;
+      fetch('/covers/options/' + file)
+        .then(res => res.text())
+        .then(svg => {
+          document.getElementById('modal-svg-container').innerHTML = svg;
+          document.getElementById('zoom-modal').classList.remove('hidden');
+          document.getElementById('zoom-modal').classList.add('flex');
+        })
+        .catch(() => {
+          // Fallback if local fetch blocked
+          const card = document.querySelector('[onclick*="' + file + '"] svg');
+          if (card) {
+            document.getElementById('modal-svg-container').innerHTML = card.outerHTML;
+            document.getElementById('zoom-modal').classList.remove('hidden');
+            document.getElementById('zoom-modal').classList.add('flex');
+          }
+        });
+    }
+
+    function closeModal() {
+      document.getElementById('zoom-modal').classList.add('hidden');
+      document.getElementById('zoom-modal').classList.remove('flex');
+    }
+
+    // Auto-select Option A by default so user has an instant working baseline
+    window.addEventListener('DOMContentLoaded', () => {
+      applyPreset('A');
+    });
+  </script>
+</body>
+</html>
