@@ -486,8 +486,18 @@ export class MobileApp {
       ? `src="${placeholder}" data-src="${b.cover}" class="lma-card-img lma-lazy-cover"`
       : `src="${b.cover}" class="lma-card-img"`;
 
+    const previewData = encodeURIComponent(JSON.stringify({
+      id: b.id,
+      title: b.title,
+      author: b.author,
+      cover: b.cover,
+      category: b.category,
+      price: b.price,
+      tier: b.tier || (isFree ? 'free' : 'paid')
+    }));
+
     return `
-      <div class="lma-card" data-book-id="${b.id}" onclick="window.location.href='/book.html?id=' + encodeURIComponent('${b.id}');">
+      <div class="lma-card" data-book-id="${b.id}" data-preview-enc="${previewData}" onclick="if (window.__lireaNavigateFromEnc) window.__lireaNavigateFromEnc(this); else window.location.href='/book.html?id=' + encodeURIComponent('${b.id}');">
         <div class="lma-card-cover-box">
           <img ${srcAttr} alt="${b.title}" loading="lazy" decoding="async" />
           <span class="lma-card-tag ${isFree ? 'tag-free' : 'tag-paid'}">${b.price}</span>
@@ -556,8 +566,17 @@ export class MobileApp {
 
     return list.map(b => {
       const isDownloaded = downloadedIds.includes(b.id);
+      const previewData = encodeURIComponent(JSON.stringify({
+        id: b.id,
+        title: b.title,
+        author: b.author,
+        cover: b.cover,
+        category: b.category,
+        price: b.price,
+        tier: b.tier || (b.price === 'FREE' ? 'free' : 'paid')
+      }));
       return `
-        <div class="lma-library-card" onclick="window.location.href='/book.html?id=' + encodeURIComponent('${b.id}');">
+        <div class="lma-library-card" data-book-id="${b.id}" data-preview-enc="${previewData}" onclick="if (window.__lireaNavigateFromEnc) window.__lireaNavigateFromEnc(this); else window.location.href='/book.html?id=' + encodeURIComponent('${b.id}');">
           <img src="${b.cover}" alt="${b.title}" class="lma-lib-thumb" loading="lazy" decoding="async" />
           <div class="lma-lib-info">
             <div class="lma-lib-title">${b.title}</div>

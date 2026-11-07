@@ -231,8 +231,19 @@ export function init3DBookCarousel() {
     onSelectBook: (book) => {
       if (book && book.id) {
         window.__lireaNavigatingToPdp = true;
+        try {
+          sessionStorage.setItem('lirea_pdp_preview', JSON.stringify({
+            id: book.id,
+            title: book.title,
+            author: book.author,
+            cover: book.cover,
+            category: book.category,
+            price: book.price || (book.tier === 'free' ? 'FREE' : '₹149.00'),
+            tier: book.tier || (book.price === 'FREE' ? 'free' : 'paid')
+          }));
+        } catch (_) {}
         const targetUrl = `/book.html?id=${encodeURIComponent(book.id)}`;
-        console.log('[3D Carousel] Navigating to product description:', book.title, targetUrl);
+        console.log('[3D Carousel] Navigating to product description with instant preview:', book.title, targetUrl);
         window.location.href = targetUrl;
         setTimeout(() => { window.__lireaNavigatingToPdp = false; }, 3000);
       }

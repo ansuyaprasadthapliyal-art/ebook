@@ -33,6 +33,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
   
   <style>
+    
+    @keyframes pdpShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .pdp-skeleton-shimmer {
+      background: linear-gradient(90deg, #f0f2f5 25%, #e2e8f0 50%, #f0f2f5 75%);
+      background-size: 200% 100%;
+      animation: pdpShimmer 1.5s infinite;
+      border-radius: 4px;
+      display: inline-block;
+      color: transparent !important;
+      user-select: none;
+    }
+
     /* ==========================================================================
        Liréa Books — Modern Apple Books & Google Play Books Editorial PDP
        Clean • Airy • High-Converting • Modern Typography • Flat 2D HD Covers
@@ -1065,6 +1080,29 @@
       } catch (_) {}
     })();
   </script>
+
+  <!-- Instant Pre-Hydration to prevent FOUC / Content Flash -->
+  <script>
+    (function() {
+      try {
+        var p = new URLSearchParams(window.location.search);
+        var id = p.get('id');
+        var preview = null;
+        try {
+          var raw = sessionStorage.getItem('lirea_pdp_preview');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (!id || parsed.id === id) preview = parsed;
+          }
+        } catch (_) {}
+        if (preview) {
+          window.__LIREA_PREVIEW = preview;
+          if (preview.title) document.title = preview.title + ' — Liréa Books';
+        }
+      } catch (_) {}
+    })();
+  </script>
+
 </head>
 <body>
 
@@ -1107,9 +1145,9 @@
     <nav class="pdp-breadcrumbs">
       <a href="/">Home</a>
       <span class="sep">›</span>
-      <a href="/categories.html" id="pdp-bread-category">Philosophy</a>
+      <a href="/categories.html" id="pdp-bread-category">Library</a>
       <span class="sep">›</span>
-      <span class="current" id="pdp-bread-title">Meditations</span>
+      <span class="current" id="pdp-bread-title">Loading book...</span>
     </nav>
 
     <!-- Two-Column Hero: Clean 2D Cover + Buy Details -->
@@ -1118,7 +1156,7 @@
       <!-- Left Column: Clean High-Res 2D Cover -->
       <div class="pdp-cover-col">
         <div class="pdp-cover-wrapper">
-          <img id="pdp-cover-img" src="/covers/meditations_master_edition.jpg" alt="Book Cover" class="pdp-cover-img">
+          <img id="pdp-cover-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600'%3E%3Crect width='400' height='600' fill='%23f1f5f9'/%3E%3C/svg%3E" alt="Book Cover" class="pdp-cover-img">
         </div>
 
         <!-- Cover Quick Actions -->
@@ -1140,9 +1178,9 @@
 
       <!-- Right Column: Editorial Details & Buy Box -->
       <div class="pdp-details-col">
-        <h1 class="pdp-title" id="pdp-book-title">Meditations</h1>
+        <h1 class="pdp-title" id="pdp-book-title"><span class="pdp-skeleton-shimmer" style="width:220px;height:32px;">&nbsp;</span></h1>
         <div class="pdp-author-line">
-          <a href="#" id="pdp-book-author">Marcus Aurelius</a>
+          <a href="#" id="pdp-book-author"><span class="pdp-skeleton-shimmer" style="width:140px;height:18px;">&nbsp;</span></a>
         </div>
 
         <!-- Meta Chips -->
@@ -1195,7 +1233,7 @@
 
           <div class="pdp-cta-row">
             <button type="button" class="pdp-btn-primary" id="pdp-btn-buy">
-              <span id="pdp-buy-btn-text">Buy Ebook — ₹149.00</span>
+              <span id="pdp-buy-btn-text">Read Edition</span>
             </button>
             <button type="button" class="pdp-btn-secondary" id="pdp-btn-sample-main">
               <span>Read Sample</span>
@@ -1222,6 +1260,41 @@
       </div>
     </section>
 
+    <!-- Synchronous Frame-0 Hydration from Preview Payload -->
+    <script>
+      (function() {
+        var b = window.__LIREA_PREVIEW;
+        if (!b) return;
+        try {
+          var titleEl = document.getElementById('pdp-book-title');
+          var authorEl = document.getElementById('pdp-book-author');
+          var coverImg = document.getElementById('pdp-cover-img');
+          var breadTitle = document.getElementById('pdp-bread-title');
+          var breadCat = document.getElementById('pdp-bread-category');
+          var catChip = document.getElementById('pdp-category-chip');
+          var priceDisplay = document.getElementById('pdp-price-display');
+          var buyBtnText = document.getElementById('pdp-buy-btn-text');
+
+          if (titleEl && b.title) titleEl.textContent = b.title;
+          if (authorEl && b.author) authorEl.textContent = b.author;
+          if (coverImg && b.cover) {
+            coverImg.src = b.cover;
+            coverImg.alt = (b.title || 'Book') + ' Cover';
+          }
+          if (breadTitle && b.title) breadTitle.textContent = b.title;
+          if (breadCat && b.category) breadCat.textContent = b.category;
+          if (catChip && b.category) catChip.textContent = b.category;
+          if (priceDisplay && b.price) {
+            priceDisplay.textContent = b.price;
+            if (b.price === 'FREE' || b.tier === 'free') priceDisplay.style.color = '#059669';
+          }
+          if (buyBtnText && b.price) {
+            buyBtnText.textContent = (b.price === 'FREE' || b.tier === 'free') ? 'Start Reading Free' : ('Buy Ebook — ' + b.price);
+          }
+        } catch (_) {}
+      })();
+    </script>
+
     <!-- Section: About this Ebook (Synopsis) -->
     <section class="pdp-section">
       <div class="pdp-section-header">
@@ -1230,9 +1303,7 @@
       <div class="pdp-synopsis-body" id="pdp-synopsis-content">
         Loading description...
       </div>
-      <div class="pdp-editorial-quote" id="pdp-editorial-quote">
-        "You have power over your mind — not outside events. Realize this, and you will find strength."
-      </div>
+      <div class="pdp-editorial-quote" id="pdp-editorial-quote" style="display:none;"></div>
     </section>
 
     <!-- Section: Specifications Grid -->
@@ -1243,15 +1314,15 @@
       <div class="pdp-specs-grid">
         <div class="pdp-spec-card">
           <div class="pdp-spec-label">First Published</div>
-          <div class="pdp-spec-value" id="spec-year">c. 180 AD</div>
+          <div class="pdp-spec-value" id="spec-year">--</div>
         </div>
         <div class="pdp-spec-card">
           <div class="pdp-spec-label">Pages</div>
-          <div class="pdp-spec-value" id="spec-pages">254 Pages</div>
+          <div class="pdp-spec-value" id="spec-pages">-- Pages</div>
         </div>
         <div class="pdp-spec-card">
           <div class="pdp-spec-label">Chapters</div>
-          <div class="pdp-spec-value" id="spec-chapters">12 Chapters</div>
+          <div class="pdp-spec-value" id="spec-chapters">-- Chapters</div>
         </div>
         <div class="pdp-spec-card">
           <div class="pdp-spec-label">Format</div>
@@ -1293,11 +1364,11 @@
         <h2 class="pdp-section-title">About the author</h2>
       </div>
       <div class="pdp-author-card">
-        <div class="pdp-author-avatar" id="pdp-author-initials">MA</div>
+        <div class="pdp-author-avatar" id="pdp-author-initials">LB</div>
         <div class="pdp-author-info">
-          <h4 id="pdp-author-name">Marcus Aurelius</h4>
+          <h4 id="pdp-author-name">Author</h4>
           <p id="pdp-author-bio">
-            Marcus Aurelius was Roman Emperor from 161 to 180 AD and a Stoic philosopher. His personal writings, later published as Meditations, remain one of the greatest guides to personal ethics, resilience, and wisdom ever written.
+            Official unabridged digital edition available on Liréa Books.
           </p>
         </div>
       </div>
@@ -1355,7 +1426,7 @@
     <div class="pdp-sample-card">
       <div class="pdp-sample-header">
         <div>
-          <h3 id="sample-modal-title">Meditations</h3>
+          <h3 id="sample-modal-title">Book Preview</h3>
           <span style="font-size:0.80rem;color:var(--text-muted);">Free Sample Preview</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
@@ -2057,8 +2128,26 @@
         authorInitials.textContent = parts.length > 1 ? (parts[0][0] + parts[parts.length - 1][0]) : book.author.slice(0, 2).toUpperCase();
       }
       if (authorName) authorName.textContent = book.author;
-      if (authorBio && book.id !== 'bestseller-76') {
-        authorBio.textContent = book.author + ' is a renowned author celebrated for groundbreaking works in ' + book.category + '. Their writings continue to influence readers worldwide.';
+      var quoteEl = document.getElementById('pdp-editorial-quote');
+      if (quoteEl) {
+        if (book.editorialQuote || book.quote) {
+          quoteEl.textContent = '"' + (book.editorialQuote || book.quote) + '"';
+          quoteEl.style.display = 'block';
+        } else if (book.id === 'bestseller-76') {
+          quoteEl.textContent = '"You have power over your mind — not outside events. Realize this, and you will find strength."';
+          quoteEl.style.display = 'block';
+        } else {
+          quoteEl.style.display = 'none';
+        }
+      }
+      if (authorBio) {
+        if (book.id === 'bestseller-76') {
+          authorBio.textContent = 'Marcus Aurelius was Roman Emperor from 161 to 180 AD and a Stoic philosopher. His personal writings, later published as Meditations, remain one of the greatest guides to personal ethics, resilience, and wisdom ever written.';
+        } else if (book.authorBio) {
+          authorBio.textContent = book.authorBio;
+        } else {
+          authorBio.textContent = book.author + ' is a renowned author celebrated for groundbreaking works in ' + book.category + '. Their writings continue to influence readers worldwide.';
+        }
       }
 
       // Similar Books

@@ -136,9 +136,18 @@ export function initHomeCategories() {
     const badgeStyle = isFree ? 'background:#059669;color:#fff;' : (b.id === 'book-focus-architecture' ? 'background:#7c3aed;color:#fff;' : '');
     const priceCurrentStyle = isFree ? 'color:#059669;font-weight:800;' : '';
     const savePillStyle = isFree ? 'background:#ecfdf5;color:#047857;' : '';
+    const previewData = encodeURIComponent(JSON.stringify({
+      id: b.id,
+      title: b.title,
+      author: b.author,
+      cover: b.cover,
+      category: b.category,
+      price: b.priceCurrent || (isFree ? 'FREE' : '₹149.00'),
+      tier: b.tier || (isFree ? 'free' : 'paid')
+    }));
 
     return `
-      <div class="lirea-ecom-card group" data-book-id="${b.id}" onclick="window.location.href='/book.html?id=' + encodeURIComponent('${b.id}');">
+      <div class="lirea-ecom-card group" data-book-id="${b.id}" data-preview-enc="${previewData}" onclick="if (window.__lireaNavigateFromEnc) window.__lireaNavigateFromEnc(this); else window.location.href='/book.html?id=' + encodeURIComponent('${b.id}');">
         <div class="lirea-ecom-card-badge ${isFree ? 'lirea-ecom-badge-free' : 'lirea-ecom-badge-discount'}" style="${badgeStyle}">
           ${b.badge}
         </div>
@@ -168,7 +177,7 @@ export function initHomeCategories() {
             </button>
           ` : `
             <div class="lirea-ecom-btn-row">
-              <button type="button" class="lirea-ecom-btn-bag" onclick="event.stopPropagation(); window.location.href='/book.html?id=' + encodeURIComponent('${b.id}');">
+              <button type="button" class="lirea-ecom-btn-bag" onclick="event.stopPropagation(); if (window.__lireaNavigateFromEnc) window.__lireaNavigateFromEnc(this.closest('.lirea-ecom-card')); else window.location.href='/book.html?id=' + encodeURIComponent('${b.id}');">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                 <span>Buy Edition</span>
               </button>

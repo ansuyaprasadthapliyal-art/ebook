@@ -52,6 +52,21 @@ function isVipFreeUser(email = null) {
 }
 window.isVipFreeUser = isVipFreeUser;
 
+window.__lireaNavigateFromEnc = function(el) {
+  if (!el) return;
+  var enc = el.getAttribute('data-preview-enc');
+  if (enc) {
+    try {
+      var data = JSON.parse(decodeURIComponent(enc));
+      sessionStorage.setItem('lirea_pdp_preview', JSON.stringify(data));
+      window.location.href = '/book.html?id=' + encodeURIComponent(data.id);
+      return;
+    } catch (_) {}
+  }
+  var id = el.getAttribute('data-book-id');
+  if (id) window.location.href = '/book.html?id=' + encodeURIComponent(id);
+};
+
 
 function getFontFamilyForSetting(fontKey) {
   const fontMap = {
@@ -6682,7 +6697,14 @@ async function openBookInReader(bookOrId, targetPageNum = null) {
   virtualPageHtmlCache.clear();
   updateZoomLabel();
 
-  // 1. INSTANT READER LAUNCH (<20ms): Open modal and set title immediately so user has zero lag
+  // 1. INSTANT READER LAUNCH (<20ms): Wipe previous spreads & hide surface to prevent ghosting
+  const leftBody = document.getElementById('reader-page-left-body');
+  const rightBody = document.getElementById('reader-page-right-body');
+  const spreadEl = document.getElementById('reader-book-spread');
+  if (leftBody) leftBody.innerHTML = '';
+  if (rightBody) rightBody.innerHTML = '';
+  if (spreadEl) spreadEl.style.opacity = '0';
+
   closeAllReaderPanels();
   document.documentElement.classList.add('reader-active');
   document.body.classList.add('reader-active');
@@ -6706,6 +6728,10 @@ async function openBookInReader(bookOrId, targetPageNum = null) {
     currentPageNumber = 1;
   }
   renderCurrentBookView();
+  if (spreadEl) {
+    spreadEl.style.transition = 'opacity 0.12s ease-in-out';
+    spreadEl.style.opacity = '1';
+  }
 
   if (isVipFreeUser()) {
     isSample = false;
