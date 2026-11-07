@@ -226,7 +226,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Birth of Science Fiction",
     "visuals": "Geneva Laboratory Engravings",
-    "coverUrl": "covers/book-free-41.jpg?v=prev1",
+    "coverUrl": "/covers/shelley-frankenstein.svg",
     "chapters": [
       {
         "title": "Chapter I · Walton's Letters from the Ice",
@@ -255,7 +255,7 @@
     "rating": 4.9,
     "rankBadge": "★ Vampire Lore Blueprint",
     "visuals": "Transylvanian Castle Maps",
-    "coverUrl": "covers/book-paid-20.jpg",
+    "coverUrl": "/covers/stoker-dracula.svg",
     "chapters": [
       {
         "title": "Chapter I · Jonathan Harker's Journal",
@@ -382,7 +382,7 @@
     "rating": 5,
     "rankBadge": "★ The Foundation of Western Thought",
     "visuals": "The Allegory of the Cave Engravings",
-    "coverUrl": "covers/book-free-16.jpg",
+    "coverUrl": "/covers/plato-the-republic.svg",
     "chapters": [
       {
         "title": "Book I · What is Justice?",
@@ -419,7 +419,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Handbook of Realpolitik",
     "visuals": "Florentine Renaissance Signet Plates",
-    "coverUrl": "covers/book-free-144.jpg?v=prev1",
+    "coverUrl": "/covers/machiavelli-the-prince.svg",
     "chapters": [
       {
         "title": "Chapter I · How Many Kinds of Principalities There Are",
@@ -455,7 +455,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Samurai Way of Strategy",
     "visuals": "Niten Ichi-ryu Swordmanship Scrolls",
-    "coverUrl": "covers/book-paid-15.jpg?v=prev1",
+    "coverUrl": "/covers/musashi-the-book-of-five-rings.svg",
     "chapters": [
       {
         "title": "The Ground Book · The Way of Strategy",
@@ -1222,7 +1222,7 @@
     "rating": 4.9,
     "rankBadge": "★ Nobel Laureate Masterpiece",
     "visuals": "Sacred River Ferryman Plates",
-    "coverUrl": "covers/book-paid-8.jpg?v=prev1",
+    "coverUrl": "/covers/hesse-siddhartha.svg",
     "chapters": [
       {
         "title": "Chapter I · The Brahmin's Son",
@@ -2476,7 +2476,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Manifesto of Intentional Living",
     "visuals": "Concord Walden Pond Cabin Drawings",
-    "coverUrl": "covers/book-free-68.jpg?v=prev1",
+    "coverUrl": "/covers/thoreau-walden.svg",
     "chapters": [
       {
         "title": "Chapter I · Economy & Deliberate Living",
@@ -46976,7 +46976,7 @@
     "rating": 4.9,
     "rankBadge": "★ #1 Financial Classic",
     "visuals": "Ancient Cuneiform Clay Tablets",
-    "coverUrl": "covers/book-paid-4.jpg?v=prev1",
+    "coverUrl": "/covers/clason-the-richest-man-in-babylon.svg",
     "chapters": [
       {
         "title": "Chapter I · The Man Who Desired Gold",
@@ -59275,7 +59275,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Classic Duality of Man",
     "visuals": "Soho London Laboratory Woodcuts",
-    "coverUrl": "covers/book-free-41.jpg?v=prev1",
+    "coverUrl": "/covers/stevenson-dr-jekyll-and-mr-hyde.svg",
     "chapters": [
       {
         "title": "Chapter I · Story of the Door",
@@ -95977,7 +95977,7 @@
     "rating": 4.9,
     "rankBadge": "★ #1 Aesthetic Masterwork",
     "visuals": "Basil Hallward's Studio Folio",
-    "coverUrl": "covers/book-free-31.jpg?v=prev1",
+    "coverUrl": "/covers/wilde-the-picture-of-dorian-gray.svg",
     "chapters": [
       {
         "title": "Chapter I · The Studio and the Portrait",

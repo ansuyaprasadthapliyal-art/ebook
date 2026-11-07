@@ -72,6 +72,16 @@ export function initHomeCategories() {
       if (b.id === 'bestseller-17' || /brothers karamazov/i.test(title)) cover = '/covers/bestseller-17.svg';
       if (b.id === 'bestseller-5' || /animal farm/i.test(title)) cover = '/covers/bestseller-5.svg';
       if (b.id === 'bestseller-16' || /crime and punishment/i.test(title)) cover = '/covers/dostoevsky-crime-and-punishment.svg';
+      if (b.id === 'bestseller-79' || /the republic/i.test(title)) cover = '/covers/plato-the-republic.svg';
+      if (b.id === 'bestseller-80' || /the prince/i.test(title)) cover = '/covers/machiavelli-the-prince.svg';
+      if (b.id === 'bestseller-81' || /five rings/i.test(title)) cover = '/covers/musashi-the-book-of-five-rings.svg';
+      if (b.id === 'bestseller-23' || /frankenstein/i.test(title)) cover = '/covers/shelley-frankenstein.svg';
+      if (b.id === 'bestseller-24' || /dracula/i.test(title)) cover = '/covers/stoker-dracula.svg';
+      if (b.id === 'bestseller-22' || /dorian gray/i.test(title)) cover = '/covers/wilde-the-picture-of-dorian-gray.svg';
+      if (b.id === 'bestseller-85' || /siddhartha/i.test(title)) cover = '/covers/hesse-siddhartha.svg';
+      if (b.id === 'bestseller-90' || /walden/i.test(title)) cover = '/covers/thoreau-walden.svg';
+      if (b.id === 'bestseller-47' || /richest man in babylon/i.test(title)) cover = '/covers/clason-the-richest-man-in-babylon.svg';
+      if (b.id === 'bestseller-64' || /jekyll/i.test(title)) cover = '/covers/stevenson-dr-jekyll-and-mr-hyde.svg';
       if (b.id === 'bestseller-54' || /hound of the baskervilles/i.test(title)) cover = '/covers/doyle-hound-baskervilles.svg';
       if (cover.includes('book-free-43.jpg')) {
         cover = /war of the worlds/i.test(title) ? '/covers/wells-the-war-of-the-worlds.svg' : '/covers/orwell-1984.svg';
