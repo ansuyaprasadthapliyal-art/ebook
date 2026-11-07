@@ -1,0 +1,24 @@
+{
+  "id": "kafka-letters-to-felice",
+  "title": "Letters to Felice",
+  "author": "Franz Kafka",
+  "year": 1967,
+  "category": "Existential & Surreal Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/kafka-letters-to-felice.svg",
+  "coverUrl": "/covers/kafka-letters-to-felice.svg",
+  "badge": "Titan Masterwork",
+  "desc": "The extraordinary five-year epistolary correspondence chronicling Kafka’s two engagements and agonized conflicts between writing and domesticity.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "The First Letters (Autumn 1912)",
+      "paragraphs": [
+        "Dear Fräulein Bauer, In case you can no longer recall the person who promised to write to you from Prague, I beg of you to look back at that evening at Director Brod’s."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

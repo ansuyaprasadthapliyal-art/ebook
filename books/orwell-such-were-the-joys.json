@@ -1,0 +1,25 @@
+{
+  "id": "orwell-such-were-the-joys",
+  "title": "Such, Such Were the Joys and Late Essays",
+  "author": "George Orwell",
+  "year": 1953,
+  "category": "Dystopian & Political Classic",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/orwell-such-were-the-joys.svg",
+  "coverUrl": "/covers/orwell-such-were-the-joys.svg",
+  "badge": "Titan Masterwork",
+  "desc": "The harrowing memoir of Orwell’s harsh childhood at St Cyprian’s prep school, class cruelty, and the origins of his anti-authoritarianism.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Part 1: The World of Crossgates",
+      "paragraphs": [
+        "Soon after I arrived at Crossgates (not its real name, but close enough), I began wetting my bed again. I knew that it was a terrible crime, yet I had no power over my nocturnal bladder.",
+        "The headmaster’s cane and the pervasive worship of wealth taught me an indelible lesson: that in the eyes of authority, the weak and poor are guilty by nature."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

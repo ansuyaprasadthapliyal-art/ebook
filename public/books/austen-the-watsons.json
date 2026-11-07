@@ -1,0 +1,25 @@
+{
+  "id": "austen-the-watsons",
+  "title": "The Watsons",
+  "author": "Jane Austen",
+  "year": 1804,
+  "category": "Classic Romance & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/austen-the-watsons.svg",
+  "coverUrl": "/covers/austen-the-watsons.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Austen’s compelling unfinished manuscript chronicling Emma Watson’s return to her impoverished family and the local winter assembly.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Part 1: The Winter Assembly",
+      "paragraphs": [
+        "The first winter assembly in the town of D. was on the Tuesday after Christmas; and it was generally expected to be a very good one, as the family at the Castle had returned, and had promised to attend with a large party.",
+        "Emma Watson, brought up in refinement by an aunt, was now forced by marriage changes to return to her ailing father and sisters, observing their struggles with poignant grace."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

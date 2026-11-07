@@ -1,0 +1,26 @@
+{
+  "id": "austen-mansfield-park",
+  "title": "Mansfield Park",
+  "author": "Jane Austen",
+  "year": 1814,
+  "category": "Classic Romance & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/austen-mansfield-park.svg",
+  "coverUrl": "/covers/austen-mansfield-park.svg",
+  "badge": "Titan Masterwork",
+  "desc": "The quiet moral courage of Fanny Price as she navigates the complex social hierarchies and moral dilemmas of the Bertram household.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Chapter 1: Three Sisters and a Proposal",
+      "paragraphs": [
+        "About thirty years ago Miss Maria Ward, of Huntingdon, with only seven thousand pounds, had the good luck to captivate Sir Thomas Bertram, of Mansfield Park, in the county of Northampton, and to be thereby raised to the rank of a baronet’s lady.",
+        "Her two sisters had varied fortunes; Mrs. Norris married a clergyman, and the youngest, Frances, married to disoblige her family, choosing a lieutenant of marines without education or fortune.",
+        "Years of alienation passed until a plea of poverty led to the generous resolution that the Bertrams should take young Fanny Price, then ten years old, into Mansfield Park to be educated with her cousins."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

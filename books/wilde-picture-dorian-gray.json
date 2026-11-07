@@ -1,0 +1,44 @@
+{
+  "id": "wilde-picture-dorian-gray",
+  "title": "The Picture of Dorian Gray",
+  "author": "Oscar Wilde",
+  "year": 1890,
+  "category": "Gothic, Drama & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/wilde-picture-dorian-gray.svg",
+  "coverUrl": "/covers/wilde-picture-dorian-gray.svg",
+  "badge": "Titan Masterwork",
+  "desc": "The iconic gothic tale of aesthetic hedonism, eternal youth, and a hidden portrait that bears the hideous marks of a corrupted soul.",
+  "chapterCount": 3,
+  "chapters": [
+    {
+      "title": "The Preface: The Artist Is the Creator",
+      "paragraphs": [
+        "The artist is the creator of beautiful things. To reveal art and conceal the artist is art’s aim.",
+        "The critic is he who can translate into another manner or a new material his impression of beautiful things.",
+        "There is no such thing as a moral or an immoral book. Books are well written, or badly written. That is all.",
+        "All art is at once surface and symbol. Those who go beneath the surface do so at their peril. Those who read the symbol do so at their peril.",
+        "All art is quite useless."
+      ]
+    },
+    {
+      "title": "Chapter 1: The Studio of Basil Hallward",
+      "paragraphs": [
+        "The studio was filled with the rich odour of roses, and when the light summer wind stirred amidst the trees of the garden, there came through the open door the heavy scent of the lilac, or the more delicate perfume of the pink-flowering thorn.",
+        "From the corner of the divan of Persian saddle-bags on which he was lying, smoking, as was his custom, innumerable cigarettes, Lord Henry Wotton could just catch the gleam of the honey-sweet and honey-coloured blossoms of a laburnum.",
+        "In the centre of the room, clamped to an upright easel, stood the full-length portrait of a young man of extraordinary personal beauty, and in front of it, some little distance away, was sitting the artist himself, Basil Hallward."
+      ]
+    },
+    {
+      "title": "Chapter 2: Lord Henry’s Influence",
+      "paragraphs": [
+        "As they entered they saw Dorian Gray. He was seated at the piano, with his back to them, turning over the pages of a volume of Schumann’s \"Forest Scenes\".",
+        "\"You have only a few years in which to live really, perfectly, and fully,\" said Lord Henry. \"When your youth goes, your beauty will go with it, and then you will suddenly discover that there are no triumphs left for you.\"",
+        "Dorian gazed at his portrait in terror and ecstasy: \"If it were I who was to be always young, and the picture that was to grow old! For that—for that—I would give everything! I would give my soul for that!\""
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

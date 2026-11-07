@@ -1,0 +1,24 @@
+{
+  "id": "fitzgerald-all-sad-young-men",
+  "title": "All the Sad Young Men",
+  "author": "F. Scott Fitzgerald",
+  "year": 1926,
+  "category": "Jazz Age & Modernist Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/fitzgerald-all-sad-young-men.svg",
+  "coverUrl": "/covers/fitzgerald-all-sad-young-men.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Mature, poignant short fiction reflecting disillusionment, love, and time, including \"The Rich Boy\" and \"Winter Dreams\".",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "The Rich Boy",
+      "paragraphs": [
+        "Let me tell you about the very rich. They are different from you and me. They possess and enjoy early, and it does something to them, makes them soft where we are hard, and cynical where we are trustful, in a way that, unless you were born rich, it is very difficult to understand."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

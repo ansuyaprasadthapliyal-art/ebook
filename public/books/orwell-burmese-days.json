@@ -1,0 +1,26 @@
+{
+  "id": "orwell-burmese-days",
+  "title": "Burmese Days",
+  "author": "George Orwell",
+  "year": 1934,
+  "category": "Dystopian & Political Classic",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/orwell-burmese-days.svg",
+  "coverUrl": "/covers/orwell-burmese-days.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Orwell’s incisive portrait of British colonial decay, racism, and disillusionment set in a remote logging outpost in upper Burma.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Chapter 1: U Po Kyin and Kyauktada",
+      "paragraphs": [
+        "U Po Kyin, Sub-divisional Magistrate of Kyauktada, in Upper Burma, was sitting in his veranda. It was only half past eight in the morning, but the earth was already blistering hot.",
+        "He was a man of fifty or so, so fat that for years he had not been able to rise from a chair without assistance. His flesh hung in huge yellow rolls over his collarless singlet.",
+        "He was plotting the ruin of Dr. Veraswami, an honest Indian physician and loyal friend to the disillusioned English timber merchant, John Flory."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

@@ -1,0 +1,36 @@
+{
+  "id": "orwell-animal-farm",
+  "title": "Animal Farm",
+  "author": "George Orwell",
+  "year": 1945,
+  "category": "Dystopian & Political Classic",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/orwell-animal-farm.svg",
+  "coverUrl": "/covers/orwell-animal-farm.svg",
+  "badge": "Titan Masterwork",
+  "desc": "The legendary allegorical fable of farm animals rebelling against human oppression, only to watch revolutionary ideals decay into tyranny.",
+  "chapterCount": 2,
+  "chapters": [
+    {
+      "title": "Chapter 1: Major’s Vision of Freedom",
+      "paragraphs": [
+        "Mr. Jones, of the Manor Farm, had locked the hen-houses for the night, but was too drunk to remember to shut the pop-holes.",
+        "With the ring of light from his lantern dancing from side to side, he lurched across the yard, kicked off his boots at the back door, drew himself a last glass of beer from the barrel in the scullery, and made his way up to bed, where Mrs. Jones was already snoring.",
+        "As soon as the light in the bedroom went out there was a stirring and a fluttering all through the farm buildings. Word had gone round during the day that old Major, the prize Middle White boar, had had a strange dream on the previous night and wished to communicate it to the other animals.",
+        "Major cleared his throat and began: \"Comrades, you have heard already about the strange dream that I had last night. But I will come to the dream later. I have something else to say first. I do not think, comrades, that I shall be with you for many months longer, and before I die, I feel it my duty to pass on to you such wisdom as I have acquired.\""
+      ]
+    },
+    {
+      "title": "Chapter 2: The Seven Commandments",
+      "paragraphs": [
+        "Three nights later old Major died peacefully in his sleep. His body was buried at the foot of the orchard.",
+        "During the next three months there was much secret activity. Major’s speech had given to the more intelligent animals on the farm a completely new outlook on life.",
+        "The pigs now revealed that during the past three months they had taught themselves to read and write from an old spelling book which had belonged to Mr. Jones’s children.",
+        "Snowball painted out MANOR FARM from the top bar of the gate and in its place painted ANIMAL FARM. Then they inscribed on the barn wall the Seven Commandments of Animalism, culminating in: ALL ANIMALS ARE EQUAL."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

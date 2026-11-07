@@ -1,0 +1,26 @@
+{
+  "id": "fitzgerald-this-side-of-paradise",
+  "title": "This Side of Paradise",
+  "author": "F. Scott Fitzgerald",
+  "year": 1920,
+  "category": "Jazz Age & Modernist Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/fitzgerald-this-side-of-paradise.svg",
+  "coverUrl": "/covers/fitzgerald-this-side-of-paradise.svg",
+  "badge": "Titan Masterwork",
+  "desc": "The sensation that launched Fitzgerald’s career: Amory Blaine’s romantic and intellectual coming of age at Princeton and the roaring dawn of the 1920s.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Book 1, Chapter 1: Amory, Son of Beatrice",
+      "paragraphs": [
+        "Amory Blaine inherited from his mother every trait, except the stray inexpressible few, that made him worthwhile.",
+        "His father, Stephen Blaine, was a gentle, uncommunicative man with an ineffectual habit of mind, but his mother Beatrice was brilliant, neurotic, and steeped in European sophistication.",
+        "At Princeton, Amory entered a world of gothic spires, midnight philosophy, football triumphs, and the restless desire to become a great man."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

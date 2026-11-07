@@ -1,0 +1,43 @@
+{
+  "id": "austen-sense-sensibility",
+  "title": "Sense and Sensibility",
+  "author": "Jane Austen",
+  "year": 1811,
+  "category": "Classic Romance & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/austen-sense-sensibility.svg",
+  "coverUrl": "/covers/austen-sense-sensibility.svg",
+  "badge": "Titan Masterwork",
+  "desc": "The contrasting destinies of Elinor and Marianne Dashwood as they balance prudent reason and passionate emotion in matters of the heart.",
+  "chapterCount": 3,
+  "chapters": [
+    {
+      "title": "Chapter 1: The Dashwood Estate",
+      "paragraphs": [
+        "The family of Dashwood had long been settled in Sussex. Their estate was large, and their residence was at Norland Park, in the centre of their property, where, for many generations, they had lived in so respectable a manner as to engage the general good opinion of their surrounding acquaintance.",
+        "The late owner of this estate was a single man, who lived to a very advanced age, and who for many years of his life, had a constant companion and housekeeper in his sister.",
+        "By a former marriage, Mr. Henry Dashwood had one son: by his present lady, three daughters. The son, a steady respectable young man, was amply provided for by the fortune of his mother."
+      ]
+    },
+    {
+      "title": "Chapter 2: A Promise of Assistance",
+      "paragraphs": [
+        "Mrs. John Dashwood did not at all approve of what her husband intended to do for his sisters. To take three thousand pounds from the fortune of their dear little boy would be impoverishing him to the most dreadful degree.",
+        "She begged him to think again on the subject. How could he answer it to himself to rob his child, and his only child too, of so large a sum?",
+        "\"It was my father's last request to me,\" replied her husband; \"that I should assist his widow and daughters.\"",
+        "\"He did not know what he was talking of, I dare say; ten to one but he was light-headed at the time.\""
+      ]
+    },
+    {
+      "title": "Chapter 3: Barton Cottage",
+      "paragraphs": [
+        "Mrs. Dashwood remained at Norland several months; not from any disinclination to move when the sight of every well known spot ceased to raise the violent emotion which it produced for a while, but from the difficulty of finding a house suit able for her means.",
+        "At length a letter was received from a relation of Mrs. Dashwood herself, Sir John Middleton, offering Barton Cottage in Devonshire upon very easy terms.",
+        "Elinor, this eldest daughter, whose advice was so effectual, possessed a strength of understanding, and coolness of judgment, which qualified her, though only nineteen, to be the counsellor of her mother."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

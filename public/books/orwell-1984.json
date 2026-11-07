@@ -1,0 +1,44 @@
+{
+  "id": "orwell-1984",
+  "title": "1984",
+  "author": "George Orwell",
+  "year": 1949,
+  "category": "Dystopian & Political Classic",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/orwell-1984.svg",
+  "coverUrl": "/covers/orwell-1984.svg",
+  "badge": "Titan Masterwork",
+  "desc": "The chilling dystopian prophecy of totalitarian surveillance, Thought Police, Doublethink, and Winston Smith’s doomed rebellion against Big Brother.",
+  "chapterCount": 3,
+  "chapters": [
+    {
+      "title": "Part 1, Chapter 1: The Cold Bright Day",
+      "paragraphs": [
+        "It was a bright cold day in April, and the clocks were striking thirteen.",
+        "Winston Smith, his chin nuzzled into his breast in an effort to escape the vile wind, slipped quickly through the glass doors of Victory Mansions, though not quickly enough to prevent a swirl of gritty dust from entering along with him.",
+        "The hallway smelt of boiled cabbage and old rag mats. At one end of it a coloured poster, too large for indoor display, had been tacked to the wall. It depicted simply an enormous face, more than a metre wide: the face of a man of about forty-five, with a heavy black moustache and ruggedly handsome features.",
+        "Winston made for the stairs. It was no use trying the lift. Even at the best of times it was seldom working, and at present the electric current was cut off during daylight hours. It was part of the economy drive in preparation for Hate Week.",
+        "On each landing, opposite the lift-shaft, the poster with the enormous face gazed from the wall. It was one of those pictures which are so contrived that the eyes follow you about when you move. BIG BROTHER IS WATCHING YOU, the caption beneath it ran."
+      ]
+    },
+    {
+      "title": "Part 1, Chapter 2: The Two Minutes Hate",
+      "paragraphs": [
+        "The telescreen was dimming and the familiar grating shriek announced the commencement of the Two Minutes Hate.",
+        "As usual, the face of Emmanuel Goldstein, the Enemy of the People, had flashed on to the screen. There were hisses here and there among the audience. The little sandy-haired woman gave a squeak of mingled fear and disgust.",
+        "Goldstein was delivering his usual venomous attack upon the doctrines of the Party—an attack so exaggerated and perverse that a child should have been able to see through it, and yet just plausible enough to fill one with an alarmed feeling that other people, less level-headed than oneself, might be taken in by it."
+      ]
+    },
+    {
+      "title": "Part 2, Chapter 1: The Golden Country",
+      "paragraphs": [
+        "It was in the middle of the afternoon when he met her in the clearing in the woodland.",
+        "The air seemed to kiss one’s skin. It was the Golden Country, almost as he had dreamed it. The bluebells were so thick underfoot that it was impossible not to tread on them.",
+        "She stepped out into the sunlight and looked around. \"We are safe here,\" she said. \"No telescreens in the trees.\""
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

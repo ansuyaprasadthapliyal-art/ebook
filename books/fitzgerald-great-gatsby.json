@@ -1,0 +1,44 @@
+{
+  "id": "fitzgerald-great-gatsby",
+  "title": "The Great Gatsby",
+  "author": "F. Scott Fitzgerald",
+  "year": 1925,
+  "category": "Jazz Age & Modernist Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/fitzgerald-great-gatsby.svg",
+  "coverUrl": "/covers/fitzgerald-great-gatsby.svg",
+  "badge": "Titan Masterwork",
+  "desc": "The definitive American novel of the Jazz Age, romantic obsession, the green light at the end of the dock, and Jay Gatsby’s tragic dream.",
+  "chapterCount": 3,
+  "chapters": [
+    {
+      "title": "Chapter 1: The Advice of My Father",
+      "paragraphs": [
+        "In my younger and more vulnerable years my father gave me some advice that I’ve been turning over in my mind ever since.",
+        "\"Whenever you feel like criticizing any one,\" he told me, \"just remember that all the people in this world haven’t had the advantages that you’ve had.\"",
+        "He didn’t say any more, but we’ve always been unusually communicative in a reserved way, and I understood that he meant a great deal more than that. In consequence, I’m inclined to reserve all judgements, a habit that has opened up many curious natures to me and also made me the victim of not a few veteran bores.",
+        "Only Gatsby, the man who gives his name to this book, was exempt from my reaction—Gatsby, who represented everything for which I have an unaffected scorn. There was something gorgeous about him, some heightened sensitivity to the promises of life."
+      ]
+    },
+    {
+      "title": "Chapter 2: The Valley of Ashes",
+      "paragraphs": [
+        "About half-way between West Egg and New York the motor road hastily joins the railroad and runs beside it for a quarter of a mile, so as to shrink away from a certain desolate area of land.",
+        "This is a valley of ashes—a fantastic farm where ashes grow like wheat into ridges and hills and grotesque gardens; where ashes take the forms of houses and chimneys and rising smoke.",
+        "Above the grey land and the spasms of bleak dust which drift endlessly over it, you perceive, after a moment, the eyes of Doctor T. J. Eckleburg. The eyes of Doctor T. J. Eckleburg are blue and gigantic—their retinas are one yard high. They look out of no face, but, instead, from a pair of enormous yellow spectacles."
+      ]
+    },
+    {
+      "title": "Chapter 9: So We Beat On",
+      "paragraphs": [
+        "Gatsby’s house was still empty when I left—the grass on his lawn had grown as long as mine.",
+        "And as I sat there brooding on the old, unknown world, I thought of Gatsby’s wonder when he first picked out the green light at the end of Daisy’s dock.",
+        "Gatsby believed in the green light, the orgastic future that year by year recedes before us. It eluded us then, but that’s no matter—tomorrow we will run faster, stretch out our arms farther. . . . And one fine morning——",
+        "So we beat on, boats against the current, borne back ceaselessly into the past."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

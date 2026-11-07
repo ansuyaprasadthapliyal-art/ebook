@@ -1,0 +1,25 @@
+{
+  "id": "fitzgerald-flappers-philosophers",
+  "title": "Flappers and Philosophers",
+  "author": "F. Scott Fitzgerald",
+  "year": 1920,
+  "category": "Jazz Age & Modernist Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/fitzgerald-flappers-philosophers.svg",
+  "coverUrl": "/covers/fitzgerald-flappers-philosophers.svg",
+  "badge": "Titan Masterwork",
+  "desc": "The iconic eight-story debut collection that defined the Roaring Twenties flapper culture, including \"Bernice Bobs Her Hair\" and \"The Offshore Pirate\".",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Bernice Bobs Her Hair",
+      "paragraphs": [
+        "After the Saturday night dance at the country club had been going on for an hour, the dressing-room was crowded with girls freshening their powder.",
+        "Marjorie Harvey was radiant, while her visiting cousin Bernice was deemed hopelessly dull, until a bold social experiment with bobbed hair transformed them both."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

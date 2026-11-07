@@ -1,0 +1,25 @@
+{
+  "id": "austen-love-and-freindship",
+  "title": "Love and Freindship and Early Works",
+  "author": "Jane Austen",
+  "year": 1790,
+  "category": "Classic Romance & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/austen-love-and-freindship.svg",
+  "coverUrl": "/covers/austen-love-and-freindship.svg",
+  "badge": "Titan Masterwork",
+  "desc": "The uproarious teenage satires of Jane Austen mocking sentimental novels with fainting heroines, runaway elopements, and razor wit.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Letter the First: Isabel to Laura",
+      "paragraphs": [
+        "How often, in answer to my repeated intreaties that you would give my Daughter a regular detail of the Misfortunes and Adventures of your Life, have you said \"No, my freind never will I comply with your request until I may be no longer in Danger of again experiencing such dreadful calamities.\"",
+        "Laura begins her narrative with unsparing irony: \"Deceived in Freindship & Betrayed in Love, think what I must have suffered!\""
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

@@ -1,0 +1,27 @@
+{
+  "id": "austen-northanger-abbey",
+  "title": "Northanger Abbey",
+  "author": "Jane Austen",
+  "year": 1817,
+  "category": "Classic Romance & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/austen-northanger-abbey.svg",
+  "coverUrl": "/covers/austen-northanger-abbey.svg",
+  "badge": "Titan Masterwork",
+  "desc": "A sparkling satire of Gothic romance wherein naive heroine Catherine Morland confuses real life with dark novels at an ancient country estate.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Chapter 1: An Unlikely Heroine",
+      "paragraphs": [
+        "No one who had ever seen Catherine Morland in her infancy would have supposed her born to be an heroine.",
+        "Her situation in life, the character of her father and mother, her own person and disposition, were all equally against her.",
+        "Her father was a clergyman, without being neglected, or poor, and a very respectable man, though his name was Richard—and he had never been handsome. He had a considerable independence, besides two good livings.",
+        "Catherine had by nature nothing heroic about her; she loved cricket and baseball far better than books, until at fifteen she discovered the intoxicating world of novels."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

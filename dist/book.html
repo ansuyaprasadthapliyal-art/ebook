@@ -1490,6 +1490,7 @@
 
   <!-- Core Catalogs -->
   <script src="/books/free_paid_catalog.js"></script>
+  <script src="/books/titan_authors_catalog.js"></script>
   <script src="/books/bestsellers_100_catalog.js"></script>
   <script src="/books/trending_100_catalog.js"></script>
   <script src="/books/illustrated_100_catalog.js"></script>
@@ -1649,6 +1650,9 @@
       try {
         if (window.PAID_BOOKS_CATALOG && Array.isArray(window.PAID_BOOKS_CATALOG)) {
           window.PAID_BOOKS_CATALOG.forEach(function(b) { registerBook(b, 'paid', b.category); });
+        }
+        if (window.TITAN_AUTHORS_CATALOG && Array.isArray(window.TITAN_AUTHORS_CATALOG)) {
+          window.TITAN_AUTHORS_CATALOG.forEach(function(b) { registerBook(b, b.tier || 'free', b.category); });
         }
         if (window.FREE_BOOKS_CATALOG && Array.isArray(window.FREE_BOOKS_CATALOG)) {
           window.FREE_BOOKS_CATALOG.forEach(function(b) { registerBook(b, 'free', b.category); });

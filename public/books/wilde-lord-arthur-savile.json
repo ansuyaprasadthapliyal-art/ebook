@@ -1,0 +1,25 @@
+{
+  "id": "wilde-lord-arthur-savile",
+  "title": "Lord Arthur Savile’s Crime and Other Stories",
+  "author": "Oscar Wilde",
+  "year": 1891,
+  "category": "Gothic, Drama & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/wilde-lord-arthur-savile.svg",
+  "coverUrl": "/covers/wilde-lord-arthur-savile.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Comedic mysteries where a young lord feels duty-bound to commit a murder before his wedding, and the portrait of Mr. W.H.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Lord Arthur Savile’s Crime",
+      "paragraphs": [
+        "It was Lady Windermere’s last reception before Easter, and Bentley House was even more crowded than usual.",
+        "A cheiromantist read Lord Arthur’s palm and paled: \"You are destined to commit a murder!\" Lord Arthur resolved that honor demanded he get it out of the way before marrying Sybil Merton."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

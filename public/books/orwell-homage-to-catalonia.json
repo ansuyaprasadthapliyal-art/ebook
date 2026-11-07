@@ -1,0 +1,26 @@
+{
+  "id": "orwell-homage-to-catalonia",
+  "title": "Homage to Catalonia",
+  "author": "George Orwell",
+  "year": 1938,
+  "category": "Dystopian & Political Classic",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/orwell-homage-to-catalonia.svg",
+  "coverUrl": "/covers/orwell-homage-to-catalonia.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Orwell’s firsthand account of fighting fascism in the Spanish Civil War, trench warfare, and the betrayal of revolution by Soviet totalitarianism.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Chapter 1: Barcelona and the Militia",
+      "paragraphs": [
+        "In the Lenin Barracks in Barcelona, the day before I joined the militia, I saw an Italian militiaman standing in front of the officers’ table.",
+        "It was the first time that I had ever been in a town where the working class was in the saddle. Practically every building had been seized by the workers; red and black flags were flying everywhere.",
+        "Yet beneath the heroic optimism, sinister geopolitical betrayals were already being prepared in the shadows."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

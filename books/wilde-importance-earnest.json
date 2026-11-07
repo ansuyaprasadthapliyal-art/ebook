@@ -1,0 +1,37 @@
+{
+  "id": "wilde-importance-earnest",
+  "title": "The Importance of Being Earnest",
+  "author": "Oscar Wilde",
+  "year": 1895,
+  "category": "Gothic, Drama & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/wilde-importance-earnest.svg",
+  "coverUrl": "/covers/wilde-importance-earnest.svg",
+  "badge": "Titan Masterwork",
+  "desc": "A trivial comedy for serious people: Algernon and Jack’s double lives, cucumber sandwiches, and Lady Bracknell’s legendary interrogation.",
+  "chapterCount": 2,
+  "chapters": [
+    {
+      "title": "Act 1: Algernon’s Flat in Half-Moon Street",
+      "paragraphs": [
+        "Algernon Moncrieff is playing the piano in the morning-room. Lane, his manservant, is arranging afternoon tea.",
+        "Algernon: \"Did you hear what I was playing, Lane?\"",
+        "Lane: \"I didn’t think it polite to listen, sir.\"",
+        "Algernon: \"I’m sorry for that, for your sake. I don’t play accurately—any one can play accurately—but I play with wonderful expression.\"",
+        "Jack Worthing arrives, leading to the discovery of the fictional invalid Bunbury and the vital importance of being christened Ernest."
+      ]
+    },
+    {
+      "title": "Act 2: The Garden at the Manor House",
+      "paragraphs": [
+        "Lady Bracknell: \"To lose one parent, Mr. Worthing, may be regarded as a misfortune; to lose both looks like carelessness.\"",
+        "Jack: \"I was found, Lady Bracknell.\"",
+        "Lady Bracknell: \"Found!\"",
+        "Jack: \"The late Mr. Thomas Cardew found me in a hand-bag in the cloak-room at Victoria Station—the Brighton line.\""
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

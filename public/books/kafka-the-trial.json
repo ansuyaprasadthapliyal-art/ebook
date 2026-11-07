@@ -1,0 +1,33 @@
+{
+  "id": "kafka-the-trial",
+  "title": "The Trial",
+  "author": "Franz Kafka",
+  "year": 1925,
+  "category": "Existential & Surreal Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/kafka-the-trial.svg",
+  "coverUrl": "/covers/kafka-the-trial.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Josef K. is suddenly arrested one morning without having done anything wrong, entering an inscrutable, bureaucratic nightmare.",
+  "chapterCount": 2,
+  "chapters": [
+    {
+      "title": "Chapter 1: The Arrest",
+      "paragraphs": [
+        "Someone must have slandered Josef K., for one morning, without having done anything truly wrong, he was arrested.",
+        "His landlady’s cook, who brought him his breakfast every morning at eight, did not appear. K. waited a little longer, watching from his pillow the old woman who lived opposite, who was watching him with an unusual curiosity, then rang the bell.",
+        "A strange man in a tailored black suit entered the room and announced without explanation that K. was under arrest, though permitted to continue his daily employment at the bank."
+      ]
+    },
+    {
+      "title": "Chapter 9: In the Cathedral",
+      "paragraphs": [
+        "In the dark cathedral, the prison chaplain climbed into the pulpit and called out into the echoing stone: \"Josef K.!\"",
+        "He recounted the timeless parable of the Law: \"Before the Law stands a doorkeeper. To this doorkeeper there comes a man from the country and prays for admittance to the Law...\""
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

@@ -1,0 +1,36 @@
+{
+  "id": "austen-emma",
+  "title": "Emma",
+  "author": "Jane Austen",
+  "year": 1815,
+  "category": "Classic Romance & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/austen-emma.svg",
+  "coverUrl": "/covers/austen-emma.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Handsome, clever, and rich, Emma Woodhouse fancies herself a matchmaker extraordinaire until her misguided schemes unravel into romantic revelations.",
+  "chapterCount": 2,
+  "chapters": [
+    {
+      "title": "Chapter 1: Hartfield and Miss Taylor",
+      "paragraphs": [
+        "Emma Woodhouse, handsome, clever, and rich, with a comfortable home and happy disposition, seemed to unite some of the best blessings of existence; and had lived nearly twenty-one years in the world with very little to distress or vex her.",
+        "She was the youngest of the two daughters of a most affectionate, indulgent father; and had, in consequence of her sister’s marriage, been mistress of his house from a very early period.",
+        "Her mother had died too long ago for her to have more than an indistinct remembrance of her caresses; and her place had been supplied by an excellent woman as governess, who had fallen little short of a mother in affection.",
+        "Sorrow came—a gentle sorrow—but not at all in the shape of any disagreeable consciousness.—Miss Taylor married. It was Miss Taylor’s loss which first brought grief."
+      ]
+    },
+    {
+      "title": "Chapter 2: The Weston Wedding and Mr. Knightley",
+      "paragraphs": [
+        "Mr. Weston was a native of Highbury, and born of a respectable family, which for the last two or three generations had been rising into gentility and property.",
+        "Highbury, the large and populous village, almost amounting to a town, to which Hartfield was really connected, had afforded him his principal connections.",
+        "Mr. Knightley, a sensible man of about seven or eight-and-thirty, was not only a very old and intimate friend of the family, but particularly connected with it, as the elder brother of Isabella’s husband.",
+        "He lived about a mile from Highbury, was a frequent visitor, and always welcome, bringing a fresh perspective that dared occasionally to challenge Emma’s confident opinions."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

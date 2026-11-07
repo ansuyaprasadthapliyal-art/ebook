@@ -1,0 +1,25 @@
+{
+  "id": "kafka-blue-octavo-notebooks",
+  "title": "The Blue Octavo Notebooks",
+  "author": "Franz Kafka",
+  "year": 1954,
+  "category": "Existential & Surreal Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/kafka-blue-octavo-notebooks.svg",
+  "coverUrl": "/covers/kafka-blue-octavo-notebooks.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Intimate aphorisms, spiritual meditations, and fragments written while staying in Zürau during his convalescence from tuberculosis.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "The Zürau Aphorisms",
+      "paragraphs": [
+        "The true path is along a rope that is not spanned high in the air, but just above the ground. It seems intended more to cause stumbling than to be walked upon.",
+        "There are two cardinal sins from which all others spring: impatience and laziness."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

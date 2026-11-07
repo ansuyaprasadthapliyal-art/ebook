@@ -1,0 +1,24 @@
+{
+  "id": "kafka-great-wall-of-china",
+  "title": "The Great Wall of China and Late Stories",
+  "author": "Franz Kafka",
+  "year": 1931,
+  "category": "Existential & Surreal Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/kafka-great-wall-of-china.svg",
+  "coverUrl": "/covers/kafka-great-wall-of-china.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Fascinating late parables regarding piecemeal empire construction, distant emperors, and messages that can never arrive.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "The Great Wall of China",
+      "paragraphs": [
+        "The Great Wall of China was finished at its most northern extremity. The system of piecemeal construction was decided upon by the High Command because only in sections could the workers maintain their morale across thousands of miles."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

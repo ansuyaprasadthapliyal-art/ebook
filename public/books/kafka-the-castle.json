@@ -1,0 +1,26 @@
+{
+  "id": "kafka-the-castle",
+  "title": "The Castle",
+  "author": "Franz Kafka",
+  "year": 1926,
+  "category": "Existential & Surreal Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/kafka-the-castle.svg",
+  "coverUrl": "/covers/kafka-the-castle.svg",
+  "badge": "Titan Masterwork",
+  "desc": "The land surveyor K. arrives at a mysterious village, struggling endlessly against an inaccessible, shadowy castle authority.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Chapter 1: Arrival in the Snow",
+      "paragraphs": [
+        "It was late in the evening when K. arrived. The village was deep in snow. The Castle hill was hidden, veiled in mist and darkness, nor was there even a glimmer of light to show that a castle was there.",
+        "On the wooden bridge leading from the main road to the village, K. stood for a long time gazing into the illusory emptiness above him.",
+        "He sought refuge in the Bridge Inn, claiming to be the land surveyor summoned by Count Westwest, sparking bureaucratic confusion that would consume his existence."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

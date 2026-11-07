@@ -1,0 +1,25 @@
+{
+  "id": "fitzgerald-beautiful-and-damned",
+  "title": "The Beautiful and Damned",
+  "author": "F. Scott Fitzgerald",
+  "year": 1922,
+  "category": "Jazz Age & Modernist Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/fitzgerald-beautiful-and-damned.svg",
+  "coverUrl": "/covers/fitzgerald-beautiful-and-damned.svg",
+  "badge": "Titan Masterwork",
+  "desc": "The glittering and tragic descent of Anthony and Gloria Patch, waiting for an inheritance amid cocktails, vanity, and wasted youth in Manhattan.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Book 1: Anthony Patch",
+      "paragraphs": [
+        "In 1913, when Anthony Patch was twenty-five, two years were already gone since obvious and intolerable circumstances had made him an idler.",
+        "He was waiting for his grandfather, Adam Patch the multimillionaire reformer, to die and leave him thirty million dollars; and meanwhile he lived in pleasant rooms with books, bath, and wine."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

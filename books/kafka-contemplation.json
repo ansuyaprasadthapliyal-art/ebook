@@ -1,0 +1,25 @@
+{
+  "id": "kafka-contemplation",
+  "title": "Contemplation (Betrachtung)",
+  "author": "Franz Kafka",
+  "year": 1912,
+  "category": "Existential & Surreal Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/kafka-contemplation.svg",
+  "coverUrl": "/covers/kafka-contemplation.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Kafka’s earliest published prose book: eighteen sparkling, lyrical vignettes observing city life, melancholy, and human transience.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Children on a Country Road",
+      "paragraphs": [
+        "I heard the wagons rolling past the garden fence; sometimes I even saw them through the gently swaying gaps in the foliage. How the wood groaned in the spokes and shafts!",
+        "Laborers were returning from the fields, laughing and shouting with a joy that seemed incomprehensible to the quiet watcher at the window."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

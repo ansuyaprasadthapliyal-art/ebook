@@ -767,6 +767,7 @@
 
   <!-- Book Catalogs -->
   <script src="/books/free_paid_catalog.js"></script>
+  <script src="/books/titan_authors_catalog.js"></script>
   <script src="/books/bestsellers_100_catalog.js"></script>
   <script src="/books/trending_100_catalog.js"></script>
   <script src="/books/illustrated_100_catalog.js"></script>
@@ -842,6 +843,9 @@
 
       // Priority 2: Ingest from all verified loaded global catalogs (covers 100% on disk)
       try {
+        if (window.TITAN_AUTHORS_CATALOG && Array.isArray(window.TITAN_AUTHORS_CATALOG)) {
+          window.TITAN_AUTHORS_CATALOG.forEach(function(b) { addCatalogBook(b, b.tier || 'free', b.category); });
+        }
         if (window.FREE_BOOKS_CATALOG && Array.isArray(window.FREE_BOOKS_CATALOG)) {
           window.FREE_BOOKS_CATALOG.forEach(function(b) { addCatalogBook(b, 'free', b.category); });
         }

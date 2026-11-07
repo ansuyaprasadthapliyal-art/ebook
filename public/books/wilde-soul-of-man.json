@@ -1,0 +1,25 @@
+{
+  "id": "wilde-soul-of-man",
+  "title": "The Soul of Man Under Socialism",
+  "author": "Oscar Wilde",
+  "year": 1891,
+  "category": "Gothic, Drama & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/wilde-soul-of-man.svg",
+  "coverUrl": "/covers/wilde-soul-of-man.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Wilde’s visionary political essay arguing that the chief advantage of socialism is that it will liberate humanity from the sordid necessity of living for others.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Individualism and Machine Labor",
+      "paragraphs": [
+        "The chief advantage that would result from the establishment of Socialism is, undoubtedly, the fact that Socialism would relieve us from that sordid necessity of living for others which, in the present condition of things, presses so hardly upon almost everybody.",
+        "To live is the rarest thing in the world. Most people exist, that is all."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

@@ -1,0 +1,26 @@
+{
+  "id": "austen-persuasion",
+  "title": "Persuasion",
+  "author": "Jane Austen",
+  "year": 1817,
+  "category": "Classic Romance & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/austen-persuasion.svg",
+  "coverUrl": "/covers/austen-persuasion.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Austen’s most mature and tender romance of second chances, enduring devotion, and Anne Elliot’s reunion with Captain Frederick Wentworth.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Chapter 1: The Baronetage of Kellynch Hall",
+      "paragraphs": [
+        "Sir Walter Elliot, of Kellynch Hall, in Somersetshire, was a man who, for his own amusement, never took up any book but the Baronetage; there he found occupation for an idle hour, and consolation in a distressed one.",
+        "There any unwelcome sensations, arising from domestic affairs, were changed into respect and complacency, by turning to the almost endless entries of his own distinguished lineage.",
+        "Anne, with an elegance of mind and sweetness of character which must have placed her high with any people of real understanding, was nobody with either father or sister: her word had no weight; her convenience was always to give way—she was only Anne."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

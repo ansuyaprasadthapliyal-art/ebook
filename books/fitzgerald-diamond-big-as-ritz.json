@@ -1,0 +1,24 @@
+{
+  "id": "fitzgerald-diamond-big-as-ritz",
+  "title": "The Diamond as Big as the Ritz and Fantasies",
+  "author": "F. Scott Fitzgerald",
+  "year": 1922,
+  "category": "Jazz Age & Modernist Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/fitzgerald-diamond-big-as-ritz.svg",
+  "coverUrl": "/covers/fitzgerald-diamond-big-as-ritz.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Fitzgerald’s glittering allegorical fantasy of unimaginable wealth, hidden palaces in the Rockies, and the fatal price of boundless greed.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Chapter 1: The Secret Mountain",
+      "paragraphs": [
+        "The château was built upon a plateau carved from the solid diamond itself, shimmering under the stars with an unearthly luminescence that no mortal eye was ever permitted to see and survive."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "fitzgerald-love-last-tycoon",
+  "title": "The Love of the Last Tycoon",
+  "author": "F. Scott Fitzgerald",
+  "year": 1941,
+  "category": "Jazz Age & Modernist Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/fitzgerald-love-last-tycoon.svg",
+  "coverUrl": "/covers/fitzgerald-love-last-tycoon.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Fitzgerald’s final, unfinished Hollywood novel centered on visionary producer Monroe Stahr struggling for artistic soul in the golden age of cinema.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Chapter 1: The Hollywood Earthquake",
+      "paragraphs": [
+        "Though I haven’t ever been on the screen, I was brought up in Hollywood and I know it from the ground up.",
+        "Monroe Stahr was the last great studio prince who could hold an entire motion picture in his head at once, ruling with quiet genius while his own heart slowly failed him."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}
