@@ -198,13 +198,13 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-26',
-      title: 'Atomic Habits',
-      author: 'James Clear',
+      title: 'The Science of Getting Rich',
+      author: 'Wallace D. Wattles',
       tier: 'paid',
-      tierLabel: 'Behavioral Mastery',
-      coverUrl: 'covers/atomic-habits.svg',
-      fallbackCoverUrl: 'covers/atomic-habits.svg',
-      description: 'An actionable guide to tiny behavioral modifications that compound into remarkable life transformations.'
+      tierLabel: 'Prosperity Masterwork',
+      coverUrl: 'covers/bestseller-26.svg',
+      fallbackCoverUrl: 'covers/bestseller-26.svg',
+      description: 'The definitive 1910 philosophical masterwork on creative thought, mental abundance, and practical wealth creation.'
     }
   ];
 
