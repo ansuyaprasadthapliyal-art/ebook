@@ -226,7 +226,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Birth of Science Fiction",
     "visuals": "Geneva Laboratory Engravings",
-    "coverUrl": "/covers/shelley-frankenstein.svg",
+    "coverUrl": "covers/bestseller-23.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I · Walton's Letters from the Ice",
@@ -255,7 +255,7 @@
     "rating": 4.9,
     "rankBadge": "★ Vampire Lore Blueprint",
     "visuals": "Transylvanian Castle Maps",
-    "coverUrl": "/covers/stoker-dracula.svg",
+    "coverUrl": "covers/bestseller-24.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I · Jonathan Harker's Journal",
@@ -314,7 +314,7 @@
     "rating": 5,
     "rankBadge": "★ Epistulae Morales ad Lucilium",
     "visuals": "Ancient Roman Papyrus Manuscripts",
-    "coverUrl": "covers/book-paid-21.jpg?v=stoic1",
+    "coverUrl": "covers/bestseller-77.jpg?v=real1",
     "chapters": [
       {
         "title": "Letter I · On Saving Time",
@@ -382,7 +382,7 @@
     "rating": 5,
     "rankBadge": "★ The Foundation of Western Thought",
     "visuals": "The Allegory of the Cave Engravings",
-    "coverUrl": "/covers/plato-the-republic.svg",
+    "coverUrl": "covers/bestseller-79.jpg?v=real1",
     "chapters": [
       {
         "title": "Book I · What is Justice?",
@@ -419,7 +419,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Handbook of Realpolitik",
     "visuals": "Florentine Renaissance Signet Plates",
-    "coverUrl": "/covers/machiavelli-the-prince.svg",
+    "coverUrl": "covers/bestseller-80.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I · How Many Kinds of Principalities There Are",
@@ -455,7 +455,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Samurai Way of Strategy",
     "visuals": "Niten Ichi-ryu Swordmanship Scrolls",
-    "coverUrl": "/covers/musashi-the-book-of-five-rings.svg",
+    "coverUrl": "covers/bestseller-81.jpg?v=real1",
     "chapters": [
       {
         "title": "The Ground Book · The Way of Strategy",
@@ -1222,7 +1222,7 @@
     "rating": 4.9,
     "rankBadge": "★ Nobel Laureate Masterpiece",
     "visuals": "Sacred River Ferryman Plates",
-    "coverUrl": "/covers/hesse-siddhartha.svg",
+    "coverUrl": "covers/bestseller-85.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I · The Brahmin's Son",
@@ -2476,7 +2476,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Manifesto of Intentional Living",
     "visuals": "Concord Walden Pond Cabin Drawings",
-    "coverUrl": "/covers/thoreau-walden.svg",
+    "coverUrl": "covers/bestseller-90.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I · Economy & Deliberate Living",
@@ -2536,7 +2536,7 @@
     "rating": 5,
     "rankBadge": "★ Premier Collector Edition",
     "visuals": "Arrian's Compilation Manuscripts",
-    "coverUrl": "covers/book-free-130.jpg?v=prev1",
+    "coverUrl": "covers/bestseller-92.jpg?v=real1",
     "chapters": [
       {
         "title": "Section I · Things in Our Control",
@@ -9164,7 +9164,7 @@
     "rating": 5,
     "rankBadge": "★ Practical Stoic Philosophy",
     "visuals": "Nicopolis Lecture Hall Archive",
-    "coverUrl": "covers/book-free-130.jpg?v=prev1",
+    "coverUrl": "covers/bestseller-100.jpg?v=real1",
     "chapters": [
       {
         "title": "Book I · On What Is in Our Power",
@@ -12410,7 +12410,7 @@
     "rating": 4.9,
     "rankBadge": "★ 300 Maxims of Practical Prudence",
     "visuals": "Oráculo Manual y Arte de Prudencia",
-    "coverUrl": "covers/book-free-80.jpg?v=prev1",
+    "coverUrl": "covers/bestseller-269.jpg?v=real1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -17949,7 +17949,7 @@
     "rating": 5,
     "rankBadge": "★ Prosperity Masterwork",
     "visuals": "Habit Loop Infographic Plates",
-    "coverUrl": "/covers/bestseller-26.svg",
+    "coverUrl": "covers/bestseller-26.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I: Whatever may be said in praise",
@@ -18604,7 +18604,7 @@
     "rating": 4.9,
     "rankBadge": "★ Mass Psychology Classic",
     "visuals": "Cognitive Dual-System Flowcharts",
-    "coverUrl": "/covers/bestseller-27.svg",
+    "coverUrl": "covers/bestseller-27.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm & The Core Architecture",
@@ -19686,7 +19686,7 @@
     "rating": 4.9,
     "rankBadge": "★ Habit Psychology",
     "visuals": "Maturity Continuum Matrix",
-    "coverUrl": "/covers/bestseller-29.svg",
+    "coverUrl": "covers/bestseller-29.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm & The Core Architecture",
@@ -33714,7 +33714,7 @@
     "rating": 4.8,
     "rankBadge": "★ Individual Sovereignty",
     "visuals": "10,000-Hour Practice Timelines",
-    "coverUrl": "/covers/bestseller-37.svg",
+    "coverUrl": "covers/bestseller-37.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm & The Core Architecture",
@@ -34141,7 +34141,7 @@
     "rating": 4.9,
     "rankBadge": "★ Nobel Laureate Edition",
     "visuals": "Energy Dispersion vs Focus Vectors",
-    "coverUrl": "/covers/bestseller-38.svg",
+    "coverUrl": "covers/bestseller-38.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter 1 · Unabridged Narrative",
@@ -34752,7 +34752,7 @@
     "rating": 4.9,
     "rankBadge": "★ Stoic Resilience Guide",
     "visuals": "Why-How-What Concentric Diagram",
-    "coverUrl": "/covers/bestseller-39.svg",
+    "coverUrl": "covers/bestseller-39.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm & The Core Architecture",
@@ -35179,7 +35179,7 @@
     "rating": 4.9,
     "rankBadge": "★ Timeless Wisdom",
     "visuals": "Extrovert Ideal History Plates",
-    "coverUrl": "/covers/bestseller-40.svg",
+    "coverUrl": "covers/bestseller-40.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm & The Core Architecture",
@@ -35606,7 +35606,7 @@
     "rating": 5,
     "rankBadge": "★ Unyielding Mind",
     "visuals": "The 40% Rule Performance Folio",
-    "coverUrl": "/covers/bestseller-41.svg",
+    "coverUrl": "covers/bestseller-41.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm & The Core Architecture",
@@ -36033,7 +36033,7 @@
     "rating": 5,
     "rankBadge": "★ 300 Maxims of Strategy",
     "visuals": "Tactical Empathy Frameworks",
-    "coverUrl": "/covers/bestseller-42.svg",
+    "coverUrl": "covers/bestseller-42.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm & The Core Architecture",
@@ -36460,7 +36460,7 @@
     "rating": 4.8,
     "rankBadge": "★ Mental Fortitude",
     "visuals": "Effort Counts Twice Equation Charts",
-    "coverUrl": "/covers/bestseller-43.svg",
+    "coverUrl": "covers/bestseller-43.jpg?v=real1",
     "chapters": [
       {
         "title": "CHAPTER I. CALDERWELL DOES SOME TALKING",
@@ -41718,7 +41718,7 @@
     "rating": 4.8,
     "rankBadge": "★ Mental Science",
     "visuals": "Motivation 3.0 Infographic Folio",
-    "coverUrl": "/covers/bestseller-45.svg",
+    "coverUrl": "covers/bestseller-45.jpg?v=real1",
     "chapters": [
       {
         "title": "CHAPTER I. CALDERWELL DOES SOME TALKING",
@@ -44347,7 +44347,7 @@
     "rating": 4.8,
     "rankBadge": "★ Evolutionary Mind",
     "visuals": "Getty Kouros Authentication Archive",
-    "coverUrl": "/covers/bestseller-46.svg",
+    "coverUrl": "covers/bestseller-46.jpg?v=real1",
     "chapters": [
       {
         "title": "CHAPTER I. CALDERWELL DOES SOME TALKING",
@@ -46976,7 +46976,7 @@
     "rating": 4.9,
     "rankBadge": "★ #1 Financial Classic",
     "visuals": "Ancient Cuneiform Clay Tablets",
-    "coverUrl": "/covers/clason-the-richest-man-in-babylon.svg",
+    "coverUrl": "covers/bestseller-47.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I · The Man Who Desired Gold",
@@ -59275,7 +59275,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Classic Duality of Man",
     "visuals": "Soho London Laboratory Woodcuts",
-    "coverUrl": "/covers/stevenson-dr-jekyll-and-mr-hyde.svg",
+    "coverUrl": "covers/bestseller-64.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I · Story of the Door",
@@ -59333,7 +59333,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Original Alien Invasion",
     "visuals": "Martian Tripod Engravings",
-    "coverUrl": "/covers/wells-the-war-of-the-worlds.svg",
+    "coverUrl": "covers/bestseller-66.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I · The Eve of the War",
@@ -73864,7 +73864,7 @@
     "rating": 5,
     "rankBadge": "★ Act in the Certain Way",
     "visuals": "Formless Substance Classic",
-    "coverUrl": "covers/book-paid-22.jpg?v=prev1",
+    "coverUrl": "covers/bestseller-202.jpg?v=real1",
     "chapters": [
       {
         "title": "Principle I · The Architecture of Awareness",
@@ -74060,7 +74060,7 @@
     "rating": 5,
     "rankBadge": "★ Trust Thyself Every Heart Vibrates",
     "visuals": "Concord Transcendental Archive",
-    "coverUrl": "covers/book-paid-26.jpg?v=prev1",
+    "coverUrl": "covers/bestseller-206.jpg?v=real1",
     "chapters": [
       {
         "title": "Principle I · The Architecture of Awareness",
@@ -78208,7 +78208,7 @@
     "rating": 4.8,
     "rankBadge": "★ Unseen Forces Within",
     "visuals": "Harmonic Living Manual",
-    "coverUrl": "covers/book-paid-58.jpg?v=prev1",
+    "coverUrl": "covers/bestseller-238.jpg?v=real1",
     "chapters": [
       {
         "title": "Principle I · The Architecture of Awareness",
@@ -82799,7 +82799,7 @@
     "rating": 4.9,
     "rankBadge": "★ Pioneering Sci-Fi",
     "visuals": "Salamander Emblem Art",
-    "coverUrl": "/covers/bestseller-8.svg",
+    "coverUrl": "covers/bestseller-8.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter 1",
@@ -95977,7 +95977,7 @@
     "rating": 4.9,
     "rankBadge": "★ #1 Aesthetic Masterwork",
     "visuals": "Basil Hallward's Studio Folio",
-    "coverUrl": "/covers/wilde-the-picture-of-dorian-gray.svg",
+    "coverUrl": "covers/bestseller-22.jpg?v=real1",
     "chapters": [
       {
         "title": "Chapter I · The Studio and the Portrait",
