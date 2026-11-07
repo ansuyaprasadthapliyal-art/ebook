@@ -341,7 +341,7 @@ function renderCatalogGrid(books) {
 
     card.innerHTML = `
       <div class="admin-pcard-img-wrap" style="height: 250px; background: var(--admin-surface-subtle); display: flex; align-items: center; justify-content: center; padding: 12px;">
-        <img src="${b.coverUrl}" alt="${b.title}" style="max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);" onerror="this.src='covers/book-focus-architecture.jpg'">
+        <img src="${b.coverUrl || b.cover || 'covers/book-focus-architecture.jpg'}" alt="${b.title}" style="max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);" onerror="this.src='covers/book-focus-architecture.jpg'">
       </div>
       <div class="admin-pcard-body">
         <div class="admin-pcard-top">
