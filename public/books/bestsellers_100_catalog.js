@@ -283,7 +283,7 @@
     "rating": 4.9,
     "rankBadge": "★ #1 All-Time Bestseller",
     "visuals": "Collector's Roaring Twenties Edition",
-    "coverUrl": "covers/book-paid-5.jpg?v=prev1",
+    "coverUrl": "/covers/fitzgerald-great-gatsby.svg",
     "chapters": [
       {
         "title": "Chapter I · The Green Light Across the Bay",
@@ -333,7 +333,7 @@
     "rating": 5,
     "rankBadge": "★ #1 Dystopian Masterpiece",
     "visuals": "Oceania Historical Tele-Screen Plates",
-    "coverUrl": "covers/book-free-43.jpg?v=prev1",
+    "coverUrl": "/covers/orwell-1984.svg",
     "chapters": [
       {
         "title": "Chapter I · The Clocks Striking Thirteen",
@@ -1285,7 +1285,7 @@
     "rating": 4.9,
     "rankBadge": "★ Universal Satirical Classic",
     "visuals": "Manor Farm Archival Woodcuts",
-    "coverUrl": "covers/book-free-44.jpg?v=prev1",
+    "coverUrl": "/covers/bestseller-5.svg",
     "chapters": [
       {
         "title": "Chapter I · Old Major's Dream",
@@ -17186,7 +17186,7 @@
     "rating": 4.8,
     "rankBadge": "★ #1 Metaphysical Mystery",
     "visuals": "Prague Cathedral Engravings",
-    "coverUrl": "covers/book-free-34.jpg?v=prev1",
+    "coverUrl": "/covers/bestseller-15.svg",
     "chapters": [
       {
         "title": "Chapter I · The Arrest",
@@ -17216,7 +17216,7 @@
     "rating": 5,
     "rankBadge": "★ Psychological Masterpiece",
     "visuals": "St. Petersburg Canal Plates",
-    "coverUrl": "covers/book-free-32.jpg?v=prev1",
+    "coverUrl": "/covers/dostoevsky-crime-and-punishment.svg",
     "chapters": [
       {
         "title": "Chapter I · The Garret in S. Place",
@@ -17246,7 +17246,7 @@
     "rating": 5,
     "rankBadge": "★ The Summit of World Literature",
     "visuals": "Optina Pustyn Monastery Folio",
-    "coverUrl": "covers/book-free-33.jpg?v=prev1",
+    "coverUrl": "/covers/bestseller-17.svg",
     "chapters": [
       {
         "title": "Chapter I · Fyodor Pavlovitch Karamazov",
@@ -17275,7 +17275,7 @@
     "rating": 5,
     "rankBadge": "★ The Epic of Civilization",
     "visuals": "Borodino Battle Maps",
-    "coverUrl": "covers/book-free-58.jpg?v=prev1",
+    "coverUrl": "/covers/tolstoy-war-and-peace.svg",
     "chapters": [
       {
         "title": "Chapter I · Anna Pavlovna's Soirée",
@@ -17305,7 +17305,7 @@
     "rating": 5,
     "rankBadge": "★ #1 Romance Masterpiece",
     "visuals": "Moscow Railway Station Folio",
-    "coverUrl": "covers/book-free-59.jpg?v=prev1",
+    "coverUrl": "/covers/tolstoy-anna-karenina.svg",
     "chapters": [
       {
         "title": "Chapter I · Happy and Unhappy Families",
@@ -52317,7 +52317,7 @@
     "rating": 5,
     "rankBadge": "★ The Definitive Detective Case",
     "visuals": "Dartmoor Grimpen Mire Maps",
-    "coverUrl": "covers/book-free-38.jpg?v=prev1",
+    "coverUrl": "/covers/doyle-hound-baskervilles.svg",
     "chapters": [
       {
         "title": "Chapter I · Mr. Sherlock Holmes",
@@ -59055,7 +59055,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Original Alien Invasion",
     "visuals": "Martian Tripod Engravings",
-    "coverUrl": "covers/book-free-43.jpg?v=prev1",
+    "coverUrl": "/covers/wells-the-war-of-the-worlds.svg",
     "chapters": [
       {
         "title": "Chapter I · The Eve of the War",
@@ -59084,7 +59084,7 @@
     "rating": 4.8,
     "rankBadge": "★ Fourth Dimension Pioneer",
     "visuals": "Year 802,701 Eloi & Morlock Folio",
-    "coverUrl": "covers/book-free-12.jpg?v=prev1",
+    "coverUrl": "/covers/wells-the-time-machine.svg",
     "chapters": [
       {
         "title": "Chapter I · The Fourth Dimension",

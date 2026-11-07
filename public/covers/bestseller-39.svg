@@ -1,31 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
   <defs>
-    <linearGradient id="grad-bestseller-39" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1e293b"/>
-      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.92"/>
-    </linearGradient>
-  </defs>
-  <rect width="100%" height="100%" fill="url(#grad-bestseller-39)"/>
-  <rect x="12" y="12" width="276" height="426" fill="none" stroke="#f8fafc" stroke-width="1.2" stroke-opacity="0.45"/>
-  <rect x="18" y="18" width="264" height="414" fill="none" stroke="#f8fafc" stroke-width="0.8" stroke-opacity="0.65"/>
-  
-  <text x="150" y="52" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" letter-spacing="2.2" text-anchor="middle" fill="#f8fafc">PHILOSOPHY • CLASSIC EDITION</text>
-  <line x1="60" y1="68" x2="240" y2="68" stroke="#f8fafc" stroke-width="0.8" stroke-opacity="0.5"/>
-  
-  <text font-family="'Playfair Display', Georgia, serif" font-size="22" font-weight="800" text-anchor="middle" fill="#ffffff">
     
-    <tspan x="150" y="160">The Enchiridion</tspan>
+    <linearGradient id="bgGrad_enchiridion" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c1b33" />
+      <stop offset="50%" stop-color="#112240" />
+      <stop offset="100%" stop-color="#0a1526" />
+    </linearGradient>
+    <linearGradient id="accentGrad_enchiridion" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d082" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#aa7c11" />
+    </linearGradient>
+    <radialGradient id="glow_enchiridion" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#f3d082" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0c1b33" stop-opacity="0" />
+    </radialGradient>
   
-    <tspan x="150" y="189.7">(Handbook)</tspan>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bgGrad_enchiridion)" />
+  <circle cx="200" cy="270" r="140" fill="url(#glow_enchiridion)" />
+
+  <!-- Greek Key Meander Outer Border -->
+  <rect x="18" y="18" width="364" height="564" fill="none" stroke="#d4af37" stroke-width="1.8" opacity="0.85" />
+  <rect x="24" y="24" width="352" height="552" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
   
+  <!-- Corner Palmettes -->
+  <g stroke="#d4af37" stroke-width="1.2" fill="none" opacity="0.8">
+    <path d="M 28 48 Q 48 48 48 28" />
+    <path d="M 372 48 Q 352 48 352 28" />
+    <path d="M 28 552 Q 48 552 48 572" />
+    <path d="M 372 552 Q 352 552 352 572" />
+  </g>
+
+  <!-- Header -->
+  <text x="200" y="60" font-family="'Cinzel', Georgia, serif" font-size="9.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#d4af37">
+    STOIC PHILOSOPHY • FOLIO EDITION
   </text>
-  
-  <circle cx="150" cy="245" r="14" fill="none" stroke="#f8fafc" stroke-width="1" stroke-opacity="0.7"/>
-  <path d="M 143 245 L 157 245 M 150 238 L 150 252" stroke="#f8fafc" stroke-width="1" stroke-opacity="0.7"/>
-  
-  <text x="150" y="295" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.5" text-anchor="middle" fill="#f8fafc">UNABRIDGED PUBLIC DOMAIN</text>
-  <text x="150" y="315" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="8" text-anchor="middle" fill="#ffffff" opacity="0.8">Liréa Books Master Library</text>
-  
-  <line x1="60" y1="360" x2="240" y2="360" stroke="#f8fafc" stroke-width="0.8" stroke-opacity="0.5"/>
-  <text x="150" y="398" font-family="'Playfair Display', Georgia, serif" font-size="16" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#ffffff">Epictetus</text>
+  <line x1="100" y1="72" x2="300" y2="72" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Greek Temple Pediment & Columns Silhouette -->
+  <g transform="translate(140, 110)" stroke="#d4af37" stroke-width="1.2" fill="none" opacity="0.75">
+    <!-- Pediment Triangle -->
+    <polygon points="60,0 0,30 120,30" />
+    <line x1="10" y1="36" x2="110" y2="36" stroke-width="1.5" />
+    <!-- 4 Doric Columns -->
+    <line x1="20" y1="36" x2="20" y2="85" />
+    <line x1="47" y1="36" x2="47" y2="85" />
+    <line x1="73" y1="36" x2="73" y2="85" />
+    <line x1="100" y1="36" x2="100" y2="85" />
+    <!-- Base -->
+    <rect x="10" y="85" width="100" height="6" stroke-width="1.5" />
+  </g>
+
+  <!-- Central Emblem: Laurel Wreath in Burnished Gold -->
+  <g transform="translate(200, 265)" fill="none" stroke="#d4af37" stroke-width="1.5">
+    <!-- Wreath Left Branch -->
+    <path d="M 0 55 C -45 55 -65 15 -65 -20 C -65 -50 -40 -75 0 -80" />
+    <!-- Wreath Right Branch -->
+    <path d="M 0 55 C 45 55 65 15 65 -20 C 65 -50 40 -75 0 -80" />
+    <!-- Laurel Leaves Left -->
+    <ellipse cx="-48" cy="25" rx="10" ry="5" transform="rotate(-30 -48 25)" fill="#d4af37" opacity="0.85" />
+    <ellipse cx="-63" cy="-5" rx="10" ry="5" transform="rotate(-10 -63 -5)" fill="#d4af37" opacity="0.85" />
+    <ellipse cx="-52" cy="-40" rx="10" ry="5" transform="rotate(25 -52 -40)" fill="#d4af37" opacity="0.85" />
+    <ellipse cx="-25" cy="-68" rx="10" ry="5" transform="rotate(50 -25 -68)" fill="#d4af37" opacity="0.85" />
+    <!-- Laurel Leaves Right -->
+    <ellipse cx="48" cy="25" rx="10" ry="5" transform="rotate(30 48 25)" fill="#d4af37" opacity="0.85" />
+    <ellipse cx="63" cy="-5" rx="10" ry="5" transform="rotate(10 63 -5)" fill="#d4af37" opacity="0.85" />
+    <ellipse cx="52" cy="-40" rx="10" ry="5" transform="rotate(-25 52 -40)" fill="#d4af37" opacity="0.85" />
+    <ellipse cx="25" cy="-68" rx="10" ry="5" transform="rotate(-50 25 -68)" fill="#d4af37" opacity="0.85" />
+    <!-- Greek Alpha & Omega -->
+    <text x="0" y="-10" font-family="'Cinzel', Georgia, serif" font-size="28" font-weight="bold" fill="#ffffff" text-anchor="middle">Ε</text>
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="380" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="28" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#ffffff">
+    THE ENCHIRIDION
+  </text>
+  <text x="200" y="405" font-family="'Cinzel', Georgia, serif" font-size="13" font-weight="600" letter-spacing="4" text-anchor="middle" fill="#d4af37">
+    THE STOIC HANDBOOK
+  </text>
+
+  <line x1="120" y1="430" x2="280" y2="430" stroke="#d4af37" stroke-width="1" opacity="0.6" />
+
+  <!-- Author -->
+  <text x="200" y="475" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#accentGrad_enchiridion)">
+    EPICTETUS
+  </text>
+  <text x="200" y="505" font-family="'Inter', sans-serif" font-size="8.5" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">
+    TRANSLATED BY GEORGE LONG • UNABRIDGED
+  </text>
+
+  <!-- Seal -->
+  <circle cx="200" cy="542" r="10" fill="none" stroke="#d4af37" stroke-width="1" />
+  <circle cx="200" cy="542" r="3" fill="#d4af37" />
 </svg>

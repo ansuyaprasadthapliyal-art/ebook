@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    
+    <linearGradient id="bgGrad_karamazov" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c0c14" />
+      <stop offset="50%" stop-color="#2d1420" />
+      <stop offset="100%" stop-color="#10060b" />
+    </linearGradient>
+    <linearGradient id="accentGrad_karamazov" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4af37" />
+      <stop offset="50%" stop-color="#e63946" />
+      <stop offset="100%" stop-color="#ffd166" />
+    </linearGradient>
+    <radialGradient id="glow_karamazov" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#1c0c14" stop-opacity="0" />
+    </radialGradient>
+  
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bgGrad_karamazov)" />
+  <circle cx="200" cy="225" r="140" fill="url(#glow_karamazov)" />
+
+  <rect x="18" y="18" width="364" height="564" fill="none" stroke="#d4af37" stroke-width="2" opacity="0.85" />
+  <rect x="24" y="24" width="352" height="552" fill="none" stroke="#e63946" stroke-width="0.8" opacity="0.5" />
+
+  <text x="200" y="58" font-family="'Cinzel', Georgia, serif" font-size="9.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#d4af37">
+    RUSSIAN SACRED MASTERPIECE • 1880
+  </text>
+  <line x1="80" y1="70" x2="320" y2="70" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Three Golden Cathedral Bells & Orthodox Onion Dome -->
+  <g transform="translate(200, 215)" stroke="#d4af37" fill="none">
+    <!-- Onion Dome Silhouette -->
+    <path d="M 0 -75 Q -30 -35 0 -15 Q 30 -35 0 -75 Z" fill="#2d1420" stroke-width="2" />
+    <line x1="0" y1="-85" x2="0" y2="-75" stroke-width="2" />
+    <line x1="-6" y1="-80" x2="6" y2="-80" stroke-width="2" />
+    <!-- Three Hanging Bells (Dmitri, Ivan, Alyosha) -->
+    <!-- Center Bell -->
+    <path d="M -15 10 C -15 -10 15 -10 15 10 L 22 45 L -22 45 Z" fill="#d4af37" stroke="#ffffff" stroke-width="1.5" />
+    <circle cx="0" cy="50" r="4" fill="#ffffff" />
+    <!-- Left Bell -->
+    <path d="M -60 20 C -60 5 -35 5 -35 20 L -30 48 L -65 48 Z" fill="#d4af37" opacity="0.8" stroke="#ffffff" stroke-width="1.2" />
+    <!-- Right Bell -->
+    <path d="M 35 20 C 35 5 60 5 60 20 L 65 48 L 30 48 Z" fill="#d4af37" opacity="0.8" stroke="#ffffff" stroke-width="1.2" />
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="348" font-family="'Cinzel', Georgia, serif" font-size="16" font-weight="bold" letter-spacing="4" text-anchor="middle" fill="#ffffff">
+    THE
+  </text>
+  <text x="200" y="378" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="28" font-weight="bold" letter-spacing="3" text-anchor="middle" fill="#ffffff">
+    BROTHERS
+  </text>
+  <text x="200" y="410" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="30" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#d4af37">
+    KARAMAZOV
+  </text>
+
+  <line x1="90" y1="432" x2="310" y2="432" stroke="#d4af37" stroke-width="1.2" opacity="0.6" />
+
+  <text x="200" y="475" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#accentGrad_karamazov)">
+    FYODOR DOSTOEVSKY
+  </text>
+  <text x="200" y="505" font-family="'Inter', sans-serif" font-size="8.5" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">
+    FAITH, FREE WILL &amp; MORALITY • UNABRIDGED
+  </text>
+
+  <circle cx="200" cy="540" r="6" fill="#d4af37" />
+</svg>

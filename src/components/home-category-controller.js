@@ -42,15 +42,42 @@ export function initHomeCategories() {
         }
       }
 
-      let cover = b.coverUrl || b.cover || '/logo-seal.svg?v=3';
-      if (b.id === 'book-focus-architecture') cover = '/covers/book-focus-architecture.jpg?v=prev2';
-      if (b.id === 'bestseller-76') cover = '/covers/meditations.jpg';
-      if (cover.includes('book-free-21.jpg')) cover = '/covers/meditations.jpg';
-      if (!cover.startsWith('/') && !cover.startsWith('http')) cover = '/' + cover;
-
       const title = b.title || 'Untitled Book';
       let author = b.cleanAuthor || b.author || 'Author';
       author = author.replace(/\s*\(\d+.*?\)$/, '');
+
+      let cover = b.coverUrl || b.cover || '/logo-seal.svg?v=3';
+      if (b.id === 'book-focus-architecture') cover = '/covers/book-focus-architecture.jpg?v=prev2';
+      if (b.id === 'bestseller-76' || /meditations/i.test(title)) cover = '/covers/meditations.jpg';
+      if (b.id === 'bestseller-2' || /^1984$/i.test(title) || title.includes('1984')) cover = '/covers/orwell-1984.svg';
+      if (b.id === 'bestseller-66' || /war of the worlds/i.test(title)) cover = '/covers/wells-the-war-of-the-worlds.svg';
+      if (b.id === 'bestseller-67' || /time machine/i.test(title)) cover = '/covers/wells-the-time-machine.svg';
+      if (b.id === 'bestseller-1' || /great gatsby/i.test(title)) cover = '/covers/fitzgerald-great-gatsby.svg';
+      if (b.id === 'bestseller-26' || /science of getting rich/i.test(title)) cover = '/covers/bestseller-26.svg';
+      if (b.id === 'bestseller-27' || /the crowd/i.test(title)) cover = '/covers/bestseller-27.svg';
+      if (b.id === 'bestseller-28' || /master key system/i.test(title)) cover = '/covers/bestseller-28.svg';
+      if (b.id === 'bestseller-29' || /human nature and conduct/i.test(title)) cover = '/covers/bestseller-29.svg';
+      if (b.id === 'bestseller-37' || /self-reliance/i.test(title)) cover = '/covers/bestseller-37.svg';
+      if (b.id === 'bestseller-38' || /sadhana/i.test(title)) cover = '/covers/bestseller-38.svg';
+      if (b.id === 'bestseller-39' || /enchiridion/i.test(title)) cover = '/covers/bestseller-39.svg';
+      if (b.id === 'bestseller-40' || /letters from a stoic/i.test(title)) cover = '/covers/bestseller-40.svg';
+      if (b.id === 'bestseller-41' || /discourses of epictetus/i.test(title)) cover = '/covers/bestseller-41.svg';
+      if (b.id === 'bestseller-42' || /worldly wisdom/i.test(title)) cover = '/covers/bestseller-42.svg';
+      if (b.id === 'bestseller-43' || /character building thought power/i.test(title)) cover = '/covers/bestseller-43.svg';
+      if (b.id === 'bestseller-45' || /hidden power/i.test(title)) cover = '/covers/bestseller-45.svg';
+      if (b.id === 'bestseller-46' || /creative process in the individual/i.test(title)) cover = '/covers/bestseller-46.svg';
+      if (b.id === 'bestseller-18' || /war and peace/i.test(title)) cover = '/covers/tolstoy-war-and-peace.svg';
+      if (b.id === 'bestseller-19' || /anna karenina/i.test(title)) cover = '/covers/tolstoy-anna-karenina.svg';
+      if (b.id === 'bestseller-15' || /the trial/i.test(title)) cover = '/covers/bestseller-15.svg';
+      if (b.id === 'bestseller-17' || /brothers karamazov/i.test(title)) cover = '/covers/bestseller-17.svg';
+      if (b.id === 'bestseller-5' || /animal farm/i.test(title)) cover = '/covers/bestseller-5.svg';
+      if (b.id === 'bestseller-16' || /crime and punishment/i.test(title)) cover = '/covers/dostoevsky-crime-and-punishment.svg';
+      if (b.id === 'bestseller-54' || /hound of the baskervilles/i.test(title)) cover = '/covers/doyle-hound-baskervilles.svg';
+      if (cover.includes('book-free-43.jpg')) {
+        cover = /war of the worlds/i.test(title) ? '/covers/wells-the-war-of-the-worlds.svg' : '/covers/orwell-1984.svg';
+      }
+      if (cover.includes('book-free-21.jpg')) cover = '/covers/meditations.jpg';
+      if (!cover.startsWith('/') && !cover.startsWith('http')) cover = '/' + cover;
 
       const category = b.genreLabel || b.category || (isFree ? 'Classic Literature' : 'Premier Bestseller');
       const badge = isFree ? '100% FREE' : (b.discount ? b.discount + ' OFF' : (b.badge || '50% OFF'));
@@ -103,6 +130,9 @@ export function initHomeCategories() {
       }
       if (window.NEW_100_BESTSELLERS_CATALOG && Array.isArray(window.NEW_100_BESTSELLERS_CATALOG)) {
         window.NEW_100_BESTSELLERS_CATALOG.forEach(b => add(b, 'paid'));
+      }
+      if (window.TITAN_AUTHORS_CATALOG && Array.isArray(window.TITAN_AUTHORS_CATALOG)) {
+        window.TITAN_AUTHORS_CATALOG.forEach(b => add(b, 'free'));
       }
       if (window.ILLUSTRATED_100_BOOKS && Array.isArray(window.ILLUSTRATED_100_BOOKS)) {
         window.ILLUSTRATED_100_BOOKS.forEach(b => add(b, 'free'));
