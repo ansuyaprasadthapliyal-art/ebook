@@ -3944,21 +3944,5 @@
 
   <script type="module" src="/src/pwa/offline-manager.js"></script>
   <script type="module" src="/src/pwa/install-prompt.js"></script>
-  <!-- Wobnimo Reading Companion loaded during browser idle to ensure 0ms main thread impact -->
-  <script>
-    (function() {
-      function loadCompanion() {
-        const s = document.createElement('script');
-        s.src = '/components/reading-companion.js';
-        s.defer = true;
-        document.body.appendChild(s);
-      }
-      if ('requestIdleCallback' in window) {
-        requestIdleCallback(loadCompanion, { timeout: 3500 });
-      } else {
-        window.addEventListener('load', () => setTimeout(loadCompanion, 2000));
-      }
-    })();
-  </script>
 </body>
 </html>

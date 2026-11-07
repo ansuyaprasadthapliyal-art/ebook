@@ -86,14 +86,14 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <link rel="stylesheet" href="/styles/tactile-ui.css">
-  <script type="module" crossorigin src="/assets/main-gtv9auJT.js"></script>
+  <script type="module" crossorigin src="/assets/main-D3ezl8Mx.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="/assets/audio-controller-CTRTO9cO.js">
+  <link rel="modulepreload" crossorigin href="/assets/audio-controller-BGQ2QzB8.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-supabase-B12s50R_.js">
   <link rel="modulepreload" crossorigin href="/assets/supabase-DFjduNZR.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-three-BZ7Fr19m.js">
   <link rel="stylesheet" crossorigin href="/assets/audio-controller-DxhvvVzv.css">
-  <link rel="stylesheet" crossorigin href="/assets/main-B-I1XgQy.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-C11pc34b.css">
 </head>
 <body>
 
@@ -3949,21 +3949,5 @@
     </div>
   </div>
 
-  <!-- Wobnimo Reading Companion loaded during browser idle to ensure 0ms main thread impact -->
-  <script>
-    (function() {
-      function loadCompanion() {
-        const s = document.createElement('script');
-        s.src = '/components/reading-companion.js';
-        s.defer = true;
-        document.body.appendChild(s);
-      }
-      if ('requestIdleCallback' in window) {
-        requestIdleCallback(loadCompanion, { timeout: 3500 });
-      } else {
-        window.addEventListener('load', () => setTimeout(loadCompanion, 2000));
-      }
-    })();
-  </script>
 </body>
 </html>

@@ -765,15 +765,6 @@
     box-shadow: 0 -4px 16px rgba(0,0,0,0.04);
   }
 
-  /* Reposition Wobnimo companion dock above mobile bottom navigation bar */
-  .lirea-companion-dock {
-    bottom: 74px !important;
-    right: 12px !important;
-    transform: scale(0.85);
-    transform-origin: bottom right;
-    z-index: 9998 !important;
-  }
-
   .lma-tab {
     background: none;
     border: none;
