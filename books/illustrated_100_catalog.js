@@ -1,6 +1,7 @@
 /**
  * Liréa Books - ILLUSTRATED_100_BOOKS
  * All editions calibrated to legitimate INR paid pricing.
+ * Covers 100% self-hosted and localized to /covers/
  */
 window.ILLUSTRATED_100_BOOKS = [
   {
@@ -15,7 +16,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/19033.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/19033/pg19033.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-19033.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/19033",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -23,7 +24,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-19033.jpg"
   },
   {
     "id": "pg-12",
@@ -37,7 +39,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/12.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/12/pg12.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-12.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/12",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -45,7 +47,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-12.jpg"
   },
   {
     "id": "pg-43936",
@@ -59,7 +62,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/43936.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/43936/pg43936.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-43936.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/43936",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -67,7 +70,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-43936.jpg"
   },
   {
     "id": "pg-54",
@@ -81,7 +85,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/54.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/54/pg54.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-54.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/54",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -89,7 +93,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-54.jpg"
   },
   {
     "id": "pg-33361",
@@ -103,7 +108,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/33361.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/33361/pg33361.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-33361.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/33361",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -111,7 +116,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-33361.jpg"
   },
   {
     "id": "pg-40739",
@@ -125,7 +131,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/40739.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/40739/pg40739.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-40739.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/40739",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -133,7 +139,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-40739.jpg"
   },
   {
     "id": "pg-1332",
@@ -147,7 +154,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/1332.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/1332/pg1332.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-1332.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1332",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -155,7 +162,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 129,
     "priceBadge": "₹129",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-1332.jpg"
   },
   {
     "id": "pg-27805",
@@ -169,7 +177,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/27805.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/27805/pg27805.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-27805.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/27805",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -177,7 +185,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-27805.jpg"
   },
   {
     "id": "pg-236",
@@ -191,7 +200,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/236.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/236/pg236.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-236.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/236",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -199,7 +208,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-236.jpg"
   },
   {
     "id": "pg-37364",
@@ -213,7 +223,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/37364.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/37364/pg37364.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-37364.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/37364",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -221,7 +231,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-37364.jpg"
   },
   {
     "id": "pg-2781",
@@ -235,7 +246,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/2781.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/2781/pg2781.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-2781.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/2781",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -243,7 +254,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-2781.jpg"
   },
   {
     "id": "pg-14838",
@@ -257,7 +269,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/14838.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/14838/pg14838.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-14838.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/14838",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -265,7 +277,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 129,
     "priceBadge": "₹129",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-14838.jpg"
   },
   {
     "id": "pg-16865",
@@ -279,7 +292,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/16865.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/16865/pg16865.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-16865.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/16865",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -287,7 +300,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-16865.jpg"
   },
   {
     "id": "pg-5314",
@@ -301,7 +315,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/5314.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/5314/pg5314.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-5314.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/5314",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -309,7 +323,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-5314.jpg"
   },
   {
     "id": "pg-32572",
@@ -323,7 +338,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/32572.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/32572/pg32572.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-32572.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/32572",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -331,7 +346,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-32572.jpg"
   },
   {
     "id": "pg-128",
@@ -345,7 +361,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/128.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/128/pg128.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-128.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/128",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -353,7 +369,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-128.jpg"
   },
   {
     "id": "pg-503",
@@ -367,7 +384,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/503.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/503/pg503.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-503.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/503",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -375,7 +392,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-503.jpg"
   },
   {
     "id": "pg-30580",
@@ -389,7 +407,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/30580.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/30580/pg30580.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-30580.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/30580",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -397,7 +415,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-30580.jpg"
   },
   {
     "id": "pg-11339",
@@ -411,7 +430,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/11339.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/11339/pg11339.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-11339.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/11339",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -419,7 +438,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-11339.jpg"
   },
   {
     "id": "pg-34339",
@@ -433,7 +453,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/34339.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/34339/pg34339.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-34339.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/34339",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -441,7 +461,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-34339.jpg"
   },
   {
     "id": "pg-18614",
@@ -455,7 +476,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/18614.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/18614/pg18614.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-18614.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/18614",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -463,7 +484,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-18614.jpg"
   },
   {
     "id": "pg-30973",
@@ -477,7 +499,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/30973.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/30973/pg30973.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-30973.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/30973",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -485,7 +507,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-30973.jpg"
   },
   {
     "id": "pg-32242",
@@ -499,7 +522,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/32242.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/32242/pg32242.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-32242.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/32242",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -507,7 +530,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-32242.jpg"
   },
   {
     "id": "pg-36309",
@@ -521,7 +545,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/36309.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/36309/pg36309.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-36309.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/36309",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -529,7 +553,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-36309.jpg"
   },
   {
     "id": "pg-67098",
@@ -543,7 +568,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/67098.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/67098/pg67098.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-67098.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/67098",
     "genreGroup": "fantasy",
     "genreLabel": "Fantasy & Storybooks",
@@ -551,7 +576,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 129,
     "priceBadge": "₹129",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-67098.jpg"
   },
   {
     "id": "pg-27780",
@@ -565,7 +591,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/27780.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/27780/pg27780.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-27780.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/27780",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -573,7 +599,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-27780.jpg"
   },
   {
     "id": "pg-56562",
@@ -587,7 +614,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/56562.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/56562/pg56562.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-56562.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/56562",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -595,7 +622,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-56562.jpg"
   },
   {
     "id": "pg-2488",
@@ -609,7 +637,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/2488.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/2488/pg2488.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-2488.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/2488",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -617,7 +645,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-2488.jpg"
   },
   {
     "id": "pg-4791",
@@ -631,7 +660,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/4791.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/4791/pg4791.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-4791.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/4791",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -639,7 +668,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-4791.jpg"
   },
   {
     "id": "pg-8993",
@@ -653,7 +683,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/8993.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/8993/pg8993.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-8993.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/8993",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -661,7 +691,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-8993.jpg"
   },
   {
     "id": "pg-2083",
@@ -675,7 +706,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/2083.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/2083/pg2083.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-2083.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/2083",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -683,7 +714,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-2083.jpg"
   },
   {
     "id": "pg-16457",
@@ -697,7 +729,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/16457.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/16457/pg16457.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-16457.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/16457",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -705,7 +737,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-16457.jpg"
   },
   {
     "id": "pg-48320",
@@ -719,7 +752,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/48320.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/48320/pg48320.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-48320.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/48320",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -727,7 +760,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-48320.jpg"
   },
   {
     "id": "pg-2347",
@@ -741,7 +775,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/2347.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/2347/pg2347.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-2347.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/2347",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -749,7 +783,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-2347.jpg"
   },
   {
     "id": "pg-108",
@@ -763,7 +798,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/108.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/108/pg108.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-108.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/108",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -771,7 +806,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-108.jpg"
   },
   {
     "id": "pg-3070",
@@ -785,7 +821,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/3070.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/3070/pg3070.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-3070.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/3070",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -793,7 +829,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-3070.jpg"
   },
   {
     "id": "pg-2166",
@@ -807,7 +844,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/2166.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/2166/pg2166.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-2166.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/2166",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -815,7 +852,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-2166.jpg"
   },
   {
     "id": "pg-17157",
@@ -829,7 +867,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/17157.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/17157/pg17157.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-17157.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/17157",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -837,7 +875,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-17157.jpg"
   },
   {
     "id": "pg-70841",
@@ -851,7 +890,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/70841.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/70841/pg70841.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-70841.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/70841",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -859,7 +898,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-70841.jpg"
   },
   {
     "id": "pg-11703",
@@ -873,7 +913,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/11703.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/11703/pg11703.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-11703.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/11703",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -881,7 +921,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-11703.jpg"
   },
   {
     "id": "pg-74",
@@ -895,7 +936,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/74.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/74/pg74.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-74.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/74",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -903,7 +944,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-74.jpg"
   },
   {
     "id": "pg-76",
@@ -917,7 +959,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/76.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/76/pg76.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-76.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/76",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -925,7 +967,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-76.jpg"
   },
   {
     "id": "pg-86",
@@ -939,7 +982,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/86.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/86/pg86.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-86.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/86",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -947,7 +990,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-86.jpg"
   },
   {
     "id": "pg-10148",
@@ -961,7 +1005,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/10148.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/10148/pg10148.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-10148.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/10148",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -969,7 +1013,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-10148.jpg"
   },
   {
     "id": "pg-60184",
@@ -983,7 +1028,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/60184.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/60184/pg60184.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-60184.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/60184",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -991,7 +1036,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-60184.jpg"
   },
   {
     "id": "pg-502",
@@ -1005,7 +1051,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/502.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/502/pg502.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-502.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/502",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -1013,7 +1059,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-502.jpg"
   },
   {
     "id": "pg-1184",
@@ -1027,7 +1074,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/1184.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/1184/pg1184.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-1184.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1184",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -1035,7 +1082,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-1184.jpg"
   },
   {
     "id": "pg-18997",
@@ -1049,7 +1097,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/18997.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/18997/pg18997.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-18997.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/18997",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -1057,7 +1105,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-18997.jpg"
   },
   {
     "id": "pg-33318",
@@ -1071,7 +1120,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/33318.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/33318/pg33318.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-33318.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/33318",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -1079,7 +1128,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-33318.jpg"
   },
   {
     "id": "pg-62",
@@ -1093,7 +1143,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/62.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/62/pg62.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-62.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/62",
     "genreGroup": "adventure",
     "genreLabel": "Adventure & Sci-Fi",
@@ -1101,7 +1151,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-62.jpg"
   },
   {
     "id": "pg-45506",
@@ -1115,7 +1166,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/45506.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/45506/pg45506.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-45506.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/45506",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1123,7 +1174,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 129,
     "priceBadge": "₹129",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-45506.jpg"
   },
   {
     "id": "pg-1079",
@@ -1137,7 +1189,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/1079.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/1079/pg1079.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-1079.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1079",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1145,7 +1197,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-1079.jpg"
   },
   {
     "id": "pg-996",
@@ -1159,7 +1212,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/996.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/996/pg996.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-996.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/996",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1167,7 +1220,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-996.jpg"
   },
   {
     "id": "pg-8800",
@@ -1181,7 +1235,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/8800.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/8800/pg8800.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-8800.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/8800",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1189,7 +1243,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-8800.jpg"
   },
   {
     "id": "pg-8710",
@@ -1203,7 +1258,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/8710.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/8710/pg8710.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-8710.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/8710",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1211,7 +1266,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-8710.jpg"
   },
   {
     "id": "pg-24022",
@@ -1225,7 +1281,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/24022.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/24022/pg24022.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-24022.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/24022",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1233,7 +1289,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-24022.jpg"
   },
   {
     "id": "pg-47529",
@@ -1247,7 +1304,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/47529.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/47529/pg47529.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-47529.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/47529",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1255,7 +1312,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-47529.jpg"
   },
   {
     "id": "pg-766",
@@ -1269,7 +1327,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/766.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/766/pg766.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-766.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/766",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1277,7 +1335,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-766.jpg"
   },
   {
     "id": "pg-1400",
@@ -1291,7 +1350,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/1400.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/1400/pg1400.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-1400.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1400",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1299,7 +1358,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-1400.jpg"
   },
   {
     "id": "pg-1023",
@@ -1313,7 +1373,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/1023.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/1023/pg1023.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-1023.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1023",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1321,7 +1381,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-1023.jpg"
   },
   {
     "id": "pg-599",
@@ -1335,7 +1396,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/599.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/599/pg599.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-599.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/599",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1343,7 +1404,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-599.jpg"
   },
   {
     "id": "pg-135",
@@ -1357,7 +1419,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/135.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/135/pg135.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-135.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/135",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1365,7 +1427,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-135.jpg"
   },
   {
     "id": "pg-2610",
@@ -1379,7 +1442,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/2610.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/2610/pg2610.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-2610.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/2610",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1387,7 +1450,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-2610.jpg"
   },
   {
     "id": "pg-15",
@@ -1401,7 +1465,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/15.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/15/pg15.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-15.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/15",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1409,7 +1473,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-15.jpg"
   },
   {
     "id": "pg-42671",
@@ -1423,7 +1488,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/42671.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/42671/pg42671.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-42671.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/42671",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1431,7 +1496,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-42671.jpg"
   },
   {
     "id": "pg-1260",
@@ -1445,7 +1511,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/1260.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/1260/pg1260.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-1260.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1260",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1453,7 +1519,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-1260.jpg"
   },
   {
     "id": "pg-37106",
@@ -1467,7 +1534,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/37106.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/37106/pg37106.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-37106.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/37106",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1475,7 +1542,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-37106.jpg"
   },
   {
     "id": "pg-11860",
@@ -1489,7 +1557,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/11860.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/11860/pg11860.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-11860.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/11860",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1497,7 +1565,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-11860.jpg"
   },
   {
     "id": "pg-215",
@@ -1511,7 +1580,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/215.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/215/pg215.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-215.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/215",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1519,7 +1588,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 129,
     "priceBadge": "₹129",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-215.jpg"
   },
   {
     "id": "pg-1074",
@@ -1533,7 +1603,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/1074.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/1074/pg1074.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-1074.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1074",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1541,7 +1611,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-1074.jpg"
   },
   {
     "id": "pg-2048",
@@ -1555,7 +1626,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/2048.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/2048/pg2048.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-2048.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/2048",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1563,7 +1634,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-2048.jpg"
   },
   {
     "id": "pg-6520",
@@ -1577,7 +1649,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/6520.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/6520/pg6520.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-6520.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/6520",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1585,7 +1657,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 129,
     "priceBadge": "₹129",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-6520.jpg"
   },
   {
     "id": "pg-62514",
@@ -1599,7 +1672,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/62514.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/62514/pg62514.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-62514.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/62514",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1607,7 +1680,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-62514.jpg"
   },
   {
     "id": "pg-48511",
@@ -1621,7 +1695,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/48511.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/48511/pg48511.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-48511.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/48511",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1629,7 +1703,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-48511.jpg"
   },
   {
     "id": "pg-7128",
@@ -1643,7 +1718,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/7128.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/7128/pg7128.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-7128.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/7128",
     "genreGroup": "classics",
     "genreLabel": "World Literature",
@@ -1651,7 +1726,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-7128.jpg"
   },
   {
     "id": "pg-14474",
@@ -1665,7 +1741,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/14474.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/14474/pg14474.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-14474.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/14474",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -1673,7 +1749,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 129,
     "priceBadge": "₹129",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-14474.jpg"
   },
   {
     "id": "pg-63207",
@@ -1687,7 +1764,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/63207.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/63207/pg63207.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-63207.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/63207",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -1695,7 +1772,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-63207.jpg"
   },
   {
     "id": "pg-27900",
@@ -1709,7 +1787,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/27900.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/27900/pg27900.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-27900.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/27900",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -1717,7 +1795,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-27900.jpg"
   },
   {
     "id": "pg-16713",
@@ -1731,7 +1810,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/16713.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/16713/pg16713.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-16713.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/16713",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -1739,7 +1818,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-16713.jpg"
   },
   {
     "id": "pg-67886",
@@ -1753,7 +1833,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/67886.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/67886/pg67886.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-67886.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/67886",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -1761,7 +1841,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-67886.jpg"
   },
   {
     "id": "pg-33870",
@@ -1775,7 +1856,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/33870.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/33870/pg33870.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-33870.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/33870",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -1783,7 +1864,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-33870.jpg"
   },
   {
     "id": "pg-5614",
@@ -1797,7 +1879,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/5614.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/5614/pg5614.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-5614.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/5614",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -1805,7 +1887,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-5614.jpg"
   },
   {
     "id": "pg-5001",
@@ -1819,7 +1902,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/5001.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/5001/pg5001.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-5001.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/5001",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -1827,7 +1910,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 129,
     "priceBadge": "₹129",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-5001.jpg"
   },
   {
     "id": "pg-22764",
@@ -1841,7 +1925,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/22764.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/22764/pg22764.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-22764.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/22764",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -1849,7 +1933,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-22764.jpg"
   },
   {
     "id": "pg-1227",
@@ -1863,7 +1948,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/1227.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/1227/pg1227.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-1227.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/1227",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -1871,7 +1956,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-1227.jpg"
   },
   {
     "id": "pg-3704",
@@ -1885,7 +1971,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/3704.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/3704/pg3704.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-3704.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/3704",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -1893,7 +1979,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-3704.jpg"
   },
   {
     "id": "pg-14565",
@@ -1907,7 +1994,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/14565.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/14565/pg14565.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-14565.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/14565",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -1915,7 +2002,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-14565.jpg"
   },
   {
     "id": "pg-25438",
@@ -1929,7 +2017,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/25438.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/25438/pg25438.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-25438.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/25438",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -1937,7 +2025,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 129,
     "priceBadge": "₹129",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-25438.jpg"
   },
   {
     "id": "pg-21076",
@@ -1951,7 +2040,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/21076.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/21076/pg21076.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-21076.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/21076",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -1959,7 +2048,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-21076.jpg"
   },
   {
     "id": "pg-30541",
@@ -1973,7 +2063,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/30541.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/30541/pg30541.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-30541.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/30541",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -1981,7 +2071,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-30541.jpg"
   },
   {
     "id": "pg-8700",
@@ -1995,7 +2086,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/8700.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/8700/pg8700.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-8700.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/8700",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -2003,7 +2094,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-8700.jpg"
   },
   {
     "id": "pg-5000",
@@ -2017,7 +2109,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/5000.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/5000/pg5000.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-5000.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/5000",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -2025,7 +2117,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 199,
     "priceBadge": "₹199",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-5000.jpg"
   },
   {
     "id": "pg-15491",
@@ -2039,7 +2132,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/15491.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/15491/pg15491.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-15491.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/15491",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -2047,7 +2140,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-15491.jpg"
   },
   {
     "id": "pg-43440",
@@ -2061,7 +2155,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/43440.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/43440/pg43440.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-43440.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/43440",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -2069,7 +2163,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-43440.jpg"
   },
   {
     "id": "pg-29492",
@@ -2083,7 +2178,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/29492.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/29492/pg29492.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-29492.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/29492",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -2091,7 +2186,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-29492.jpg"
   },
   {
     "id": "pg-65993",
@@ -2105,7 +2201,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/65993.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/65993/pg65993.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-65993.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/65993",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -2113,7 +2209,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-65993.jpg"
   },
   {
     "id": "pg-18525",
@@ -2127,7 +2224,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/18525.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/18525/pg18525.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-18525.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/18525",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -2135,7 +2232,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 149,
     "priceBadge": "₹149",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-18525.jpg"
   },
   {
     "id": "pg-17405",
@@ -2149,7 +2247,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/17405.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/17405/pg17405.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-17405.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/17405",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -2157,7 +2255,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 129,
     "priceBadge": "₹129",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-17405.jpg"
   },
   {
     "id": "pg-33504",
@@ -2171,7 +2270,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/33504.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/33504/pg33504.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-33504.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/33504",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -2179,7 +2278,8 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-33504.jpg"
   },
   {
     "id": "pg-28247",
@@ -2193,7 +2293,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "tier": "paid",
     "format": "Illustrated EPUB3",
     "epubUrl": "https://www.gutenberg.org/ebooks/28247.epub3.images",
-    "coverUrl": "https://www.gutenberg.org/cache/epub/28247/pg28247.cover.medium.jpg",
+    "coverUrl": "/covers/illustrated-pg-28247.jpg",
     "gutenbergWebUrl": "https://www.gutenberg.org/ebooks/28247",
     "genreGroup": "science",
     "genreLabel": "Science & Strategy",
@@ -2201,6 +2301,7 @@ window.ILLUSTRATED_100_BOOKS = [
     "price": 179,
     "priceBadge": "₹179",
     "isPaid": true,
-    "currency": "INR"
+    "currency": "INR",
+    "cover": "/covers/illustrated-pg-28247.jpg"
   }
 ];
