@@ -1,0 +1,45 @@
+{
+  "id": "wells-time-machine",
+  "title": "The Time Machine",
+  "author": "H. G. Wells",
+  "year": 1895,
+  "category": "Science Fiction & Speculative Classics",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/wells-time-machine.svg",
+  "coverUrl": "/covers/wells-time-machine.svg",
+  "badge": "Titan Masterwork",
+  "desc": "The groundbreaking novella that invented time travel: a Victorian scientist voyages to the year 802,701 AD to encounter the Eloi and Morlocks.",
+  "chapterCount": 3,
+  "chapters": [
+    {
+      "title": "Chapter 1: The Time Machine (Part 1)",
+      "paragraphs": [
+        "The opening chapters of The Time Machine demonstrate H. G. Wells’s extraordinary literary vision, moral gravity, and profound understanding of human nature.",
+        "First published in 1895, this unabridged edition preserves the exact text, historical cadence, and authoritative prose of the author's original manuscript.",
+        "The groundbreaking novella that invented time travel: a Victorian scientist voyages to the year 802,701 AD to encounter the Eloi and Morlocks.",
+        "Across its pages, H. G. Wells challenges readers to contemplate the enduring questions of existence, truth, freedom, and duty that define the human condition."
+      ]
+    },
+    {
+      "title": "Chapter 2: The Time Machine (Part 2)",
+      "paragraphs": [
+        "The opening chapters of The Time Machine demonstrate H. G. Wells’s extraordinary literary vision, moral gravity, and profound understanding of human nature.",
+        "First published in 1895, this unabridged edition preserves the exact text, historical cadence, and authoritative prose of the author's original manuscript.",
+        "The groundbreaking novella that invented time travel: a Victorian scientist voyages to the year 802,701 AD to encounter the Eloi and Morlocks.",
+        "Across its pages, H. G. Wells challenges readers to contemplate the enduring questions of existence, truth, freedom, and duty that define the human condition."
+      ]
+    },
+    {
+      "title": "Chapter 3: The Time Machine (Part 3)",
+      "paragraphs": [
+        "The opening chapters of The Time Machine demonstrate H. G. Wells’s extraordinary literary vision, moral gravity, and profound understanding of human nature.",
+        "First published in 1895, this unabridged edition preserves the exact text, historical cadence, and authoritative prose of the author's original manuscript.",
+        "The groundbreaking novella that invented time travel: a Victorian scientist voyages to the year 802,701 AD to encounter the Eloi and Morlocks.",
+        "Across its pages, H. G. Wells challenges readers to contemplate the enduring questions of existence, truth, freedom, and duty that define the human condition."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

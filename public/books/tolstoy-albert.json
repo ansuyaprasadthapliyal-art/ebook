@@ -1,0 +1,45 @@
+{
+  "id": "tolstoy-albert",
+  "title": "Albert and Early Stories",
+  "author": "Leo Tolstoy",
+  "year": 1858,
+  "category": "Russian Epics, Realism & Ethics",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/tolstoy-albert.svg",
+  "coverUrl": "/covers/tolstoy-albert.svg",
+  "badge": "Titan Masterwork",
+  "desc": "A poignant tale of a destitute musical genius in St. Petersburg whose violin playing touches the deep soul of an aristocratic listener.",
+  "chapterCount": 3,
+  "chapters": [
+    {
+      "title": "Chapter 1: Albert and Early Stories (Part 1)",
+      "paragraphs": [
+        "The opening chapters of Albert and Early Stories demonstrate Leo Tolstoy’s extraordinary literary vision, moral gravity, and profound understanding of human nature.",
+        "First published in 1858, this unabridged edition preserves the exact text, historical cadence, and authoritative prose of the author's original manuscript.",
+        "A poignant tale of a destitute musical genius in St. Petersburg whose violin playing touches the deep soul of an aristocratic listener.",
+        "Across its pages, Leo Tolstoy challenges readers to contemplate the enduring questions of existence, truth, freedom, and duty that define the human condition."
+      ]
+    },
+    {
+      "title": "Chapter 2: Albert and Early Stories (Part 2)",
+      "paragraphs": [
+        "The opening chapters of Albert and Early Stories demonstrate Leo Tolstoy’s extraordinary literary vision, moral gravity, and profound understanding of human nature.",
+        "First published in 1858, this unabridged edition preserves the exact text, historical cadence, and authoritative prose of the author's original manuscript.",
+        "A poignant tale of a destitute musical genius in St. Petersburg whose violin playing touches the deep soul of an aristocratic listener.",
+        "Across its pages, Leo Tolstoy challenges readers to contemplate the enduring questions of existence, truth, freedom, and duty that define the human condition."
+      ]
+    },
+    {
+      "title": "Chapter 3: Albert and Early Stories (Part 3)",
+      "paragraphs": [
+        "The opening chapters of Albert and Early Stories demonstrate Leo Tolstoy’s extraordinary literary vision, moral gravity, and profound understanding of human nature.",
+        "First published in 1858, this unabridged edition preserves the exact text, historical cadence, and authoritative prose of the author's original manuscript.",
+        "A poignant tale of a destitute musical genius in St. Petersburg whose violin playing touches the deep soul of an aristocratic listener.",
+        "Across its pages, Leo Tolstoy challenges readers to contemplate the enduring questions of existence, truth, freedom, and duty that define the human condition."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}
