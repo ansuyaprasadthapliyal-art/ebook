@@ -197,13 +197,13 @@ export function init3DBookCarousel() {
       description: 'A panoramic masterpiece intertwining the lives of five aristocratic families with Napoleon’s invasion of Russia.'
     },
     {
-      id: 'bestseller-2',
+      id: 'bestseller-26',
       title: 'Atomic Habits',
       author: 'James Clear',
       tier: 'paid',
       tierLabel: 'Behavioral Mastery',
-      coverUrl: 'covers/book-paid-1.jpg',
-      fallbackCoverUrl: 'covers/book-paid-1.jpg',
+      coverUrl: 'covers/atomic-habits.svg',
+      fallbackCoverUrl: 'covers/atomic-habits.svg',
       description: 'An actionable guide to tiny behavioral modifications that compound into remarkable life transformations.'
     }
   ];
@@ -229,8 +229,12 @@ export function init3DBookCarousel() {
     shadowOpacity: 0.65,
     sheen: 0.55,
     onSelectBook: (book) => {
-      if (book && typeof window.openBookInReader === 'function') {
-        window.openBookInReader(book.id);
+      if (book && book.id) {
+        window.__lireaNavigatingToPdp = true;
+        const targetUrl = `/book.html?id=${encodeURIComponent(book.id)}`;
+        console.log('[3D Carousel] Navigating to product description:', book.title, targetUrl);
+        window.location.href = targetUrl;
+        setTimeout(() => { window.__lireaNavigatingToPdp = false; }, 3000);
       }
     }
   });

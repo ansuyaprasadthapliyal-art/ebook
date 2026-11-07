@@ -1989,6 +1989,27 @@ function isBookOwned(bookId) {
   }
   return Array.isArray(purchasedBookIds) && purchasedBookIds.includes(bookId);
 }
+window.isBookOwned = isBookOwned;
+
+function isBookPaid(bookOrId) {
+  if (!bookOrId) return false;
+  const id = typeof bookOrId === 'object' ? String(bookOrId.id || '') : String(bookOrId || '');
+  if (!id) return false;
+  if (id.startsWith('pg-') || id.startsWith('book-free-') || id.startsWith('comic-')) return false;
+  const b = typeof bookOrId === 'object' ? bookOrId : (
+    (typeof libraryBooks !== 'undefined' ? libraryBooks.find(x => x.id === id) : null) ||
+    (typeof window !== 'undefined' && window.libraryBooks ? window.libraryBooks.find(x => x.id === id) : null)
+  );
+  if (b && (b.isImported || b.tier === 'free' || b.price === 'FREE' || b.isPaid === false)) return false;
+  if (id === 'book-focus-architecture') return true;
+  if (typeof PREMIER_PRICE_MAP !== 'undefined' && PREMIER_PRICE_MAP[id]) return true;
+  if (b) {
+    if (b.tier === 'paid' || b.isPaid === true) return true;
+    if (b.price && b.price !== 'FREE' && b.price !== '0' && b.price !== 'Free' && !String(b.price).toLowerCase().includes('free')) return true;
+  }
+  return false;
+}
+window.isBookPaid = isBookPaid;
 
 function recordRecentBook(bookId) {
   if (!bookId) return;
@@ -2521,21 +2542,22 @@ function completeGoogleSignIn(name, email, phone = '', countryCode = '', phoneNu
   deviceSavedPasswords[cleanEmail] = 'google-oauth-verified';
   saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);
 
-  // Merge purchased Paid Books & reading progress from account vault
+  // Load isolated purchased Paid Books & reading progress from account vault
   const vaultKey = getAccountVaultKey(cleanEmail);
   const existingVault = loadJSON(vaultKey, null);
   const accOwned = existingAcc && Array.isArray(existingAcc.purchasedBookIds) ? existingAcc.purchasedBookIds : [];
   const vaultOwned = existingVault && Array.isArray(existingVault.purchasedBookIds) ? existingVault.purchasedBookIds : [];
-  purchasedBookIds = Array.from(new Set([...accOwned, ...vaultOwned, ...purchasedBookIds]));
+  purchasedBookIds = Array.from(new Set([...accOwned, ...vaultOwned]));
 
-  if (existingAcc && existingAcc.readingProgress && typeof existingAcc.readingProgress === 'object') {
-    readingProgress = { ...readingProgress, ...existingAcc.readingProgress };
-    saveJSON(STORAGE_KEYS.progress, readingProgress);
-  }
-  if (existingAcc && Array.isArray(existingAcc.recentBookIds) && existingAcc.recentBookIds.length > 0) {
-    recentBookIds = Array.from(new Set([...existingAcc.recentBookIds, ...recentBookIds])).slice(0, 20);
-    saveJSON(STORAGE_KEYS.recentBooks, recentBookIds);
-  }
+  readingProgress = (existingAcc && existingAcc.readingProgress && typeof existingAcc.readingProgress === 'object')
+    ? { ...existingAcc.readingProgress }
+    : {};
+  saveJSON(STORAGE_KEYS.progress, readingProgress);
+
+  recentBookIds = (existingAcc && Array.isArray(existingAcc.recentBookIds))
+    ? [...existingAcc.recentBookIds].slice(0, 20)
+    : [];
+  saveJSON(STORAGE_KEYS.recentBooks, recentBookIds);
 
   const trustedDevices = {
     ...((existingAcc && existingAcc.trustedDevices) || {}),
@@ -2574,12 +2596,22 @@ function completeGoogleSignIn(name, email, phone = '', countryCode = '', phoneNu
 
   saveJSON(STORAGE_KEYS.currentUser, currentUser);
   saveJSON('lirea_active_google_account_v1', currentUser);
+  const userBookmarksKey = `lirea_bookmarks_${generatedId}`;
+  const userHighlightsKey = `lirea_highlights_${generatedId}`;
+  bookmarks = loadJSON(userBookmarksKey, []);
+  highlightsAndNotes = loadJSON(userHighlightsKey, []);
+  saveJSON(STORAGE_KEYS.bookmarks, bookmarks);
+  saveJSON(STORAGE_KEYS.highlights, highlightsAndNotes);
   if (typeof window !== 'undefined') {
     window.currentUser = currentUser;
     if (window.__lireaGoogleAuth) {
-      window.__lireaGoogleAuth.currentUser = currentUser;
-      window.__lireaGoogleAuth._saveActiveAccount(currentUser);
-      window.__lireaGoogleAuth.renderSwitcherUI();
+      if (typeof window.__lireaGoogleAuth.registerAndActivateAccount === 'function') {
+        window.__lireaGoogleAuth.registerAndActivateAccount(currentUser);
+      } else {
+        window.__lireaGoogleAuth.currentUser = currentUser;
+        window.__lireaGoogleAuth._saveActiveAccount(currentUser);
+        window.__lireaGoogleAuth.renderSwitcherUI();
+      }
     }
   }
   saveUserPurchasedBooks();
@@ -4370,7 +4402,12 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
     return `Chapter ${cIdx + 1}`;
   }
 
-  chapters.forEach((chap, cIdx) => {
+  const isPaidBookForPaging = typeof isBookPaid === 'function' ? isBookPaid(book) : (book && book.tier === 'paid');
+  const isOwnedBookForPaging = typeof isBookOwned === 'function' ? isBookOwned(book.id) : false;
+  const isSamplePreviewForPaging = isPaidBookForPaging && !isOwnedBookForPaging;
+
+  const chaptersToProcess = isSamplePreviewForPaging ? chapters.slice(0, 2) : chapters;
+  chaptersToProcess.forEach((chap, cIdx) => {
     let rawChapTitle = String(chap.title || '').trim()
       .replace(/\[\d+\]/g, '')
       .replace(/\s*--\s*/g, ' \u2014 ');
@@ -4679,6 +4716,18 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
     runningHeader: '',
     searchText: `Finis Colophon ${book.title} ${book.author}`
   });
+
+  if (isSamplePreviewForPaging) {
+    pages.push({
+      pageNumber: pages.length + 1,
+      type: 'sample-paywall-teaser',
+      chapterIndex: 9999,
+      chapterTitle: 'End of Sample Preview',
+      runningHeader: 'Liréa Sample Edition',
+      searchText: 'End of sample preview Buy full edition to unlock all chapters',
+      blocks: []
+    });
+  }
 
   book.pages = pages;
   book.toc = toc;
@@ -5330,9 +5379,17 @@ async function ensureFullBookLoaded(book, desiredPage = null) {
       } else {
         const map = window.LIREA_BOOK_FULLTEXT_MAP || (typeof LIREA_BOOK_FULLTEXT_MAP !== 'undefined' ? LIREA_BOOK_FULLTEXT_MAP : null);
         const targetFile = (map && map[book.id]) || (book.fullTextFile || `${book.id}.json`);
-        let resp = await fetch(`books/${targetFile}?v=v121_fast`);
+        
+        let entitlementToken = '';
+        try { entitlementToken = localStorage.getItem(`lirea_token_${book.id}`) || ''; } catch (_) {}
+        const userEmail = (currentUser && currentUser.email) || '';
+        const fetchHeaders = {};
+        if (entitlementToken) fetchHeaders['x-lirea-entitlement'] = entitlementToken;
+        if (userEmail) fetchHeaders['x-lirea-user-email'] = userEmail;
+
+        let resp = await fetch(`books/${targetFile}?v=v121_fast`, { headers: fetchHeaders });
         if (!resp.ok && targetFile !== `${book.id}.json`) {
-          resp = await fetch(`books/${book.id}.json?v=v121_fast`);
+          resp = await fetch(`books/${book.id}.json?v=v121_fast`, { headers: fetchHeaders });
         }
         if (resp && resp.ok) {
           let rawText = await resp.text();
@@ -5855,7 +5912,16 @@ function getRenderedPageContentHTML(book, pageNumber) {
 
   let html = '';
 
-  if (pageObj.type === 'blank-verso') {
+  if (pageObj.type === 'sample-paywall-teaser') {
+    return `
+      <div class="lirea-sample-lock-stage" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:360px;text-align:center;padding:32px 24px;box-sizing:border-box;">
+        <div style="width:64px;height:64px;border-radius:50%;background:#fee2e2;color:#ef4444;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:18px;box-shadow:0 6px 16px rgba(239,68,68,0.18);">🔒</div>
+        <h2 style="font-family:'Literata',Georgia,serif;font-size:1.45rem;font-weight:700;color:var(--text-heading,#111827);margin:0 0 10px 0;">End of Free Sample</h2>
+        <p style="font-size:0.95rem;color:var(--text-muted,#6b7280);line-height:1.6;max-width:320px;margin:0 0 24px 0;">You have finished the free sample preview. Unlock the full edition to read all remaining chapters.</p>
+        <button type="button" class="gpb-btn-primary" onclick="if(typeof window.showReaderSamplePaywall==='function') window.showReaderSamplePaywall(window.currentBook);" style="padding:12px 28px;background:#4f46e5;color:#ffffff;border:none;border-radius:24px;font-size:0.95rem;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(79,70,229,0.35);">Unlock Full Edition (${escapeHTML(String(book.price || '₹149.00'))})</button>
+      </div>
+    `;
+  } else if (pageObj.type === 'blank-verso') {
     html = `<div class="lirea-empty-leaf"></div>`;
   } else if (pageObj.type === 'cover') {
     if (typeof window.renderCleanAuthenticCoverHTML === 'function') {
@@ -6395,9 +6461,11 @@ function renderCurrentBookView() {
   currentChapterIndex = activePageObj && activePageObj.chapterIndex >= 0 ? activePageObj.chapterIndex : 0;
 
   // Google Play Books Sample Preview Enforcement (Paid Books Only - Free Books Never Paywalled)
-  const isPaidCurrentBook = currentBook && currentBook.tier === 'paid' && !String(currentBook.id).startsWith('pg-') && !String(currentBook.id).startsWith('book-free-');
-  if (isPaidCurrentBook && window.__lireaSampleMode && !((typeof isBookOwned === 'function' ? isBookOwned(currentBook.id) : (Array.isArray(purchasedBookIds) && purchasedBookIds.includes(currentBook.id))))) {
-    if (currentChapterIndex >= 2 && typeof window.showReaderSamplePaywall === 'function') {
+  const isPaidCurrentBook = typeof isBookPaid === 'function' ? isBookPaid(currentBook) : (currentBook && currentBook.tier === 'paid');
+  const isOwnedCurrentBook = typeof isBookOwned === 'function' ? isBookOwned(currentBook?.id) : false;
+  if (isPaidCurrentBook && !isOwnedCurrentBook) {
+    const isTeaser = activePageObj && activePageObj.type === 'sample-paywall-teaser';
+    if ((currentChapterIndex >= 2 || isTeaser) && typeof window.showReaderSamplePaywall === 'function') {
       window.showReaderSamplePaywall(currentBook);
     }
   }
@@ -6551,7 +6619,10 @@ async function openBookInReader(bookOrId, targetPageNum = null) {
     }
   }
 
-  const isFreeBook = Boolean(isVip || !book || book.tier !== 'paid' || book.price === 'FREE' || String(bookId).startsWith('pg-') || String(bookId).startsWith('book-free-') || String(bookId).startsWith('comic-'));
+  const isPaidBookObj = typeof isBookPaid === 'function' ? isBookPaid(book || bookId) : false;
+  const isOwnedBookObj = typeof isBookOwned === 'function' ? isBookOwned(book ? book.id : bookId) : false;
+  const isFreeBook = !isPaidBookObj || isOwnedBookObj || isVip;
+
   if (isFreeBook) {
     window.__lireaSampleMode = false;
     isSample = false;
@@ -6561,6 +6632,23 @@ async function openBookInReader(bookOrId, targetPageNum = null) {
     if (paywall) paywall.style.display = 'none';
     const readerModal = document.getElementById('reader-modal');
     if (readerModal) readerModal.classList.remove('is-sample');
+  } else {
+    // AUTOMATICALLY ENFORCE SAMPLE MODE ON UNPURCHASED PAID BOOKS
+    window.__lireaSampleMode = true;
+    isSample = true;
+    const banner = document.getElementById('reader-sample-banner');
+    if (banner) {
+      banner.style.display = 'flex';
+      const sampleTitle = document.getElementById('reader-sample-banner-title');
+      if (sampleTitle) sampleTitle.textContent = `${book ? book.title : 'Book'} (Free Sample Preview)`;
+    }
+    const readerModal = document.getElementById('reader-modal');
+    if (readerModal) readerModal.classList.add('is-sample');
+
+    // Never allow URL jumping past sample range on unowned books
+    if (targetPageNum !== null && targetPageNum > 15) {
+      targetPageNum = 1;
+    }
   }
   const isImported = Boolean(book && book.isImported);
   const isComicBook = Boolean(book && (String(book.id).startsWith('comic-') || book.isComic));
@@ -6836,6 +6924,16 @@ function renderTOC() {
     btn.addEventListener('click', () => {
       const targetPage = Number(btn.getAttribute('data-toc-page')) || 1;
       const cIdx = btn.getAttribute('data-chapter-index');
+
+      const isPaid = typeof isBookPaid === 'function' ? isBookPaid(currentBook) : false;
+      const isOwned = typeof isBookOwned === 'function' ? isBookOwned(currentBook?.id) : false;
+      if (isPaid && !isOwned && (Number(cIdx) >= 2 || Number(cIdx) === 9999)) {
+        if (typeof window.showReaderSamplePaywall === 'function') {
+          window.showReaderSamplePaywall(currentBook);
+        }
+        return;
+      }
+
       closeAllReaderPanels();
       hideReaderHud();
       if (isNewReader && cIdx !== null && typeof window.__lireaNewReaderGoToChapter === 'function') {
@@ -9767,10 +9865,11 @@ function navigateToPage(targetPageNum, direction = 'next') {
   if (clampedTarget === currentPageNumber) return;
 
   // Google Play Books Sample Preview Enforcement (Paid Books Only - Free Books Never Paywalled)
-  const isPaidNavBook = currentBook && currentBook.tier === 'paid' && !String(currentBook.id).startsWith('pg-') && !String(currentBook.id).startsWith('book-free-');
-  if (isPaidNavBook && window.__lireaSampleMode && !((typeof isBookOwned === 'function' ? isBookOwned(currentBook.id) : (Array.isArray(purchasedBookIds) && purchasedBookIds.includes(currentBook.id))))) {
+  const isPaidNavBook = typeof isBookPaid === 'function' ? isBookPaid(currentBook) : (currentBook && currentBook.tier === 'paid');
+  const isOwnedNav = typeof isBookOwned === 'function' ? isBookOwned(currentBook?.id) : false;
+  if (isPaidNavBook && !isOwnedNav) {
     const targetPageObj = currentBook.pages[clampedTarget - 1];
-    if (targetPageObj && targetPageObj.chapterIndex >= 2) {
+    if (targetPageObj && (targetPageObj.chapterIndex >= 2 || targetPageObj.type === 'sample-paywall-teaser')) {
       if (typeof window.showReaderSamplePaywall === 'function') {
         window.showReaderSamplePaywall(currentBook);
       }
@@ -15789,9 +15888,10 @@ window.__lireaSyncHostUser = (userObj) => {
   if (userObj && userObj.email) {
     const cleanEmail = normalizeEmail(userObj.email);
     const existingAcc = accountsDb[cleanEmail] || {};
+    const finalUid = userObj.id || existingAcc.id || deriveDeterministicUserId(cleanEmail);
     accountsDb[cleanEmail] = {
       ...existingAcc,
-      id: userObj.id || existingAcc.id,
+      id: finalUid,
       name: userObj.name || existingAcc.name || cleanEmail.split('@')[0] || 'Reader',
       email: cleanEmail,
       picture: userObj.picture || existingAcc.picture || '',
@@ -15803,10 +15903,47 @@ window.__lireaSyncHostUser = (userObj) => {
       updatedAt: new Date().toISOString()
     };
     saveJSON(STORAGE_KEYS.accountsDb, accountsDb);
+
+    // Load isolated purchased books for the switched account
+    const vaultKey = getAccountVaultKey(cleanEmail);
+    const existingVault = loadJSON(vaultKey, null);
+    const accOwned = existingAcc && Array.isArray(existingAcc.purchasedBookIds) ? existingAcc.purchasedBookIds : [];
+    const vaultOwned = existingVault && Array.isArray(existingVault.purchasedBookIds) ? existingVault.purchasedBookIds : [];
+    purchasedBookIds = Array.from(new Set([...accOwned, ...vaultOwned]));
+    saveUserPurchasedBooks();
+
+    // Load isolated reading progress for the switched account
+    readingProgress = (existingAcc && existingAcc.readingProgress && typeof existingAcc.readingProgress === 'object')
+      ? { ...existingAcc.readingProgress }
+      : {};
+    saveJSON(STORAGE_KEYS.progress, readingProgress);
+
+    // Load isolated recent books
+    recentBookIds = (existingAcc && Array.isArray(existingAcc.recentBookIds))
+      ? [...existingAcc.recentBookIds].slice(0, 20)
+      : [];
+    saveJSON(STORAGE_KEYS.recentBooks, recentBookIds);
+
+    // Load isolated bookmarks and highlights
+    const userBookmarksKey = `lirea_bookmarks_${finalUid}`;
+    const userHighlightsKey = `lirea_highlights_${finalUid}`;
+    bookmarks = loadJSON(userBookmarksKey, []);
+    highlightsAndNotes = loadJSON(userHighlightsKey, []);
+    saveJSON(STORAGE_KEYS.bookmarks, bookmarks);
+    saveJSON(STORAGE_KEYS.highlights, highlightsAndNotes);
+
     closeGoogleAuthGate();
     if (typeof window !== 'undefined' && window.__lireaAvatarManager) {
       window.__lireaAvatarManager.checkLoginOnboarding(userObj);
     }
+  } else {
+    purchasedBookIds = [];
+    readingProgress = {};
+    recentBookIds = [];
+    bookmarks = [];
+    highlightsAndNotes = [];
+    saveJSON(STORAGE_KEYS.bookmarks, []);
+    saveJSON(STORAGE_KEYS.highlights, []);
   }
   renderBookshelf();
   renderContinueBanner();

@@ -221,6 +221,15 @@ export class ModularReaderEngine {
 
     this.gestureController.attach(readerModal);
 
+    const isPaid = typeof window.isBookPaid === 'function' ? window.isBookPaid(book) : false;
+    const isOwned = typeof window.isBookOwned === 'function' ? window.isBookOwned(book?.id) : false;
+    if (isPaid && !isOwned) {
+      window.__lireaSampleMode = true;
+      if (typeof targetLocation === 'number' && targetLocation > 15) {
+        targetLocation = 1;
+      }
+    }
+
     // Initial Layout & Cooperative Pagination
     const scrollArea = document.getElementById('reader-scroll-area');
     const width = scrollArea?.clientWidth || window.innerWidth;
@@ -338,9 +347,24 @@ export class ModularReaderEngine {
 
   goToPage(pageNum) {
     if (!this.computedPages || this.computedPages.length === 0) return;
+    const book = this.currentBook;
+    const isPaid = typeof window.isBookPaid === 'function' ? window.isBookPaid(book) : false;
+    const isOwned = typeof window.isBookOwned === 'function' ? window.isBookOwned(book?.id) : false;
+
     const clampedPage = Math.max(1, Math.min(this.computedPages.length, pageNum));
     const targetIdx = this.computedPages.findIndex(p => p.pageNumber === clampedPage);
-    this.currentPageIndex = targetIdx !== -1 ? targetIdx : (clampedPage - 1);
+    const resolvedIdx = targetIdx !== -1 ? targetIdx : (clampedPage - 1);
+
+    if (isPaid && !isOwned) {
+      const targetPageObj = this.computedPages[resolvedIdx];
+      if (targetPageObj && (targetPageObj.chapterIndex >= 2 || targetPageObj.type === 'sample-paywall-teaser')) {
+        if (typeof window.showReaderSamplePaywall === 'function') {
+          window.showReaderSamplePaywall(book);
+        }
+        return;
+      }
+    }
+    this.currentPageIndex = resolvedIdx;
 
     const curPage = this.computedPages[this.currentPageIndex];
     if (curPage) {
@@ -372,6 +396,15 @@ export class ModularReaderEngine {
 
   goToChapter(chapterIndex) {
     if (!this.computedPages || this.computedPages.length === 0) return;
+    const book = this.currentBook;
+    const isPaid = typeof window.isBookPaid === 'function' ? window.isBookPaid(book) : false;
+    const isOwned = typeof window.isBookOwned === 'function' ? window.isBookOwned(book?.id) : false;
+    if (isPaid && !isOwned && chapterIndex >= 2) {
+      if (typeof window.showReaderSamplePaywall === 'function') {
+        window.showReaderSamplePaywall(book);
+      }
+      return;
+    }
     const foundIdx = this.computedPages.findIndex(p => p.chapterIndex === chapterIndex);
     const targetPage = foundIdx !== -1 ? (foundIdx + 1) : 1;
     this.goToPage(targetPage);
@@ -420,8 +453,11 @@ export class ModularReaderEngine {
 
   triggerTurnAnimation(direction = 'next') {
     const bridge = this.getBridge();
-    delete book._paginationSignature;
-    delete book._cachedPagination;
+    const book = this.currentBook;
+    if (book) {
+      delete book._paginationSignature;
+      delete book._cachedPagination;
+    }
     const settings = bridge ? bridge.getReaderSettings() : {};
     const animMode = getEffectiveAnimationMode(settings, this.layoutState?.isTwoPage);
 
@@ -457,7 +493,21 @@ export class ModularReaderEngine {
     const book = this.currentBook;
     if (!book || !this.computedPages.length) return;
 
+    const isPaid = typeof window.isBookPaid === 'function' ? window.isBookPaid(book) : false;
+    const isOwned = typeof window.isBookOwned === 'function' ? window.isBookOwned(book.id) : false;
     const step = (this.layoutState && this.layoutState.isTwoPage) ? 2 : 1;
+
+    if (isPaid && !isOwned) {
+      const nextIdx = this.currentPageIndex + step;
+      const targetPageObj = this.computedPages[nextIdx];
+      if (targetPageObj && (targetPageObj.chapterIndex >= 2 || targetPageObj.type === 'sample-paywall-teaser')) {
+        if (typeof window.showReaderSamplePaywall === 'function') {
+          window.showReaderSamplePaywall(book);
+        }
+        return;
+      }
+    }
+
     if (this.currentPageIndex + step < this.computedPages.length) {
       this.currentPageIndex += step;
     } else {

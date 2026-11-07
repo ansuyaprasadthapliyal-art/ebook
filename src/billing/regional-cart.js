@@ -532,7 +532,7 @@ export function launchRazorpayPayment({
 
   const keyId = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_RAZORPAY_KEY_ID) ||
     (typeof window !== 'undefined' && (window.__VITE_RAZORPAY_KEY_ID || window.__RAZORPAY_KEY_ID)) ||
-    'rzp_test_TvJtweamIJ9PTu';
+    'rzp_live_TvftUjJp7RHhz6';
 
   if (typeof window.showGpbToast === 'function') {
     window.showGpbToast('Initiating secure Razorpay checkout...');
@@ -561,7 +561,7 @@ export function launchRazorpayPayment({
     .then((orderData) => {
       // STEP 2: FRONTEND - Open Razorpay Modal (with order_id if generated)
       const options = {
-        key: keyId,
+        key: orderData?.key_id || keyId,
         amount: orderData?.amount || finalSubunitAmount,
         currency: orderData?.currency || currencyCode,
         ...(orderData?.order_id ? { order_id: orderData.order_id } : {}),
@@ -598,6 +598,9 @@ export function launchRazorpayPayment({
               if (!purchased.includes(id)) {
                 purchased.push(id);
               }
+              if (verifyData && verifyData.entitlement_token) {
+                try { localStorage.setItem('lirea_token_' + id, verifyData.entitlement_token); } catch (_) {}
+              }
             });
             window.purchasedBookIds = purchased;
 
@@ -611,12 +614,27 @@ export function launchRazorpayPayment({
             bookIds.forEach((id) => removeFromCart(id));
 
             // Dismiss sample mode if active
-            if (window.__lireaSampleMode) {
-              window.__lireaSampleMode = false;
-              const banner = document.getElementById('reader-sample-banner');
-              if (banner) banner.style.display = 'none';
-              const paywall = document.getElementById('reader-sample-paywall');
-              if (paywall) paywall.style.display = 'none';
+            window.__lireaSampleMode = false;
+            const banner = document.getElementById('reader-sample-banner');
+            if (banner) banner.style.display = 'none';
+            const paywall = document.getElementById('reader-sample-paywall');
+            if (paywall) paywall.style.display = 'none';
+            const readerModal = document.getElementById('reader-modal');
+            if (readerModal) readerModal.classList.remove('is-sample');
+
+            // Instantly unblock and re-paginate full edition if currently in reader
+            if (window.currentBook && bookIds.includes(window.currentBook.id)) {
+              delete window.currentBook._paginationSignature;
+              delete window.currentBook.pages;
+              if (typeof window.ensureBookPagesBuilt === 'function') {
+                window.ensureBookPagesBuilt(window.currentBook, true);
+              }
+              if (typeof window.renderCurrentBookView === 'function') {
+                window.renderCurrentBookView();
+              }
+              if (typeof window.renderTOC === 'function') {
+                window.renderTOC();
+              }
             }
 
             if (typeof window.showGpbToast === 'function') {
@@ -755,10 +773,14 @@ export function checkoutCart() {
 // GOOGLE PLAY BOOKS "READ SAMPLE" ENGINE
 // ========================================================
 export function openBookSample(bookId) {
-  const books = window.libraryBooks || [];
-  let book = books.find(b => b.id === bookId);
-  if (!book && (bookId === 'book-focus-architecture' || !bookId)) {
-    book = books[0] || { id: 'book-focus-architecture', title: 'The Architecture of Focus & Deep Mind', author: 'Liréa Research Editorial', price: '$12.99' };
+  if (!bookId) return;
+  let book = (window.libraryBooks || []).find(b => b.id === bookId) ||
+             (window.BESTSELLER_100_BOOKS || []).find(b => b.id === bookId) ||
+             (window.NEW_100_BESTSELLERS_CATALOG || []).find(b => b.id === bookId) ||
+             (window.FREE_PAID_BOOKS_COLLECTION || []).find(b => b.id === bookId) ||
+             (window.PAID_BOOKS_CATALOG || []).find(b => b.id === bookId);
+  if (!book && bookId === 'book-focus-architecture') {
+    book = { id: 'book-focus-architecture', title: 'The Attention Advantage', author: 'Shivam Thapliyal', price: '₹399.00' };
   }
   if (!book) return;
 
@@ -1118,17 +1140,23 @@ export function initRegionalCartModule() {
 
   // Intercept clicks on books for sample, cart, buy, and wish actions
   document.addEventListener('click', (e) => {
-    const card = e.target.closest('.book-card');
+    const card = e.target.closest('.book-card, .lirea-ecom-card, [data-book-id]');
     const spotlightCard = e.target.closest('.gpb-spotlight-card');
     const actionEl = e.target.closest('[data-action]');
     if (!card && !spotlightCard && !actionEl) return;
 
-    const bookId = actionEl?.getAttribute('data-book-id') || card?.getAttribute('data-book-id') || spotlightCard?.getAttribute('data-book-id') || 'book-focus-architecture';
-    const books = window.libraryBooks || [];
-    let book = books.find(b => b.id === bookId);
-    if (!book && (bookId === 'book-focus-architecture' || !bookId)) {
-      book = books[0] || { id: 'book-focus-architecture', title: 'The Architecture of Focus & Deep Mind', author: 'Liréa Research Editorial', price: '$12.99' };
+    const bookId = actionEl?.getAttribute('data-book-id') || card?.getAttribute('data-book-id') || spotlightCard?.getAttribute('data-book-id');
+    if (!bookId) return;
+
+    let book = (window.libraryBooks || []).find(b => b.id === bookId) ||
+               (window.BESTSELLER_100_BOOKS || []).find(b => b.id === bookId) ||
+               (window.NEW_100_BESTSELLERS_CATALOG || []).find(b => b.id === bookId) ||
+               (window.FREE_PAID_BOOKS_COLLECTION || []).find(b => b.id === bookId) ||
+               (window.PAID_BOOKS_CATALOG || []).find(b => b.id === bookId);
+    if (!book && bookId === 'book-focus-architecture') {
+      book = { id: 'book-focus-architecture', title: 'The Attention Advantage', author: 'Shivam Thapliyal', price: '₹399.00' };
     }
+    if (!book) return;
 
     const cardMenuBtn = e.target.closest('[data-action="card-menu"]');
     if (cardMenuBtn) {

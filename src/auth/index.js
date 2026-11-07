@@ -564,13 +564,15 @@ export class LireaGoogleAuthManager {
     );
     const redirectTo = this.getOAuthRedirectUrl();
     const options = {
-      redirectTo
+      redirectTo,
+      queryParams: {
+        prompt: 'select_account',
+        access_type: 'offline',
+        ...(extraOptions?.queryParams && typeof extraOptions.queryParams === 'object' ? extraOptions.queryParams : {})
+      }
     };
     if (skipRedirect) {
       options.skipBrowserRedirect = true;
-    }
-    if (extraOptions?.queryParams && typeof extraOptions.queryParams === 'object') {
-      options.queryParams = extraOptions.queryParams;
     }
 
     const oauthPayload = {
@@ -1429,28 +1431,47 @@ export class LireaGoogleAuthManager {
 
     // Listen to Supabase Auth state changes (including returning from Google OAuth redirect)
     if (supabase && supabase.auth) {
+      const isOAuthCallback = typeof window !== 'undefined' && (
+        (window.location.hash && window.location.hash.includes('access_token=')) ||
+        (window.location.search && window.location.search.includes('code='))
+      );
+
       supabase.auth.onAuthStateChange((event, session) => {
         if (
-          (event === 'INITIAL_SESSION' || event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') &&
+          (event === 'SIGNED_IN' || event === 'USER_UPDATED') &&
           session?.user
         ) {
           this.handleSupabaseUserSession(session.user);
+        } else if (event === 'INITIAL_SESSION' && session?.user) {
+          if (isOAuthCallback || !this.currentUser) {
+            this.handleSupabaseUserSession(session.user);
+          } else if (this.currentUser && session.user.email && normalizeGmail(session.user.email) === normalizeGmail(this.currentUser.email)) {
+            this.ensureSupabaseProfileRow(session.user);
+          }
         }
       });
 
       // Also check existing / URL-detected session on initial page load
-      supabase.auth.getSession().then(({ data, error }) => {
-        if (error) {
+      if (isOAuthCallback || !this.currentUser) {
+        supabase.auth.getSession().then(({ data, error }) => {
+          if (error) {
+            this.setGoogleSignInLoading(false);
+            this.showAuthError(error.message || 'Authentication session could not be verified.');
+            return;
+          }
+          if (data?.session?.user) {
+            this.handleSupabaseUserSession(data.session.user);
+          }
+        }).catch(() => {
           this.setGoogleSignInLoading(false);
-          this.showAuthError(error.message || 'Authentication session could not be verified.');
-          return;
-        }
-        if (data?.session?.user) {
-          this.handleSupabaseUserSession(data.session.user);
-        }
-      }).catch(() => {
-        this.setGoogleSignInLoading(false);
-      });
+        });
+      } else {
+        supabase.auth.getSession().then(({ data }) => {
+          if (data?.session?.user && this.currentUser && data.session.user.email && normalizeGmail(data.session.user.email) === normalizeGmail(this.currentUser.email)) {
+            this.ensureSupabaseProfileRow(data.session.user);
+          }
+        }).catch(() => {});
+      }
     }
 
     const onReady = () => {

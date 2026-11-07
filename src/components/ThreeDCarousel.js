@@ -324,7 +324,7 @@ export class ThreeDBookCarousel {
       if (!this.isDragging) return;
       const dx = t.clientX - this.startX;
       const dy = t.clientY - this.startY;
-      if (Math.hypot(dx, dy) > 5) this.hasMoved = true;
+      if (Math.hypot(dx, dy) > 10) this.hasMoved = true;
       const now = performance.now();
       const dt = Math.max(1, now - this.lastTime);
       this.velocity = ((t.clientX - this.lastX) / dt) * 0.032;
@@ -333,41 +333,50 @@ export class ThreeDBookCarousel {
       this.targetOffset = this.startOffset - dx * this.dragSpeed * 0.010;
     };
 
+    let lastSelectTime = 0;
+    const triggerBookSelection = (clientX, clientY) => {
+      const now = performance.now();
+      if (now - lastSelectTime < 500) return false;
+
+      const rect = this.renderer.domElement.getBoundingClientRect();
+      this.mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      this.mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      this.raycaster.setFromCamera(this.mouse, this.camera);
+
+      const meshes = this.bookGroups.filter(g => g.visible).map(g => g.userData.bookMesh);
+      const hits = this.raycaster.intersectObjects(meshes, false);
+
+      if (hits.length > 0) {
+        const group = hits[0].object.parent;
+        if (group && group.userData && group.userData.book) {
+          lastSelectTime = now;
+          if (typeof this.onSelectBook === 'function') {
+            this.onSelectBook(group.userData.book);
+            return true;
+          }
+        }
+      }
+      return false;
+    };
+
     this.onPointerUp = (t) => {
       if (this.isDragging) {
         this.isDragging = false;
         el.style.cursor = 'grab';
-
-        // Raycasting click
-        if (!this.hasMoved) {
-          const rect = this.renderer.domElement.getBoundingClientRect();
-          this.mouse.x = ((t.clientX - rect.left) / rect.width) * 2 - 1;
-          this.mouse.y = -((t.clientY - rect.top) / rect.height) * 2 + 1;
-          this.raycaster.setFromCamera(this.mouse, this.camera);
-
-          const meshes = this.bookGroups.filter(g => g.visible).map(g => g.userData.bookMesh);
-          const hits = this.raycaster.intersectObjects(meshes, false);
-
-          if (hits.length > 0) {
-            const group = hits[0].object.parent;
-            if (group) {
-              const idx = group.userData.index;
-              const total = this.bookGroups.length;
-              const half = total / 2;
-              const diff = ((idx - this.currentOffset + half) % total + total) % total - half;
-
-              if (Math.abs(diff) > 0.35) {
-                // Clicked side book: spring directly to center
-                this.targetOffset += diff;
-              } else {
-                // Clicked center book: open reader
-                if (typeof this.onSelectBook === 'function') {
-                  this.onSelectBook(group.userData.book);
-                }
-              }
-            }
-          }
+        if (el.releasePointerCapture) {
+          try { el.releasePointerCapture(t.pointerId); } catch (_) {}
         }
+
+        // Raycasting click: clicking on any book in the carousel opens that book's product page
+        if (!this.hasMoved) {
+          triggerBookSelection(t.clientX, t.clientY);
+        }
+      }
+    };
+
+    this.onClick = (t) => {
+      if (!this.hasMoved) {
+        triggerBookSelection(t.clientX, t.clientY);
       }
     };
 
@@ -376,7 +385,26 @@ export class ThreeDBookCarousel {
       this.targetOffset += delta * 0.0016;
     };
 
+    this.onHoverMove = (e) => {
+      if (this.isDragging) return;
+      const rect = this.renderer.domElement.getBoundingClientRect();
+      this.mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      this.mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      this.raycaster.setFromCamera(this.mouse, this.camera);
+
+      const meshes = this.bookGroups.filter(g => g.visible).map(g => g.userData.bookMesh);
+      const hits = this.raycaster.intersectObjects(meshes, false);
+      el.style.cursor = (hits.length > 0) ? 'pointer' : 'grab';
+    };
+
+    this.onDblClick = (t) => {
+      triggerBookSelection(t.clientX, t.clientY);
+    };
+
     el.addEventListener('pointerdown', this.onPointerDown);
+    el.addEventListener('pointermove', this.onHoverMove);
+    el.addEventListener('click', this.onClick);
+    el.addEventListener('dblclick', this.onDblClick);
     window.addEventListener('pointermove', this.onPointerMove);
     window.addEventListener('pointerup', this.onPointerUp);
     el.addEventListener('wheel', this.onWheel, { passive: true });
@@ -418,6 +446,9 @@ export class ThreeDBookCarousel {
 
     const el = this.container;
     el.removeEventListener('pointerdown', this.onPointerDown);
+    el.removeEventListener('pointermove', this.onHoverMove);
+    el.removeEventListener('click', this.onClick);
+    el.removeEventListener('dblclick', this.onDblClick);
     window.removeEventListener('pointermove', this.onPointerMove);
     window.removeEventListener('pointerup', this.onPointerUp);
     el.removeEventListener('wheel', this.onWheel);
