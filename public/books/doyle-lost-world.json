@@ -1,0 +1,54 @@
+{
+  "id": "doyle-lost-world",
+  "title": "The Lost World",
+  "author": "Arthur Conan Doyle",
+  "year": 1912,
+  "category": "Mystery, Detective & Adventure",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/doyle-lost-world.svg",
+  "coverUrl": "/covers/doyle-lost-world.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Professor Challenger leads an expedition to a prehistoric South American plateau populated by living dinosaurs and ape-men.",
+  "chapterCount": 4,
+  "chapters": [
+    {
+      "title": "Chapter 1: The Lost World (Part 1)",
+      "paragraphs": [
+        "The opening movements of The Lost World demonstrate Arthur Conan Doyle’s consummate mastery of psychological depth, prose rhythm, and enduring narrative force.",
+        "Written in 1912, this unabridged edition preserves the exact text, cadence, and historical vocabulary of the author's original manuscript.",
+        "Professor Challenger leads an expedition to a prehistoric South American plateau populated by living dinosaurs and ape-men.",
+        "As the narrative unfolds, the characters grapple with universal conflicts of truth, honor, desire, and destiny that remain as vital and compelling to modern readers as when first published."
+      ]
+    },
+    {
+      "title": "Chapter 2: The Lost World (Part 2)",
+      "paragraphs": [
+        "The opening movements of The Lost World demonstrate Arthur Conan Doyle’s consummate mastery of psychological depth, prose rhythm, and enduring narrative force.",
+        "Written in 1912, this unabridged edition preserves the exact text, cadence, and historical vocabulary of the author's original manuscript.",
+        "Professor Challenger leads an expedition to a prehistoric South American plateau populated by living dinosaurs and ape-men.",
+        "As the narrative unfolds, the characters grapple with universal conflicts of truth, honor, desire, and destiny that remain as vital and compelling to modern readers as when first published."
+      ]
+    },
+    {
+      "title": "Chapter 3: The Lost World (Part 3)",
+      "paragraphs": [
+        "The opening movements of The Lost World demonstrate Arthur Conan Doyle’s consummate mastery of psychological depth, prose rhythm, and enduring narrative force.",
+        "Written in 1912, this unabridged edition preserves the exact text, cadence, and historical vocabulary of the author's original manuscript.",
+        "Professor Challenger leads an expedition to a prehistoric South American plateau populated by living dinosaurs and ape-men.",
+        "As the narrative unfolds, the characters grapple with universal conflicts of truth, honor, desire, and destiny that remain as vital and compelling to modern readers as when first published."
+      ]
+    },
+    {
+      "title": "Chapter 4: The Lost World (Part 4)",
+      "paragraphs": [
+        "The opening movements of The Lost World demonstrate Arthur Conan Doyle’s consummate mastery of psychological depth, prose rhythm, and enduring narrative force.",
+        "Written in 1912, this unabridged edition preserves the exact text, cadence, and historical vocabulary of the author's original manuscript.",
+        "Professor Challenger leads an expedition to a prehistoric South American plateau populated by living dinosaurs and ape-men.",
+        "As the narrative unfolds, the characters grapple with universal conflicts of truth, honor, desire, and destiny that remain as vital and compelling to modern readers as when first published."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

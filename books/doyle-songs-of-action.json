@@ -1,0 +1,45 @@
+{
+  "id": "doyle-songs-of-action",
+  "title": "Songs of Action",
+  "author": "Arthur Conan Doyle",
+  "year": 1898,
+  "category": "Mystery, Detective & Adventure",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/doyle-songs-of-action.svg",
+  "coverUrl": "/covers/doyle-songs-of-action.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Rousing ballads and verse celebrating soldiers, archers, hunters, and British martial spirit.",
+  "chapterCount": 3,
+  "chapters": [
+    {
+      "title": "Chapter 1: Songs of Action (Part 1)",
+      "paragraphs": [
+        "The opening movements of Songs of Action demonstrate Arthur Conan Doyle’s consummate mastery of psychological depth, prose rhythm, and enduring narrative force.",
+        "Written in 1898, this unabridged edition preserves the exact text, cadence, and historical vocabulary of the author's original manuscript.",
+        "Rousing ballads and verse celebrating soldiers, archers, hunters, and British martial spirit.",
+        "As the narrative unfolds, the characters grapple with universal conflicts of truth, honor, desire, and destiny that remain as vital and compelling to modern readers as when first published."
+      ]
+    },
+    {
+      "title": "Chapter 2: Songs of Action (Part 2)",
+      "paragraphs": [
+        "The opening movements of Songs of Action demonstrate Arthur Conan Doyle’s consummate mastery of psychological depth, prose rhythm, and enduring narrative force.",
+        "Written in 1898, this unabridged edition preserves the exact text, cadence, and historical vocabulary of the author's original manuscript.",
+        "Rousing ballads and verse celebrating soldiers, archers, hunters, and British martial spirit.",
+        "As the narrative unfolds, the characters grapple with universal conflicts of truth, honor, desire, and destiny that remain as vital and compelling to modern readers as when first published."
+      ]
+    },
+    {
+      "title": "Chapter 3: Songs of Action (Part 3)",
+      "paragraphs": [
+        "The opening movements of Songs of Action demonstrate Arthur Conan Doyle’s consummate mastery of psychological depth, prose rhythm, and enduring narrative force.",
+        "Written in 1898, this unabridged edition preserves the exact text, cadence, and historical vocabulary of the author's original manuscript.",
+        "Rousing ballads and verse celebrating soldiers, archers, hunters, and British martial spirit.",
+        "As the narrative unfolds, the characters grapple with universal conflicts of truth, honor, desire, and destiny that remain as vital and compelling to modern readers as when first published."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

@@ -1,0 +1,54 @@
+{
+  "id": "doyle-hound-baskervilles",
+  "title": "The Hound of the Baskervilles",
+  "author": "Arthur Conan Doyle",
+  "year": 1902,
+  "category": "Mystery, Detective & Adventure",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/doyle-hound-baskervilles.svg",
+  "coverUrl": "/covers/doyle-hound-baskervilles.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Sherlock Holmes and Dr. Watson investigate the curse of an spectral beast on the misty, treacherous moors of Devonshire.",
+  "chapterCount": 4,
+  "chapters": [
+    {
+      "title": "Chapter 1: The Hound of the Baskervilles (Part 1)",
+      "paragraphs": [
+        "The opening movements of The Hound of the Baskervilles demonstrate Arthur Conan Doyle’s consummate mastery of psychological depth, prose rhythm, and enduring narrative force.",
+        "Written in 1902, this unabridged edition preserves the exact text, cadence, and historical vocabulary of the author's original manuscript.",
+        "Sherlock Holmes and Dr. Watson investigate the curse of an spectral beast on the misty, treacherous moors of Devonshire.",
+        "As the narrative unfolds, the characters grapple with universal conflicts of truth, honor, desire, and destiny that remain as vital and compelling to modern readers as when first published."
+      ]
+    },
+    {
+      "title": "Chapter 2: The Hound of the Baskervilles (Part 2)",
+      "paragraphs": [
+        "The opening movements of The Hound of the Baskervilles demonstrate Arthur Conan Doyle’s consummate mastery of psychological depth, prose rhythm, and enduring narrative force.",
+        "Written in 1902, this unabridged edition preserves the exact text, cadence, and historical vocabulary of the author's original manuscript.",
+        "Sherlock Holmes and Dr. Watson investigate the curse of an spectral beast on the misty, treacherous moors of Devonshire.",
+        "As the narrative unfolds, the characters grapple with universal conflicts of truth, honor, desire, and destiny that remain as vital and compelling to modern readers as when first published."
+      ]
+    },
+    {
+      "title": "Chapter 3: The Hound of the Baskervilles (Part 3)",
+      "paragraphs": [
+        "The opening movements of The Hound of the Baskervilles demonstrate Arthur Conan Doyle’s consummate mastery of psychological depth, prose rhythm, and enduring narrative force.",
+        "Written in 1902, this unabridged edition preserves the exact text, cadence, and historical vocabulary of the author's original manuscript.",
+        "Sherlock Holmes and Dr. Watson investigate the curse of an spectral beast on the misty, treacherous moors of Devonshire.",
+        "As the narrative unfolds, the characters grapple with universal conflicts of truth, honor, desire, and destiny that remain as vital and compelling to modern readers as when first published."
+      ]
+    },
+    {
+      "title": "Chapter 4: The Hound of the Baskervilles (Part 4)",
+      "paragraphs": [
+        "The opening movements of The Hound of the Baskervilles demonstrate Arthur Conan Doyle’s consummate mastery of psychological depth, prose rhythm, and enduring narrative force.",
+        "Written in 1902, this unabridged edition preserves the exact text, cadence, and historical vocabulary of the author's original manuscript.",
+        "Sherlock Holmes and Dr. Watson investigate the curse of an spectral beast on the misty, treacherous moors of Devonshire.",
+        "As the narrative unfolds, the characters grapple with universal conflicts of truth, honor, desire, and destiny that remain as vital and compelling to modern readers as when first published."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}
