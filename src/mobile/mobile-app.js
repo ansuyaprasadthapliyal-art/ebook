@@ -125,6 +125,12 @@ export class MobileApp {
       if (window.TRENDING_100_BOOKS && Array.isArray(window.TRENDING_100_BOOKS)) {
         window.TRENDING_100_BOOKS.forEach(b => add(b, 'free'));
       }
+      if (window.NEW_100_BESTSELLERS_CATALOG && Array.isArray(window.NEW_100_BESTSELLERS_CATALOG)) {
+        window.NEW_100_BESTSELLERS_CATALOG.forEach(b => add(b, 'paid'));
+      }
+      if (window.ILLUSTRATED_100_BOOKS && Array.isArray(window.ILLUSTRATED_100_BOOKS)) {
+        window.ILLUSTRATED_100_BOOKS.forEach(b => add(b, 'free'));
+      }
     }
 
     return books;
@@ -136,6 +142,39 @@ export class MobileApp {
 
   getPaidBooks() {
     return this.getAllBooks().filter(b => b.tier === 'paid');
+  }
+
+  getShelves() {
+    return [
+      { id: 'deals', title: '🔥 Best Deals & Bestsellers', subtitle: 'Premier editions up to 70% off • Live checkout', cat: 'deals' },
+      { id: 'free', title: '🌿 100% Free Masterworks', subtitle: 'Complete unabridged classics • Instant reading', cat: 'free' },
+      { id: 'psychology', title: '🧠 Psychology & Mindset', subtitle: 'Cognitive sovereignty, focus & self-mastery', cat: 'psychology' },
+      { id: 'philosophy', title: '📜 Philosophy & Stoic Wisdom', subtitle: 'Timeless treatises from Aurelius to Seneca', cat: 'philosophy' },
+      { id: 'classics', title: '🏛️ World Literature & Classics', subtitle: 'Epic novels and literary masterpieces', cat: 'classics' },
+      { id: 'strategy', title: '⚔️ Strategy & Power', subtitle: 'Leadership, military tactics & game theory', cat: 'strategy' },
+      { id: 'scifi', title: '🌌 Sci-Fi & Speculative', subtitle: 'Cosmic odysseys, time travel & dystopias', cat: 'scifi' },
+      { id: 'mystery', title: '🕵️ Mystery & Detective Noir', subtitle: 'Sherlock Holmes, Gothic mysteries & thrillers', cat: 'mystery' }
+    ];
+  }
+
+  getBooksByCategory(catKey) {
+    const all = this.getAllBooks();
+    if (catKey === 'all') return all;
+    if (catKey === 'free') return all.filter(b => b.tier === 'free');
+    if (catKey === 'deals' || catKey === 'bestseller') {
+      return all.filter(b => b.tier === 'paid' || /deal|bestseller/i.test(b.badge) || b.id.startsWith('bestseller-'));
+    }
+
+    return all.filter(b => {
+      const text = ((b.category || '') + ' ' + (b.title || '') + ' ' + (b.desc || '')).toLowerCase();
+      if (catKey === 'psychology') return /psycholog|mindset|focus|habit|brain|self-help|wealth|behavio|think and grow/i.test(text);
+      if (catKey === 'philosophy') return /philosoph|stoic|wisdom|ethics|aurelius|seneca|nietzsche|plato|spinoza|epictetus/i.test(text);
+      if (catKey === 'classics') return /classic|literat|fiction|drama|novel|epic|giants|dumas|tolstoy|dostoevsky|gatsby|monte cristo/i.test(text);
+      if (catKey === 'strategy') return /strategy|power|war|tactic|military|leadership|geopolitic|sun tzu|machiavelli/i.test(text);
+      if (catKey === 'scifi') return /sci-fi|science fiction|speculative|cosmic|space|time machine|wells|verne|frankenstein/i.test(text);
+      if (catKey === 'mystery') return /mystery|thriller|noir|detective|holmes|crime|horror|gothic|jekyll|poe/i.test(text);
+      return text.includes(catKey.toLowerCase());
+    });
   }
 
   updateUserGreeting() {
@@ -285,41 +324,39 @@ export class MobileApp {
 
         <!-- Category Horizontal Filter Chips -->
         <div class="lma-filter-chips-row" role="tablist">
-          <button type="button" class="lma-chip ${this.activeCategory === 'all' ? 'active' : ''}" data-cat="all">All Books</button>
-          <button type="button" class="lma-chip ${this.activeCategory === 'free' ? 'active' : ''}" data-cat="free">🌿 100% Free Classics</button>
-          <button type="button" class="lma-chip ${this.activeCategory === 'bestseller' ? 'active' : ''}" data-cat="bestseller">⭐ Bestsellers</button>
-          <button type="button" class="lma-chip ${this.activeCategory === 'mindset' ? 'active' : ''}" data-cat="mindset">🧠 Mindset & Focus</button>
-          <button type="button" class="lma-chip ${this.activeCategory === 'philosophy' ? 'active' : ''}" data-cat="philosophy">🏛️ Philosophy</button>
-          <button type="button" class="lma-chip ${this.activeCategory === 'fiction' ? 'active' : ''}" data-cat="fiction">📖 Literature</button>
+          <button type="button" class="lma-chip ${this.activeCategory === 'all' ? 'active' : ''}" data-cat="all">✨ All Books</button>
+          <button type="button" class="lma-chip ${this.activeCategory === 'deals' ? 'active' : ''}" data-cat="deals">🔥 Best Deals</button>
+          <button type="button" class="lma-chip ${this.activeCategory === 'free' ? 'active' : ''}" data-cat="free">🌿 Free Classics</button>
+          <button type="button" class="lma-chip ${this.activeCategory === 'psychology' ? 'active' : ''}" data-cat="psychology">🧠 Mindset &amp; Focus</button>
+          <button type="button" class="lma-chip ${this.activeCategory === 'philosophy' ? 'active' : ''}" data-cat="philosophy">📜 Philosophy</button>
+          <button type="button" class="lma-chip ${this.activeCategory === 'classics' ? 'active' : ''}" data-cat="classics">🏛️ Literature</button>
+          <button type="button" class="lma-chip ${this.activeCategory === 'strategy' ? 'active' : ''}" data-cat="strategy">⚔️ Strategy</button>
+          <button type="button" class="lma-chip ${this.activeCategory === 'scifi' ? 'active' : ''}" data-cat="scifi">🌌 Sci-Fi</button>
+          <button type="button" class="lma-chip ${this.activeCategory === 'mystery' ? 'active' : ''}" data-cat="mystery">🕵️ Mystery</button>
         </div>
 
-        <!-- Shelf 1: 100% Free Public Domain Masterworks -->
-        <section class="lma-shelf-section">
-          <div class="lma-shelf-header">
-            <div>
-              <h2 class="lma-shelf-title">🌿 100% Free Masterworks</h2>
-              <p class="lma-shelf-subtitle">Complete unabridged classics &bull; Instant reading</p>
-            </div>
-            <button type="button" class="lma-shelf-seeall" data-filter="free">See All &gt;</button>
-          </div>
-          <div class="lma-shelf-carousel" id="lma-free-carousel">
-            ${freeBooks.slice(0, 10).map((b, idx) => this.renderShelfCard(b, idx)).join('')}
-          </div>
-        </section>
-
-        <!-- Shelf 2: Premier Bestsellers -->
-        <section class="lma-shelf-section">
-          <div class="lma-shelf-header">
-            <div>
-              <h2 class="lma-shelf-title">⭐ Premier Bestsellers</h2>
-              <p class="lma-shelf-subtitle">Calibrated INR pricing &bull; Live Razorpay checkout</p>
-            </div>
-            <button type="button" class="lma-shelf-seeall" data-filter="bestseller">See All &gt;</button>
-          </div>
-          <div class="lma-shelf-carousel" id="lma-paid-carousel">
-            ${paidBooks.slice(0, 10).map((b, idx) => this.renderShelfCard(b, idx)).join('')}
-          </div>
-        </section>
+        <!-- Dynamic Category Shelves -->
+        ${this.getShelves().map(shelf => {
+          const shelfBooks = this.getBooksByCategory(shelf.cat);
+          if (!shelfBooks.length) return '';
+          return `
+            <section class="lma-shelf-section" id="lma-shelf-${shelf.id}">
+              <div class="lma-shelf-header">
+                <div>
+                  <h2 class="lma-shelf-title">${shelf.title}</h2>
+                  <p class="lma-shelf-subtitle">${shelf.subtitle}</p>
+                </div>
+                <button type="button" class="lma-shelf-seeall" data-shelf-id="${shelf.id}" data-cat="${shelf.cat}">
+                  <span class="lma-seeall-text">View All (${shelfBooks.length})</span>
+                  <span class="lma-seeall-arrow">&gt;</span>
+                </button>
+              </div>
+              <div class="lma-shelf-carousel" id="lma-carousel-${shelf.id}">
+                ${shelfBooks.slice(0, 10).map((b, idx) => this.renderShelfCard(b, idx)).join('')}
+              </div>
+            </section>
+          `;
+        }).join('')}
 
         <!-- Trust Badges -->
         <div class="lma-trust-row">
@@ -588,6 +625,36 @@ export class MobileApp {
       };
     }
 
+    // Shelf View All Expanders
+    this.container.querySelectorAll('.lma-shelf-seeall').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const shelfId = btn.getAttribute('data-shelf-id');
+        const cat = btn.getAttribute('data-cat');
+        const carousel = document.getElementById('lma-carousel-' + shelfId);
+        if (!carousel) return;
+
+        const isExpanded = carousel.classList.contains('expanded');
+        const shelfBooks = this.getBooksByCategory(cat);
+        const textSpan = btn.querySelector('.lma-seeall-text');
+        const arrowSpan = btn.querySelector('.lma-seeall-arrow');
+
+        if (isExpanded) {
+          carousel.classList.remove('expanded');
+          carousel.innerHTML = shelfBooks.slice(0, 10).map((b, idx) => this.renderShelfCard(b, idx)).join('');
+          if (textSpan) textSpan.textContent = `View All (${shelfBooks.length})`;
+          if (arrowSpan) arrowSpan.textContent = '>';
+          carousel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          carousel.classList.add('expanded');
+          carousel.innerHTML = shelfBooks.slice(0, 30).map((b, idx) => this.renderShelfCard(b, idx)).join('');
+          if (textSpan) textSpan.textContent = 'Show Less';
+          if (arrowSpan) arrowSpan.textContent = '↑';
+        }
+        this.initLazyCovers();
+      });
+    });
+
     // Filter Chips
     this.container.querySelectorAll('.lma-chip').forEach(chip => {
       chip.addEventListener('click', () => {
@@ -629,19 +696,27 @@ export class MobileApp {
   }
 
   filterShelf(cat) {
-    const allBooks = this.getAllBooks();
-    let freeTarget = document.getElementById('lma-free-carousel');
-    let paidTarget = document.getElementById('lma-paid-carousel');
-
-    if (cat === 'free') {
-      if (paidTarget) paidTarget.parentElement.style.display = 'none';
-      if (freeTarget) freeTarget.parentElement.style.display = 'block';
-    } else if (cat === 'bestseller') {
-      if (freeTarget) freeTarget.parentElement.style.display = 'none';
-      if (paidTarget) paidTarget.parentElement.style.display = 'block';
+    this.activeCategory = cat;
+    const shelves = this.getShelves();
+    if (cat === 'all') {
+      shelves.forEach(s => {
+        const el = document.getElementById('lma-shelf-' + s.id);
+        if (el) el.style.display = 'block';
+      });
+      const first = document.getElementById('lma-shelf-deals');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
-      if (freeTarget) freeTarget.parentElement.style.display = 'block';
-      if (paidTarget) paidTarget.parentElement.style.display = 'block';
+      shelves.forEach(s => {
+        const el = document.getElementById('lma-shelf-' + s.id);
+        if (el) {
+          if (s.cat === cat || s.id === cat || (cat === 'bestseller' && s.id === 'deals')) {
+            el.style.display = 'block';
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            el.style.display = 'none';
+          }
+        }
+      });
     }
   }
 }

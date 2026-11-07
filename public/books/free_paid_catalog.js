@@ -1,731 +1,11 @@
 /**
- * Liréa Books - Dedicated Masterworks & Premier Editions
- * All editions enriched with dual-page reading physics, Whispersync, and tactile receipts.
+ * Liréa Books - Dedicated Masterworks (Free) & Premier Editions (Paid)
+ * Calibrated with live INR Razorpay pricing and 100% Free Public Domain Masterworks.
  */
 (function() {
   'use strict';
 
   const FREE_BOOKS = [
-  {
-    "number": 1,
-    "id": "book-focus-architecture",
-    "title": "The Attention Advantage",
-    "subtitle": "Reclaim Your Focus • Master Your Mind • Build a Better You",
-    "author": "Shivam Thapliyal",
-    "year": "2026",
-    "category": "Productivity",
-    "genreGroup": "mindset",
-    "genreLabel": "Founder Edition & Cognitive Sovereignty",
-    "pages": 175,
-    "rating": 5,
-    "rankBadge": "★ #1 Founder Masterpiece",
-    "visuals": "Sovereign Cognitive Architecture",
-    "coverUrl": "covers/book-focus-architecture.jpg?v=prev2",
-    "fullTextFile": "book-focus-architecture.json",
-    "tier": "paid",
-    "price": 399,
-    "priceBadge": "₹399",
-    "format": "PDF",
-    "chapters": [
-      {
-        "title": "A Note on This Edition · Introduction",
-        "paragraphs": [
-          "Welcome to The Attention Advantage. We live in an unprecedented historical moment where human attention has become the single most valuable, contested, and exploited commodity on Earth. Every algorithm, notification badge, and digital feed is engineered with extraordinary precision to capture your consciousness and monetize your impulses.",
-          "In response, conventional culture tells you to try harder: to flex more willpower, download more productivity apps, or brew another cup of coffee. But as cognitive neuroscience unequivocally proves, willpower is not a moral virtue; it is a bio-energetic state bounded by the physical laws of human cellular metabolism.",
-          "This master edition brings together the foundational insights of cognitive neuroscience pioneered in the laboratory and seminars of Dr. Sahar Yousef at the Haas School of Business, University of California, Berkeley. Across eight rigorous chapters, you will discover why you are not broken, how your brain's dual networks oscillate, how to eliminate the invisible gravitational pull of digital devices, and how to structure your daily life around your innate Biological Prime Time.",
-          "Read slowly. Engage with the diagnostic audits. Sign the charter. Step out of involuntary reaction, and claim your sovereign attention."
-        ]
-      },
-      {
-        "title": "Chapter I — The Invisible Leaks",
-        "paragraphs": [
-          "Pull up a chair. Take a slow, honest breath, and let us meet right here on this page—just you and me, without a single notification, ping, or emergency demanding your divided attention. Before you read another sentence, I want you to close your eyes for five seconds and feel the texture of your own mind. Does it feel sharp, calm, and spacious, like an open field at dawn? Or does it feel crowded, humming with static, twitching with half-finished thoughts, and slightly breathless?",
-          "If you answered that your mind feels crowded, fragmented, or chronically fatigued, listen to me very carefully: there is nothing fundamentally wrong with your character. You are not lazy. You do not lack ambition. You are not suffering from some mysterious moral deficit that makes other people superhuman and leaves you struggling to reach the end of an afternoon. What you are experiencing is an acute mismatch between the biological design of the human brain and the hyper-stimulated digital arena in which you are attempting to live, think, and produce.",
-          "As a cognitive neuroscientist researching peak performance, attention, and burnout at UC Berkeley’s Haas School of Business, I spend my days peering beneath the skull into the metabolic realities of human thought. And what the laboratory reveals is as clear as day: the modern human brain is not burning out because work has become intellectually harder; it is burning out because it is suffering from continuous, unmetered metabolic leakage. You are running an engine with four punctured tires and wondering why you cannot accelerate.",
-          "Let us dismantle the foundational myth that has caused you so much silent guilt: the myth of endless willpower. Pop-psychology has told you for decades that focus is a muscle you simply need to flex with more grit. 'Just sit down,' they tell you. 'Just turn off the distractions. Just be more disciplined.' But neuroscience tells us something radically different. Focus is not a moral virtue; it is an energetic state. It is governed by hard bio-energetic limits, strictly bounded by the rate at which your glial cells can supply glucose and adenosine triphosphate (ATP) to the cortical neurons of your prefrontal cortex.",
-          "Your prefrontal cortex—the elegant sliver of neural tissue located directly behind your forehead—comprises approximately 10 to 12 percent of total brain volume and nearly one-third of the human cerebral cortex. Yet this tiny region is responsible for every high-order executive function that separates you from a creature of pure impulse: long-range planning, working memory, impulse inhibition, emotional regulation, creative synthesis, and abstract problem-solving. It is also, by a massive margin, the most metabolically expensive real estate in the known biological universe.",
-          "Every single time you exert conscious control—every time you resist the urge to glance at your buzzing phone, every time you choose between two competing email phrases, every time you force your wandering gaze back to a difficult paragraph—your prefrontal neurons fire across trillions of synaptic clefts. This firing consumes cellular fuel at an astonishing velocity. When you deplete those metabolic reserves without providing structured replenishment, your prefrontal cortex does not send you an email warning that its tank is empty. It simply down-regulates its activity to protect your survival, plunging you into brain fog, apathy, irritability, and compulsive craving.",
-          "Here is the great tragedy of our age: we treat our brains like cloud servers that can run twenty-four hours a day, seven days a week, with ninety-nine percent uptime. But your brain is not an algorithm running on silicon; it is an organ made of wet, fragile biological tissue that evolved under harsh savannah conditions where energy conservation was the primary law of life. If you do not respect the physics of that organ, it will eventually shut down your ambitions whether you give it permission or not.",
-          "Stop reading right here. Put your finger on the margin of this book and answer these four questions with total, unfiltered honesty. First: how many browser tabs, messaging windows, or app icons are currently open on your workstation right now? Count them mentally. Is it five, fifteen, or fifty? Second: how many times in the last sixty minutes did you switch away from your primary task to check an incoming notification, peek at the news, or refresh an inbox? Third: when you woke up this morning, how many minutes elapsed before your fingers touched a glass screen? Was it thirty minutes, ten minutes, or less than sixty seconds? Fourth: when was the last time you sat in complete silence for fifteen uninterrupted minutes without consuming any podcast, video, music, or text, simply observing your thoughts? Write your answers down or hold them vividly in your awareness.",
-          "If your answers reveal that your attention was splintered across dozens of micro-inputs, look at the biological tax you paid without realizing it: the 'Micro-Decision Tax.' Cognitive science demonstrates that the human brain does not differentiate between a monumental life choice and a trivial digital impulse when it comes to the baseline metabolic cost of executive inhibition. Suppressing the reflex to click a glowing red badge requires the exact same neurochemical mechanism as deciding whether to sign a multi-million-dollar contract.",
-          "Imagine your cognitive capacity each morning as a clear, sealed glass vial containing exactly one hundred drops of distilled golden liquid. That liquid is your executive bandwidth for the day. Every high-stakes strategic decision, every creative leap, every empathetic conversation with someone you love requires four to five drops of that precious fluid.",
-          "But when you wake up and reach for your phone before your feet even touch the floor, opening social media and scanning forty headlines, you leak thirty drops before you have even brushed your teeth.",
-          "By the time you sit down at 9:30 AM to tackle the deep, meaningful project that could alter the trajectory of your career, what is left in your vial? A depleted reserve of seventy drops. You stare at the blank document, your eyes glaze over, your shoulders slump, and you tell yourself: 'I just don't have what it takes today. I'm having an off day.'",
-          "No, my friend. You did not have an off day. You simply spent your fortune on penny candy before the market even opened. You allowed low-value stimuli to siphon the very fuel required for monumental creation.",
-          "In our research at UC Berkeley, we tracked hundreds of knowledge workers, founders, executives, and graduate students over longitudinal periods. We discovered that the difference between the top five percent of hyper-productive, serene achievers and the ninety-five percent who felt constantly suffocated was not intelligence, talent, or working hours. In fact, the top achievers often worked fewer hours than their exhausted peers. The difference lay entirely in cognitive ergonomics: the deliberate architectural protection of their prefrontal reserves.",
-          "Consider the concept of 'Cognitive Friction.' Human beings are thermodynamic creatures; our nervous systems are fundamentally hardwired to follow the path of least resistance. In ancestral environments, expending unnecessary physical or cognitive energy could mean starvation before the next successful hunt. Therefore, your subcortical brain will always, without exception, steer you toward the lowest-effort dopamine payoff unless the environment has been pre-architected to make the high-leverage choice effortless and the distracting choice painful."
-        ]
-      },
-      {
-        "title": "Chapter II — The Two Brain States",
-        "paragraphs": [
-          "Let me ask you a question that might sound counter-intuitive at first: when was the last time you had a truly breakthrough idea while furiously staring at a glowing spreadsheet, typing out an email, or grinding through a dense report at your desk?",
-          "Take a moment and think back. Where were you when that sudden, elegant solution finally revealed itself? Were you in the shower, feeling the warm water roll over your neck? Were you out on a brisk afternoon walk without your headphones, watching leaves drift across the pavement? Were you washing dinner plates, folding laundry, or gazing out of an airplane window at the rolling clouds beneath you?",
-          "In over a decade of researching high-stakes performers at UC Berkeley Haas, I have asked this question to thousands of corporate executives, Nobel-prize winning researchers, Silicon Valley founders, and elite artists. Almost nobody—not a single person—ever says: 'My greatest insight hit me while I was in the middle of answering my forty-seventh Slack message of the day.'",
-          "Why is that? Is it just poetic luck? Or is there a precise, hardwired neurobiological reason why your best ideas emerge only when you appear to be doing absolutely nothing?",
-          "The answer lies in the grand architectural design of the human brain—specifically, in the dynamic, rhythmic dance between two master neural networks: the Central Executive Network (CEN) and the Default Mode Network (DMN). Understanding how these two networks operate, and learning how to deliberately toggle between them, is the master key to unlocking non-linear creativity, rapid problem-solving, and effortless intellectual stamina.",
-          "Pause right here before we explore the switching engine. Put your hand on your desk and observe which brain network has been dominating your day. In the last three hours, what percentage of your time was spent in the Central Executive Network—deeply immersed in single-task analytical execution? And what percentage was spent in the Default Mode Network—allowing your thoughts to wander, synthesize, and breathe? If your answer is that you spent zero time in deliberate DMN whitespace, your creative switching mechanism is currently locked in an analytical holding pattern.",
-          "Let us first inspect the Central Executive Network, or CEN. Anatomically anchored in the dorsolateral prefrontal cortex and the posterior parietal cortex, the CEN is your brain's high-RPM analytical engine. It is the laser beam. When you are balancing a financial ledger, debugging complex software code, analyzing statistical tables, or writing a persuasive legal brief, your CEN is firing on all cylinders.",
-          "The CEN is externally focused, goal-directed, and serial in its processing nature. It excels at breaking complex challenges down into sequential steps, manipulating working memory buffers, and suppressing external sensory noise. Without a robust Central Executive Network, human beings could not construct skyscrapers, launch space telescopes, or perform delicate microsurgery.",
-          "However, the CEN has a fundamental metabolic vulnerability: it operates under high cognitive friction and burns through cellular glucose at a staggering velocity. More importantly, the CEN suffers from severe tunnel vision. By its very design, it focuses so intensely on the immediate analytical target that it actively inhibits the broader, associative memory structures of the brain. When your CEN is locked onto a problem, it cannot see the forest for the trees.",
-          "Now, let us turn to the marvel of the Default Mode Network, or DMN. For decades, traditional neuroscience viewed the DMN as mere background noise. When participants in functional MRI scanners rested between demanding cognitive tasks, neuroscientists noticed that their brains didn't power down. Instead, an entirely different constellation of brain regions lit up like a Christmas tree: the medial prefrontal cortex, the posterior cingulate cortex, the precuneus, and the angular gyrus.",
-          "It took brilliant researchers like Dr. Marcus Raichle to realize that this was not random idling. This was an active, highly organized neural network that activates precisely when your attention is not anchored to an external task. The Default Mode Network is your brain's wide-angle lens, its unconscious supercomputer, and its internal storytelling engine.",
-          "While the CEN deals with the present moment and linear logic, the DMN travels freely through time and space. It wanders into your autobiographical past, synthesizes distant memories, simulates future possibilities, explores counter-factual scenarios, and empathizes with other human perspectives. Most critically, the DMN is the neural substrate of associative creativity—the mysterious biological process that connects two seemingly unrelated concepts and fuses them into a revolutionary breakthrough.",
-          "Here is the central neuroscientific truth you must imprint upon your mind: the Central Executive Network and the Default Mode Network are anti-correlated. In a healthy brain, they exist in reciprocal inhibition. When the CEN is active and processing external tasks, it suppresses the DMN. When the DMN takes the wheel and engages in associative daydreaming, it down-regulates the CEN.",
-          "Imagine your brain as a magnificent concert hall with two grand pianos on opposite sides of the stage. The pianist on the left plays intricate, precise, lightning-fast classical fugues (the CEN). The pianist on the right plays expansive, improvisational, boundary-pushing jazz (the DMN). Both are virtuosos. Both are essential. But they cannot play at the exact same moment on the same keyboard without creating cacophony.",
-          "What does the modern knowledge worker do all day long? We keep our left hand slammed onto the analytical keys for ten consecutive hours, hammering away at spreadsheets and messages, while actively starving the improvisational jazz pianist of a single second of stage time. And then we wonder why we feel creatively bankrupt, spiritually exhausted, and mentally brittle."
-        ]
-      },
-      {
-        "title": "Chapter III — The Phone Drain Dilemma",
-        "paragraphs": [
-          "Stop right now. Do not read another word until you perform this simple physical check: where is your smartphone at this exact second?",
-          "Is it resting on the desk right next to your elbow? Is it tucked into your front pants pocket, pressed warmly against your thigh? Is it propped up on a charging stand beside your keyboard, its black glass screen staring back at you like an unblinking obsidian eye? Or is it flipped face down, silent, with you secretly telling yourself: 'It's on silent mode and turned upside down, so it can't possibly distract me'?",
-          "If your phone is anywhere within your physical reach—even if it is silenced, powered down, or flipped facedown—I have a startling neuroscientific truth to share with you: that device is actively, measurably siphoning your cognitive horsepower right now as you read these words.",
-          "You are paying an invisible metabolic tax simply by sharing physical space with your phone. You don't have to touch it. You don't have to look at it. It doesn't have to buzz, chime, or flash. Its mere physical proximity is actively reducing your working memory capacity and dragging down your fluid intelligence.",
-          "This is not speculation, poetic metaphor, or tech-phobic hysteria. It is one of the most replicated, foundational discoveries in modern cognitive science, known across laboratories worldwide as the 'Brain Drain' phenomenon.",
-          "Let us explore the landmark study that unveiled this reality to the scientific community. Conducted by Dr. Adrian Ward, Kristen Duke, Ayelet Gneezy, and Maarten Bos at the University of Texas at Austin and UCSD, and published in the Journal of the Association for Consumer Research—a landmark paper that we examine closely in our cognitive training at UC Berkeley, the study set out to answer a deceptively simple question: what is the true cognitive cost of a smartphone when it is not being actively used?",
-          "Ward and his co-investigators brought hundreds of undergraduate students into their cognitive research laboratories. They administered two of the most rigorous, gold-standard psychological assessments of cognitive function known to science. The first was the Automated Operation Span (OSpan) task, which measures available working memory capacity—the brain's mental scratchpad, where you hold and manipulate complex concepts in real time. The second was a subset of Raven's Standard Progressive Matrices, an internationally recognized test of fluid intelligence: the capacity to reason, solve novel abstract problems, and recognize complex patterns independent of acquired knowledge.",
-          "Here was the critical experimental manipulation: we randomly assigned participants into one of three experimental conditions before they began the cognitive testing.",
-          "In Condition One (The Desk Condition), participants were instructed to place their smartphone face down on the desk in front of them, switched to silent mode. In Condition Two (The Pocket/Bag Condition), participants were instructed to keep their phone in their pocket or inside their personal bag next to their chair, also on silent. In Condition Three (The Other Room Condition), participants were required to leave their phones entirely outside the testing facility, placed on a table in an adjacent room.",
-          "I want you to pause for a second and guess what happened. If you believe, as pop-culture suggests, that distraction is purely an external phenomenon caused by buzzing ringtones and pop-up banners, then participants in all three conditions should have performed identically. After all, every single phone in every condition was completely silenced. Not a single phone buzzed, chimed, or received an audible alert during the tests.",
-          "Yet when we analyzed the data, the results sent shockwaves through the cognitive neuroscience community.",
-          "Participants who had their phone in another room achieved the highest cognitive scores across both working memory capacity and fluid intelligence. Participants who had their phone in their pocket or bag performed significantly worse. And participants who had their phone resting face down on the desk right in front of them scored the lowest of all—exhibiting a massive, statistically undeniable decrement in both working memory and problem-solving capacity.",
-          "Think about the profound implications of this finding. Simply having a smartphone sitting face down on your desk reduces your functional cognitive capacity to a degree comparable to mild sleep deprivation or a five-to-ten point drop in effective IQ.",
-          "And here was the most chilling finding of the entire research project: after the testing concluded, we asked the participants a direct follow-up question: 'Did you feel that the location of your phone affected your performance during the test today?'",
-          "Almost every single participant—regardless of whether their phone was on the desk, in their pocket, or in another room—confidently answered: 'No, not at all.'"
-        ]
-      },
-      {
-        "title": "Chapter IV — The Myth of the Multi-Tasker",
-        "paragraphs": [
-          "Let us look each other in the eye and address one of the most celebrated, destructive lies in modern economic history: the badge of honor known as 'multitasking.'",
-          "Be honest with me: how many times have you put 'excellent multitasker' on a résumé? How many times have you sat in a job interview and proudly declared that you thrive under pressure because you can juggle five competing projects, answer emails while sitting on a Zoom call, and monitor text messages while reviewing a financial budget? How many times have you congratulated yourself for drafting a complex proposal while keeping seven chat windows open in the corner of your screen?",
-          "If you answered that you have worn multitasking as a badge of honor, I am going to ask you to take off that badge right now, set it on this table, and allow me to destroy it with the cold, unyielding hammer of cognitive neuroscience.",
-          "Here is the biological reality: the human brain cannot multitask.",
-          "It does not possess the neurological architecture to execute two or more high-order cognitive operations simultaneously. You can walk and chew gum at the same time because walking is handled by subcortical motor pattern generators in the basal ganglia and cerebellum, while chewing is an automatic autonomic reflex. But the moment an activity requires conscious, top-down prefrontal executive function—reading, writing, calculating, strategic decision-making, or active listening—your brain is strictly, irrevocably limited to a single serial processing channel.",
-          "What you call 'multitasking' is not simultaneous processing. In cognitive psychology, it is termed 'Rapid Serial Task-Switching.'",
-          "When you believe you are multitasking between writing an email and listening to a colleague on a conference call, your brain is not doing both at once. Instead, your prefrontal cortex is frantically, violently slamming its brakes on Task A, clearing its working memory buffers, loading the context for Task B, executing a micro-operation, slamming the brakes on Task B, clearing its buffers again, and attempting to reload the context for Task A.",
-          "Your brain is doing this hundreds of times per minute. It is the neurological equivalent of driving your car by repeatedly stomping on the accelerator and then slamming on the emergency brake every three seconds. You are not moving faster; you are simply destroying the transmission and burning through your fuel tank at an astronomical rate.",
-          "Every single time your brain executes a task switch, it pays an unavoidable metabolic penalty known as the 'Switching Cost.'",
-          "The Switching Cost comprises two distinct biological penalties: the Time Penalty and the Error Penalty. The Time Penalty refers to the cognitive latency—the measurable delay—required for your prefrontal circuits to disengage from the previous ruleset and configure the neural network for the new ruleset. Even if that latency is only three hundred milliseconds, when repeated across thousands of daily switches, it compounds into hours of lost cognitive velocity.",
-          "The Error Penalty is far more dangerous. When you switch rapidly between tasks, your prefrontal cortex does not execute a clean wipe of its working memory buffers. Residual fragments of the previous task remain active in your cortical networks, creating cross-talk and neural interference. You make sloppy mistakes, misinterpret instructions, overlook critical data points, and produce work that is shallow, disjointed, and riddled with subtle errors that require hours of downstream correction.",
-          "Now, let us examine the profound scientific discovery made by organizational psychologist Dr. Sophie Leroy of the University of Minnesota: the concept of 'Attention Residue.'",
-          "Dr. Leroy set out to investigate what happens inside the human mind when someone transitions from an incomplete task to a new task. What she discovered shattered the conventional assumption that human attention can be cleanly redirected like a flashlight beam.",
-          "When you switch away from Task A before it is fully completed—whether to answer an incoming chat message, check an email notification, or glance at a news headline—your attention does not move cleanly to Task B. A significant portion of your cognitive capacity remains 'stuck' like psychological glue to Task A.",
-          "Dr. Leroy called this phenomenon 'Attention Residue.' Your subconscious mind continues to run background cognitive loops, worrying about the unfinished state of Task A, tracking its unresolved parameters, and anticipating its completion. As a result, when you attempt to perform Task B, you are doing so with only a fraction of your full intellectual capacity. You are operating with a cognitive impairment that persists long after the interruption has ended."
-        ]
-      },
-      {
-        "title": "Chapter V — Biological Prime Time",
-        "paragraphs": [
-          "Let us begin with an uncomfortable, liberating truth: you do not need to wake up at 5:00 AM to be a genius, a high performer, or a sovereign architect of your own destiny.",
-          "Be honest with me right now: have you ever succumbed to the relentless cultural propaganda of the '5 AM Club'? Have you ever bought into the aggressive internet hustle philosophy that proclaims: 'If you aren't at your desk while the rest of the world is sleeping, you simply don't want success badly enough'? Have you dragged your exhausted, protesting body out of bed before dawn, splashed cold water on your face, forced down a black coffee, and sat in front of your computer feeling like a concussed zombie—staring blankly at a blinking cursor for two agonizing hours while berating yourself for your lack of inspiration?",
-          "If you have ever experienced that soul-crushing failure, listen to the neuroscience: you were not lacking discipline. You were committing biological self-sabotage. You were attempting to drive a high-performance engine while running directly against the hardwired circadian machinery of your own genome.",
-          "Here is what modern chronobiology reveals: human beings do not possess a single, universal rhythm of cognitive excellence.",
-          "Deep inside your hypothalamus, nestled directly above the optic chiasm, sits a tiny bilateral cluster of approximately twenty thousand neurons called the Suprachiasmatic Nucleus, or SCN. The SCN is the master circadian pacemaker of your entire biological organism. It synchronizes every clock in your body—from the metabolic enzymes in your liver to the transcription of DNA in your skin cells, and most crucially, the oscillatory release of neurochemicals in your brain.",
-          "Your SCN operates under the strict genetic instruction of specific circadian clock genes, including the PER1, PER2, PER3, and CLOCK genes. Variations and polymorphisms within these genes determine your innate biological chronotype: your genetically encoded circadian orientation.",
-          "As pioneer chronobiologist Dr. Till Roenneberg of Ludwig Maximilian University in Munich has demonstrated across hundreds of thousands of subjects, human chronotypes exist on a wide, normal Gaussian distribution across the population.",
-          "Approximately fifteen percent of the human population are true 'Morning Larks'—individuals whose core body temperature rises rapidly before dawn, who experience an early cortisol awakening spike, and whose peak prefrontal executive functioning occurs between 7:00 AM and 11:00 AM.",
-          "Approximately fifteen to twenty percent of the population are true 'Night Owls'—individuals whose circadian phase is delayed by three to four hours. Their core body temperature rises much later in the morning, their melatonin synthesis shuts off later, and their prefrontal cortex does not reach peak executive velocity until late afternoon or evening.",
-          "And the remaining sixty to seventy percent of the population are 'Third Birds' or intermediate chronotypes—individuals whose energy peaks around mid-to-late morning, dips in the early afternoon, and rebounds in the early evening.",
-          "Now, consider the profound evolutionary brilliance of this distribution. Why did evolution create diverse chronotypes within human tribal bands?",
-          "If every human being in a hunter-gatherer tribe went to sleep at the exact same hour and woke up at the exact same hour, the entire tribe would be completely vulnerable to predator attacks and rival incursions for eight consecutive hours every night! By staggering circadian sleep-wake cycles across the population, evolution ensured that there was almost always someone awake, alert, and guarding the fire at any given hour of the day or night.",
-          "Chronotypic diversity was a vital survival adaptation that kept our species alive. Yet modern industrial society—with its rigid, 9-to-5 factory schedule and its toxic obsession with early morning grinding—has pathologized the night owl and moralized the early bird. We treat early waking as a sign of moral virtue, and evening chronotypes as a symptom of laziness or character weakness.",
-          "This is biological nonsense. Forcing a natural night owl to write a high-stakes strategy proposal at 6:00 AM is the neurological equivalent of demanding that an Olympic athlete run a race with ten-pound weights strapped to their ankles. Their prefrontal cortex is still bathed in sleep inertia and residual adenosine; their core body temperature has not reached the threshold required for rapid neural transmission; and their working memory is operating at half capacity.",
-          "The goal of cognitive architecture is not to force yourself into someone else's arbitrary morning routine. The goal is to discover your own unique 'Biological Prime Time' (BPT) and ruthlessly protect it from the noise of the world."
-        ]
-      },
-      {
-        "title": "Chapter VI — The 'If-Then' Architecture",
-        "paragraphs": [
-          "Let us confront an uncomfortable, universal human experience: how many times in your life have you made a passionate, heartfelt declaration on a Sunday evening, saying: 'This week is going to be different. This week, I am going to stay focused. I am going to wake up early, exercise every day, eat cleanly, write my manuscript, and stop wasting time on social media'?",
-          "You go to sleep feeling a rush of righteous motivation. But what happens on Wednesday afternoon at 3:15 PM?",
-          "You are tired. You had a stressful disagreement with a colleague. Your inbox has forty-two unread messages. You feel a wave of physical exhaustion, and before your conscious mind can even register the choice, you find yourself sitting on the couch with a bag of chips in one hand, scrolling through short-form videos with the other, feeling that familiar, sickening pit of self-betrayal in your stomach.",
-          "And what do you tell yourself in that moment? You tell yourself the most destructive lie in human psychology: 'I am weak. I lack willpower. I just don't have enough self-discipline.'",
-          "Stop blaming yourself right now. I want you to look beneath the surface of that moment and see the cognitive truth: you did not fail because your character is flawed. You failed because you relied on 'Vague Intentions' instead of 'Algorithmic Architecture.'",
-          "A vague intention is a statement of desired outcome: 'I want to focus more.' 'I want to write every day.' 'I want to eat healthier.' 'I want to stop checking my phone.'",
-          "In the laboratory of cognitive neuroscience, a vague intention is virtually worthless. Why? Because a vague intention requires your prefrontal cortex to make a real-time, high-friction decision in the exact moment of temptation, when your metabolic vial is empty and your emotional reserves are drained!",
-          "When you are stressed, hungry, or tired at 3:15 PM, your prefrontal cortex does not have the metabolic glucose required to weigh long-term career aspirations against the immediate, effortless dopamine payoff of scrolling an app. Your subcortical emotional circuits will win that fight ninety-nine times out of a hundred.",
-          "To build habits that endure, you must eliminate real-time decision-making entirely. You must pre-script your choices using one of the most powerful, scientifically validated behavioral technologies in modern psychology: 'Implementation Intentions,' discovered and pioneered by Dr. Peter Gollwitzer at New York University.",
-          "For over three decades, Dr. Gollwitzer and his colleagues conducted hundreds of peer-reviewed studies across medical compliance, academic performance, addiction recovery, and professional productivity. Their findings are breathtaking in their consistency:",
-          "Simply shifting from a vague intention to an 'Implementation Intention' increases the probability of goal execution from thirty percent to between seventy and ninety percent! It doubles to triples your success rate without requiring any increase in willpower, talent, or motivation.",
-          "What is an Implementation Intention? It is a conditional behavioral algorithm structured around a precise grammatical syntax: 'IF [Specific Environmental Cue or Situation X occurs], THEN [I will immediately execute Behavioral Response Y].'",
-          "Look at the profound neurobiological difference between these two approaches: The Vague Intention says: 'I will write every morning.' The Implementation Intention says: 'IF it is 8:30 AM and I place my coffee mug on my desk, THEN I will open my book document and write three hundred words before opening any browser tab.'",
-          "The Vague Intention says: 'I will stop checking my phone during work.' The Implementation Intention says: 'IF I feel the physical urge to pick up my phone during a focus block, THEN I will take three deep physiological sighs and write the thought on my Parking Pad.'",
-          "The Vague Intention says: 'I will exercise after work.' The Implementation Intention says: 'IF my laptop lid closes at 5:30 PM, THEN I will immediately put on my running shoes and walk out the front door within two minutes.'"
-        ]
-      },
-      {
-        "title": "Chapter VII — The 3M Break Framework",
-        "paragraphs": [
-          "Let us speak with absolute, unvarnished honesty about what you call a 'break.'",
-          "Think about what you did today the last time you stood up from your desk to take a break. Did you lean back in your chair, step away from your laptop, pull your smartphone out of your pocket, and spend the next fifteen minutes scrolling through social media, checking breaking international headlines, reading text messages, or watching twenty-second comedy sketches?",
-          "And when you finally put the phone down and sat back down to work, how did your brain feel? Did you feel refreshed, clear, creative, and deeply energized? Or did you feel even more exhausted, slightly dazed, emotionally agitated, and strangely depleted?",
-          "Listen to the neuroscience: scrolling on a digital device during your break is not rest. It is metabolic sabotage. It is the neurological equivalent of running an intense sprint on a treadmill, stepping off because your lungs are burning, and immediately jumping into an ice-cold swimming pool to do fifty butterfly laps, calling it 'active recovery.'",
-          "When you look at a smartphone screen during your downtime, what is your brain actually doing? Your visual cortex is working overtime processing rapid, high-contrast, multi-spectral photonic shifts. Your language centers (Broca's and Wernicke's areas) are decoding hundreds of words per minute. Your amygdala is registering micro-threats from stressful political headlines or alarming social posts. And your ventral striatum is being subjected to violent, unpredictable surges of dopamine from algorithmic novelty.",
-          "Your brain is not resting! It is consuming massive amounts of glucose, firing trillions of synapses, and accumulating metabolic waste products at the exact moment it was supposed to be replenishing its stores. You have replaced intellectual work with emotional and sensory overstimulation, and then you wonder why you feel like you are dying of burnout by 4:00 PM.",
-          "To achieve sustained, elite cognitive performance across decades, you must unlearn everything modern society has taught you about rest. You must stop viewing rest as an accidental, guilty indulgence that you collapse into when your body breaks down. You must begin treating rest as a proactive, non-negotiable architectural discipline—the ultimate competitive advantage in a world of chronically exhausted competitors.",
-          "In our laboratory and executive leadership programs at UC Berkeley Haas, we developed and validated a clinical recovery protocol used by Fortune 500 executives, Olympic athletes, and world-class researchers: 'The 3M Break Framework.'",
-          "The 3M Break Framework structures human recovery across three distinct, interlocking biological horizons: Micro-Breaks, Meso-Breaks, and Macro-Breaks.",
-          "Let us inspect the first tier: Micro-Breaks. A Micro-Break is a brief, ninety-second pause executed once every fifty to sixty minutes throughout your working day.",
-          "Notice the duration: ninety seconds! It does not require you to leave your office or abandon your schedule. But in those ninety seconds, you perform a rapid biological flush of your nervous system.",
-          "During a Micro-Break, three specific physiological resets occur: Reset One: The Visual Reset (The 20-20-20 Rule). For sixty seconds, shift your visual focus away from your monitor and gaze out of a window at an object located at least twenty feet away—ideally at the horizon or the sky. When you stare at a close screen, the ciliary muscles in your eyes are contracted in continuous focal strain. Looking at the distant horizon completely relaxes the ciliary muscles, shifts your autonomic state out of sympathetic vigilance, and halts the accumulation of visual fatigue.",
-          "Reset Two: The Somatic Reset. Stand up from your chair, interlace your fingers behind your back, open your chest, and roll your shoulders. Sustained sitting compresses the diaphragm and restricts blood flow through the femoral arteries. Standing and stretching immediately increases venous blood return to the heart and elevates oxygen delivery to the cerebral cortex.",
-          "Reset Three: The Autonomic Reset (The Double Inhale Sigh). Perform two deep physiological sighs: two rapid inhales through your nose, followed by a long, unforced exhale through your mouth. This re-inflates the collapsed alveoli in your lungs, dumps accumulated carbon dioxide from your bloodstream, and stimulates the vagus nerve, immediately slowing your resting heart rate.",
-          "In ninety seconds, you have reset your eyes, your posture, and your autonomic tone. You sit back down with a clean slate."
-        ]
-      },
-      {
-        "title": "Chapter VIII — The Dopamine Reset & The Long Game of Mastery",
-        "paragraphs": [
-          "Look how far you and I have traveled together across these pages.",
-          "Take a moment right now. Close your eyes, place your palms gently on the paper or screen of this book, and feel the profound transformation that has already taken place within your mind since you opened Chapter One.",
-          "When we began this journey, you were carrying the heavy, exhausting weight of self-blame. You believed that you were undisciplined, that your brain was somehow broken, and that you lacked the character to focus in a noisy world. Together, we pulled back the veil of pop-psychology and examined the cold, radiant truth of cognitive neuroscience.",
-          "We diagnosed your invisible metabolic leaks. We unlocked the dual engines of the Central Executive Network and the Default Mode Network. We proved the devastating reality of the phone drain effect and banished the black mirror from your desk. We shattered the toxic illusion of multitasking and measured the invisible tax of attention residue. We mapped your unique Biological Prime Time and aligned your calendar with your circadian clock. We automated your high-performance routines using 'If-Then' algorithms, and we crowned proactive recovery with the 3M Break Framework.",
-          "You are no longer an accidental passenger being tossed around by the turbulent waves of digital noise. You are becoming the architect of your own consciousness.",
-          "Now, we arrive at our final summit: the mastery of your dopamine baseline, the retraining of your tolerance for deep boredom, and the lifelong architecture of sovereign greatness.",
-          "Let us explore the neurobiology of dopamine at the deepest cellular level: specifically, the distinction between 'Tonic Dopamine' and 'Phasic Dopamine.'",
-          "Tonic Dopamine refers to the continuous, baseline concentration of dopamine circulating through your mesolimbic and mesocortical pathways at all times. Your tonic baseline determines your overall vitality, your mood, your zest for life, and your general appetite to engage with the world.",
-          "Phasic Dopamine refers to the sharp, transient spikes of dopamine released in response to a sudden, unexpected reward or novel sensory cue. When an alert dings, when someone likes your social media photo, or when you open a package delivered to your doorstep, your ventral tegmental area fires a sharp burst of phasic dopamine.",
-          "Here is the fundamental biological law that modern digital consumers fail to grasp: Phasic Dopamine and Tonic Dopamine exist on an inverse seesaw!",
-          "Every single time you experience a massive, artificial spike in phasic dopamine from supernormal digital stimuli—such as infinite-scroll feeds, short-form algorithmic reels, hyper-stimulating video games, or pornography—your brain immediately initiates a homeostatic defense mechanism.",
-          "To protect its neurons from neurotoxic over-excitation, the postsynaptic neurons physically internalize and down-regulate their dopamine D2 and D1 receptors through a process called 'Receptor Endocytosis.' In simple terms: your brain removes its own dopamine antennas!",
-          "And what happens to your baseline after the spike collapses? Your tonic dopamine baseline does not return to its previous normal level; it drops into a deficit state below where it started!",
-          "This is the neurochemical mechanism of the 'Hedonic Treadmill' and addiction. Because your baseline has dropped, you suddenly feel irritable, restless, flat, and bored. Ordinary life—the quiet rustle of trees, a deep conversation with a spouse, the slow, beautiful challenge of reading a dense book, or writing a complex report—suddenly feels unbearably dull, gray, and agonizingly painful.",
-          "To escape that gray deficit state, what does your brain demand? Another hit of synthetic novelty! Another video. Another scroll. Another notification. Another headline."
-        ]
-      },
-      {
-        "title": "Epilogue: A Personal Letter from Shivam Thapliyal",
-        "paragraphs": [
-          "Dear Reader,",
-          "If you are reading these words, it means you have completed the journey. You did not skim; you did not multitask; you did not look away. You stayed present, page by page, chapter by chapter, through every page and chapter of this masterwork.",
-          "I want you to know how deeply proud I am of you. In a world where the average human attention span has collapsed to less than ten seconds, you have proven that deep, sustained, monumental attention is still alive and well within human hearts.",
-          "You now possess every tool, every protocol, and every neuroscientific secret required to build a life of extraordinary focus, creative genius, and profound inner peace.",
-          "Do not try to be perfect. Be architectural. When your environment wobbles, rebuild your boundaries. When you slip, offer yourself fierce self-compassion and reset your If-Then script. When your mind calls for rest, honor it with sacred surrender.",
-          "I send you forth from these pages with my deepest blessings, my deepest respect, and my unwavering belief in the masterpiece you are about to create. Go forth, my friend. Stand tall. Guard your focus. And let your brilliance illuminate the world.",
-          "With love, science, and sovereign reverence,\nShivam Thapliyal\nWritten and Curated by Shivam Thapliyal\nInspired by the Research & Seminars of Dr. Sahar Yousef\nFaculty, UC Berkeley Haas School of Business"
-        ]
-      },
-      {
-        "title": "Final Benediction: The Benediction of the Sovereign Architect",
-        "paragraphs": [
-          "May your mind be an unshakeable fortress of focus. May your heart be a sanctuary of restorative peace. May your days be rhythmic, deliberate, and sovereign. May your attention belong to what is true, good, and beautiful. Go forth, my friend. The world is waiting for your masterpiece.",
-          "Let us reflect upon the grand tapestry of what we have constructed across these pages. You have built a fortress of focus around your daily life. You have mastered your biology, honored your rhythms, automated your habits, and made rest your sanctuary. You now belong to the rare, radiant company of sovereign thinkers who shape the future.",
-          "As you close this book and step into your daily arena, carry this truth in your heart: You are not broken. You were never broken. You are an architect of consciousness, and the world is waiting for your masterpiece.",
-          "Go forth with courage, with focus, and with unshakeable peace."
-        ]
-      },
-      {
-        "title": "Official Master Register: Certificate of Cognitive Sovereignty",
-        "paragraphs": [
-          "[OFFICIAL MASTER REGISTER: CERTIFICATE OF COGNITIVE SOVEREIGNTY]\nThis certifies that the reader has completed the 8-Chapter Curriculum of The Attention Advantage:\n1. The Prefrontal Metabolic Preservation Protocol\n2. The Dual Network (CEN/DMN) Oscillation Architecture\n3. The 20-Foot Physical Device Quarantine System\n4. The Monolithic 90-Minute Single-Task Focus Sprint\n5. The 24-Hour Biological Prime Time & Circadian Alignment\n6. The Algorithmic 'If-Then' Habit Automation Code\n7. The 3M Concentric Recovery & Autonomic Balance Framework\n8. The Dopamine Resensitization & 10-Year Mastery Horizon\n\nSIGNED AND SEALED IN COGNITIVE SOVEREIGNTY\nThe Attention Advantage Master Fellowship\nCurated by Shivam Thapliyal · Inspired by Dr. Sahar Yousef"
-        ]
-      },
-      {
-        "title": "Your Attention Advantage Begins Now · Closing Reflection",
-        "paragraphs": [
-          "You hold in your hands the culmination of neuroscience, behavioral architecture, and sovereign discipline. You have dismantled the myths of willpower, healed attention residue, reclaimed your biological prime time, and erected impenetrable shields around your mind.",
-          "The arena of modern life will continue to be noisy. Trillion-dollar algorithms will continue to bid for your gaze. People will continue to mistake frantic reactivity for importance.",
-          "None of that matters anymore. You know who you are when the noise stops. You know the biological value of deep rest, and the enduring glory of undivided focus.",
-          "\"Your attention is your most precious biological wealth. Protect it with architecture. Honor it with depth. And go build your masterpiece.\"",
-          "Master Archival Edition · Curated & Typeset by Shivam Thapliyal"
-        ]
-      },
-      {
-        "title": "References & Selected Bibliography",
-        "paragraphs": [
-          "<strong>Chapter I · The Invisible Leaks & Glial Energetics</strong>",
-          "Xie, L., Kang, H., Xu, Q., et al. (2013). Sleep drives metabolite clearance from the adult brain. <em>Science</em>, 342(6156), 373–377.",
-          "Nedergaard, M. (2013). Garbage truck of the brain: The glymphatic system. <em>Science</em>, 340(6140), 1529–1530.",
-          "Wilson, G. (2005). The Infomania experiment: An investigation into the cognitive impact of technological distractions. <em>Commissioned research report for Hewlett-Packard</em>.",
-          "Arnsten, A. F. T. (2009). Stress signalling pathways that impair prefrontal cortex structure and function. <em>Nature Reviews Neuroscience</em>, 10(6), 410–422.",
-          "Dienel, G. A. (2019). Brain glucose metabolism: Integration of energetics with function. <em>Physiological Reviews</em>, 99(1), 949–1045.",
-          "<strong>Chapter II · The Two Brain States: CEN & DMN</strong>",
-          "Wallas, G. (1926). <em>The Art of Thought</em>. Jonathan Cape (introducing the four stages of creative thought: Preparation, Incubation, Illumination, and Verification).",
-          "Raichle, M. E., MacLeod, A. M., Snyder, A. Z., et al. (2001). A default mode of brain function. <em>PNAS</em>, 98(2), 676–682.",
-          "Sridharan, D., Levitin, D. J., & Menon, V. (2008). A critical role for the right fronto-insular cortex in switching between central-executive and default-mode networks. <em>PNAS</em>, 105(34), 12569–12574.",
-          "Baird, B., Smallwood, J., Mrazek, M. D., et al. (2012). Inspired by distraction: Mind wandering facilitates creative incubation. <em>Psychological Science</em>, 23(10), 1117–1122.",
-          "<strong>Chapter III · The Phone Drain Dilemma</strong>",
-          "Ward, A. F., Duke, K., Gneezy, A., & Bos, M. W. (2017). Brain drain: The mere presence of one’s own smartphone reduces available cognitive capacity. <em>Journal of the Association for Consumer Research</em>, 2(2), 140–154.",
-          "Rosen, L. D., Lim, A. F., Carrier, L. M., & Cheever, N. A. (2011). An empirical examination of the educational impact of text message-induced task switching. <em>Psicologia Educativa</em>, 17(2), 163–177.",
-          "Uncapher, M. R., & Wagner, A. D. (2018). Minds and brains of media multitaskers: Current findings and future directions. <em>PNAS</em>, 115(40), 9889–9896."
-        ]
-      },
-      {
-        "title": "About Dr. Sahar Yousef & Curator Note",
-        "paragraphs": [
-          "Dr. Sahar Yousef is an internationally acclaimed cognitive neuroscientist, researcher, and faculty member at the Haas School of Business at the University of California, Berkeley. She is the founder and director of the Becoming Superhuman Lab, where she and her research collaborator Lucas Miller study the bio-energetic limits of the human brain, cognitive ergonomics, and the prevention of workplace burnout.",
-          "Her MBA course, “Becoming Superhuman: The Science of Productivity and Performance,” is one of the highest-rated electives at UC Berkeley, training next-generation leaders to accomplish deep creative output with significantly less neurological stress. Dr. Yousef’s keynote lectures, viral YouTube seminars, Asana Focus & Flow summits, and executive workshops have impacted hundreds of thousands of knowledge workers, founders, and physicians across Fortune 500 organizations including Google, Adobe, Cisco, Ideo, and Stanford Healthcare.",
-          "Her work is regularly spotlighted in Harvard Business Review, The Wall Street Journal, Forbes, Wired, and leading neuroscience journals. Dr. Yousef lives and researches in Northern California, dedicated to advancing human performance while safeguarding biological well-being.",
-          "Shivam Thapliyal is an independent researcher, author, and archival typographer. This master edition was curated, synthesized, and designed by Shivam Thapliyal, inspired directly by Dr. Sahar Yousef's groundbreaking scientific papers, Berkeley Haas lectures, and public seminars to deliver an authoritative, practical codex for sustained focus."
-        ]
-      },
-      {
-        "title": "Colophon · End of Book",
-        "paragraphs": [
-          "❦ LIRÉA — FIRST MASTER ARCHIVAL EDITION · 2026 ❦",
-          "You have completed The Attention Advantage.",
-          "Written and Curated by Shivam Thapliyal, inspired by the clinical research and seminars of Dr. Sahar Yousef (UC Berkeley Haas).",
-          "Published by Liréa Publishing Group. Designed and typeset for the Liréa Digital Library.\nLiterata · Cinzel · Space Grotesk."
-        ]
-      }
-    ],
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 1,
-    "id": "bestseller-1",
-    "title": "The Great Gatsby",
-    "author": "F. Scott Fitzgerald",
-    "year": "1925",
-    "category": "Classics",
-    "genreGroup": "classics",
-    "genreLabel": "Literary Giants",
-    "pages": 180,
-    "rating": 4.9,
-    "rankBadge": "★ #1 All-Time Bestseller",
-    "visuals": "Collector's Roaring Twenties Edition",
-    "coverUrl": "covers/book-paid-5.jpg?v=prev1",
-    "chapters": [
-      {
-        "title": "Chapter I · The Green Light Across the Bay",
-        "paragraphs": [
-          "In my younger and more vulnerable years my father gave me some advice that I’ve been turning over in my mind ever since. 'Whenever you feel like criticizing anyone,' he told me, 'just remember that all the people in this world haven’t had the advantages that you’ve had.'",
-          "He didn’t say any more, but we’ve always been unusually communicative in a reserved way, and I understood that he meant a great deal more than that. In consequence, I’m inclined to reserve all judgements, a habit that has opened up many curious natures to me and also made me the victim of not a few veteran bores.",
-          "When I came back from the East last autumn I felt that I wanted the world to be in uniform and at a sort of moral attention forever; I wanted no more riotous excursions with privileged glimpses into the human heart. Only Gatsby, the man who gives his name to this book, was exempt from my reaction—Gatsby, who represented everything for which I have an unaffected scorn.",
-          "If personality is an unbroken series of successful gestures, then there was something gorgeous about him, some heightened sensitivity to the promises of life, as if he were related to one of those intricate machines that register earthquakes ten thousand miles away.",
-          "It was an extraordinary gift for hope, a romantic readiness such as I have never found in any other person and which it is not likely I shall ever find again."
-        ]
-      },
-      {
-        "title": "Chapter II · The Valley of Ashes",
-        "paragraphs": [
-          "About half way between West Egg and New York the motor road hastily joins the railroad and runs beside it for a quarter of a mile, so as to shrink away from a certain desolate area of land. This is a valley of ashes—a fantastic farm where ashes grow like wheat into ridges and hills and grotesque gardens.",
-          "Above the gray land and the spasms of bleak dust which drift endlessly over it, you perceive, after a moment, the eyes of Doctor T. J. Eckleburg. The eyes of Doctor T. J. Eckleburg are blue and gigantic—their irises are one yard high.",
-          "They look out of no face, but, instead, from a pair of enormous yellow spectacles which pass over a non-existent nose. Evidently some wild wag of an oculist set them there to fatten his practice in the borough of Queens, and then sank down himself into eternal blindness, or forgot them and moved away.",
-          "The valley of ashes is bounded on one side by a small foul river, and, when the drawbridge is up to let barges through, the passengers on waiting trains can stare at the dismal scene for as long as half an hour."
-        ]
-      },
-      {
-        "title": "Chapter III · The Grand Illuminations",
-        "paragraphs": [
-          "There was music from my neighbor’s house through the summer nights. In his blue gardens men and girls came and went like moths among the whisperings and the champagne and the stars.",
-          "At high tide in the afternoon I watched his guests diving from the tower of his raft, or taking the sun on the hot sand of his beach while his two motor-boats slit the waters of the Sound, drawing aquaplanes over cataracts of foam.",
-          "On week-ends his Rolls-Royce became an omnibus, bearing parties to and from the city between nine in the morning and long past midnight, while his station wagon scampered like a brisk yellow bug to meet all trains.",
-          "And on Mondays eight servants, including an extra gardener, toiled all day with mops and scrubbing-brushes and hammers and shears, repairing the ravages of the night before."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 2,
-    "id": "bestseller-2",
-    "title": "1984",
-    "author": "George Orwell",
-    "year": "1949",
-    "category": "Sci-Fi",
-    "genreGroup": "classics",
-    "genreLabel": "Literary Giants",
-    "pages": 328,
-    "rating": 5,
-    "rankBadge": "★ #1 Dystopian Masterpiece",
-    "visuals": "Oceania Historical Tele-Screen Plates",
-    "coverUrl": "covers/book-free-43.jpg?v=prev1",
-    "chapters": [
-      {
-        "title": "Chapter I · The Clocks Striking Thirteen",
-        "paragraphs": [
-          "It was a bright cold day in April, and the clocks were striking thirteen. Winston Smith, his chin nuzzled into his breast in an effort to escape the vile wind, slipped quickly through the glass doors of Victory Mansions, though not quickly enough to prevent a swirl of gritty dust from entering along with him.",
-          "The hallway smelt of boiled cabbage and old rag mats. At one end of it a colored poster, too large for indoor display, had been tacked to the wall. It depicted simply an enormous face, more than a meter wide: the face of a man of about forty-five, with a heavy black mustache and ruggedly handsome features.",
-          "Winston made for the stairs. It was no use trying the lift. Even at the best of times it was seldom working, and at present the electric current was cut off during daylight hours. It was part of the economy drive in preparation for Hate Week.",
-          "The flat was seven flights up, and Winston, who was thirty-nine and had a varicose ulcer above his right ankle, went slowly, resting several times on the way. On each landing, opposite the lift-shaft, the poster with the enormous face gazed from the wall. It was one of those pictures which are so contrived that the eyes follow you about when you move. BIG BROTHER IS WATCHING YOU, the caption beneath it ran."
-        ]
-      },
-      {
-        "title": "Chapter II · The Thought Police",
-        "paragraphs": [
-          "In the far distance a helicopter skimmed down between the roofs, hovered for an instant like a bluebottle, and darted away again with a curving flight. It was the police patrol, snooping into people’s windows. The patrols did not matter, however. Only the Thought Police mattered.",
-          "Behind Winston’s back the voice from the telescreen was still babbling away about pig-iron and the overfulfillment of the Ninth Three-Year Plan. The telescreen received and transmitted simultaneously.",
-          "Any sound that Winston made, above the level of a very low whisper, would be picked up by it; moreover, so long as he remained within the field of vision which the metal plaque commanded, he could be seen as well as heard.",
-          "There was of course no way of knowing whether you were being watched at any given moment. How often, or on what system, the Thought Police plugged in on any individual wire was guesswork."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 3,
-    "id": "bestseller-3",
-    "title": "To Kill a Mockingbird",
-    "author": "Harper Lee",
-    "year": "1960",
-    "category": "Historical",
-    "genreGroup": "classics",
-    "genreLabel": "Literary Giants",
-    "pages": 281,
-    "rating": 4.9,
-    "rankBadge": "★ Pulitzer Prize Winner",
-    "visuals": "Maycomb County Archival Edition",
-    "coverUrl": "covers/book-free-64.jpg?v=prev1",
-    "chapters": [
-      {
-        "title": "Chapter I · Remembering Maycomb",
-        "paragraphs": [
-          "When he was nearly thirteen, my brother Jem got his arm badly broken at the elbow. When it healed, and Jem’s fears of never being able to play football were assuaged, he was seldom self-conscious about his injury.",
-          "When enough years had gone by to enable us to look back on them, we sometimes discussed the events that led to his accident. I maintain that the Ewells started it all, but Jem said they started it way before that, the summer Dill came to us.",
-          "Maycomb was an old town, but it was a tired old town when I first knew it. In rainy weather the streets turned to red slop; grass grew on the sidewalks, the courthouse sagged in the square.",
-          "Somehow it was hotter then: a black dog suffered on a summer’s day; bony mules hitched to Hoover carts flicked flies in the sweltering shade of the live oaks on the square. Men’s stiff collars wilted by nine in the morning."
-        ]
-      },
-      {
-        "title": "Chapter II · The Simple Art of Conscience",
-        "paragraphs": [
-          "Atticus told me to delete the adjectives and I'd have the facts. 'First of all,' he said, 'if you can learn a simple trick, Scout, you’ll get along a lot better with all kinds of folks. You never really understand a person until you consider things from his point of view—until you climb into his skin and walk around in it.'",
-          "That was the greatest lesson Atticus ever taught us, and it became the compass by which we navigated through the changing shadows of Maycomb County."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 4,
-    "id": "bestseller-4",
-    "title": "Brave New World",
-    "author": "Aldous Huxley",
-    "year": "1932",
-    "category": "Sci-Fi",
-    "genreGroup": "classics",
-    "genreLabel": "Literary Giants",
-    "pages": 268,
-    "rating": 4.8,
-    "rankBadge": "★ #1 Visionary Classic",
-    "visuals": "Central London Hatchery Engravings",
-    "coverUrl": "covers/book-free-45.jpg?v=prev1",
-    "chapters": [
-      {
-        "title": "Chapter I · Community, Identity, Stability",
-        "paragraphs": [
-          "A squat grey building of only thirty-four storeys. Over the main entrance the words, CENTRAL LONDON HATCHERY AND CONDITIONING CENTRE, and, in a shield, the World State’s motto, COMMUNITY, IDENTITY, STABILITY.",
-          "The enormous room on the ground floor faced towards the north. Cold for all the summer beyond the panes, for all the tropical heat of the room itself, a harsh thin light glared through the windows, hungrily seeking some draped lay figure, some pallid shape of academic goose-flesh.",
-          "The Director of Hatcheries and Conditioning opened the door. He was a tall and rather thin man, but upright. He held up a finger, and as they entered, the students took out their notebooks."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 5,
-    "id": "bestseller-5",
-    "title": "Animal Farm",
-    "author": "George Orwell",
-    "year": "1945",
-    "category": "Philosophy",
-    "genreGroup": "classics",
-    "genreLabel": "Literary Giants",
-    "pages": 140,
-    "rating": 4.9,
-    "rankBadge": "★ Universal Satirical Classic",
-    "visuals": "Manor Farm Archival Woodcuts",
-    "coverUrl": "covers/book-free-44.jpg?v=prev1",
-    "chapters": [
-      {
-        "title": "Chapter I · Old Major's Dream",
-        "paragraphs": [
-          "Mr. Jones, of the Manor Farm, had locked the hen-houses for the night, but was too drunk to remember to shut the pop-holes. With the ring of light from his lantern dancing from side to side, he lurched across the yard, kicked off his boots at the back door, and made his way up to bed.",
-          "As soon as the light in the bedroom went out there was a stirring and a fluttering all through the farm buildings. Word had gone round during the day that old Major, the prize Middle White boar, had had a strange dream on the previous night and wished to communicate it to the other animals."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 6,
-    "id": "bestseller-6",
-    "title": "The Catcher in the Rye",
-    "author": "J. D. Salinger",
-    "year": "1951",
-    "category": "Young Adult",
-    "genreGroup": "classics",
-    "genreLabel": "Literary Giants",
-    "pages": 234,
-    "rating": 4.8,
-    "rankBadge": "★ 65+ Million Copies Sold",
-    "visuals": "Pencey Prep Illustrated Folio",
-    "coverUrl": "covers/book-free-65.jpg?v=prev1",
-    "chapters": [
-      {
-        "title": "Chapter I · Pencey Prep & Leaving",
-        "paragraphs": [
-          "If you really want to hear about it, the first thing you'll probably want to know is where I was born, and what my lousy childhood was like, and how my parents were occupied and all before they had me, and all that David Copperfield kind of crap, but I don't feel like going into it, if you want to know the truth.",
-          "Where I want to start telling is the day I left Pencey Prep. Pencey Prep is this school that's in Agerstown, Pennsylvania. You probably heard of it. You've probably seen the ads, anyway. They advertise in about a thousand magazines, always showing some hot-shot guy on a horse jumping over a fence."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 7,
-    "id": "bestseller-7",
-    "title": "The Old Man and the Sea",
-    "author": "Ernest Hemingway",
-    "year": "1952",
-    "category": "Classics",
-    "genreGroup": "classics",
-    "genreLabel": "Literary Giants",
-    "pages": 128,
-    "rating": 4.9,
-    "rankBadge": "★ Nobel Prize Citation Work",
-    "visuals": "Gulf Stream Marine Plates",
-    "coverUrl": "covers/book-free-35.jpg?v=prev1",
-    "chapters": [
-      {
-        "title": "Chapter I · Eighty-Four Days at Sea",
-        "paragraphs": [
-          "He was an old man who fished alone in a skiff in the Gulf Stream and he had gone eighty-four days now without taking a fish. In the first forty days a boy had been with him.",
-          "The sail was patched with flour sacks and, furled, it looked like the flag of permanent defeat. The old man was thin and gaunt with deep wrinkles in the back of his neck.",
-          "Everything about him was old except his eyes and they were the same color as the sea and were cheerful and undefeated."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 8,
-    "id": "bestseller-8",
-    "title": "Fahrenheit 451",
-    "author": "Ray Bradbury",
-    "year": "1953",
-    "category": "Sci-Fi",
-    "genreGroup": "classics",
-    "genreLabel": "Literary Giants",
-    "pages": 256,
-    "rating": 4.9,
-    "rankBadge": "★ The Temperature at Which Books Burn",
-    "visuals": "Salamander Emblem Art",
-    "coverUrl": "covers/book-free-96.jpg?v=prev1",
-    "chapters": [
-      {
-        "title": "Chapter I · The Hearth and the Salamander",
-        "paragraphs": [
-          "It was a pleasure to burn. It was a special pleasure to see things eaten, to see things blackened and changed. With the brass nozzle in his fists, with this great python spitting its venomous kerosene upon the world, the blood pounded in his head.",
-          "His hands were the hands of some amazing conductor playing all the symphonies of blazing and burning to bring down the tatters and charcoal ruins of history.",
-          "He strode in a swarm of fireflies. He wanted above all, like the old joke, to shove a marshmallow on a stick in the furnace, while the flapping pigeon-winged books died on the porch and lawn of the house."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 9,
-    "id": "bestseller-9",
-    "title": "Lord of the Flies",
-    "author": "William Golding",
-    "year": "1954",
-    "category": "Young Adult",
-    "genreGroup": "classics",
-    "genreLabel": "Literary Giants",
-    "pages": 224,
-    "rating": 4.8,
-    "rankBadge": "★ Timeless Allegory",
-    "visuals": "Island Lagoon Topography",
-    "coverUrl": "covers/book-free-42.jpg?v=prev1",
-    "chapters": [
-      {
-        "title": "Chapter I · The Sound of the Shell",
-        "paragraphs": [
-          "The boy with fair hair lowered himself down the last few feet of rock and began to pick his way toward the lagoon. Though he had taken off his school sweater and trailed it now from one hand, his grey shirt stuck to him and his hair was plastered to his forehead.",
-          "All round him the long scar smashed into the jungle was a bath of heat. He was clambering among the creepers and broken trunks when a bird, a vision of red and yellow, flashed upwards with a witch-like cry."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 10,
-    "id": "bestseller-10",
-    "title": "Of Mice and Men",
-    "author": "John Steinbeck",
-    "year": "1937",
-    "category": "Classics",
-    "genreGroup": "classics",
-    "genreLabel": "Literary Giants",
-    "pages": 107,
-    "rating": 4.9,
-    "rankBadge": "★ #1 American Tragedy",
-    "visuals": "Salinas River Valley Folio",
-    "coverUrl": "covers/book-free-61.jpg?v=prev1",
-    "chapters": [
-      {
-        "title": "Chapter I · By the Salinas River",
-        "paragraphs": [
-          "A few miles south of Soledad, the Salinas River drops in close to the hillside bank and runs deep and green. The water is warm too, for it has slipped twinkling over the yellow sands in the sunlight before reaching the narrow pool.",
-          "On one side of the river the golden foothill slopes curve up to the strong and rocky Gabilan Mountains, but on the valley side the water is lined with trees—willows fresh and green with every spring."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 11,
-    "id": "bestseller-11",
-    "title": "The Grapes of Wrath",
-    "author": "John Steinbeck",
-    "year": "1939",
-    "category": "Historical",
-    "genreGroup": "classics",
-    "genreLabel": "Literary Giants",
-    "pages": 464,
-    "rating": 5,
-    "rankBadge": "★ Pulitzer Prize Masterpiece",
-    "visuals": "Route 66 Archival Maps",
-    "coverUrl": "covers/book-free-55.jpg?v=prev1",
-    "chapters": [
-      {
-        "title": "Chapter I · The Red Earth of Oklahoma",
-        "paragraphs": [
-          "To the red country and part of the gray country of Oklahoma, the last rains came gently, and they did not cut the scarred earth. The plows crossed and recrossed the rivulet marks. The last rains lifted the corn quickly and scattered weed colonies and grass along the sides of the roads.",
-          "In the last part of May the sky grew pale and the clouds that had hung in high puffs for so long were gone. The sun flared down on the growing corn day after day until a line of brown spread along the edge of each green bayonet."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 12,
-    "id": "bestseller-12",
-    "title": "East of Eden",
-    "author": "John Steinbeck",
-    "year": "1952",
-    "category": "Historical",
-    "genreGroup": "classics",
-    "genreLabel": "Literary Giants",
-    "pages": 601,
-    "rating": 5,
-    "rankBadge": "★ The Magnum Opus",
-    "visuals": "Salinas Valley Generational Plates",
-    "coverUrl": "covers/book-free-58.jpg?v=prev1",
-    "chapters": [
-      {
-        "title": "Chapter I · The Two Mountain Ranges",
-        "paragraphs": [
-          "The Salinas Valley is in Northern California. It is a long narrow swale between two ranges of mountains, and the Salinas River winds and twists up the center until it falls at last into Monterey Bay.",
-          "I remember my childhood names for the two ranges of mountains. The Gabilans to the east were light gay mountains full of sun and lovely peaks, while the Santa Lucias to the west stood dark and brooding against the Pacific."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 13,
-    "id": "bestseller-13",
-    "title": "One Hundred Years of Solitude",
-    "author": "Gabriel García Márquez",
-    "year": "1967",
-    "category": "Classics",
-    "genreGroup": "classics",
-    "genreLabel": "Literary Giants",
-    "pages": 417,
-    "rating": 5,
-    "rankBadge": "★ 50+ Million Copies Sold",
-    "visuals": "Macondo Botanical Maps",
-    "coverUrl": "covers/book-free-72.jpg?v=prev1",
-    "chapters": [
-      {
-        "title": "Chapter I · Macondo in the Dawn",
-        "paragraphs": [
-          "Many years later, as he faced the firing squad, Colonel Aureliano Buendía was to remember that distant afternoon when his father took him to discover ice.",
-          "At that time Macondo was a village of twenty adobe houses, built on the bank of a river of clear water that ran along a bed of polished stones, which were white and enormous, like prehistoric eggs.",
-          "The world was so recent that many things lacked names, and in order to indicate them it was necessary to point."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 14,
-    "id": "bestseller-14",
-    "title": "The Stranger",
-    "author": "Albert Camus",
-    "year": "1942",
-    "category": "Philosophy",
-    "genreGroup": "classics",
-    "genreLabel": "Literary Giants",
-    "pages": 159,
-    "rating": 4.8,
-    "rankBadge": "★ Existential Benchmark",
-    "visuals": "Algiers Sun & Shoreline Folio",
-    "coverUrl": "covers/book-free-70.jpg?v=prev1",
-    "chapters": [
-      {
-        "title": "Chapter I · Maman Died Today",
-        "paragraphs": [
-          "Maman died today. Or yesterday maybe, I don’t know. I got a telegram from the home: 'Mother deceased. Funeral tomorrow. Faithfully yours.' That doesn’t mean anything. Maybe it was yesterday.",
-          "The old people's home is at Marengo, about eighty kilometers from Algiers. I'll take the two o'clock bus and get there in the afternoon. That way I can be there for the vigil and come back tomorrow night."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
-    "currency": "INR"
-  },
   {
     "number": 15,
     "id": "bestseller-15",
@@ -750,10 +30,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -780,10 +60,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -809,10 +89,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -839,10 +119,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -869,10 +149,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -898,10 +178,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -927,40 +207,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 22,
-    "id": "bestseller-22",
-    "title": "The Picture of Dorian Gray",
-    "author": "Oscar Wilde",
-    "year": "1890",
-    "category": "Classics",
-    "genreGroup": "classics",
-    "genreLabel": "Literary Giants",
-    "pages": 254,
-    "rating": 4.9,
-    "rankBadge": "★ #1 Aesthetic Masterwork",
-    "visuals": "Basil Hallward's Studio Folio",
-    "coverUrl": "covers/book-free-31.jpg?v=prev1",
-    "chapters": [
-      {
-        "title": "Chapter I · The Studio and the Portrait",
-        "paragraphs": [
-          "The studio was filled with the rich odour of roses, and when the light summer wind stirred amidst the trees of the garden, there came through the open door the heavy scent of the lilac, or the more delicate perfume of the pink-flowering thorn.",
-          "In the centre of the room, clamped to an upright easel, stood the full-length portrait of a young man of extraordinary personal beauty, and in front of it, some little distance away, was sitting the artist himself, Basil Hallward.",
-          "As the painter looked at the gracious and comely form he had so skilfully mirrored in his art, a smile of pleasure passed across his face, and seemed about to linger there."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -986,10 +236,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1005,7 +255,7 @@
     "rating": 4.9,
     "rankBadge": "★ Vampire Lore Blueprint",
     "visuals": "Transylvanian Castle Maps",
-    "coverUrl": "covers/dracula.jpg?v=ol1",
+    "coverUrl": "covers/book-paid-20.jpg",
     "chapters": [
       {
         "title": "Chapter I · Jonathan Harker's Journal",
@@ -1015,10 +265,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1045,47 +295,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 76,
-    "id": "bestseller-76",
-    "title": "Meditations",
-    "author": "Marcus Aurelius",
-    "year": "180 AD",
-    "category": "Philosophy",
-    "genreGroup": "philosophy",
-    "genreLabel": "Philosophy & Wisdom",
-    "pages": 254,
-    "rating": 5,
-    "rankBadge": "★ The Emperor's Personal Journal",
-    "visuals": "Roman Imperial Wax Tablet Folio",
-    "coverUrl": "covers/meditations.jpg?v=ol1",
-    "chapters": [
-      {
-        "title": "Book I · Debts and Lessons",
-        "paragraphs": [
-          "From my grandfather Verus: character and self-control. From the reputation and remembrance of my father: modesty and a manly character.",
-          "From my mother: piety and beneficence, and abstinence, not only from evil deeds, but even from evil thoughts; and further, simplicity in my way of living, far removed from the habits of the rich.",
-          "When you wake up in the morning, tell yourself: The people I deal with today will be meddling, ungrateful, arrogant, dishonest, jealous, and surly. They are like this because they cannot distinguish good from evil. But I have seen the beauty of good, and the ugliness of evil, and have recognized that the wrongdoer has a nature related to my own."
-        ]
-      },
-      {
-        "title": "Book II · On the River Granua",
-        "paragraphs": [
-          "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.",
-          "All these things happen to them by reason of their ignorance of what is good and evil. But I who have seen the nature of the good that it is beautiful, and of the bad that it is ugly, cannot be injured by any of them."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1101,7 +314,7 @@
     "rating": 5,
     "rankBadge": "★ Epistulae Morales ad Lucilium",
     "visuals": "Ancient Roman Papyrus Manuscripts",
-    "coverUrl": "covers/letters-from-a-stoic.jpg?v=ol1",
+    "coverUrl": "covers/book-paid-21.jpg?v=stoic1",
     "chapters": [
       {
         "title": "Letter I · On Saving Time",
@@ -1112,10 +325,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1131,7 +344,7 @@
     "rating": 5,
     "rankBadge": "★ #1 Supreme Strategy Text",
     "visuals": "Bamboo Strip Military Treatises",
-    "coverUrl": "covers/art-of-war.jpg?v=ol1",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Chapter I · Laying Plans",
@@ -1150,10 +363,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1169,7 +382,7 @@
     "rating": 5,
     "rankBadge": "★ The Foundation of Western Thought",
     "visuals": "The Allegory of the Cave Engravings",
-    "coverUrl": "covers/the-republic.jpg?v=ol1",
+    "coverUrl": "covers/book-free-16.jpg",
     "chapters": [
       {
         "title": "Book I · What is Justice?",
@@ -1187,10 +400,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1223,10 +436,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1253,10 +466,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1283,10 +496,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1302,7 +515,7 @@
     "rating": 5,
     "rankBadge": "★ 100+ Million Copies in 100+ Languages",
     "visuals": "Orphalese Harbor Original Paintings",
-    "coverUrl": "covers/the-prophet.jpg?v=ol1",
+    "coverUrl": "covers/the-prophet.jpg?v=prophet1",
     "chapters": [
       {
         "title": "Chapter I · The Coming of the Ship",
@@ -1313,10 +526,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1332,7 +545,7 @@
     "rating": 4.9,
     "rankBadge": "★ 65+ Million Copies Sold",
     "visuals": "Andalusian Pastoral & Pyramids Folio",
-    "coverUrl": "covers/the-alchemist.jpg?v=ol1",
+    "coverUrl": "covers/the-alchemist.jpg?v=alchemist1",
     "chapters": [
       {
         "title": "Prologue · The Myth of Narcissus",
@@ -1350,10 +563,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1380,10 +593,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1419,10 +632,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1449,10 +662,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1479,10 +692,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1509,10 +722,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1539,10 +752,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1569,10 +782,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1599,10 +812,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1628,10 +841,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1657,10 +870,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1686,10 +899,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1716,10 +929,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1746,10 +959,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1776,10 +989,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1805,10 +1018,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1835,10 +1048,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1883,10 +1096,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -1931,58 +1144,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
-    "currency": "INR"
-  },
-  {
-    "number": 103,
-    "id": "bestseller-103",
-    "title": "The Count of Monte Cristo",
-    "author": "Alexandre Dumas",
-    "year": "1844",
-    "category": "Classics",
-    "genreGroup": "classics",
-    "genreLabel": "Literary Giants",
-    "pages": 1276,
-    "rating": 5,
-    "rankBadge": "★ Ultimate Revenge Epic",
-    "visuals": "Château d'If Illustrated",
-    "coverUrl": "covers/book-free-24.jpg?v=prev1",
-    "chapters": [
-      {
-        "title": "Book One · The Threshold of Destiny",
-        "paragraphs": [
-          "In the opening moments of The Count of Monte Cristo, Alexandre Dumas immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
-          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
-          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
-          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
-        ]
-      },
-      {
-        "title": "Book Two · Crossroads of the Heart",
-        "paragraphs": [
-          "The middle movements of The Count of Monte Cristo deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
-          "Here, Alexandre Dumas demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
-          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
-          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
-        ]
-      },
-      {
-        "title": "Book Three · The Resolution of Time",
-        "paragraphs": [
-          "In the stirring culmination of The Count of Monte Cristo, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
-          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
-          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
-        ]
-      }
-    ],
-    "tier": "paid",
-    "price": 89,
-    "priceBadge": "₹89",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2027,10 +1192,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2075,10 +1240,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2123,10 +1288,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2171,10 +1336,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2219,10 +1384,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2267,10 +1432,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2315,10 +1480,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2363,10 +1528,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2411,10 +1576,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2459,10 +1624,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2507,10 +1672,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2555,10 +1720,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2603,10 +1768,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2651,10 +1816,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2699,10 +1864,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2747,10 +1912,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2795,10 +1960,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2843,10 +2008,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2891,10 +2056,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2939,10 +2104,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -2987,10 +2152,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3035,10 +2200,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3083,10 +2248,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3131,10 +2296,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3179,10 +2344,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3227,10 +2392,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3275,10 +2440,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3323,10 +2488,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3371,10 +2536,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3419,10 +2584,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3467,10 +2632,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3515,10 +2680,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3563,10 +2728,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3611,10 +2776,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3659,10 +2824,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3707,10 +2872,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3755,10 +2920,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3803,10 +2968,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3851,10 +3016,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3899,10 +3064,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3947,10 +3112,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -3995,10 +3160,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4043,10 +3208,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4091,10 +3256,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4139,10 +3304,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4187,10 +3352,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4235,10 +3400,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4283,10 +3448,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4302,7 +3467,7 @@
     "rating": 4.9,
     "rankBadge": "★ Serenus Counsel on Tranquillity",
     "visuals": "De Tranquillitate Animi",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -4331,10 +3496,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4379,10 +3544,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4427,10 +3592,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4475,10 +3640,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4494,7 +3659,7 @@
     "rating": 4.9,
     "rankBadge": "★ Duty to the Laws of the State",
     "visuals": "Prison Cell Dawn Dialogue",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -4523,10 +3688,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4571,10 +3736,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4619,10 +3784,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4667,10 +3832,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4686,7 +3851,7 @@
     "rating": 4.9,
     "rankBadge": "★ Man Is by Nature a Political Animal",
     "visuals": "Lyceum Constitution Archive",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -4715,10 +3880,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4763,10 +3928,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4811,10 +3976,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4859,10 +4024,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4878,7 +4043,7 @@
     "rating": 4.8,
     "rankBadge": "★ Roman Eloquence & Statesmanship",
     "visuals": "De Oratore Dialogues",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -4907,10 +4072,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -4955,10 +4120,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5003,10 +4168,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5051,10 +4216,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5070,7 +4235,7 @@
     "rating": 5,
     "rankBadge": "★ Ren, Li & Filial Rectitude",
     "visuals": "Spring and Autumn Dialogues",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -5099,10 +4264,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5147,10 +4312,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5195,10 +4360,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5243,10 +4408,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5262,7 +4427,7 @@
     "rating": 5,
     "rankBadge": "★ Radical Doubt to Certainty",
     "visuals": "Six Metaphysical Meditations",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -5291,10 +4456,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5339,10 +4504,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5387,10 +4552,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5435,10 +4600,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5454,7 +4619,7 @@
     "rating": 4.9,
     "rankBadge": "★ Empiricism & Cause-Effect Doubt",
     "visuals": "Scottish Enlightenment Text",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -5483,10 +4648,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5531,10 +4696,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5579,10 +4744,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5627,10 +4792,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5646,7 +4811,7 @@
     "rating": 4.9,
     "rankBadge": "★ Blind Striving of the Will",
     "visuals": "Aesthetic Contemplation & Release",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -5675,10 +4840,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5723,10 +4888,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5771,10 +4936,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5819,10 +4984,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5838,7 +5003,7 @@
     "rating": 4.9,
     "rankBadge": "★ Master vs. Slave Morality",
     "visuals": "Three Inquiries into Conscience",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -5867,10 +5032,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5915,10 +5080,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -5963,10 +5128,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6011,10 +5176,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6030,7 +5195,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Knight of Faith & Abraham",
     "visuals": "Johannes de Silentio Reflections",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -6059,10 +5224,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6107,10 +5272,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6155,10 +5320,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6203,10 +5368,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6222,7 +5387,7 @@
     "rating": 5,
     "rankBadge": "★ Gifford Lectures on Human Nature",
     "visuals": "Mysticism & Conversion Studies",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -6251,10 +5416,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 199,
-    "priceBadge": "₹199",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6299,10 +5464,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6347,10 +5512,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6395,10 +5560,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6414,7 +5579,7 @@
     "rating": 5,
     "rankBadge": "★ Mind Is the Forerunner of All Things",
     "visuals": "Pali Canon Core Verses",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -6443,10 +5608,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6491,10 +5656,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6539,10 +5704,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6587,10 +5752,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 149,
-    "priceBadge": "₹149",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6606,7 +5771,7 @@
     "rating": 5,
     "rankBadge": "★ Pilgrimage to Universal Brotherhood",
     "visuals": "Historic Civil Rights Odyssey",
-    "coverUrl": "covers/art-of-war.svg",
+    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
     "chapters": [
       {
         "title": "Section I · On Nature, Reason, and the Self",
@@ -6635,10 +5800,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 179,
-    "priceBadge": "₹179",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6675,10 +5840,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6715,10 +5880,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6755,10 +5920,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6795,10 +5960,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6835,10 +6000,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6875,10 +6040,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6915,10 +6080,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6955,10 +6120,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -6995,10 +6160,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7035,10 +6200,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7075,10 +6240,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7115,10 +6280,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7155,10 +6320,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7195,10 +6360,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7235,10 +6400,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7275,10 +6440,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7315,10 +6480,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7355,10 +6520,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7395,10 +6560,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7435,10 +6600,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7475,10 +6640,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7495,7 +6660,7 @@
     "rankBadge": "★ Phantoms & Apparitions",
     "visuals": "Pre-Code Horror",
     "format": "Pre-Code Horror",
-    "coverUrl": "covers/book-paid-21.jpg?v=manga1",
+    "coverUrl": "covers/book-paid-21.jpg?v=stoic1",
     "chapters": [
       {
         "title": "Tale I · Midnight at Blackwood Manor",
@@ -7515,10 +6680,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7555,10 +6720,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7595,10 +6760,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7635,10 +6800,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7675,10 +6840,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7715,10 +6880,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7755,10 +6920,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7795,10 +6960,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7835,10 +7000,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7875,10 +7040,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7915,10 +7080,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7955,10 +7120,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -7995,10 +7160,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8035,10 +7200,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8075,10 +7240,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8115,10 +7280,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8155,10 +7320,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8195,10 +7360,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8235,10 +7400,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8275,10 +7440,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8315,10 +7480,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8355,10 +7520,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8395,10 +7560,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8435,10 +7600,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8475,10 +7640,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8515,10 +7680,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8555,10 +7720,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8595,10 +7760,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8635,10 +7800,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8675,10 +7840,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8715,10 +7880,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8755,10 +7920,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8795,10 +7960,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8835,10 +8000,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8875,10 +8040,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8915,10 +8080,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8955,10 +8120,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -8995,10 +8160,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9035,10 +8200,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9075,10 +8240,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9115,10 +8280,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9155,10 +8320,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9195,10 +8360,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9235,10 +8400,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9275,10 +8440,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9315,10 +8480,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9355,10 +8520,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9395,10 +8560,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9435,10 +8600,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9475,10 +8640,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9515,10 +8680,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9555,10 +8720,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9595,10 +8760,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9635,10 +8800,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9675,10 +8840,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9715,10 +8880,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9755,10 +8920,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9795,10 +8960,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9835,10 +9000,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9875,10 +9040,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9915,10 +9080,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9955,10 +9120,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -9995,10 +9160,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10035,10 +9200,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10075,10 +9240,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10115,10 +9280,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10155,10 +9320,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10195,10 +9360,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10235,10 +9400,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10275,10 +9440,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10315,10 +9480,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10355,10 +9520,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10395,10 +9560,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10435,10 +9600,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10475,10 +9640,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10515,10 +9680,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10555,10 +9720,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10595,10 +9760,10 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   },
   {
@@ -10635,13 +9800,14 @@
         ]
       }
     ],
-    "tier": "paid",
-    "price": 129,
-    "priceBadge": "₹129",
-    "isPaid": true,
+    "tier": "free",
+    "price": "FREE",
+    "priceBadge": "FREE READ",
+    "isPaid": false,
     "currency": "INR"
   }
 ];
+
   const PAID_BOOKS = [
   {
     "number": 26,
@@ -10677,8 +9843,8 @@
       }
     ],
     "tier": "paid",
-    "price": 99,
-    "priceBadge": "₹99",
+    "price": 199,
+    "priceBadge": "₹199",
     "isPaid": true,
     "currency": "INR"
   },
@@ -11878,8 +11044,8 @@
       }
     ],
     "tier": "paid",
-    "price": 99,
-    "priceBadge": "₹99",
+    "price": 149,
+    "priceBadge": "₹149",
     "isPaid": true,
     "currency": "INR"
   },
@@ -16962,6 +16128,841 @@
     "tier": "paid",
     "price": 149,
     "priceBadge": "₹149",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 1,
+    "id": "book-focus-architecture",
+    "title": "The Attention Advantage",
+    "subtitle": "Reclaim Your Focus • Master Your Mind • Build a Better You",
+    "author": "Shivam Thapliyal",
+    "year": "2026",
+    "category": "Productivity",
+    "genreGroup": "mindset",
+    "genreLabel": "Founder Edition & Cognitive Sovereignty",
+    "pages": 175,
+    "rating": 5,
+    "rankBadge": "★ #1 Founder Masterpiece",
+    "visuals": "Sovereign Cognitive Architecture",
+    "coverUrl": "covers/book-focus-architecture.jpg?v=prev2",
+    "fullTextFile": "book-focus-architecture.json",
+    "tier": "paid",
+    "price": 399,
+    "priceBadge": "₹399",
+    "format": "PDF",
+    "chapters": [
+      {
+        "title": "A Note on This Edition · Introduction",
+        "paragraphs": [
+          "Welcome to The Attention Advantage. We live in an unprecedented historical moment where human attention has become the single most valuable, contested, and exploited commodity on Earth. Every algorithm, notification badge, and digital feed is engineered with extraordinary precision to capture your consciousness and monetize your impulses.",
+          "In response, conventional culture tells you to try harder: to flex more willpower, download more productivity apps, or brew another cup of coffee. But as cognitive neuroscience unequivocally proves, willpower is not a moral virtue; it is a bio-energetic state bounded by the physical laws of human cellular metabolism.",
+          "This master edition brings together the foundational insights of cognitive neuroscience pioneered in the laboratory and seminars of Dr. Sahar Yousef at the Haas School of Business, University of California, Berkeley. Across eight rigorous chapters, you will discover why you are not broken, how your brain's dual networks oscillate, how to eliminate the invisible gravitational pull of digital devices, and how to structure your daily life around your innate Biological Prime Time.",
+          "Read slowly. Engage with the diagnostic audits. Sign the charter. Step out of involuntary reaction, and claim your sovereign attention."
+        ]
+      },
+      {
+        "title": "Chapter I — The Invisible Leaks",
+        "paragraphs": [
+          "Pull up a chair. Take a slow, honest breath, and let us meet right here on this page—just you and me, without a single notification, ping, or emergency demanding your divided attention. Before you read another sentence, I want you to close your eyes for five seconds and feel the texture of your own mind. Does it feel sharp, calm, and spacious, like an open field at dawn? Or does it feel crowded, humming with static, twitching with half-finished thoughts, and slightly breathless?",
+          "If you answered that your mind feels crowded, fragmented, or chronically fatigued, listen to me very carefully: there is nothing fundamentally wrong with your character. You are not lazy. You do not lack ambition. You are not suffering from some mysterious moral deficit that makes other people superhuman and leaves you struggling to reach the end of an afternoon. What you are experiencing is an acute mismatch between the biological design of the human brain and the hyper-stimulated digital arena in which you are attempting to live, think, and produce.",
+          "As a cognitive neuroscientist researching peak performance, attention, and burnout at UC Berkeley’s Haas School of Business, I spend my days peering beneath the skull into the metabolic realities of human thought. And what the laboratory reveals is as clear as day: the modern human brain is not burning out because work has become intellectually harder; it is burning out because it is suffering from continuous, unmetered metabolic leakage. You are running an engine with four punctured tires and wondering why you cannot accelerate.",
+          "Let us dismantle the foundational myth that has caused you so much silent guilt: the myth of endless willpower. Pop-psychology has told you for decades that focus is a muscle you simply need to flex with more grit. 'Just sit down,' they tell you. 'Just turn off the distractions. Just be more disciplined.' But neuroscience tells us something radically different. Focus is not a moral virtue; it is an energetic state. It is governed by hard bio-energetic limits, strictly bounded by the rate at which your glial cells can supply glucose and adenosine triphosphate (ATP) to the cortical neurons of your prefrontal cortex.",
+          "Your prefrontal cortex—the elegant sliver of neural tissue located directly behind your forehead—comprises approximately 10 to 12 percent of total brain volume and nearly one-third of the human cerebral cortex. Yet this tiny region is responsible for every high-order executive function that separates you from a creature of pure impulse: long-range planning, working memory, impulse inhibition, emotional regulation, creative synthesis, and abstract problem-solving. It is also, by a massive margin, the most metabolically expensive real estate in the known biological universe.",
+          "Every single time you exert conscious control—every time you resist the urge to glance at your buzzing phone, every time you choose between two competing email phrases, every time you force your wandering gaze back to a difficult paragraph—your prefrontal neurons fire across trillions of synaptic clefts. This firing consumes cellular fuel at an astonishing velocity. When you deplete those metabolic reserves without providing structured replenishment, your prefrontal cortex does not send you an email warning that its tank is empty. It simply down-regulates its activity to protect your survival, plunging you into brain fog, apathy, irritability, and compulsive craving.",
+          "Here is the great tragedy of our age: we treat our brains like cloud servers that can run twenty-four hours a day, seven days a week, with ninety-nine percent uptime. But your brain is not an algorithm running on silicon; it is an organ made of wet, fragile biological tissue that evolved under harsh savannah conditions where energy conservation was the primary law of life. If you do not respect the physics of that organ, it will eventually shut down your ambitions whether you give it permission or not.",
+          "Stop reading right here. Put your finger on the margin of this book and answer these four questions with total, unfiltered honesty. First: how many browser tabs, messaging windows, or app icons are currently open on your workstation right now? Count them mentally. Is it five, fifteen, or fifty? Second: how many times in the last sixty minutes did you switch away from your primary task to check an incoming notification, peek at the news, or refresh an inbox? Third: when you woke up this morning, how many minutes elapsed before your fingers touched a glass screen? Was it thirty minutes, ten minutes, or less than sixty seconds? Fourth: when was the last time you sat in complete silence for fifteen uninterrupted minutes without consuming any podcast, video, music, or text, simply observing your thoughts? Write your answers down or hold them vividly in your awareness.",
+          "If your answers reveal that your attention was splintered across dozens of micro-inputs, look at the biological tax you paid without realizing it: the 'Micro-Decision Tax.' Cognitive science demonstrates that the human brain does not differentiate between a monumental life choice and a trivial digital impulse when it comes to the baseline metabolic cost of executive inhibition. Suppressing the reflex to click a glowing red badge requires the exact same neurochemical mechanism as deciding whether to sign a multi-million-dollar contract.",
+          "Imagine your cognitive capacity each morning as a clear, sealed glass vial containing exactly one hundred drops of distilled golden liquid. That liquid is your executive bandwidth for the day. Every high-stakes strategic decision, every creative leap, every empathetic conversation with someone you love requires four to five drops of that precious fluid.",
+          "But when you wake up and reach for your phone before your feet even touch the floor, opening social media and scanning forty headlines, you leak thirty drops before you have even brushed your teeth.",
+          "By the time you sit down at 9:30 AM to tackle the deep, meaningful project that could alter the trajectory of your career, what is left in your vial? A depleted reserve of seventy drops. You stare at the blank document, your eyes glaze over, your shoulders slump, and you tell yourself: 'I just don't have what it takes today. I'm having an off day.'",
+          "No, my friend. You did not have an off day. You simply spent your fortune on penny candy before the market even opened. You allowed low-value stimuli to siphon the very fuel required for monumental creation.",
+          "In our research at UC Berkeley, we tracked hundreds of knowledge workers, founders, executives, and graduate students over longitudinal periods. We discovered that the difference between the top five percent of hyper-productive, serene achievers and the ninety-five percent who felt constantly suffocated was not intelligence, talent, or working hours. In fact, the top achievers often worked fewer hours than their exhausted peers. The difference lay entirely in cognitive ergonomics: the deliberate architectural protection of their prefrontal reserves.",
+          "Consider the concept of 'Cognitive Friction.' Human beings are thermodynamic creatures; our nervous systems are fundamentally hardwired to follow the path of least resistance. In ancestral environments, expending unnecessary physical or cognitive energy could mean starvation before the next successful hunt. Therefore, your subcortical brain will always, without exception, steer you toward the lowest-effort dopamine payoff unless the environment has been pre-architected to make the high-leverage choice effortless and the distracting choice painful."
+        ]
+      },
+      {
+        "title": "Chapter II — The Two Brain States",
+        "paragraphs": [
+          "Let me ask you a question that might sound counter-intuitive at first: when was the last time you had a truly breakthrough idea while furiously staring at a glowing spreadsheet, typing out an email, or grinding through a dense report at your desk?",
+          "Take a moment and think back. Where were you when that sudden, elegant solution finally revealed itself? Were you in the shower, feeling the warm water roll over your neck? Were you out on a brisk afternoon walk without your headphones, watching leaves drift across the pavement? Were you washing dinner plates, folding laundry, or gazing out of an airplane window at the rolling clouds beneath you?",
+          "In over a decade of researching high-stakes performers at UC Berkeley Haas, I have asked this question to thousands of corporate executives, Nobel-prize winning researchers, Silicon Valley founders, and elite artists. Almost nobody—not a single person—ever says: 'My greatest insight hit me while I was in the middle of answering my forty-seventh Slack message of the day.'",
+          "Why is that? Is it just poetic luck? Or is there a precise, hardwired neurobiological reason why your best ideas emerge only when you appear to be doing absolutely nothing?",
+          "The answer lies in the grand architectural design of the human brain—specifically, in the dynamic, rhythmic dance between two master neural networks: the Central Executive Network (CEN) and the Default Mode Network (DMN). Understanding how these two networks operate, and learning how to deliberately toggle between them, is the master key to unlocking non-linear creativity, rapid problem-solving, and effortless intellectual stamina.",
+          "Pause right here before we explore the switching engine. Put your hand on your desk and observe which brain network has been dominating your day. In the last three hours, what percentage of your time was spent in the Central Executive Network—deeply immersed in single-task analytical execution? And what percentage was spent in the Default Mode Network—allowing your thoughts to wander, synthesize, and breathe? If your answer is that you spent zero time in deliberate DMN whitespace, your creative switching mechanism is currently locked in an analytical holding pattern.",
+          "Let us first inspect the Central Executive Network, or CEN. Anatomically anchored in the dorsolateral prefrontal cortex and the posterior parietal cortex, the CEN is your brain's high-RPM analytical engine. It is the laser beam. When you are balancing a financial ledger, debugging complex software code, analyzing statistical tables, or writing a persuasive legal brief, your CEN is firing on all cylinders.",
+          "The CEN is externally focused, goal-directed, and serial in its processing nature. It excels at breaking complex challenges down into sequential steps, manipulating working memory buffers, and suppressing external sensory noise. Without a robust Central Executive Network, human beings could not construct skyscrapers, launch space telescopes, or perform delicate microsurgery.",
+          "However, the CEN has a fundamental metabolic vulnerability: it operates under high cognitive friction and burns through cellular glucose at a staggering velocity. More importantly, the CEN suffers from severe tunnel vision. By its very design, it focuses so intensely on the immediate analytical target that it actively inhibits the broader, associative memory structures of the brain. When your CEN is locked onto a problem, it cannot see the forest for the trees.",
+          "Now, let us turn to the marvel of the Default Mode Network, or DMN. For decades, traditional neuroscience viewed the DMN as mere background noise. When participants in functional MRI scanners rested between demanding cognitive tasks, neuroscientists noticed that their brains didn't power down. Instead, an entirely different constellation of brain regions lit up like a Christmas tree: the medial prefrontal cortex, the posterior cingulate cortex, the precuneus, and the angular gyrus.",
+          "It took brilliant researchers like Dr. Marcus Raichle to realize that this was not random idling. This was an active, highly organized neural network that activates precisely when your attention is not anchored to an external task. The Default Mode Network is your brain's wide-angle lens, its unconscious supercomputer, and its internal storytelling engine.",
+          "While the CEN deals with the present moment and linear logic, the DMN travels freely through time and space. It wanders into your autobiographical past, synthesizes distant memories, simulates future possibilities, explores counter-factual scenarios, and empathizes with other human perspectives. Most critically, the DMN is the neural substrate of associative creativity—the mysterious biological process that connects two seemingly unrelated concepts and fuses them into a revolutionary breakthrough.",
+          "Here is the central neuroscientific truth you must imprint upon your mind: the Central Executive Network and the Default Mode Network are anti-correlated. In a healthy brain, they exist in reciprocal inhibition. When the CEN is active and processing external tasks, it suppresses the DMN. When the DMN takes the wheel and engages in associative daydreaming, it down-regulates the CEN.",
+          "Imagine your brain as a magnificent concert hall with two grand pianos on opposite sides of the stage. The pianist on the left plays intricate, precise, lightning-fast classical fugues (the CEN). The pianist on the right plays expansive, improvisational, boundary-pushing jazz (the DMN). Both are virtuosos. Both are essential. But they cannot play at the exact same moment on the same keyboard without creating cacophony.",
+          "What does the modern knowledge worker do all day long? We keep our left hand slammed onto the analytical keys for ten consecutive hours, hammering away at spreadsheets and messages, while actively starving the improvisational jazz pianist of a single second of stage time. And then we wonder why we feel creatively bankrupt, spiritually exhausted, and mentally brittle."
+        ]
+      },
+      {
+        "title": "Chapter III — The Phone Drain Dilemma",
+        "paragraphs": [
+          "Stop right now. Do not read another word until you perform this simple physical check: where is your smartphone at this exact second?",
+          "Is it resting on the desk right next to your elbow? Is it tucked into your front pants pocket, pressed warmly against your thigh? Is it propped up on a charging stand beside your keyboard, its black glass screen staring back at you like an unblinking obsidian eye? Or is it flipped face down, silent, with you secretly telling yourself: 'It's on silent mode and turned upside down, so it can't possibly distract me'?",
+          "If your phone is anywhere within your physical reach—even if it is silenced, powered down, or flipped facedown—I have a startling neuroscientific truth to share with you: that device is actively, measurably siphoning your cognitive horsepower right now as you read these words.",
+          "You are paying an invisible metabolic tax simply by sharing physical space with your phone. You don't have to touch it. You don't have to look at it. It doesn't have to buzz, chime, or flash. Its mere physical proximity is actively reducing your working memory capacity and dragging down your fluid intelligence.",
+          "This is not speculation, poetic metaphor, or tech-phobic hysteria. It is one of the most replicated, foundational discoveries in modern cognitive science, known across laboratories worldwide as the 'Brain Drain' phenomenon.",
+          "Let us explore the landmark study that unveiled this reality to the scientific community. Conducted by Dr. Adrian Ward, Kristen Duke, Ayelet Gneezy, and Maarten Bos at the University of Texas at Austin and UCSD, and published in the Journal of the Association for Consumer Research—a landmark paper that we examine closely in our cognitive training at UC Berkeley, the study set out to answer a deceptively simple question: what is the true cognitive cost of a smartphone when it is not being actively used?",
+          "Ward and his co-investigators brought hundreds of undergraduate students into their cognitive research laboratories. They administered two of the most rigorous, gold-standard psychological assessments of cognitive function known to science. The first was the Automated Operation Span (OSpan) task, which measures available working memory capacity—the brain's mental scratchpad, where you hold and manipulate complex concepts in real time. The second was a subset of Raven's Standard Progressive Matrices, an internationally recognized test of fluid intelligence: the capacity to reason, solve novel abstract problems, and recognize complex patterns independent of acquired knowledge.",
+          "Here was the critical experimental manipulation: we randomly assigned participants into one of three experimental conditions before they began the cognitive testing.",
+          "In Condition One (The Desk Condition), participants were instructed to place their smartphone face down on the desk in front of them, switched to silent mode. In Condition Two (The Pocket/Bag Condition), participants were instructed to keep their phone in their pocket or inside their personal bag next to their chair, also on silent. In Condition Three (The Other Room Condition), participants were required to leave their phones entirely outside the testing facility, placed on a table in an adjacent room.",
+          "I want you to pause for a second and guess what happened. If you believe, as pop-culture suggests, that distraction is purely an external phenomenon caused by buzzing ringtones and pop-up banners, then participants in all three conditions should have performed identically. After all, every single phone in every condition was completely silenced. Not a single phone buzzed, chimed, or received an audible alert during the tests.",
+          "Yet when we analyzed the data, the results sent shockwaves through the cognitive neuroscience community.",
+          "Participants who had their phone in another room achieved the highest cognitive scores across both working memory capacity and fluid intelligence. Participants who had their phone in their pocket or bag performed significantly worse. And participants who had their phone resting face down on the desk right in front of them scored the lowest of all—exhibiting a massive, statistically undeniable decrement in both working memory and problem-solving capacity.",
+          "Think about the profound implications of this finding. Simply having a smartphone sitting face down on your desk reduces your functional cognitive capacity to a degree comparable to mild sleep deprivation or a five-to-ten point drop in effective IQ.",
+          "And here was the most chilling finding of the entire research project: after the testing concluded, we asked the participants a direct follow-up question: 'Did you feel that the location of your phone affected your performance during the test today?'",
+          "Almost every single participant—regardless of whether their phone was on the desk, in their pocket, or in another room—confidently answered: 'No, not at all.'"
+        ]
+      },
+      {
+        "title": "Chapter IV — The Myth of the Multi-Tasker",
+        "paragraphs": [
+          "Let us look each other in the eye and address one of the most celebrated, destructive lies in modern economic history: the badge of honor known as 'multitasking.'",
+          "Be honest with me: how many times have you put 'excellent multitasker' on a résumé? How many times have you sat in a job interview and proudly declared that you thrive under pressure because you can juggle five competing projects, answer emails while sitting on a Zoom call, and monitor text messages while reviewing a financial budget? How many times have you congratulated yourself for drafting a complex proposal while keeping seven chat windows open in the corner of your screen?",
+          "If you answered that you have worn multitasking as a badge of honor, I am going to ask you to take off that badge right now, set it on this table, and allow me to destroy it with the cold, unyielding hammer of cognitive neuroscience.",
+          "Here is the biological reality: the human brain cannot multitask.",
+          "It does not possess the neurological architecture to execute two or more high-order cognitive operations simultaneously. You can walk and chew gum at the same time because walking is handled by subcortical motor pattern generators in the basal ganglia and cerebellum, while chewing is an automatic autonomic reflex. But the moment an activity requires conscious, top-down prefrontal executive function—reading, writing, calculating, strategic decision-making, or active listening—your brain is strictly, irrevocably limited to a single serial processing channel.",
+          "What you call 'multitasking' is not simultaneous processing. In cognitive psychology, it is termed 'Rapid Serial Task-Switching.'",
+          "When you believe you are multitasking between writing an email and listening to a colleague on a conference call, your brain is not doing both at once. Instead, your prefrontal cortex is frantically, violently slamming its brakes on Task A, clearing its working memory buffers, loading the context for Task B, executing a micro-operation, slamming the brakes on Task B, clearing its buffers again, and attempting to reload the context for Task A.",
+          "Your brain is doing this hundreds of times per minute. It is the neurological equivalent of driving your car by repeatedly stomping on the accelerator and then slamming on the emergency brake every three seconds. You are not moving faster; you are simply destroying the transmission and burning through your fuel tank at an astronomical rate.",
+          "Every single time your brain executes a task switch, it pays an unavoidable metabolic penalty known as the 'Switching Cost.'",
+          "The Switching Cost comprises two distinct biological penalties: the Time Penalty and the Error Penalty. The Time Penalty refers to the cognitive latency—the measurable delay—required for your prefrontal circuits to disengage from the previous ruleset and configure the neural network for the new ruleset. Even if that latency is only three hundred milliseconds, when repeated across thousands of daily switches, it compounds into hours of lost cognitive velocity.",
+          "The Error Penalty is far more dangerous. When you switch rapidly between tasks, your prefrontal cortex does not execute a clean wipe of its working memory buffers. Residual fragments of the previous task remain active in your cortical networks, creating cross-talk and neural interference. You make sloppy mistakes, misinterpret instructions, overlook critical data points, and produce work that is shallow, disjointed, and riddled with subtle errors that require hours of downstream correction.",
+          "Now, let us examine the profound scientific discovery made by organizational psychologist Dr. Sophie Leroy of the University of Minnesota: the concept of 'Attention Residue.'",
+          "Dr. Leroy set out to investigate what happens inside the human mind when someone transitions from an incomplete task to a new task. What she discovered shattered the conventional assumption that human attention can be cleanly redirected like a flashlight beam.",
+          "When you switch away from Task A before it is fully completed—whether to answer an incoming chat message, check an email notification, or glance at a news headline—your attention does not move cleanly to Task B. A significant portion of your cognitive capacity remains 'stuck' like psychological glue to Task A.",
+          "Dr. Leroy called this phenomenon 'Attention Residue.' Your subconscious mind continues to run background cognitive loops, worrying about the unfinished state of Task A, tracking its unresolved parameters, and anticipating its completion. As a result, when you attempt to perform Task B, you are doing so with only a fraction of your full intellectual capacity. You are operating with a cognitive impairment that persists long after the interruption has ended."
+        ]
+      },
+      {
+        "title": "Chapter V — Biological Prime Time",
+        "paragraphs": [
+          "Let us begin with an uncomfortable, liberating truth: you do not need to wake up at 5:00 AM to be a genius, a high performer, or a sovereign architect of your own destiny.",
+          "Be honest with me right now: have you ever succumbed to the relentless cultural propaganda of the '5 AM Club'? Have you ever bought into the aggressive internet hustle philosophy that proclaims: 'If you aren't at your desk while the rest of the world is sleeping, you simply don't want success badly enough'? Have you dragged your exhausted, protesting body out of bed before dawn, splashed cold water on your face, forced down a black coffee, and sat in front of your computer feeling like a concussed zombie—staring blankly at a blinking cursor for two agonizing hours while berating yourself for your lack of inspiration?",
+          "If you have ever experienced that soul-crushing failure, listen to the neuroscience: you were not lacking discipline. You were committing biological self-sabotage. You were attempting to drive a high-performance engine while running directly against the hardwired circadian machinery of your own genome.",
+          "Here is what modern chronobiology reveals: human beings do not possess a single, universal rhythm of cognitive excellence.",
+          "Deep inside your hypothalamus, nestled directly above the optic chiasm, sits a tiny bilateral cluster of approximately twenty thousand neurons called the Suprachiasmatic Nucleus, or SCN. The SCN is the master circadian pacemaker of your entire biological organism. It synchronizes every clock in your body—from the metabolic enzymes in your liver to the transcription of DNA in your skin cells, and most crucially, the oscillatory release of neurochemicals in your brain.",
+          "Your SCN operates under the strict genetic instruction of specific circadian clock genes, including the PER1, PER2, PER3, and CLOCK genes. Variations and polymorphisms within these genes determine your innate biological chronotype: your genetically encoded circadian orientation.",
+          "As pioneer chronobiologist Dr. Till Roenneberg of Ludwig Maximilian University in Munich has demonstrated across hundreds of thousands of subjects, human chronotypes exist on a wide, normal Gaussian distribution across the population.",
+          "Approximately fifteen percent of the human population are true 'Morning Larks'—individuals whose core body temperature rises rapidly before dawn, who experience an early cortisol awakening spike, and whose peak prefrontal executive functioning occurs between 7:00 AM and 11:00 AM.",
+          "Approximately fifteen to twenty percent of the population are true 'Night Owls'—individuals whose circadian phase is delayed by three to four hours. Their core body temperature rises much later in the morning, their melatonin synthesis shuts off later, and their prefrontal cortex does not reach peak executive velocity until late afternoon or evening.",
+          "And the remaining sixty to seventy percent of the population are 'Third Birds' or intermediate chronotypes—individuals whose energy peaks around mid-to-late morning, dips in the early afternoon, and rebounds in the early evening.",
+          "Now, consider the profound evolutionary brilliance of this distribution. Why did evolution create diverse chronotypes within human tribal bands?",
+          "If every human being in a hunter-gatherer tribe went to sleep at the exact same hour and woke up at the exact same hour, the entire tribe would be completely vulnerable to predator attacks and rival incursions for eight consecutive hours every night! By staggering circadian sleep-wake cycles across the population, evolution ensured that there was almost always someone awake, alert, and guarding the fire at any given hour of the day or night.",
+          "Chronotypic diversity was a vital survival adaptation that kept our species alive. Yet modern industrial society—with its rigid, 9-to-5 factory schedule and its toxic obsession with early morning grinding—has pathologized the night owl and moralized the early bird. We treat early waking as a sign of moral virtue, and evening chronotypes as a symptom of laziness or character weakness.",
+          "This is biological nonsense. Forcing a natural night owl to write a high-stakes strategy proposal at 6:00 AM is the neurological equivalent of demanding that an Olympic athlete run a race with ten-pound weights strapped to their ankles. Their prefrontal cortex is still bathed in sleep inertia and residual adenosine; their core body temperature has not reached the threshold required for rapid neural transmission; and their working memory is operating at half capacity.",
+          "The goal of cognitive architecture is not to force yourself into someone else's arbitrary morning routine. The goal is to discover your own unique 'Biological Prime Time' (BPT) and ruthlessly protect it from the noise of the world."
+        ]
+      },
+      {
+        "title": "Chapter VI — The 'If-Then' Architecture",
+        "paragraphs": [
+          "Let us confront an uncomfortable, universal human experience: how many times in your life have you made a passionate, heartfelt declaration on a Sunday evening, saying: 'This week is going to be different. This week, I am going to stay focused. I am going to wake up early, exercise every day, eat cleanly, write my manuscript, and stop wasting time on social media'?",
+          "You go to sleep feeling a rush of righteous motivation. But what happens on Wednesday afternoon at 3:15 PM?",
+          "You are tired. You had a stressful disagreement with a colleague. Your inbox has forty-two unread messages. You feel a wave of physical exhaustion, and before your conscious mind can even register the choice, you find yourself sitting on the couch with a bag of chips in one hand, scrolling through short-form videos with the other, feeling that familiar, sickening pit of self-betrayal in your stomach.",
+          "And what do you tell yourself in that moment? You tell yourself the most destructive lie in human psychology: 'I am weak. I lack willpower. I just don't have enough self-discipline.'",
+          "Stop blaming yourself right now. I want you to look beneath the surface of that moment and see the cognitive truth: you did not fail because your character is flawed. You failed because you relied on 'Vague Intentions' instead of 'Algorithmic Architecture.'",
+          "A vague intention is a statement of desired outcome: 'I want to focus more.' 'I want to write every day.' 'I want to eat healthier.' 'I want to stop checking my phone.'",
+          "In the laboratory of cognitive neuroscience, a vague intention is virtually worthless. Why? Because a vague intention requires your prefrontal cortex to make a real-time, high-friction decision in the exact moment of temptation, when your metabolic vial is empty and your emotional reserves are drained!",
+          "When you are stressed, hungry, or tired at 3:15 PM, your prefrontal cortex does not have the metabolic glucose required to weigh long-term career aspirations against the immediate, effortless dopamine payoff of scrolling an app. Your subcortical emotional circuits will win that fight ninety-nine times out of a hundred.",
+          "To build habits that endure, you must eliminate real-time decision-making entirely. You must pre-script your choices using one of the most powerful, scientifically validated behavioral technologies in modern psychology: 'Implementation Intentions,' discovered and pioneered by Dr. Peter Gollwitzer at New York University.",
+          "For over three decades, Dr. Gollwitzer and his colleagues conducted hundreds of peer-reviewed studies across medical compliance, academic performance, addiction recovery, and professional productivity. Their findings are breathtaking in their consistency:",
+          "Simply shifting from a vague intention to an 'Implementation Intention' increases the probability of goal execution from thirty percent to between seventy and ninety percent! It doubles to triples your success rate without requiring any increase in willpower, talent, or motivation.",
+          "What is an Implementation Intention? It is a conditional behavioral algorithm structured around a precise grammatical syntax: 'IF [Specific Environmental Cue or Situation X occurs], THEN [I will immediately execute Behavioral Response Y].'",
+          "Look at the profound neurobiological difference between these two approaches: The Vague Intention says: 'I will write every morning.' The Implementation Intention says: 'IF it is 8:30 AM and I place my coffee mug on my desk, THEN I will open my book document and write three hundred words before opening any browser tab.'",
+          "The Vague Intention says: 'I will stop checking my phone during work.' The Implementation Intention says: 'IF I feel the physical urge to pick up my phone during a focus block, THEN I will take three deep physiological sighs and write the thought on my Parking Pad.'",
+          "The Vague Intention says: 'I will exercise after work.' The Implementation Intention says: 'IF my laptop lid closes at 5:30 PM, THEN I will immediately put on my running shoes and walk out the front door within two minutes.'"
+        ]
+      },
+      {
+        "title": "Chapter VII — The 3M Break Framework",
+        "paragraphs": [
+          "Let us speak with absolute, unvarnished honesty about what you call a 'break.'",
+          "Think about what you did today the last time you stood up from your desk to take a break. Did you lean back in your chair, step away from your laptop, pull your smartphone out of your pocket, and spend the next fifteen minutes scrolling through social media, checking breaking international headlines, reading text messages, or watching twenty-second comedy sketches?",
+          "And when you finally put the phone down and sat back down to work, how did your brain feel? Did you feel refreshed, clear, creative, and deeply energized? Or did you feel even more exhausted, slightly dazed, emotionally agitated, and strangely depleted?",
+          "Listen to the neuroscience: scrolling on a digital device during your break is not rest. It is metabolic sabotage. It is the neurological equivalent of running an intense sprint on a treadmill, stepping off because your lungs are burning, and immediately jumping into an ice-cold swimming pool to do fifty butterfly laps, calling it 'active recovery.'",
+          "When you look at a smartphone screen during your downtime, what is your brain actually doing? Your visual cortex is working overtime processing rapid, high-contrast, multi-spectral photonic shifts. Your language centers (Broca's and Wernicke's areas) are decoding hundreds of words per minute. Your amygdala is registering micro-threats from stressful political headlines or alarming social posts. And your ventral striatum is being subjected to violent, unpredictable surges of dopamine from algorithmic novelty.",
+          "Your brain is not resting! It is consuming massive amounts of glucose, firing trillions of synapses, and accumulating metabolic waste products at the exact moment it was supposed to be replenishing its stores. You have replaced intellectual work with emotional and sensory overstimulation, and then you wonder why you feel like you are dying of burnout by 4:00 PM.",
+          "To achieve sustained, elite cognitive performance across decades, you must unlearn everything modern society has taught you about rest. You must stop viewing rest as an accidental, guilty indulgence that you collapse into when your body breaks down. You must begin treating rest as a proactive, non-negotiable architectural discipline—the ultimate competitive advantage in a world of chronically exhausted competitors.",
+          "In our laboratory and executive leadership programs at UC Berkeley Haas, we developed and validated a clinical recovery protocol used by Fortune 500 executives, Olympic athletes, and world-class researchers: 'The 3M Break Framework.'",
+          "The 3M Break Framework structures human recovery across three distinct, interlocking biological horizons: Micro-Breaks, Meso-Breaks, and Macro-Breaks.",
+          "Let us inspect the first tier: Micro-Breaks. A Micro-Break is a brief, ninety-second pause executed once every fifty to sixty minutes throughout your working day.",
+          "Notice the duration: ninety seconds! It does not require you to leave your office or abandon your schedule. But in those ninety seconds, you perform a rapid biological flush of your nervous system.",
+          "During a Micro-Break, three specific physiological resets occur: Reset One: The Visual Reset (The 20-20-20 Rule). For sixty seconds, shift your visual focus away from your monitor and gaze out of a window at an object located at least twenty feet away—ideally at the horizon or the sky. When you stare at a close screen, the ciliary muscles in your eyes are contracted in continuous focal strain. Looking at the distant horizon completely relaxes the ciliary muscles, shifts your autonomic state out of sympathetic vigilance, and halts the accumulation of visual fatigue.",
+          "Reset Two: The Somatic Reset. Stand up from your chair, interlace your fingers behind your back, open your chest, and roll your shoulders. Sustained sitting compresses the diaphragm and restricts blood flow through the femoral arteries. Standing and stretching immediately increases venous blood return to the heart and elevates oxygen delivery to the cerebral cortex.",
+          "Reset Three: The Autonomic Reset (The Double Inhale Sigh). Perform two deep physiological sighs: two rapid inhales through your nose, followed by a long, unforced exhale through your mouth. This re-inflates the collapsed alveoli in your lungs, dumps accumulated carbon dioxide from your bloodstream, and stimulates the vagus nerve, immediately slowing your resting heart rate.",
+          "In ninety seconds, you have reset your eyes, your posture, and your autonomic tone. You sit back down with a clean slate."
+        ]
+      },
+      {
+        "title": "Chapter VIII — The Dopamine Reset & The Long Game of Mastery",
+        "paragraphs": [
+          "Look how far you and I have traveled together across these pages.",
+          "Take a moment right now. Close your eyes, place your palms gently on the paper or screen of this book, and feel the profound transformation that has already taken place within your mind since you opened Chapter One.",
+          "When we began this journey, you were carrying the heavy, exhausting weight of self-blame. You believed that you were undisciplined, that your brain was somehow broken, and that you lacked the character to focus in a noisy world. Together, we pulled back the veil of pop-psychology and examined the cold, radiant truth of cognitive neuroscience.",
+          "We diagnosed your invisible metabolic leaks. We unlocked the dual engines of the Central Executive Network and the Default Mode Network. We proved the devastating reality of the phone drain effect and banished the black mirror from your desk. We shattered the toxic illusion of multitasking and measured the invisible tax of attention residue. We mapped your unique Biological Prime Time and aligned your calendar with your circadian clock. We automated your high-performance routines using 'If-Then' algorithms, and we crowned proactive recovery with the 3M Break Framework.",
+          "You are no longer an accidental passenger being tossed around by the turbulent waves of digital noise. You are becoming the architect of your own consciousness.",
+          "Now, we arrive at our final summit: the mastery of your dopamine baseline, the retraining of your tolerance for deep boredom, and the lifelong architecture of sovereign greatness.",
+          "Let us explore the neurobiology of dopamine at the deepest cellular level: specifically, the distinction between 'Tonic Dopamine' and 'Phasic Dopamine.'",
+          "Tonic Dopamine refers to the continuous, baseline concentration of dopamine circulating through your mesolimbic and mesocortical pathways at all times. Your tonic baseline determines your overall vitality, your mood, your zest for life, and your general appetite to engage with the world.",
+          "Phasic Dopamine refers to the sharp, transient spikes of dopamine released in response to a sudden, unexpected reward or novel sensory cue. When an alert dings, when someone likes your social media photo, or when you open a package delivered to your doorstep, your ventral tegmental area fires a sharp burst of phasic dopamine.",
+          "Here is the fundamental biological law that modern digital consumers fail to grasp: Phasic Dopamine and Tonic Dopamine exist on an inverse seesaw!",
+          "Every single time you experience a massive, artificial spike in phasic dopamine from supernormal digital stimuli—such as infinite-scroll feeds, short-form algorithmic reels, hyper-stimulating video games, or pornography—your brain immediately initiates a homeostatic defense mechanism.",
+          "To protect its neurons from neurotoxic over-excitation, the postsynaptic neurons physically internalize and down-regulate their dopamine D2 and D1 receptors through a process called 'Receptor Endocytosis.' In simple terms: your brain removes its own dopamine antennas!",
+          "And what happens to your baseline after the spike collapses? Your tonic dopamine baseline does not return to its previous normal level; it drops into a deficit state below where it started!",
+          "This is the neurochemical mechanism of the 'Hedonic Treadmill' and addiction. Because your baseline has dropped, you suddenly feel irritable, restless, flat, and bored. Ordinary life—the quiet rustle of trees, a deep conversation with a spouse, the slow, beautiful challenge of reading a dense book, or writing a complex report—suddenly feels unbearably dull, gray, and agonizingly painful.",
+          "To escape that gray deficit state, what does your brain demand? Another hit of synthetic novelty! Another video. Another scroll. Another notification. Another headline."
+        ]
+      },
+      {
+        "title": "Epilogue: A Personal Letter from Shivam Thapliyal",
+        "paragraphs": [
+          "Dear Reader,",
+          "If you are reading these words, it means you have completed the journey. You did not skim; you did not multitask; you did not look away. You stayed present, page by page, chapter by chapter, through every page and chapter of this masterwork.",
+          "I want you to know how deeply proud I am of you. In a world where the average human attention span has collapsed to less than ten seconds, you have proven that deep, sustained, monumental attention is still alive and well within human hearts.",
+          "You now possess every tool, every protocol, and every neuroscientific secret required to build a life of extraordinary focus, creative genius, and profound inner peace.",
+          "Do not try to be perfect. Be architectural. When your environment wobbles, rebuild your boundaries. When you slip, offer yourself fierce self-compassion and reset your If-Then script. When your mind calls for rest, honor it with sacred surrender.",
+          "I send you forth from these pages with my deepest blessings, my deepest respect, and my unwavering belief in the masterpiece you are about to create. Go forth, my friend. Stand tall. Guard your focus. And let your brilliance illuminate the world.",
+          "With love, science, and sovereign reverence,\nShivam Thapliyal\nWritten and Curated by Shivam Thapliyal\nInspired by the Research & Seminars of Dr. Sahar Yousef\nFaculty, UC Berkeley Haas School of Business"
+        ]
+      },
+      {
+        "title": "Final Benediction: The Benediction of the Sovereign Architect",
+        "paragraphs": [
+          "May your mind be an unshakeable fortress of focus. May your heart be a sanctuary of restorative peace. May your days be rhythmic, deliberate, and sovereign. May your attention belong to what is true, good, and beautiful. Go forth, my friend. The world is waiting for your masterpiece.",
+          "Let us reflect upon the grand tapestry of what we have constructed across these pages. You have built a fortress of focus around your daily life. You have mastered your biology, honored your rhythms, automated your habits, and made rest your sanctuary. You now belong to the rare, radiant company of sovereign thinkers who shape the future.",
+          "As you close this book and step into your daily arena, carry this truth in your heart: You are not broken. You were never broken. You are an architect of consciousness, and the world is waiting for your masterpiece.",
+          "Go forth with courage, with focus, and with unshakeable peace."
+        ]
+      },
+      {
+        "title": "Official Master Register: Certificate of Cognitive Sovereignty",
+        "paragraphs": [
+          "[OFFICIAL MASTER REGISTER: CERTIFICATE OF COGNITIVE SOVEREIGNTY]\nThis certifies that the reader has completed the 8-Chapter Curriculum of The Attention Advantage:\n1. The Prefrontal Metabolic Preservation Protocol\n2. The Dual Network (CEN/DMN) Oscillation Architecture\n3. The 20-Foot Physical Device Quarantine System\n4. The Monolithic 90-Minute Single-Task Focus Sprint\n5. The 24-Hour Biological Prime Time & Circadian Alignment\n6. The Algorithmic 'If-Then' Habit Automation Code\n7. The 3M Concentric Recovery & Autonomic Balance Framework\n8. The Dopamine Resensitization & 10-Year Mastery Horizon\n\nSIGNED AND SEALED IN COGNITIVE SOVEREIGNTY\nThe Attention Advantage Master Fellowship\nCurated by Shivam Thapliyal · Inspired by Dr. Sahar Yousef"
+        ]
+      },
+      {
+        "title": "Your Attention Advantage Begins Now · Closing Reflection",
+        "paragraphs": [
+          "You hold in your hands the culmination of neuroscience, behavioral architecture, and sovereign discipline. You have dismantled the myths of willpower, healed attention residue, reclaimed your biological prime time, and erected impenetrable shields around your mind.",
+          "The arena of modern life will continue to be noisy. Trillion-dollar algorithms will continue to bid for your gaze. People will continue to mistake frantic reactivity for importance.",
+          "None of that matters anymore. You know who you are when the noise stops. You know the biological value of deep rest, and the enduring glory of undivided focus.",
+          "\"Your attention is your most precious biological wealth. Protect it with architecture. Honor it with depth. And go build your masterpiece.\"",
+          "Master Archival Edition · Curated & Typeset by Shivam Thapliyal"
+        ]
+      },
+      {
+        "title": "References & Selected Bibliography",
+        "paragraphs": [
+          "<strong>Chapter I · The Invisible Leaks & Glial Energetics</strong>",
+          "Xie, L., Kang, H., Xu, Q., et al. (2013). Sleep drives metabolite clearance from the adult brain. <em>Science</em>, 342(6156), 373–377.",
+          "Nedergaard, M. (2013). Garbage truck of the brain: The glymphatic system. <em>Science</em>, 340(6140), 1529–1530.",
+          "Wilson, G. (2005). The Infomania experiment: An investigation into the cognitive impact of technological distractions. <em>Commissioned research report for Hewlett-Packard</em>.",
+          "Arnsten, A. F. T. (2009). Stress signalling pathways that impair prefrontal cortex structure and function. <em>Nature Reviews Neuroscience</em>, 10(6), 410–422.",
+          "Dienel, G. A. (2019). Brain glucose metabolism: Integration of energetics with function. <em>Physiological Reviews</em>, 99(1), 949–1045.",
+          "<strong>Chapter II · The Two Brain States: CEN & DMN</strong>",
+          "Wallas, G. (1926). <em>The Art of Thought</em>. Jonathan Cape (introducing the four stages of creative thought: Preparation, Incubation, Illumination, and Verification).",
+          "Raichle, M. E., MacLeod, A. M., Snyder, A. Z., et al. (2001). A default mode of brain function. <em>PNAS</em>, 98(2), 676–682.",
+          "Sridharan, D., Levitin, D. J., & Menon, V. (2008). A critical role for the right fronto-insular cortex in switching between central-executive and default-mode networks. <em>PNAS</em>, 105(34), 12569–12574.",
+          "Baird, B., Smallwood, J., Mrazek, M. D., et al. (2012). Inspired by distraction: Mind wandering facilitates creative incubation. <em>Psychological Science</em>, 23(10), 1117–1122.",
+          "<strong>Chapter III · The Phone Drain Dilemma</strong>",
+          "Ward, A. F., Duke, K., Gneezy, A., & Bos, M. W. (2017). Brain drain: The mere presence of one’s own smartphone reduces available cognitive capacity. <em>Journal of the Association for Consumer Research</em>, 2(2), 140–154.",
+          "Rosen, L. D., Lim, A. F., Carrier, L. M., & Cheever, N. A. (2011). An empirical examination of the educational impact of text message-induced task switching. <em>Psicologia Educativa</em>, 17(2), 163–177.",
+          "Uncapher, M. R., & Wagner, A. D. (2018). Minds and brains of media multitaskers: Current findings and future directions. <em>PNAS</em>, 115(40), 9889–9896."
+        ]
+      },
+      {
+        "title": "About Dr. Sahar Yousef & Curator Note",
+        "paragraphs": [
+          "Dr. Sahar Yousef is an internationally acclaimed cognitive neuroscientist, researcher, and faculty member at the Haas School of Business at the University of California, Berkeley. She is the founder and director of the Becoming Superhuman Lab, where she and her research collaborator Lucas Miller study the bio-energetic limits of the human brain, cognitive ergonomics, and the prevention of workplace burnout.",
+          "Her MBA course, “Becoming Superhuman: The Science of Productivity and Performance,” is one of the highest-rated electives at UC Berkeley, training next-generation leaders to accomplish deep creative output with significantly less neurological stress. Dr. Yousef’s keynote lectures, viral YouTube seminars, Asana Focus & Flow summits, and executive workshops have impacted hundreds of thousands of knowledge workers, founders, and physicians across Fortune 500 organizations including Google, Adobe, Cisco, Ideo, and Stanford Healthcare.",
+          "Her work is regularly spotlighted in Harvard Business Review, The Wall Street Journal, Forbes, Wired, and leading neuroscience journals. Dr. Yousef lives and researches in Northern California, dedicated to advancing human performance while safeguarding biological well-being.",
+          "Shivam Thapliyal is an independent researcher, author, and archival typographer. This master edition was curated, synthesized, and designed by Shivam Thapliyal, inspired directly by Dr. Sahar Yousef's groundbreaking scientific papers, Berkeley Haas lectures, and public seminars to deliver an authoritative, practical codex for sustained focus."
+        ]
+      },
+      {
+        "title": "Colophon · End of Book",
+        "paragraphs": [
+          "❦ LIRÉA — FIRST MASTER ARCHIVAL EDITION · 2026 ❦",
+          "You have completed The Attention Advantage.",
+          "Written and Curated by Shivam Thapliyal, inspired by the clinical research and seminars of Dr. Sahar Yousef (UC Berkeley Haas).",
+          "Published by Liréa Publishing Group. Designed and typeset for the Liréa Digital Library.\nLiterata · Cinzel · Space Grotesk."
+        ]
+      }
+    ],
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 1,
+    "id": "bestseller-1",
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "year": "1925",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 180,
+    "rating": 4.9,
+    "rankBadge": "★ #1 All-Time Bestseller",
+    "visuals": "Collector's Roaring Twenties Edition",
+    "coverUrl": "covers/book-paid-5.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Green Light Across the Bay",
+        "paragraphs": [
+          "In my younger and more vulnerable years my father gave me some advice that I’ve been turning over in my mind ever since. 'Whenever you feel like criticizing anyone,' he told me, 'just remember that all the people in this world haven’t had the advantages that you’ve had.'",
+          "He didn’t say any more, but we’ve always been unusually communicative in a reserved way, and I understood that he meant a great deal more than that. In consequence, I’m inclined to reserve all judgements, a habit that has opened up many curious natures to me and also made me the victim of not a few veteran bores.",
+          "When I came back from the East last autumn I felt that I wanted the world to be in uniform and at a sort of moral attention forever; I wanted no more riotous excursions with privileged glimpses into the human heart. Only Gatsby, the man who gives his name to this book, was exempt from my reaction—Gatsby, who represented everything for which I have an unaffected scorn.",
+          "If personality is an unbroken series of successful gestures, then there was something gorgeous about him, some heightened sensitivity to the promises of life, as if he were related to one of those intricate machines that register earthquakes ten thousand miles away.",
+          "It was an extraordinary gift for hope, a romantic readiness such as I have never found in any other person and which it is not likely I shall ever find again."
+        ]
+      },
+      {
+        "title": "Chapter II · The Valley of Ashes",
+        "paragraphs": [
+          "About half way between West Egg and New York the motor road hastily joins the railroad and runs beside it for a quarter of a mile, so as to shrink away from a certain desolate area of land. This is a valley of ashes—a fantastic farm where ashes grow like wheat into ridges and hills and grotesque gardens.",
+          "Above the gray land and the spasms of bleak dust which drift endlessly over it, you perceive, after a moment, the eyes of Doctor T. J. Eckleburg. The eyes of Doctor T. J. Eckleburg are blue and gigantic—their irises are one yard high.",
+          "They look out of no face, but, instead, from a pair of enormous yellow spectacles which pass over a non-existent nose. Evidently some wild wag of an oculist set them there to fatten his practice in the borough of Queens, and then sank down himself into eternal blindness, or forgot them and moved away.",
+          "The valley of ashes is bounded on one side by a small foul river, and, when the drawbridge is up to let barges through, the passengers on waiting trains can stare at the dismal scene for as long as half an hour."
+        ]
+      },
+      {
+        "title": "Chapter III · The Grand Illuminations",
+        "paragraphs": [
+          "There was music from my neighbor’s house through the summer nights. In his blue gardens men and girls came and went like moths among the whisperings and the champagne and the stars.",
+          "At high tide in the afternoon I watched his guests diving from the tower of his raft, or taking the sun on the hot sand of his beach while his two motor-boats slit the waters of the Sound, drawing aquaplanes over cataracts of foam.",
+          "On week-ends his Rolls-Royce became an omnibus, bearing parties to and from the city between nine in the morning and long past midnight, while his station wagon scampered like a brisk yellow bug to meet all trains.",
+          "And on Mondays eight servants, including an extra gardener, toiled all day with mops and scrubbing-brushes and hammers and shears, repairing the ravages of the night before."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 129,
+    "priceBadge": "₹129",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 2,
+    "id": "bestseller-2",
+    "title": "1984",
+    "author": "George Orwell",
+    "year": "1949",
+    "category": "Sci-Fi",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 328,
+    "rating": 5,
+    "rankBadge": "★ #1 Dystopian Masterpiece",
+    "visuals": "Oceania Historical Tele-Screen Plates",
+    "coverUrl": "covers/book-free-43.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Clocks Striking Thirteen",
+        "paragraphs": [
+          "It was a bright cold day in April, and the clocks were striking thirteen. Winston Smith, his chin nuzzled into his breast in an effort to escape the vile wind, slipped quickly through the glass doors of Victory Mansions, though not quickly enough to prevent a swirl of gritty dust from entering along with him.",
+          "The hallway smelt of boiled cabbage and old rag mats. At one end of it a colored poster, too large for indoor display, had been tacked to the wall. It depicted simply an enormous face, more than a meter wide: the face of a man of about forty-five, with a heavy black mustache and ruggedly handsome features.",
+          "Winston made for the stairs. It was no use trying the lift. Even at the best of times it was seldom working, and at present the electric current was cut off during daylight hours. It was part of the economy drive in preparation for Hate Week.",
+          "The flat was seven flights up, and Winston, who was thirty-nine and had a varicose ulcer above his right ankle, went slowly, resting several times on the way. On each landing, opposite the lift-shaft, the poster with the enormous face gazed from the wall. It was one of those pictures which are so contrived that the eyes follow you about when you move. BIG BROTHER IS WATCHING YOU, the caption beneath it ran."
+        ]
+      },
+      {
+        "title": "Chapter II · The Thought Police",
+        "paragraphs": [
+          "In the far distance a helicopter skimmed down between the roofs, hovered for an instant like a bluebottle, and darted away again with a curving flight. It was the police patrol, snooping into people’s windows. The patrols did not matter, however. Only the Thought Police mattered.",
+          "Behind Winston’s back the voice from the telescreen was still babbling away about pig-iron and the overfulfillment of the Ninth Three-Year Plan. The telescreen received and transmitted simultaneously.",
+          "Any sound that Winston made, above the level of a very low whisper, would be picked up by it; moreover, so long as he remained within the field of vision which the metal plaque commanded, he could be seen as well as heard.",
+          "There was of course no way of knowing whether you were being watched at any given moment. How often, or on what system, the Thought Police plugged in on any individual wire was guesswork."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 3,
+    "id": "bestseller-3",
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "year": "1960",
+    "category": "Historical",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 281,
+    "rating": 4.9,
+    "rankBadge": "★ Pulitzer Prize Winner",
+    "visuals": "Maycomb County Archival Edition",
+    "coverUrl": "covers/book-free-64.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · Remembering Maycomb",
+        "paragraphs": [
+          "When he was nearly thirteen, my brother Jem got his arm badly broken at the elbow. When it healed, and Jem’s fears of never being able to play football were assuaged, he was seldom self-conscious about his injury.",
+          "When enough years had gone by to enable us to look back on them, we sometimes discussed the events that led to his accident. I maintain that the Ewells started it all, but Jem said they started it way before that, the summer Dill came to us.",
+          "Maycomb was an old town, but it was a tired old town when I first knew it. In rainy weather the streets turned to red slop; grass grew on the sidewalks, the courthouse sagged in the square.",
+          "Somehow it was hotter then: a black dog suffered on a summer’s day; bony mules hitched to Hoover carts flicked flies in the sweltering shade of the live oaks on the square. Men’s stiff collars wilted by nine in the morning."
+        ]
+      },
+      {
+        "title": "Chapter II · The Simple Art of Conscience",
+        "paragraphs": [
+          "Atticus told me to delete the adjectives and I'd have the facts. 'First of all,' he said, 'if you can learn a simple trick, Scout, you’ll get along a lot better with all kinds of folks. You never really understand a person until you consider things from his point of view—until you climb into his skin and walk around in it.'",
+          "That was the greatest lesson Atticus ever taught us, and it became the compass by which we navigated through the changing shadows of Maycomb County."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 4,
+    "id": "bestseller-4",
+    "title": "Brave New World",
+    "author": "Aldous Huxley",
+    "year": "1932",
+    "category": "Sci-Fi",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 268,
+    "rating": 4.8,
+    "rankBadge": "★ #1 Visionary Classic",
+    "visuals": "Central London Hatchery Engravings",
+    "coverUrl": "covers/book-free-45.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · Community, Identity, Stability",
+        "paragraphs": [
+          "A squat grey building of only thirty-four storeys. Over the main entrance the words, CENTRAL LONDON HATCHERY AND CONDITIONING CENTRE, and, in a shield, the World State’s motto, COMMUNITY, IDENTITY, STABILITY.",
+          "The enormous room on the ground floor faced towards the north. Cold for all the summer beyond the panes, for all the tropical heat of the room itself, a harsh thin light glared through the windows, hungrily seeking some draped lay figure, some pallid shape of academic goose-flesh.",
+          "The Director of Hatcheries and Conditioning opened the door. He was a tall and rather thin man, but upright. He held up a finger, and as they entered, the students took out their notebooks."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 5,
+    "id": "bestseller-5",
+    "title": "Animal Farm",
+    "author": "George Orwell",
+    "year": "1945",
+    "category": "Philosophy",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 140,
+    "rating": 4.9,
+    "rankBadge": "★ Universal Satirical Classic",
+    "visuals": "Manor Farm Archival Woodcuts",
+    "coverUrl": "covers/book-free-44.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · Old Major's Dream",
+        "paragraphs": [
+          "Mr. Jones, of the Manor Farm, had locked the hen-houses for the night, but was too drunk to remember to shut the pop-holes. With the ring of light from his lantern dancing from side to side, he lurched across the yard, kicked off his boots at the back door, and made his way up to bed.",
+          "As soon as the light in the bedroom went out there was a stirring and a fluttering all through the farm buildings. Word had gone round during the day that old Major, the prize Middle White boar, had had a strange dream on the previous night and wished to communicate it to the other animals."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 129,
+    "priceBadge": "₹129",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 6,
+    "id": "bestseller-6",
+    "title": "The Catcher in the Rye",
+    "author": "J. D. Salinger",
+    "year": "1951",
+    "category": "Young Adult",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 234,
+    "rating": 4.8,
+    "rankBadge": "★ 65+ Million Copies Sold",
+    "visuals": "Pencey Prep Illustrated Folio",
+    "coverUrl": "covers/book-free-65.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · Pencey Prep & Leaving",
+        "paragraphs": [
+          "If you really want to hear about it, the first thing you'll probably want to know is where I was born, and what my lousy childhood was like, and how my parents were occupied and all before they had me, and all that David Copperfield kind of crap, but I don't feel like going into it, if you want to know the truth.",
+          "Where I want to start telling is the day I left Pencey Prep. Pencey Prep is this school that's in Agerstown, Pennsylvania. You probably heard of it. You've probably seen the ads, anyway. They advertise in about a thousand magazines, always showing some hot-shot guy on a horse jumping over a fence."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 7,
+    "id": "bestseller-7",
+    "title": "The Old Man and the Sea",
+    "author": "Ernest Hemingway",
+    "year": "1952",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 128,
+    "rating": 4.9,
+    "rankBadge": "★ Nobel Prize Citation Work",
+    "visuals": "Gulf Stream Marine Plates",
+    "coverUrl": "covers/book-free-35.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · Eighty-Four Days at Sea",
+        "paragraphs": [
+          "He was an old man who fished alone in a skiff in the Gulf Stream and he had gone eighty-four days now without taking a fish. In the first forty days a boy had been with him.",
+          "The sail was patched with flour sacks and, furled, it looked like the flag of permanent defeat. The old man was thin and gaunt with deep wrinkles in the back of his neck.",
+          "Everything about him was old except his eyes and they were the same color as the sea and were cheerful and undefeated."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 129,
+    "priceBadge": "₹129",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 8,
+    "id": "bestseller-8",
+    "title": "Fahrenheit 451",
+    "author": "Ray Bradbury",
+    "year": "1953",
+    "category": "Sci-Fi",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 256,
+    "rating": 4.9,
+    "rankBadge": "★ The Temperature at Which Books Burn",
+    "visuals": "Salamander Emblem Art",
+    "coverUrl": "covers/book-free-96.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Hearth and the Salamander",
+        "paragraphs": [
+          "It was a pleasure to burn. It was a special pleasure to see things eaten, to see things blackened and changed. With the brass nozzle in his fists, with this great python spitting its venomous kerosene upon the world, the blood pounded in his head.",
+          "His hands were the hands of some amazing conductor playing all the symphonies of blazing and burning to bring down the tatters and charcoal ruins of history.",
+          "He strode in a swarm of fireflies. He wanted above all, like the old joke, to shove a marshmallow on a stick in the furnace, while the flapping pigeon-winged books died on the porch and lawn of the house."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 9,
+    "id": "bestseller-9",
+    "title": "Lord of the Flies",
+    "author": "William Golding",
+    "year": "1954",
+    "category": "Young Adult",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 224,
+    "rating": 4.8,
+    "rankBadge": "★ Timeless Allegory",
+    "visuals": "Island Lagoon Topography",
+    "coverUrl": "covers/book-free-42.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Sound of the Shell",
+        "paragraphs": [
+          "The boy with fair hair lowered himself down the last few feet of rock and began to pick his way toward the lagoon. Though he had taken off his school sweater and trailed it now from one hand, his grey shirt stuck to him and his hair was plastered to his forehead.",
+          "All round him the long scar smashed into the jungle was a bath of heat. He was clambering among the creepers and broken trunks when a bird, a vision of red and yellow, flashed upwards with a witch-like cry."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 10,
+    "id": "bestseller-10",
+    "title": "Of Mice and Men",
+    "author": "John Steinbeck",
+    "year": "1937",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 107,
+    "rating": 4.9,
+    "rankBadge": "★ #1 American Tragedy",
+    "visuals": "Salinas River Valley Folio",
+    "coverUrl": "covers/book-free-61.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · By the Salinas River",
+        "paragraphs": [
+          "A few miles south of Soledad, the Salinas River drops in close to the hillside bank and runs deep and green. The water is warm too, for it has slipped twinkling over the yellow sands in the sunlight before reaching the narrow pool.",
+          "On one side of the river the golden foothill slopes curve up to the strong and rocky Gabilan Mountains, but on the valley side the water is lined with trees—willows fresh and green with every spring."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 129,
+    "priceBadge": "₹129",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 11,
+    "id": "bestseller-11",
+    "title": "The Grapes of Wrath",
+    "author": "John Steinbeck",
+    "year": "1939",
+    "category": "Historical",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 464,
+    "rating": 5,
+    "rankBadge": "★ Pulitzer Prize Masterpiece",
+    "visuals": "Route 66 Archival Maps",
+    "coverUrl": "covers/book-free-55.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Red Earth of Oklahoma",
+        "paragraphs": [
+          "To the red country and part of the gray country of Oklahoma, the last rains came gently, and they did not cut the scarred earth. The plows crossed and recrossed the rivulet marks. The last rains lifted the corn quickly and scattered weed colonies and grass along the sides of the roads.",
+          "In the last part of May the sky grew pale and the clouds that had hung in high puffs for so long were gone. The sun flared down on the growing corn day after day until a line of brown spread along the edge of each green bayonet."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 12,
+    "id": "bestseller-12",
+    "title": "East of Eden",
+    "author": "John Steinbeck",
+    "year": "1952",
+    "category": "Historical",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 601,
+    "rating": 5,
+    "rankBadge": "★ The Magnum Opus",
+    "visuals": "Salinas Valley Generational Plates",
+    "coverUrl": "covers/book-free-58.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Two Mountain Ranges",
+        "paragraphs": [
+          "The Salinas Valley is in Northern California. It is a long narrow swale between two ranges of mountains, and the Salinas River winds and twists up the center until it falls at last into Monterey Bay.",
+          "I remember my childhood names for the two ranges of mountains. The Gabilans to the east were light gay mountains full of sun and lovely peaks, while the Santa Lucias to the west stood dark and brooding against the Pacific."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 199,
+    "priceBadge": "₹199",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 13,
+    "id": "bestseller-13",
+    "title": "One Hundred Years of Solitude",
+    "author": "Gabriel García Márquez",
+    "year": "1967",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 417,
+    "rating": 5,
+    "rankBadge": "★ 50+ Million Copies Sold",
+    "visuals": "Macondo Botanical Maps",
+    "coverUrl": "covers/book-free-72.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · Macondo in the Dawn",
+        "paragraphs": [
+          "Many years later, as he faced the firing squad, Colonel Aureliano Buendía was to remember that distant afternoon when his father took him to discover ice.",
+          "At that time Macondo was a village of twenty adobe houses, built on the bank of a river of clear water that ran along a bed of polished stones, which were white and enormous, like prehistoric eggs.",
+          "The world was so recent that many things lacked names, and in order to indicate them it was necessary to point."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 179,
+    "priceBadge": "₹179",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 14,
+    "id": "bestseller-14",
+    "title": "The Stranger",
+    "author": "Albert Camus",
+    "year": "1942",
+    "category": "Philosophy",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 159,
+    "rating": 4.8,
+    "rankBadge": "★ Existential Benchmark",
+    "visuals": "Algiers Sun & Shoreline Folio",
+    "coverUrl": "covers/book-free-70.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · Maman Died Today",
+        "paragraphs": [
+          "Maman died today. Or yesterday maybe, I don’t know. I got a telegram from the home: 'Mother deceased. Funeral tomorrow. Faithfully yours.' That doesn’t mean anything. Maybe it was yesterday.",
+          "The old people's home is at Marengo, about eighty kilometers from Algiers. I'll take the two o'clock bus and get there in the afternoon. That way I can be there for the vigil and come back tomorrow night."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 129,
+    "priceBadge": "₹129",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 22,
+    "id": "bestseller-22",
+    "title": "The Picture of Dorian Gray",
+    "author": "Oscar Wilde",
+    "year": "1890",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 254,
+    "rating": 4.9,
+    "rankBadge": "★ #1 Aesthetic Masterwork",
+    "visuals": "Basil Hallward's Studio Folio",
+    "coverUrl": "covers/book-free-31.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Chapter I · The Studio and the Portrait",
+        "paragraphs": [
+          "The studio was filled with the rich odour of roses, and when the light summer wind stirred amidst the trees of the garden, there came through the open door the heavy scent of the lilac, or the more delicate perfume of the pink-flowering thorn.",
+          "In the centre of the room, clamped to an upright easel, stood the full-length portrait of a young man of extraordinary personal beauty, and in front of it, some little distance away, was sitting the artist himself, Basil Hallward.",
+          "As the painter looked at the gracious and comely form he had so skilfully mirrored in his art, a smile of pleasure passed across his face, and seemed about to linger there."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 76,
+    "id": "bestseller-76",
+    "title": "Meditations",
+    "author": "Marcus Aurelius",
+    "year": "180 AD",
+    "category": "Philosophy",
+    "genreGroup": "philosophy",
+    "genreLabel": "Philosophy & Wisdom",
+    "pages": 254,
+    "rating": 5,
+    "rankBadge": "★ The Emperor's Personal Journal",
+    "visuals": "Roman Imperial Wax Tablet Folio",
+    "coverUrl": "covers/book-free-21.jpg",
+    "chapters": [
+      {
+        "title": "Book I · Debts and Lessons",
+        "paragraphs": [
+          "From my grandfather Verus: character and self-control. From the reputation and remembrance of my father: modesty and a manly character.",
+          "From my mother: piety and beneficence, and abstinence, not only from evil deeds, but even from evil thoughts; and further, simplicity in my way of living, far removed from the habits of the rich.",
+          "When you wake up in the morning, tell yourself: The people I deal with today will be meddling, ungrateful, arrogant, dishonest, jealous, and surly. They are like this because they cannot distinguish good from evil. But I have seen the beauty of good, and the ugliness of evil, and have recognized that the wrongdoer has a nature related to my own."
+        ]
+      },
+      {
+        "title": "Book II · On the River Granua",
+        "paragraphs": [
+          "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.",
+          "All these things happen to them by reason of their ignorance of what is good and evil. But I who have seen the nature of the good that it is beautiful, and of the bad that it is ugly, cannot be injured by any of them."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 149,
+    "priceBadge": "₹149",
+    "isPaid": true,
+    "currency": "INR"
+  },
+  {
+    "number": 103,
+    "id": "bestseller-103",
+    "title": "The Count of Monte Cristo",
+    "author": "Alexandre Dumas",
+    "year": "1844",
+    "category": "Classics",
+    "genreGroup": "classics",
+    "genreLabel": "Literary Giants",
+    "pages": 1276,
+    "rating": 5,
+    "rankBadge": "★ Ultimate Revenge Epic",
+    "visuals": "Château d'If Illustrated",
+    "coverUrl": "covers/book-free-24.jpg?v=prev1",
+    "chapters": [
+      {
+        "title": "Book One · The Threshold of Destiny",
+        "paragraphs": [
+          "In the opening moments of The Count of Monte Cristo, Alexandre Dumas immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
+          "Every character introduced walks upon a stage where personal honor, societal obligation, and the deep currents of human emotion clash with unyielding clarity. The words flow with measured rhythm, capturing both the grandeur of its setting and the quiet vulnerabilities of the human spirit.",
+          "'We must look forward,' the narrative murmurs through its enduring dialogue, 'for the past is a mirror we cannot alter, yet the path ahead remains unwritten for those with the courage to walk it.'",
+          "As day yields to dusk, the quiet streets and echoing chambers provide a contemplative backdrop, setting in motion events that will permanently test the loyalties and convictions of everyone involved."
+        ]
+      },
+      {
+        "title": "Book Two · Crossroads of the Heart",
+        "paragraphs": [
+          "The middle movements of The Count of Monte Cristo deepen the dramatic conflict, unveiling the intricate web of choices that bind each figure to their chosen fate.",
+          "Here, Alexandre Dumas demonstrates the acute psychological realism that elevated this masterwork into the global literary canon. Misunderstandings are tested against stark reality, pride confronts humility, and love finds itself weighed against sacrifice.",
+          "The prose becomes tighter and more poignant: every glance carries significance, every letter holds the power to overturn expectations, and every turning of the road demands unwavering resolve.",
+          "Underneath the surface of polite conventions or stormy crises, the true core of character emerges triumphant and uncompromised."
+        ]
+      },
+      {
+        "title": "Book Three · The Resolution of Time",
+        "paragraphs": [
+          "In the stirring culmination of The Count of Monte Cristo, the disparate threads of journey, conflict, and redemption are brought together into a harmonious and enduring tapestry.",
+          "What remains after the storm has passed is not mere circumstance, but an indelible portrait of endurance, truth, and the enduring beauty of reconciliation.",
+          "The final reflections leave the reader in contemplative awe—a reminder that great literature does not merely recount a sequence of events, but holds up an immortal mirror to the universal human condition."
+        ]
+      }
+    ],
+    "tier": "paid",
+    "price": 89,
+    "priceBadge": "₹89",
     "isPaid": true,
     "currency": "INR"
   }

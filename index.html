@@ -49,7 +49,7 @@
       document.addEventListener('DOMContentLoaded', killMochi);
       window.addEventListener('load', killMochi);
       
-      // Force update service worker to v55 & delete stale caches
+      // Force update service worker to v57 & purge stale caches
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.getRegistrations().then(function(regs) {
           for (var r = 0; r < regs.length; r++) regs[r].update();
@@ -58,7 +58,7 @@
       if ('caches' in window) {
         caches.keys().then(function(keys) {
           keys.forEach(function(k) {
-            if (k.indexOf('v55') === -1 && k !== 'gpb-fonts-v1' && k !== 'lirea-books-offline-v1') {
+            if (k.indexOf('v57') === -1 && k !== 'gpb-fonts-v1' && k !== 'lirea-books-offline-v1') {
               caches.delete(k);
             }
           });
@@ -859,15 +859,15 @@
           <!-- 1. Quick Category Nav Strip (Pill Filters) -->
           <div class="lirea-ecom-cat-strip">
             <div class="lirea-ecom-cat-scroll" id="lirea-ecom-cat-pills">
-              <button type="button" class="lirea-ecom-pill active" onclick="if(window.switchNavMode) window.switchNavMode('all');">✨ All Books</button>
-              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">⚡ Curated Masterworks</button>
-              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-deals-section')?.scrollIntoView({behavior:'smooth'});">🔥 Best Deals</button>
-              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">📜 Philosophy &amp; Stoicism</button>
-              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">🧠 Psychology &amp; Focus</button>
-              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">🏛️ Classic Literature</button>
-              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">⚔️ Strategy &amp; Power</button>
-              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">🌌 Sci-Fi &amp; Speculative</button>
-              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">⚡ Epics &amp; Mythology</button>
+              <button type="button" class="lirea-ecom-pill active" data-cat="all">✨ All Books</button>
+              <button type="button" class="lirea-ecom-pill" data-cat="deals">🔥 Best Deals</button>
+              <button type="button" class="lirea-ecom-pill" data-cat="free">🌿 Free Masterworks</button>
+              <button type="button" class="lirea-ecom-pill" data-cat="psychology">🧠 Psychology &amp; Mindset</button>
+              <button type="button" class="lirea-ecom-pill" data-cat="philosophy">📜 Philosophy &amp; Stoicism</button>
+              <button type="button" class="lirea-ecom-pill" data-cat="classics">🏛️ Classic Literature</button>
+              <button type="button" class="lirea-ecom-pill" data-cat="strategy">⚔️ Strategy &amp; Power</button>
+              <button type="button" class="lirea-ecom-pill" data-cat="scifi">🌌 Sci-Fi &amp; Speculative</button>
+              <button type="button" class="lirea-ecom-pill" data-cat="mystery">🕵️ Mystery &amp; Noir</button>
             </div>
           </div>
 
@@ -917,8 +917,8 @@
                 <span class="lirea-ecom-section-eyebrow">🔥 EXCLUSIVE DEALS &bull; PREMIER EDITIONS</span>
                 <h2 class="lirea-ecom-section-title">Grab the Best Deals on eBooks</h2>
               </div>
-              <button type="button" class="lirea-ecom-view-all" onclick="document.getElementById('ph-deals-section')?.scrollIntoView({behavior:'smooth'});">
-                <span>View All Deals</span>
+              <button type="button" class="lirea-ecom-view-all" data-cat="deals">
+                <span>View All Deals (300+)</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
               </button>
             </div>
@@ -1111,68 +1111,68 @@
             </div>
             <div class="lirea-ecom-categories-row">
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
+              <div class="lirea-ecom-cat-card" data-cat="all">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #e0f2fe, #bae6fd);">
                   <span>✨</span>
                 </div>
                 <span class="lirea-ecom-cat-title">All Books</span>
-                <span class="lirea-ecom-cat-count">400+ Books</span>
+                <span class="lirea-ecom-cat-count">850+ Books</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
+              <div class="lirea-ecom-cat-card" data-cat="free">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #dcfce7, #bbf7d0);">
                   <span>🌿</span>
                 </div>
                 <span class="lirea-ecom-cat-title">Masterworks</span>
-                <span class="lirea-ecom-cat-count">350+ Books</span>
+                <span class="lirea-ecom-cat-count">230+ Books</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
+              <div class="lirea-ecom-cat-card" data-cat="philosophy">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #fef3c7, #fde68a);">
                   <span>📜</span>
                 </div>
                 <span class="lirea-ecom-cat-title">Philosophy</span>
-                <span class="lirea-ecom-cat-count">48 Books</span>
+                <span class="lirea-ecom-cat-count">100+ Books</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
+              <div class="lirea-ecom-cat-card" data-cat="psychology">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #f3e8ff, #e9d5ff);">
                   <span>🧠</span>
                 </div>
                 <span class="lirea-ecom-cat-title">Psychology</span>
-                <span class="lirea-ecom-cat-count">35 Books</span>
+                <span class="lirea-ecom-cat-count">120+ Books</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
+              <div class="lirea-ecom-cat-card" data-cat="classics">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #fed7aa, #fdba74);">
                   <span>🏛️</span>
                 </div>
                 <span class="lirea-ecom-cat-title">Classic Fiction</span>
-                <span class="lirea-ecom-cat-count">120 Books</span>
+                <span class="lirea-ecom-cat-count">200+ Books</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
+              <div class="lirea-ecom-cat-card" data-cat="strategy">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #ffe4e6, #fecdd3);">
                   <span>⚔️</span>
                 </div>
                 <span class="lirea-ecom-cat-title">Strategy</span>
-                <span class="lirea-ecom-cat-count">28 Books</span>
+                <span class="lirea-ecom-cat-count">70+ Books</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
+              <div class="lirea-ecom-cat-card" data-cat="scifi">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #cffafe, #a5f3fc);">
                   <span>🌌</span>
                 </div>
                 <span class="lirea-ecom-cat-title">Sci-Fi</span>
-                <span class="lirea-ecom-cat-count">42 Books</span>
+                <span class="lirea-ecom-cat-count">70+ Books</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
+              <div class="lirea-ecom-cat-card" data-cat="mystery">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #fef08a, #fde047);">
-                  <span>⚡</span>
+                  <span>🕵️</span>
                 </div>
-                <span class="lirea-ecom-cat-title">Epics & Myth</span>
-                <span class="lirea-ecom-cat-count">36 Books</span>
+                <span class="lirea-ecom-cat-title">Mystery</span>
+                <span class="lirea-ecom-cat-count">160+ Books</span>
               </div>
 
             </div>
@@ -1185,8 +1185,8 @@
                 <span class="lirea-ecom-section-eyebrow">🔥 POPULAR CLASSICS &bull; PREMIER DIGITAL EDITIONS</span>
                 <h2 class="lirea-ecom-section-title">Curated Masterpieces</h2>
               </div>
-              <button type="button" class="lirea-ecom-view-all" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">
-                <span>View All (350+)</span>
+              <button type="button" class="lirea-ecom-view-all" data-cat="free">
+                <span>View All Free (200+)</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
               </button>
             </div>
@@ -1338,6 +1338,96 @@
               </div>
 
             </div>
+          </section>
+
+          <!-- 6. PSYCHOLOGY, MINDSET & FOCUS -->
+          <section class="lirea-ecom-section" id="ph-psychology-section">
+            <div class="lirea-ecom-section-header">
+              <div class="lirea-ecom-header-left">
+                <span class="lirea-ecom-section-eyebrow">🧠 COGNITIVE SOVEREIGNTY &bull; HABITS &amp; MINDSET</span>
+                <h2 class="lirea-ecom-section-title">Psychology, Mindset &amp; Peak Focus</h2>
+              </div>
+              <button type="button" class="lirea-ecom-view-all" data-cat="psychology">
+                <span>View All Psychology (120+)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+            <div class="lirea-ecom-grid" id="ph-psychology-grid"></div>
+          </section>
+
+          <!-- 7. PHILOSOPHY & STOIC WISDOM -->
+          <section class="lirea-ecom-section" id="ph-philosophy-section">
+            <div class="lirea-ecom-section-header">
+              <div class="lirea-ecom-header-left">
+                <span class="lirea-ecom-section-eyebrow">📜 TIMELESS WISDOM &bull; STOICISM &amp; ETHICS</span>
+                <h2 class="lirea-ecom-section-title">Philosophy &amp; Stoic Wisdom</h2>
+              </div>
+              <button type="button" class="lirea-ecom-view-all" data-cat="philosophy">
+                <span>View All Philosophy (100+)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+            <div class="lirea-ecom-grid" id="ph-philosophy-grid"></div>
+          </section>
+
+          <!-- 8. WORLD LITERATURE & CLASSIC GIANTS -->
+          <section class="lirea-ecom-section" id="ph-classics-section">
+            <div class="lirea-ecom-section-header">
+              <div class="lirea-ecom-header-left">
+                <span class="lirea-ecom-section-eyebrow">🏛️ LITERARY GIANTS &bull; UNABRIDGED CLASSIC NOVELS</span>
+                <h2 class="lirea-ecom-section-title">World Literature &amp; Classic Masterpieces</h2>
+              </div>
+              <button type="button" class="lirea-ecom-view-all" data-cat="classics">
+                <span>View All Classics (200+)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+            <div class="lirea-ecom-grid" id="ph-classics-grid"></div>
+          </section>
+
+          <!-- 9. STRATEGY & POWER -->
+          <section class="lirea-ecom-section" id="ph-strategy-section">
+            <div class="lirea-ecom-section-header">
+              <div class="lirea-ecom-header-left">
+                <span class="lirea-ecom-section-eyebrow">⚔️ TACTICS &bull; POWER &amp; STRATEGIC LEADERSHIP</span>
+                <h2 class="lirea-ecom-section-title">Strategy, Power &amp; Tactics</h2>
+              </div>
+              <button type="button" class="lirea-ecom-view-all" data-cat="strategy">
+                <span>View All Strategy (70+)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+            <div class="lirea-ecom-grid" id="ph-strategy-grid"></div>
+          </section>
+
+          <!-- 10. SCI-FI & SPECULATIVE FICTION -->
+          <section class="lirea-ecom-section" id="ph-scifi-section">
+            <div class="lirea-ecom-section-header">
+              <div class="lirea-ecom-header-left">
+                <span class="lirea-ecom-section-eyebrow">🌌 COSMIC ODYSSEYS &bull; TIME TRAVEL &amp; DYSTOPIAS</span>
+                <h2 class="lirea-ecom-section-title">Sci-Fi &amp; Speculative Fiction</h2>
+              </div>
+              <button type="button" class="lirea-ecom-view-all" data-cat="scifi">
+                <span>View All Sci-Fi (70+)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+            <div class="lirea-ecom-grid" id="ph-scifi-grid"></div>
+          </section>
+
+          <!-- 11. MYSTERY, THRILLER & NOIR -->
+          <section class="lirea-ecom-section" id="ph-mystery-section">
+            <div class="lirea-ecom-section-header">
+              <div class="lirea-ecom-header-left">
+                <span class="lirea-ecom-section-eyebrow">🕵️ DETECTIVE TALES &bull; GOTHIC MYSTERIES &amp; NOIR</span>
+                <h2 class="lirea-ecom-section-title">Mystery, Thriller &amp; Detective Noir</h2>
+              </div>
+              <button type="button" class="lirea-ecom-view-all" data-cat="mystery">
+                <span>View All Mystery (160+)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+            <div class="lirea-ecom-grid" id="ph-mystery-grid"></div>
           </section>
 
         </div>

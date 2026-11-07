@@ -421,6 +421,24 @@ wobnimo-mascot,
     cursor: pointer;
   }
 
+  .lma-shelf-carousel.expanded {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+    overflow-x: visible !important;
+    scroll-snap-type: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .lma-shelf-carousel.expanded .lma-card {
+    flex: none !important;
+    width: 100% !important;
+  }
+  .lma-shelf-carousel.expanded .lma-card-cover-box {
+    width: 100% !important;
+    height: 220px !important;
+  }
+
   .lma-shelf-carousel {
     display: flex;
     gap: 14px;

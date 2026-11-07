@@ -22,6 +22,7 @@ import { initDesktopHero } from './hero/desktop-hero.js';
 import { initMasterAdmin } from './admin/index.js';
 import { init3DBookCarousel } from './carousel/index.js';
 import { initNotifications } from './notifications/notifications.js';
+import { initHomeCategories } from './components/home-category-controller.js';
 
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') {
@@ -32,6 +33,7 @@ if (typeof document !== 'undefined') {
       initMasterAdmin();
       init3DBookCarousel();
       initNotifications();
+      initHomeCategories();
     });
   } else {
     initBookImporter();
@@ -40,5 +42,6 @@ if (typeof document !== 'undefined') {
     initMasterAdmin();
     init3DBookCarousel();
     initNotifications();
+    initHomeCategories();
   }
 }
