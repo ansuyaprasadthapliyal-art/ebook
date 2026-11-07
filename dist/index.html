@@ -32,6 +32,63 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Eradicate any legacy Scholar Mochi / Wobnimo elements from DOM, service workers, and caches -->
+  <script>
+    (function() {
+      function killMochi() {
+        try {
+          var items = document.querySelectorAll('.lirea-companion-dock, wobnimo-mascot, [class*="companion-dock"], [id*="wobnimo"]');
+          for (var i = 0; i < items.length; i++) {
+            if (items[i] && items[i].parentNode) items[i].parentNode.removeChild(items[i]);
+          }
+          delete window.LireaCompanion;
+          delete window.__LIREA_COMPANION_INITIALIZED;
+        } catch (_) {}
+      }
+      killMochi();
+      document.addEventListener('DOMContentLoaded', killMochi);
+      window.addEventListener('load', killMochi);
+      
+      // Force update service worker to v55 & delete stale caches
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(regs) {
+          for (var r = 0; r < regs.length; r++) regs[r].update();
+        });
+      }
+      if ('caches' in window) {
+        caches.keys().then(function(keys) {
+          keys.forEach(function(k) {
+            if (k.indexOf('v55') === -1 && k !== 'gpb-fonts-v1' && k !== 'lirea-books-offline-v1') {
+              caches.delete(k);
+            }
+          });
+        });
+      }
+
+      // MutationObserver guarantees no script can ever inject Scholar Mochi
+      try {
+        var obs = new MutationObserver(function(mutations) {
+          for (var m = 0; m < mutations.length; m++) {
+            var added = mutations[m].addedNodes;
+            for (var n = 0; n < added.length; n++) {
+              var node = added[n];
+              if (node.nodeType === 1) {
+                if (node.classList && (node.classList.contains('lirea-companion-dock') || node.classList.contains('lirea-companion-stage') || node.classList.contains('lirea-companion-bubble'))) {
+                  node.parentNode && node.parentNode.removeChild(node);
+                } else if (node.tagName && node.tagName.toLowerCase() === 'wobnimo-mascot') {
+                  node.parentNode && node.parentNode.removeChild(node);
+                } else if (node.querySelector) {
+                  var sub = node.querySelector('.lirea-companion-dock, wobnimo-mascot');
+                  if (sub && sub.parentNode) sub.parentNode.removeChild(sub);
+                }
+              }
+            }
+          }
+        });
+        obs.observe(document.documentElement, { childList: true, subtree: true });
+      } catch (_) {}
+    })();
+  </script>
   <meta http-equiv="Permissions-Policy" content="autoplay=*, speaker-selection=*">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="manifest" href="/manifest.json?v=5">
@@ -86,14 +143,14 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <link rel="stylesheet" href="/styles/tactile-ui.css">
-  <script type="module" crossorigin src="/assets/main-D3ezl8Mx.js"></script>
+  <script type="module" crossorigin src="/assets/main-Cml420K8.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/audio-controller-BGQ2QzB8.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-supabase-B12s50R_.js">
   <link rel="modulepreload" crossorigin href="/assets/supabase-DFjduNZR.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-three-BZ7Fr19m.js">
   <link rel="stylesheet" crossorigin href="/assets/audio-controller-DxhvvVzv.css">
-  <link rel="stylesheet" crossorigin href="/assets/main-C11pc34b.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-C_mPrcsn.css">
 </head>
 <body>
 
@@ -1290,38 +1347,6 @@
 
             </div>
           </section>
-
-          <!-- 6. VALUE PROPOSITION & TRUST BADGES (MegaMart Trust Row) -->
-          <div class="lirea-ecom-trust-grid">
-            <div class="lirea-ecom-trust-card">
-              <div class="lirea-ecom-trust-icon">⚡</div>
-              <div class="lirea-ecom-trust-text">
-                <h4>Instant 3D Reader</h4>
-                <p>Interactive page physics, typography controls &amp; Night Light mode.</p>
-              </div>
-            </div>
-            <div class="lirea-ecom-trust-card">
-              <div class="lirea-ecom-trust-icon">🌿</div>
-              <div class="lirea-ecom-trust-text">
-                <h4>100% Free Sanctuary</h4>
-                <p>Over 350+ unabridged classics with zero fees, subscriptions, or ads.</p>
-              </div>
-            </div>
-            <div class="lirea-ecom-trust-card">
-              <div class="lirea-ecom-trust-icon">🔄</div>
-              <div class="lirea-ecom-trust-text">
-                <h4>Whispersync Cloud</h4>
-                <p>Your reading place and bookmarks sync across Laptop, Tablet &amp; Phone.</p>
-              </div>
-            </div>
-            <div class="lirea-ecom-trust-card">
-              <div class="lirea-ecom-trust-icon">📴</div>
-              <div class="lirea-ecom-trust-text">
-                <h4>Offline PWA App</h4>
-                <p>Install on desktop or mobile and read without an internet connection.</p>
-              </div>
-            </div>
-          </div>
 
         </div>
         <!-- (No footer rendered - clean ending) -->

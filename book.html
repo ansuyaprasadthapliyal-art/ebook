@@ -1009,6 +1009,62 @@
       color: var(--text-heading);
     }
   </style>
+  <!-- Eradicate any legacy Scholar Mochi / Wobnimo elements from DOM, service workers, and caches -->
+  <script>
+    (function() {
+      function killMochi() {
+        try {
+          var items = document.querySelectorAll('.lirea-companion-dock, wobnimo-mascot, [class*="companion-dock"], [id*="wobnimo"]');
+          for (var i = 0; i < items.length; i++) {
+            if (items[i] && items[i].parentNode) items[i].parentNode.removeChild(items[i]);
+          }
+          delete window.LireaCompanion;
+          delete window.__LIREA_COMPANION_INITIALIZED;
+        } catch (_) {}
+      }
+      killMochi();
+      document.addEventListener('DOMContentLoaded', killMochi);
+      window.addEventListener('load', killMochi);
+      
+      // Force update service worker to v55 & delete stale caches
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(regs) {
+          for (var r = 0; r < regs.length; r++) regs[r].update();
+        });
+      }
+      if ('caches' in window) {
+        caches.keys().then(function(keys) {
+          keys.forEach(function(k) {
+            if (k.indexOf('v55') === -1 && k !== 'gpb-fonts-v1' && k !== 'lirea-books-offline-v1') {
+              caches.delete(k);
+            }
+          });
+        });
+      }
+
+      try {
+        var obs = new MutationObserver(function(mutations) {
+          for (var m = 0; m < mutations.length; m++) {
+            var added = mutations[m].addedNodes;
+            for (var n = 0; n < added.length; n++) {
+              var node = added[n];
+              if (node.nodeType === 1) {
+                if (node.classList && (node.classList.contains('lirea-companion-dock') || node.classList.contains('lirea-companion-stage') || node.classList.contains('lirea-companion-bubble'))) {
+                  node.parentNode && node.parentNode.removeChild(node);
+                } else if (node.tagName && node.tagName.toLowerCase() === 'wobnimo-mascot') {
+                  node.parentNode && node.parentNode.removeChild(node);
+                } else if (node.querySelector) {
+                  var sub = node.querySelector('.lirea-companion-dock, wobnimo-mascot');
+                  if (sub && sub.parentNode) sub.parentNode.removeChild(sub);
+                }
+              }
+            }
+          }
+        });
+        obs.observe(document.documentElement, { childList: true, subtree: true });
+      } catch (_) {}
+    })();
+  </script>
 </head>
 <body>
 
@@ -1353,12 +1409,12 @@
     </div>
   </footer>
 
-  <!-- Core Catalogs (Optimized & Non-Blocking) -->
-  <script src="/books/free_paid_catalog.js" defer></script>
-  <script src="/books/bestsellers_100_catalog.js" defer></script>
-  <script src="/books/trending_100_catalog.js" defer></script>
-  <script src="/books/illustrated_100_catalog.js" defer></script>
-  <script src="/books/new_100_bestsellers_catalog.js" defer></script>
+  <!-- Core Catalogs -->
+  <script src="/books/free_paid_catalog.js"></script>
+  <script src="/books/bestsellers_100_catalog.js"></script>
+  <script src="/books/trending_100_catalog.js"></script>
+  <script src="/books/illustrated_100_catalog.js"></script>
+  <script src="/books/new_100_bestsellers_catalog.js"></script>
 
   <!-- Razorpay Web Checkout Integration -->
   <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
@@ -1537,7 +1593,26 @@
 
       // 3. Find Book
       var book = ALL_BOOKS.find(function(b) { return b.id === currentId; });
-      if (!book && ALL_BOOKS.length > 0) book = ALL_BOOKS[0];
+      if (!book && currentId) {
+        // Fetch book JSON dynamically from server if not preloaded in catalog memory
+        try {
+          var xhr = new XMLHttpRequest();
+          xhr.open('GET', '/books/' + encodeURIComponent(currentId) + '.json?v=fast', false);
+          xhr.send();
+          if (xhr.status === 200) {
+            var rawJson = JSON.parse(xhr.responseText);
+            registerBook(rawJson, rawJson.tier || 'paid', rawJson.category || 'Bestsellers');
+            book = ALL_BOOKS.find(function(b) { return b.id === currentId; });
+          }
+        } catch (_) {}
+      }
+
+      if (!book && (!currentId || currentId === 'book-focus-architecture')) {
+        book = ALL_BOOKS.find(function(b) { return b.id === 'book-focus-architecture'; }) || ALL_BOOKS[0];
+      }
+      if (!book && ALL_BOOKS.length > 0) {
+        book = ALL_BOOKS.find(function(b) { return b.id === currentId; }) || ALL_BOOKS[0];
+      }
       if (!book) return;
 
       // 4. Update Document Title

@@ -1,8 +1,8 @@
 // ========================================================
-// Liréa Service Worker (v53) — Lightning Fast Speed, Cache-First Static Assets, Whispersync Background Sync & Web Share Target
+// Liréa Service Worker (v55) — Lightning Fast Speed, Cache-First Static Assets, Whispersync Background Sync & Web Share Target
 // ========================================================
 
-const CACHE_NAME = 'lirea-sanctuary-v53';
+const CACHE_NAME = 'lirea-sanctuary-v55';
 const WHISPERSYNC_DB = 'lirea_whispersync_db';
 const WHISPERSYNC_STORE = 'lirea_sync_queue';
 const WHISPERSYNC_TAG = 'lirea-whispersync-queue';
@@ -176,6 +176,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Permanently suppress legacy Scholar Mochi / Wobnimo requests
+  if (url.pathname.includes('reading-companion') || url.pathname.includes('wobnimo')) {
+    event.respondWith(
+      new Response('// Scholar Mochi permanently eradicated\nif (typeof window !== "undefined") { document.querySelectorAll(".lirea-companion-dock, wobnimo-mascot").forEach(el => el.remove()); }', {
+        status: 200,
+        headers: { 'Content-Type': 'application/javascript' }
+      })
+    );
+    return;
+  }
+
   // Google Fonts caching for offline reading
   if (url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com') {
     event.respondWith(
@@ -270,30 +281,22 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation requests (HTML pages): Stale-While-Revalidate with fast cached delivery
+  // Navigation requests (HTML pages): Network-First to guarantee latest code without stale companion
   if (event.request.mode === 'navigate') {
     event.respondWith(
-      caches.match(event.request).then((cachedResponse) => {
-        const fetchPromise = fetch(event.request)
-          .then((networkResponse) => {
-            if (networkResponse && networkResponse.status === 200) {
-              const clone = networkResponse.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-            }
-            return networkResponse;
-          })
-          .catch(() => null);
-
-        // If we have a cached page, return it immediately for instant 0ms transition!
-        if (cachedResponse) {
-          return cachedResponse;
-        }
-
-        // Otherwise wait for network response, fallback to /index.html if offline
-        return fetchPromise.then((networkResponse) => {
-          return networkResponse || caches.match('/index.html') || caches.match('/');
-        });
-      })
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return networkResponse;
+        })
+        .catch(() => {
+          return caches.match(event.request).then((cached) => {
+            return cached || caches.match('/index.html') || caches.match('/');
+          });
+        })
     );
     return;
   }

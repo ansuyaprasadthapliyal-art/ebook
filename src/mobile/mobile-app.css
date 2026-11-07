@@ -1,4 +1,24 @@
 /* ========================================================
+   PERMANENT ERADICATION OF SCHOLAR MOCHI & WOBNIMO MASCOT
+   ======================================================== */
+.lirea-companion-dock,
+wobnimo-mascot,
+.lirea-companion-bubble,
+.lirea-companion-stage {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  position: absolute !important;
+  top: -99999px !important;
+  left: -99999px !important;
+  clip: rect(0, 0, 0, 0) !important;
+  z-index: -99999 !important;
+}
+
+/* ========================================================
    LIRÉA BOOKS — MOBILE SANCTUARY INTERFACE (PHONE ONLY)
    Strictly scoped to viewports <= 767px
    Desktop, Laptop, and Tablet layouts remain 100% untouched
