@@ -213,7 +213,7 @@ function initInventoryBarChart() {
         tooltip.querySelector('.admin-tooltip-month').textContent = `${d.m} (Pre-Launch)`;
         tooltip.querySelectorAll('.admin-tooltip-val')[0].textContent = '0';
         tooltip.querySelectorAll('.admin-tooltip-val')[1].textContent = '0';
-        tooltip.querySelectorAll('.admin-tooltip-val')[2].textContent = '401 Editions Indexed';
+        tooltip.querySelectorAll('.admin-tooltip-val')[2].textContent = `${ALL_BOOKS.length || 632} Editions Indexed`;
         
         const rect = col.getBoundingClientRect();
         const parentRect = barsWrap.getBoundingClientRect();
@@ -328,7 +328,7 @@ function renderCatalogGrid(books) {
     grid.innerHTML = `
       <div style="grid-column: 1 / -1; padding: 48px; text-align: center; color: var(--admin-text-muted);">
         <p style="font-size: 1.1rem; font-weight: 600;">No book editions matched your filter.</p>
-        <p style="font-size: 0.85rem; margin-top: 6px;">Try adjusting your search query or selecting "All 401".</p>
+        <p style="font-size: 0.85rem; margin-top: 6px;">Try adjusting your search query or selecting "All".</p>
       </div>
     `;
     return;
@@ -460,7 +460,7 @@ function setupCatalogInteractivity() {
 
   if (syncBtn) {
     syncBtn.addEventListener('click', () => {
-      alert('Digital CDN Sync initiated: 401 edition licenses verified and updated across Riverside, London, and Tokyo endpoints.');
+      alert(`Digital CDN Sync initiated: ${ALL_BOOKS.length || 632} edition licenses verified and updated across Riverside, London, and Tokyo endpoints.`);
     });
   }
 

@@ -13,6 +13,27 @@
   <meta name="apple-mobile-web-app-title" content="Liréa Books">
   <meta name="application-name" content="Liréa Books">
   <link rel="manifest" href="/manifest.json?v=5">
+  <!-- Immediate Zero-DOM-Leak Gate Shield -->
+  <script>
+    (function() {
+      try {
+        var s = localStorage.getItem('lirea_admin_session_v1');
+        if (!s) {
+          document.documentElement.style.visibility = 'hidden';
+          window.location.replace('/admin');
+        } else {
+          var p = JSON.parse(s);
+          if (!p || !p.authenticated || (p.expiresAt && Date.now() > p.expiresAt)) {
+            document.documentElement.style.visibility = 'hidden';
+            window.location.replace('/admin');
+          }
+        }
+      } catch (_) {
+        document.documentElement.style.visibility = 'hidden';
+        window.location.replace('/admin');
+      }
+    })();
+  </script>
 </head>
 <body class="admin-body">
   <div class="admin-app-container">
@@ -198,7 +219,7 @@
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
             </svg>
-            <span class="admin-dock-badge red" id="admin-dock-catalog-count">401</span>
+            <span class="admin-dock-badge red" id="admin-dock-catalog-count">632</span>
           </button>
 
           <!-- 3: Reader Sessions / Orders -->
@@ -277,7 +298,7 @@
                 <span style="margin-left: 8px; opacity: 0.6;">· Pre-Launch</span>
               </div>
               <h1 class="admin-welcome-headline">Welcome back,<br><span id="admin-greeting-bold">Shivam!</span></h1>
-              <p class="admin-welcome-sub">Pre-launch staging environment — <strong>401 curated editions</strong> indexed and verified, <strong>0 public sales</strong> recorded prior to release.</p>
+              <p class="admin-welcome-sub">Pre-launch staging environment — <strong>632 curated editions</strong> indexed and verified, <strong>0 public sales</strong> recorded prior to release.</p>
               <div class="admin-welcome-cta-row">
                 <button type="button" class="admin-btn-pill-emerald" id="admin-overview-new-book">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
@@ -299,7 +320,7 @@
                 </div>
               </div>
               <div class="admin-kpi-value-row">
-                <span class="admin-kpi-num" id="admin-kpi-total-editions">401</span>
+                <span class="admin-kpi-num" id="admin-kpi-total-editions">632</span>
                 <span class="admin-kpi-trend green">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
                   Verified
@@ -339,7 +360,7 @@
                 <span class="admin-kpi-num">0</span>
                 <span class="admin-kpi-trend green">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  All 401 verified
+                  All 632 verified
                 </span>
               </div>
               <div class="admin-kpi-subtext">3 legal formats · 4 archives</div>
@@ -415,7 +436,7 @@
                     <div class="admin-tooltip-row">
                       <span class="admin-tooltip-dot indigo"></span>
                       <span class="admin-tooltip-label">Sync status</span>
-                      <span class="admin-tooltip-val highlight">Ready (401 books)</span>
+                      <span class="admin-tooltip-val highlight">Ready (632 books)</span>
                     </div>
                   </div>
                 </div>
@@ -505,7 +526,7 @@
               </div>
               <div class="admin-ckpi-content">
                 <div class="admin-ckpi-label">Total Editions</div>
-                <div class="admin-ckpi-val" id="catalog-editions-kpi">401 <span class="admin-ckpi-sub">12 categories</span></div>
+                <div class="admin-ckpi-val" id="catalog-editions-kpi">632 <span class="admin-ckpi-sub">12 categories</span></div>
               </div>
             </div>
 
@@ -515,7 +536,7 @@
               </div>
               <div class="admin-ckpi-content">
                 <div class="admin-ckpi-label">Active Syncs</div>
-                <div class="admin-ckpi-val">401 <span class="admin-ckpi-sub">3 cloud nodes</span></div>
+                <div class="admin-ckpi-val">632 <span class="admin-ckpi-sub">Verified Editions</span></div>
               </div>
             </div>
 
@@ -532,7 +553,7 @@
 
           <!-- Category Filters Bar -->
           <div class="admin-catalog-filter-pills" id="admin-catalog-categories">
-            <button type="button" class="admin-filter-pill active" data-cat="all">All 401</button>
+            <button type="button" class="admin-filter-pill active" data-cat="all">All 632</button>
             <button type="button" class="admin-filter-pill" data-cat="Psychology"><span class="cat-dot green"></span> Psychology</button>
             <button type="button" class="admin-filter-pill" data-cat="Self-Help"><span class="cat-dot teal"></span> Self-Help</button>
             <button type="button" class="admin-filter-pill" data-cat="Classics"><span class="cat-dot blue"></span> Classics</button>
@@ -679,7 +700,7 @@
                 </div>
               </div>
               <div class="admin-spark-val-row">
-                <span class="admin-spark-val">401 Books</span>
+                <span class="admin-spark-val">632 Books</span>
                 <div class="admin-spark-trend-mini">
                   <span class="trend-green">12 Genres</span>
                 </div>
@@ -1048,7 +1069,7 @@
           </button>
           <button type="button" class="admin-cmd-item" id="cmd-export-csv">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            <span>Download Master Catalog CSV (401 books)</span>
+            <span>Download Master Catalog CSV (632 books)</span>
           </button>
           <button type="button" class="admin-cmd-item" id="cmd-return-sanctuary">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>

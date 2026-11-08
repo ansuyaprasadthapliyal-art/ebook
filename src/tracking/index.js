@@ -198,6 +198,59 @@ export class ReaderTrackingEmitter {
 
 export const readerTracking = new ReaderTrackingEmitter();
 
+/**
+ * Hardware & Platform Detection for Live Telemetry
+ */
+export function detectDevice() {
+  if (typeof window === 'undefined') return { deviceType: 'Desktop', os: 'Unknown', browser: 'Unknown' };
+  const ua = navigator.userAgent || '';
+  const isMobile = /Mobi|Android|iPhone|iPad/i.test(ua);
+  const isTablet = /(iPad|Tablet|PlayBook|Silk)|(Android(?!.*Mobile))/i.test(ua);
+  return {
+    deviceType: isTablet ? 'Tablet' : (isMobile ? 'Mobile' : 'Desktop'),
+    os: /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Mac/.test(ua) ? 'macOS' : /Win/.test(ua) ? 'Windows' : 'Linux',
+    browser: /Chrome/.test(ua) && !/Edg/.test(ua) ? 'Chrome' : /Safari/.test(ua) && !/Chrome/.test(ua) ? 'Safari' : /Firefox/.test(ua) ? 'Firefox' : /Edg/.test(ua) ? 'Edge' : 'Browser',
+    screenWidth: window.screen ? window.screen.width : 0
+  };
+}
+
+let _heartbeatTimer = null;
+export function dispatchReaderHeartbeat(payload = {}) {
+  if (typeof window === 'undefined') return;
+  clearTimeout(_heartbeatTimer);
+  _heartbeatTimer = setTimeout(async () => {
+    try {
+      let uid = localStorage.getItem('lirea_reader_uid');
+      if (!uid) {
+        uid = 'reader_' + Math.random().toString(36).slice(2, 9);
+        localStorage.setItem('lirea_reader_uid', uid);
+      }
+      const body = {
+        userId: uid,
+        bookId: payload.bookId || 'active-book',
+        bookTitle: payload.bookTitle || '',
+        normalizedPage: payload.page || 1,
+        totalPages: payload.totalPages || 100,
+        progressPct: payload.pct || 0,
+        durationSec: payload.durationSec || 15,
+        deviceInfo: detectDevice()
+      };
+      await fetch('/api/telemetry/heartbeat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        keepalive: true
+      });
+    } catch (_) {}
+  }, 1200);
+}
+
+// Automatically subscribe to page turn events
+readerTracking.on('reader:page_turn', (data) => {
+  dispatchReaderHeartbeat(data);
+});
+
 if (typeof window !== 'undefined') {
   window.__lireaTracking = readerTracking;
+  window.dispatchReaderHeartbeat = dispatchReaderHeartbeat;
 }

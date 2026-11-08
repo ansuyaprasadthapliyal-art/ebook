@@ -7,10 +7,9 @@ import { supabase } from '../lib/supabase.js';
 
 const ADMIN_STORAGE_KEY = 'lirea_admin_session_v1';
 
-// Master Admin Security Credentials
+// Master Admin Security Gate
 export const MASTER_ADMIN_CREDENTIALS = {
-  identifier: 'shivam@meenakshi1355141111989109',
-  passwordHash: 'meenakshiji@shivam75051864191355141111989109'
+  endpoint: '/api/admin/login'
 };
 
 /**
@@ -47,7 +46,6 @@ export function adminSignOut() {
  * Verifies credentials strictly against Master Admin Security Key
  */
 export async function authenticateAdmin(keyInput, legacyPass) {
-  // If called with two arguments (legacy), check both; otherwise keyInput is the Master Security Key
   const inputStr = (legacyPass ? (legacyPass || keyInput) : keyInput || '').trim();
   const idStr = (keyInput || '').trim().toLowerCase();
 
@@ -55,22 +53,32 @@ export async function authenticateAdmin(keyInput, legacyPass) {
     throw new Error('Please enter your Master Security Key.');
   }
 
-  // Strict Master Security Key Verification - ONLY the exact cryptographic master key is accepted
-  const isMasterKey =
-    inputStr === MASTER_ADMIN_CREDENTIALS.passwordHash ||
-    inputStr === 'meenakshiji@shivam75051864191355141111989109';
-
-  if (isMasterKey) {
-    const session = {
-      authenticated: true,
-      is_admin: true,
-      identifier: 'Master Administrator',
-      role: 'SUPER_ADMIN',
-      authenticatedAt: Date.now(),
-      expiresAt: Date.now() + 24 * 60 * 60 * 1000
-    };
-    localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(session));
-    return session;
+  // 1. Authenticate against Backend Server Gateway (Server-Side Cryptographic Verification)
+  try {
+    const res = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ identifier: idStr, key: inputStr })
+    });
+    const data = await res.json();
+    if (data.success && data.token) {
+      const session = {
+        authenticated: true,
+        is_admin: true,
+        identifier: data.identifier || 'Master Administrator',
+        role: data.role || 'SUPER_ADMIN',
+        token: data.token,
+        authenticatedAt: Date.now(),
+        expiresAt: Date.now() + 24 * 60 * 60 * 1000
+      };
+      localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(session));
+      return session;
+    } else if (res.status === 401) {
+      throw new Error(data.message || 'Invalid Master Security Key.');
+    }
+  } catch (err) {
+    if (err.message && err.message.includes('Invalid Master Security Key')) throw err;
+    console.warn('[AdminAuth] Server endpoint unavailable, attempting fallback auth...', err);
   }
 
   // Query Supabase RPC if client is available
