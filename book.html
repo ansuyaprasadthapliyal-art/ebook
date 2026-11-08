@@ -1095,6 +1095,17 @@
             if (!id || parsed.id === id) preview = parsed;
           }
         } catch (_) {}
+        if (!preview && id) {
+          try {
+            var rawEdits = localStorage.getItem('lirea_book_edits_v1');
+            if (rawEdits) {
+              var allEdits = JSON.parse(rawEdits);
+              if (allEdits && allEdits[id]) {
+                preview = allEdits[id];
+              }
+            }
+          } catch (_) {}
+        }
         if (preview) {
           window.__LIREA_PREVIEW = preview;
           if (preview.title) document.title = preview.title + ' — Liréa Books';
@@ -1545,6 +1556,22 @@
         var id = raw.id || (raw.gId ? ('pg-' + raw.gId) : null);
         if (!id || seenIds.has(id)) return;
         seenIds.add(id);
+
+        try {
+          var adminEditsRaw = localStorage.getItem('lirea_book_edits_v1');
+          if (adminEditsRaw) {
+            var adminEditsMap = JSON.parse(adminEditsRaw);
+            if (adminEditsMap && adminEditsMap[id]) {
+              var ae = adminEditsMap[id];
+              if (ae.title) raw.title = ae.title;
+              if (ae.author) raw.author = ae.author;
+              if (ae.category) raw.category = ae.category;
+              if (ae.coverUrl || ae.cover) raw.coverUrl = ae.coverUrl || ae.cover;
+              if (ae.desc || ae.description) raw.desc = ae.desc || ae.description;
+              if (ae.price) raw.price = ae.price;
+            }
+          }
+        } catch (_) {}
 
         var cover = PREMIER_COVER_MAP[id] || raw.coverUrl || raw.cover;
         if (!cover || cover === '/logo-seal.svg?v=3' || cover.includes('meditations.jpg') || cover.includes('book-free-21.jpg')) {

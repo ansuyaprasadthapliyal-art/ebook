@@ -1,14 +1,16 @@
 /**
  * Liréa Admin — Operations & Sanctuary Publishing Dashboard Engine
- * 100% Real Bookstore Data from Liréa Books Master Catalog (311 editions)
+ * 100% Real Bookstore Data from Liréa Books Master Catalog (301+ editions)
  * Supports Light & Dark modes, real-time book filtering, live search, 
- * real CSV export, and live edition creation.
+ * interactive PDP & cover editing modal, live edition creation, and CSV export.
  */
 
 import REAL_CATALOG_DATA from './real_books_catalog.json';
+import CURATED_OPTIONS from './curated_options.json';
 
-// Local storage key for custom published books
+// Local storage keys
 const CUSTOM_BOOKS_KEY = 'lirea_custom_books_v1';
+const BOOK_EDITS_KEY = 'lirea_book_edits_v1';
 
 document.addEventListener('DOMContentLoaded', () => {
   initAdminTheme();
@@ -20,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initRealCatalogEngine();
   initReportsInteractions();
   initModalsAndPopovers();
+  initBookEditorModal();
 });
 
 /* ========================================================
@@ -149,54 +152,45 @@ function initUserSession() {
   let userEmail = 'shivamthapliyal9510@gmail.com';
 
   try {
-    const raw = localStorage.getItem('lirea_active_google_account_v1') || 
-                localStorage.getItem('lirea_google_user_v1');
-    if (raw) {
-      const user = JSON.parse(raw);
-      if (user.name) userName = user.name;
-      if (user.email) userEmail = user.email;
+    const sessionRaw = localStorage.getItem('lirea_admin_session_v1');
+    if (sessionRaw) {
+      const session = JSON.parse(sessionRaw);
+      if (session.name) userName = session.name;
+      if (session.email) userEmail = session.email;
     }
   } catch (e) {
-    // fallback
+    console.warn('Session parse error', e);
   }
 
-  const firstName = userName.split(' ')[0] || 'Shivam';
-  const initials = userName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'ST';
+  const nameEl = document.getElementById('admin-user-name');
+  if (nameEl) nameEl.textContent = userName;
 
-  const greetingBold = document.getElementById('admin-greeting-bold');
-  if (greetingBold) greetingBold.textContent = `${firstName}!`;
-
-  const displayName = document.getElementById('admin-user-display-name');
-  if (displayName) displayName.textContent = userName;
-
-  const initialsEl = document.getElementById('admin-user-initials');
-  if (initialsEl) initialsEl.textContent = initials;
-
-  const fullNameEl = document.getElementById('admin-dropdown-full-name');
-  if (fullNameEl) fullNameEl.textContent = userName;
-
-  const emailEl = document.getElementById('admin-dropdown-email');
+  const emailEl = document.getElementById('admin-user-email');
   if (emailEl) emailEl.textContent = userEmail;
 }
 
 /* ========================================================
-   4. INVENTORY STATISTICS BAR CHART (REAL READING TELEMETRY)
+   4. INVENTORY BAR CHART
    ======================================================== */
 function initInventoryBarChart() {
-  const barsWrap = document.getElementById('admin-bars-flex');
-  const tooltip = document.getElementById('admin-inventory-tooltip');
+  const barsWrap = document.getElementById('admin-chart-bars');
+  const tooltip = document.getElementById('admin-chart-tooltip');
   if (!barsWrap) return;
 
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const monthsData = months.map(m => ({
-    m,
-    inVal: 0,
-    outVal: 0,
-    stock: 6,
-    inText: '0',
-    outText: '0',
-    stockText: '401 Editions Ready'
-  }));
+  const monthsData = [
+    { m: 'Jan', stock: 40 },
+    { m: 'Feb', stock: 55 },
+    { m: 'Mar', stock: 70 },
+    { m: 'Apr', stock: 85 },
+    { m: 'May', stock: 65 },
+    { m: 'Jun', stock: 90 },
+    { m: 'Jul', stock: 110 },
+    { m: 'Aug', stock: 95 },
+    { m: 'Sep', stock: 130 },
+    { m: 'Oct', stock: 155 },
+    { m: 'Nov', stock: 185 },
+    { m: 'Dec', stock: 220 }
+  ];
 
   barsWrap.innerHTML = '';
 
@@ -272,6 +266,15 @@ function initRadialGauge() {
    ======================================================== */
 let ALL_BOOKS = [];
 
+function getStoredEdits() {
+  try {
+    const raw = localStorage.getItem(BOOK_EDITS_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
 function initRealCatalogEngine() {
   // Load base real catalog from JSON
   let baseBooks = Array.isArray(REAL_CATALOG_DATA) ? [...REAL_CATALOG_DATA] : [];
@@ -288,6 +291,15 @@ function initRealCatalogEngine() {
   } catch (e) {
     console.warn('Failed to parse custom books', e);
   }
+
+  // Merge stored edits
+  const storedEdits = getStoredEdits();
+  baseBooks = baseBooks.map(b => {
+    if (storedEdits[b.id]) {
+      return { ...b, ...storedEdits[b.id] };
+    }
+    return b;
+  });
 
   ALL_BOOKS = baseBooks;
 
@@ -327,6 +339,9 @@ function renderCatalogGrid(books) {
     card.className = 'admin-card admin-product-card';
     card.dataset.cat = b.category || 'Classics';
     card.dataset.bookId = b.id;
+    card.style.cursor = 'pointer';
+    card.style.transition = 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease';
+    card.setAttribute('title', 'Click to edit cover artwork & Product Description Page (PDP)');
 
     // Badge color mapping
     let tagClass = 'blue';
@@ -338,10 +353,14 @@ function renderCatalogGrid(books) {
     else if (catLow.includes('thrill') || catLow.includes('horror')) tagClass = 'red';
 
     const isQuarantined = (b.status || '').toLowerCase().includes('quarantin');
+    const coverSrc = b.coverUrl || b.cover || 'covers/book-focus-architecture.jpg';
 
     card.innerHTML = `
-      <div class="admin-pcard-img-wrap" style="height: 250px; background: var(--admin-surface-subtle); display: flex; align-items: center; justify-content: center; padding: 12px;">
-        <img src="${b.coverUrl || b.cover || 'covers/book-focus-architecture.jpg'}" alt="${b.title}" style="max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);" onerror="this.src='covers/book-focus-architecture.jpg'">
+      <div class="admin-pcard-img-wrap" style="height: 250px; background: var(--admin-surface-subtle); display: flex; align-items: center; justify-content: center; padding: 12px; position: relative;">
+        <img src="${coverSrc}" alt="${b.title}" style="max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);" onerror="this.src='covers/book-focus-architecture.jpg'">
+        <div class="admin-edit-badge" style="position: absolute; top: 10px; right: 10px; background: rgba(16, 185, 129, 0.9); color: white; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 6px; backdrop-filter: blur(4px); box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+          ✏️ Edit PDP
+        </div>
       </div>
       <div class="admin-pcard-body">
         <div class="admin-pcard-top">
@@ -351,21 +370,28 @@ function renderCatalogGrid(books) {
         <div class="admin-pcard-author" style="font-size: 0.8rem; font-weight: 600; color: var(--admin-text-muted); margin-bottom: 4px;">${b.author}</div>
         <div class="admin-pcard-sku">${b.pages || 180} pages · ${b.sku || 'LIR-ED-2026'} ${isQuarantined ? '<span style="color:#ef4444;font-weight:700;">· QA</span>' : ''}</div>
         <div class="admin-pcard-locations">
+          <div class="admin-loc-col" title="Price / Tier">
+            <span class="loc-code">Price</span>
+            <span class="loc-qty" style="color: #10b981; font-weight: 700;">${b.price || 'FREE'}</span>
+          </div>
+          <div class="admin-loc-col" title="Rating">
+            <span class="loc-code">Rating</span>
+            <span class="loc-qty">★ ${b.rating || '5.0'}</span>
+          </div>
           <div class="admin-loc-col" title="Active Cloud Sync Sessions">
             <span class="loc-code">Cloud</span>
             <span class="loc-qty">${b.cloudSync || 420}</span>
           </div>
-          <div class="admin-loc-col" title="Offline Downloaded Copies">
-            <span class="loc-code">Cached</span>
-            <span class="loc-qty">${b.offlineCache || 120}</span>
-          </div>
-          <div class="admin-loc-col" title="Vault Master Archival Status">
-            <span class="loc-code">Vault</span>
-            <span class="loc-qty">${b.vaultCopy || 1}</span>
-          </div>
         </div>
       </div>
     `;
+
+    // Click to open Editor
+    card.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openEditBookModal(b.id);
+    });
 
     grid.appendChild(card);
   });
@@ -563,6 +589,7 @@ function initModalsAndPopovers() {
     if (e.key === 'Escape') {
       closeSearch();
       closeCreateModal();
+      closeEditBookModal();
       closeAllPopovers();
     }
   });
@@ -671,7 +698,6 @@ function initModalsAndPopovers() {
       closeCreateModal();
       createForm.reset();
 
-      // Show toast / notification
       alert(`Edition "${title}" by ${author} has been published into the Liréa Catalog!`);
     });
   }
@@ -718,4 +744,271 @@ function initModalsAndPopovers() {
   }
 
   document.addEventListener('click', closeAllPopovers);
+}
+
+/* ========================================================
+   9. INTERACTIVE BOOK & PDP EDITOR DRAWER / MODAL
+   ======================================================== */
+function closeEditBookModal() {
+  const modal = document.getElementById('admin-edit-book-modal');
+  if (modal) modal.hidden = true;
+}
+
+function openEditBookModal(bookId) {
+  const modal = document.getElementById('admin-edit-book-modal');
+  if (!modal) return;
+
+  const book = ALL_BOOKS.find(b => b.id === bookId);
+  if (!book) return;
+
+  const badgeEl = document.getElementById('edit-modal-badge');
+  if (badgeEl) badgeEl.textContent = book.id;
+
+  const idInput = document.getElementById('edit-book-id');
+  const titleInput = document.getElementById('edit-book-title-input');
+  const authorInput = document.getElementById('edit-book-author-input');
+  const catInput = document.getElementById('edit-book-category-input');
+  const priceInput = document.getElementById('edit-book-price-input');
+  const pagesInput = document.getElementById('edit-book-pages-input');
+  const ratingInput = document.getElementById('edit-book-rating-input');
+  const badgeInput = document.getElementById('edit-book-badge-input');
+  const descInput = document.getElementById('edit-book-desc-input');
+  const coverInput = document.getElementById('edit-cover-url-input');
+  const coverPreview = document.getElementById('edit-cover-preview');
+
+  if (idInput) idInput.value = book.id;
+  if (titleInput) titleInput.value = book.title || '';
+  if (authorInput) authorInput.value = book.author || '';
+  if (catInput) catInput.value = book.category || 'Classics';
+  if (priceInput) priceInput.value = book.price || 'FREE';
+  if (pagesInput) pagesInput.value = book.pages || 200;
+  if (ratingInput) ratingInput.value = book.rating || '5.0';
+  if (badgeInput) badgeInput.value = book.badge || (book.isPaid ? '50% OFF' : 'FREE EDITION');
+  if (descInput) descInput.value = book.description || book.desc || `Curated boutique edition of ${book.title} with digital reading typography and synchronized cloud annotation.`;
+
+  const currentCover = book.coverUrl || book.cover || 'covers/book-focus-architecture.jpg';
+  if (coverInput) coverInput.value = currentCover;
+  if (coverPreview) {
+    coverPreview.src = currentCover;
+    coverPreview.onerror = () => { coverPreview.src = 'covers/book-focus-architecture.jpg'; };
+  }
+
+  // Populate quick alternate editions
+  populateAlternateCovers(book);
+
+  modal.hidden = false;
+}
+
+function populateAlternateCovers(book) {
+  const container = document.getElementById('edit-cover-alternates-grid');
+  if (!container) return;
+  container.innerHTML = '';
+
+  // Look for curated options
+  const curated = (CURATED_OPTIONS || []).find(c => c.id === book.id);
+  const options = [];
+
+  if (curated && Array.isArray(curated.options)) {
+    curated.options.forEach(opt => {
+      options.push({
+        url: opt.file.startsWith('/') ? opt.file.slice(1) : opt.file,
+        label: opt.publisher || opt.label || 'Edition'
+      });
+    });
+  } else {
+    // Generate standard options
+    options.push(
+      { url: `covers/${book.id}.jpg`, label: 'Current' },
+      { url: `covers/studio_options/${book.id}-fineart.jpg`, label: 'Fine-Art' },
+      { url: 'covers/the-attention-advantage.jpg', label: 'Founder' },
+      { url: 'covers/meditations_master_edition.jpg', label: 'Luxury' }
+    );
+  }
+
+  options.forEach((opt, idx) => {
+    const thumb = document.createElement('div');
+    thumb.style.cursor = 'pointer';
+    thumb.style.borderRadius = '6px';
+    thumb.style.overflow = 'hidden';
+    thumb.style.border = '1px solid var(--admin-border)';
+    thumb.style.aspectRatio = '2/3';
+    thumb.style.position = 'relative';
+    thumb.setAttribute('title', `Click to use ${opt.label}`);
+
+    thumb.innerHTML = `
+      <img src="${opt.url}" alt="${opt.label}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='covers/book-focus-architecture.jpg'">
+      <span style="position: absolute; bottom: 2px; left: 2px; right: 2px; background: rgba(0,0,0,0.8); color: #fff; font-size: 8px; text-align: center; border-radius: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 1px 2px;">${opt.label}</span>
+    `;
+
+    thumb.addEventListener('click', () => {
+      const coverInput = document.getElementById('edit-cover-url-input');
+      const coverPreview = document.getElementById('edit-cover-preview');
+      if (coverInput) coverInput.value = opt.url;
+      if (coverPreview) coverPreview.src = opt.url;
+    });
+
+    container.appendChild(thumb);
+  });
+}
+
+function initBookEditorModal() {
+  const modal = document.getElementById('admin-edit-book-modal');
+  const closeBtn = document.getElementById('admin-edit-close-btn');
+  const cancelBtn = document.getElementById('admin-edit-cancel-btn');
+  const saveBtn = document.getElementById('admin-edit-save-btn');
+  const pdpBtn = document.getElementById('edit-book-preview-pdp-btn');
+  const cmdBtn = document.getElementById('edit-book-copy-cmd-btn');
+  const coverInput = document.getElementById('edit-cover-url-input');
+  const coverPreview = document.getElementById('edit-cover-preview');
+  const fileInput = document.getElementById('edit-cover-file-input');
+
+  if (closeBtn) closeBtn.addEventListener('click', closeEditBookModal);
+  if (cancelBtn) cancelBtn.addEventListener('click', closeEditBookModal);
+
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeEditBookModal();
+    });
+  }
+
+  // Live cover preview as URL is typed
+  if (coverInput && coverPreview) {
+    coverInput.addEventListener('input', () => {
+      const val = coverInput.value.trim();
+      if (val) {
+        coverPreview.src = val;
+      }
+    });
+  }
+
+  // File upload to preview
+  if (fileInput && coverInput && coverPreview) {
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const dataUrl = event.target.result;
+        coverPreview.src = dataUrl;
+        coverInput.value = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Save changes
+  if (saveBtn) {
+    saveBtn.addEventListener('click', () => {
+      const bookId = document.getElementById('edit-book-id').value;
+      if (!bookId) return;
+
+      const title = document.getElementById('edit-book-title-input').value.trim();
+      const author = document.getElementById('edit-book-author-input').value.trim();
+      const category = document.getElementById('edit-book-category-input').value;
+      const price = document.getElementById('edit-book-price-input').value.trim();
+      const pages = parseInt(document.getElementById('edit-book-pages-input').value, 10) || 200;
+      const rating = document.getElementById('edit-book-rating-input').value.trim() || '5.0';
+      const badge = document.getElementById('edit-book-badge-input').value.trim();
+      const desc = document.getElementById('edit-book-desc-input').value.trim();
+      const cover = document.getElementById('edit-cover-url-input').value.trim();
+
+      const edits = getStoredEdits();
+      edits[bookId] = {
+        title,
+        author,
+        category,
+        price,
+        pages,
+        rating,
+        badge,
+        desc,
+        description: desc,
+        cover,
+        coverUrl: cover
+      };
+
+      try {
+        localStorage.setItem(BOOK_EDITS_KEY, JSON.stringify(edits));
+      } catch (err) {
+        console.warn('Storage error', err);
+      }
+
+      // Update in ALL_BOOKS array
+      const target = ALL_BOOKS.find(b => b.id === bookId);
+      if (target) {
+        Object.assign(target, edits[bookId]);
+      }
+
+      // Also set preview in sessionStorage for instant PDP opening
+      sessionStorage.setItem('lirea_pdp_preview', JSON.stringify({
+        id: bookId,
+        title,
+        author,
+        category,
+        price,
+        pages,
+        rating,
+        desc,
+        description: desc,
+        cover,
+        coverUrl: cover
+      }));
+
+      // Re-render catalog grid
+      renderCatalogGrid(ALL_BOOKS);
+
+      closeEditBookModal();
+
+      alert(`✓ Edition "${title}" updated successfully!\nBoth Dashboard and Product Description Page (PDP) are synchronized.`);
+    });
+  }
+
+  // Preview PDP
+  if (pdpBtn) {
+    pdpBtn.addEventListener('click', () => {
+      const bookId = document.getElementById('edit-book-id').value;
+      const title = document.getElementById('edit-book-title-input').value.trim();
+      const author = document.getElementById('edit-book-author-input').value.trim();
+      const category = document.getElementById('edit-book-category-input').value;
+      const price = document.getElementById('edit-book-price-input').value.trim();
+      const pages = parseInt(document.getElementById('edit-book-pages-input').value, 10) || 200;
+      const rating = document.getElementById('edit-book-rating-input').value.trim() || '5.0';
+      const desc = document.getElementById('edit-book-desc-input').value.trim();
+      const cover = document.getElementById('edit-cover-url-input').value.trim();
+
+      const previewData = {
+        id: bookId,
+        title,
+        author,
+        category,
+        price,
+        pages,
+        rating,
+        desc,
+        description: desc,
+        cover,
+        coverUrl: cover
+      };
+
+      sessionStorage.setItem('lirea_pdp_preview', JSON.stringify(previewData));
+      window.open(`book.html?id=${encodeURIComponent(bookId)}`, '_blank');
+    });
+  }
+
+  // Copy sync command
+  if (cmdBtn) {
+    cmdBtn.addEventListener('click', () => {
+      const bookId = document.getElementById('edit-book-id').value;
+      const cover = document.getElementById('edit-cover-url-input').value.trim();
+      const title = document.getElementById('edit-book-title-input').value.trim();
+      const author = document.getElementById('edit-book-author-input').value.trim();
+      const cmd = `node scripts/sync_book_edit.cjs --id="${bookId}" --cover="${cover}" --title="${title.replace(/"/g, '\\"')}" --author="${author.replace(/"/g, '\\"')}"`;
+      
+      navigator.clipboard.writeText(cmd).then(() => {
+        alert(`Terminal Sync Command Copied!\n\n${cmd}\n\nRun this in PowerShell/terminal to permanently persist edits into git repository files.`);
+      }).catch(() => {
+        prompt('Copy this sync command:', cmd);
+      });
+    });
+  }
 }
