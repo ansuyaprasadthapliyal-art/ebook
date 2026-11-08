@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    
+    <linearGradient id="bgGrad_crowd" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#110e14" />
+      <stop offset="50%" stop-color="#1f1624" />
+      <stop offset="100%" stop-color="#0d0912" />
+    </linearGradient>
+    <linearGradient id="accentGrad_crowd" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f72585" />
+      <stop offset="50%" stop-color="#7209b7" />
+      <stop offset="100%" stop-color="#4361ee" />
+    </linearGradient>
+    <radialGradient id="glow_crowd" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#f72585" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#110e14" stop-opacity="0" />
+    </radialGradient>
+  
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bgGrad_crowd)" />
+  <circle cx="200" cy="220" r="140" fill="url(#glow_crowd)" />
+
+  <rect x="18" y="18" width="364" height="564" fill="none" stroke="#f72585" stroke-width="1.8" opacity="0.85" />
+  <rect x="24" y="24" width="352" height="552" fill="none" stroke="#4361ee" stroke-width="0.8" opacity="0.4" />
+
+  <text x="200" y="58" font-family="'Cinzel', Georgia, serif" font-size="9.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#f72585">
+    PSYCHOLOGIE DES FOULES • 1895
+  </text>
+  <line x1="80" y1="70" x2="320" y2="70" stroke="#f72585" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Victorian Paris Streetlamp & Silhouetted Sea of Faces -->
+  <g transform="translate(200, 205)">
+    <!-- Streetlamp Glow -->
+    <circle cx="0" cy="-40" r="45" fill="#f72585" opacity="0.3" />
+    <circle cx="0" cy="-40" r="20" fill="#ffffff" opacity="0.85" />
+    <!-- Streetlamp Post -->
+    <line x1="0" y1="-40" x2="0" y2="80" stroke="#ffffff" stroke-width="3" opacity="0.9" />
+    <!-- Swirling Psychological Wave Currents -->
+    <path d="M -120 40 Q -60 10 0 40 T 120 40" fill="none" stroke="#4361ee" stroke-width="2" opacity="0.8" />
+    <path d="M -130 65 Q -65 35 0 65 T 130 65" fill="none" stroke="#f72585" stroke-width="1.5" opacity="0.85" />
+    <!-- Silhouetted Crowd Heads -->
+    <g fill="#110e14" stroke="#f72585" stroke-width="1.5">
+      <circle cx="-80" cy="75" r="14" />
+      <circle cx="-40" cy="70" r="15" />
+      <circle cx="0" cy="78" r="16" />
+      <circle cx="45" cy="72" r="14" />
+      <circle cx="85" cy="76" r="15" />
+    </g>
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="355" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="34" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#ffffff">
+    THE CROWD
+  </text>
+  <text x="200" y="388" font-family="'Cinzel', Georgia, serif" font-size="12.5" font-weight="600" letter-spacing="3" text-anchor="middle" fill="#f72585">
+    A STUDY OF THE POPULAR MIND
+  </text>
+
+  <line x1="90" y1="418" x2="310" y2="418" stroke="#f72585" stroke-width="1.2" opacity="0.6" />
+
+  <text x="200" y="468" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#accentGrad_crowd)">
+    GUSTAVE LE BON
+  </text>
+  <text x="200" y="498" font-family="'Inter', sans-serif" font-size="8.5" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">
+    THE FOUNDATION OF SOCIAL PSYCHOLOGY
+  </text>
+
+  <circle cx="200" cy="535" r="6" fill="#f72585" />
+</svg>

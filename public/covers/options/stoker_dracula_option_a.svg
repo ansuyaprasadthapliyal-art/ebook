@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_drac_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a0508" />
+      <stop offset="50%" stop-color="#2d080e" />
+      <stop offset="100%" stop-color="#0f0204" />
+    </linearGradient>
+    <linearGradient id="acc_drac_a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e63946" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#ffd166" />
+    </linearGradient>
+    <radialGradient id="glow_drac_a" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#e63946" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#1a0508" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_drac_a)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_drac_a)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#d4af37" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#d4af37">GOTHIC HORROR FOLIO • 1897</text>
+  <line x1="80" y1="64" x2="280" y2="64" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Transylvanian Castle Tor & Bats in Blood Moon -->
+  <g transform="translate(180, 200)" stroke="#d4af37" fill="none">
+    <!-- Blood Moon -->
+    <circle cx="0" cy="-20" r="45" fill="#e63946" stroke="none" opacity="0.75" />
+    <!-- Craggy Castle Silhouette -->
+    <polygon points="-65,65 -25,-10 -15,10 0,-30 15,10 25,-10 65,65" fill="#1a0508" stroke="#d4af37" stroke-width="1.8" />
+    <!-- Flying Bats -->
+    <path d="M -35 -40 Q -25 -50 -20 -40 Q -15 -50 -5 -40 Q -20 -35 -35 -40 Z" fill="#ffffff" stroke="none" />
+    <path d="M 20 -45 Q 28 -55 32 -45 Q 36 -55 45 -45 Q 32 -40 20 -45 Z" fill="#ffffff" stroke="none" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="44" font-weight="900" letter-spacing="8" text-anchor="middle" fill="#ffffff">DRACULA</text>
+  <line x1="90" y1="390" x2="270" y2="390" stroke="#d4af37" stroke-width="1.2" opacity="0.6" />
+  <text x="180" y="435" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#acc_drac_a)">BRAM STOKER</text>
+  <text x="180" y="468" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">THE BLOOD IS THE LIFE</text>
+
+</svg>

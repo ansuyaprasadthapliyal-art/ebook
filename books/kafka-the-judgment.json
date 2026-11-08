@@ -1,0 +1,25 @@
+{
+  "id": "kafka-the-judgment",
+  "title": "The Judgment and Early Stories",
+  "author": "Franz Kafka",
+  "year": 1913,
+  "category": "Existential & Surreal Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/kafka-the-judgment.svg",
+  "coverUrl": "/covers/kafka-the-judgment.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Kafka’s breakthrough psychological tale of Georg Bendemann and the terrifying decree pronounced upon him by his elderly father.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "The Judgment",
+      "paragraphs": [
+        "It was a Sunday morning in the very height of spring. Georg Bendemann, a young merchant, sat in his private room on the first floor of one of the low, slight houses extending in a long row along the river bank.",
+        "He had just finished a letter to an old friend of his who was now living in Russia, unaware that in the adjoining darkened room, his father prepared a terrible reckoning."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

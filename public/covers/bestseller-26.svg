@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    
+    <linearGradient id="bgGrad_rich" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#062316" />
+      <stop offset="50%" stop-color="#0d3b24" />
+      <stop offset="100%" stop-color="#04160e" />
+    </linearGradient>
+    <linearGradient id="accentGrad_rich" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d082" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#aa7c11" />
+    </linearGradient>
+    <radialGradient id="glow_rich" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#f3d082" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#062316" stop-opacity="0" />
+    </radialGradient>
+  
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bgGrad_rich)" />
+  <circle cx="200" cy="225" r="140" fill="url(#glow_rich)" />
+
+  <!-- Art Deco Chevron Borders -->
+  <rect x="18" y="18" width="364" height="564" fill="none" stroke="#d4af37" stroke-width="2" opacity="0.85" />
+  <rect x="24" y="24" width="352" height="552" fill="none" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
+
+  <text x="200" y="58" font-family="'Cinzel', Georgia, serif" font-size="9.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#d4af37">
+    THE CERTAIN WAY • FOLIO EDITION
+  </text>
+  <line x1="80" y1="70" x2="320" y2="70" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Radiant Art Deco Geometric Sunburst of Abundance -->
+  <g transform="translate(200, 215)" stroke="#d4af37" fill="none">
+    <!-- Radiating Ray Lines -->
+    <g stroke-width="1.2" opacity="0.75">
+      <line x1="0" y1="0" x2="0" y2="-90" />
+      <line x1="0" y1="0" x2="63" y2="-63" />
+      <line x1="0" y1="0" x2="90" y2="0" />
+      <line x1="0" y1="0" x2="63" y2="63" />
+      <line x1="0" y1="0" x2="0" y2="90" />
+      <line x1="0" y1="0" x2="-63" y2="63" />
+      <line x1="0" y1="0" x2="-90" y2="0" />
+      <line x1="0" y1="0" x2="-63" y2="-63" />
+      <!-- Secondary Rays -->
+      <line x1="0" y1="0" x2="35" y2="-84" opacity="0.4" />
+      <line x1="0" y1="0" x2="84" y2="-35" opacity="0.4" />
+      <line x1="0" y1="0" x2="84" y2="35" opacity="0.4" />
+      <line x1="0" y1="0" x2="35" y2="84" opacity="0.4" />
+      <line x1="0" y1="0" x2="-35" y2="84" opacity="0.4" />
+      <line x1="0" y1="0" x2="-84" y2="35" opacity="0.4" />
+      <line x1="0" y1="0" x2="-84" y2="-35" opacity="0.4" />
+      <line x1="0" y1="0" x2="-35" y2="-84" opacity="0.4" />
+    </g>
+    <!-- Geometric Concentric Gold Rings -->
+    <circle cx="0" cy="0" r="50" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="42" stroke-width="0.8" stroke-dasharray="3,3" />
+    <circle cx="0" cy="0" r="28" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="12" fill="#d4af37" />
+    <!-- Diamond Corners -->
+    <polygon points="0,-65 65,0 0,65 -65,0" stroke-width="1" opacity="0.6" />
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="360" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="24" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#ffffff">
+    THE SCIENCE OF
+  </text>
+  <text x="200" y="398" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="32" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#d4af37">
+    GETTING RICH
+  </text>
+
+  <line x1="100" y1="428" x2="300" y2="428" stroke="#d4af37" stroke-width="1.2" opacity="0.6" />
+
+  <text x="200" y="475" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700" letter-spacing="2" text-anchor="middle" fill="url(#accentGrad_rich)">
+    WALLACE D. WATTLES
+  </text>
+  <text x="200" y="505" font-family="'Inter', sans-serif" font-size="8.5" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">
+    THE ORIGINAL PROSPERITY CLASSIC • 1910
+  </text>
+
+  <polygon points="200,535 208,545 200,555 192,545" fill="#d4af37" />
+</svg>

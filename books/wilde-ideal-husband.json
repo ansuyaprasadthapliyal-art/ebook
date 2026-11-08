@@ -1,0 +1,25 @@
+{
+  "id": "wilde-ideal-husband",
+  "title": "An Ideal Husband",
+  "author": "Oscar Wilde",
+  "year": 1895,
+  "category": "Gothic, Drama & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/wilde-ideal-husband.svg",
+  "coverUrl": "/covers/wilde-ideal-husband.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Political blackmail, past secrets, and marriage put to the test when Mrs. Cheveley threatens to ruin Sir Robert Chiltern’s career.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Act 1: The Reception at Grosvenor Square",
+      "paragraphs": [
+        "Sir Robert Chiltern is an under-secretary for foreign affairs, celebrated as the ideal husband by his unbending wife Lady Chiltern.",
+        "Mrs. Cheveley appears bearing an incriminating letter from his youth: \"In modern life nothing produces such an effect as a good platitude. It makes the whole world kin.\""
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

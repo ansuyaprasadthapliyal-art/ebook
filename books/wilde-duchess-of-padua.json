@@ -1,0 +1,24 @@
+{
+  "id": "wilde-duchess-of-padua",
+  "title": "The Duchess of Padua",
+  "author": "Oscar Wilde",
+  "year": 1883,
+  "category": "Gothic, Drama & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/wilde-duchess-of-padua.svg",
+  "coverUrl": "/covers/wilde-duchess-of-padua.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Wilde’s dramatic five-act verse tragedy set in Renaissance Italy, exploring revenge, tyrants, passionate love, and fatal justice.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Act 1: The Market Place of Padua",
+      "paragraphs": [
+        "Guido Ferranti seeks revenge against the cruel Duke of Padua who murdered his noble father, only to fall madly in love with the Duke’s pure young wife, Duchess Beatrice."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

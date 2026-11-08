@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0c" />
+      <stop offset="60%" stop-color="#141419" />
+      <stop offset="100%" stop-color="#1a0f0f" />
+    </linearGradient>
+
+    <!-- Crimson Glow -->
+    <radialGradient id="eyeGlow" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#ff1a1a" stop-opacity="0.85" />
+      <stop offset="35%" stop-color="#d90429" stop-opacity="0.4" />
+      <stop offset="70%" stop-color="#8d0801" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Gold Foil Gradient -->
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d082" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#aa7c11" />
+    </linearGradient>
+
+    <!-- Searchlight Cone -->
+    <linearGradient id="searchlight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Canvas -->
+  <rect width="100%" height="100%" fill="url(#bgGrad)" />
+
+  <!-- Dystopian Searchlights in Fog -->
+  <polygon points="200,220 0,600 80,600" fill="url(#searchlight)" />
+  <polygon points="200,220 320,600 400,600" fill="url(#searchlight)" opacity="0.6" />
+  <polygon points="200,220 180,0 260,0" fill="url(#searchlight)" opacity="0.3" />
+
+  <!-- Outer Double Framing -->
+  <rect x="16" y="16" width="368" height="568" fill="none" stroke="#d90429" stroke-width="1.5" opacity="0.75" />
+  <rect x="22" y="22" width="356" height="556" fill="none" stroke="#d4af37" stroke-width="0.75" opacity="0.6" />
+
+  <!-- Corner Constructivist Accents -->
+  <path d="M 16 45 L 45 16 M 16 555 L 45 584 M 384 45 L 355 16 M 384 555 L 355 584" stroke="#d90429" stroke-width="1.5" opacity="0.8" />
+
+  <!-- Header Banner -->
+  <text x="200" y="58" font-family="'Cinzel', Georgia, serif" font-size="10" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#d4af37">
+    LIRÉA MASTER CLASSIC
+  </text>
+  <line x1="80" y1="70" x2="320" y2="70" stroke="#d4af37" stroke-width="0.8" opacity="0.4" />
+  
+  <text x="200" y="88" font-family="'Inter', sans-serif" font-size="8" font-weight="800" letter-spacing="3" text-anchor="middle" fill="#ef233c">
+    MINISTRY OF TRUTH • FOLIO EDITION
+  </text>
+
+  <!-- Central Dystopian Motif: The All-Seeing Eye of Big Brother -->
+  <circle cx="200" cy="235" r="130" fill="url(#eyeGlow)" />
+  
+  <!-- Outer Eye Contour -->
+  <path d="M 60 235 Q 200 130 340 235 Q 200 340 60 235 Z" fill="#0d0d11" stroke="#d90429" stroke-width="2.5" />
+  
+  <!-- Sclera Radiating Grid Lines -->
+  <circle cx="200" cy="235" r="75" fill="none" stroke="#d4af37" stroke-width="1" stroke-dasharray="3,3" opacity="0.5" />
+  
+  <!-- Iris -->
+  <circle cx="200" cy="235" r="55" fill="#1e0000" stroke="#ff1a1a" stroke-width="2.5" />
+  
+  <!-- Iris Spokes -->
+  <g stroke="#d90429" stroke-width="1.2" opacity="0.7">
+    <line x1="200" y1="180" x2="200" y2="290" />
+    <line x1="145" y1="235" x2="255" y2="235" />
+    <line x1="161" y1="196" x2="239" y2="274" />
+    <line x1="161" y1="274" x2="239" y2="196" />
+    <line x1="179" y1="183" x2="221" y2="287" />
+    <line x1="148" y1="214" x2="252" y2="256" />
+    <line x1="148" y1="256" x2="252" y2="214" />
+    <line x1="179" y1="287" x2="221" y2="183" />
+  </g>
+  
+  <!-- Pupil: Dark Aperture with Telescreen Crosshair -->
+  <circle cx="200" cy="235" r="28" fill="#000000" stroke="#d4af37" stroke-width="1.5" />
+  <circle cx="200" cy="235" r="6" fill="#ff1a1a" />
+  <line x1="192" y1="235" x2="208" y2="235" stroke="#ffffff" stroke-width="1" />
+  <line x1="200" y1="227" x2="200" y2="243" stroke="#ffffff" stroke-width="1" />
+
+  <!-- The Slogan Beneath Eye -->
+  <text x="200" y="325" font-family="'Inter', sans-serif" font-size="8.5" font-weight="900" letter-spacing="3" text-anchor="middle" fill="#d4af37" opacity="0.9">
+    BIG BROTHER IS WATCHING YOU
+  </text>
+
+  <!-- Title Section: Massive Monumental 1984 -->
+  <text x="200" y="420" font-family="'Playfair Display', Georgia, serif" font-size="64" font-weight="900" letter-spacing="6" text-anchor="middle" fill="#ffffff">
+    1984
+  </text>
+  
+  <!-- Subtle Red Outline Offset for Depth -->
+  <line x1="100" y1="445" x2="300" y2="445" stroke="#d90429" stroke-width="1.5" />
+
+  <!-- Author Name -->
+  <text x="200" y="480" font-family="'Cinzel', Georgia, serif" font-size="16" font-weight="700" letter-spacing="3.5" text-anchor="middle" fill="url(#gold)">
+    GEORGE ORWELL
+  </text>
+
+  <!-- Edition Footnote -->
+  <text x="200" y="515" font-family="'Inter', sans-serif" font-size="8" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.65">
+    THE UNABRIDGED DYSTOPIAN MASTERPIECE
+  </text>
+
+  <!-- Bottom Gold Seal Emblem -->
+  <polygon points="200,535 208,545 200,555 192,545" fill="#d4af37" opacity="0.8" />
+</svg>

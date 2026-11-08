@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    
+    <linearGradient id="bgGrad_emerson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051c14" />
+      <stop offset="50%" stop-color="#0a2e21" />
+      <stop offset="100%" stop-color="#03120c" />
+    </linearGradient>
+    <linearGradient id="accentGrad_emerson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e9c46a" />
+      <stop offset="50%" stop-color="#2a9d8f" />
+      <stop offset="100%" stop-color="#f4a261" />
+    </linearGradient>
+    <radialGradient id="glow_emerson" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#e9c46a" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#051c14" stop-opacity="0" />
+    </radialGradient>
+  
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bgGrad_emerson)" />
+  <circle cx="200" cy="220" r="140" fill="url(#glow_emerson)" />
+
+  <rect x="18" y="18" width="364" height="564" fill="none" stroke="#e9c46a" stroke-width="1.8" opacity="0.85" />
+  <rect x="24" y="24" width="352" height="552" fill="none" stroke="#e9c46a" stroke-width="0.8" opacity="0.4" />
+
+  <text x="200" y="58" font-family="'Cinzel', Georgia, serif" font-size="9.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#e9c46a">
+    TRANSCENDENTALIST ESSAYS • 1841
+  </text>
+  <line x1="80" y1="70" x2="320" y2="70" stroke="#e9c46a" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Mountain Sunrise & Stately Pine Forest Silhouette -->
+  <g transform="translate(200, 205)">
+    <!-- Rising Sun with Golden Beams -->
+    <circle cx="0" cy="-20" r="45" fill="#e9c46a" opacity="0.25" />
+    <circle cx="0" cy="-20" r="28" fill="#e9c46a" opacity="0.85" />
+    <!-- Mountain Ridges -->
+    <polygon points="-120,60 0,-10 120,60" fill="#051c14" stroke="#e9c46a" stroke-width="1.5" />
+    <!-- Stately Pine Trees -->
+    <g fill="#0a2e21" stroke="#e9c46a" stroke-width="1">
+      <polygon points="0,5 -18,40 18,40" />
+      <polygon points="0,-12 -12,15 12,15" />
+      <polygon points="-45,25 -58,55 -32,55" />
+      <polygon points="45,25 32,55 58,55" />
+    </g>
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="355" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="30" font-weight="900" letter-spacing="3" text-anchor="middle" fill="#ffffff">
+    SELF-RELIANCE
+  </text>
+  <text x="200" y="388" font-family="'Cinzel', Georgia, serif" font-size="13" font-weight="600" letter-spacing="4" text-anchor="middle" fill="#e9c46a">
+    AND OTHER ESSAYS
+  </text>
+
+  <line x1="90" y1="418" x2="310" y2="418" stroke="#e9c46a" stroke-width="1.2" opacity="0.6" />
+
+  <text x="200" y="468" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#accentGrad_emerson)">
+    RALPH WALDO EMERSON
+  </text>
+  <text x="200" y="498" font-family="'Inter', sans-serif" font-size="8.5" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">
+    TRUST THYSELF: EVERY HEART VIBRATES TO THAT IRON STRING
+  </text>
+
+  <circle cx="200" cy="535" r="6" fill="#e9c46a" />
+</svg>

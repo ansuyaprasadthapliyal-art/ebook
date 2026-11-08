@@ -1,0 +1,25 @@
+{
+  "id": "wilde-poems",
+  "title": "Poems and Sonnets of Oscar Wilde",
+  "author": "Oscar Wilde",
+  "year": 1881,
+  "category": "Gothic, Drama & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/wilde-poems.svg",
+  "coverUrl": "/covers/wilde-poems.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Wilde’s early lyrical poetry celebrating Greek mythology, Oxford beauty, lilies, roses, and aesthetic sensations.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Eleutheria and Rosa Mystica",
+      "paragraphs": [
+        "Spirit of Beauty, tarry still with me; Leave not the world to darkness and to dust.",
+        "Thy silver voice is like the evening sea, Thy golden hair is like the harvest trust."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

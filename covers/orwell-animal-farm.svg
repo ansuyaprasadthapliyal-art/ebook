@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    
+    <linearGradient id="bgGrad_af" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140707" />
+      <stop offset="50%" stop-color="#260f0f" />
+      <stop offset="100%" stop-color="#0d0404" />
+    </linearGradient>
+    <linearGradient id="accentGrad_af" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e63946" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#ffd166" />
+    </linearGradient>
+    <radialGradient id="glow_af" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#e63946" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#140707" stop-opacity="0" />
+    </radialGradient>
+  
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bgGrad_af)" />
+  <circle cx="200" cy="225" r="140" fill="url(#glow_af)" />
+
+  <rect x="18" y="18" width="364" height="564" fill="none" stroke="#e63946" stroke-width="2" opacity="0.85" />
+  <rect x="24" y="24" width="352" height="552" fill="none" stroke="#ffd166" stroke-width="0.8" opacity="0.4" />
+
+  <text x="200" y="58" font-family="'Cinzel', Georgia, serif" font-size="9.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#ffd166">
+    A FAIRY STORY • 1945
+  </text>
+  <line x1="80" y1="70" x2="320" y2="70" stroke="#e63946" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Barn Windmill Silhouette & Crossed Hoof and Horn in Red Star -->
+  <g transform="translate(200, 215)" stroke="#e63946" fill="none">
+    <!-- Star Emblem -->
+    <polygon points="0,-65 18,-20 65,-20 28,10 42,55 0,25 -42,55 -28,10 -65,-20 -18,-20" fill="#260f0f" stroke-width="2" />
+    <!-- Crossed Hoof and Horn -->
+    <path d="M -25 -10 Q 0 -35 25 -10" stroke="#ffd166" stroke-width="3" />
+    <path d="M -15 15 L 15 -15" stroke="#ffffff" stroke-width="3" />
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="348" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="34" font-weight="bold" letter-spacing="3" text-anchor="middle" fill="#ffffff">
+    ANIMAL
+  </text>
+  <text x="200" y="388" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="38" font-weight="900" letter-spacing="5" text-anchor="middle" fill="#e63946">
+    FARM
+  </text>
+
+  <line x1="90" y1="418" x2="310" y2="418" stroke="#e63946" stroke-width="1.2" opacity="0.6" />
+
+  <text x="200" y="468" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#accentGrad_af)">
+    GEORGE ORWELL
+  </text>
+  <text x="200" y="498" font-family="'Inter', sans-serif" font-size="8.5" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">
+    ALL ANIMALS ARE EQUAL BUT SOME ARE MORE EQUAL
+  </text>
+
+  <circle cx="200" cy="535" r="6" fill="#e63946" />
+</svg>

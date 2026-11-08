@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_mach_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000000" />
+      <stop offset="50%" stop-color="#141414" />
+      <stop offset="100%" stop-color="#080808" />
+    </linearGradient>
+    <linearGradient id="acc_mach_c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff0054" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#ffd166" />
+    </linearGradient>
+    <radialGradient id="glow_mach_c" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#ff0054" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_mach_c)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_mach_c)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#ff0054" stroke-width="1.5" opacity="0.8" />
+  <text x="180" y="52" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#ff0054">STRATEGY &amp; TACTICS • CLASSIC</text>
+
+  <!-- Sharp Minimalist Crown Cut in Half by Blood Red Line -->
+  <g transform="translate(180, 205)">
+    <polygon points="-50,20 -30,-40 0,-15 30,-40 50,20" fill="none" stroke="#ffffff" stroke-width="2" />
+    <line x1="-80" y1="0" x2="80" y2="0" stroke="#ff0054" stroke-width="3" />
+  </g>
+
+  <text x="180" y="335" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="40" font-weight="900" letter-spacing="6" text-anchor="middle" fill="#ffffff">THE PRINCE</text>
+  <line x1="100" y1="380" x2="260" y2="380" stroke="#ff0054" stroke-width="1.5" />
+  <text x="180" y="430" font-family="'Cinzel', Georgia, serif" font-size="18" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#ff0054">NICCOLÒ MACHIAVELLI</text>
+  <text x="180" y="465" font-family="'Inter', sans-serif" font-size="8.5" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">UNABRIDGED HISTORICAL EDITION</text>
+
+</svg>

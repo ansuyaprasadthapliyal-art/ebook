@@ -1,0 +1,25 @@
+{
+  "id": "fitzgerald-pat-hobby-stories",
+  "title": "The Pat Hobby Stories: Hollywood Tales",
+  "author": "F. Scott Fitzgerald",
+  "year": 1940,
+  "category": "Jazz Age & Modernist Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/fitzgerald-pat-hobby-stories.svg",
+  "coverUrl": "/covers/fitzgerald-pat-hobby-stories.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Seventeen mordantly funny, bittersweet Hollywood stories following an aging silent-era screenwriter hustling for credits on studio lots.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Pat Hobby’s Christmas Wish",
+      "paragraphs": [
+        "Pat Hobby, a hack who was getting forty-nine and looked sixty, sat in his office at the studio trying to figure out how to get ten dollars for Christmas dinner.",
+        "He had seen Hollywood grow from orange groves to a billion-dollar empire, and all he had left was a typewriter and an inexhaustible capacity for survival."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

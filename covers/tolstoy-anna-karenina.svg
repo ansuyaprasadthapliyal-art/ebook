@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    
+    <linearGradient id="bgGrad_anna" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0b101d" />
+    </linearGradient>
+    <linearGradient id="accentGrad_anna" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <radialGradient id="glow_anna" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+  
+    <radialGradient id="trainLight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95" />
+      <stop offset="40%" stop-color="#fef08a" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bgGrad_anna)" />
+  <circle cx="200" cy="225" r="140" fill="url(#glow_anna)" />
+
+  <rect x="18" y="18" width="364" height="564" fill="none" stroke="#cbd5e1" stroke-width="2" opacity="0.85" />
+  <rect x="24" y="24" width="352" height="552" fill="none" stroke="#94a3b8" stroke-width="0.8" opacity="0.5" />
+
+  <text x="200" y="58" font-family="'Cinzel', Georgia, serif" font-size="9.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#cbd5e1">
+    RUSSIAN MASTERPIECE • 1877
+  </text>
+  <line x1="80" y1="70" x2="320" y2="70" stroke="#cbd5e1" stroke-width="0.8" opacity="0.5" />
+
+  <!-- St. Petersburg Train Headlamp Cutting Through Snowstorm -->
+  <g transform="translate(200, 215)">
+    <!-- Swirling Blizzard Flakes -->
+    <g fill="#ffffff" opacity="0.8">
+      <circle cx="-65" cy="-55" r="2" />
+      <circle cx="75" cy="-45" r="2.5" />
+      <circle cx="-90" cy="35" r="1.5" />
+      <circle cx="85" cy="50" r="2" />
+      <circle cx="-35" cy="70" r="2.5" />
+      <circle cx="45" cy="-75" r="1.5" />
+    </g>
+    <!-- Train Headlamp Giant Glow -->
+    <circle cx="0" cy="0" r="70" fill="url(#trainLight)" />
+    <!-- Locomotive Cowcatcher & Smoke Silhouette -->
+    <path d="M -45 55 L 45 55 L 35 25 L 0 10 L -35 25 Z" fill="#0b101d" stroke="#cbd5e1" stroke-width="1.8" />
+    <circle cx="0" cy="15" r="10" fill="#ffffff" />
+    <!-- Railroad Tracks -->
+    <line x1="-20" y1="55" x2="-65" y2="90" stroke="#cbd5e1" stroke-width="2" />
+    <line x1="20" y1="55" x2="65" y2="90" stroke="#cbd5e1" stroke-width="2" />
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="348" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="30" font-weight="bold" letter-spacing="3" text-anchor="middle" fill="#ffffff">
+    ANNA
+  </text>
+  <text x="200" y="388" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="34" font-weight="900" letter-spacing="5" text-anchor="middle" fill="#cbd5e1">
+    KARENINA
+  </text>
+
+  <line x1="90" y1="418" x2="310" y2="418" stroke="#cbd5e1" stroke-width="1.2" opacity="0.6" />
+
+  <text x="200" y="468" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#accentGrad_anna)">
+    LEO TOLSTOY
+  </text>
+  <text x="200" y="498" font-family="'Inter', sans-serif" font-size="8.5" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">
+    ALL HAPPY FAMILIES ARE ALIKE
+  </text>
+
+  <circle cx="200" cy="535" r="6" fill="#cbd5e1" />
+</svg>

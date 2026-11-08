@@ -1,0 +1,26 @@
+{
+  "id": "orwell-down-and-out",
+  "title": "Down and Out in Paris and London",
+  "author": "George Orwell",
+  "year": 1933,
+  "category": "Dystopian & Political Classic",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/orwell-down-and-out.svg",
+  "coverUrl": "/covers/orwell-down-and-out.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Orwell’s gripping memoir of extreme poverty, pawnshops, working as a hotel plongeur in Paris, and tramping the roads of England.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Chapter 1: The Rue du Coq d’Or",
+      "paragraphs": [
+        "The Rue du Coq d’Or, Paris, seven in the morning. A succession of furious, choked yells from the street.",
+        "Madame Monce, who kept the little hotel opposite mine, had come out on the pavement to address a lodger on the third floor.",
+        "Poverty is what I am writing about. You thought it would be quite simple; it is extraordinarily complicated. You thought it would be terrible; it is merely squalid and boring."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

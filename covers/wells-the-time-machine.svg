@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    
+    <linearGradient id="bgGrad_tm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0f17" />
+      <stop offset="50%" stop-color="#151b29" />
+      <stop offset="100%" stop-color="#080a10" />
+    </linearGradient>
+    <linearGradient id="accentGrad_tm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4a261" />
+      <stop offset="50%" stop-color="#e76f51" />
+      <stop offset="100%" stop-color="#2a9d8f" />
+    </linearGradient>
+    <radialGradient id="glow_tm" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#f4a261" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0d0f17" stop-opacity="0" />
+    </radialGradient>
+  
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bgGrad_tm)" />
+  <circle cx="200" cy="220" r="140" fill="url(#glow_tm)" />
+
+  <rect x="18" y="18" width="364" height="564" fill="none" stroke="#f4a261" stroke-width="1.8" opacity="0.85" />
+  <rect x="24" y="24" width="352" height="552" fill="none" stroke="#e76f51" stroke-width="0.8" opacity="0.4" />
+
+  <text x="200" y="58" font-family="'Cinzel', Georgia, serif" font-size="9.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#f4a261">
+    CHRONOLOGICAL MASTERWORK • 1895
+  </text>
+  <line x1="80" y1="70" x2="320" y2="70" stroke="#f4a261" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Steampunk Rotating Clockwork Gears & Time Vortex -->
+  <g transform="translate(200, 215)" stroke="#f4a261" fill="none">
+    <!-- Outer Gear Ring with Teeth -->
+    <circle cx="0" cy="0" r="75" stroke-width="2.5" />
+    <circle cx="0" cy="0" r="65" stroke-width="1" stroke-dasharray="4,4" />
+    <!-- Roman Numerals -->
+    <text x="0" y="-50" font-family="'Cinzel', serif" font-size="12" font-weight="bold" fill="#f4a261" text-anchor="middle">XII</text>
+    <text x="54" y="5" font-family="'Cinzel', serif" font-size="12" font-weight="bold" fill="#f4a261" text-anchor="middle">III</text>
+    <text x="0" y="60" font-family="'Cinzel', serif" font-size="12" font-weight="bold" fill="#f4a261" text-anchor="middle">VI</text>
+    <text x="-54" y="5" font-family="'Cinzel', serif" font-size="12" font-weight="bold" fill="#f4a261" text-anchor="middle">IX</text>
+    <!-- Concentric Vortex Spirals -->
+    <circle cx="0" cy="0" r="40" stroke-width="1.5" opacity="0.8" />
+    <circle cx="0" cy="0" r="22" stroke-width="1.2" opacity="0.6" />
+    <!-- Clock Hands (Fast Spin) -->
+    <line x1="0" y1="0" x2="28" y2="-28" stroke-width="2.5" stroke="#ffffff" />
+    <line x1="0" y1="0" x2="-15" y2="20" stroke-width="3" stroke="#e76f51" />
+    <circle cx="0" cy="0" r="6" fill="#f4a261" />
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="360" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="26" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#ffffff">
+    THE TIME
+  </text>
+  <text x="200" y="398" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="32" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#f4a261">
+    MACHINE
+  </text>
+
+  <line x1="100" y1="428" x2="300" y2="428" stroke="#f4a261" stroke-width="1.2" opacity="0.6" />
+
+  <text x="200" y="475" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#accentGrad_tm)">
+    H. G. WELLS
+  </text>
+  <text x="200" y="505" font-family="'Inter', sans-serif" font-size="8.5" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">
+    VOYAGE TO THE YEAR 802,701 A.D.
+  </text>
+
+  <circle cx="200" cy="540" r="6" fill="#f4a261" />
+</svg>

@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liréa Books</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/admin/admin.css">
+  <meta name="apple-mobile-web-app-title" content="Liréa Books">
+  <meta name="application-name" content="Liréa Books">
+  <link rel="manifest" href="/manifest.json?v=5">
+</head>
+<body class="admin-body">
+  <div class="admin-app-container">
+    
+    <!-- ========================================================
+         TOP FLOATING BAR
+         ======================================================== -->
+    <header class="admin-topbar">
+      <!-- Left Brand Badge -->
+      <a href="index.html" class="admin-brand-pill" title="Return to Liréa Bookstore Sanctuary">
+        <div class="admin-brand-icon">
+          <!-- Book Logo -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div class="admin-brand-meta">
+          <span class="admin-brand-title">Liréa</span>
+          <span class="admin-brand-sub">Sanctuary &amp; Publishing</span>
+        </div>
+      </a>
+
+      <!-- Center Segmented Pill Navigator -->
+      <nav class="admin-pill-nav" aria-label="Main Navigation">
+        <button type="button" class="admin-nav-pill active" data-view="overview">Overview</button>
+        <button type="button" class="admin-nav-pill" data-view="catalog">Catalog</button>
+        <button type="button" class="admin-nav-pill" data-view="sales">Sales</button>
+        <button type="button" class="admin-nav-pill" data-view="reports">Reader Analytics</button>
+      </nav>
+
+      <!-- Right Action Tools -->
+      <div class="admin-topbar-actions">
+        <!-- Search Pill -->
+        <button type="button" class="admin-search-pill" id="admin-search-trigger" title="Command Palette (⌘K / Ctrl+K)">
+          <svg class="admin-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="admin-search-placeholder">Search</span>
+          <kbd class="admin-kbd">⌘K</kbd>
+        </button>
+
+        <!-- Settings Gear -->
+        <button type="button" class="admin-icon-btn" id="admin-settings-btn" title="Settings" aria-label="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+
+        <!-- Notifications Bell -->
+        <div class="admin-notif-wrap">
+          <button type="button" class="admin-icon-btn" id="admin-notif-btn" title="Notifications" aria-label="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="admin-badge-count">3</span>
+          </button>
+          <!-- Notif Popover -->
+          <div class="admin-notif-dropdown" id="admin-notif-dropdown" hidden>
+            <div class="admin-notif-dropdown-header">
+              <span>Sanctuary Alerts &amp; Activity</span>
+              <button type="button" id="admin-clear-notifs">Clear all</button>
+            </div>
+            <div class="admin-notif-list">
+              <div class="admin-notif-item unread">
+                <div class="admin-notif-dot"></div>
+                <div class="admin-notif-text">
+                  <strong>Reader Milestone:</strong> "The Attention Advantage" reached 2,400 completed chapter reads!
+                  <span class="admin-notif-time">12m ago</span>
+                </div>
+              </div>
+              <div class="admin-notif-item unread">
+                <div class="admin-notif-dot"></div>
+                <div class="admin-notif-text">
+                  <strong>Licensing Review:</strong> "The Great Gatsby" legal audit verified for 2026 distribution.
+                  <span class="admin-notif-time">35m ago</span>
+                </div>
+              </div>
+              <div class="admin-notif-item">
+                <div class="admin-notif-dot muted"></div>
+                <div class="admin-notif-text">
+                  <strong>New Library Pass:</strong> London Regional Consortium activated annual pass ($1,420).
+                  <span class="admin-notif-time">2h ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- + New Button (Primary Emerald) -->
+        <button type="button" class="admin-btn-primary" id="admin-create-new-btn" title="Add New Book Edition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>New Book</span>
+        </button>
+
+        <!-- User Profile Pill -->
+        <div class="admin-user-wrap">
+          <button type="button" class="admin-user-pill" id="admin-user-trigger" aria-expanded="false">
+            <span class="admin-avatar-initials" id="admin-user-initials">ST</span>
+            <div class="admin-user-greeting">
+              <span class="admin-greeting-pre">Good morning</span>
+              <span class="admin-greeting-name" id="admin-user-display-name">Shivam Thapliyal</span>
+            </div>
+            <svg class="admin-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <!-- User Dropdown Menu -->
+          <div class="admin-user-dropdown" id="admin-user-dropdown" hidden>
+            <div class="admin-user-dropdown-header">
+              <div class="admin-user-dropdown-name" id="admin-dropdown-full-name">Shivam Thapliyal</div>
+              <div class="admin-user-dropdown-email" id="admin-dropdown-email">shivamthapliyal9510@gmail.com</div>
+            </div>
+            <div class="admin-user-dropdown-divider"></div>
+            <a href="index.html" class="admin-user-menu-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+              <span>Return to Bookstore</span>
+            </a>
+            <button type="button" class="admin-user-menu-item" id="admin-settings-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              <span>Account Settings</span>
+            </button>
+            <div class="admin-user-dropdown-divider"></div>
+            <button type="button" class="admin-user-menu-item danger" id="admin-signout-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+              <span>Sign out</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================
+         MAIN SHELL (LEFT DOCK + CONTENT AREA)
+         ======================================================== -->
+    <div class="admin-shell">
+      
+      <!-- Left Floating Dock Sidebar -->
+      <aside class="admin-floating-dock" aria-label="Sidebar Dock">
+        <!-- Top Theme Toggle Pill -->
+        <div class="admin-theme-switch-pill" role="radiogroup" aria-label="Color Mode">
+          <button type="button" class="admin-theme-btn active" id="admin-theme-light" title="Light Mode" aria-checked="true" role="radio">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          <button type="button" class="admin-theme-btn" id="admin-theme-dark" title="Dark Mode" aria-checked="false" role="radio">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Long Navigation Dock -->
+        <div class="admin-nav-dock">
+          <!-- 1: Overview -->
+          <button type="button" class="admin-dock-btn active" data-view="overview" title="Sanctuary Overview">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+          </button>
+
+          <!-- 2: Catalog / Books Inventory -->
+          <button type="button" class="admin-dock-btn" data-view="catalog" title="Book Catalog &amp; Editions">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span class="admin-dock-badge red" id="admin-dock-catalog-count">401</span>
+          </button>
+
+          <!-- 3: Reader Sessions / Orders -->
+          <button type="button" class="admin-dock-btn" data-view="sales" title="Reader Passes &amp; Orders">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+          </button>
+
+          <!-- 4: Store & Subscriptions -->
+          <button type="button" class="admin-dock-btn" data-view="sales" title="Digital Bookstore Sales">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+          </button>
+
+          <!-- 5: Warehouses / Digital Vault -->
+          <button type="button" class="admin-dock-btn" data-view="catalog" title="Master Book Vault &amp; CDNs">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </button>
+
+          <!-- 6: Analytics & Telemetry -->
+          <button type="button" class="admin-dock-btn" data-view="reports" title="Reader Telemetry &amp; Reports">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </button>
+
+          <!-- 7: Readers & Authors Community -->
+          <button type="button" class="admin-dock-btn" data-view="overview" title="Readers &amp; Authors">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </button>
+
+          <!-- 8: Settings -->
+          <button type="button" class="admin-dock-btn" id="admin-dock-settings" title="Publishing Settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Dynamic Container -->
+      <main class="admin-main-canvas" id="admin-main-canvas">
+
+        <!-- ========================================================
+             VIEW 1: OVERVIEW (LIRÉA BOOKS PUBLISHING HUB)
+             ======================================================== -->
+        <section class="admin-view active" id="view-overview">
+          
+          <!-- Top Row: Welcome Banner + 3 Stat Cards -->
+          <div class="admin-overview-top-grid">
+            
+            <!-- Welcome Greeting Card -->
+            <div class="admin-card admin-welcome-card">
+              <div class="admin-live-timestamp-chip">
+                <span class="admin-status-dot green"></span>
+                <span id="admin-live-clock">Friday, Oct 30 · 12:50 AM</span>
+                <span style="margin-left: 8px; opacity: 0.6;">· Pre-Launch</span>
+              </div>
+              <h1 class="admin-welcome-headline">Welcome back,<br><span id="admin-greeting-bold">Shivam!</span></h1>
+              <p class="admin-welcome-sub">Pre-launch staging environment — <strong>401 curated editions</strong> indexed and verified, <strong>0 public sales</strong> recorded prior to release.</p>
+              <div class="admin-welcome-cta-row">
+                <button type="button" class="admin-btn-pill-emerald" id="admin-overview-new-book">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <span>Add Book</span>
+                </button>
+                <button type="button" class="admin-btn-pill-ghost" id="admin-overview-import-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  <span>Import EPUB / PDF</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Metric Card 1: Catalog Editions -->
+            <div class="admin-card admin-kpi-card">
+              <div class="admin-kpi-header">
+                <span class="admin-kpi-label">Catalog Editions</span>
+                <div class="admin-kpi-icon-bubble green">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                </div>
+              </div>
+              <div class="admin-kpi-value-row">
+                <span class="admin-kpi-num" id="admin-kpi-total-editions">401</span>
+                <span class="admin-kpi-trend green">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                  Verified
+                </span>
+              </div>
+              <div class="admin-kpi-subtext">12 categories · 3 tiers</div>
+              <div class="admin-watermark-arc"></div>
+            </div>
+
+            <!-- Metric Card 2: Total Digital Valuation -->
+            <div class="admin-card admin-kpi-card">
+              <div class="admin-kpi-header">
+                <span class="admin-kpi-label">Pre-Launch Sales</span>
+                <div class="admin-kpi-icon-bubble teal">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                </div>
+              </div>
+              <div class="admin-kpi-value-row">
+                <span class="admin-kpi-num">$0.00</span>
+                <span class="admin-kpi-trend teal" style="color: #10b981;">
+                  Pre-launch
+                </span>
+              </div>
+              <div class="admin-kpi-subtext">Awaiting public release</div>
+              <div class="admin-watermark-arc"></div>
+            </div>
+
+            <!-- Metric Card 3: Licensing & QA Review -->
+            <div class="admin-card admin-kpi-card">
+              <div class="admin-kpi-header">
+                <span class="admin-kpi-label">Licensing &amp; QA Review</span>
+                <div class="admin-kpi-icon-bubble amber">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                </div>
+              </div>
+              <div class="admin-kpi-value-row">
+                <span class="admin-kpi-num">0</span>
+                <span class="admin-kpi-trend green">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  All 401 verified
+                </span>
+              </div>
+              <div class="admin-kpi-subtext">3 legal formats · 4 archives</div>
+              <div class="admin-kpi-mini-preview">
+                <img src="covers/book-focus-architecture.jpg" alt="Preview" onerror="this.src='covers/book-paid-1.jpg'">
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Row: Reading Statistics Bar Chart (65%) + Sales Overview Gauge (35%) -->
+          <div class="admin-overview-bottom-grid">
+            
+            <!-- Left Chart Card: Reading & Library statistics -->
+            <div class="admin-card admin-chart-panel">
+              <div class="admin-panel-header">
+                <h2 class="admin-panel-title">Reading &amp; Library statistics</h2>
+                <div class="admin-panel-legend">
+                  <span class="admin-legend-dot amber"></span>
+                  <span class="admin-legend-text">Page reads (k)</span>
+                  <span class="admin-legend-dot green"></span>
+                  <span class="admin-legend-text">Downloads</span>
+                  <span class="admin-legend-dot indigo"></span>
+                  <span class="admin-legend-text">Sync ops</span>
+                </div>
+                <div class="admin-panel-controls">
+                  <button type="button" class="admin-period-dropdown-btn">
+                    <span>Monthly</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </button>
+                  <button type="button" class="admin-icon-pill-btn" title="Expand View">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Bar Chart Canvas/SVG Container -->
+              <div class="admin-bar-chart-container" id="admin-inventory-chart">
+                <!-- Y-Axis labels -->
+                <div class="admin-chart-yaxis">
+                  <span>50k</span>
+                  <span>40k</span>
+                  <span>30k</span>
+                  <span>20k</span>
+                  <span>0</span>
+                </div>
+                <!-- Interactive Chart Grid with Bars -->
+                <div class="admin-chart-bars-wrap">
+                  <div class="admin-grid-lines">
+                    <div class="admin-grid-line"></div>
+                    <div class="admin-grid-line"></div>
+                    <div class="admin-grid-line"></div>
+                    <div class="admin-grid-line"></div>
+                    <div class="admin-grid-line base"></div>
+                  </div>
+                  <!-- Months Columns -->
+                  <div class="admin-bars-flex" id="admin-bars-flex">
+                    <!-- Populated dynamically via JS with real metrics -->
+                  </div>
+                  <!-- Floating Tooltip Card (Preset on Oct) -->
+                  <div class="admin-chart-hover-card" id="admin-inventory-tooltip">
+                    <div class="admin-tooltip-month">Oct (Pre-Launch)</div>
+                    <div class="admin-tooltip-row">
+                      <span class="admin-tooltip-dot amber"></span>
+                      <span class="admin-tooltip-label">Page reads</span>
+                      <span class="admin-tooltip-val">0</span>
+                    </div>
+                    <div class="admin-tooltip-row">
+                      <span class="admin-tooltip-dot green"></span>
+                      <span class="admin-tooltip-label">Downloads</span>
+                      <span class="admin-tooltip-val">0</span>
+                    </div>
+                    <div class="admin-tooltip-row">
+                      <span class="admin-tooltip-dot indigo"></span>
+                      <span class="admin-tooltip-label">Sync status</span>
+                      <span class="admin-tooltip-val highlight">Ready (401 books)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Sales Overview Gauge Meter -->
+            <div class="admin-card admin-gauge-panel">
+              <div class="admin-panel-header">
+                <h2 class="admin-panel-title">Sales &amp; Reader Goal</h2>
+                <button type="button" class="admin-dots-btn" title="Options">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
+                </button>
+              </div>
+
+              <!-- Radial Speedometer Gauge -->
+              <div class="admin-gauge-container">
+                <svg class="admin-radial-gauge" viewBox="0 0 260 150">
+                  <defs>
+                    <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#1b4332"></stop>
+                      <stop offset="100%" stop-color="#52b788"></stop>
+                    </linearGradient>
+                  </defs>
+                  <!-- Background tick arcs -->
+                  <g class="admin-gauge-ticks" id="admin-gauge-ticks"></g>
+                </svg>
+                <div class="admin-gauge-center-content">
+                  <div class="admin-gauge-percent" id="admin-gauge-percent-label">0.0%</div>
+                  <div class="admin-gauge-label">Pre-launch goal</div>
+                </div>
+              </div>
+
+              <!-- Bottom Metrics in Card -->
+              <div class="admin-gauge-footer-metrics">
+                <div class="admin-gauge-metric-item">
+                  <span class="admin-gmetric-label">Reader Passes</span>
+                  <span class="admin-gmetric-val" id="admin-reader-passes-val">0</span>
+                </div>
+                <div class="admin-gauge-metric-item right">
+                  <span class="admin-gmetric-label">Total Volume</span>
+                  <span class="admin-gmetric-val highlight" id="admin-total-volume-val">$0.00</span>
+                </div>
+              </div>
+              <div class="admin-gauge-goal-progress">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                <span><strong>$0.00</strong> of $25,000 launch target · Pre-launch staging</span>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ========================================================
+             VIEW 2: CATALOG (REAL LIRÉA MASTER BOOKS CATALOG)
+             ======================================================== -->
+        <section class="admin-view" id="view-catalog">
+          
+          <!-- Header Area -->
+          <div class="admin-page-header">
+            <div>
+              <p class="admin-header-subtitle">Curated legal masterworks across Psychology, Classics, Self-Help, and Fiction</p>
+              <h1 class="admin-page-title">Library Catalog</h1>
+            </div>
+            <div class="admin-header-actions">
+              <button type="button" class="admin-btn-pill-light" id="catalog-export-btn" title="Download real master catalog CSV">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Export CSV</span>
+              </button>
+              <button type="button" class="admin-btn-pill-light" id="catalog-move-stock-btn" title="Sync Digital Licenses across CDNs">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                <span>Sync CDNs</span>
+              </button>
+              <button type="button" class="admin-btn-pill-emerald" id="catalog-add-book-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Add Book</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Top 3 Metric Summary Cards -->
+          <div class="admin-catalog-kpi-row">
+            <div class="admin-card admin-catalog-kpi">
+              <div class="admin-kpi-icon-bubble green-light">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              </div>
+              <div class="admin-ckpi-content">
+                <div class="admin-ckpi-label">Total Editions</div>
+                <div class="admin-ckpi-val" id="catalog-editions-kpi">401 <span class="admin-ckpi-sub">12 categories</span></div>
+              </div>
+            </div>
+
+            <div class="admin-card admin-catalog-kpi">
+              <div class="admin-kpi-icon-bubble teal-light">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+              </div>
+              <div class="admin-ckpi-content">
+                <div class="admin-ckpi-label">Active Syncs</div>
+                <div class="admin-ckpi-val">401 <span class="admin-ckpi-sub">3 cloud nodes</span></div>
+              </div>
+            </div>
+
+            <div class="admin-card admin-catalog-kpi">
+              <div class="admin-kpi-icon-bubble amber-light">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+              </div>
+              <div class="admin-ckpi-content">
+                <div class="admin-ckpi-label">Pre-Launch Orders</div>
+                <div class="admin-ckpi-val highlight">$0.00 <span class="admin-ckpi-sub">Pre-launch</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Filters Bar -->
+          <div class="admin-catalog-filter-pills" id="admin-catalog-categories">
+            <button type="button" class="admin-filter-pill active" data-cat="all">All 401</button>
+            <button type="button" class="admin-filter-pill" data-cat="Psychology"><span class="cat-dot green"></span> Psychology</button>
+            <button type="button" class="admin-filter-pill" data-cat="Self-Help"><span class="cat-dot teal"></span> Self-Help</button>
+            <button type="button" class="admin-filter-pill" data-cat="Classics"><span class="cat-dot blue"></span> Classics</button>
+            <button type="button" class="admin-filter-pill" data-cat="Romance"><span class="cat-dot pink"></span> Romance</button>
+            <button type="button" class="admin-filter-pill" data-cat="Career"><span class="cat-dot amber"></span> Career &amp; Finance</button>
+            <button type="button" class="admin-filter-pill" data-cat="Thriller"><span class="cat-dot red"></span> Thriller &amp; Horror</button>
+          </div>
+
+          <!-- Search & Filter Controls Toolbar -->
+          <div class="admin-catalog-toolbar">
+            <button type="button" class="admin-low-only-pill" id="admin-review-queue-toggle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Review Queue: 0</span>
+            </button>
+            <div class="admin-catalog-search-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="admin-catalog-input" placeholder="Search Title, Author, or ISBN code...">
+            </div>
+            <div class="admin-catalog-sort-wrap">
+              <button type="button" class="admin-sort-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="7" y1="12" x2="17" y2="12"></line><line x1="10" y1="18" x2="14" y2="18"></line></svg>
+                <span id="admin-sort-label">Sort: Title</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+            <div class="admin-grid-toggle-pill">
+              <button type="button" class="admin-view-mode-btn active" data-mode="grid">Grid</button>
+              <button type="button" class="admin-view-mode-btn" data-mode="list">List</button>
+            </div>
+          </div>
+
+          <!-- Real Book Cards Grid -->
+          <div class="admin-product-cards-grid" id="admin-product-grid">
+            <!-- Populated dynamically via JS with real 311 books from Master Catalog -->
+          </div>
+
+        </section>
+
+        <!-- ========================================================
+             VIEW 3: REPORTS (REAL TELEMETRY & PUBLISHING METRICS)
+             ======================================================== -->
+        <section class="admin-view" id="view-reports">
+          
+          <!-- Header Area -->
+          <div class="admin-page-header">
+            <div>
+              <p class="admin-header-subtitle">Live telemetry will activate upon public release · Pre-launch staging metrics</p>
+              <h1 class="admin-page-title">Publishing Reports</h1>
+            </div>
+            <div class="admin-header-actions">
+              <div class="admin-time-pill-group">
+                <button type="button" class="admin-time-btn active" data-days="30">30 days</button>
+                <button type="button" class="admin-time-btn" data-days="90">90 days</button>
+                <button type="button" class="admin-time-btn" data-days="365">This year</button>
+              </div>
+              <button type="button" class="admin-btn-pill-emerald" id="reports-export-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Export CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 6 KPI Sparkline Cards Grid -->
+          <div class="admin-reports-kpi-grid">
+            
+            <!-- KPI 1: Revenue (Selected Green Border) -->
+            <div class="admin-card admin-spark-card selected" data-metric="revenue">
+              <div class="admin-spark-top">
+                <div class="admin-spark-label-wrap">
+                  <span class="admin-spark-icon green">$</span>
+                  <span class="admin-spark-label">Revenue</span>
+                </div>
+              </div>
+              <div class="admin-spark-val-row">
+                <span class="admin-spark-val">$0.00</span>
+                <div class="admin-spark-trend-mini">
+                  <span class="trend-green">Pre-launch</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- KPI 2: Orders -->
+            <div class="admin-card admin-spark-card" data-metric="orders">
+              <div class="admin-spark-top">
+                <div class="admin-spark-label-wrap">
+                  <span class="admin-spark-icon blue">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
+                  </span>
+                  <span class="admin-spark-label">Reader Orders</span>
+                </div>
+              </div>
+              <div class="admin-spark-val-row">
+                <span class="admin-spark-val">0</span>
+                <div class="admin-spark-trend-mini">
+                  <span class="trend-blue">Pre-launch</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- KPI 3: Pages read -->
+            <div class="admin-card admin-spark-card" data-metric="units">
+              <div class="admin-spark-top">
+                <div class="admin-spark-label-wrap">
+                  <span class="admin-spark-icon amber">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path></svg>
+                  </span>
+                  <span class="admin-spark-label">Pages Read</span>
+                </div>
+              </div>
+              <div class="admin-spark-val-row">
+                <span class="admin-spark-val">0</span>
+                <div class="admin-spark-trend-mini">
+                  <span class="trend-amber">Pre-launch</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- KPI 4: Avg reader value -->
+            <div class="admin-card admin-spark-card" data-metric="aov">
+              <div class="admin-spark-top">
+                <div class="admin-spark-label-wrap">
+                  <span class="admin-spark-icon teal">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>
+                  </span>
+                  <span class="admin-spark-label">Avg Reader Spend</span>
+                </div>
+              </div>
+              <div class="admin-spark-val-row">
+                <span class="admin-spark-val">$0.00</span>
+                <div class="admin-spark-trend-mini">
+                  <span class="trend-green">Pre-launch</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- KPI 5: Catalog value -->
+            <div class="admin-card admin-spark-card" data-metric="stockval">
+              <div class="admin-spark-top">
+                <div class="admin-spark-label-wrap">
+                  <span class="admin-spark-icon green">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon></svg>
+                  </span>
+                  <span class="admin-spark-label">Master Inventory</span>
+                </div>
+              </div>
+              <div class="admin-spark-val-row">
+                <span class="admin-spark-val">401 Books</span>
+                <div class="admin-spark-trend-mini">
+                  <span class="trend-green">12 Genres</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- KPI 6: Royalty margin -->
+            <div class="admin-card admin-spark-card" data-metric="margin">
+              <div class="admin-spark-top">
+                <div class="admin-spark-label-wrap">
+                  <span class="admin-spark-icon sage">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline></svg>
+                  </span>
+                  <span class="admin-spark-label">Royalty Margin</span>
+                </div>
+              </div>
+              <div class="admin-spark-val-row">
+                <span class="admin-spark-val">0.0%</span>
+                <div class="admin-spark-trend-mini">
+                  <span class="trend-green">Pre-launch</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Main Revenue Multi-Curve Wave Chart Panel -->
+          <div class="admin-card admin-large-chart-panel">
+            <div class="admin-panel-header">
+              <div class="admin-lchart-title-wrap">
+                <h2 class="admin-panel-title">Revenue by Publishing Channel</h2>
+                <span class="admin-panel-subtitle">Last 30 days · by day</span>
+              </div>
+              
+              <!-- Channel filter pills -->
+              <div class="admin-channel-pills" id="admin-revenue-channels">
+                <button type="button" class="admin-chan-pill active" data-chan="all">All channels</button>
+                <button type="button" class="admin-chan-pill" data-chan="wholesale"><span class="cat-dot green"></span> Direct Sanctuary</button>
+                <button type="button" class="admin-chan-pill" data-chan="online"><span class="cat-dot blue"></span> Mobile PWA</button>
+                <button type="button" class="admin-chan-pill" data-chan="studio"><span class="cat-dot amber"></span> Partner Consortia</button>
+              </div>
+
+              <!-- Right Tools: Day/Week/Month + Compare Switch -->
+              <div class="admin-chart-right-controls">
+                <div class="admin-granularity-pill">
+                  <button type="button" class="admin-gran-btn active" data-gran="day">Day</button>
+                  <button type="button" class="admin-gran-btn" data-gran="week">Week</button>
+                  <button type="button" class="admin-gran-btn" data-gran="month">Month</button>
+                </div>
+                
+                <label class="admin-switch-wrap">
+                  <input type="checkbox" id="admin-compare-toggle" checked>
+                  <span class="admin-switch-slider"></span>
+                  <span class="admin-switch-text">Compare</span>
+                </label>
+
+                <button type="button" class="admin-icon-pill-btn" title="Expand View">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Legend info -->
+            <div class="admin-wave-legend">
+              <span class="wave-legend-item"><span class="wave-dot green"></span> Revenue</span>
+              <span class="wave-legend-item"><span class="wave-dash"></span> Previous 30 days</span>
+            </div>
+
+            <!-- Wave Chart Interactive SVG Canvas -->
+            <div class="admin-wave-canvas-wrap" id="admin-wave-canvas-wrap">
+              <div class="admin-wave-yaxis">
+                <span>$5.0k</span>
+                <span>$2.5k</span>
+                <span>$0</span>
+              </div>
+              <div class="admin-wave-svg-area">
+                <svg class="admin-wave-svg" viewBox="0 0 1000 320" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="waveFillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#2d6a4f" stop-opacity="0.25"></stop>
+                      <stop offset="100%" stop-color="#2d6a4f" stop-opacity="0.0"></stop>
+                    </linearGradient>
+                    <linearGradient id="darkWaveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.35"></stop>
+                      <stop offset="100%" stop-color="#22c55e" stop-opacity="0.0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <!-- Horizontal grid guidelines -->
+                  <line x1="0" y1="10" x2="1000" y2="10" stroke="var(--admin-border)" stroke-width="1" stroke-dasharray="4,4"></line>
+                  <line x1="0" y1="160" x2="1000" y2="160" stroke="var(--admin-border)" stroke-width="1" stroke-dasharray="4,4"></line>
+                  <line x1="0" y1="310" x2="1000" y2="310" stroke="var(--admin-border)" stroke-width="1"></line>
+
+                  <!-- Pre-launch Baseline at $0 -->
+                  <path id="admin-revenue-path" class="admin-curve-solid" d="M 0 310 L 1000 310" stroke="#10b981" stroke-width="2" fill="none"></path>
+                </svg>
+
+                <!-- Dynamic Wave Tooltip Hover Point -->
+                <div class="admin-wave-hover-card" id="admin-wave-hover-card">
+                  <div class="admin-wave-date">Pre-Launch</div>
+                  <div class="admin-wave-row">
+                    <span class="cat-dot green"></span>
+                    <span>Revenue</span>
+                    <strong class="val">$0.00</strong>
+                  </div>
+                  <div class="admin-wave-row">
+                    <span class="cat-dot muted"></span>
+                    <span>Telemetry</span>
+                    <strong class="val">Awaiting Launch</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- X-Axis Dates -->
+            <div class="admin-wave-xaxis">
+              <span>Sep 20</span>
+              <span>Sep 26</span>
+              <span>Sep 29</span>
+              <span>Oct 2</span>
+              <span>Oct 5</span>
+              <span>Oct 8</span>
+              <span>Oct 11</span>
+              <span>Oct 14</span>
+              <span>Oct 19</span>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ========================================================
+             VIEW 4: SALES & READER DEMOGRAPHICS
+             ======================================================== -->
+        <section class="admin-view" id="view-sales">
+          
+          <!-- Header Area -->
+          <div class="admin-page-header">
+            <div>
+              <p class="admin-header-subtitle">Reader geographic distribution, orders, and regional subscriptions</p>
+              <h1 class="admin-page-title">Sales &amp; Readers</h1>
+            </div>
+            <div class="admin-header-actions">
+              <div class="admin-time-pill-group">
+                <button type="button" class="admin-time-btn active" data-days="30">30 days</button>
+                <button type="button" class="admin-time-btn" data-days="90">90 days</button>
+              </div>
+              <button type="button" class="admin-btn-pill-light" id="sales-export-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Export orders</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 KPI Metrics -->
+          <div class="admin-sales-kpi-row">
+            <div class="admin-card admin-catalog-kpi">
+              <div class="admin-kpi-icon-bubble green-light">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              </div>
+              <div class="admin-ckpi-content">
+                <div class="admin-ckpi-label">Revenue</div>
+                <div class="admin-ckpi-val">$0.00 <span class="trend-badge green">Pre-launch</span></div>
+              </div>
+            </div>
+
+            <div class="admin-card admin-catalog-kpi">
+              <div class="admin-kpi-icon-bubble blue-light">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
+              </div>
+              <div class="admin-ckpi-content">
+                <div class="admin-ckpi-label">Reader Orders</div>
+                <div class="admin-ckpi-val">0 <span class="trend-badge blue">Pre-launch</span></div>
+              </div>
+            </div>
+
+            <div class="admin-card admin-catalog-kpi">
+              <div class="admin-kpi-icon-bubble teal-light">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+              </div>
+              <div class="admin-ckpi-content">
+                <div class="admin-ckpi-label">Average Order</div>
+                <div class="admin-ckpi-val highlight">$0.00</div>
+              </div>
+            </div>
+
+            <div class="admin-card admin-catalog-kpi">
+              <div class="admin-kpi-icon-bubble amber-light">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path></svg>
+              </div>
+              <div class="admin-ckpi-content">
+                <div class="admin-ckpi-label">Pages Read</div>
+                <div class="admin-ckpi-val">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Grid: Revenue by Channel (65%) + Readers by State (35%) -->
+          <div class="admin-sales-bottom-grid">
+            
+            <!-- Left Chart: Revenue by channel -->
+            <div class="admin-card admin-sales-chart-panel">
+              <div class="admin-panel-header">
+                <div>
+                  <h2 class="admin-panel-title">Revenue by Publishing Channel</h2>
+                  <span class="admin-panel-subtitle">Pre-launch baseline · Awaiting public release</span>
+                </div>
+                <div class="admin-panel-legend">
+                  <span class="admin-legend-dot green"></span>
+                  <span class="admin-legend-text">Direct Sanctuary</span>
+                  <span class="admin-legend-dot blue"></span>
+                  <span class="admin-legend-text">Mobile PWA</span>
+                  <span class="admin-legend-dot amber"></span>
+                  <span class="admin-legend-text">Consortia</span>
+                </div>
+                <button type="button" class="admin-icon-pill-btn" title="Expand">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                </button>
+              </div>
+
+              <!-- Multi-Channel Wave SVG -->
+              <div class="admin-wave-canvas-wrap">
+                <div class="admin-wave-yaxis">
+                  <span>$5.0k</span>
+                  <span>$2.5k</span>
+                  <span>$0</span>
+                </div>
+                <div class="admin-wave-svg-area">
+                  <svg class="admin-wave-svg" viewBox="0 0 1000 300" preserveAspectRatio="none">
+                    <line x1="0" y1="10" x2="1000" y2="10" stroke="var(--admin-border)" stroke-width="1" stroke-dasharray="4,4"></line>
+                    <line x1="0" y1="150" x2="1000" y2="150" stroke="var(--admin-border)" stroke-width="1" stroke-dasharray="4,4"></line>
+                    <line x1="0" y1="290" x2="1000" y2="290" stroke="var(--admin-border)" stroke-width="1"></line>
+
+                    <!-- Baseline at $0 -->
+                    <path class="admin-chan-curve green" d="M 0 290 L 1000 290" stroke="#10b981" stroke-width="2.5" fill="none"></path>
+                    <path class="admin-chan-curve blue" d="M 0 290 L 1000 290" stroke="#3b82f6" stroke-width="1.8" fill="none"></path>
+                    <path class="admin-chan-curve amber" d="M 0 290 L 1000 290" stroke="#f59e0b" stroke-width="1.8" fill="none"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Dates Axis -->
+              <div class="admin-wave-xaxis">
+                <span>Sep 20</span>
+                <span>Sep 26</span>
+                <span>Sep 29</span>
+                <span>Oct 2</span>
+                <span>Oct 5</span>
+                <span>Oct 8</span>
+                <span>Oct 11</span>
+                <span>Oct 14</span>
+                <span>Oct 19</span>
+              </div>
+            </div>
+
+            <!-- Right Panel: Sales & Readers by Region -->
+            <div class="admin-card admin-state-panel">
+              <div class="admin-panel-header">
+                <div>
+                  <h2 class="admin-panel-title">Readers by Region</h2>
+                  <span class="admin-panel-subtitle">Regional distribution readiness · Pre-launch</span>
+                </div>
+              </div>
+
+              <div class="admin-state-list">
+                
+                <!-- Region 1: California, US -->
+                <div class="admin-state-item">
+                  <div class="admin-state-top">
+                    <div class="admin-state-badge">1</div>
+                    <div class="admin-state-info">
+                      <span class="admin-state-name">California, US</span>
+                      <span class="admin-state-orders">0 orders · Ready</span>
+                    </div>
+                    <div class="admin-state-revenue">$0.00</div>
+                  </div>
+                  <div class="admin-state-progress-bar">
+                    <div class="admin-progress-fill green" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <!-- Region 2: London, UK -->
+                <div class="admin-state-item">
+                  <div class="admin-state-top">
+                    <div class="admin-state-badge plain">2</div>
+                    <div class="admin-state-info">
+                      <span class="admin-state-name">London, UK</span>
+                      <span class="admin-state-orders">0 orders · Ready</span>
+                    </div>
+                    <div class="admin-state-revenue">$0.00</div>
+                  </div>
+                  <div class="admin-state-progress-bar">
+                    <div class="admin-progress-fill teal" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <!-- Region 3: Maharashtra, IN -->
+                <div class="admin-state-item">
+                  <div class="admin-state-top">
+                    <div class="admin-state-badge plain">3</div>
+                    <div class="admin-state-info">
+                      <span class="admin-state-name">Maharashtra, IN</span>
+                      <span class="admin-state-orders">0 orders · Ready</span>
+                    </div>
+                    <div class="admin-state-revenue">$0.00</div>
+                  </div>
+                  <div class="admin-state-progress-bar">
+                    <div class="admin-progress-fill blue" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <!-- Region 4: New York, US -->
+                <div class="admin-state-item">
+                  <div class="admin-state-top">
+                    <div class="admin-state-badge plain">4</div>
+                    <div class="admin-state-info">
+                      <span class="admin-state-name">New York, US</span>
+                      <span class="admin-state-orders">0 orders · Ready</span>
+                    </div>
+                    <div class="admin-state-revenue">$0.00</div>
+                  </div>
+                  <div class="admin-state-progress-bar">
+                    <div class="admin-progress-fill amber" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <!-- Region 5: Ontario, CA -->
+                <div class="admin-state-item">
+                  <div class="admin-state-top">
+                    <div class="admin-state-badge plain">5</div>
+                    <div class="admin-state-info">
+                      <span class="admin-state-name">Ontario, CA</span>
+                      <span class="admin-state-orders">0 orders · Ready</span>
+                    </div>
+                    <div class="admin-state-revenue">$0.00</div>
+                  </div>
+                  <div class="admin-state-progress-bar">
+                    <div class="admin-progress-fill purple" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+
+    <!-- ========================================================
+         MODAL 1: SEARCH / COMMAND PALETTE (⌘K)
+         ======================================================== -->
+    <div class="admin-modal-backdrop" id="admin-search-modal" hidden>
+      <div class="admin-modal-dialog">
+        <div class="admin-modal-search-header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="admin-modal-search-input" placeholder="Search book title, author, SKU, or command..." autofocus>
+          <button type="button" class="admin-modal-close" id="admin-search-close-btn">ESC</button>
+        </div>
+        <div class="admin-modal-results">
+          <div class="admin-res-group-title">Publishing Quick Actions</div>
+          <button type="button" class="admin-cmd-item" id="cmd-add-book">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>Add new legal edition to catalog</span>
+            <kbd>↵</kbd>
+          </button>
+          <button type="button" class="admin-cmd-item" id="cmd-export-csv">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download Master Catalog CSV (401 books)</span>
+          </button>
+          <button type="button" class="admin-cmd-item" id="cmd-return-sanctuary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            <span>Return to Bookstore Sanctuary</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         MODAL 2: ADD NEW REAL BOOK EDITION
+         ======================================================== -->
+    <!-- ========================================================
+         MODAL 1: CREATE NEW BOOK EDITION
+         ======================================================== -->
+    <div class="admin-modal-backdrop" id="admin-create-modal" style="display: none;" hidden>
+      <div class="admin-modal-dialog small">
+        <div class="admin-modal-form-header">
+          <h3 class="admin-modal-title">Publish New Book Edition</h3>
+          <button type="button" class="admin-modal-x" id="admin-create-close-btn">&times;</button>
+        </div>
+        <form id="admin-new-book-form" class="admin-modal-form">
+          <div class="admin-form-group">
+            <label for="book-title-input">Book Title *</label>
+            <input type="text" id="book-title-input" class="admin-form-input" placeholder="e.g. Beyond the Horizon" required>
+          </div>
+          <div class="admin-form-group">
+            <label for="book-author-input">Author *</label>
+            <input type="text" id="book-author-input" class="admin-form-input" placeholder="e.g. Shivam Thapliyal" required>
+          </div>
+          <div class="admin-form-row">
+            <div class="admin-form-group half">
+              <label for="book-category-input">Category</label>
+              <select id="book-category-input" class="admin-form-input">
+                <option value="Psychology">Psychology</option>
+                <option value="Self-Help">Self-Help</option>
+                <option value="Classics">Classics</option>
+                <option value="Romance">Romance</option>
+                <option value="Career">Career &amp; Finance</option>
+                <option value="Thriller">Thriller &amp; Horror</option>
+                <option value="Sci-Fi">Science Fiction</option>
+              </select>
+            </div>
+            <div class="admin-form-group half">
+              <label for="book-pages-input">Page Count</label>
+              <input type="number" id="book-pages-input" class="admin-form-input" value="220" min="10">
+            </div>
+          </div>
+          <div class="admin-form-group">
+            <label for="book-sku-input">ISBN / Catalog Code</label>
+            <input type="text" id="book-sku-input" class="admin-form-input" placeholder="e.g. LIR-PUB-2026">
+          </div>
+          <div class="admin-form-group">
+            <label for="book-desc-input">Synopsis</label>
+            <textarea id="book-desc-input" class="admin-form-input textarea" rows="3" placeholder="Brief synopsis or opening excerpt..."></textarea>
+          </div>
+          <div class="admin-modal-actions">
+            <button type="button" class="admin-btn-pill-light" id="admin-batch-cancel">Cancel</button>
+            <button type="submit" class="admin-btn-pill-emerald" style="background: #10b981; color: white; font-weight: 700;">Publish Edition</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         MODAL 2: EDIT BOOK & COVER ARTWORK
+         ======================================================== -->
+    <div class="admin-modal-backdrop" id="admin-edit-book-modal" style="display: none;" hidden>
+      <div class="admin-modal-dialog" style="max-width: 900px; width: 95vw; max-height: 92vh; display: flex; flex-direction: column; padding: 24px; background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: 16px; box-shadow: 0 25px 60px rgba(0,0,0,0.5);">
+        
+        <!-- Header -->
+        <div class="admin-modal-form-header" style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--admin-border);">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span id="edit-modal-badge" class="admin-tag-pill green" style="font-family: monospace; font-size: 0.75rem; letter-spacing: 0.5px;">EDITION</span>
+            <div>
+              <h3 class="admin-modal-title" style="margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--admin-text-main);">Edit Book &amp; Cover</h3>
+              <p style="font-size: 0.75rem; color: var(--admin-text-muted); margin: 0;">Update cover artwork, catalog details, pricing, and book description</p>
+            </div>
+          </div>
+          <button type="button" class="admin-modal-x" id="admin-edit-close-btn" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--admin-text-muted);">&times;</button>
+        </div>
+
+        <!-- Form -->
+        <form id="admin-edit-book-form" class="admin-modal-form" style="display: flex; gap: 24px; padding-top: 16px; overflow-y: auto; flex: 1; flex-wrap: wrap;">
+          
+          <!-- Left Column: Cover & Visual Identity -->
+          <div style="flex: 1; min-width: 270px; max-width: 310px; display: flex; flex-direction: column; gap: 12px;">
+            <div style="position: relative; width: 100%; aspect-ratio: 2/3; background: var(--admin-surface-subtle); border-radius: 12px; border: 1px solid var(--admin-border); overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.18);">
+              <img id="edit-cover-preview" src="covers/book-focus-architecture.jpg" alt="Cover Preview" style="width: 100%; height: 100%; object-fit: cover;">
+              <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); color: #10b981; font-weight: 700; font-size: 10px; padding: 2px 8px; border-radius: 4px; backdrop-filter: blur(4px);">Live Cover Preview</span>
+            </div>
+
+            <div class="admin-form-group">
+              <label for="edit-cover-url-input" style="font-size: 0.8rem; font-weight: 600;">Cover Artwork URL / Path *</label>
+              <input type="text" id="edit-cover-url-input" class="admin-form-input" style="font-family: monospace; font-size: 0.75rem;" placeholder="e.g. covers/bestseller-78.jpg or https://..." required>
+            </div>
+
+            <!-- Upload File -->
+            <div style="display: flex; gap: 8px;">
+              <label for="edit-cover-file-input" class="admin-btn-pill-light" style="flex: 1; text-align: center; cursor: pointer; font-size: 0.75rem; padding: 7px 10px; border-radius: 8px; background: var(--admin-surface-subtle); border: 1px solid var(--admin-border);">
+                Upload Local Cover
+              </label>
+              <input type="file" id="edit-cover-file-input" accept="image/*" style="display: none;">
+            </div>
+
+            <!-- Curated Alternative Editions -->
+            <div>
+              <label style="font-size: 0.75rem; font-weight: 600; color: var(--admin-text-muted); display: block; margin-bottom: 6px;">Select Alternate Cover:</label>
+              <div id="edit-cover-alternates-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
+                <!-- dynamic options populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Metadata & Details -->
+          <div style="flex: 2; min-width: 320px; display: flex; flex-direction: column; gap: 12px;">
+            <input type="hidden" id="edit-book-id">
+            
+            <div class="admin-form-group">
+              <label for="edit-book-title-input" style="font-size: 0.8rem; font-weight: 600;">Book Title *</label>
+              <input type="text" id="edit-book-title-input" class="admin-form-input" style="font-size: 0.95rem; font-weight: 600;" required>
+            </div>
+
+            <div class="admin-form-row" style="display: flex; gap: 12px;">
+              <div class="admin-form-group half" style="flex: 1;">
+                <label for="edit-book-author-input" style="font-size: 0.8rem; font-weight: 600;">Author *</label>
+                <input type="text" id="edit-book-author-input" class="admin-form-input" required>
+              </div>
+              <div class="admin-form-group half" style="flex: 1;">
+                <label for="edit-book-category-input" style="font-size: 0.8rem; font-weight: 600;">Category</label>
+                <select id="edit-book-category-input" class="admin-form-input">
+                  <option value="Classics">Classics</option>
+                  <option value="Psychology">Psychology</option>
+                  <option value="Self-Help">Self-Help</option>
+                  <option value="Philosophy &amp; Wisdom">Philosophy &amp; Wisdom</option>
+                  <option value="Finance &amp; Wealth">Finance &amp; Wealth</option>
+                  <option value="Productivity">Productivity</option>
+                  <option value="Sci-Fi">Science Fiction</option>
+                  <option value="Thriller">Thriller &amp; Horror</option>
+                  <option value="Romance">Romance</option>
+                  <option value="Historical">Historical</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="admin-form-row" style="display: flex; gap: 12px;">
+              <div class="admin-form-group" style="flex: 1;">
+                <label for="edit-book-price-input" style="font-size: 0.8rem; font-weight: 600;">Price / Tier</label>
+                <input type="text" id="edit-book-price-input" class="admin-form-input" placeholder="e.g. ₹149.00 or FREE">
+              </div>
+              <div class="admin-form-group" style="flex: 1;">
+                <label for="edit-book-pages-input" style="font-size: 0.8rem; font-weight: 600;">Page Count</label>
+                <input type="number" id="edit-book-pages-input" class="admin-form-input">
+              </div>
+              <div class="admin-form-group" style="flex: 1;">
+                <label for="edit-book-rating-input" style="font-size: 0.8rem; font-weight: 600;">Rating</label>
+                <input type="text" id="edit-book-rating-input" class="admin-form-input" placeholder="5.0">
+              </div>
+            </div>
+
+            <div class="admin-form-group">
+              <label for="edit-book-badge-input" style="font-size: 0.8rem; font-weight: 600;">Promotional Badge</label>
+              <input type="text" id="edit-book-badge-input" class="admin-form-input" placeholder="e.g. 50% OFF, FOUNDER EDITION, BESTSELLER">
+            </div>
+
+            <div class="admin-form-group" style="flex: 1;">
+              <label for="edit-book-desc-input" style="font-size: 0.8rem; font-weight: 600;">Description &amp; Synopsis *</label>
+              <textarea id="edit-book-desc-input" class="admin-form-input" rows="5" style="resize: vertical; font-size: 0.85rem; line-height: 1.5;" placeholder="Enter book synopsis and description..."></textarea>
+            </div>
+          </div>
+        </form>
+
+        <!-- Footer Actions -->
+        <div class="admin-modal-actions" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--admin-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <button type="button" class="admin-btn-pill-light" id="edit-book-copy-cmd-btn" style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem;">
+              <span>Copy CLI Sync Command</span>
+            </button>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="admin-btn-pill-light" id="admin-edit-cancel-btn">Cancel</button>
+            <button type="button" class="admin-btn-pill-emerald" id="admin-edit-save-btn" style="font-weight: 700; background: #10b981; color: white; padding: 8px 18px; border-radius: 8px;">Save Changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <script type="module" src="./src/admin/admin.js"></script>
+</body>
+</html>

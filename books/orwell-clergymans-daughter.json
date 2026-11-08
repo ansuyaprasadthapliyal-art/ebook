@@ -1,0 +1,26 @@
+{
+  "id": "orwell-clergymans-daughter",
+  "title": "A Clergyman’s Daughter",
+  "author": "George Orwell",
+  "year": 1935,
+  "category": "Dystopian & Political Classic",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/orwell-clergymans-daughter.svg",
+  "coverUrl": "/covers/orwell-clergymans-daughter.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Dorothy Hare’s sudden amnesia plunges her from church parish drudgery into hop-picking, London homelessness, and exploitative schooling.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Chapter 1: The Alarm at Knype Hill",
+      "paragraphs": [
+        "The alarm clock on the chest of drawers exploded like a miniature bomb. Dorothy started awake, shivering in the sharp morning air.",
+        "She had the whole parish to run: the sewing guild, visiting the sick, her father’s breakfast, and the constant fear of unpaid butcher bills.",
+        "In the cold mirror her pale face reflected a life dedicated entirely to duty, with neither romance nor joy to soften the austere demands of the rectory."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

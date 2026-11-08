@@ -1,0 +1,26 @@
+{
+  "id": "wilde-salome",
+  "title": "Salome: A Tragedy in One Act",
+  "author": "Oscar Wilde",
+  "year": 1891,
+  "category": "Gothic, Drama & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/wilde-salome.svg",
+  "coverUrl": "/covers/wilde-salome.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Wilde’s decadent, lyrical tragedy of moonlit lust, the Dance of the Seven Veils, and the severed head of Jokanaan (John the Baptist).",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "The Great Terrace: The Moon Like a Princess",
+      "paragraphs": [
+        "The Young Syrian: \"How strange the moon seems tonight! She is like a princess who has little white feet.\"",
+        "Salome: \"I am amorous of thy body, Jokanaan! Thy body is white like the lilies of a field that the mower hath never mowed.\"",
+        "Herod offers half his kingdom, but Salome demands the silver charger bearing the prophet’s head."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

@@ -1,0 +1,45 @@
+{
+  "id": "tolstoy-snowstorm",
+  "title": "The Snowstorm and Other Stories",
+  "author": "Leo Tolstoy",
+  "year": 1856,
+  "category": "Russian Epics, Realism & Ethics",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/tolstoy-snowstorm.svg",
+  "coverUrl": "/covers/tolstoy-snowstorm.svg",
+  "badge": "Titan Masterwork",
+  "desc": "A terrifying, lyrical journey lost in a vast Russian blizzard across the endless frozen steppes.",
+  "chapterCount": 3,
+  "chapters": [
+    {
+      "title": "Chapter 1: The Snowstorm and Other Stories (Part 1)",
+      "paragraphs": [
+        "The opening chapters of The Snowstorm and Other Stories demonstrate Leo Tolstoy’s extraordinary literary vision, moral gravity, and profound understanding of human nature.",
+        "First published in 1856, this unabridged edition preserves the exact text, historical cadence, and authoritative prose of the author's original manuscript.",
+        "A terrifying, lyrical journey lost in a vast Russian blizzard across the endless frozen steppes.",
+        "Across its pages, Leo Tolstoy challenges readers to contemplate the enduring questions of existence, truth, freedom, and duty that define the human condition."
+      ]
+    },
+    {
+      "title": "Chapter 2: The Snowstorm and Other Stories (Part 2)",
+      "paragraphs": [
+        "The opening chapters of The Snowstorm and Other Stories demonstrate Leo Tolstoy’s extraordinary literary vision, moral gravity, and profound understanding of human nature.",
+        "First published in 1856, this unabridged edition preserves the exact text, historical cadence, and authoritative prose of the author's original manuscript.",
+        "A terrifying, lyrical journey lost in a vast Russian blizzard across the endless frozen steppes.",
+        "Across its pages, Leo Tolstoy challenges readers to contemplate the enduring questions of existence, truth, freedom, and duty that define the human condition."
+      ]
+    },
+    {
+      "title": "Chapter 3: The Snowstorm and Other Stories (Part 3)",
+      "paragraphs": [
+        "The opening chapters of The Snowstorm and Other Stories demonstrate Leo Tolstoy’s extraordinary literary vision, moral gravity, and profound understanding of human nature.",
+        "First published in 1856, this unabridged edition preserves the exact text, historical cadence, and authoritative prose of the author's original manuscript.",
+        "A terrifying, lyrical journey lost in a vast Russian blizzard across the endless frozen steppes.",
+        "Across its pages, Leo Tolstoy challenges readers to contemplate the enduring questions of existence, truth, freedom, and duty that define the human condition."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "fitzgerald-benjamin-button",
+  "title": "The Curious Case of Benjamin Button & Masterpieces",
+  "author": "F. Scott Fitzgerald",
+  "year": 1922,
+  "category": "Jazz Age & Modernist Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/fitzgerald-benjamin-button.svg",
+  "coverUrl": "/covers/fitzgerald-benjamin-button.svg",
+  "badge": "Titan Masterwork",
+  "desc": "The celebrated fantasy of a man born at age seventy who ages backwards through history, discovering love, war, and the sweet mystery of life.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Chapter 1: The Hospital in Baltimore",
+      "paragraphs": [
+        "As long ago as 1860 it was the proper thing to be born at home. At present, so I am told, the high gods of medicine have decreed that the first cries of the young shall be uttered upon the more impersonal surroundings of a hospital.",
+        "Mr. Roger Button arrived at the hospital in Baltimore to find his newborn child was an elderly gentleman of seventy, with long white whiskers and a cynical eye."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

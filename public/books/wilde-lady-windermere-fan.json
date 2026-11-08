@@ -1,0 +1,26 @@
+{
+  "id": "wilde-lady-windermere-fan",
+  "title": "Lady Windermere’s Fan",
+  "author": "Oscar Wilde",
+  "year": 1892,
+  "category": "Gothic, Drama & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/wilde-lady-windermere-fan.svg",
+  "coverUrl": "/covers/wilde-lady-windermere-fan.svg",
+  "badge": "Titan Masterwork",
+  "desc": "A sparkling society drama of suspected infidelity, maternal sacrifice, and Lord Darlington’s immortal quips on cynicism and value.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Act 1: The Birthday Fan",
+      "paragraphs": [
+        "Lady Windermere is examining a fan of white feathers on her birthday when Lord Darlington is announced.",
+        "Lord Darlington: \"I can resist everything except temptation.\"",
+        "Lady Windermere: \"We are all in the gutter, Lord Darlington, but some of us are looking at the stars.\""
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

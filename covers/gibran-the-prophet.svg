@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="bgGrad_prophet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d1e" />
+      <stop offset="50%" stop-color="#0f1b36" />
+      <stop offset="100%" stop-color="#050914" />
+    </linearGradient>
+    <linearGradient id="gold_prophet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdf4d7" />
+      <stop offset="40%" stop-color="#e2b963" />
+      <stop offset="70%" stop-color="#caa042" />
+      <stop offset="100%" stop-color="#8a671c" />
+    </linearGradient>
+    <radialGradient id="celestial_glow" cx="50%" cy="38%" r="45%">
+      <stop offset="0%" stop-color="#3d5a80" stop-opacity="0.6" />
+      <stop offset="60%" stop-color="#14213d" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#070d1e" stop-opacity="0" />
+    </radialGradient>
+    <filter id="goldShine" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.8" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="600" fill="url(#bgGrad_prophet)" />
+  <rect width="400" height="600" fill="url(#celestial_glow)" />
+
+  <!-- Outer Double Border with Gold Inlay -->
+  <rect x="20" y="20" width="360" height="560" rx="4" fill="none" stroke="url(#gold_prophet)" stroke-width="1.5" opacity="0.85" />
+  <rect x="28" y="28" width="344" height="544" rx="2" fill="none" stroke="url(#gold_prophet)" stroke-width="0.75" opacity="0.5" stroke-dasharray="6 3" />
+
+  <!-- Corner Filigree Ornaments -->
+  <g stroke="url(#gold_prophet)" stroke-width="1.2" fill="none" opacity="0.85">
+    <!-- Top-Left -->
+    <path d="M 24 44 C 24 32, 32 24, 44 24" />
+    <circle cx="44" cy="44" r="2.5" fill="url(#gold_prophet)" />
+    <!-- Top-Right -->
+    <path d="M 376 44 C 376 32, 368 24, 356 24" />
+    <circle cx="356" cy="44" r="2.5" fill="url(#gold_prophet)" />
+    <!-- Bottom-Left -->
+    <path d="M 24 556 C 24 568, 32 576, 44 576" />
+    <circle cx="44" cy="556" r="2.5" fill="url(#gold_prophet)" />
+    <!-- Bottom-Right -->
+    <path d="M 376 556 C 376 568, 368 576, 356 576" />
+    <circle cx="356" cy="556" r="2.5" fill="url(#gold_prophet)" />
+  </g>
+
+  <!-- Header Category -->
+  <text x="200" y="65" text-anchor="middle" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="9" fill="url(#gold_prophet)" letter-spacing="4.5" opacity="0.9">PHILOSOPHICAL MASTERWORK · 1923</text>
+  <line x1="120" y1="78" x2="280" y2="78" stroke="url(#gold_prophet)" stroke-width="0.8" opacity="0.6" />
+  <circle cx="200" cy="78" r="2.5" fill="url(#gold_prophet)" />
+
+  <!-- Sacred Mystical Centerpiece: The Dawn & The Winged Vessel -->
+  <g transform="translate(200, 230)" filter="url(#goldShine)">
+    <!-- Expanding Radiance Rings -->
+    <circle cx="0" cy="0" r="76" fill="none" stroke="url(#gold_prophet)" stroke-width="0.8" opacity="0.35" stroke-dasharray="3 4" />
+    <circle cx="0" cy="0" r="64" fill="none" stroke="url(#gold_prophet)" stroke-width="1.2" opacity="0.65" />
+    <circle cx="0" cy="0" r="50" fill="none" stroke="url(#gold_prophet)" stroke-width="0.8" opacity="0.4" />
+    <circle cx="0" cy="0" r="36" fill="none" stroke="url(#gold_prophet)" stroke-width="1" opacity="0.75" />
+
+    <!-- 16 Compass Rays of Spiritual Light -->
+    <g stroke="url(#gold_prophet)" stroke-width="1" opacity="0.7">
+      <line x1="0" y1="-85" x2="0" y2="-66" />
+      <line x1="0" y1="66" x2="0" y2="85" />
+      <line x1="-85" y1="0" x2="-66" y2="0" />
+      <line x1="66" y1="0" x2="85" y2="0" />
+      <line x1="-60" y1="-60" x2="-46" y2="-46" />
+      <line x1="46" y1="46" x2="60" y2="60" />
+      <line x1="-60" y1="60" x2="-46" y2="46" />
+      <line x1="46" y1="-46" x2="60" y2="-60" />
+    </g>
+
+    <!-- Spiritual Emblem: The Sun & Rising Ship of Orphalese -->
+    <path d="M -28 14 C -14 26, 14 26, 28 14 C 20 20, -20 20, -28 14 Z" fill="url(#gold_prophet)" opacity="0.9" />
+    <path d="M 0 -24 L 0 16" stroke="url(#gold_prophet)" stroke-width="1.5" />
+    <path d="M 0 -22 C 14 -12, 18 2, 0 10 C -18 2, -14 -12, 0 -22 Z" fill="none" stroke="url(#gold_prophet)" stroke-width="1.2" opacity="0.8" />
+    <circle cx="0" cy="-6" r="5" fill="url(#gold_prophet)" />
+    
+    <!-- Winged Arc of Transcendence -->
+    <path d="M -52 -4 C -36 -28, -12 -38, 0 -38 C 12 -38, 36 -28, 52 -4 C 32 -16, 10 -20, 0 -20 C -10 -20, -32 -16, -52 -4 Z" fill="url(#gold_prophet)" opacity="0.85" />
+  </g>
+
+  <!-- Title & Author Section -->
+  <g text-anchor="middle">
+    <!-- Main Title -->
+    <text x="200" y="375" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="34" font-weight="700" fill="url(#gold_prophet)" letter-spacing="5" filter="url(#goldShine)">THE PROPHET</text>
+
+    <!-- Subtitle Separator -->
+    <line x1="150" y1="395" x2="250" y2="395" stroke="url(#gold_prophet)" stroke-width="1" opacity="0.7" />
+    <polygon points="200,392 204,395 200,398 196,395" fill="url(#gold_prophet)" />
+
+    <!-- Author Name -->
+    <text x="200" y="432" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="18" font-weight="600" fill="#fdf4d7" letter-spacing="3.5" opacity="0.95">KAHLIL GIBRAN</text>
+
+    <!-- Description / Tagline -->
+    <text x="200" y="468" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="9" fill="url(#gold_prophet)" letter-spacing="2.8" opacity="0.75">LOVE · FREEDOM · WORK · TIME · JOY AND SORROW</text>
+
+    <!-- Footer Colophon -->
+    <line x1="160" y1="515" x2="240" y2="515" stroke="url(#gold_prophet)" stroke-width="0.6" opacity="0.5" />
+    <text x="200" y="535" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="8" fill="url(#gold_prophet)" letter-spacing="3" opacity="0.7">LIRÉA CLASSICS FOLIO EDITION</text>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+{
+  "id": "austen-lady-susan",
+  "title": "Lady Susan",
+  "author": "Jane Austen",
+  "year": 1871,
+  "category": "Classic Romance & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/austen-lady-susan.svg",
+  "coverUrl": "/covers/austen-lady-susan.svg",
+  "badge": "Titan Masterwork",
+  "desc": "An epistolary novella featuring Austen’s most delightfully wicked, flirtatious, and manipulative anti-heroine scheming for wealth and marriage.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Letters I to V: Arrivals and Intrigue",
+      "paragraphs": [
+        "Lady Susan Vernon to Mr. Vernon: \"My dear Brother,—I can no longer refuse myself the pleasure of profiting by your kind invitation when we last parted of spending some weeks at Churchill.\"",
+        "Mrs. Vernon to Lady de Courcy: \"My dear Mother,—You must not expect a long letter from me today, for Lady Susan arrived yesterday, and you know how little time I have for anything else when she is in the house. She is certainly very pretty, clever, and exceedingly charming when she chooses to be, but I cannot trust her for a single hour.\""
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

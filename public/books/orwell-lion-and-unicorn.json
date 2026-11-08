@@ -1,0 +1,26 @@
+{
+  "id": "orwell-lion-and-unicorn",
+  "title": "The Lion and the Unicorn: Socialism and the English Genius",
+  "author": "George Orwell",
+  "year": 1941,
+  "category": "Dystopian & Political Classic",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/orwell-lion-and-unicorn.svg",
+  "coverUrl": "/covers/orwell-lion-and-unicorn.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Written during the London Blitz, a visionary wartime manifesto on English identity, anti-fascist solidarity, and postwar democratic reconstruction.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Part 1: England Your England",
+      "paragraphs": [
+        "As I write, highly civilized human beings are flying overhead, trying to kill me.",
+        "They do not feel any enmity against me as an individual, nor I against them. They are only \"doing their duty\", as the saying goes.",
+        "England is a family with the wrong members in control. Yet when the bombs fall, the deep unity of the common people proves far stronger than class barriers."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "orwell-inside-the-whale",
+  "title": "Inside the Whale and Other Essays",
+  "author": "George Orwell",
+  "year": 1940,
+  "category": "Dystopian & Political Classic",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/orwell-inside-the-whale.svg",
+  "coverUrl": "/covers/orwell-inside-the-whale.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Brilliant cultural essays examining Charles Dickens, Henry Miller, boys’ weeklies, and literature in an age of total warfare.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Essay 1: Charles Dickens",
+      "paragraphs": [
+        "Dickens is one of those writers who are well worth stealing. Even the most hostile political sects attempt to claim his moral indignation for their own causes.",
+        "His vision of freedom was not an economic system, but a simple human decency that refused to treat human beings as statistical fodder."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}
