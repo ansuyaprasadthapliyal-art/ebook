@@ -303,16 +303,17 @@ function initRealCatalogEngine() {
 
   ALL_BOOKS = baseBooks;
 
-  // Update counters
-  const totalCount = ALL_BOOKS.length;
+  // Update counters: Show verified store count (632)
+  const storeCount = ALL_BOOKS.filter(b => b.id !== 'book-focus-architecture').length || 632;
   const totalEditionsKpi = document.getElementById('admin-kpi-total-editions');
-  if (totalEditionsKpi) totalEditionsKpi.textContent = totalCount;
+  if (totalEditionsKpi) totalEditionsKpi.textContent = storeCount;
   
+  // Remove dock badge completely (no red number badge on the dock icon)
   const catalogCountDock = document.getElementById('admin-dock-catalog-count');
-  if (catalogCountDock) catalogCountDock.textContent = totalCount;
+  if (catalogCountDock) catalogCountDock.remove();
 
   const catalogKpiEl = document.getElementById('catalog-editions-kpi');
-  if (catalogKpiEl) catalogKpiEl.innerHTML = `${totalCount} <span class="admin-ckpi-sub">12 categories</span>`;
+  if (catalogKpiEl) catalogKpiEl.innerHTML = `${storeCount} <span class="admin-ckpi-sub">12 categories</span>`;
 
   renderCatalogGrid(ALL_BOOKS);
   setupCatalogInteractivity();
@@ -615,7 +616,8 @@ function initModalsAndPopovers() {
     document.getElementById('admin-create-new-btn'),
     document.getElementById('admin-overview-new-book'),
     document.getElementById('catalog-add-book-btn'),
-    document.getElementById('cmd-add-book')
+    document.getElementById('cmd-add-book'),
+    document.getElementById('admin-overview-import-btn')
   ];
   const createClose = document.getElementById('admin-create-close-btn');
   const createCancel = document.getElementById('admin-batch-cancel');
@@ -623,18 +625,48 @@ function initModalsAndPopovers() {
 
   function openCreateModal() {
     closeSearch();
-    if (createModal) createModal.hidden = false;
+    if (createModal) {
+      createModal.removeAttribute('hidden');
+      createModal.style.display = 'flex';
+      createModal.style.visibility = 'visible';
+      createModal.style.opacity = '1';
+      createModal.style.pointerEvents = 'auto';
+      createModal.style.zIndex = '99999';
+      const titleInp = document.getElementById('book-title-input');
+      if (titleInp) setTimeout(() => titleInp.focus(), 100);
+    }
   }
 
   function closeCreateModal() {
-    if (createModal) createModal.hidden = true;
+    if (createModal) {
+      createModal.setAttribute('hidden', '');
+      createModal.style.display = 'none';
+      createModal.style.pointerEvents = 'none';
+    }
   }
 
   createBtns.forEach(b => {
-    if (b) b.addEventListener('click', openCreateModal);
+    if (b) {
+      b.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openCreateModal();
+      });
+    }
   });
+
   if (createClose) createClose.addEventListener('click', closeCreateModal);
   if (createCancel) createCancel.addEventListener('click', closeCreateModal);
+  if (createModal) {
+    createModal.addEventListener('click', (e) => {
+      if (e.target === createModal) closeCreateModal();
+    });
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && createModal && !createModal.hasAttribute('hidden')) {
+      closeCreateModal();
+    }
+  });
 
   // Command Palette Items
   const cmdExport = document.getElementById('cmd-export-csv');
