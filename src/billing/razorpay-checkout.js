@@ -91,6 +91,16 @@ export async function openRazorpayCheckout({
   onLoading = null,
 } = {}) {
   try {
+    // 0. Free Book Guard: Never call Razorpay for free or 0-rupee editions!
+    const numAmount = Number(amount) || 0;
+    if (numAmount <= 0) {
+      console.log('[Razorpay] Free edition detected (amount <= 0) — granting instant library access without gateway.');
+      if (typeof onSuccess === 'function') {
+        onSuccess({ razorpay_payment_id: 'free_grant_' + Date.now(), freeEdition: true });
+      }
+      return;
+    }
+
     if (typeof onLoading === 'function') onLoading(true);
 
     // 1. Ensure Razorpay checkout.js is ready

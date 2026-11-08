@@ -1030,11 +1030,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~16.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Ulysses, James Joyce immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1060,11 +1060,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~16.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Ulysses, James Joyce immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1089,12 +1089,12 @@ window.__LIREA_MICRO_CATALOG = {
     "rating": 4.8,
     "reviews": 120,
     "readingTime": "~7.3 hr",
-    "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "cover": "/covers/book-free-102.jpg",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Madame Bovary, Gustave Flaubert immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1107,7 +1107,8 @@ window.__LIREA_MICRO_CATALOG = {
         "title": "Chapter III · The First Principles Framework"
       }
     ],
-    "slug": "madame-bovary"
+    "slug": "madame-bovary",
+    "coverUrl": "/covers/book-free-102.jpg"
   },
   "madame-bovary": {
     "id": "bestseller-102",
@@ -1119,12 +1120,12 @@ window.__LIREA_MICRO_CATALOG = {
     "rating": 4.8,
     "reviews": 120,
     "readingTime": "~7.3 hr",
-    "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "cover": "/covers/book-free-102.jpg",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Madame Bovary, Gustave Flaubert immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1137,7 +1138,8 @@ window.__LIREA_MICRO_CATALOG = {
         "title": "Chapter III · The First Principles Framework"
       }
     ],
-    "slug": "madame-bovary"
+    "slug": "madame-bovary",
+    "coverUrl": "/covers/book-free-102.jpg"
   },
   "bestseller-103": {
     "id": "bestseller-103",
@@ -1210,11 +1212,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~32.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Les Misérables, Victor Hugo immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1240,11 +1242,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~32.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Les Misérables, Victor Hugo immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1270,11 +1272,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~9.6 hr",
     "cover": "covers/austen-pride-prejudice.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Pride and Prejudice, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1300,11 +1302,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~9.6 hr",
     "cover": "covers/austen-pride-prejudice.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Pride and Prejudice, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1330,11 +1332,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.3 hr",
     "cover": "covers/austen-sense-sensibility.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Sense and Sensibility, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1360,11 +1362,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.3 hr",
     "cover": "covers/austen-sense-sensibility.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Sense and Sensibility, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1390,11 +1392,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.5 hr",
     "cover": "covers/austen-emma.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Emma, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1420,11 +1422,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.5 hr",
     "cover": "covers/austen-emma.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Emma, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1450,11 +1452,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~11.2 hr",
     "cover": "https://www.gutenberg.org/cache/epub/1400/pg1400.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Great Expectations, Charles Dickens immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1480,11 +1482,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~11.2 hr",
     "cover": "https://www.gutenberg.org/cache/epub/1400/pg1400.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Great Expectations, Charles Dickens immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1510,11 +1512,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of A Tale of Two Cities, Charles Dickens immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1540,11 +1542,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of A Tale of Two Cities, Charles Dickens immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1630,11 +1632,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~13.9 hr",
     "cover": "https://www.gutenberg.org/cache/epub/766/pg766.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of David Copperfield, Charles Dickens immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1660,11 +1662,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~13.9 hr",
     "cover": "https://www.gutenberg.org/cache/epub/766/pg766.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of David Copperfield, Charles Dickens immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1690,11 +1692,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.0 hr",
     "cover": "https://www.gutenberg.org/cache/epub/47529/pg47529.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Oliver Twist, Charles Dickens immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1720,11 +1722,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.0 hr",
     "cover": "https://www.gutenberg.org/cache/epub/47529/pg47529.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Oliver Twist, Charles Dickens immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1750,11 +1752,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.3 hr",
     "cover": "https://www.gutenberg.org/cache/epub/24022/pg24022.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of A Christmas Carol, Charles Dickens immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1780,11 +1782,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.3 hr",
     "cover": "https://www.gutenberg.org/cache/epub/24022/pg24022.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of A Christmas Carol, Charles Dickens immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1810,11 +1812,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~14.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Moby-Dick, Herman Melville immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1840,11 +1842,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~14.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Moby-Dick, Herman Melville immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1870,11 +1872,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~9.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Odyssey, Homer immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1900,11 +1902,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~9.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Odyssey, Homer immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1930,11 +1932,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~12.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Iliad, Homer immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1960,11 +1962,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~12.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Iliad, Homer immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -1990,11 +1992,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Divine Comedy: Inferno, Dante Alighieri immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2020,11 +2022,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Divine Comedy: Inferno, Dante Alighieri immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2050,11 +2052,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.1 hr",
     "cover": "covers/kafka-metamorphosis.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Metamorphosis, Franz Kafka immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2080,11 +2082,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.1 hr",
     "cover": "covers/kafka-metamorphosis.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Metamorphosis, Franz Kafka immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2110,11 +2112,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.6 hr",
     "cover": "covers/hemingway-sun-also-rises.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Sun Also Rises, Ernest Hemingway immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2140,11 +2142,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.6 hr",
     "cover": "covers/hemingway-sun-also-rises.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Sun Also Rises, Ernest Hemingway immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2170,11 +2172,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.5 hr",
     "cover": "covers/hemingway-for-whom-bell-tolls.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of For Whom the Bell Tolls, Ernest Hemingway immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2200,11 +2202,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.5 hr",
     "cover": "covers/hemingway-for-whom-bell-tolls.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of For Whom the Bell Tolls, Ernest Hemingway immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2290,11 +2292,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.4 hr",
     "cover": "covers/hemingway-farewell-to-arms.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of A Farewell to Arms, Ernest Hemingway immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2320,11 +2322,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.4 hr",
     "cover": "covers/hemingway-farewell-to-arms.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of A Farewell to Arms, Ernest Hemingway immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2350,11 +2352,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Sound and the Fury, William Faulkner immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2380,11 +2382,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Sound and the Fury, William Faulkner immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2410,11 +2412,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.9 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of As I Lay Dying, William Faulkner immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2440,11 +2442,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.9 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of As I Lay Dying, William Faulkner immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2470,11 +2472,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~11.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Red and the Black, Stendhal immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2500,11 +2502,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~11.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Red and the Black, Stendhal immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2530,11 +2532,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~18.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Middlemarch, George Eliot immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2560,11 +2562,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~18.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Middlemarch, George Eliot immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2590,11 +2592,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Silas Marner, George Eliot immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2620,11 +2622,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Silas Marner, George Eliot immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2650,11 +2652,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.5 hr",
     "cover": "covers/tolstoy-death-of-ivan-ilyich.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Death of Ivan Ilyich, Leo Tolstoy immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2680,11 +2682,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.5 hr",
     "cover": "covers/tolstoy-death-of-ivan-ilyich.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Death of Ivan Ilyich, Leo Tolstoy immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2710,11 +2712,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~12.8 hr",
     "cover": "covers/tolstoy-resurrection.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Resurrection, Leo Tolstoy immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2740,11 +2742,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~12.8 hr",
     "cover": "covers/tolstoy-resurrection.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Resurrection, Leo Tolstoy immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2770,11 +2772,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Notes from Underground, Fyodor Dostoevsky immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2800,11 +2802,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Notes from Underground, Fyodor Dostoevsky immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2830,11 +2832,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~14.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Idiot, Fyodor Dostoevsky immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2860,11 +2862,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~14.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Idiot, Fyodor Dostoevsky immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2950,11 +2952,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Fathers and Sons, Ivan Turgenev immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -2980,11 +2982,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Fathers and Sons, Ivan Turgenev immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3010,11 +3012,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Heart of Darkness, Joseph Conrad immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3040,11 +3042,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Heart of Darkness, Joseph Conrad immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3070,11 +3072,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Lord Jim, Joseph Conrad immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3100,11 +3102,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Lord Jim, Joseph Conrad immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3130,11 +3132,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Dubliners, James Joyce immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3160,11 +3162,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Dubliners, James Joyce immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3190,11 +3192,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of A Portrait of the Artist as a Young Man, James Joyce immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3220,11 +3222,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of A Portrait of the Artist as a Young Man, James Joyce immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3250,11 +3252,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Scarlet Letter, Nathaniel Hawthorne immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3280,11 +3282,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Scarlet Letter, Nathaniel Hawthorne immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3310,11 +3312,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Age of Innocence, Edith Wharton immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3340,11 +3342,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Age of Innocence, Edith Wharton immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3370,11 +3372,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The House of Mirth, Edith Wharton immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3400,11 +3402,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The House of Mirth, Edith Wharton immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3430,11 +3432,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~11.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Tess of the d'Urbervilles, Thomas Hardy immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3460,11 +3462,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~11.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Tess of the d'Urbervilles, Thomas Hardy immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3490,11 +3492,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.3 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Far from the Madding Crowd, Thomas Hardy immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3520,11 +3522,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.3 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Far from the Madding Crowd, Thomas Hardy immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3550,11 +3552,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Maman died today. Or yesterday maybe, I don’t know. I got a telegram from the home: 'Mother deceased. Funeral tomorrow. Faithfully yours.' That doesn’t mean anything. Maybe it was yesterday.",
     "chapters": [
       {
@@ -3580,11 +3582,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Maman died today. Or yesterday maybe, I don’t know. I got a telegram from the home: 'Mother deceased. Funeral tomorrow. Faithfully yours.' That doesn’t mean anything. Maybe it was yesterday.",
     "chapters": [
       {
@@ -3610,11 +3612,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Jude the Obscure, Thomas Hardy immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3640,11 +3642,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Jude the Obscure, Thomas Hardy immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3670,11 +3672,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~19.9 hr",
     "cover": "https://www.gutenberg.org/cache/epub/599/pg599.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Vanity Fair, William Makepeace Thackeray immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3700,11 +3702,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~19.9 hr",
     "cover": "https://www.gutenberg.org/cache/epub/599/pg599.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Vanity Fair, William Makepeace Thackeray immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3730,11 +3732,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~14.2 hr",
     "cover": "https://www.gutenberg.org/cache/epub/18997/pg18997.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Three Musketeers, Alexandre Dumas immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3760,11 +3762,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~14.2 hr",
     "cover": "https://www.gutenberg.org/cache/epub/18997/pg18997.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Three Musketeers, Alexandre Dumas immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3790,11 +3792,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~11.3 hr",
     "cover": "https://www.gutenberg.org/cache/epub/2610/pg2610.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Hunchback of Notre-Dame, Victor Hugo immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3820,11 +3822,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~11.3 hr",
     "cover": "https://www.gutenberg.org/cache/epub/2610/pg2610.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of The Hunchback of Notre-Dame, Victor Hugo immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3850,11 +3852,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Candide, Voltaire immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3880,11 +3882,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Candide, Voltaire immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3910,11 +3912,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.8 hr",
     "cover": "https://www.gutenberg.org/cache/epub/17157/pg17157.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Gulliver's Travels, Jonathan Swift immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3940,11 +3942,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.8 hr",
     "cover": "https://www.gutenberg.org/cache/epub/17157/pg17157.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Gulliver's Travels, Jonathan Swift immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -3970,11 +3972,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.1 hr",
     "cover": "https://www.gutenberg.org/cache/epub/70841/pg70841.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Robinson Crusoe, Daniel Defoe immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -4000,11 +4002,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.1 hr",
     "cover": "https://www.gutenberg.org/cache/epub/70841/pg70841.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Robinson Crusoe, Daniel Defoe immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -4030,11 +4032,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.0 hr",
     "cover": "covers/austen-persuasion.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Persuasion, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -4060,11 +4062,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.0 hr",
     "cover": "covers/austen-persuasion.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Persuasion, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -4090,11 +4092,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.1 hr",
     "cover": "covers/austen-mansfield-park.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Mansfield Park, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -4120,11 +4122,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.1 hr",
     "cover": "covers/austen-mansfield-park.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Mansfield Park, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -4150,11 +4152,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.6 hr",
     "cover": "covers/austen-northanger-abbey.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Northanger Abbey, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -4180,11 +4182,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.6 hr",
     "cover": "covers/austen-northanger-abbey.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of Northanger Abbey, Jane Austen immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -4210,11 +4212,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.7 hr",
     "cover": "covers/kafka-the-trial.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Someone must have slandered Josef K., for one morning, without having done anything truly wrong, he was arrested.",
     "chapters": [
       {
@@ -4240,11 +4242,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.7 hr",
     "cover": "covers/kafka-the-trial.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Someone must have slandered Josef K., for one morning, without having done anything truly wrong, he was arrested.",
     "chapters": [
       {
@@ -4270,11 +4272,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of In Search of Lost Time: Swann's Way, Marcel Proust immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -4300,11 +4302,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the opening moments of In Search of Lost Time: Swann's Way, Marcel Proust immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "chapters": [
       {
@@ -4330,11 +4332,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Murders in the Rue Morgue, Edgar Allan Poe draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -4360,11 +4362,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Murders in the Rue Morgue, Edgar Allan Poe draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -4390,11 +4392,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Tell-Tale Heart and Other Tales, Edgar Allan Poe draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -4420,11 +4422,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Tell-Tale Heart and Other Tales, Edgar Allan Poe draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -4450,11 +4452,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.6 hr",
     "cover": "covers/doyle-valley-of-fear.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Valley of Fear, Sir Arthur Conan Doyle draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -4480,11 +4482,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.6 hr",
     "cover": "covers/doyle-valley-of-fear.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Valley of Fear, Sir Arthur Conan Doyle draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -4510,11 +4512,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.8 hr",
     "cover": "covers/doyle-adventures-sherlock-holmes.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Adventures of Sherlock Holmes, Sir Arthur Conan Doyle draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -4540,11 +4542,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.8 hr",
     "cover": "covers/doyle-adventures-sherlock-holmes.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Adventures of Sherlock Holmes, Sir Arthur Conan Doyle draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -4570,11 +4572,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.2 hr",
     "cover": "covers/doyle-memoirs-sherlock-holmes.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Memoirs of Sherlock Holmes, Sir Arthur Conan Doyle draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -4600,11 +4602,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.2 hr",
     "cover": "covers/doyle-memoirs-sherlock-holmes.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Memoirs of Sherlock Holmes, Sir Arthur Conan Doyle draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -4630,11 +4632,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.5 hr",
     "cover": "covers/doyle-return-sherlock-holmes.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Return of Sherlock Holmes, Sir Arthur Conan Doyle draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -4660,11 +4662,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.5 hr",
     "cover": "covers/doyle-return-sherlock-holmes.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Return of Sherlock Holmes, Sir Arthur Conan Doyle draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -4810,11 +4812,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~12.1 hr",
     "cover": "covers/bestseller-16.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "On an exceptionally hot evening early in July a young man came out of the garret in which he lodged in S. Place and walked slowly, as though in hesitation, towards K. Bridge.",
     "chapters": [
       {
@@ -4840,11 +4842,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~12.1 hr",
     "cover": "covers/bestseller-16.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "On an exceptionally hot evening early in July a young man came out of the garret in which he lodged in S. Place and walked slowly, as though in hesitation, towards K. Bridge.",
     "chapters": [
       {
@@ -5050,11 +5052,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Maltese Falcon, Dashiell Hammett draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5080,11 +5082,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Maltese Falcon, Dashiell Hammett draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5110,11 +5112,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Big Sleep, Raymond Chandler draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5140,11 +5142,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Big Sleep, Raymond Chandler draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5170,11 +5172,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Farewell, My Lovely, Raymond Chandler draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5200,11 +5202,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Farewell, My Lovely, Raymond Chandler draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5230,11 +5232,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Rebecca, Daphne du Maurier draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5260,11 +5262,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Rebecca, Daphne du Maurier draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5290,11 +5292,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.6 hr",
     "cover": "https://www.gutenberg.org/cache/epub/2083/pg2083.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Around the World in Eighty Days, Jules Verne draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5320,11 +5322,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.6 hr",
     "cover": "https://www.gutenberg.org/cache/epub/2083/pg2083.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Around the World in Eighty Days, Jules Verne draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5350,11 +5352,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~17.7 hr",
     "cover": "covers/bestseller-17.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Alexey Fyodorovitch Karamazov was the third son of Fyodor Pavlovitch Karamazov, a landowner well known in our district in his own day, and still remembered among us owing to his gloomy and tragic death, which occurred thirteen years ago.",
     "chapters": [
       {
@@ -5380,11 +5382,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~17.7 hr",
     "cover": "covers/bestseller-17.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Alexey Fyodorovitch Karamazov was the third son of Fyodor Pavlovitch Karamazov, a landowner well known in our district in his own day, and still remembered among us owing to his gloomy and tragic death, which occurred thirteen years ago.",
     "chapters": [
       {
@@ -5410,11 +5412,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~13.9 hr",
     "cover": "https://www.gutenberg.org/cache/epub/8993/pg8993.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Mysterious Island, Jules Verne draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5440,11 +5442,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~13.9 hr",
     "cover": "https://www.gutenberg.org/cache/epub/8993/pg8993.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Mysterious Island, Jules Verne draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5470,11 +5472,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Call of Cthulhu, H. P. Lovecraft draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5500,11 +5502,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Call of Cthulhu, H. P. Lovecraft draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5530,11 +5532,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Shadow over Innsmouth, H. P. Lovecraft draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5560,11 +5562,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Shadow over Innsmouth, H. P. Lovecraft draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5590,11 +5592,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Dunwich Horror, H. P. Lovecraft draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5620,11 +5622,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Dunwich Horror, H. P. Lovecraft draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5650,11 +5652,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Riddle of the Sands, Erskine Childers draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5680,11 +5682,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Riddle of the Sands, Erskine Childers draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5710,11 +5712,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Moon Pool, Abraham Merritt draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5740,11 +5742,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Moon Pool, Abraham Merritt draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5770,11 +5772,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.0 hr",
     "cover": "https://www.gutenberg.org/cache/epub/2166/pg2166.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In King Solomon's Mines, H. Rider Haggard draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5800,11 +5802,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.0 hr",
     "cover": "https://www.gutenberg.org/cache/epub/2166/pg2166.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In King Solomon's Mines, H. Rider Haggard draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5830,11 +5832,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In She: A History of Adventure, H. Rider Haggard draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5860,11 +5862,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In She: A History of Adventure, H. Rider Haggard draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5890,11 +5892,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~27.2 hr",
     "cover": "covers/tolstoy-war-and-peace.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "'Well, Prince, so Genoa and Lucca are now no more than private estates of the Bonaparte family. No, I warn you, if you do not tell me we are at war, if you still try to defend the infamies of this Antichrist, I will have nothing more to do with you.'",
     "chapters": [
       {
@@ -5920,11 +5922,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~27.2 hr",
     "cover": "covers/tolstoy-war-and-peace.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "'Well, Prince, so Genoa and Lucca are now no more than private estates of the Bonaparte family. No, I warn you, if you do not tell me we are at war, if you still try to defend the infamies of this Antichrist, I will have nothing more to do with you.'",
     "chapters": [
       {
@@ -5950,11 +5952,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Prisoner of Zenda, Anthony Hope draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -5980,11 +5982,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Prisoner of Zenda, Anthony Hope draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6010,11 +6012,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Scarlet Pimpernel, Baroness Orczy draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6040,11 +6042,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Scarlet Pimpernel, Baroness Orczy draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6070,11 +6072,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Scaramouche, Rafael Sabatini draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6100,11 +6102,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Scaramouche, Rafael Sabatini draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6130,11 +6132,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Captain Blood, Rafael Sabatini draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6160,11 +6162,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Captain Blood, Rafael Sabatini draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6190,11 +6192,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Sea-Wolf, Jack London draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6220,11 +6222,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Sea-Wolf, Jack London draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6250,11 +6252,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "https://www.gutenberg.org/cache/epub/215/pg215.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Call of the Wild, Jack London draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6280,11 +6282,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "https://www.gutenberg.org/cache/epub/215/pg215.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Call of the Wild, Jack London draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6310,11 +6312,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.0 hr",
     "cover": "https://www.gutenberg.org/cache/epub/1074/pg1074.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In White Fang, Jack London draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6340,11 +6342,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.0 hr",
     "cover": "https://www.gutenberg.org/cache/epub/1074/pg1074.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In White Fang, Jack London draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6370,11 +6372,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Beetle, Richard Marsh draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6400,11 +6402,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Beetle, Richard Marsh draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6430,11 +6432,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Carmilla, J. Sheridan Le Fanu draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6460,11 +6462,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Carmilla, J. Sheridan Le Fanu draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6490,11 +6492,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.3 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Uncle Silas, J. Sheridan Le Fanu draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6520,11 +6522,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~10.3 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Uncle Silas, J. Sheridan Le Fanu draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6550,11 +6552,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~19.2 hr",
     "cover": "covers/tolstoy-anna-karenina.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Happy families are all alike; every unhappy family is unhappy in its own way.",
     "chapters": [
       {
@@ -6580,11 +6582,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~19.2 hr",
     "cover": "covers/tolstoy-anna-karenina.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Happy families are all alike; every unhappy family is unhappy in its own way.",
     "chapters": [
       {
@@ -6610,11 +6612,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Castle of Otranto, Horace Walpole draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6640,11 +6642,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Castle of Otranto, Horace Walpole draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6670,11 +6672,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~14.9 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Mysteries of Udolpho, Ann Radcliffe draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6700,11 +6702,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~14.9 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Mysteries of Udolpho, Ann Radcliffe draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6730,11 +6732,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Monk, Matthew Gregory Lewis draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6760,11 +6762,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Monk, Matthew Gregory Lewis draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6790,11 +6792,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Lodger, Marie Belloc Lowndes draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6820,11 +6822,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Lodger, Marie Belloc Lowndes draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6850,11 +6852,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Trent's Last Case, E. C. Bentley draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6880,11 +6882,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Trent's Last Case, E. C. Bentley draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6910,11 +6912,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Man Who Was Thursday, G. K. Chesterton draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6940,11 +6942,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Man Who Was Thursday, G. K. Chesterton draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -6970,11 +6972,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.3 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Wisdom of Father Brown, G. K. Chesterton draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -7000,11 +7002,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.3 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Wisdom of Father Brown, G. K. Chesterton draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -7060,11 +7062,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "1801.—I have just returned from a visit to my landlord—the solitary neighbour that I shall be troubled with. This is certainly a beautiful country! In all England, I do not believe that I could have fixed on a situation so completely removed from the stir of society.",
     "chapters": [
       {
@@ -7090,11 +7092,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "1801.—I have just returned from a visit to my landlord—the solitary neighbour that I shall be troubled with. This is certainly a beautiful country! In all England, I do not believe that I could have fixed on a situation so completely removed from the stir of society.",
     "chapters": [
       {
@@ -7120,11 +7122,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Greenmantle, John Buchan draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -7150,11 +7152,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Greenmantle, John Buchan draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
@@ -7180,11 +7182,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~9.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Art of Public Speaking, Dale Carnegie & J. Berg Esenwein presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7210,11 +7212,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~9.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Art of Public Speaking, Dale Carnegie & J. Berg Esenwein presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7240,11 +7242,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In How to Stop Worrying and Start Living, Dale Carnegie presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7270,11 +7272,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In How to Stop Worrying and Start Living, Dale Carnegie presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7300,11 +7302,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In How to Win Friends and Influence People, Dale Carnegie presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7330,11 +7332,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In How to Win Friends and Influence People, Dale Carnegie presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7360,11 +7362,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.9 hr",
     "cover": "covers/bestseller-37.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In this definitive chapter of \"On the Shortness of Life\", Seneca investigates the core principles and structural mechanisms underlying Chapter I · Foundational Paradigm & The Core Architecture. The exposition deconstructs the foundational paradigm that separates conventional assumptions from higher-order strategic and narrative mastery.",
     "chapters": [
       {
@@ -7390,11 +7392,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.9 hr",
     "cover": "covers/bestseller-37.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In this definitive chapter of \"On the Shortness of Life\", Seneca investigates the core principles and structural mechanisms underlying Chapter I · Foundational Paradigm & The Core Architecture. The exposition deconstructs the foundational paradigm that separates conventional assumptions from higher-order strategic and narrative mastery.",
     "chapters": [
       {
@@ -7420,11 +7422,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Nature and Selected Essays, Ralph Waldo Emerson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7450,11 +7452,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Nature and Selected Essays, Ralph Waldo Emerson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7480,11 +7482,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Magic of Thinking Big, David J. Schwartz presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7510,11 +7512,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Magic of Thinking Big, David J. Schwartz presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7540,11 +7542,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Power of Your Subconscious Mind, Joseph Murphy presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7570,11 +7572,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Power of Your Subconscious Mind, Joseph Murphy presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7600,11 +7602,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~9.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "There was no possibility of taking a walk that day. We had been wandering, indeed, in the leafless shrubbery an hour in the morning; but since dinner the cold winter wind had brought with it clouds so sombre, and a rain so penetrating, that further outdoor exercise was now out of the question.",
     "chapters": [
       {
@@ -7630,11 +7632,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~9.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "There was no possibility of taking a walk that day. We had been wandering, indeed, in the leafless shrubbery an hour in the morning; but since dinner the cold winter wind had brought with it clouds so sombre, and a rain so penetrating, that further outdoor exercise was now out of the question.",
     "chapters": [
       {
@@ -7660,11 +7662,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Creative Mind and Success, Ernest Holmes presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7690,11 +7692,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Creative Mind and Success, Ernest Holmes presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7720,11 +7722,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.9 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Ideal Made Real, Christian D. Larson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7750,11 +7752,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.9 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Ideal Made Real, Christian D. Larson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7780,11 +7782,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Thought Vibration, or the Law of Attraction, William Walker Atkinson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7810,11 +7812,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Thought Vibration, or the Law of Attraction, William Walker Atkinson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7840,11 +7842,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Secret of Success, William Walker Atkinson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7870,11 +7872,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Secret of Success, William Walker Atkinson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7960,11 +7962,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Will to Believe, William James presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -7990,11 +7992,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Will to Believe, William James presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8080,11 +8082,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Talks to Teachers on Psychology, William James presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8110,11 +8112,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Talks to Teachers on Psychology, William James presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8140,11 +8142,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Habit and Its Psychological Foundations, William James presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8170,11 +8172,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Habit and Its Psychological Foundations, William James presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8200,11 +8202,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Energies of Men, William James presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8230,11 +8232,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Energies of Men, William James presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8260,11 +8262,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Dynamic Thought, Henry Thomas Hamblin presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8290,11 +8292,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Dynamic Thought, Henry Thomas Hamblin presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8320,11 +8322,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.3 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Within You Is the Power, Henry Thomas Hamblin presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8350,11 +8352,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.3 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Within You Is the Power, Henry Thomas Hamblin presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8380,11 +8382,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Power of Awareness, Neville Goddard presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8410,11 +8412,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Power of Awareness, Neville Goddard presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8440,11 +8442,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Feeling Is the Secret, Neville Goddard presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8470,11 +8472,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Feeling Is the Secret, Neville Goddard presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8500,11 +8502,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Awakened Imagination, Neville Goddard presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8530,11 +8532,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Awakened Imagination, Neville Goddard presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8560,11 +8562,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In At Your Command, Neville Goddard presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8590,11 +8592,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In At Your Command, Neville Goddard presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8620,11 +8622,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Your Invisible Power, Genevieve Behrend presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8650,11 +8652,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Your Invisible Power, Genevieve Behrend presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8680,11 +8682,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.2 hr",
     "cover": "covers/bestseller-23.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "You will rejoice to hear that no disaster has accompanied the commencement of an enterprise which you have regarded with such evil forebodings. I arrived here yesterday, and my first task is to assure my dear sister of my welfare and increasing confidence in the success of my undertaking.",
     "chapters": [
       {
@@ -8710,11 +8712,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.2 hr",
     "cover": "covers/bestseller-23.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "You will rejoice to hear that no disaster has accompanied the commencement of an enterprise which you have regarded with such evil forebodings. I arrived here yesterday, and my first task is to assure my dear sister of my welfare and increasing confidence in the success of my undertaking.",
     "chapters": [
       {
@@ -8740,11 +8742,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Attaining Your Desires, Genevieve Behrend presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8770,11 +8772,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Attaining Your Desires, Genevieve Behrend presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8800,11 +8802,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Edinburgh Lectures on Mental Science, Thomas Troward presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8830,11 +8832,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Edinburgh Lectures on Mental Science, Thomas Troward presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8860,11 +8862,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Doré Lectures on Mental Science, Thomas Troward presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8890,11 +8892,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Doré Lectures on Mental Science, Thomas Troward presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8920,11 +8922,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Concentration and Will Power, Swami Vivekananda presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8950,11 +8952,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Concentration and Will Power, Swami Vivekananda presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -8980,11 +8982,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Raja Yoga: Mental Conquering, Swami Vivekananda presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9010,11 +9012,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Raja Yoga: Mental Conquering, Swami Vivekananda presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9040,11 +9042,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Karma Yoga: The Yoga of Action, Swami Vivekananda presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9070,11 +9072,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Karma Yoga: The Yoga of Action, Swami Vivekananda presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9100,11 +9102,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Bhakti Yoga: Path of Devotion, Swami Vivekananda presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9130,11 +9132,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Bhakti Yoga: Path of Devotion, Swami Vivekananda presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9160,11 +9162,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Jnana Yoga: Path of Knowledge, Swami Vivekananda presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9190,11 +9192,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Jnana Yoga: Path of Knowledge, Swami Vivekananda presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9220,11 +9222,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.6 hr",
     "cover": "covers/bestseller-24.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "3 May. Bistritz.—Left Munich at 8:35 P.M., on 1st May, arriving at Vienna early next morning; should have arrived at 6:46, but train was an hour late. Buda-Pesth seems a wonderful place, from the glimpse which I got of it from the train and the little I could walk through the streets.",
     "chapters": [
       {
@@ -9250,11 +9252,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.6 hr",
     "cover": "covers/bestseller-24.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "3 May. Bistritz.—Left Munich at 8:35 P.M., on 1st May, arriving at Vienna early next morning; should have arrived at 6:46, but train was an hour late. Buda-Pesth seems a wonderful place, from the glimpse which I got of it from the train and the little I could walk through the streets.",
     "chapters": [
       {
@@ -9280,11 +9282,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Greatest Thing in the World, Henry Drummond presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9310,11 +9312,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Greatest Thing in the World, Henry Drummond presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9340,11 +9342,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Compensation, Ralph Waldo Emerson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9370,11 +9372,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Compensation, Ralph Waldo Emerson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9400,11 +9402,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.9 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Circles and Spiritual Laws, Ralph Waldo Emerson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9430,11 +9432,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.9 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Circles and Spiritual Laws, Ralph Waldo Emerson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9460,11 +9462,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Magic of Believing, Claude M. Bristol presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9490,11 +9492,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Magic of Believing, Claude M. Bristol presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9520,11 +9522,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In TNT: It Rocks the Earth, Claude M. Bristol presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9550,11 +9552,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In TNT: It Rocks the Earth, Claude M. Bristol presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9580,11 +9582,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Push: Turning Obstacles into Stepping Stones, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9610,11 +9612,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Push: Turning Obstacles into Stepping Stones, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9640,11 +9642,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~9.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Pushing to the Front, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9670,11 +9672,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~9.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Pushing to the Front, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9700,11 +9702,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Miracle of Right Thought, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9730,11 +9732,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In The Miracle of Right Thought, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9760,11 +9762,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In An Iron Will, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9790,11 +9792,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In An Iron Will, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9820,11 +9822,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In How They Succeeded, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9850,11 +9852,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In How They Succeeded, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9880,11 +9882,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~20.9 hr",
     "cover": "https://www.gutenberg.org/cache/epub/996/pg996.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In a village of La Mancha, the name of which I have no desire to call to mind, there lived not long since one of those gentlemen that keep a lance in the lance-rack, an old buckler, a lean hack, and a greyhound for coursing.",
     "chapters": [
       {
@@ -9910,11 +9912,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~20.9 hr",
     "cover": "https://www.gutenberg.org/cache/epub/996/pg996.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In a village of La Mancha, the name of which I have no desire to call to mind, there lived not long since one of those gentlemen that keep a lance in the lance-rack, an old buckler, a lean hack, and a greyhound for coursing.",
     "chapters": [
       {
@@ -9940,11 +9942,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Character: The Grandest Thing in the World, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -9970,11 +9972,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In Character: The Grandest Thing in the World, Orison Swett Marden presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
@@ -10000,11 +10002,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of On Peace of Mind, Seneca invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10030,11 +10032,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of On Peace of Mind, Seneca invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10060,11 +10062,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of On the Happy Life, Seneca invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10090,11 +10092,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of On the Happy Life, Seneca invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10120,11 +10122,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of On Anger, Seneca invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10150,11 +10152,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of On Anger, Seneca invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10180,11 +10182,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Apology of Socrates, Plato invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10210,11 +10212,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Apology of Socrates, Plato invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10240,11 +10242,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Crito, Plato invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10270,11 +10272,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Crito, Plato invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10300,11 +10302,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Phaedo: On the Soul, Plato invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10330,11 +10332,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Phaedo: On the Soul, Plato invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10360,11 +10362,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Gorgias: On Rhetoric and Truth, Plato invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10390,11 +10392,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Gorgias: On Rhetoric and Truth, Plato invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10420,11 +10422,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Meno: On Virtue, Plato invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10450,11 +10452,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Meno: On Virtue, Plato invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10540,11 +10542,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~9.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Politics, Aristotle invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10570,11 +10572,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~9.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Politics, Aristotle invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10600,11 +10602,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Poetics, Aristotle invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10630,11 +10632,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Poetics, Aristotle invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10660,11 +10662,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Rhetoric, Aristotle invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10690,11 +10692,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Rhetoric, Aristotle invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10720,11 +10722,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~11.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Metaphysics, Aristotle invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10750,11 +10752,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~11.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Metaphysics, Aristotle invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10780,11 +10782,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Art of Rhetoric, Marcus Tullius Cicero invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10810,11 +10812,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Art of Rhetoric, Marcus Tullius Cicero invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10840,11 +10842,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of On Duties, Marcus Tullius Cicero invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10870,11 +10872,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of On Duties, Marcus Tullius Cicero invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10900,11 +10902,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of On Friendship, Marcus Tullius Cicero invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10930,11 +10932,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of On Friendship, Marcus Tullius Cicero invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10960,11 +10962,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of On Old Age, Marcus Tullius Cicero invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -10990,11 +10992,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of On Old Age, Marcus Tullius Cicero invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11020,11 +11022,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Analects of Confucius, Confucius invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11050,11 +11052,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Analects of Confucius, Confucius invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11140,11 +11142,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~12.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Essays of Michel de Montaigne, Michel de Montaigne invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11170,11 +11172,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~12.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Essays of Michel de Montaigne, Michel de Montaigne invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11200,11 +11202,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Discourse on the Method, René Descartes invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11230,11 +11232,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Discourse on the Method, René Descartes invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11260,11 +11262,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Meditations on First Philosophy, René Descartes invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11290,11 +11292,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Meditations on First Philosophy, René Descartes invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11320,11 +11322,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Ethics: Demonstrated in Geometrical Order, Baruch Spinoza invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11350,11 +11352,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Ethics: Demonstrated in Geometrical Order, Baruch Spinoza invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11380,11 +11382,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~13.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Leviathan, Thomas Hobbes invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11410,11 +11412,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~13.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Leviathan, Thomas Hobbes invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11440,11 +11442,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Two Treatises of Government, John Locke invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11470,11 +11472,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Two Treatises of Government, John Locke invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11500,11 +11502,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.3 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of An Enquiry Concerning Human Understanding, David Hume invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11530,11 +11532,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.3 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of An Enquiry Concerning Human Understanding, David Hume invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11560,11 +11562,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.3 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Social Contract, Jean-Jacques Rousseau invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11590,11 +11592,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.3 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Social Contract, Jean-Jacques Rousseau invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11620,11 +11622,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~17.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Critique of Pure Reason, Immanuel Kant invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11650,11 +11652,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~17.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Critique of Pure Reason, Immanuel Kant invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11680,11 +11682,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Groundwork of the Metaphysics of Morals, Immanuel Kant invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11710,11 +11712,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Groundwork of the Metaphysics of Morals, Immanuel Kant invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11800,11 +11802,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~13.9 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The World as Will and Representation, Arthur Schopenhauer invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11830,11 +11832,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~13.9 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The World as Will and Representation, Arthur Schopenhauer invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11860,11 +11862,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Art of Being Right, Arthur Schopenhauer invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11890,11 +11892,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Art of Being Right, Arthur Schopenhauer invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11920,11 +11922,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.9 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Studies in Pessimism, Arthur Schopenhauer invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11950,11 +11952,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.9 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Studies in Pessimism, Arthur Schopenhauer invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -11980,11 +11982,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.3 hr",
     "cover": "covers/nietzsche-beyond-good-and-evil.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Beyond Good and Evil, Friedrich Nietzsche invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12010,11 +12012,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.3 hr",
     "cover": "covers/nietzsche-beyond-good-and-evil.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Beyond Good and Evil, Friedrich Nietzsche invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12040,11 +12042,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.3 hr",
     "cover": "covers/nietzsche-genealogy-of-morals.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of On the Genealogy of Morality, Friedrich Nietzsche invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12070,11 +12072,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.3 hr",
     "cover": "covers/nietzsche-genealogy-of-morals.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of On the Genealogy of Morality, Friedrich Nietzsche invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12100,11 +12102,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Antichrist, Friedrich Nietzsche invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12130,11 +12132,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Antichrist, Friedrich Nietzsche invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12160,11 +12162,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "covers/nietzsche-twilight-of-idols.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Twilight of the Idols, Friedrich Nietzsche invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12190,11 +12192,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "covers/nietzsche-twilight-of-idols.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Twilight of the Idols, Friedrich Nietzsche invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12220,11 +12222,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.6 hr",
     "cover": "covers/nietzsche-ecce-homo.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Ecce Homo: How One Becomes What One Is, Friedrich Nietzsche invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12250,11 +12252,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.6 hr",
     "cover": "covers/nietzsche-ecce-homo.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Ecce Homo: How One Becomes What One Is, Friedrich Nietzsche invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12280,11 +12282,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.9 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Fear and Trembling, Søren Kierkegaard invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12310,11 +12312,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.9 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Fear and Trembling, Søren Kierkegaard invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12340,11 +12342,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Sickness unto Death, Søren Kierkegaard invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12370,11 +12372,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Sickness unto Death, Søren Kierkegaard invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12460,11 +12462,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~14.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Either/Or: A Fragment of Life, Søren Kierkegaard invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12490,11 +12492,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~14.2 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Either/Or: A Fragment of Life, Søren Kierkegaard invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12520,11 +12522,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Pragmatism: A New Name for Old Thinking, William James invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12550,11 +12552,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.4 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Pragmatism: A New Name for Old Thinking, William James invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12580,11 +12582,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~12.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Varieties of Religious Experience, William James invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12610,11 +12612,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~12.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Varieties of Religious Experience, William James invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12640,11 +12642,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Problems of Philosophy, Bertrand Russell invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12670,11 +12672,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.7 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Problems of Philosophy, Bertrand Russell invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12700,11 +12702,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Conquest of Happiness, Bertrand Russell invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12730,11 +12732,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Conquest of Happiness, Bertrand Russell invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12760,11 +12762,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of In Praise of Idleness and Other Essays, Bertrand Russell invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12790,11 +12792,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of In Praise of Idleness and Other Essays, Bertrand Russell invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12820,11 +12822,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Bhagavad Gita: The Song of God, Vyasa invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12850,11 +12852,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Bhagavad Gita: The Song of God, Vyasa invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12880,11 +12882,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Upanishads: Classic Teachings on Reality, Anonymous Vedic Sages invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12910,11 +12912,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~8.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Upanishads: Classic Teachings on Reality, Anonymous Vedic Sages invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12940,11 +12942,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Autobiography of Benjamin Franklin, Benjamin Franklin invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -12970,11 +12972,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of Autobiography of Benjamin Franklin, Benjamin Franklin invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -13120,11 +13122,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~11.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Autobiography of Malcolm X, Malcolm X & Alex Haley invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -13150,11 +13152,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~11.0 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the timeless pages of The Autobiography of Malcolm X, Malcolm X & Alex Haley invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
     "chapters": [
       {
@@ -14200,11 +14202,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The aphorism, 'As a man thinketh in his heart so is he,' not only embraces the whole of a man's being, but is so comprehensive as to reach out to every condition and circumstance of his life.",
     "chapters": [
       {
@@ -14230,11 +14232,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~1.8 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The aphorism, 'As a man thinketh in his heart so is he,' not only embraces the whole of a man's being, but is so comprehensive as to reach out to every condition and circumstance of his life.",
     "chapters": [
       {
@@ -14620,11 +14622,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.7 hr",
     "cover": "covers/doyle-hound-baskervilles.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Mr. Sherlock Holmes, who was usually very late in the mornings, save upon those not infrequent occasions when he was up all night, was seated at the breakfast table.",
     "chapters": [
       {
@@ -14650,11 +14652,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~5.7 hr",
     "cover": "covers/doyle-hound-baskervilles.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Mr. Sherlock Holmes, who was usually very late in the mornings, save upon those not infrequent occasions when he was up all night, was seated at the breakfast table.",
     "chapters": [
       {
@@ -15160,11 +15162,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.2 hr",
     "cover": "covers/doyle-study-in-scarlet.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the year 1878 I took my degree of Doctor of Medicine of the University of London, and proceeded to Netley to go through the course prescribed for surgeons in the army.",
     "chapters": [
       {
@@ -15190,11 +15192,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~4.2 hr",
     "cover": "covers/doyle-study-in-scarlet.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the year 1878 I took my degree of Doctor of Medicine of the University of London, and proceeded to Netley to go through the course prescribed for surgeons in the army.",
     "chapters": [
       {
@@ -15220,11 +15222,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.1 hr",
     "cover": "covers/bestseller-64.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Mr. Utterson the lawyer was a man of a rugged countenance, that was never lighted by a smile; cold, scanty and embarrassed in discourse; backward in sentiment; lean, long, dusty, dreary, and yet somehow lovable.",
     "chapters": [
       {
@@ -15250,11 +15252,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.1 hr",
     "cover": "covers/bestseller-64.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Mr. Utterson the lawyer was a man of a rugged countenance, that was never lighted by a smile; cold, scanty and embarrassed in discourse; backward in sentiment; lean, long, dusty, dreary, and yet somehow lovable.",
     "chapters": [
       {
@@ -15280,11 +15282,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.2 hr",
     "cover": "https://www.gutenberg.org/cache/epub/27780/pg27780.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Squire Trelawney, Dr. Livesey, and the rest of these gentlemen having asked me to write down the whole particulars about Treasure Island, from the beginning to the end, keeping nothing back but the bearings of the island, and that only because there is still treasure not yet lifted, I take up my pen in the year of grace 17__.",
     "chapters": [
       {
@@ -15310,11 +15312,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~6.2 hr",
     "cover": "https://www.gutenberg.org/cache/epub/27780/pg27780.cover.medium.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Squire Trelawney, Dr. Livesey, and the rest of these gentlemen having asked me to write down the whole particulars about Treasure Island, from the beginning to the end, keeping nothing back but the bearings of the island, and that only because there is still treasure not yet lifted, I take up my pen in the year of grace 17__.",
     "chapters": [
       {
@@ -15340,11 +15342,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "covers/wells-time-machine.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The Time Traveller (for so it will be convenient to speak of him) was expounding a recondite matter to us. His grey eyes shone and twinkled, and his usually pale face was flushed and animated.",
     "chapters": [
       {
@@ -15370,11 +15372,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.2 hr",
     "cover": "covers/wells-time-machine.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The Time Traveller (for so it will be convenient to speak of him) was expounding a recondite matter to us. His grey eyes shone and twinkled, and his usually pale face was flushed and animated.",
     "chapters": [
       {
@@ -15400,11 +15402,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.8 hr",
     "cover": "covers/hemingway-old-man-and-sea.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "He was an old man who fished alone in a skiff in the Gulf Stream and he had gone eighty-four days now without taking a fish. In the first forty days a boy had been with him.",
     "chapters": [
       {
@@ -15430,11 +15432,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.8 hr",
     "cover": "covers/hemingway-old-man-and-sea.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "He was an old man who fished alone in a skiff in the Gulf Stream and he had gone eighty-four days now without taking a fish. In the first forty days a boy had been with him.",
     "chapters": [
       {
@@ -15460,11 +15462,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~14.9 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "This is the story of what a Woman's patience can endure, and what a Man's resolution can achieve.",
     "chapters": [
       {
@@ -15490,11 +15492,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~14.9 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "This is the story of what a Woman's patience can endure, and what a Man's resolution can achieve.",
     "chapters": [
       {
@@ -15520,11 +15522,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the bosom of one of those spacious coves which indent the eastern shore of the Hudson, there lies a small market-town or rural port, which by some is called Greensburgh, but which is more generally known by the name of Tarry Town.",
     "chapters": [
       {
@@ -15550,11 +15552,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the bosom of one of those spacious coves which indent the eastern shore of the Hudson, there lies a small market-town or rural port, which by some is called Greensburgh, but which is more generally known by the name of Tarry Town.",
     "chapters": [
       {
@@ -15580,11 +15582,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The story had held us, round the fire, sufficiently breathless, but except the obvious remark that it was gruesome, as, on Christmas Eve in an old house, a strange tale should essentially be, I remember no comment until somebody said that it was the only case he had met in which such a visitation had fallen on a child.",
     "chapters": [
       {
@@ -15610,11 +15612,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.6 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The story had held us, round the fire, sufficiently breathless, but except the obvious remark that it was gruesome, as, on Christmas Eve in an old house, a strange tale should essentially be, I remember no comment until somebody said that it was the only case he had met in which such a visitation had fallen on a child.",
     "chapters": [
       {
@@ -15700,11 +15702,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.6 hr",
     "cover": "covers/bestseller-78.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Sun Tzu said: The art of war is of vital importance to the State. It is a matter of life and death, a road either to safety or to ruin. Hence it is a subject of inquiry which can on no account be neglected.",
     "chapters": [
       {
@@ -15730,11 +15732,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.6 hr",
     "cover": "covers/bestseller-78.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Sun Tzu said: The art of war is of vital importance to the State. It is a matter of life and death, a road either to safety or to ruin. Hence it is a subject of inquiry which can on no account be neglected.",
     "chapters": [
       {
@@ -15760,11 +15762,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~9.2 hr",
     "cover": "covers/bestseller-79.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "I went down yesterday to the Piraeus with Glaucon the son of Ariston, that I might offer up my prayers to the goddess; and also because I wanted to see in what manner they would celebrate the festival, which was a new thing.",
     "chapters": [
       {
@@ -15790,11 +15792,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~9.2 hr",
     "cover": "covers/bestseller-79.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "I went down yesterday to the Piraeus with Glaucon the son of Ariston, that I might offer up my prayers to the goddess; and also because I wanted to see in what manner they would celebrate the festival, which was a new thing.",
     "chapters": [
       {
@@ -15880,11 +15882,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.1 hr",
     "cover": "covers/bestseller-80.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "All states, all powers, that have held and hold rule over men have been and are either republics or principalities.",
     "chapters": [
       {
@@ -15910,11 +15912,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.1 hr",
     "cover": "covers/bestseller-80.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "All states, all powers, that have held and hold rule over men have been and are either republics or principalities.",
     "chapters": [
       {
@@ -15940,11 +15942,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.8 hr",
     "cover": "covers/bestseller-81.jpg?v=real1",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "I have been many years training in the Way of Strategy, called Ni Ten Ichi Ryu, and now I think I will explain it in writing for the first time. It is now the first decade of the tenth month in the twentieth year of Kanei.",
     "chapters": [
       {
@@ -15970,11 +15972,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.8 hr",
     "cover": "covers/bestseller-81.jpg?v=real1",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "I have been many years training in the Way of Strategy, called Ni Ten Ichi Ryu, and now I think I will explain it in writing for the first time. It is now the first decade of the tenth month in the twentieth year of Kanei.",
     "chapters": [
       {
@@ -16060,11 +16062,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.4 hr",
     "cover": "covers/bestseller-85.jpg?v=real1",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the shade of the house, in the sunshine of the riverbank near the boats, in the shade of the Sal-wood forest, in the shade of the fig tree is where Siddhartha grew up, the handsome son of the Brahmin, the young falcon, together with his friend Govinda, son of a Brahmin.",
     "chapters": [
       {
@@ -16090,11 +16092,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.4 hr",
     "cover": "covers/bestseller-85.jpg?v=real1",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "In the shade of the house, in the sunshine of the riverbank near the boats, in the shade of the Sal-wood forest, in the shade of the fig tree is where Siddhartha grew up, the handsome son of the Brahmin, the young falcon, together with his friend Govinda, son of a Brahmin.",
     "chapters": [
       {
@@ -16120,11 +16122,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.3 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Once when I was six years old I saw a magnificent picture in a book, called True Stories from Nature, about the primeval forest. It was a picture of a boa constrictor in the act of swallowing an animal.",
     "chapters": [
       {
@@ -16150,11 +16152,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.3 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Once when I was six years old I saw a magnificent picture in a book, called True Stories from Nature, about the primeval forest. It was a picture of a boa constrictor in the act of swallowing an animal.",
     "chapters": [
       {
@@ -16420,11 +16422,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.8 hr",
     "cover": "covers/bestseller-90.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "When I wrote the following pages, or rather the bulk of them, I lived alone, in the woods, a mile from any neighbor, in a house which I had built myself, on the shore of Walden Pond, in Concord, Massachusetts, and earned my living by the labor of my hands only.",
     "chapters": [
       {
@@ -16450,11 +16452,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.8 hr",
     "cover": "covers/bestseller-90.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "When I wrote the following pages, or rather the bulk of them, I lived alone, in the woods, a mile from any neighbor, in a house which I had built myself, on the shore of Walden Pond, in Concord, Massachusetts, and earned my living by the labor of my hands only.",
     "chapters": [
       {
@@ -16480,11 +16482,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.8 hr",
     "cover": "covers/nietzsche-thus-spoke-zarathustra.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "When Zarathustra was thirty years old, he left his home and the lake of his home, and went into the mountains. There he enjoyed his spirit and his solitude, and for ten years did not weary of it.",
     "chapters": [
       {
@@ -16510,11 +16512,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.8 hr",
     "cover": "covers/nietzsche-thus-spoke-zarathustra.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "When Zarathustra was thirty years old, he left his home and the lake of his home, and went into the mountains. There he enjoyed his spirit and his solitude, and for ten years did not weary of it.",
     "chapters": [
       {
@@ -16840,11 +16842,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Every art and every inquiry, and similarly every action and pursuit, is thought to aim at some good; and for this reason the good has rightly been declared to be that at which all things aim.",
     "chapters": [
       {
@@ -16870,11 +16872,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~7.1 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Every art and every inquiry, and similarly every action and pursuit, is thought to aim at some good; and for this reason the good has rightly been declared to be that at which all things aim.",
     "chapters": [
       {
@@ -16900,11 +16902,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "I believe you are thinking of the banquet which took place at Agathon’s when he won his first prize for tragedy. Socrates, Alcibiades, Aristophanes, and Eryximachus gathered to celebrate.",
     "chapters": [
       {
@@ -16930,11 +16932,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~2.5 hr",
     "cover": "logo-seal.svg?v=3",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "I believe you are thinking of the banquet which took place at Agathon’s when he won his first prize for tragedy. Socrates, Alcibiades, Aristophanes, and Eryximachus gathered to celebrate.",
     "chapters": [
       {
@@ -17022,9 +17024,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-1.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "How to Analyze People on Sight by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17052,9 +17054,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-1.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "How to Analyze People on Sight by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17082,9 +17084,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-10.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Autobiography of Benjamin Franklin by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17112,9 +17114,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-10.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Autobiography of Benjamin Franklin by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17142,9 +17144,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-101.svg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic",
+    "badge": "Free Masterwork",
     "desc": "Craig Kennedy, the \"American Sherlock Holmes\", solves baffling mysteries with cutting-edge scientific technology.",
     "chapters": [
       {
@@ -17172,9 +17174,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-101.svg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic",
+    "badge": "Free Masterwork",
     "desc": "Craig Kennedy, the \"American Sherlock Holmes\", solves baffling mysteries with cutting-edge scientific technology.",
     "chapters": [
       {
@@ -17202,9 +17204,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-102.svg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic",
+    "badge": "Free Masterwork",
     "desc": "A young London journalist uncovers a tangled web of greed and identity after discovering a body in the legal district.",
     "chapters": [
       {
@@ -17232,9 +17234,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-102.svg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic",
+    "badge": "Free Masterwork",
     "desc": "A young London journalist uncovers a tangled web of greed and identity after discovering a body in the legal district.",
     "chapters": [
       {
@@ -17262,9 +17264,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-108.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Works of Edgar Allan Poe by Edgar Allan Poe is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17292,9 +17294,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-108.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Works of Edgar Allan Poe by Edgar Allan Poe is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17322,9 +17324,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-111.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Yellow Wallpaper by Charlotte Perkins Gilman is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17352,9 +17354,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-111.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Yellow Wallpaper by Charlotte Perkins Gilman is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17382,9 +17384,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-112.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Notes from the Underground by Fyodor Dostoevsky is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17412,9 +17414,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-112.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Notes from the Underground by Fyodor Dostoevsky is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17442,9 +17444,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-116.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "How to Live on 24 Hours a Day by Arnold Bennett is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17472,9 +17474,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-116.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "How to Live on 24 Hours a Day by Arnold Bennett is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17502,9 +17504,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-117.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Way to Wealth by Benjamin Franklin is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17532,9 +17534,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-117.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Way to Wealth by Benjamin Franklin is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17562,9 +17564,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-118.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Lombard Street: A Description of the Money Market by Walter Bagehot is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17592,9 +17594,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-118.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Lombard Street: A Description of the Money Market by Walter Bagehot is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17622,9 +17624,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-119.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Principles of Economics by Alfred Marshall is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17649,9 +17651,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-119.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Principles of Economics by Alfred Marshall is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17676,9 +17678,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-120.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Theory of the Leisure Class by Thorstein Veblen is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17706,9 +17708,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-120.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Theory of the Leisure Class by Thorstein Veblen is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17736,9 +17738,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-122.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Second Treatise of Government by John Locke is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17766,9 +17768,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-122.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Second Treatise of Government by John Locke is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17796,9 +17798,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-124.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Utilitarianism by John Stuart Mill is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17826,9 +17828,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-124.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Utilitarianism by John Stuart Mill is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17856,9 +17858,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-125.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Federalist Papers by Alexander Hamilton, James Madison & John Jay is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17886,9 +17888,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-125.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Federalist Papers by Alexander Hamilton, James Madison & John Jay is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17916,9 +17918,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-126.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Narrative of the Life of Frederick Douglass by Frederick Douglass is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17946,9 +17948,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-126.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Narrative of the Life of Frederick Douglass by Frederick Douglass is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -17976,9 +17978,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-127.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Twelve Years a Slave by Solomon Northup is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18006,9 +18008,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-127.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Twelve Years a Slave by Solomon Northup is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18036,9 +18038,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-128.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Confessions of St. Augustine by Saint Augustine is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18066,9 +18068,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-128.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Confessions of St. Augustine by Saint Augustine is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18096,9 +18098,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-129.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Canon of Reason and Virtue (Tao Te Ching) by Laozi is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18126,9 +18128,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-129.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Canon of Reason and Virtue (Tao Te Ching) by Laozi is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18156,9 +18158,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-130.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Dhammapada by Gautama Buddha (Max Muller trans.) is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18186,9 +18188,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-130.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Dhammapada by Gautama Buddha (Max Muller trans.) is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18216,9 +18218,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-131.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Mind Power: The Secret of Mental Magic by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18246,9 +18248,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-131.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Mind Power: The Secret of Mental Magic by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18276,9 +18278,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-132.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Kybalion: Hermetic Philosophy by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18306,9 +18308,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-132.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Kybalion: Hermetic Philosophy by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18336,9 +18338,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-133.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Talks to Teachers on Psychology and Life's Ideals by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18366,9 +18368,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-133.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Talks to Teachers on Psychology and Life's Ideals by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18396,9 +18398,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-134.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "How to Get What You Want by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18426,9 +18428,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-134.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "How to Get What You Want by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18456,9 +18458,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-135.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "From Poverty to Power by James Allen is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18486,9 +18488,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-135.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "From Poverty to Power by James Allen is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18516,9 +18518,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-136.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Psychopathology of Everyday Life by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18546,9 +18548,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-136.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Psychopathology of Everyday Life by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18576,9 +18578,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-137.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Mastery of Destiny by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18600,9 +18602,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-137.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Mastery of Destiny by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18624,9 +18626,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-138.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Cosmic Consciousness: A Study in the Evolution of the Human Mind by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18654,9 +18656,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-138.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Cosmic Consciousness: A Study in the Evolution of the Human Mind by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18684,9 +18686,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-139.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Poise and Power by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18714,9 +18716,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-139.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Poise and Power by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18744,9 +18746,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-141.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Hindu-Yogi Science of Breath by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18774,9 +18776,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-141.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Hindu-Yogi Science of Breath by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18804,9 +18806,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-142.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Light of Asia by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18834,9 +18836,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-142.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Light of Asia by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18864,9 +18866,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-143.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Book of Tea by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18894,9 +18896,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-143.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Book of Tea by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18924,9 +18926,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-144.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Principles of War by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18954,9 +18956,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-144.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Principles of War by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -18984,9 +18986,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-145.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Power of Concentration by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19014,9 +19016,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-145.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Power of Concentration by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19044,9 +19046,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-146.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Gospel of Wealth and Other Timely Essays by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19074,9 +19076,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-146.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Gospel of Wealth and Other Timely Essays by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19104,9 +19106,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-147.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Hidden Power and Other Papers upon Mental Science by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19134,9 +19136,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-147.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Hidden Power and Other Papers upon Mental Science by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19164,9 +19166,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-148.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Random Reminiscences of Men and Events by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19194,9 +19196,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-148.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Random Reminiscences of Men and Events by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19224,9 +19226,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-149.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Dore Lectures on Mental Science by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19254,9 +19256,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-149.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Dore Lectures on Mental Science by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19284,9 +19286,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-15.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Bushido: The Soul of Japan by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19314,9 +19316,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-15.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Bushido: The Soul of Japan by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19344,9 +19346,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-150.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Lessons in Truth by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19374,9 +19376,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-150.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Lessons in Truth by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19404,9 +19406,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-151.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "New Hampshire: A Poem with Notes and Grace Notes by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19431,9 +19433,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-151.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "New Hampshire: A Poem with Notes and Grace Notes by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19458,9 +19460,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-152.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "North of Boston by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19488,9 +19490,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-152.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "North of Boston by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19518,9 +19520,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-153.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Thrift by Samuel Smiles is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19548,9 +19550,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-153.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Thrift by Samuel Smiles is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19578,9 +19580,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-154.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Waste Land by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19608,9 +19610,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-154.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Waste Land by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19638,9 +19640,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-155.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Rubaiyat of Omar Khayyam by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19668,9 +19670,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-155.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Rubaiyat of Omar Khayyam by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19698,9 +19700,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-156.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Songs of Innocence and of Experience by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19728,9 +19730,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-156.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Songs of Innocence and of Experience by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19758,9 +19760,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-157.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Extraordinary Popular Delusions and the Madness of Crowds by Charles Mackay is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19788,9 +19790,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-157.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Extraordinary Popular Delusions and the Madness of Crowds by Charles Mackay is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19818,9 +19820,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-161.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Mill on the Floss by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19848,9 +19850,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-161.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Mill on the Floss by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19878,9 +19880,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-164.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Mayor of Casterbridge by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19908,9 +19910,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-164.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Mayor of Casterbridge by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19938,9 +19940,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-167.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Tenant of Wildfell Hall by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19968,9 +19970,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-167.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Tenant of Wildfell Hall by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -19998,9 +20000,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-168.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Villette by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20028,9 +20030,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-168.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Villette by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20058,9 +20060,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-169.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "North and South by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20088,9 +20090,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-169.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "North and South by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20118,9 +20120,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-17.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Anne of Green Gables by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20148,9 +20150,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-17.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Anne of Green Gables by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20178,9 +20180,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-170.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Cranford by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20208,9 +20210,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-170.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Cranford by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20238,9 +20240,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-172.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Hard Times by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20268,9 +20270,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-172.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Hard Times by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20298,9 +20300,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-173.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Pickwick Papers by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20328,9 +20330,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-173.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Pickwick Papers by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20358,9 +20360,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-174.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Nicholas Nickleby by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20388,9 +20390,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-174.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Nicholas Nickleby by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20418,9 +20420,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-175.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Our Mutual Friend by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20448,9 +20450,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-175.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Our Mutual Friend by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20478,9 +20480,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-176.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Portrait of a Lady by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20508,9 +20510,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-176.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Portrait of a Lady by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20538,9 +20540,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-177.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Ambassadors by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20568,9 +20570,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-177.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Ambassadors by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20598,9 +20600,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-178.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Daisy Miller by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20628,9 +20630,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-178.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Daisy Miller by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20658,9 +20660,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-18.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Notes on Nursing & Health by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20688,9 +20690,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-18.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Notes on Nursing & Health by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20718,9 +20720,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-181.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Ethan Frome by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20748,9 +20750,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-181.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Ethan Frome by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20778,9 +20780,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-182.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "My Antonia by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20808,9 +20810,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-182.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "My Antonia by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20838,9 +20840,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-183.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "O Pioneers! by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20868,9 +20870,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-183.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "O Pioneers! by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20898,9 +20900,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-184.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Awakening by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20928,9 +20930,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-184.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Awakening by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20958,9 +20960,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-185.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Red Badge of Courage by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -20988,9 +20990,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-185.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Red Badge of Courage by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21018,9 +21020,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-186.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Life on the Mississippi by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21048,9 +21050,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-186.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Life on the Mississippi by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21078,9 +21080,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-187.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Innocents Abroad by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21108,9 +21110,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-187.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Innocents Abroad by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21138,9 +21140,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-188.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Modest Proposal by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21165,9 +21167,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-188.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Modest Proposal by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21192,9 +21194,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-19.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Self-Reliance & Essays by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21222,9 +21224,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-19.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Self-Reliance & Essays by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21252,9 +21254,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-191.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Moll Flanders by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21282,9 +21284,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-191.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Moll Flanders by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21312,9 +21314,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-192.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Journal of the Plague Year by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21342,9 +21344,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-192.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Journal of the Plague Year by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21372,9 +21374,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-193.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The History of Tom Jones, a Foundling by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21402,9 +21404,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-193.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The History of Tom Jones, a Foundling by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21432,9 +21434,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-194.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Life and Opinions of Tristram Shandy, Gentleman by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21462,9 +21464,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-194.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Life and Opinions of Tristram Shandy, Gentleman by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21492,9 +21494,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-195.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Evelina by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21522,9 +21524,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-195.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Evelina by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21552,9 +21554,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-198.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Monk: A Romance by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21582,9 +21584,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-198.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Monk: A Romance by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21612,9 +21614,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-199.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Pilgrim's Progress by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21642,9 +21644,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-199.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Pilgrim's Progress by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21672,9 +21674,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-200.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Ivanhoe by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21702,9 +21704,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-200.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Ivanhoe by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21732,9 +21734,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-201.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Rob Roy by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21762,9 +21764,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-201.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Rob Roy by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21792,9 +21794,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-202.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Last of the Mohicans by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21822,9 +21824,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-202.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Last of the Mohicans by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21852,9 +21854,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-203.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Deerslayer by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21882,9 +21884,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-203.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Deerslayer by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21912,9 +21914,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-204.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Blithedale Romance by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21942,9 +21944,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-204.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Blithedale Romance by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -21972,9 +21974,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-205.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The House of the Seven Gables by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22002,9 +22004,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-205.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The House of the Seven Gables by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22032,9 +22034,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-206.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Uncle Tom's Cabin by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22062,9 +22064,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-206.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Uncle Tom's Cabin by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22092,9 +22094,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-207.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Bartleby, the Scrivener by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22122,9 +22124,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-207.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Bartleby, the Scrivener by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22152,9 +22154,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-208.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Piazza Tales by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22182,9 +22184,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-208.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Piazza Tales by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22212,9 +22214,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-209.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Typee: A Peep at Polynesian Life by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22242,9 +22244,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-209.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Typee: A Peep at Polynesian Life by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22272,9 +22274,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-211.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Secret Agent by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22302,9 +22304,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-211.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Secret Agent by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22332,9 +22334,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-212.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Poems by Emily Dickinson by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22362,9 +22364,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-212.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Poems by Emily Dickinson by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22392,9 +22394,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-213.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Shakespeare's Sonnets by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22422,9 +22424,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-213.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Shakespeare's Sonnets by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22452,9 +22454,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-216.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Utopia by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22482,9 +22484,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-216.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Utopia by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22512,9 +22514,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-217.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Women in Love by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22542,9 +22544,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-217.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Women in Love by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22572,9 +22574,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-218.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Sons and Lovers by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22602,9 +22604,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-218.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Sons and Lovers by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22632,9 +22634,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-219.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Howard's End by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22662,9 +22664,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-219.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Howard's End by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22692,9 +22694,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-22.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Hungry Stones & Kabuliwala by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22722,9 +22724,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-22.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Hungry Stones & Kabuliwala by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22752,9 +22754,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-220.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Room with a View by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22782,9 +22784,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-220.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Room with a View by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22812,9 +22814,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-221.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Of Human Bondage by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22842,9 +22844,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-221.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Of Human Bondage by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22872,9 +22874,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-222.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Moon and Sixpence by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22902,9 +22904,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-222.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Moon and Sixpence by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22932,9 +22934,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-227.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Discourse on the Method of Rightly Conducting One's Reason by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22962,9 +22964,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-227.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Discourse on the Method of Rightly Conducting One's Reason by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -22992,9 +22994,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-228.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Iron Heel by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23022,9 +23024,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-228.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Iron Heel by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23052,9 +23054,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-229.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Herland by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23082,9 +23084,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-229.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Herland by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23112,9 +23114,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-23.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "On Liberty by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23142,9 +23144,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-23.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "On Liberty by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23172,9 +23174,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-230.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Looking Backward: 2000 to 1887 by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23202,9 +23204,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-230.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Looking Backward: 2000 to 1887 by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23232,9 +23234,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-24.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Gitanjali by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23262,9 +23264,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-24.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Gitanjali by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23292,9 +23294,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-25.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Seven Lamps of Architecture by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23322,9 +23324,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-25.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Seven Lamps of Architecture by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23352,9 +23354,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-26.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Emile, or On Education by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23382,9 +23384,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-26.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Emile, or On Education by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23412,9 +23414,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-3.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Bhagavad Gita by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23442,9 +23444,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-3.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Bhagavad Gita by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23472,9 +23474,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-55.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Les Miserables by Victor Hugo is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23502,9 +23504,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-55.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Les Miserables by Victor Hugo is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23532,9 +23534,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-66.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Prince and the Pauper by Mark Twain is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23562,9 +23564,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-66.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Prince and the Pauper by Mark Twain is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23592,9 +23594,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-68.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Walden, and On The Duty Of Civil Disobedience by Henry David Thoreau is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23622,9 +23624,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-68.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Walden, and On The Duty Of Civil Disobedience by Henry David Thoreau is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23652,9 +23654,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-69.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Thus Spake Zarathustra by Friedrich Nietzsche is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23682,9 +23684,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-69.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Thus Spake Zarathustra by Friedrich Nietzsche is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23712,9 +23714,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-7.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Pro Git & Open Source Engineering by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23742,9 +23744,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-7.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Pro Git & Open Source Engineering by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23772,9 +23774,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-73.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Divine Comedy by Dante Alighieri is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23802,9 +23804,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-73.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Divine Comedy by Dante Alighieri is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23832,9 +23834,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-75.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Beowulf by Francis Barton Gummere is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23862,9 +23864,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-75.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Beowulf by Francis Barton Gummere is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23892,9 +23894,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-76.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Aeneid by Virgil is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23922,9 +23924,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-76.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Aeneid by Virgil is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23952,9 +23954,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-77.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Metamorphoses by Ovid is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -23982,9 +23984,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-77.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Metamorphoses by Ovid is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24012,9 +24014,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-79.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Peter Pan by J. M. Barrie is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24042,9 +24044,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-79.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Peter Pan by J. M. Barrie is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24072,9 +24074,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-8.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Raja Yoga & Karma Yoga by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24102,9 +24104,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-8.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Raja Yoga & Karma Yoga by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24132,9 +24134,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-80.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Secret Garden by Frances Hodgson Burnett is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24162,9 +24164,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-80.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Secret Garden by Frances Hodgson Burnett is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24192,9 +24194,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-81.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Little Princess by Frances Hodgson Burnett is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24222,9 +24224,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-81.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Little Princess by Frances Hodgson Burnett is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24252,9 +24254,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-87.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Romeo and Juliet by William Shakespeare is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24282,9 +24284,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-87.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Romeo and Juliet by William Shakespeare is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24312,9 +24314,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-88.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Macbeth by William Shakespeare is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24342,9 +24344,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-88.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Macbeth by William Shakespeare is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24372,9 +24374,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-89.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Othello by William Shakespeare is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24402,9 +24404,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-89.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Othello by William Shakespeare is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24432,9 +24434,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-90.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "King Lear by William Shakespeare is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24462,9 +24464,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-90.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "King Lear by William Shakespeare is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24492,9 +24494,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-91.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Midsummer Night's Dream by William Shakespeare is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24522,9 +24524,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-91.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Midsummer Night's Dream by William Shakespeare is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24552,9 +24554,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-92.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Tempest by William Shakespeare is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24582,9 +24584,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-92.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Tempest by William Shakespeare is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24612,9 +24614,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-93.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Pygmalion by George Bernard Shaw is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24642,9 +24644,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-93.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Pygmalion by George Bernard Shaw is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24672,9 +24674,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-94.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Doll's House by Henrik Ibsen is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24702,9 +24704,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-94.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Doll's House by Henrik Ibsen is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24732,9 +24734,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-99.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Tarzan of the Apes by Edgar Rice Burroughs is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24762,9 +24764,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-free-99.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Tarzan of the Apes by Edgar Rice Burroughs is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24792,9 +24794,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-10.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Up from Slavery by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24822,9 +24824,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-10.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Up from Slavery by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24852,9 +24854,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-15.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Book of Five Rings & Samurai Classics by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24882,9 +24884,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-15.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Book of Five Rings & Samurai Classics by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24912,9 +24914,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-18.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Science of Being Well by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24942,9 +24944,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-18.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Science of Being Well by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -24972,9 +24974,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-21.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Letters & Discourses of the Stoics by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25002,9 +25004,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-21.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Letters & Discourses of the Stoics by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25032,9 +25034,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-22.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Home and the World by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25062,9 +25064,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-22.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Home and the World by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25092,9 +25094,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-23.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Common Law by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25122,9 +25124,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-23.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Common Law by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25152,9 +25154,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-24.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Leaves of Grass by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25182,9 +25184,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-24.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Leaves of Grass by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25212,9 +25214,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-25.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Ten Books on Architecture by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25242,9 +25244,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-25.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Ten Books on Architecture by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25272,9 +25274,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-26.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Montessori Method by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25302,9 +25304,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-26.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Montessori Method by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25332,9 +25334,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-28.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Travels of Marco Polo by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25362,9 +25364,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-28.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Travels of Marco Polo by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25392,9 +25394,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-3.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Ramayana and Mahabharata by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25422,9 +25424,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-3.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Ramayana and Mahabharata by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25452,9 +25454,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-30.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Hamlet by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25482,9 +25484,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-30.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Hamlet by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25512,9 +25514,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-31.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Victorious Attitude by Orison Swett Marden is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25542,9 +25544,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-31.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Victorious Attitude by Orison Swett Marden is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25572,9 +25574,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-32.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Science of Being Great by Wallace D. Wattles is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25602,9 +25604,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-32.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Science of Being Great by Wallace D. Wattles is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25632,9 +25634,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-35.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Principles of Psychology by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25662,9 +25664,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-35.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Principles of Psychology by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25692,9 +25694,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-36.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A General Introduction to Psychoanalysis by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25722,9 +25724,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-36.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A General Introduction to Psychoanalysis by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25752,9 +25754,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-37.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Totem and Taboo by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25782,9 +25784,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-37.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Totem and Taboo by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25812,9 +25814,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-38.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Foundation Stones to Happiness and Success by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25842,9 +25844,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-38.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Foundation Stones to Happiness and Success by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25872,9 +25874,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-39.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Psychology of the Unconscious by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25902,9 +25904,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-39.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Psychology of the Unconscious by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25932,9 +25934,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-40.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Above Life's Turmoil by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25962,9 +25964,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-40.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Above Life's Turmoil by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -25992,9 +25994,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-41.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Fourteen Lessons in Yogi Philosophy and Oriental Occultism by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26022,9 +26024,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-41.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Fourteen Lessons in Yogi Philosophy and Oriental Occultism by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26052,9 +26054,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-43.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Holy Science by Swami Sri Yukteswar Giri is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26082,9 +26084,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-43.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Holy Science by Swami Sri Yukteswar Giri is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26112,9 +26114,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-44.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Thoughts Are Things by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26142,9 +26144,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-44.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Thoughts Are Things by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26172,9 +26174,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-45.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Thought Vibration or the Law of Attraction in the Thought World by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26202,9 +26204,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-45.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Thought Vibration or the Law of Attraction in the Thought World by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26232,9 +26234,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-46.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Kwaidan: Stories and Studies of Strange Things by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26262,9 +26264,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-46.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Kwaidan: Stories and Studies of Strange Things by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26292,9 +26294,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-47.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Glimpses of Unfamiliar Japan by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26322,9 +26324,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-47.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Glimpses of Unfamiliar Japan by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26352,9 +26354,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-48.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "On War by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26382,9 +26384,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-48.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "On War by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26412,9 +26414,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-50.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Influence of Sea Power Upon History by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26442,9 +26444,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-50.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Influence of Sea Power Upon History by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26472,9 +26474,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-51.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Democracy in America by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26502,9 +26504,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-51.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Democracy in America by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26532,9 +26534,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-52.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "On the Principles of Political Economy and Taxation by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26562,9 +26564,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-52.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "On the Principles of Political Economy and Taxation by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26592,9 +26594,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-53.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Economic Consequences of the Peace by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26622,9 +26624,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-53.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Economic Consequences of the Peace by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26652,9 +26654,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-54.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Progress and Poverty by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26682,9 +26684,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-54.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Progress and Poverty by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26712,9 +26714,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-55.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Other People's Money and How the Bankers Use It by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26742,9 +26744,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-55.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Other People's Money and How the Bankers Use It by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26772,9 +26774,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-56.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Art and Science of Personal Magnetism by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26802,9 +26804,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-56.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Art and Science of Personal Magnetism by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26832,9 +26834,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-57.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Empire of Business by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26862,9 +26864,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-57.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Empire of Business by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26892,9 +26894,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-58.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "My Life and Work by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26922,9 +26924,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-58.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "My Life and Work by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26952,9 +26954,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-6.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Mysterious Affair at Styles by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -26982,9 +26984,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-6.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Mysterious Affair at Styles by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27012,9 +27014,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-62.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Letters from a Self-Made Merchant to His Son by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27042,9 +27044,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-62.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Letters from a Self-Made Merchant to His Son by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27072,9 +27074,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-63.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Self-Help; with Illustrations of Conduct and Perseverance by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27102,9 +27104,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-63.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Self-Help; with Illustrations of Conduct and Perseverance by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27132,9 +27134,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-64.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Character by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27162,9 +27164,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-64.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Character by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27192,9 +27194,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-65.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Art of Money Getting; or, Golden Rules for Making Money by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27222,9 +27224,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-65.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Art of Money Getting; or, Golden Rules for Making Money by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27252,9 +27254,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-66.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Principles of Scientific Management by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27282,9 +27284,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-66.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Principles of Scientific Management by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27312,9 +27314,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-67.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Nostromo: A Tale of the Seaboard by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27342,9 +27344,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-67.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Nostromo: A Tale of the Seaboard by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27372,9 +27374,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-68.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Under Western Eyes by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27402,9 +27404,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-68.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Under Western Eyes by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27432,9 +27434,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-69.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Praise of Folly by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27462,9 +27464,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-69.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Praise of Folly by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27492,9 +27494,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-7.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Eloquent JavaScript by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27522,9 +27524,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-7.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Eloquent JavaScript by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27552,9 +27554,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-72.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Analysis of Mind by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27582,9 +27584,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-72.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Analysis of Mind by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27612,9 +27614,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-73.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Tractatus Logico-Philosophicus by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27642,9 +27644,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-73.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Tractatus Logico-Philosophicus by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27672,9 +27674,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-75.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Critique of Pure Reason by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27702,9 +27704,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-75.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Critique of Pure Reason by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27732,9 +27734,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-76.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Martin Eden by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27762,9 +27764,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-76.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Martin Eden by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27792,9 +27794,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-77.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Ethics by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27822,9 +27824,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-77.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Ethics by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27852,9 +27854,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-78.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "An Essay Concerning Human Understanding by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27882,9 +27884,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-78.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "An Essay Concerning Human Understanding by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27912,9 +27914,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-79.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Treatise of Human Nature by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27942,9 +27944,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-79.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Treatise of Human Nature by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -27972,9 +27974,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-9.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Wealth of Nations by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28002,9 +28004,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/book-paid-9.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Wealth of Nations by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28030,11 +28032,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1514,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-1.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Planet Comics by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28060,11 +28062,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1514,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-1.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Planet Comics by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28090,11 +28092,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1208,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-10.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Rocketman by Harry 'A' Chesler is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28120,11 +28122,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1208,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-10.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Rocketman by Harry 'A' Chesler is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28150,11 +28152,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1622,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-100.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Sita Sings the Blues: Graphic Vignettes by Nina Paley is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28180,11 +28182,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1622,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-100.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Sita Sings the Blues: Graphic Vignettes by Nina Paley is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28210,11 +28212,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1791,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-11.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Spaceman by Harvey Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28240,11 +28242,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1791,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-11.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Spaceman by Harvey Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28270,11 +28272,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1816,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-12.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Flying Saucers by Dell Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28300,11 +28302,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1816,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-12.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Flying Saucers by Dell Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28330,11 +28332,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1700,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-13.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Atomic War! by Ace Magazines is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28360,11 +28362,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1700,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-13.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Atomic War! by Ace Magazines is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28390,11 +28392,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1742,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-14.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The Beyond: Space Chronicles by Ace Magazines is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28420,11 +28422,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1742,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-14.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The Beyond: Space Chronicles by Ace Magazines is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28450,11 +28452,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1751,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-15.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Flash Gordon: Vintage Daily Strips by Alex Raymond is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28480,11 +28482,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1751,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-15.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Flash Gordon: Vintage Daily Strips by Alex Raymond is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28510,11 +28512,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1942,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-16.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Chamber of Chills by Harvey Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28540,11 +28542,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1942,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-16.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Chamber of Chills by Harvey Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28570,11 +28572,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1812,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-17.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Frankenstein: Dick Briefer Series by Dick Briefer / Prize Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28600,11 +28602,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1812,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-17.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Frankenstein: Dick Briefer Series by Dick Briefer / Prize Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28630,11 +28632,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1605,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-18.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Adventures into the Unknown by American Comics Group is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28660,11 +28662,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1605,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-18.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Adventures into the Unknown by American Comics Group is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28690,11 +28692,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1357,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-19.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Dark Mysteries by Master Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28720,11 +28722,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1357,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-19.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Dark Mysteries by Master Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28750,11 +28752,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1774,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-2.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Space Detective by Avon Periodicals is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28780,11 +28782,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1774,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-2.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Space Detective by Avon Periodicals is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28810,11 +28812,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1993,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-20.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Haunted Thrills by Star Publications is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28840,11 +28842,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1993,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-20.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Haunted Thrills by Star Publications is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28870,11 +28872,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1666,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-21.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Tomb of Terror by Harvey Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28900,11 +28902,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1666,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-21.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Tomb of Terror by Harvey Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28930,11 +28932,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1544,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-22.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Ghost Comics by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28960,11 +28962,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1544,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-22.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Ghost Comics by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -28990,11 +28992,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1415,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-23.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Web of Mystery by Ace Magazines is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29020,11 +29022,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1415,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-23.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Web of Mystery by Ace Magazines is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29050,11 +29052,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1266,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-24.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Baffling Mysteries by Ace Magazines is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29080,11 +29082,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1266,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-24.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Baffling Mysteries by Ace Magazines is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29110,11 +29112,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1520,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-25.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Voodoo by Farrell Publications is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29140,11 +29142,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1520,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-25.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Voodoo by Farrell Publications is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29170,11 +29172,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1275,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-26.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The Thing! by Charlton Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29200,11 +29202,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1275,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-26.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The Thing! by Charlton Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29230,11 +29232,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1772,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-27.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Strange Terrors by St. John Publishing is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29260,11 +29262,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1772,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-27.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Strange Terrors by St. John Publishing is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29290,11 +29292,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1927,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-28.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Tales of Horror by Toby Press is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29320,11 +29322,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1927,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-28.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Tales of Horror by Toby Press is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29350,11 +29352,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1379,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-29.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Witches Tales by Harvey Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29380,11 +29382,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1379,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-29.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Witches Tales by Harvey Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29410,11 +29412,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1603,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-3.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Mystery in Space by Quality Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29440,11 +29442,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1603,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-3.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Mystery in Space by Quality Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29470,11 +29472,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1939,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-30.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Mysterious Adventures by Story Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29500,11 +29502,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1939,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-30.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Mysterious Adventures by Story Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29530,11 +29532,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1921,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-31.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Crime Does Not Pay by Lev Gleason Publications is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29560,11 +29562,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1921,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-31.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Crime Does Not Pay by Lev Gleason Publications is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29590,11 +29592,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1319,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-32.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Justice Traps the Guilty by Simon & Kirby / Prize is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29620,11 +29622,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1319,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-32.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Justice Traps the Guilty by Simon & Kirby / Prize is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29650,11 +29652,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1896,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-33.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Headline Comics: Police Casework by Simon & Kirby / Prize is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29680,11 +29682,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1896,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-33.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Headline Comics: Police Casework by Simon & Kirby / Prize is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29710,11 +29712,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1719,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-34.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Crime SuspenStories: Golden Run by EC Comics / Fables is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29740,11 +29742,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1719,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-34.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Crime SuspenStories: Golden Run by EC Comics / Fables is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29770,11 +29772,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1978,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-35.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Lawbreakers Always Lose by Timely / Marvel Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29800,11 +29802,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1978,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-35.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Lawbreakers Always Lose by Timely / Marvel Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29830,11 +29832,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1203,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-36.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Gangsters Can't Win by D.S. Publishing is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29860,11 +29862,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1203,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-36.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Gangsters Can't Win by D.S. Publishing is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29890,11 +29892,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1382,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-37.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Underworld by D.S. Publishing is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29920,11 +29922,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1382,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-37.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Underworld by D.S. Publishing is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29950,11 +29952,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1842,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-38.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Murder Incorporated by Fox Feature Syndicate is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -29980,11 +29982,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1842,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-38.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Murder Incorporated by Fox Feature Syndicate is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30010,11 +30012,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1465,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-39.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "True Crime Comics by Magazine Enterprises is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30040,11 +30042,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1465,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-39.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "True Crime Comics by Magazine Enterprises is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30070,11 +30072,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1452,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-4.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Captain Science by Youthful Magazines is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30100,11 +30102,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1452,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-4.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Captain Science by Youthful Magazines is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30130,11 +30132,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1629,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-40.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Official True Crime Cases by Marvel / Atlas is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30160,11 +30162,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1629,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-40.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Official True Crime Cases by Marvel / Atlas is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30190,11 +30192,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1244,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-41.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Crime and Punishment: The Law by Lev Gleason Publications is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30220,11 +30222,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1244,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-41.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Crime and Punishment: The Law by Lev Gleason Publications is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30250,11 +30252,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1511,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-42.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "All-True Crime Cases by Timely / Marvel is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30280,11 +30282,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1511,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-42.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "All-True Crime Cases by Timely / Marvel is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30310,11 +30312,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1628,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-43.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Manhunt by Magazine Enterprises is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30340,11 +30342,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1628,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-43.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Manhunt by Magazine Enterprises is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30370,11 +30372,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1424,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-44.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Women Outlaws by Fox Feature Syndicate is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30400,11 +30402,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1424,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-44.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Women Outlaws by Fox Feature Syndicate is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30430,11 +30432,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1336,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-45.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Exposed by D.S. Publishing is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30460,11 +30462,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1336,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-45.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Exposed by D.S. Publishing is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30490,11 +30492,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1317,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-46.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Sheena, Queen of the Jungle by Will Eisner & S.M. Iger is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30520,11 +30522,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1317,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-46.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Sheena, Queen of the Jungle by Will Eisner & S.M. Iger is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30550,11 +30552,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1372,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-47.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Jumbo Comics by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30580,11 +30582,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1372,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-47.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Jumbo Comics by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30610,11 +30612,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1248,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-48.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Jungle Comics by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30640,11 +30642,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1248,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-48.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Jungle Comics by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30670,11 +30672,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1470,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-49.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Rulah, Jungle Goddess by Matt Baker / Fox Feature is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30700,11 +30702,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1470,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-49.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Rulah, Jungle Goddess by Matt Baker / Fox Feature is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30730,11 +30732,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1685,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-5.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Space Squadron by Atlas / Marvel Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30760,11 +30762,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1685,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-5.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Space Squadron by Atlas / Marvel Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30790,11 +30792,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1996,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-50.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Nyoka the Jungle Girl by Fawcett Publications is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30820,11 +30822,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1996,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-50.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Nyoka the Jungle Girl by Fawcett Publications is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30850,11 +30852,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1740,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-51.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Zomba by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30880,11 +30882,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1740,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-51.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Zomba by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30910,11 +30912,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1225,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-52.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Jo-Jo, Congo King by Matt Baker / Fox Feature is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30940,11 +30942,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1225,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-52.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Jo-Jo, Congo King by Matt Baker / Fox Feature is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -30970,11 +30972,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1533,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-53.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "White Princess of the Jungle by Avon Periodicals is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31000,11 +31002,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1533,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-53.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "White Princess of the Jungle by Avon Periodicals is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31030,11 +31032,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1632,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-54.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Taanda: White Savage by Street & Smith is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31060,11 +31062,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1632,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-54.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Taanda: White Savage by Street & Smith is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31090,11 +31092,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1846,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-55.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Tiger Girl by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31120,11 +31122,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1846,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-55.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Tiger Girl by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31150,11 +31152,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1706,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-56.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Lorna, the Jungle Girl by Atlas / Marvel Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31180,11 +31182,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1706,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-56.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Lorna, the Jungle Girl by Atlas / Marvel Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31210,11 +31212,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1249,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-57.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Congo Bill: Golden Age Safari by National / DC Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31240,11 +31242,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1249,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-57.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Congo Bill: Golden Age Safari by National / DC Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31270,11 +31272,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1972,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-58.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Ka'a'nga, Lord of the Jungle by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31300,11 +31302,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1972,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-58.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Ka'a'nga, Lord of the Jungle by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31330,11 +31332,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1214,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-59.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Camilla, Queen of the Lost Empire by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31360,11 +31362,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1214,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-59.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Camilla, Queen of the Lost Empire by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31390,11 +31392,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1977,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-6.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Out of This World by Charlton Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31420,11 +31422,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1977,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-6.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Out of This World by Charlton Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31450,11 +31452,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1952,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-60.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Wambi the Jungle Boy by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31480,11 +31482,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1952,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-60.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Wambi the Jungle Boy by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31510,11 +31512,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1929,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-61.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Phantom Lady by Matt Baker / Fox Feature is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31540,11 +31542,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1929,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-61.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Phantom Lady by Matt Baker / Fox Feature is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31570,11 +31572,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1313,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-62.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Blue Beetle: Dan Garret Origins by Charles Nicholas / Fox is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31600,11 +31602,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1313,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-62.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Blue Beetle: Dan Garret Origins by Charles Nicholas / Fox is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31630,11 +31632,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1961,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-63.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Daredevil Battles Hitler by Charles Biro / Lev Gleason is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31660,11 +31662,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1961,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-63.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Daredevil Battles Hitler by Charles Biro / Lev Gleason is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31690,11 +31692,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1553,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-64.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Black Cat by Al Gabriele / Harvey Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31720,11 +31722,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1553,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-64.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Black Cat by Al Gabriele / Harvey Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31750,11 +31752,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1711,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-65.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The Flame by Will Eisner / Fox Feature is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31780,11 +31782,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1711,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-65.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The Flame by Will Eisner / Fox Feature is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31810,11 +31812,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1721,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-66.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Airboy: Valkyrie & Birdplane by Fred Kida / Hillman is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31840,11 +31842,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1721,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-66.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Airboy: Valkyrie & Birdplane by Fred Kida / Hillman is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31870,11 +31872,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1758,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-67.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Catman Comics by Holyoke Publishing is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31900,11 +31902,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1758,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-67.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Catman Comics by Holyoke Publishing is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31930,11 +31932,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1448,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-68.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Silver Streak Comics by Lev Gleason Publications is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31960,11 +31962,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1448,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-68.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Silver Streak Comics by Lev Gleason Publications is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -31990,11 +31992,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1967,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-69.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The Black Terror by Nedor Publishing is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32020,11 +32022,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1967,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-69.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The Black Terror by Nedor Publishing is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32050,11 +32052,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1691,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-7.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Strange Worlds by Avon Periodicals is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32080,11 +32082,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1691,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-7.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Strange Worlds by Avon Periodicals is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32110,11 +32112,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1242,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-70.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Fighting Yank by Nedor Publishing is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32140,11 +32142,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1242,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-70.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Fighting Yank by Nedor Publishing is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32170,11 +32172,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1525,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-71.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Miss Fury by Tarpé Mills is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32200,11 +32202,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1525,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-71.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Miss Fury by Tarpé Mills is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32230,11 +32232,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1558,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-72.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Captain Marvel Adventures: Golden Age by C.C. Beck / Fawcett is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32260,11 +32262,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1558,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-72.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Captain Marvel Adventures: Golden Age by C.C. Beck / Fawcett is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32290,11 +32292,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1860,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-73.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Spy Smasher by C.C. Beck / Fawcett is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32320,11 +32322,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1860,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-73.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Spy Smasher by C.C. Beck / Fawcett is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32350,11 +32352,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1626,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-74.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The Owl by Frank Thomas / Dell Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32380,11 +32382,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1626,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-74.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The Owl by Frank Thomas / Dell Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32410,11 +32412,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1353,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-75.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Bulletman & Bulletgirl by Fawcett Publications is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32440,11 +32442,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1353,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-75.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Bulletman & Bulletgirl by Fawcett Publications is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32470,11 +32472,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1662,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-76.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Wings Comics: Eagle Squadron by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32500,11 +32502,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1662,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-76.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Wings Comics: Eagle Squadron by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32530,11 +32532,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1739,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-77.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Fight Comics: Tiger Squadron by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32560,11 +32562,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1739,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-77.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Fight Comics: Tiger Squadron by Fiction House is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32590,11 +32592,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1745,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-78.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Black Diamond Western by Lev Gleason is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32620,11 +32622,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1745,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-78.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Black Diamond Western by Lev Gleason is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32650,11 +32652,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1390,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-79.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Robin Hood Tales by Quality Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32680,11 +32682,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1390,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-79.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Robin Hood Tales by Quality Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32710,11 +32712,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1628,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-8.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Space Adventures by Charlton Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32740,11 +32742,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1628,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-8.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Space Adventures by Charlton Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32770,11 +32772,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1228,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-80.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The Black Knight by Toby Press is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32800,11 +32802,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1228,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-80.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The Black Knight by Toby Press is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32830,11 +32832,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1988,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-81.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Pirates Comics by Hillman Periodicals is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32860,11 +32862,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1988,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-81.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Pirates Comics by Hillman Periodicals is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32890,11 +32892,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1670,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-82.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Buccaneers by Quality Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32920,11 +32922,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1670,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-82.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Buccaneers by Quality Comics is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32950,11 +32952,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1822,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-83.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Lorna Doone Illustrated by Classics Illustrated is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -32980,11 +32982,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1822,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-83.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Lorna Doone Illustrated by Classics Illustrated is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33010,11 +33012,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1637,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-84.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "King Arthur & His Knights by Classics Illustrated is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33040,11 +33042,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1637,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-84.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "King Arthur & His Knights by Classics Illustrated is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33070,11 +33072,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1307,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-85.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Ivanhoe: Graphic Illustrated by Classics Illustrated is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33100,11 +33102,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1307,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-85.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Ivanhoe: Graphic Illustrated by Classics Illustrated is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33130,11 +33132,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1722,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-86.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Tagosaku to Mokube no Tokyo Kenbutsu by Rakuten Kitazawa is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33160,11 +33162,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1722,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-86.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Tagosaku to Mokube no Tokyo Kenbutsu by Rakuten Kitazawa is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33190,11 +33192,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1781,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-87.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Tokyo Pakku: Illustrated Satire by Rakuten Kitazawa is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33220,11 +33222,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1781,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-87.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Tokyo Pakku: Illustrated Satire by Rakuten Kitazawa is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33250,11 +33252,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1379,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-88.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Shochan no Boken: The Flying Cap by Katsuichi Kabashima is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33280,11 +33282,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1379,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-88.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Shochan no Boken: The Flying Cap by Katsuichi Kabashima is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33310,11 +33312,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1541,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-89.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Ogon Bat: The Golden Bat by Takeo Nagamatsu is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33340,11 +33342,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1541,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-89.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Ogon Bat: The Golden Bat by Takeo Nagamatsu is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33370,11 +33372,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1646,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-9.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Lars of Mars by Ziff-Davis is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33400,11 +33402,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1646,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-9.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Lars of Mars by Ziff-Davis is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33430,11 +33432,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1813,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-90.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Chameko to Dekoboko by Ippei Okamoto is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33460,11 +33462,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1813,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-90.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Chameko to Dekoboko by Ippei Okamoto is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33490,11 +33492,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1320,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-91.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Hokusai Manga: Master Sketches by Katsushika Hokusai is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33520,11 +33522,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1320,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-91.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Hokusai Manga: Master Sketches by Katsushika Hokusai is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33550,11 +33552,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1724,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-92.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Choju-jinbutsu-giga: The Animal Scrolls by Toba Sojo is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33580,11 +33582,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1724,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-92.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Choju-jinbutsu-giga: The Animal Scrolls by Toba Sojo is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33610,11 +33612,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1687,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-93.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Norakuro: Early Recruit Adventures by Suiho Tagawa is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33640,11 +33642,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1687,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-93.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Norakuro: Early Recruit Adventures by Suiho Tagawa is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33670,11 +33672,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1480,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-94.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Boken Dankichi: Island Explorer by Keizo Shimada is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33700,11 +33702,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1480,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-94.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Boken Dankichi: Island Explorer by Keizo Shimada is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33730,11 +33732,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1635,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-95.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Manga Taro: Early Chronicles by Ippei Okamoto is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33760,11 +33762,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1635,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-95.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Manga Taro: Early Chronicles by Ippei Okamoto is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33790,11 +33792,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1228,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-96.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Pepper&Carrot: The Complete Chronicles by David Revoy is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33820,11 +33822,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1228,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-96.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Pepper&Carrot: The Complete Chronicles by David Revoy is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33850,11 +33852,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1516,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-97.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The Wormworld Saga: The Journey Begins by Daniel Lieske is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33880,11 +33882,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1516,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-97.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The Wormworld Saga: The Journey Begins by Daniel Lieske is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33910,11 +33912,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1359,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-98.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Sintel: The Graphic Novel by Blender Open Foundation is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33940,11 +33942,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1359,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-98.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Sintel: The Graphic Novel by Blender Open Foundation is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -33970,11 +33972,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1694,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-99.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Tears of Steel: Cyberpunk Chronicles by Blender Open Project is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34000,11 +34002,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1694,
     "readingTime": "~5.6 hr",
     "cover": "covers/comic-99.jpg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Tears of Steel: Cyberpunk Chronicles by Blender Open Project is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34030,11 +34032,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1770,
     "readingTime": "~10.3 hr",
     "cover": "covers/fitzgerald-beautiful-and-damned.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Titan Masterwork",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The glittering and tragic descent of Anthony and Gloria Patch, waiting for an inheritance amid cocktails, vanity, and wasted youth in Manhattan.",
     "chapters": [
       {
@@ -34060,11 +34062,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1770,
     "readingTime": "~10.3 hr",
     "cover": "covers/fitzgerald-beautiful-and-damned.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Titan Masterwork",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The glittering and tragic descent of Anthony and Gloria Patch, waiting for an inheritance amid cocktails, vanity, and wasted youth in Manhattan.",
     "chapters": [
       {
@@ -34090,11 +34092,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1930,
     "readingTime": "~6.6 hr",
     "cover": "covers/fitzgerald-this-side-of-paradise.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Titan Masterwork",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The sensation that launched Fitzgerald’s career: Amory Blaine’s romantic and intellectual coming of age at Princeton and the roaring dawn of the 1920s.",
     "chapters": [
       {
@@ -34120,11 +34122,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1930,
     "readingTime": "~6.6 hr",
     "cover": "covers/fitzgerald-this-side-of-paradise.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Titan Masterwork",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The sensation that launched Fitzgerald’s career: Amory Blaine’s romantic and intellectual coming of age at Princeton and the roaring dawn of the 1920s.",
     "chapters": [
       {
@@ -34152,9 +34154,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "logo-seal.svg?v=3",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Untitled Classic by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34182,9 +34184,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "logo-seal.svg?v=3",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Untitled Classic by Author is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34210,11 +34212,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1926,
     "readingTime": "~3.2 hr",
     "cover": "covers/kafka-the-castle.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Titan Masterwork",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The land surveyor K. arrives at a mysterious village, struggling endlessly against an inaccessible, shadowy castle authority.",
     "chapters": [
       {
@@ -34240,11 +34242,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1926,
     "readingTime": "~3.2 hr",
     "cover": "covers/kafka-the-castle.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Titan Masterwork",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The land surveyor K. arrives at a mysterious village, struggling endlessly against an inaccessible, shadowy castle authority.",
     "chapters": [
       {
@@ -34270,11 +34272,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1443,
     "readingTime": "~3.0 hr",
     "cover": "covers/nietzsche-the-antichrist.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Titan Masterwork",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "An uncompromising polemic dissecting the historical corruption of the Christian religion, ressentiment, and pity.",
     "chapters": [
       {
@@ -34300,11 +34302,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1443,
     "readingTime": "~3.0 hr",
     "cover": "covers/nietzsche-the-antichrist.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Titan Masterwork",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "An uncompromising polemic dissecting the historical corruption of the Christian religion, ressentiment, and pity.",
     "chapters": [
       {
@@ -34330,11 +34332,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1505,
     "readingTime": "~4.0 hr",
     "cover": "covers/nietzsche-untimely-meditations.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Titan Masterwork",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Four powerful early cultural essays on David Strauss, the advantages and disadvantages of history for life, Schopenhauer, and Wagner.",
     "chapters": [
       {
@@ -34360,11 +34362,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1505,
     "readingTime": "~4.0 hr",
     "cover": "covers/nietzsche-untimely-meditations.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Titan Masterwork",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Four powerful early cultural essays on David Strauss, the advantages and disadvantages of history for life, Schopenhauer, and Wagner.",
     "chapters": [
       {
@@ -34392,9 +34394,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/10148/pg10148.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Merry Adventures of Robin Hood by Howard Pyle is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34422,9 +34424,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/10148/pg10148.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Merry Adventures of Robin Hood by Howard Pyle is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34452,9 +34454,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/1023/pg1023.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Bleak House by Charles Dickens is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34482,9 +34484,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/1023/pg1023.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Bleak House by Charles Dickens is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34512,9 +34514,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/1079/pg1079.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Life and Opinions of Tristram Shandy by Laurence Sterne is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34542,9 +34544,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/1079/pg1079.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Life and Opinions of Tristram Shandy by Laurence Sterne is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34572,9 +34574,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/11339/pg11339.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Aesop's Fables by Aesop (V.S. Vernon Jones trans.) is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34602,9 +34604,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/11339/pg11339.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Aesop's Fables by Aesop (V.S. Vernon Jones trans.) is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34632,9 +34634,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/11703/pg11703.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Swiss Family Robinson by Johann David Wyss is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34662,9 +34664,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/11703/pg11703.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Swiss Family Robinson by Johann David Wyss is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34692,9 +34694,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/1184/pg1184.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Count of Monte Cristo (Illustrated Edition) by Alexandre Dumas is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34722,9 +34724,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/1184/pg1184.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Count of Monte Cristo (Illustrated Edition) by Alexandre Dumas is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34752,9 +34754,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/11860/pg11860.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Black Beauty by Anna Sewell is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34782,9 +34784,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/11860/pg11860.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Black Beauty by Anna Sewell is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34812,9 +34814,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/12/pg12.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Through the Looking-Glass by Lewis Carroll is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34842,9 +34844,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/12/pg12.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Through the Looking-Glass by Lewis Carroll is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34872,9 +34874,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/1227/pg1227.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Expression of the Emotions in Man and Animals by Charles Darwin is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34902,9 +34904,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/1227/pg1227.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Expression of the Emotions in Man and Animals by Charles Darwin is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34932,9 +34934,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/1260/pg1260.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Jane Eyre (Illustrated Edition) by Charlotte Brontë is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34962,9 +34964,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/1260/pg1260.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Jane Eyre (Illustrated Edition) by Charlotte Brontë is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -34992,9 +34994,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/128/pg128.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Arabian Nights (One Thousand and One Nights) by Andrew Lang (Ed.) is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35022,9 +35024,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/128/pg128.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Arabian Nights (One Thousand and One Nights) by Andrew Lang (Ed.) is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35052,9 +35054,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/1332/pg1332.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Peter Pan in Kensington Gardens by J.M. Barrie is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35082,9 +35084,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/1332/pg1332.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Peter Pan in Kensington Gardens by J.M. Barrie is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35112,9 +35114,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/135/pg135.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Les Misérables (Original Illustrated Edition) by Victor Hugo is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35142,9 +35144,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/135/pg135.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Les Misérables (Original Illustrated Edition) by Victor Hugo is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35172,9 +35174,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/14474/pg14474.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Chemical History of a Candle by Michael Faraday is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35202,9 +35204,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/14474/pg14474.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Chemical History of a Candle by Michael Faraday is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35232,9 +35234,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/14565/pg14565.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Cosmos: A Sketch of a Physical Description of the Universe by Alexander von Humboldt is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35262,9 +35264,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/14565/pg14565.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Cosmos: A Sketch of a Physical Description of the Universe by Alexander von Humboldt is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35292,9 +35294,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/15/pg15.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Moby-Dick; or, The Whale by Herman Melville is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35322,9 +35324,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/15/pg15.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Moby-Dick; or, The Whale by Herman Melville is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35352,9 +35354,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/15491/pg15491.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Micrographia by Robert Hooke is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35382,9 +35384,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/15491/pg15491.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Micrographia by Robert Hooke is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35412,9 +35414,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/16713/pg16713.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Amusements in Mathematics by Henry Ernest Dudeney is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35442,9 +35444,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/16713/pg16713.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Amusements in Mathematics by Henry Ernest Dudeney is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35472,9 +35474,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/16865/pg16865.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Adventures of Pinocchio by Carlo Collodi is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35502,9 +35504,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/16865/pg16865.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Adventures of Pinocchio by Carlo Collodi is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35532,9 +35534,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/bestseller-78.svg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Art of War (Lionel Giles Annotated Edition) by Sun Tzu is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35562,9 +35564,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "covers/bestseller-78.svg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Art of War (Lionel Giles Annotated Edition) by Sun Tzu is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35592,9 +35594,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/18525/pg18525.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Book of Camping and Woodcraft by Horace Kephart is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35622,9 +35624,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/18525/pg18525.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Book of Camping and Woodcraft by Horace Kephart is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35652,9 +35654,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/18614/pg18614.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "At the Back of the North Wind by George MacDonald is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35682,9 +35684,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/18614/pg18614.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "At the Back of the North Wind by George MacDonald is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35712,9 +35714,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/19033/pg19033.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Alice's Adventures in Wonderland by Lewis Carroll is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35742,9 +35744,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/19033/pg19033.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Alice's Adventures in Wonderland by Lewis Carroll is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35772,9 +35774,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/2048/pg2048.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Legend of Sleepy Hollow & Rip Van Winkle by Washington Irving is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35802,9 +35804,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/2048/pg2048.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Legend of Sleepy Hollow & Rip Van Winkle by Washington Irving is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35832,9 +35834,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/22764/pg22764.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "On the Origin of Species by Charles Darwin is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35862,9 +35864,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/22764/pg22764.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "On the Origin of Species by Charles Darwin is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35892,9 +35894,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/236/pg236.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Jungle Book by Rudyard Kipling is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35922,9 +35924,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/236/pg236.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Jungle Book by Rudyard Kipling is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35952,9 +35954,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/2488/pg2488.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Twenty Thousand Leagues Under the Seas by Jules Verne is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -35982,9 +35984,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/2488/pg2488.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Twenty Thousand Leagues Under the Seas by Jules Verne is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36012,9 +36014,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/25438/pg25438.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Astronomy with an Opera-Glass by Garrett P. Serviss is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36042,9 +36044,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/25438/pg25438.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Astronomy with an Opera-Glass by Garrett P. Serviss is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36072,9 +36074,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/27805/pg27805.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Wind in the Willows by Kenneth Grahame is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36102,9 +36104,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/27805/pg27805.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Wind in the Willows by Kenneth Grahame is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36132,9 +36134,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/2781/pg2781.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Just So Stories by Rudyard Kipling is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36162,9 +36164,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/2781/pg2781.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Just So Stories by Rudyard Kipling is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36192,9 +36194,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/27900/pg27900.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Canterbury Puzzles by Henry Ernest Dudeney is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36222,9 +36224,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/27900/pg27900.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Canterbury Puzzles by Henry Ernest Dudeney is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36252,9 +36254,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/28247/pg28247.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "De Revolutionibus / Popular History of Astronomy by Agnes Mary Clerke / Copernicus is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36282,9 +36284,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/28247/pg28247.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "De Revolutionibus / Popular History of Astronomy by Agnes Mary Clerke / Copernicus is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36312,9 +36314,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/30541/pg30541.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Gray's Anatomy (1918 Classic Edition) by Henry Gray is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36342,9 +36344,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/30541/pg30541.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Gray's Anatomy (1918 Classic Edition) by Henry Gray is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36372,9 +36374,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/30580/pg30580.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Red Fairy Book by Andrew Lang is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36402,9 +36404,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/30580/pg30580.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Red Fairy Book by Andrew Lang is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36432,9 +36434,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/30973/pg30973.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "East of the Sun and West of the Moon by P.C. Asbjørnsen & J.E. Moe is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36462,9 +36464,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/30973/pg30973.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "East of the Sun and West of the Moon by P.C. Asbjørnsen & J.E. Moe is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36492,9 +36494,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/32242/pg32242.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Wonder-Book for Girls and Boys by Nathaniel Hawthorne is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36522,9 +36524,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/32242/pg32242.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Wonder-Book for Girls and Boys by Nathaniel Hawthorne is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36552,9 +36554,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/32572/pg32572.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Hans Christian Andersen's Fairy Tales by Hans Christian Andersen is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36582,9 +36584,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/32572/pg32572.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Hans Christian Andersen's Fairy Tales by Hans Christian Andersen is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36612,9 +36614,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/33318/pg33318.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Gold-Bug and Other Tales by Edgar Allan Poe is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36642,9 +36644,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/33318/pg33318.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Gold-Bug and Other Tales by Edgar Allan Poe is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36672,9 +36674,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/33361/pg33361.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Ozma of Oz by L. Frank Baum is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36702,9 +36704,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/33361/pg33361.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Ozma of Oz by L. Frank Baum is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36732,9 +36734,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/33504/pg33504.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Opticks by Sir Isaac Newton is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36762,9 +36764,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/33504/pg33504.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Opticks by Sir Isaac Newton is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36792,9 +36794,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/33870/pg33870.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Chess Fundamentals by José Raúl Capablanca is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36822,9 +36824,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/33870/pg33870.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Chess Fundamentals by José Raúl Capablanca is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36852,9 +36854,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/34339/pg34339.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Princess and the Goblin by George MacDonald is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36882,9 +36884,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/34339/pg34339.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Princess and the Goblin by George MacDonald is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36912,9 +36914,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/36309/pg36309.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Water-Babies by Charles Kingsley is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36942,9 +36944,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/36309/pg36309.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Water-Babies by Charles Kingsley is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -36972,9 +36974,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/3704/pg3704.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Voyage of the Beagle by Charles Darwin is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37002,9 +37004,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/3704/pg3704.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Voyage of the Beagle by Charles Darwin is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37032,9 +37034,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/37106/pg37106.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Little Women by Louisa May Alcott is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37062,9 +37064,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/37106/pg37106.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Little Women by Louisa May Alcott is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37092,9 +37094,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/37364/pg37364.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Second Jungle Book by Rudyard Kipling is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37122,9 +37124,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/37364/pg37364.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Second Jungle Book by Rudyard Kipling is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37152,9 +37154,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/40739/pg40739.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Peter and Wendy (Peter Pan) by J.M. Barrie is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37182,9 +37184,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/40739/pg40739.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Peter and Wendy (Peter Pan) by J.M. Barrie is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37212,9 +37214,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/42671/pg42671.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Pride and Prejudice (Peacock Edition) by Jane Austen is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37242,9 +37244,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/42671/pg42671.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Pride and Prejudice (Peacock Edition) by Jane Austen is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37272,9 +37274,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/43440/pg43440.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Constructive Anatomy by George B. Bridgman is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37302,9 +37304,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/43440/pg43440.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Constructive Anatomy by George B. Bridgman is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37332,9 +37334,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/43936/pg43936.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Wonderful Wizard of Oz by L. Frank Baum is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37362,9 +37364,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/43936/pg43936.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Wonderful Wizard of Oz by L. Frank Baum is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37392,9 +37394,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/48511/pg48511.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Vikram and the Vampire (Baital Pachisi) by Sir Richard F. Burton (Adap.) is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37422,9 +37424,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/48511/pg48511.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Vikram and the Vampire (Baital Pachisi) by Sir Richard F. Burton (Adap.) is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37452,9 +37454,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/5000/pg5000.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Notebooks of Leonardo da Vinci by Leonardo da Vinci (Jean Paul Richter Ed.) is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37482,9 +37484,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/5000/pg5000.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Notebooks of Leonardo da Vinci by Leonardo da Vinci (Jean Paul Richter Ed.) is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37512,9 +37514,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/502/pg502.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Men of Iron by Howard Pyle is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37542,9 +37544,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/502/pg502.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Men of Iron by Howard Pyle is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37572,9 +37574,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/503/pg503.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Blue Fairy Book by Andrew Lang is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37602,9 +37604,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/503/pg503.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Blue Fairy Book by Andrew Lang is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37632,9 +37634,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/5314/pg5314.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Grimms' Fairy Tales by Jacob & Wilhelm Grimm is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37662,9 +37664,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/5314/pg5314.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Grimms' Fairy Tales by Jacob & Wilhelm Grimm is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37692,9 +37694,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/54/pg54.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Marvelous Land of Oz by L. Frank Baum is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37722,9 +37724,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/54/pg54.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Marvelous Land of Oz by L. Frank Baum is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37752,9 +37754,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/5614/pg5614.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "My System (Mein System) by Aron Nimzowitsch is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37782,9 +37784,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/5614/pg5614.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "My System (Mein System) by Aron Nimzowitsch is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37812,9 +37814,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/56562/pg56562.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Kidnapped by Robert Louis Stevenson is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37842,9 +37844,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/56562/pg56562.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Kidnapped by Robert Louis Stevenson is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37872,9 +37874,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/60184/pg60184.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Story of King Arthur and His Knights by Howard Pyle is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37902,9 +37904,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/60184/pg60184.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Story of King Arthur and His Knights by Howard Pyle is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37932,9 +37934,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/62514/pg62514.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Panchatantra (Arthur W. Ryder Translation) by Vishnu Sharma is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37962,9 +37964,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/62514/pg62514.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Panchatantra (Arthur W. Ryder Translation) by Vishnu Sharma is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -37992,9 +37994,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/63207/pg63207.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Boy Electrician by Alfred Powell Morgan is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38022,9 +38024,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/63207/pg63207.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Boy Electrician by Alfred Powell Morgan is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38052,9 +38054,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/6520/pg6520.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Gitanjali & The Crescent Moon by Rabindranath Tagore is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38082,9 +38084,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/6520/pg6520.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Gitanjali & The Crescent Moon by Rabindranath Tagore is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38112,9 +38114,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/65993/pg65993.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Scouting for Boys (1908 Original Edition) by Robert Baden-Powell is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38142,9 +38144,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/65993/pg65993.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Scouting for Boys (1908 Original Edition) by Robert Baden-Powell is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38172,9 +38174,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/67098/pg67098.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Winnie-the-Pooh (1926 Original Edition) by A.A. Milne is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38202,9 +38204,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/67098/pg67098.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Winnie-the-Pooh (1926 Original Edition) by A.A. Milne is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38232,9 +38234,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/67886/pg67886.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Sam Loyd's Cyclopedia of 5000 Puzzles by Sam Loyd is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38262,9 +38264,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/67886/pg67886.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Sam Loyd's Cyclopedia of 5000 Puzzles by Sam Loyd is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38292,9 +38294,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/7128/pg7128.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Indian Fairy Tales by Joseph Jacobs is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38322,9 +38324,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/7128/pg7128.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Indian Fairy Tales by Joseph Jacobs is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38352,9 +38354,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/74/pg74.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Adventures of Tom Sawyer by Mark Twain is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38382,9 +38384,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/74/pg74.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Adventures of Tom Sawyer by Mark Twain is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38412,9 +38414,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/76/pg76.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Adventures of Huckleberry Finn by Mark Twain is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38442,9 +38444,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/76/pg76.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Adventures of Huckleberry Finn by Mark Twain is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38472,9 +38474,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/86/pg86.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Connecticut Yankee in King Arthur's Court by Mark Twain is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38502,9 +38504,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/86/pg86.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "A Connecticut Yankee in King Arthur's Court by Mark Twain is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38532,9 +38534,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/8710/pg8710.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Paradise Lost by John Milton is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38562,9 +38564,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/8710/pg8710.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "Paradise Lost by John Milton is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38592,9 +38594,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/8800/pg8800.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Divine Comedy (Inferno, Purgatorio, Paradiso) by Dante Alighieri is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38622,9 +38624,9 @@ window.__LIREA_MICRO_CATALOG = {
     "cover": "https://www.gutenberg.org/cache/epub/8800/pg8800.cover.medium.jpg",
     "tier": "free",
     "price": "FREE",
-    "strikethroughPrice": "",
+    "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "★ Free Classic Edition",
+    "badge": "Free Masterwork",
     "desc": "The Divine Comedy (Inferno, Purgatorio, Paradiso) by Dante Alighieri is an authentic unabridged edition in the Liréa Books Collection.",
     "chapters": [
       {
@@ -38650,11 +38652,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1752,
     "readingTime": "~7.7 hr",
     "cover": "covers/tolstoy-first-step.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Titan Masterwork",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Tolstoy’s famous essay visiting a slaughterhouse, arguing that self-restraint and vegetarianism are the essential first steps to moral life.",
     "chapters": [
       {
@@ -38680,11 +38682,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1752,
     "readingTime": "~7.7 hr",
     "cover": "covers/tolstoy-first-step.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Titan Masterwork",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Tolstoy’s famous essay visiting a slaughterhouse, arguing that self-restraint and vegetarianism are the essential first steps to moral life.",
     "chapters": [
       {
@@ -38710,11 +38712,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1532,
     "readingTime": "~3.8 hr",
     "cover": "covers/wells-modern-utopia.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Titan Masterwork",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The classic utopian vision of a planetary society governed by a voluntary, disciplined order of intellectual leaders called the Samurai.",
     "chapters": [
       {
@@ -38740,11 +38742,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1532,
     "readingTime": "~3.8 hr",
     "cover": "covers/wells-modern-utopia.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Titan Masterwork",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "The classic utopian vision of a planetary society governed by a voluntary, disciplined order of intellectual leaders called the Samurai.",
     "chapters": [
       {
@@ -38770,11 +38772,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1779,
     "readingTime": "~1.8 hr",
     "cover": "covers/wilde-importance-earnest.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Titan Masterwork",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "A trivial comedy for serious people: Algernon and Jack’s double lives, cucumber sandwiches, and Lady Bracknell’s legendary interrogation.",
     "chapters": [
       {
@@ -38800,11 +38802,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 1779,
     "readingTime": "~1.8 hr",
     "cover": "covers/wilde-importance-earnest.svg",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Titan Masterwork",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "A trivial comedy for serious people: Algernon and Jack’s double lives, cucumber sandwiches, and Lady Bracknell’s legendary interrogation.",
     "chapters": [
       {
@@ -38830,11 +38832,11 @@ window.__LIREA_MICRO_CATALOG = {
     "reviews": 120,
     "readingTime": "~3.1 hr",
     "cover": "covers/bestseller-64.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹0.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "★ Bestseller Edition",
+    "tier": "free",
+    "price": "FREE",
+    "strikethroughPrice": null,
+    "discountTag": "100% Free",
+    "badge": "Free Masterwork",
     "desc": "Mr. Utterson the lawyer was a man of a rugged countenance, that was never lighted by a smile; cold, scanty and embarrassed in discourse; backward in sentiment; lean, long, dusty, dreary, and yet somehow lovable.",
     "chapters": [
       {
