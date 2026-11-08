@@ -368,17 +368,17 @@ function renderCatalogGrid(books) {
         <div class="admin-pcard-author" style="font-size: 0.8rem; font-weight: 600; color: var(--admin-text-muted); margin-bottom: 4px;">${b.author}</div>
         <div class="admin-pcard-sku">${b.pages || 180} pages · ${b.sku || 'LIR-ED-2026'} ${isQuarantined ? '<span style="color:#ef4444;font-weight:700;">· QA</span>' : ''}</div>
         <div class="admin-pcard-locations">
-          <div class="admin-loc-col" title="Price / Tier">
+          <div class="admin-loc-col" title="Retail Price">
             <span class="loc-code">Price</span>
             <span class="loc-qty" style="color: #10b981; font-weight: 700;">${b.price || 'FREE'}</span>
           </div>
-          <div class="admin-loc-col" title="Rating">
+          <div class="admin-loc-col" title="Editorial Rating">
             <span class="loc-code">Rating</span>
-            <span class="loc-qty">★ ${b.rating || '5.0'}</span>
+            <span class="loc-qty">${b.rating || '5.0'} / 5</span>
           </div>
-          <div class="admin-loc-col" title="Active Cloud Sync Sessions">
-            <span class="loc-code">Cloud</span>
-            <span class="loc-qty">${b.cloudSync || 420}</span>
+          <div class="admin-loc-col" title="Page Count">
+            <span class="loc-code">Format</span>
+            <span class="loc-qty">${b.pages || 180} pp</span>
           </div>
         </div>
       </div>
@@ -981,7 +981,7 @@ function initBookEditorModal() {
 
       closeEditBookModal();
 
-      alert(`✓ Edition "${title}" updated successfully!\nBoth Dashboard and Product Description Page (PDP) are synchronized.`);
+      alert(`Edition "${title}" updated successfully!\nBoth Dashboard and Product Description Page (PDP) are synchronized.`);
     });
   }
 

@@ -1061,7 +1061,10 @@
     <!-- ========================================================
          MODAL 2: ADD NEW REAL BOOK EDITION
          ======================================================== -->
-    <div class="admin-modal-backdrop" id="admin-create-modal" hidden>
+    <!-- ========================================================
+         MODAL 1: CREATE NEW BOOK EDITION
+         ======================================================== -->
+    <div class="admin-modal-backdrop" id="admin-create-modal" style="display: none;" hidden>
       <div class="admin-modal-dialog small">
         <div class="admin-modal-form-header">
           <h3 class="admin-modal-title">Publish New Book Edition</h3>
@@ -1078,7 +1081,7 @@
           </div>
           <div class="admin-form-row">
             <div class="admin-form-group half">
-              <label for="book-category-input">Category / Genre</label>
+              <label for="book-category-input">Category</label>
               <select id="book-category-input" class="admin-form-input">
                 <option value="Psychology">Psychology</option>
                 <option value="Self-Help">Self-Help</option>
@@ -1104,13 +1107,14 @@
           </div>
           <div class="admin-modal-actions">
             <button type="button" class="admin-btn-pill-light" id="admin-batch-cancel">Cancel</button>
-            <button type="submit" class="admin-btn-pill-emerald">Publish Edition</button>
+            <button type="submit" class="admin-btn-pill-emerald" style="background: #10b981; color: white; font-weight: 700;">Publish Edition</button>
           </div>
         </form>
       </div>
-    
+    </div>
+
     <!-- ========================================================
-         EDIT BOOK & COVER MODAL (INSIDE ADMIN PANEL)
+         MODAL 2: EDIT BOOK & COVER ARTWORK
          ======================================================== -->
     <div class="admin-modal-backdrop" id="admin-edit-book-modal" style="display: none;" hidden>
       <div class="admin-modal-dialog" style="max-width: 900px; width: 95vw; max-height: 92vh; display: flex; flex-direction: column; padding: 24px; background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: 16px; box-shadow: 0 25px 60px rgba(0,0,0,0.5);">
@@ -1120,8 +1124,8 @@
           <div style="display: flex; align-items: center; gap: 10px;">
             <span id="edit-modal-badge" class="admin-tag-pill green" style="font-family: monospace; font-size: 0.75rem; letter-spacing: 0.5px;">EDITION</span>
             <div>
-              <h3 class="admin-modal-title" style="margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--admin-text-main);">Edit Book &amp; Cover Artwork</h3>
-              <p style="font-size: 0.75rem; color: var(--admin-text-muted); margin: 0;">Update cover artwork, catalog details, pricing, and book description right inside the admin panel</p>
+              <h3 class="admin-modal-title" style="margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--admin-text-main);">Edit Book &amp; Cover</h3>
+              <p style="font-size: 0.75rem; color: var(--admin-text-muted); margin: 0;">Update cover artwork, catalog details, pricing, and book description</p>
             </div>
           </div>
           <button type="button" class="admin-modal-x" id="admin-edit-close-btn" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--admin-text-muted);">&times;</button>
@@ -1145,14 +1149,14 @@
             <!-- Upload File -->
             <div style="display: flex; gap: 8px;">
               <label for="edit-cover-file-input" class="admin-btn-pill-light" style="flex: 1; text-align: center; cursor: pointer; font-size: 0.75rem; padding: 7px 10px; border-radius: 8px; background: var(--admin-surface-subtle); border: 1px solid var(--admin-border);">
-                📁 Upload Local Cover
+                Upload Local Cover
               </label>
               <input type="file" id="edit-cover-file-input" accept="image/*" style="display: none;">
             </div>
 
             <!-- Curated Alternative Editions -->
             <div>
-              <label style="font-size: 0.75rem; font-weight: 600; color: var(--admin-text-muted); display: block; margin-bottom: 6px;">Click Any Alternate Cover to Apply:</label>
+              <label style="font-size: 0.75rem; font-weight: 600; color: var(--admin-text-muted); display: block; margin-bottom: 6px;">Select Alternate Cover:</label>
               <div id="edit-cover-alternates-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
                 <!-- dynamic options populated by JS -->
               </div>
@@ -1221,12 +1225,12 @@
         <div class="admin-modal-actions" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--admin-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
           <div>
             <button type="button" class="admin-btn-pill-light" id="edit-book-copy-cmd-btn" style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem;">
-              <span>📋 Copy CLI Sync Command</span>
+              <span>Copy CLI Sync Command</span>
             </button>
           </div>
           <div style="display: flex; gap: 8px;">
             <button type="button" class="admin-btn-pill-light" id="admin-edit-cancel-btn">Cancel</button>
-            <button type="button" class="admin-btn-pill-emerald" id="admin-edit-save-btn" style="font-weight: 700; background: #10b981; color: white; padding: 8px 18px; border-radius: 8px;">Save Changes to Catalog</button>
+            <button type="button" class="admin-btn-pill-emerald" id="admin-edit-save-btn" style="font-weight: 700; background: #10b981; color: white; padding: 8px 18px; border-radius: 8px;">Save Changes</button>
           </div>
         </div>
       </div>
