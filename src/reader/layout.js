@@ -26,12 +26,12 @@ export function computeResponsiveLayout(containerWidth, containerHeight, userScr
   // 2. Tablet portrait (aspect ratio < 1.15) -> Single page
   // 3. Tablet landscape & Desktop (width >= 760 && aspect >= 1.15) -> Two-page spread
   // 4. Ultra-wide screens (width > 1600) -> Two-page spread, centered with capped max width (1440px)
-  const isTwoPage = width >= 760 && aspectRatio >= 1.15;
+  // Laptop, tablet, and big screen sizes (width >= 680): ALWAYS two-page spread
+  // Mobile devices (width < 680): Single page full
+  const isTwoPage = width >= 680;
   const spreadLayout = isTwoPage ? 'spread' : 'single';
 
-  const maxContentWidth = isTwoPage
-    ? Math.min(1440, width - 48) // Cap ultra-wide spread width to 1440px
-    : Math.min(760, width - 32);  // Cap single page width to 760px
+  const maxContentWidth = width;
 
   return {
     spreadLayout,

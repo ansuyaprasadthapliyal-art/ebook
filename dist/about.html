@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Mandatory Authentication Route Guard -->
+  <script>
+    (function () {
+      function checkAuth() {
+        try {
+          var raw = localStorage.getItem('lirea_active_google_account_v1') || 
+                    localStorage.getItem('lirea_google_user_v1') || 
+                    localStorage.getItem('lirea_current_user');
+          if (!raw) return false;
+          var u = JSON.parse(raw);
+          return Boolean(u && u.email && u.email !== 'reader@lirea.local' && u.email.indexOf('@') !== -1);
+        } catch (e) {
+          return false;
+        }
+      }
+      if (!checkAuth()) {
+        window.location.replace('/?auth=required');
+      }
+    })();
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liréa Books</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    :root {
+      --bg-editorial: #fcfbf9;
+      --text-editorial-title: #0f172a;
+      --text-editorial-body: #334155;
+      --accent-teal: #0d9488;
+    }
+    body {
+      background: #f8fafc;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .fullpage-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .fullpage-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .fullpage-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+    }
+    .fullpage-brand-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: #0f172a;
+    }
+    .fullpage-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .fullpage-nav-link {
+      color: #64748b;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .fullpage-nav-link:hover, .fullpage-nav-link.active {
+      color: #0d9488;
+    }
+    .fullpage-return-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .fullpage-return-btn:hover {
+      background: #0d9488;
+      transform: translateY(-1px);
+    }
+    .editorial-container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 24px 100px 24px;
+      box-sizing: border-box;
+      flex: 1;
+    }
+    .editorial-header {
+      margin-bottom: 48px;
+      text-align: left;
+    }
+    .editorial-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(13, 148, 136, 0.08);
+      color: #0d9488;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+    }
+    .editorial-title {
+      font-family: 'Cinzel', 'Cinzel Decorative', Georgia, serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.18;
+      color: #0f172a;
+      margin: 0 0 16px 0;
+      letter-spacing: -0.01em;
+    }
+    .editorial-lead {
+      font-family: 'Bookerly', 'Merriweather', Georgia, serif;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: #475569;
+      margin: 0;
+    }
+    .editorial-chapter {
+      margin-bottom: 38px;
+    }
+    .editorial-chapter-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0d9488;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .editorial-chapter-p {
+      font-family: 'Bookerly', 'Merriweather', 'Lora', Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #334155;
+      margin: 0;
+    }
+    .editorial-divider {
+      height: 1px;
+      background: rgba(0, 0, 0, 0.08);
+      margin: 48px 0 36px 0;
+    }
+    .editorial-sig-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 48px;
+    }
+    .editorial-sig-img {
+      height: 56px;
+      width: auto;
+      max-width: 170px;
+      -o-object-fit: contain;
+         object-fit: contain;
+      margin-bottom: 10px;
+      filter: contrast(1.1);
+    }
+    .editorial-author-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+    .editorial-author-title {
+      font-size: 0.86rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+    .editorial-cta-box {
+      background: #041f1e;
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 40px;
+      box-shadow: 0 20px 40px -10px rgba(4, 31, 30, 0.3);
+    }
+    .editorial-cta-text h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      margin: 0 0 6px 0;
+      color: #ffffff;
+    }
+    .editorial-cta-text p {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .editorial-cta-btn {
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: #0d9488;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .editorial-cta-btn:hover {
+      background: #14b8a6;
+      transform: translateY(-2px);
+    }
+    .fullpage-footer {
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      background: #ffffff;
+      padding: 30px 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .fullpage-footer a {
+      color: #0d9488;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    .fullpage-footer a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 640px) {
+      .fullpage-nav-links { display: none; }
+      .editorial-title { font-size: 2.1rem; }
+      .editorial-cta-box { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
+      .editorial-container { padding: 36px 20px 60px 20px; }
+    }
+  
+    /* Hide scrollbars globally */
+    html, body, * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+    html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+  </style>
+  <meta name="apple-mobile-web-app-title" content="Liréa Books">
+  <meta name="application-name" content="Liréa Books">
+  <link rel="manifest" href="/manifest.json?v=5">
+</head>
+<body>
+  <nav class="fullpage-nav">
+    <a href="/" class="fullpage-brand">
+      <img src="/assets/logo-seal-pWSWcVnG.svg?v=3" alt="Liréa Books">
+      <span class="fullpage-brand-title">Liréa Books</span>
+    </a>
+    <div class="fullpage-nav-links">
+      <a href="/" class="fullpage-nav-link">Home</a>
+      <a href="/about.html" class="fullpage-nav-link active">About</a>
+      <a href="/contact.html" class="fullpage-nav-link">Contact</a>
+      <a href="/privacy.html" class="fullpage-nav-link">Privacy</a>
+    </div>
+    <a href="/" class="fullpage-return-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      <span>Enter Sanctuary</span>
+    </a>
+  </nav>
+
+  <main class="editorial-container">
+    <header class="editorial-header">
+      <div class="editorial-badge">Founder&apos;s Manifesto &bull; Vision</div>
+      <h1 class="editorial-title">The Sacred Art of Deep Reading</h1>
+      <p class="editorial-lead">Why we built an ambient, distraction-free digital sanctuary for literature, contemplation, and human focus.</p>
+    </header>
+
+    <article>
+      <div class="editorial-chapter">
+        <div class="editorial-chapter-num">01 The Lost Art of Deep Reading</div>
+        <p class="editorial-chapter-p">
+          We spend our lives navigating an internet that trades contemplation for stimulation. Every screen is engineered to interrupt, every feed optimized to scatter our attention across fleeting fragments. Rather than cultivating understanding, modern platforms overwhelm you with notifications, intrusive algorithms, and endless noise. Literature, philosophy, and human thought demand space to breathe. We asked ourselves: why should reading a timeless book feel like navigating another chaotic, algorithmic webpage?
+        </p>
+      </div>
+
+      <div class="editorial-chapter">
+        <div class="editorial-chapter-num">02 A Sanctuary for Distraction-Free Thought</div>
+        <p class="editorial-chapter-p">
+          Lir&eacute;a Books is our answer to the digital deluge: an ambient, sensory sanctuary designed with the reverence of traditional bookbinding. From authentic two-page physical spreads and focus-tuned Bookerly typography to private offline vaults and silent sync, every detail exists to protect your focus. Here, technology quietly recedes so that only you and the author&apos;s words remain.
+        </p>
+      </div>
+
+      <div class="editorial-chapter">
+        <div class="editorial-chapter-num">03 Our Enduring Vision</div>
+        <p class="editorial-chapter-p">
+          Our vision is to build an enduring home for literature and knowledge seekers&mdash;free from corporate walled gardens, intrusive trackers, or commercial clutter. A digital sanctuary where you can escape the noise of the world, reflect deeply, and rediscover the sacred joy of uninterrupted immersion.
+        </p>
+      </div>
+
+      <div class="editorial-divider"></div>
+
+      <!-- Founder Signature Block -->
+      <div class="editorial-sig-block">
+        <img src="/assets/shivam-signature-DO7BdsJy.png" alt="Shivam Thapliyal Signature" class="editorial-sig-img">
+        <div class="editorial-author-name">Shivam Thapliyal</div>
+        <div class="editorial-author-title">Founder &amp; Curator, Lir&eacute;a Books</div>
+      </div>
+
+      <!-- Atmospheric Call to Action Box -->
+      <div class="editorial-cta-box">
+        <div class="editorial-cta-text">
+          <h3>Your Library Awaits</h3>
+          <p>Over 300 curated masterworks, dual-page reading physics, and distraction-free study notes.</p>
+        </div>
+        <a href="/" class="editorial-cta-btn">Begin Reading &rarr;</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="fullpage-footer">
+    <div>
+      <a href="/">Home</a> &bull;
+      <a href="/about.html">About</a> &bull;
+      <a href="/contact.html">Contact Us</a> &bull;
+      <a href="/privacy.html">Privacy Policy</a> &bull;
+      <a href="/terms.html">Terms of Service</a>
+    </div>
+    <div style="margin-top: 10px; font-size: 0.78rem; opacity: 0.7;">
+      &copy; 2026 Lir&eacute;a Books &bull; The Ambient Digital Sanctuary. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>

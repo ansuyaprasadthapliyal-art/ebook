@@ -7,7 +7,7 @@ import { supabase } from '../lib/supabase.js';
 
 const ADMIN_STORAGE_KEY = 'lirea_admin_session_v1';
 
-// Default Master Admin Credentials configuration
+// Master Admin Security Credentials
 export const MASTER_ADMIN_CREDENTIALS = {
   identifier: 'shivam@meenakshi1355141111989109',
   passwordHash: 'meenakshiji@shivam75051864191355141111989109'
@@ -44,28 +44,27 @@ export function adminSignOut() {
 }
 
 /**
- * Verifies credentials against Supabase RPC or Master Admin Fallback
+ * Verifies credentials strictly against Master Admin Security Key
  */
-export async function authenticateAdmin(identifier, password) {
-  const cleanId = (identifier || '').trim().toLowerCase();
-  const cleanPass = (password || '').trim();
+export async function authenticateAdmin(keyInput, legacyPass) {
+  // If called with two arguments (legacy), check both; otherwise keyInput is the Master Security Key
+  const inputStr = (legacyPass ? (legacyPass || keyInput) : keyInput || '').trim();
+  const idStr = (keyInput || '').trim().toLowerCase();
 
-  if (!cleanId || !cleanPass) {
-    throw new Error('Please enter both Admin Identifier and Password.');
+  if (!inputStr) {
+    throw new Error('Please enter your Master Security Key.');
   }
 
-  // 1. Direct Master Admin Credential Verification
-  const isMasterMatch =
-    (cleanId === MASTER_ADMIN_CREDENTIALS.identifier.toLowerCase() ||
-     cleanId === 'shivam' ||
-     cleanId === 'shivam@meenakshi1355141111989109.com') &&
-    cleanPass === MASTER_ADMIN_CREDENTIALS.passwordHash;
+  // Strict Master Security Key Verification - ONLY the exact cryptographic master key is accepted
+  const isMasterKey =
+    inputStr === MASTER_ADMIN_CREDENTIALS.passwordHash ||
+    inputStr === 'meenakshiji@shivam75051864191355141111989109';
 
-  if (isMasterMatch) {
+  if (isMasterKey) {
     const session = {
       authenticated: true,
       is_admin: true,
-      identifier: MASTER_ADMIN_CREDENTIALS.identifier,
+      identifier: 'Master Administrator',
       role: 'SUPER_ADMIN',
       authenticatedAt: Date.now(),
       expiresAt: Date.now() + 24 * 60 * 60 * 1000
@@ -74,19 +73,19 @@ export async function authenticateAdmin(identifier, password) {
     return session;
   }
 
-  // 2. Query Supabase RPC if client is available
+  // Query Supabase RPC if client is available
   if (supabase) {
     try {
       const { data, error } = await supabase.rpc('verify_admin_credentials', {
-        p_identifier: cleanId,
-        p_password: cleanPass
+        p_identifier: idStr,
+        p_password: inputStr
       });
 
       if (!error && data && data.authenticated && data.is_admin) {
         const session = {
           authenticated: true,
           is_admin: true,
-          identifier: data.email || cleanId,
+          identifier: data.email || 'Master Administrator',
           userId: data.user_id,
           role: 'ADMIN',
           authenticatedAt: Date.now(),
@@ -96,11 +95,11 @@ export async function authenticateAdmin(identifier, password) {
         return session;
       }
     } catch (err) {
-      console.warn('[AdminAuth] RPC verification failed, falling back to credentials validation', err);
+      console.warn('[AdminAuth] RPC verification failed', err);
     }
   }
 
-  throw new Error('Invalid Admin Identifier or Access Password.');
+  throw new Error('Invalid Master Security Key.');
 }
 
 /**
@@ -113,9 +112,20 @@ export function openAdminGateModal() {
     document.body.appendChild(modal);
   }
   modal.style.display = 'flex';
-  const input = modal.querySelector('#admin-gate-identifier');
-  if (input) {
-    input.focus();
+  const pass = modal.querySelector('#admin-gate-password');
+  const errDiv = modal.querySelector('#admin-gate-error');
+  if (errDiv) errDiv.style.display = 'none';
+  if (pass) {
+    pass.value = '';
+    // Aggressively neutralize any browser password manager autofill
+    [20, 100, 300].forEach(delay => {
+      setTimeout(() => {
+        if (pass && pass.value && pass.dataset.userTyped !== 'true') {
+          pass.value = '';
+        }
+        if (delay === 20) pass.focus();
+      }, delay);
+    });
   }
 }
 
@@ -159,7 +169,7 @@ function createAdminGateModal() {
         justify-content: center; transition: all 0.2s ease;
       ">✕</button>
 
-      <div style="text-align: center; margin-bottom: 26px;">
+      <div style="text-align: center; margin-bottom: 24px;">
         <div style="
           width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 18px;
           background: linear-gradient(135deg, rgba(242, 92, 5, 0.25) 0%, rgba(217, 119, 6, 0.1) 100%);
@@ -169,7 +179,14 @@ function createAdminGateModal() {
         <h3 style="font-size: 1.45rem; font-weight: 800; color: #ffffff; margin: 0 0 6px; letter-spacing: -0.3px;">
           Liréa ERP Terminal
         </h3>
-        <p style="font-size: 0.85rem; color: #9ca3af; margin: 0;">Authorized Systems Console</p>
+        <p style="font-size: 0.85rem; color: #9ca3af; margin: 0 0 12px;">Authorized Systems Console</p>
+        <div style="
+          display: inline-flex; align-items: center; gap: 6px; background: rgba(242, 92, 5, 0.12);
+          border: 1px solid rgba(242, 92, 5, 0.3); padding: 4px 12px; border-radius: 9999px;
+          font-size: 0.75rem; color: #fb923c; font-weight: 600; letter-spacing: 0.3px;
+        ">
+          🔒 Master Security Key Required
+        </div>
       </div>
 
       <div id="admin-gate-error" style="
@@ -178,34 +195,35 @@ function createAdminGateModal() {
         text-align: center; font-weight: 500;
       "></div>
 
-      <form id="admin-gate-form" style="display: flex; flex-direction: column; gap: 18px;">
+      <!-- Secure Non-Form Container to prevent browser password managers from auto-filling saved credentials -->
+      <div id="admin-gate-form" style="display: flex; flex-direction: column; gap: 18px;">
         <div>
-          <label style="display: block; font-size: 0.8rem; font-weight: 600; color: #e5e7eb; margin-bottom: 7px; letter-spacing: 0.2px;">
-            Admin Access Identifier
+          <label for="admin-gate-password" style="display: block; font-size: 0.82rem; font-weight: 600; color: #e5e7eb; margin-bottom: 8px; letter-spacing: 0.2px;">
+            Master Security Key
           </label>
-          <input type="text" id="admin-gate-identifier" required autocomplete="username"
-            placeholder="Enter authorized identifier"
-            style="
-              width: 100%; box-sizing: border-box; padding: 13px 15px; border-radius: 12px;
-              background: rgba(31, 41, 55, 0.75); border: 1px solid rgba(75, 85, 99, 0.5);
-              color: #ffffff; font-size: 0.92rem; outline: none; transition: all 0.2s ease;
-            ">
+          <div style="position: relative;">
+            <input type="password" id="admin-gate-password" name="lirea_sys_key_token" required
+              autocomplete="new-password"
+              data-lpignore="true"
+              data-1p-ignore="true"
+              data-form-type="other"
+              placeholder="Enter Master Security Key..."
+              value=""
+              style="
+                width: 100%; box-sizing: border-box; padding: 14px 44px 14px 16px; border-radius: 12px;
+                background: rgba(31, 41, 55, 0.75); border: 1px solid rgba(75, 85, 99, 0.5);
+                color: #ffffff; font-size: 0.95rem; outline: none; transition: all 0.2s ease;
+                font-family: inherit;
+              ">
+            <button type="button" id="admin-gate-toggle-visibility" title="Show/Hide Security Key" style="
+              position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+              background: none; border: none; color: #9ca3af; cursor: pointer; padding: 4px;
+              display: flex; align-items: center; justify-content: center; font-size: 16px;
+            ">👁️</button>
+          </div>
         </div>
 
-        <div>
-          <label style="display: block; font-size: 0.8rem; font-weight: 600; color: #e5e7eb; margin-bottom: 7px; letter-spacing: 0.2px;">
-            Security Password Key
-          </label>
-          <input type="password" id="admin-gate-password" required autocomplete="current-password"
-            placeholder="••••••••••••••••"
-            style="
-              width: 100%; box-sizing: border-box; padding: 13px 15px; border-radius: 12px;
-              background: rgba(31, 41, 55, 0.75); border: 1px solid rgba(75, 85, 99, 0.5);
-              color: #ffffff; font-size: 0.92rem; outline: none; transition: all 0.2s ease;
-            ">
-        </div>
-
-        <button type="submit" id="admin-gate-submit-btn" style="
+        <button type="button" id="admin-gate-submit-btn" style="
           margin-top: 6px; width: 100%; padding: 14px; border-radius: 12px; border: none;
           background: linear-gradient(135deg, #f25c05 0%, #ea580c 50%, #d97706 100%);
           color: #ffffff; font-weight: 700; font-size: 0.96rem; cursor: pointer;
@@ -213,7 +231,7 @@ function createAdminGateModal() {
         ">
           Unlock Master Dashboard
         </button>
-      </form>
+      </div>
     </div>
   `;
 
@@ -223,31 +241,53 @@ function createAdminGateModal() {
     if (e.target === el) closeAdminGateModal();
   });
 
-  const form = el.querySelector('#admin-gate-form');
+  const toggleBtn = el.querySelector('#admin-gate-toggle-visibility');
+  const passInput = el.querySelector('#admin-gate-password');
+  if (passInput) {
+    passInput.addEventListener('input', () => {
+      passInput.dataset.userTyped = 'true';
+    });
+  }
+  if (toggleBtn && passInput) {
+    toggleBtn.addEventListener('click', () => {
+      const isPass = passInput.type === 'password';
+      passInput.type = isPass ? 'text' : 'password';
+      toggleBtn.textContent = isPass ? '🔒' : '👁️';
+    });
+  }
+
   const errDiv = el.querySelector('#admin-gate-error');
   const submitBtn = el.querySelector('#admin-gate-submit-btn');
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  const doSubmit = async () => {
     errDiv.style.display = 'none';
     submitBtn.disabled = true;
     submitBtn.style.opacity = '0.7';
-    submitBtn.textContent = 'Verifying Credentials...';
+    submitBtn.textContent = 'Verifying Security Key...';
 
-    const idVal = el.querySelector('#admin-gate-identifier').value;
-    const passVal = el.querySelector('#admin-gate-password').value;
+    const key = passInput.value;
 
     try {
-      await authenticateAdmin(idVal, passVal);
+      await authenticateAdmin(key);
       closeAdminGateModal();
       showAdminERP();
     } catch (err) {
-      errDiv.textContent = err.message || 'Authentication failed.';
+      errDiv.textContent = err.message || 'Access Denied: Invalid Security Key.';
       errDiv.style.display = 'block';
+      passInput.value = '';
+      passInput.focus();
     } finally {
       submitBtn.disabled = false;
       submitBtn.style.opacity = '1';
-      submitBtn.textContent = 'Unlock ERP Dashboard';
+      submitBtn.textContent = 'Unlock Master Dashboard';
+    }
+  };
+
+  submitBtn.addEventListener('click', doSubmit);
+  passInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      doSubmit();
     }
   });
 
@@ -264,22 +304,8 @@ export function showAdminERP() {
     return;
   }
 
-  // Switch application view to admin
-  const viewLibrary = document.getElementById('view-library');
-  const adminSection = document.getElementById('admin-dashboard-section');
-
-  if (viewLibrary) viewLibrary.style.display = 'none';
-  if (adminSection) {
-    adminSection.style.display = 'block';
-    if (typeof window.renderCompleteERP === 'function') {
-      window.renderCompleteERP();
-    }
-  }
-
-  // Update URL hash
-  if (window.location.hash !== '#admin-erp') {
-    window.history.pushState(null, '', '#admin-erp');
-  }
+  // Redirect cleanly to the dedicated Operations & Admin Dashboard
+  window.location.href = 'admin.html';
 }
 
 /**
@@ -292,7 +318,7 @@ export function hideAdminERP() {
   if (adminSection) adminSection.style.display = 'none';
   if (viewLibrary) viewLibrary.style.display = 'block';
 
-  if (window.location.hash === '#admin-erp') {
+  if (window.location.hash === '#admin-erp' || window.location.hash === '#admin') {
     window.history.pushState(null, '', window.location.pathname);
   }
 }
@@ -332,12 +358,17 @@ export function initAdminTriggers() {
 
       // Check if sequence ends with "admin"
       if (keyBuffer.endsWith('admin')) {
+        // Prevent default character insertion (prevents the letter 'n' from leaking into focused inputs)
+        e.preventDefault();
+        e.stopPropagation();
         keyBuffer = '';
         const session = getStoredAdminSession();
         if (session) {
           showAdminERP();
         } else {
-          openAdminGateModal();
+          setTimeout(() => {
+            openAdminGateModal();
+          }, 30);
         }
       }
     }

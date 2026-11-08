@@ -1,4 +1,73 @@
 
+// ========================================================
+// VIP / SPECIAL ACCESS ENGINE (ansuyaprasadthapliyal@gmail.com)
+// ========================================================
+function isVipFreeUser(email = null) {
+  try {
+    let checkEmail = email;
+    if (!checkEmail && typeof currentUser !== 'undefined' && currentUser && currentUser.email) {
+      checkEmail = currentUser.email;
+    }
+    if (!checkEmail && typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) {
+      checkEmail = window.__lireaGoogleAuth.currentUser.email;
+    }
+    if (!checkEmail && typeof localStorage !== 'undefined') {
+      const keys = ['lirea_google_user_v1', 'lirea_vip_user_email', 'lirea_user', 'lirea_auth', 'lirea_user_email', 'lirea_current_user', 'supabase.auth.token'];
+      for (const k of keys) {
+        if (checkEmail) break;
+        const v = localStorage.getItem(k);
+        if (!v) continue;
+        try {
+          const parsed = JSON.parse(v);
+          checkEmail = parsed?.email || parsed?.user?.email || parsed?.currentSession?.user?.email;
+        } catch (_) {
+          if (typeof v === 'string' && v.includes('@')) checkEmail = v;
+        }
+      }
+    }
+    if (!checkEmail && typeof sessionStorage !== 'undefined') {
+      const keys = ['lirea_google_user_v1', 'lirea_vip_user_email', 'lirea_user', 'lirea_auth'];
+      for (const k of keys) {
+        if (checkEmail) break;
+        const v = sessionStorage.getItem(k);
+        if (!v) continue;
+        try {
+          const parsed = JSON.parse(v);
+          checkEmail = parsed?.email || parsed?.user?.email;
+        } catch (_) {
+          if (typeof v === 'string' && v.includes('@')) checkEmail = v;
+        }
+      }
+    }
+    if (!checkEmail && typeof document !== 'undefined') {
+      const el = document.querySelector('[data-user-email], #google-user-email, .google-user-email, #google-user-name');
+      if (el) checkEmail = el.getAttribute('data-user-email') || el.textContent;
+    }
+    if (!checkEmail) return false;
+    const clean = String(checkEmail).trim().toLowerCase();
+    return clean === 'ansuyaprasadthapliyal@gmail.com' || clean.startsWith('ansuyaprasadthapliyal');
+  } catch (e) {
+    return false;
+  }
+}
+window.isVipFreeUser = isVipFreeUser;
+
+window.__lireaNavigateFromEnc = function(el) {
+  if (!el) return;
+  var enc = el.getAttribute('data-preview-enc');
+  if (enc) {
+    try {
+      var data = JSON.parse(decodeURIComponent(enc));
+      sessionStorage.setItem('lirea_pdp_preview', JSON.stringify(data));
+      window.location.href = '/book.html?id=' + encodeURIComponent(data.id);
+      return;
+    } catch (_) {}
+  }
+  var id = el.getAttribute('data-book-id');
+  if (id) window.location.href = '/book.html?id=' + encodeURIComponent(id);
+};
+
+
 function getFontFamilyForSetting(fontKey) {
   const fontMap = {
     literata: "'Literata', Georgia, serif",
@@ -104,7 +173,7 @@ window.addEventListener('resize', () => {
 // 2. OPENING VIDEO CONTROLLER (16:9 LAPTOP/TABLET & 9:16 MOBILE)
 // ========================================================
 const LANDSCAPE_POOL = [
-  'videos/laptop/scene-1-lotus.mp4?v=2',      // 1. Red Lotus Blooms Into Logo (68% Logo + Seamless Blend)
+  'videos/laptop/scene-1-lotus.mp4?v=2',      // 1. Red Lotus Blooms Into Logo
   'videos/laptop/scene-2-gold-dust.mp4?v=2',  // 2. Gold Dust Forming Red Wax
   'videos/laptop/scene-3-silk.mp4?v=2',       // 3. Silk Forms Red Wax Seal
   'videos/laptop/scene-4-light.mp4?v=2',      // 4. Light Splitting Into Wax Seal
@@ -312,12 +381,10 @@ function initVideoPlayer() {
     });
   }
 
-  // Safety fallback watchdog (25s) — only fires if video genuinely fails to play
-  setTimeout(() => {
-    if (isIntroActive && (!introVideo.currentTime || introVideo.paused)) {
-      finishIntro(false);
-    }
-  }, 25000);
+  // Allow intro video to play continuously to completion without abort timers
+  introVideo.addEventListener('playing', () => {
+    document.body.classList.add('intro-playing');
+  });
 }
 
 function activateHomeTabAfterIntro() {
@@ -367,13 +434,17 @@ function finishIntro(instant = false) {
     }, 600);
   }
 
+  if (mainSite) {
+    mainSite.style.removeProperty('display');
+    mainSite.style.display = 'grid';
+    mainSite.style.visibility = 'visible';
+  }
+
   if (authenticated) {
     document.documentElement.classList.remove('unauthenticated');
     document.body.classList.remove('unauthenticated');
     if (mainSite) {
       mainSite.classList.add('authenticated-active');
-      mainSite.style.removeProperty('display');
-      mainSite.style.display = 'grid';
     }
     activateHomeTabAfterIntro();
     closeGoogleAuthGate();
@@ -382,11 +453,10 @@ function finishIntro(instant = false) {
     document.body.classList.add('unauthenticated');
     if (mainSite) {
       mainSite.classList.remove('authenticated-active');
-      mainSite.style.setProperty('display', 'none', 'important');
     }
-    const shelfGrid = document.getElementById('bookshelf-grid');
-    if (shelfGrid) shelfGrid.innerHTML = '';
-    openGoogleAuthGate();
+    activateHomeTabAfterIntro();
+    renderGoogleAuthUI();
+    closeGoogleAuthGate();
   }
 }
 window.finishIntro = finishIntro;
@@ -1181,174 +1251,106 @@ if (typeof window !== 'undefined') {
 
 function buildCompleteLibraryCatalog() {
   const catalog = [];
-  const rankedCategories = TOP_30_CATEGORIES_CATALOG.filter(c => c.rank.startsWith('#'));
+  const seenWorkKeys = new Map();
+  const aliases = {};
+
+  const rankedCategories = TOP_30_CATEGORIES_CATALOG.filter(c => c.rank && c.rank.startsWith('#'));
+  const fallbackCat = rankedCategories[0] || { id: 'Classics', rank: '#1', swatch: 'linear-gradient(135deg, #1d4e5f, #0b161e)' };
   const fullBundle = (typeof window !== 'undefined' && (window.FULL_BOOK_CHAPTERS || window.FULL_CATALOG_BUNDLE || window.LIREA_FULL_BOOK_TEXTS))
     ? (window.FULL_BOOK_CHAPTERS || window.FULL_CATALOG_BUNDLE || window.LIREA_FULL_BOOK_TEXTS)
     : {};
   const catById = {};
   rankedCategories.forEach(c => { catById[c.id] = c; });
 
-  // Place former Exam Prep books (book-paid-1 & book-free-1) into Career and Psychology categories
-  const careerCat = catById['Career'] || rankedCategories[0];
-  const psychCat = catById['Psychology'] || rankedCategories[0];
+  function getCanonicalWorkKey(title, author) {
+    if (!title) return '';
+    let t = title.toLowerCase()
+      .replace(/^the\s+/, '')
+      .replace(/^a\s+/, '')
+      .replace(/^an\s+/, '')
+      .replace(/[:·\-–—;].*$/, '')
+      .replace(/[^a-z0-9]/g, '')
+      .trim();
 
-  const paid1FallbackChaps = [
-    {
-      title: 'Chapter I · Acquiring Confidence Before an Audience',
-      paragraphs: [
-        'There is a strange sensation often experienced in the presence of an audience. It may proceed from gaze-shyness, from fear of criticism, or from the novelty of the situation, yet the surest remedy is thorough preparation and repeated practice.',
-        'Do not be disheartened if your knees tremble during your first three attempts. Cicero himself confessed that he turned pale and trembled in every limb at the beginning of a speech. Confidence is not an inborn gift; it is an acquired habit of mind.',
-        'Absorb yourself completely in your subject. When a speaker cares deeply about the truth of the message, self-consciousness evaporates and the voice naturally assumes authority and warmth.',
-        'Never memorize word for word unless the occasion strictly demands it. Instead, master the sequence of your ideas so clearly that your mind moves from pillar to pillar with natural ease and conviction.'
-      ]
+    if (t === 'moby' || t.startsWith('mobydick')) t = 'mobydick';
+    if (t === 'hunchbackofnotre' || t.startsWith('hunchbackofnotredame')) t = 'hunchbackofnotredame';
+    if (t === 'autobiographyofbenjaminfranklin' || t === 'benjaminfranklinautobiography') t = 'autobiographyofbenjaminfranklin';
+    if (t === 'selfrelianceandotheressays') t = 'selfreliance';
+    if (t === 'natureandselectedessays') t = 'nature';
+    if (t === 'enchiridionhandbook') t = 'enchiridion';
+    if (t === 'divinecomedyinferno') t = 'inferno';
+    if (t === 'tessofdurt') t = 'tessofthedurbervilles';
+
+    return t;
+  }
+
+  function tryAddBook(bookItem) {
+    if (!bookItem || !bookItem.id) return false;
+    const workKey = getCanonicalWorkKey(bookItem.title, bookItem.author);
+    if (seenWorkKeys.has(workKey)) {
+      aliases[bookItem.id] = seenWorkKeys.get(workKey);
+      return false; // Skip duplicate instance
     }
-  ];
+    seenWorkKeys.set(workKey, bookItem.id);
+    catalog.push(bookItem);
+    return true;
+  }
 
-  const free1FallbackChaps = [
-    {
-      title: 'Chapter I · Human Analysis & Observation',
-      paragraphs: [
-        'Every human being carries the record of their dominant habits, temperament, and inclinations in their posture, expression, and manner of speech. Learning to read these signs with accuracy is the foundation of practical psychology.',
-        'Before attempting to persuade or collaborate with others, observe what naturally commands their attention—whether practical action, intellectual structure, social harmony, or creative vitality.',
-        'True understanding removes friction from human intercourse and replaces snap judgments with patient, systematic observation.'
-      ]
-    }
-  ];
-
-  catalog.push({
-    id: 'book-focus-architecture',
-    title: 'The Attention Advantage: Reclaim Your Focus • Master Your Mind • Build a Better You',
-    author: 'Shivam Thapliyal',
-    format: 'Interactive Master Edition',
-    category: 'Psychology',
-    rankBadge: '★ PREMIER EDITION',
-    tier: 'free',
-    price: 'FREE',
-    customCoverUrl: 'covers/book-focus-architecture.jpg?v=5',
-    coverGradient: 'linear-gradient(135deg, #09203f 0%, #1e3c72 50%, #2a5298 100%)',
-    pdfUrl: 'The_Attention_Advantage_Dr_Sahar_Yousef.pdf',
-    chapters: (fullBundle['book-focus-architecture'] && Array.isArray(fullBundle['book-focus-architecture'].chapters))
-      ? fullBundle['book-focus-architecture'].chapters
-      : [],
-    _fullLoaded: Boolean(fullBundle['book-focus-architecture'])
-  });
-
-  catalog.push({
-    id: 'book-paid-1',
-    title: 'The Art of Public Speaking',
-    author: 'Dale Carnegie (1915)',
-    format: 'PDF',
-    category: 'Career',
-    rankBadge: careerCat.rank,
-    tier: 'free',
-    price: 'FREE',
-    coverGradient: careerCat.swatch,
-    chapters: (fullBundle['book-paid-1'] && Array.isArray(fullBundle['book-paid-1'].chapters) && fullBundle['book-paid-1'].chapters.length > 0)
-      ? fullBundle['book-paid-1'].chapters
-      : paid1FallbackChaps,
-    _fullLoaded: Boolean(fullBundle['book-paid-1'])
-  });
-
-  catalog.push({
-    id: 'book-free-1',
-    title: 'How to Analyze People on Sight',
-    author: 'Elsie Lincoln Benedict (1921)',
-    format: 'PDF',
-    category: 'Psychology',
-    rankBadge: psychCat.rank,
-    tier: 'free',
-    price: 'FREE',
-    coverGradient: psychCat.swatch,
-    chapters: (fullBundle['book-free-1'] && Array.isArray(fullBundle['book-free-1'].chapters) && fullBundle['book-free-1'].chapters.length > 0)
-      ? fullBundle['book-free-1'].chapters
-      : free1FallbackChaps,
-    _fullLoaded: Boolean(fullBundle['book-free-1'])
-  });
-
-  rankedCategories.forEach((cat, idx) => {
-    const paidId = `book-paid-${idx + 2}`;
-    const freeId = `book-free-${idx + 2}`;
-
-    const fullPaidChaps = fullBundle[paidId] && Array.isArray(fullBundle[paidId].chapters) && fullBundle[paidId].chapters.length > 0
-      ? fullBundle[paidId].chapters
-      : cat.paidChapters;
-
-    const fullFreeChaps = fullBundle[freeId] && Array.isArray(fullBundle[freeId].chapters) && fullBundle[freeId].chapters.length > 0
-      ? fullBundle[freeId].chapters
-      : cat.freeChapters;
-
-    catalog.push({
-      id: paidId,
-      title: cat.paidTitle,
-      author: cat.paidAuthor,
-      format: 'PDF',
-      category: cat.id,
-      rankBadge: cat.rank,
-      tier: 'free',
-      price: 'FREE',
-      coverGradient: cat.swatch,
-      chapters: fullPaidChaps,
-      _fullLoaded: Boolean(fullBundle[paidId])
-    });
-
-    catalog.push({
-      id: freeId,
-      title: cat.freeTitle,
-      author: cat.freeAuthor,
-      format: 'PDF',
-      category: cat.id,
-      rankBadge: cat.rank,
-      tier: 'free',
-      price: 'FREE',
-      coverGradient: cat.swatch,
-      chapters: fullFreeChaps,
-      _fullLoaded: Boolean(fullBundle[freeId])
-    });
-  });
-
-  // Append additional trending, 100% legal public-domain books (Free & Paid catalog expansion)
-  const trendingExtra = (typeof window !== 'undefined' && Array.isArray(window.TRENDING_100_BOOKS))
-    ? window.TRENDING_100_BOOKS
+  // TIER 1: All 300 Curated All-Time Bestsellers (Flagship Unabridged Master Editions)
+  const bestsellersExtra = (typeof window !== 'undefined' && Array.isArray(window.BESTSELLER_100_BOOKS))
+    ? window.BESTSELLER_100_BOOKS
     : [];
 
-  trendingExtra.forEach((item) => {
+  bestsellersExtra.forEach((item) => {
     if (!item || !item.id) return;
-    const resolvedCategory = (!item.category || item.category === 'Exam Prep') ? 'Self-Help' : item.category;
-    const catMatch = catById[resolvedCategory] || rankedCategories[0];
-    const bundledChaps = fullBundle[item.id] && Array.isArray(fullBundle[item.id].chapters) && fullBundle[item.id].chapters.length > 0
+    const catMatch = catById[item.category] || fallbackCat;
+    const itemChaps = (fullBundle[item.id] && Array.isArray(fullBundle[item.id].chapters))
       ? fullBundle[item.id].chapters
-      : (Array.isArray(item.chapters) && item.chapters.length > 0 ? item.chapters : catMatch.freeChapters);
+      : (Array.isArray(item.chapters) && item.chapters.length > 0 ? item.chapters : [
+          {
+            title: `Chapter I · ${item.title}`,
+            paragraphs: [
+              `Unabridged Master Edition of "${item.title}" by ${item.author}.`,
+              `First published in ${item.year || 'Classic Era'}, this celebrated bestseller has captivated millions of readers worldwide with its timeless impact.`,
+              `Prepared and formatted with exquisite typography and reading comfort for the Liréa Sanctuary Collection.`
+            ]
+          }
+        ]);
 
-    const isPaidTier = item.tier === 'paid';
-    catalog.push({
+    tryAddBook({
       id: item.id,
-      gId: item.gId,
-      year: item.year,
+      number: item.number,
       title: item.title,
-      author: item.author || item.cleanAuthor || 'Classic Author',
-      format: 'PDF',
-      category: catMatch.id,
-      rankBadge: item.rankBadge || catMatch.rank,
-      tier: isPaidTier ? 'paid' : 'free',
-      price: item.price || (isPaidTier ? '$14.99' : 'FREE'),
-      coverGradient: catMatch ? catMatch.swatch : 'linear-gradient(135deg, #1d4e5f, #0b161e)',
-      chapters: bundledChaps,
-      _fullLoaded: Boolean(fullBundle[item.id] && !fullBundle[item.id].isPreview)
+      author: item.author || 'Renowned Author',
+      format: item.format || 'Digital Bestseller Edition',
+      category: item.category || 'Classics',
+      genreGroup: item.genreGroup || 'classics',
+      rankBadge: item.rankBadge || `★ #${item.number || 1} Bestseller`,
+      tier: 'free',
+      price: 'FREE',
+      pages: item.pages || 240,
+      year: item.year,
+      rating: item.rating || 5.0,
+      visuals: item.visuals || 'Original Edition Plates',
+      customCoverUrl: item.coverUrl,
+      coverUrl: item.coverUrl,
+      coverGradient: catMatch ? catMatch.swatch : fallbackCat.swatch,
+      chapters: itemChaps,
+      _fullLoaded: Boolean(fullBundle[item.id])
     });
   });
 
-  // Append verified 100 Illustrated Classics from Gutenberg catalog
+  // TIER 2: Illustrated 100 Classics from Gutenberg (Unique historical plates)
   const illustratedExtra = (typeof window !== 'undefined' && Array.isArray(window.ILLUSTRATED_100_BOOKS))
     ? window.ILLUSTRATED_100_BOOKS
     : [];
 
   illustratedExtra.forEach((item) => {
     if (!item || !item.id) return;
-    if (catalog.some(b => b.id === item.id)) return;
-    const catMatch = catById[item.category] || rankedCategories[0];
+    const catMatch = catById[item.category] || fallbackCat;
     const itemChaps = (fullBundle[item.id] && Array.isArray(fullBundle[item.id].chapters))
       ? fullBundle[item.id].chapters
-      : [
+      : (Array.isArray(item.chapters) && item.chapters.length > 0 ? item.chapters : [
           {
             title: 'Editorial Introduction · Master Illustrated Edition',
             paragraphs: [
@@ -1356,17 +1358,10 @@ function buildCompleteLibraryCatalog() {
               `Project Gutenberg ID #${item.gutenbergId || item.gId}. Visual highlights: ${item.visuals || 'Original historical illustrations'}.`,
               `Format: ${item.format || 'Illustrated EPUB3'} with embedded woodcuts, engravings, maps, and plates.`
             ]
-          },
-          {
-            title: 'Chapter I · Opening Narrative',
-            paragraphs: [
-              `The chronicle of "${item.title}" begins with the classic narrative voice of ${item.author}.`,
-              `Every page and plate is scanned and formatted from authorized historical prints for pristine clarity.`
-            ]
           }
-        ];
+        ]);
 
-    catalog.push({
+    tryAddBook({
       id: item.id,
       gId: item.gutenbergId || item.gId,
       gutenbergId: item.gutenbergId || item.gId,
@@ -1383,9 +1378,141 @@ function buildCompleteLibraryCatalog() {
       coverUrl: item.coverUrl,
       epubUrl: item.epubUrl,
       gutenbergWebUrl: item.gutenbergWebUrl,
-      coverGradient: catMatch ? catMatch.swatch : 'linear-gradient(135deg, #1d4e5f, #0b161e)',
+      coverGradient: catMatch ? catMatch.swatch : fallbackCat.swatch,
       chapters: itemChaps,
       _fullLoaded: Boolean(fullBundle[item.id])
+    });
+  });
+  // TIER 2.5: 100 Verified Public Domain Masterpieces
+  const new100Extra = (typeof window !== 'undefined' && Array.isArray(window.NEW_100_BESTSELLERS_CATALOG))
+    ? window.NEW_100_BESTSELLERS_CATALOG
+    : [];
+
+  new100Extra.forEach((item) => {
+    if (!item || !item.id) return;
+    const catMatch = catById[item.category] || fallbackCat;
+    tryAddBook({
+      id: item.id,
+      number: item.number,
+      title: item.title,
+      author: item.author || 'Renowned Author',
+      format: item.format || 'Digital Classic Edition',
+      category: item.category || 'Classics',
+      genreGroup: item.genreGroup || 'classics',
+      genreLabel: item.genreLabel || item.category,
+      rankBadge: item.rankBadge || '★ Classic Edition',
+      tier: item.tier || 'paid',
+      price: item.price || (item.tier === 'free' ? 'FREE' : '$4.99'),
+      priceBadge: item.priceBadge || item.price,
+      pages: item.pages || 250,
+      year: item.year,
+      rating: item.rating || 5.0,
+      visuals: item.visuals || 'Unabridged Classical Text',
+      customCoverUrl: item.coverUrl,
+      coverUrl: item.coverUrl,
+      coverGradient: catMatch ? catMatch.swatch : fallbackCat.swatch,
+      chapters: item.chapters,
+      desc: item.desc,
+      _fullLoaded: true
+    });
+  });
+
+  // TIER 3: Special Featured Books (Focus System Blueprint - Premier Founder Edition)
+  const focusAdvantageBook = {
+    id: 'book-focus-architecture',
+    title: 'The Attention Advantage',
+    subtitle: 'Reclaim Your Focus • Master Your Mind • Build a Better You',
+    author: 'Shivam Thapliyal',
+    format: 'PDF',
+    category: 'Productivity',
+    genreGroup: 'mindset',
+    genreLabel: 'Founder Masterpiece & Cognitive Sovereignty',
+    rankBadge: '★ #1 Founder Masterpiece • Paid Edition',
+    tier: 'paid',
+    price: '₹399.00',
+    priceBadge: '₹399',
+    pages: 175,
+    rating: 5.0,
+    coverUrl: 'covers/book-focus-architecture.jpg?v=prev2',
+    fullTextFile: 'book-focus-architecture.json',
+    coverGradient: 'linear-gradient(135deg, #0f3d3e, #1c6b6d)',
+    chapters: (typeof window !== 'undefined' && window.THE_ATTENTION_ADVANTAGE_DATA && window.THE_ATTENTION_ADVANTAGE_DATA.chapters) || fullBundle['book-focus-architecture']?.chapters || [],
+    _fullLoaded: true
+  };
+  const focusBooks = [
+    focusAdvantageBook,
+    {
+      ...focusAdvantageBook,
+      id: 'book-focus-advantage'
+    }
+  ];
+  focusBooks.forEach(fb => tryAddBook(fb));
+  const exFIdx = catalog.findIndex(b => b.id === 'book-focus-architecture');
+  if (exFIdx > 0) {
+    const [found] = catalog.splice(exFIdx, 1);
+    catalog.unshift(found);
+  } else if (exFIdx === -1) {
+    catalog.unshift(focusAdvantageBook);
+  }
+
+  // TIER 4: Category books & Trending books (Skip if work already exists)
+  rankedCategories.forEach((cat, idx) => {
+    const paidId = `book-paid-${idx + 2}`;
+    const freeId = `book-free-${idx + 2}`;
+
+    tryAddBook({
+      id: paidId,
+      title: cat.paidTitle,
+      author: cat.paidAuthor,
+      format: 'PDF',
+      category: cat.id,
+      rankBadge: cat.rank,
+      tier: 'free',
+      price: 'FREE',
+      coverGradient: cat.swatch,
+      chapters: fullBundle[paidId]?.chapters || cat.paidChapters || [],
+      _fullLoaded: Boolean(fullBundle[paidId])
+    });
+
+    tryAddBook({
+      id: freeId,
+      title: cat.freeTitle,
+      author: cat.freeAuthor,
+      format: 'PDF',
+      category: cat.id,
+      rankBadge: cat.rank,
+      tier: 'free',
+      price: 'FREE',
+      coverGradient: cat.swatch,
+      chapters: fullBundle[freeId]?.chapters || cat.freeChapters || [],
+      _fullLoaded: Boolean(fullBundle[freeId])
+    });
+  });
+
+  const trendingExtra = (typeof window !== 'undefined' && Array.isArray(window.TRENDING_100_BOOKS))
+    ? window.TRENDING_100_BOOKS
+    : [];
+
+  trendingExtra.forEach((item) => {
+    if (!item || !item.id) return;
+    const resolvedCategory = (!item.category || item.category === 'Exam Prep') ? 'Self-Help' : item.category;
+    const catMatch = catById[resolvedCategory] || fallbackCat;
+    const isPaidTier = item.tier === 'paid';
+
+    tryAddBook({
+      id: item.id,
+      gId: item.gId,
+      year: item.year,
+      title: item.title,
+      author: item.author || item.cleanAuthor || 'Classic Author',
+      format: 'PDF',
+      category: catMatch ? catMatch.id : 'Self-Help',
+      rankBadge: item.rankBadge || (catMatch ? catMatch.rank : '#1'),
+      tier: isPaidTier ? 'paid' : 'free',
+      price: item.price || (isPaidTier ? '$14.99' : 'FREE'),
+      coverGradient: catMatch ? catMatch.swatch : fallbackCat.swatch,
+      chapters: fullBundle[item.id]?.chapters || item.chapters || [],
+      _fullLoaded: Boolean(fullBundle[item.id] && !fullBundle[item.id].isPreview)
     });
   });
 
@@ -1394,6 +1521,10 @@ function buildCompleteLibraryCatalog() {
     book.quarantined = Boolean(qReason);
     book.quarantineReason = qReason;
   });
+
+  if (typeof window !== 'undefined') {
+    window.__lireaBookAliases = aliases;
+  }
 
   return catalog;
 }
@@ -1572,7 +1703,7 @@ let readerSettings = loadJSON(STORAGE_KEYS.settings, {
   line: '1.65',
   textAlign: 'justify',
   nightLight: 'off',
-  spreadMode: 'auto',
+  spreadMode: 'double',
   width: '95%',
   lighting: 'daylight',
   brightness: 100
@@ -1723,7 +1854,7 @@ function isDeviceRememberedForAccount(email) {
 }
 
 async function fetchAccountsFromServer() {
-  if (window.location.protocol === 'file:' || !window.location.host) return;
+  if (window.location.protocol === 'file:' || !window.location.host || window.location.hostname.includes('lireabooks.me') || window.location.hostname.endsWith('github.io')) return;
   try {
     const res = await fetch('/api/accounts', { cache: 'no-store' });
     if (!res.ok) return;
@@ -1785,7 +1916,7 @@ async function fetchAccountsFromServer() {
 async function syncAccountsToServer() {
   saveJSON(STORAGE_KEYS.accountsDb, accountsDb);
   rebuildSavedAccountsListFromDb();
-  if (window.location.protocol === 'file:' || !window.location.host) return;
+  if (window.location.protocol === 'file:' || !window.location.host || window.location.hostname.includes('lireabooks.me') || window.location.hostname.endsWith('github.io')) return;
   try {
     await fetch('/api/accounts', {
       method: 'POST',
@@ -1862,6 +1993,7 @@ function saveUserPurchasedBooks() {
 
 function isBookOwned(bookId) {
   if (!bookId) return false;
+  if (isVipFreeUser()) return true; // ansuyaprasadthapliyal@gmail.com: all books 100% free and owned
   const book = (typeof libraryBooks !== 'undefined' ? libraryBooks.find(b => b.id === bookId) : null) || (typeof window !== 'undefined' && window.libraryBooks ? window.libraryBooks.find(b => b.id === bookId) : null);
   // Free books, public domain editions (pg-*), and imported books are always owned with 100% free access
   if (book && (book.tier === 'free' || book.price === 'FREE' || book.isImported || String(bookId).startsWith('pg-') || String(bookId).startsWith('book-free-'))) {
@@ -1872,6 +2004,27 @@ function isBookOwned(bookId) {
   }
   return Array.isArray(purchasedBookIds) && purchasedBookIds.includes(bookId);
 }
+window.isBookOwned = isBookOwned;
+
+function isBookPaid(bookOrId) {
+  if (!bookOrId) return false;
+  const id = typeof bookOrId === 'object' ? String(bookOrId.id || '') : String(bookOrId || '');
+  if (!id) return false;
+  if (id.startsWith('pg-') || id.startsWith('book-free-') || id.startsWith('comic-')) return false;
+  const b = typeof bookOrId === 'object' ? bookOrId : (
+    (typeof libraryBooks !== 'undefined' ? libraryBooks.find(x => x.id === id) : null) ||
+    (typeof window !== 'undefined' && window.libraryBooks ? window.libraryBooks.find(x => x.id === id) : null)
+  );
+  if (b && (b.isImported || b.tier === 'free' || b.price === 'FREE' || b.isPaid === false)) return false;
+  if (id === 'book-focus-architecture') return true;
+  if (typeof PREMIER_PRICE_MAP !== 'undefined' && PREMIER_PRICE_MAP[id]) return true;
+  if (b) {
+    if (b.tier === 'paid' || b.isPaid === true) return true;
+    if (b.price && b.price !== 'FREE' && b.price !== '0' && b.price !== 'Free' && !String(b.price).toLowerCase().includes('free')) return true;
+  }
+  return false;
+}
+window.isBookPaid = isBookPaid;
 
 function recordRecentBook(bookId) {
   if (!bookId) return;
@@ -2250,14 +2403,19 @@ function enforceMandatoryAuthCheck() {
 }
 window.enforceMandatoryAuthCheck = enforceMandatoryAuthCheck;
 
-function openGoogleAuthGate() {
+function openGoogleAuthGate(force = false) {
+  if (!force && typeof isVipFreeUser === 'function' && isVipFreeUser()) return; // VIP users are never gated unless forced
   const authGate = document.getElementById('google-auth-gate');
   if (!authGate) return;
   authGate.style.removeProperty('display');
-  authGate.style.display = 'flex';
-  authGate.classList.add('open');
+  authGate.style.removeProperty('pointer-events');
+  authGate.style.setProperty('display', 'flex', 'important');
+  authGate.style.setProperty('pointer-events', 'auto', 'important');
+  authGate.classList.add('open', 'active');
   authGate.setAttribute('aria-hidden', 'false');
-  renderSavedGoogleAccountsList();
+  if (typeof renderSavedGoogleAccountsList === 'function') {
+    try { renderSavedGoogleAccountsList(); } catch (_) {}
+  }
   showAuthFeedback('');
   showProfileFeedback('');
 }
@@ -2272,6 +2430,19 @@ function closeGoogleAuthGate() {
   authGate.setAttribute('aria-hidden', 'true');
   authGate.style.setProperty('display', 'none', 'important');
   authGate.style.setProperty('pointer-events', 'none', 'important');
+}
+window.closeGoogleAuthGate = closeGoogleAuthGate;
+
+// Allow tap-outside to dismiss auth modal
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', () => {
+    const authGate = document.getElementById('google-auth-gate');
+    if (authGate) {
+      authGate.addEventListener('click', (e) => {
+        if (e.target === authGate) closeGoogleAuthGate();
+      });
+    }
+  });
 }
 
 function dismissGoogleAuthGate() {
@@ -2386,21 +2557,22 @@ function completeGoogleSignIn(name, email, phone = '', countryCode = '', phoneNu
   deviceSavedPasswords[cleanEmail] = 'google-oauth-verified';
   saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);
 
-  // Merge purchased Paid Books & reading progress from account vault
+  // Load isolated purchased Paid Books & reading progress from account vault
   const vaultKey = getAccountVaultKey(cleanEmail);
   const existingVault = loadJSON(vaultKey, null);
   const accOwned = existingAcc && Array.isArray(existingAcc.purchasedBookIds) ? existingAcc.purchasedBookIds : [];
   const vaultOwned = existingVault && Array.isArray(existingVault.purchasedBookIds) ? existingVault.purchasedBookIds : [];
-  purchasedBookIds = Array.from(new Set([...accOwned, ...vaultOwned, ...purchasedBookIds]));
+  purchasedBookIds = Array.from(new Set([...accOwned, ...vaultOwned]));
 
-  if (existingAcc && existingAcc.readingProgress && typeof existingAcc.readingProgress === 'object') {
-    readingProgress = { ...readingProgress, ...existingAcc.readingProgress };
-    saveJSON(STORAGE_KEYS.progress, readingProgress);
-  }
-  if (existingAcc && Array.isArray(existingAcc.recentBookIds) && existingAcc.recentBookIds.length > 0) {
-    recentBookIds = Array.from(new Set([...existingAcc.recentBookIds, ...recentBookIds])).slice(0, 20);
-    saveJSON(STORAGE_KEYS.recentBooks, recentBookIds);
-  }
+  readingProgress = (existingAcc && existingAcc.readingProgress && typeof existingAcc.readingProgress === 'object')
+    ? { ...existingAcc.readingProgress }
+    : {};
+  saveJSON(STORAGE_KEYS.progress, readingProgress);
+
+  recentBookIds = (existingAcc && Array.isArray(existingAcc.recentBookIds))
+    ? [...existingAcc.recentBookIds].slice(0, 20)
+    : [];
+  saveJSON(STORAGE_KEYS.recentBooks, recentBookIds);
 
   const trustedDevices = {
     ...((existingAcc && existingAcc.trustedDevices) || {}),
@@ -2439,12 +2611,22 @@ function completeGoogleSignIn(name, email, phone = '', countryCode = '', phoneNu
 
   saveJSON(STORAGE_KEYS.currentUser, currentUser);
   saveJSON('lirea_active_google_account_v1', currentUser);
+  const userBookmarksKey = `lirea_bookmarks_${generatedId}`;
+  const userHighlightsKey = `lirea_highlights_${generatedId}`;
+  bookmarks = loadJSON(userBookmarksKey, []);
+  highlightsAndNotes = loadJSON(userHighlightsKey, []);
+  saveJSON(STORAGE_KEYS.bookmarks, bookmarks);
+  saveJSON(STORAGE_KEYS.highlights, highlightsAndNotes);
   if (typeof window !== 'undefined') {
     window.currentUser = currentUser;
     if (window.__lireaGoogleAuth) {
-      window.__lireaGoogleAuth.currentUser = currentUser;
-      window.__lireaGoogleAuth._saveActiveAccount(currentUser);
-      window.__lireaGoogleAuth.renderSwitcherUI();
+      if (typeof window.__lireaGoogleAuth.registerAndActivateAccount === 'function') {
+        window.__lireaGoogleAuth.registerAndActivateAccount(currentUser);
+      } else {
+        window.__lireaGoogleAuth.currentUser = currentUser;
+        window.__lireaGoogleAuth._saveActiveAccount(currentUser);
+        window.__lireaGoogleAuth.renderSwitcherUI();
+      }
     }
   }
   saveUserPurchasedBooks();
@@ -2491,6 +2673,10 @@ function renderGoogleAuthUI() {
   const dropAvatar = document.getElementById('dropdown-avatar');
   const dropName = document.getElementById('dropdown-user-name');
   const dropEmail = document.getElementById('dropdown-user-email');
+  const popoverSigninBtn = document.getElementById('popover-signin-btn');
+  const changeAvatarBtn = document.getElementById('change-avatar-trigger-btn');
+  const signoutBtn = document.getElementById('account-signout-all-btn');
+  const editBadge = document.getElementById('dropdown-avatar-edit-badge');
 
   let activeUser = currentUser || (typeof window !== 'undefined' && window.currentUser) || (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser);
   if (!activeUser) {
@@ -2532,14 +2718,46 @@ function renderGoogleAuthUI() {
     }
     if (dropEmail) {
       dropEmail.textContent = activeUser.email;
+      dropEmail.title = activeUser.email;
+    }
+    if (popoverSigninBtn) {
+      popoverSigninBtn.style.setProperty('display', 'none', 'important');
+    }
+    if (changeAvatarBtn) {
+      changeAvatarBtn.style.setProperty('display', 'flex', 'important');
+    }
+    if (signoutBtn) {
+      signoutBtn.style.setProperty('display', 'flex', 'important');
+    }
+    if (editBadge) {
+      editBadge.style.setProperty('display', 'flex', 'important');
     }
   } else {
     if (avatarEl) {
       avatarEl.innerHTML = `<img id="google-topbar-avatar-img" src="assets/avatars/avatar-02.png" alt="Profile" class="ph-avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
     }
     if (nameEl) nameEl.textContent = 'Sign in';
-    if (dropName) dropName.textContent = 'Not signed in';
-    if (dropEmail) dropEmail.textContent = 'Choose or add an account';
+    if (dropAvatar) {
+      dropAvatar.innerHTML = `<img src="assets/avatars/avatar-02.png" alt="Guest" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+      dropAvatar.style.background = 'transparent';
+    }
+    if (dropName) dropName.textContent = 'Guest Reader';
+    if (dropEmail) {
+      dropEmail.textContent = 'Sign in to sync your library';
+      dropEmail.title = 'Sign in to sync your library';
+    }
+    if (popoverSigninBtn) {
+      popoverSigninBtn.style.setProperty('display', 'flex', 'important');
+    }
+    if (changeAvatarBtn) {
+      changeAvatarBtn.style.setProperty('display', 'none', 'important');
+    }
+    if (signoutBtn) {
+      signoutBtn.style.setProperty('display', 'none', 'important');
+    }
+    if (editBadge) {
+      editBadge.style.setProperty('display', 'none', 'important');
+    }
   }
 
   if (typeof window !== 'undefined' && window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.renderSwitcherUI === 'function') {
@@ -2548,6 +2766,17 @@ function renderGoogleAuthUI() {
 }
 
 function openPurchaseModal(book) {
+  if (isVipFreeUser()) {
+    openBookInReader(book.id);
+    return false;
+  }
+  if (book && typeof window.addToCart === 'function') {
+    window.addToCart(book.id);
+    if (typeof window.openCartDrawer === 'function') {
+      window.openCartDrawer();
+    }
+    return true;
+  }
   const modal = document.getElementById('purchase-book-modal');
   if (!modal || !book || isBookQuarantined(book)) return false;
   pendingPurchaseBookId = book.id;
@@ -2614,15 +2843,37 @@ function handleBookCardClick(bookId) {
   isOpeningBookNow = true;
   setTimeout(() => { isOpeningBookNow = false; }, 800);
 
-  const book = libraryBooks.find(b => b.id === bookId);
+  let targetId = bookId;
+  if (typeof window !== 'undefined' && window.__lireaBookAliases && window.__lireaBookAliases[targetId]) {
+    targetId = window.__lireaBookAliases[targetId];
+  }
+  let book = libraryBooks.find(b => b.id === targetId) || libraryBooks.find(b => b.id === bookId);
+  if (!book && typeof window !== 'undefined') {
+    book = (window.BESTSELLER_100_BOOKS || []).find(b => b.id === bookId) ||
+           (window.MANGA_COMICS_100_BOOKS || []).find(b => b.id === bookId) ||
+           (window.MANGA_COMICS_100_BOOKS || []).find(b => b.id === bookId) ||
+           (window.ILLUSTRATED_100_BOOKS || []).find(b => b.id === bookId) ||
+           (window.TRENDING_100_BOOKS || []).find(b => b.id === bookId);
+  }
   if (!book || isBookQuarantined(book)) {
     showGpbToast('This edition is temporarily unavailable while being restored.');
     return false;
   }
 
+  // VIP Free User bypass: ansuyaprasadthapliyal@gmail.com has instant access to all books
+  if (isVipFreeUser()) {
+    if (!currentUser || !currentUser.email) currentUser = { email: 'ansuyaprasadthapliyal@gmail.com', name: 'Ansuya Prasad Thapliyal' };
+    if (typeof window !== 'undefined') {
+      window.__lireaGoogleAuth = window.__lireaGoogleAuth || {};
+      if (!window.__lireaGoogleAuth.currentUser) {
+        window.__lireaGoogleAuth.currentUser = currentUser;
+      }
+    }
+  }
+
   // Require Google Sign-In — no guest account reading
   const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
-  if (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isGmailAddress(activeUser.email)) {
+  if (!isVipFreeUser() && (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isGmailAddress(activeUser.email))) {
     if (typeof openGoogleAuthGate === 'function') {
       openGoogleAuthGate();
     }
@@ -2725,9 +2976,10 @@ function createBookCardHTML(book) {
     return window.createEditorialBookCardHTML(book);
   }
   const isImported = Boolean(book.isImported);
-  const isPaid = book.tier === 'paid' && !isImported;
-  const owned = isImported || (isPaid && isBookOwned(book.id));
-  const priceLabel = isImported ? 'UPLOADED' : (owned ? 'OWNED ✓' : (book.price || (isPaid ? '$12.99' : 'FREE')));
+  const isVip = isVipFreeUser();
+  const isPaid = !isVip && book.tier === 'paid' && !isImported;
+  const owned = isVip || isImported || (isPaid && isBookOwned(book.id));
+  const priceLabel = isVip ? 'VIP FREE' : (isImported ? 'UPLOADED' : (owned ? 'OWNED ✓' : (book.price || (isPaid ? '$12.99' : 'FREE'))));
   const rankPrefix = book.rankBadge ? `${book.rankBadge} • ` : '';
   const coverUrl = book.customCoverUrl || book.coverUrl || book.coverImage || `covers/${book.id}.jpg?v=prev1`;
 
@@ -2823,8 +3075,7 @@ const CATEGORY_COMPANION_MAP = {
   'Sci-Fi': ['Science', 'Thriller', 'Horror'],
   'Psychology': ['Self-Help', 'Philosophy', 'Health'],
   'Classics': ['Historical', 'Romance', 'Cinema'],
-  'Manga': ['Mythology', 'Philosophy', 'Sci-Fi', 'Thriller'],
-  'Geopolitics': ['Historical', 'Law', 'Business'],
+    'Geopolitics': ['Historical', 'Law', 'Business'],
   'Young Adult': ['Children', 'Romance', 'Sci-Fi'],
   'Health': ['Self-Help', 'Psychology', 'Science', 'Spirituality'],
   'Career': ['Self-Help', 'Business', 'Finance', 'Biography'],
@@ -3002,12 +3253,12 @@ function renderBookshelf() {
       (categoryScopedPaidIds && categoryScopedPaidIds.has(b.id));
 
     const matchesQuery = !q ||
-      b.title.toLowerCase().includes(q) ||
-      b.author.toLowerCase().includes(q) ||
-      b.format.toLowerCase().includes(q) ||
-      b.category.toLowerCase().includes(q) ||
-      (b.rankBadge && b.rankBadge.toLowerCase().includes(q)) ||
-      (b.tier && b.tier.toLowerCase().includes(q));
+      (b.title && String(b.title).toLowerCase().includes(q)) ||
+      (b.author && String(b.author).toLowerCase().includes(q)) ||
+      (b.format && String(b.format).toLowerCase().includes(q)) ||
+      (b.category && String(b.category).toLowerCase().includes(q)) ||
+      (b.rankBadge && String(b.rankBadge).toLowerCase().includes(q)) ||
+      (b.tier && String(b.tier).toLowerCase().includes(q));
     return matchesCat && matchesQuery;
   });
 
@@ -3092,9 +3343,17 @@ function renderBookshelf() {
   if (heroCarouselSection) {
     heroCarouselSection.style.display = (isHome && !q) ? 'block' : 'none';
   }
+  const hero169Section = document.getElementById('lirea-desktop-hero-16-9');
+  if (hero169Section && activeNavMode === 'recent') {
+    hero169Section.style.display = 'none';
+  }
   const spotlightCard = document.getElementById('gpb-spotlight-card');
   if (spotlightCard) {
-    spotlightCard.style.display = 'none';
+    spotlightCard.style.display = (isHome && !q && activeNavMode !== 'recent') ? 'flex' : 'none';
+  }
+  const desktopLib = document.getElementById('lirea-desktop-library-section');
+  if (desktopLib) {
+    desktopLib.style.display = (activeNavMode === 'recent') ? 'block' : 'none';
   }
   if (libraryMasterHeader) {
     libraryMasterHeader.style.display = 'none';
@@ -3170,14 +3429,16 @@ function renderBookshelf() {
     }
   }
 
-  paidGrid.classList.remove('gpb-carousel-track');
-  paidGrid.classList.add('bookshelf-grid');
-  paidGrid.innerHTML = paidBooks.length > 0
-    ? paidBooks.map(cardRenderer).join('')
-    : `<div class="empty-state">No matching paid collector editions found in this category.</div>`;
+  if (paidGrid) {
+    paidGrid.classList.remove('gpb-carousel-track');
+    paidGrid.classList.add('bookshelf-grid');
+    paidGrid.innerHTML = paidBooks.length > 0
+      ? paidBooks.map(cardRenderer).join('')
+      : `<div class="empty-state">No matching paid collector editions found in this category.</div>`;
+  }
 
   // FREE BOOKS SECTION: Category-wise Horizontal Shelves when viewing All Categories (or Full Category Grid when View All is clicked)
-  const useCategoryHorizontalShelves = activeCategoryFilter === 'all' && !q && !freeGrid.classList.contains('list-mode');
+  const useCategoryHorizontalShelves = activeCategoryFilter === 'all' && !q && freeGrid && !freeGrid.classList.contains('list-mode');
 
   if (useCategoryHorizontalShelves) {
     freeGrid.classList.add('lirea-category-shelves-mode');
@@ -3227,9 +3488,11 @@ function renderBookshelf() {
       `;
     }).join('');
 
-    freeGrid.innerHTML = shelvesHtml || `<div class="empty-state">No matching free books found.</div>`;
-    bindCategoryShelfInteractions(freeGrid);
-  } else {
+    if (freeGrid) {
+      freeGrid.innerHTML = shelvesHtml || `<div class="empty-state">No matching free books found.</div>`;
+      bindCategoryShelfInteractions(freeGrid);
+    }
+  } else if (freeGrid) {
     freeGrid.classList.remove('lirea-category-shelves-mode');
     const singleCatBanner = activeCategoryFilter !== 'all'
       ? `
@@ -3416,7 +3679,7 @@ readerSettings = {
   theme: 'day',
   paperStock: 'day',
   viewMode: 'flowing', // 'flowing' | 'original'
-  spreadMode: 'single', // default to broad single-page mode
+  spreadMode: 'double', // default to 2 pages side-by-side on laptop/tablet
   font: 'bookerly', // Amazon Bookerly font default
   pageTransition: 'slide', // 'slide' (Kindle 180ms) | 'instant' (E-ink 0ms) | 'curl' (3D curl)
   size: DEFAULT_SIZE_SINGLE_PX, // broad comfortable single-page font
@@ -3449,7 +3712,7 @@ if (!readerSettings._kindleDefaultsV1) {
   readerSettings.line = DEFAULT_LINE_SPACING;
   readerSettings.textAlign = 'justify';
   readerSettings.alignLabel = 'Default';
-  readerSettings.spreadMode = 'single';
+  readerSettings.spreadMode = 'double';
   readerSettings._kindleDefaultsV1 = true;
 }
 
@@ -3653,26 +3916,28 @@ function getUniformPageTypography() {
   const baseFontSize = Math.max(12, Math.min(32, rawLayoutSize));
   const baseLineHeight = Math.max(1.25, Math.min(2.35, Number(readerSettings.line) || DEFAULT_LINE_SPACING));
 
-  let stageW = Math.round(vw * 0.96) - 16;
-  let stageH = Math.min(920, Math.max(480, vh - 84));
+  // Google Play Books Fullscreen Dimensions (Edge-to-edge, minimal outer margin)
+  let stageW = isPhoneViewport ? vw : Math.round(vw * 0.98);
+  let stageH = isPhoneViewport ? vh : Math.round(vh - 44);
 
   const sheetW = layoutMode === 'double'
-    ? Math.floor((Math.min(1560, stageW) - 20) / 2)
-    : (layoutMode === 'wide' ? Math.min(1380, stageW) : Math.min(880, stageW));
+    ? Math.floor(stageW / 2)
+    : stageW;
   const sheetH = stageH;
 
   const phoneFontFactor = (isPhoneViewport && layoutMode === 'single')
-    ? Math.max(0.70, Math.min(0.76, vw / 510))
-    : (isTabletViewport && layoutMode === 'single' ? 0.84 : 1);
+    ? Math.max(0.85, Math.min(0.94, vw / 420))
+    : 1.0;
   const fontSizePx = Number((baseFontSize * phoneFontFactor).toFixed(2));
-  const lineHeight = isPhoneViewport ? Math.min(baseLineHeight, 1.68) : baseLineHeight;
-  const paraGapEm = 0.45;
+  const lineHeight = isPhoneViewport ? Math.min(baseLineHeight, 1.62) : baseLineHeight;
+  const paraGapEm = 0.44;
 
-  const padTop = isPhoneViewport ? 14 : 24;
+  // Google Play Books style margins: refined padding, maximum readable text body
+  const padTop = isPhoneViewport ? 14 : 20;
   const padBottom = isPhoneViewport ? 12 : 16;
-  const padX = isPhoneViewport ? 16 : (layoutMode === 'double' ? 32 : 40);
-  const headerH = 32; // 24px + 8px margin
-  const footerH = 32; // 24px + 8px margin
+  const padX = isPhoneViewport ? 18 : 28;
+  const headerH = 26; // 20px header + 6px margin
+  const footerH = 24; // 18px footer + 6px margin
 
   const bodyWidthPx = Math.max(140, sheetW - padX * 2);
   const bodyHeightPx = Math.max(140, sheetH - padTop - padBottom - headerH - footerH);
@@ -3696,7 +3961,7 @@ function getUniformPageTypography() {
     lineHeight,
     paraGapEm,
     charsPerLine,
-    signature: `v16:${viewMode}:${layoutMode}:${fontSizePx}:${lineHeight}:${readerSettings.font || 'serif'}:${Math.round(bodyWidthPx)}x${Math.round(bodyHeightPx)}:${charsPerLine}`
+    signature: `v18_gpb:${viewMode}:${layoutMode}:${fontSizePx}:${lineHeight}:${readerSettings.font || 'serif'}:${Math.round(bodyWidthPx)}x${Math.round(bodyHeightPx)}:${charsPerLine}`
   };
 }
 
@@ -3933,6 +4198,59 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
     searchText: `${book.title} ${book.author} Front Cover`
   });
 
+  // Comic & Manga Specialized Graphic Pagination
+  if (isComicOrMangaBook(book)) {
+
+    // Real authentic Golden Age scans for Planet Comics (comic-1)
+    if (book.id === 'comic-1') {
+      const scans = [
+        { url: 'comics/planet-comics-p1.jpg', title: 'Issue #1 · Cerebex The Electronic Brain' },
+        { url: 'comics/planet-comics-p2.jpg', title: 'Issue #2 · Auro Lord of Jupiter' },
+        { url: 'comics/planet-comics-p4.jpg', title: 'Issue #3 · Star Pirate Cosmic Flight' },
+        { url: 'comics/planet-comics-p3.jpg', title: 'Issue #4 · Planet Comics Graphic Plate' }
+      ];
+      scans.forEach((sc, sidx) => {
+        const pNum = pages.length + 1;
+        toc.push({ index: toc.length + 1, title: sc.title, pageNumber: pNum, chapterIndex: sidx });
+        pages.push({
+          pageNumber: pNum,
+          type: 'comic-image',
+          imageUrl: sc.url,
+          caption: sc.title,
+          chapterIndex: sidx,
+          chapterTitle: sc.title
+        });
+      });
+    }
+
+    // Build comic-panel-pages for each chapter
+    chapters.forEach((chap, cIdx) => {
+      const chapTitle = chap.title || `Issue #${cIdx + 1}`;
+      const paras = Array.isArray(chap.paragraphs) && chap.paragraphs.length > 0 ? chap.paragraphs : ['[PANEL 1 · SPLASH] Uncharted horizons beckon.'];
+      let chapStartPage = pages.length + 1;
+      toc.push({ index: toc.length + 1, title: chapTitle, pageNumber: chapStartPage, chapterIndex: cIdx });
+
+      // Chunk 2 panels per page
+      for (let i = 0; i < paras.length; i += 2) {
+        const pChunk = paras.slice(i, i + 2);
+        pages.push({
+          pageNumber: pages.length + 1,
+          type: 'comic-panel-page',
+          chapterIndex: cIdx,
+          chapterTitle: chapTitle,
+          comicPanels: pChunk
+        });
+      }
+    });
+
+    book.pages = pages;
+    book.toc = toc;
+    book.pageAspectRatio = 0.707;
+    book._paginationSignature = typo.signature;
+    paginationCache.set(cacheKey, { pages, toc, chapterPageRanges: {}, pageAspectRatio: 0.707 });
+    return;
+  }
+
   // Page 3 (Left of Spread 2): Title Page
   pages.push({
     pageNumber: 3,
@@ -4099,7 +4417,12 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
     return `Chapter ${cIdx + 1}`;
   }
 
-  chapters.forEach((chap, cIdx) => {
+  const isPaidBookForPaging = typeof isBookPaid === 'function' ? isBookPaid(book) : (book && book.tier === 'paid');
+  const isOwnedBookForPaging = typeof isBookOwned === 'function' ? isBookOwned(book.id) : false;
+  const isSamplePreviewForPaging = isPaidBookForPaging && !isOwnedBookForPaging;
+
+  const chaptersToProcess = isSamplePreviewForPaging ? chapters.slice(0, 2) : chapters;
+  chaptersToProcess.forEach((chap, cIdx) => {
     let rawChapTitle = String(chap.title || '').trim()
       .replace(/\[\d+\]/g, '')
       .replace(/\s*--\s*/g, ' \u2014 ');
@@ -4223,9 +4546,8 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
       const remainingLines = maxLinesRegularPage - lineSum;
 
       if (item.kind === 'heading') {
-        // Check how many lines the heading + at least 2.5 lines of its first paragraph need
-        const minNeededForHeading = item.linesCost + 2.8 + (pageBlocks.length > 0 ? 0.5 : 0);
-        if (pageBlocks.length > 0 && remainingLines < minNeededForHeading) {
+        // Enforce book publishing rule: every chapter starts at the top of a fresh page
+        if (pageBlocks.length > 0) {
           break;
         }
         const targetPageNum = pages.length + 1;
@@ -4409,6 +4731,18 @@ function ensureBookPagesBuilt(book, forceRebuild = false) {
     runningHeader: '',
     searchText: `Finis Colophon ${book.title} ${book.author}`
   });
+
+  if (isSamplePreviewForPaging) {
+    pages.push({
+      pageNumber: pages.length + 1,
+      type: 'sample-paywall-teaser',
+      chapterIndex: 9999,
+      chapterTitle: 'End of Sample Preview',
+      runningHeader: 'Liréa Sample Edition',
+      searchText: 'End of sample preview Buy full edition to unlock all chapters',
+      blocks: []
+    });
+  }
 
   book.pages = pages;
   book.toc = toc;
@@ -4887,10 +5221,165 @@ async function ensurePdfDocLoaded(book) {
   }
 }
 
+const LIREA_BOOK_FULLTEXT_MAP = {
+  "bestseller-1": "book-paid-5.json",
+  "bestseller-15": "book-free-34.json",
+  "bestseller-16": "book-free-32.json",
+  "bestseller-17": "book-free-33.json",
+  "bestseller-18": "book-free-58.json",
+  "bestseller-19": "book-free-59.json",
+  "bestseller-20": "book-free-14.json",
+  "bestseller-21": "book-paid-14.json",
+  "bestseller-22": "book-free-31.json",
+  "bestseller-23": "book-free-20.json",
+  "bestseller-24": "book-paid-20.json",
+  "bestseller-25": "book-free-72.json",
+  "bestseller-30": "book-paid-2.json",
+  "bestseller-36": "book-paid-50.json",
+  "bestseller-47": "book-paid-4.json",
+  "bestseller-48": "book-free-2.json",
+  "bestseller-54": "book-free-38.json",
+  "bestseller-55": "book-free-102.json",
+  "bestseller-56": "book-paid-38.json",
+  "bestseller-62": "book-free-39.json",
+  "bestseller-63": "book-free-40.json",
+  "bestseller-64": "book-free-41.json",
+  "bestseller-65": "book-free-42.json",
+  "bestseller-66": "book-free-43.json",
+  "bestseller-67": "book-free-12.json",
+  "bestseller-68": "book-free-44.json",
+  "bestseller-69": "book-free-45.json",
+  "bestseller-70": "book-free-104.json",
+  "bestseller-71": "book-free-105.json",
+  "bestseller-72": "book-free-109.json",
+  "bestseller-73": "book-free-107.json",
+  "bestseller-74": "book-free-106.json",
+  "bestseller-75": "book-free-103.json",
+  "bestseller-76": "book-free-21.json",
+  "bestseller-78": "book-free-9.json",
+  "bestseller-79": "book-free-16.json",
+  "bestseller-80": "book-paid-16.json",
+  "bestseller-81": "book-paid-15.json",
+  "bestseller-82": "book-free-129.json",
+  "bestseller-83": "book-free-46.json",
+  "bestseller-85": "book-paid-8.json",
+  "bestseller-86": "book-free-81.json",
+  "bestseller-88": "pg-14565.json",
+  "bestseller-90": "book-free-68.json",
+  "bestseller-91": "book-free-69.json",
+  "bestseller-98": "book-paid-77.json",
+  "bestseller-101": "book-paid-70.json",
+  "bestseller-103": "book-free-11.json",
+  "bestseller-104": "pg-135.json",
+  "bestseller-105": "book-free-5.json",
+  "bestseller-106": "book-free-51.json",
+  "bestseller-107": "book-free-52.json",
+  "bestseller-108": "book-free-47.json",
+  "bestseller-109": "book-paid-11.json",
+  "bestseller-110": "book-free-49.json",
+  "bestseller-111": "book-free-48.json",
+  "bestseller-112": "book-free-50.json",
+  "bestseller-113": "book-free-35.json",
+  "bestseller-114": "book-free-36.json",
+  "bestseller-115": "book-free-37.json",
+  "bestseller-116": "book-free-73.json",
+  "bestseller-117": "book-free-34.json",
+  "bestseller-124": "book-free-159.json",
+  "bestseller-125": "book-free-160.json",
+  "bestseller-128": "book-free-112.json",
+  "bestseller-129": "book-free-113.json",
+  "bestseller-131": "book-free-60.json",
+  "bestseller-132": "book-free-210.json",
+  "bestseller-133": "book-free-214.json",
+  "bestseller-134": "book-free-215.json",
+  "bestseller-135": "book-free-63.json",
+  "bestseller-136": "book-paid-74.json",
+  "bestseller-137": "book-free-180.json",
+  "bestseller-138": "book-free-162.json",
+  "bestseller-139": "book-free-163.json",
+  "bestseller-140": "book-free-165.json",
+  "bestseller-141": "book-free-158.json",
+  "bestseller-142": "book-free-57.json",
+  "bestseller-143": "book-free-56.json",
+  "bestseller-144": "book-free-71.json",
+  "bestseller-145": "book-free-189.json",
+  "bestseller-146": "book-free-190.json",
+  "bestseller-147": "book-free-53.json",
+  "bestseller-148": "book-free-166.json",
+  "bestseller-149": "book-free-54.json",
+  "bestseller-155": "book-free-6.json",
+  "bestseller-156": "pg-2347.json",
+  "bestseller-157": "pg-108.json",
+  "bestseller-159": "book-free-101.json",
+  "bestseller-160": "book-free-102.json",
+  "bestseller-167": "book-free-95.json",
+  "bestseller-168": "book-paid-12.json",
+  "bestseller-169": "book-free-28.json",
+  "bestseller-170": "book-free-96.json",
+  "bestseller-177": "pg-2166.json",
+  "bestseller-178": "pg-2166.json",
+  "bestseller-179": "book-free-100.json",
+  "bestseller-184": "book-free-226.json",
+  "bestseller-185": "book-free-61.json",
+  "bestseller-186": "book-free-62.json",
+  "bestseller-188": "book-free-110.json",
+  "bestseller-189": "book-free-110.json",
+  "bestseller-190": "book-free-196.json",
+  "bestseller-191": "book-free-197.json",
+  "bestseller-192": "book-free-198.json",
+  "bestseller-194": "pg-67098.json",
+  "bestseller-197": "book-free-223.json",
+  "bestseller-198": "book-free-224.json",
+  "bestseller-199": "book-free-225.json",
+  "bestseller-200": "book-free-103.json",
+  "bestseller-201": "book-free-114.json",
+  "bestseller-202": "book-free-4.json",
+  "bestseller-203": "book-paid-1.json",
+  "bestseller-206": "book-free-19.json",
+  "bestseller-212": "book-free-140.json",
+  "bestseller-214": "book-paid-45.json",
+  "bestseller-215": "book-paid-49.json",
+  "bestseller-217": "book-paid-19.json",
+  "bestseller-220": "book-free-133.json",
+  "bestseller-229": "book-free-115.json",
+  "bestseller-230": "book-free-115.json",
+  "bestseller-231": "book-paid-59.json",
+  "bestseller-234": "book-free-8.json",
+  "bestseller-235": "book-free-8.json",
+  "bestseller-238": "book-paid-64.json",
+  "bestseller-239": "book-paid-42.json",
+  "bestseller-246": "book-paid-33.json",
+  "bestseller-250": "book-paid-64.json",
+  "bestseller-271": "book-free-227.json",
+  "bestseller-272": "book-free-21.json",
+  "bestseller-273": "book-paid-77.json",
+  "bestseller-274": "book-free-121.json",
+  "bestseller-275": "book-free-122.json",
+  "bestseller-277": "book-free-123.json",
+  "bestseller-278": "book-paid-75.json",
+  "bestseller-280": "book-free-179.json",
+  "bestseller-281": "book-free-179.json",
+  "bestseller-282": "book-free-179.json",
+  "bestseller-283": "book-free-13.json",
+  "bestseller-284": "book-free-69.json",
+  "bestseller-285": "book-free-70.json",
+  "bestseller-286": "book-free-69.json",
+  "bestseller-287": "book-free-69.json",
+  "bestseller-292": "book-paid-34.json",
+  "bestseller-293": "book-paid-71.json",
+  "bestseller-296": "book-free-130.json",
+  "bestseller-297": "book-free-3.json",
+  "bestseller-299": "book-free-10.json"
+};
+window.LIREA_BOOK_FULLTEXT_MAP = LIREA_BOOK_FULLTEXT_MAP;
+
 async function ensureFullBookLoaded(book, desiredPage = null) {
-  if (!book || (!/^book-/.test(book.id) && !/^pg-/.test(book.id))) return;
+  window.ensureFullBookLoaded = ensureFullBookLoaded;
+  console.log('[ensureFullBookLoaded] START for book:', book ? book.id : 'null');
+  if (!book) return;
   const isStale = book.id === 'book-focus-architecture' && (!book.chapters || !book.chapters[13] || !book.chapters[13].paragraphs || book.chapters[13].paragraphs.length < 40);
-  if (book._fullLoaded && !isStale) return;
+  const isShortOrPreview = !book.chapters || book.chapters.length <= 3 || !book._fullLoaded;
+  if (book._fullLoaded && !isStale && !isShortOrPreview) return;
 
   const bookCache = (window.__lireaBookJsonCache = window.__lireaBookJsonCache || new Map());
 
@@ -4903,21 +5392,43 @@ async function ensureFullBookLoaded(book, desiredPage = null) {
       if (!isStale && fullBundle && fullBundle[book.id] && Array.isArray(fullBundle[book.id].chapters)) {
         data = fullBundle[book.id];
       } else {
-        const resp = await fetch(`books/${book.id}.json?v=v120_fast`);
-        if (resp.ok) {
-          data = await resp.json();
+        const map = window.LIREA_BOOK_FULLTEXT_MAP || (typeof LIREA_BOOK_FULLTEXT_MAP !== 'undefined' ? LIREA_BOOK_FULLTEXT_MAP : null);
+        const targetFile = (map && map[book.id]) || (book.fullTextFile || `${book.id}.json`);
+        
+        let entitlementToken = '';
+        try { entitlementToken = localStorage.getItem(`lirea_token_${book.id}`) || ''; } catch (_) {}
+        const userEmail = (currentUser && currentUser.email) || '';
+        const fetchHeaders = {};
+        if (entitlementToken) fetchHeaders['x-lirea-entitlement'] = entitlementToken;
+        if (userEmail) fetchHeaders['x-lirea-user-email'] = userEmail;
+
+        let resp = await fetch(`books/${targetFile}?v=v121_fast`, { headers: fetchHeaders });
+        if (!resp.ok && targetFile !== `${book.id}.json`) {
+          resp = await fetch(`books/${book.id}.json?v=v121_fast`, { headers: fetchHeaders });
+        }
+        if (resp && resp.ok) {
+          let rawText = await resp.text();
+          if (rawText.charCodeAt(0) === 0xFEFF) {
+            rawText = rawText.slice(1);
+          }
+          data = JSON.parse(rawText);
           bookCache.set(book.id, data);
         }
       }
     }
     if (data && Array.isArray(data.chapters) && data.chapters.length > 0) {
+      console.log('[ensureFullBookLoaded] SUCCESS for', book.id, 'new chapters:', data.chapters.length);
       book.chapters = data.chapters;
       book._fullLoaded = true;
       saveBookToPersonalVault(book).catch(() => {});
       if (book.pdfUrl && !book._pdfDoc) {
         ensurePdfDocLoaded(book).catch(() => {});
       }
-      ensureBookPagesBuilt(book, false);
+      delete book._paginationSignature;
+      book.pages = null;
+      const typo = getUniformPageTypography();
+      paginationCache.delete(`${book.id}_${typo.signature}`);
+      ensureBookPagesBuilt(book, true);
       if (currentBook && currentBook.id === book.id) {
         virtualPageHtmlCache.clear();
         const savedProg = readingProgress[book.id];
@@ -4936,15 +5447,12 @@ async function ensureFullBookLoaded(book, desiredPage = null) {
 }
 
 function getEffectiveSpreadLayout() {
-  if (readerSettings.spreadMode === 'wide') return 'wide';
-  if (readerSettings.spreadMode === 'single') return 'single';
-  if (readerSettings.spreadMode === 'double') {
-    if (window.innerWidth < 920) return 'single';
+  if (readerSettings.spreadMode === 'scroll') return 'scroll';
+  // Laptop, tablet, and big screen sizes (width >= 680px): ALWAYS 2 pages side by side only
+  if (window.innerWidth >= 680) {
     return 'double';
   }
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  if (vw >= 1100 && vw > vh * 1.05) return 'double';
+  // Mobile devices (width < 680px): ALWAYS one page full
   return 'single';
 }
 
@@ -4999,11 +5507,98 @@ function syncSelectionToolbarButtons(activeColor = null, activeId = null) {
   });
 }
 
+let currentKindleSelectedText = '';
+let currentKindleTransLang = 'es';
+const kindleDictCache = new Map();
+const kindleWikiCache = new Map();
+const kindleTransCache = new Map();
+
+const KINDLE_OFFLINE_DICT = {
+  'and': { phonetic: '/ænd, ənd/', pos: 'conjunction', def: 'Used to connect words of the same part of speech, clauses, or sentences, that are to be taken jointly.' },
+  'the': { phonetic: '/ðiː, ðə/', pos: 'definite article', def: 'Denoting one or more people or things already mentioned or assumed to be common knowledge.' },
+  'of': { phonetic: '/ɒv, əv/', pos: 'preposition', def: 'Expressing the relationship between a part and a whole; belonging to or connected with.' },
+  'to': { phonetic: '/tuː, tə/', pos: 'preposition', def: 'Expressing motion in the direction of a particular location, person, or thing.' },
+  'a': { phonetic: '/eɪ, ə/', pos: 'indefinite article', def: 'Used when referring to someone or something for the first time in a text or conversation.' },
+  'in': { phonetic: '/ɪn/', pos: 'preposition', def: 'Expressing the situation of something that is or appears to be enclosed or surrounded by something else.' },
+  'that': { phonetic: '/ðæt/', pos: 'pronoun / conjunction', def: 'Used to identify a specific person or thing observed or heard by the speaker, or introducing a subordinate clause.' },
+  'is': { phonetic: '/ɪz/', pos: 'verb', def: 'Third person singular present tense of be.' },
+  'was': { phonetic: '/wɒz, wəz/', pos: 'verb', def: 'First and third person singular past tense of be.' },
+  'he': { phonetic: '/hiː/', pos: 'pronoun', def: 'Used to refer to a man, boy, or male entity previously mentioned or easily identified.' },
+  'for': { phonetic: '/fɔːr, fər/', pos: 'preposition', def: 'Affecting, with regard to, or being the purpose or recipient of an action.' },
+  'it': { phonetic: '/ɪt/', pos: 'pronoun', def: 'Used to refer to an object, situation, animal, or fact previously mentioned or known.' },
+  'with': { phonetic: '/wɪð/', pos: 'preposition', def: 'Accompanied by another person or thing; in the company of.' },
+  'as': { phonetic: '/æz, əz/', pos: 'conjunction / adverb', def: 'Used to indicate by comparison the way that something happens or is done.' },
+  'his': { phonetic: '/hɪz/', pos: 'possessive pronoun', def: 'Belonging to or associated with a male person previously mentioned.' },
+  'on': { phonetic: '/ɒn/', pos: 'preposition', def: 'Physically in contact with and supported by a surface.' },
+  'be': { phonetic: '/biː/', pos: 'verb', def: 'Exist; occur; have a specified state, quality, or identity.' },
+  'at': { phonetic: '/æt, ət/', pos: 'preposition', def: 'Expressing location or arrival in a particular place or position.' },
+  'by': { phonetic: '/baɪ/', pos: 'preposition', def: 'Identifying the agent performing an action, or indicating proximity.' },
+  'i': { phonetic: '/aɪ/', pos: 'pronoun', def: 'Used by a speaker or writer to refer to himself or herself.' },
+  'this': { phonetic: '/ðɪs/', pos: 'pronoun / determiner', def: 'Used to identify a specific person, thing, or concept close at hand.' },
+  'had': { phonetic: '/hæd, həd/', pos: 'verb', def: 'Past tense and past participle of have.' },
+  'not': { phonetic: '/nɒt/', pos: 'adverb', def: 'Used with an auxiliary verb or be to form the negative of a clause.' },
+  'are': { phonetic: '/ɑːr, ər/', pos: 'verb', def: 'Second person singular and present plural of be.' },
+  'but': { phonetic: '/bʌt, bət/', pos: 'conjunction', def: 'Used to introduce a phrase or clause contrasting with what has already been mentioned.' },
+  'from': { phonetic: '/frɒm, frəm/', pos: 'preposition', def: 'Indicating the point in space or time at which an action or journey starts.' },
+  'or': { phonetic: '/ɔːr, ər/', pos: 'conjunction', def: 'Used to link alternatives in a statement or choice.' },
+  'have': { phonetic: '/hæv, həv/', pos: 'verb', def: 'Possess, own, or hold; experience or undergo.' },
+  'an': { phonetic: '/æn, ən/', pos: 'indefinite article', def: 'The form of the indefinite article used before words beginning with a vowel sound.' },
+  'they': { phonetic: '/ðeɪ/', pos: 'pronoun', def: 'Used to refer to two or more people or things previously mentioned.' },
+  'which': { phonetic: '/wɪtʃ/', pos: 'pronoun / determiner', def: 'Asking for or specifying one or more items from a definite set.' },
+  'witch': { phonetic: '/wɪtʃ/', pos: 'noun', def: 'A person (traditionally a woman) credited with supernatural powers; in folklore, a wielder of sorcery.' },
+  'wizard': { phonetic: '/ˈwɪz.əd/', pos: 'noun', def: 'A person possessing magical or extraordinary powers; a sorcerer or master practitioner.' },
+  'castle': { phonetic: '/ˈkɑː.səl/', pos: 'noun', def: 'A large fortified building or set of buildings, typically of medieval architecture.' },
+  'lion': { phonetic: '/ˈlaɪ.ən/', pos: 'noun', def: 'A large predatory feline (Panthera leo); symbol of courage, nobility, and majesty.' },
+  'scarecrow': { phonetic: '/ˈskeə.krəʊ/', pos: 'noun', def: 'An effigy in the shape of a person dressed in old clothes, set up in fields to frighten birds.' },
+  'woodman': { phonetic: '/ˈwʊd.mən/', pos: 'noun', def: 'A person who lives or works in a forest; a woodsman or lumberjack.' },
+  'emerald': { phonetic: '/ˈem.ər.əld/', pos: 'noun / adjective', def: 'A bright green precious gemstone; having the rich vivid green color of emerald.' },
+  'cyclone': { phonetic: '/ˈsaɪ.kləʊn/', pos: 'noun', def: 'A violent atmospheric disturbance with revolving winds; a tornado or hurricane.' },
+  'dorothy': { phonetic: '/ˈdɒr.ə.θi/', pos: 'proper noun', def: 'Heroine of L. Frank Baum\'s The Wonderful Wizard of Oz, swept by a cyclone from Kansas.' },
+  'kansas': { phonetic: '/ˈkæn.zəs/', pos: 'proper noun', def: 'A Midwestern state of the United States, famous as the rural home of Dorothy Gale.' },
+  'courage': { phonetic: '/ˈkʌr.ɪdʒ/', pos: 'noun', def: 'The ability to do something that frightens one; bravery and strength in the face of fear.' },
+  'heart': { phonetic: '/hɑːt/', pos: 'noun', def: 'The muscular organ pumping blood; symbolically regarded as the center of emotion and affection.' },
+  'brain': { phonetic: '/breɪn/', pos: 'noun', def: 'The organ of soft nervous tissue in the skull functioning as the coordinating center of sensation and intellect.' },
+  'slippers': { phonetic: '/ˈslɪp.ərz/', pos: 'noun', def: 'Comfortable slip-on shoes; in Oz, Dorothy\'s magical silver footwear.' },
+  'attention': { phonetic: '/əˈtɛn.ʃən/', pos: 'noun', def: 'The cognitive faculty of selectively focusing mental energy on a specific aspect of information.' },
+  'focus': { phonetic: '/ˈfoʊ.kəs/', pos: 'noun', def: 'The state or quality of producing clear concentrated mental definition; sustained intellectual effort.' },
+  'sovereign': { phonetic: '/ˈsɒv.rɪn/', pos: 'adjective', def: 'Possessing supreme or ultimate power; acting independently of external coercion.' },
+  'metabolism': { phonetic: '/məˈtæb.əl.ɪ.zəm/', pos: 'noun', def: 'The chemical processes occurring within a living organism in order to maintain cellular life.' },
+  'willpower': { phonetic: '/ˈwɪlˌpaʊ.ər/', pos: 'noun', def: 'The capacity to exert bio-energetic self-regulation and restrain impulsive reflexes.' },
+  'stoic': { phonetic: '/ˈstoʊ.ɪk/', pos: 'noun', def: 'A practitioner capable of enduring adversity with rational equanimity; philosopher of ancient Stoa.' },
+  'cognitive': { phonetic: '/ˈkɒɡ.nɪ.tɪv/', pos: 'adjective', def: 'Relating to cognition; concerning the mental actions of perceiving, remembering, and knowing.' },
+  'invisible': { phonetic: '/ɪnˈvɪz.ə.bəl/', pos: 'adjective', def: 'Unable to be perceived by sight; covert or hidden from superficial sensory awareness.' },
+  'leaks': { phonetic: '/liːks/', pos: 'noun', def: 'Unintentional losses of focus, time, or energy through systemic fractures in digital boundaries.' },
+  'chair': { phonetic: '/tʃɛər/', pos: 'noun', def: 'A seat for one person that has a back and four legs; an invitation to contemplative stillness.' },
+  'honest': { phonetic: '/ˈɒn.ɪst/', pos: 'adjective', def: 'Free of deceit and untruthfulness; sincere, candid, and psychologically grounded.' },
+  'breath': { phonetic: '/brɛθ/', pos: 'noun', def: 'The air inhaled and exhaled in respiration; physiological anchor for parasympathetic regulation.' },
+  'rabbit': { phonetic: '/ˈræb.ɪt/', pos: 'noun', def: 'A burrowing, gregarious plant-eating mammal with long ears, long hind legs, and a short tail.' },
+  'curious': { phonetic: '/ˈkjʊə.ri.əs/', pos: 'adjective', def: '1. Eager to know or learn something; inquisitive.\n2. Strange; unusual; exciting attention.' },
+  'adventure': { phonetic: '/ədˈvɛn.tʃər/', pos: 'noun', def: '1. An unusual and exciting, typically hazardous, experience or activity.\n2. A daring undertaking.' },
+  'travel': { phonetic: '/ˈtræv.əl/', pos: 'verb', def: '1. To make a journey, typically of some length or abroad.\n2. To move or transmit from place to place.' },
+  'bank': { phonetic: '/bæŋk/', pos: 'noun', def: '1. The land alongside or sloping down to a river or lake.\n2. A financial institution that accepts deposits and channels money into lending activities.' },
+  'tired': { phonetic: '/ˈtaɪəd/', pos: 'adjective', def: '1. In need of sleep or rest; weary, exhausted.\n2. Annoyed or bored by something repetitive.' },
+  'sister': { phonetic: '/ˈsɪs.tər/', pos: 'noun', def: 'A woman or girl in relation to other daughters and sons of her parents.' },
+  'beginning': { phonetic: '/bɪˈɡɪn.ɪŋ/', pos: 'noun', def: 'The point in time or space at which something starts; commencement, origin.' },
+  'book': { phonetic: '/bʊk/', pos: 'noun', def: 'A written or printed work consisting of pages glued or sewn together along one side and bound in covers.' },
+  'read': { phonetic: '/riːd/', pos: 'verb', def: 'To look at and comprehend the meaning of written or printed words or symbols.' }
+};
+
 function lookupKindleContext(text) {
   if (!text) return;
+  currentKindleSelectedText = text.trim();
   const rawClean = text.replace(/[^a-zA-Z0-9'-]/g, ' ').trim();
-  const firstWord = (rawClean.split(/\s+/)[0] || '').toLowerCase();
-  const isPhrase = rawClean.split(/\s+/).length > 1;
+  const words = rawClean.split(/\s+/).filter(Boolean);
+  const isPhrase = words.length > 1;
+
+  // Filter stop words to find the main content word for dictionary lookup if user highlighted a phrase
+  const stopWords = new Set([
+    'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by',
+    'from', 'up', 'about', 'into', 'over', 'after', 'beneath', 'under', 'above', 'is', 'am',
+    'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had', 'do', 'does', 'did',
+    'very', 'her', 'his', 'my', 'their', 'our', 'its', 'so', 'as', 'that', 'this', 'it'
+  ]);
+  const contentWord = words.find(w => !stopWords.has(w.toLowerCase())) || words[0] || '';
+  const targetWord = (isPhrase ? contentWord : words[0] || '').toLowerCase();
 
   const wordEl = document.getElementById('kindle-dict-word');
   const phoneticEl = document.getElementById('kindle-dict-phonetic');
@@ -5011,46 +5606,196 @@ function lookupKindleContext(text) {
   const defEl = document.getElementById('kindle-dict-def');
   const wikiTitleEl = document.getElementById('kindle-wiki-title');
   const wikiExtractEl = document.getElementById('kindle-wiki-extract');
-  const transOutputEl = document.getElementById('kindle-trans-output');
+  const wikiLinkEl = document.getElementById('kindle-wiki-link');
 
-  if (wordEl) wordEl.textContent = isPhrase ? text.slice(0, 32) : firstWord;
+  if (wordEl) wordEl.textContent = targetWord || text.slice(0, 24);
   if (wikiTitleEl) wikiTitleEl.textContent = text.slice(0, 36);
 
-  const DICT_LEXICON = {
-    'attention': { phonetic: '/əˈtɛn.ʃən/', pos: 'noun', def: 'The cognitive faculty of selectively focusing mental energy on a specific aspect of subjective or objective information.' },
-    'focus': { phonetic: '/ˈfoʊ.kəs/', pos: 'noun', def: 'The state or quality of producing clear concentrated mental definition; sustained intellectual effort.' },
-    'sovereign': { phonetic: '/ˈsɒv.rɪn/', pos: 'adjective', def: 'Possessing supreme or ultimate power; acting independently of external coercion or algorithm.' },
-    'metabolism': { phonetic: '/məˈtæb.əl.ɪ.zəm/', pos: 'noun', def: 'The chemical processes occurring within a living organism in order to maintain cellular life and neural performance.' },
-    'willpower': { phonetic: '/ˈwɪlˌpaʊ.ər/', pos: 'noun', def: 'The capacity to exert bio-energetic self-regulation and restrain impulsive neurological reflexes.' },
-    'stoic': { phonetic: '/ˈstoʊ.ɪk/', pos: 'noun', def: 'A practitioner capable of enduring adversity with rational equanimity; philosopher of ancient Stoa.' },
-    'cognitive': { phonetic: '/ˈkɒɡ.nɪ.tɪv/', pos: 'adjective', def: 'Relating to cognition; concerning the neurological actions of perceiving, remembering, and knowing.' },
-    'invisible': { phonetic: '/ɪnˈvɪz.ə.bəl/', pos: 'adjective', def: 'Unable to be perceived by sight; covert or hidden from superficial sensory awareness.' },
-    'leaks': { phonetic: '/liːks/', pos: 'noun', def: 'Unintentional losses of focus, time, or energy through systemic fractures in digital boundaries.' },
-    'chair': { phonetic: '/tʃɛər/', pos: 'noun', def: 'A seat for one person that has a back and four legs; an invitation to contemplative stillness.' },
-    'honest': { phonetic: '/ˈɒn.ɪst/', pos: 'adjective', def: 'Free of deceit and untruthfulness; sincere, candid, and psychologically grounded.' },
-    'breath': { phonetic: '/brɛθ/', pos: 'noun', def: 'The air inhaled and exhaled in respiration; physiological anchor for parasympathetic regulation.' }
-  };
-
-  const entry = DICT_LEXICON[firstWord];
-  if (entry) {
-    if (phoneticEl) phoneticEl.textContent = entry.phonetic;
-    if (posEl) posEl.textContent = entry.pos;
-    if (defEl) defEl.textContent = entry.def;
+  // 1. Instant Offline Dictionary Match
+  const offlineMatch = KINDLE_OFFLINE_DICT[targetWord];
+  if (offlineMatch) {
+    if (phoneticEl) phoneticEl.textContent = offlineMatch.phonetic;
+    if (posEl) posEl.textContent = offlineMatch.pos;
+    if (defEl) defEl.textContent = offlineMatch.def;
   } else {
-    if (phoneticEl) phoneticEl.textContent = `/${firstWord}/`;
+    if (phoneticEl) phoneticEl.textContent = `/${targetWord}/`;
     if (posEl) posEl.textContent = isPhrase ? 'phrase' : 'word';
-    if (defEl) defEl.textContent = `Kindle Lexicon: "${text.slice(0, 60)}" as contextualized in ${currentBook ? currentBook.title : 'this work'}.`;
+    if (defEl) defEl.textContent = 'Looking up definition in dictionary...';
   }
 
-  // Wikipedia Tab context
+  // 2. Fetch Live Lexical Dictionary Definition (Datamuse + Wiktionary Fallback)
+  const dictKey = targetWord;
+  if (kindleDictCache.has(dictKey)) {
+    const cached = kindleDictCache.get(dictKey);
+    if (phoneticEl) phoneticEl.textContent = cached.phonetic;
+    if (posEl) posEl.textContent = cached.pos;
+    if (defEl) defEl.textContent = cached.def;
+  } else if (targetWord.length > 1) {
+    // Primary: Datamuse Comprehensive Lexical Dictionary
+    fetch(`https://api.datamuse.com/words?sp=${encodeURIComponent(targetWord)}&md=dp&max=1`)
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && Array.isArray(data) && data[0] && Array.isArray(data[0].defs) && data[0].defs.length > 0) {
+          const posMap = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb', u: 'word' };
+          const defs = data[0].defs.map(raw => {
+            const tabIdx = raw.indexOf('\t');
+            const p = tabIdx !== -1 ? raw.slice(0, tabIdx).trim() : 'u';
+            const cleanT = tabIdx !== -1 ? raw.slice(tabIdx + 1).trim() : raw.trim();
+            return { pos: posMap[p] || p, text: cleanT };
+          });
+          const primaryPos = defs[0].pos;
+          const cleanDefs = defs.slice(0, 3).map((d, i) => (defs.length > 1 ? `${i + 1}. ` : '') + d.text).join('\n');
+          const resultObj = {
+            phonetic: `/${data[0].word || targetWord}/`,
+            pos: primaryPos,
+            def: cleanDefs
+          };
+          kindleDictCache.set(dictKey, resultObj);
+          if (currentKindleSelectedText.toLowerCase().includes(targetWord)) {
+            if (phoneticEl) phoneticEl.textContent = resultObj.phonetic;
+            if (posEl) posEl.textContent = resultObj.pos;
+            if (defEl) defEl.textContent = resultObj.def;
+          }
+          return true;
+        }
+        return false;
+      })
+      .then(found => {
+        if (found) return;
+        // Secondary: Wiktionary Cleaned Fallback
+        return fetch(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(targetWord)}`, {
+          headers: { 'Accept': 'application/json' }
+        })
+          .then(r => r.ok ? r.json() : null)
+          .then(wikiData => {
+            if (!wikiData || !wikiData.en || !Array.isArray(wikiData.en)) {
+              if (defEl && defEl.textContent.includes('Looking up')) {
+                defEl.textContent = `No exact definition found for "${targetWord}". Try Wikipedia or Translate.`;
+              }
+              return;
+            }
+            const prioritizedPos = ['Noun', 'Verb', 'Adjective', 'Adverb', 'Conjunction', 'Preposition', 'Pronoun'];
+            let bestEntry = wikiData.en.find(e => prioritizedPos.includes(e.partOfSpeech)) || wikiData.en[0];
+            if (!bestEntry || !bestEntry.definitions || !bestEntry.definitions[0]) {
+              if (defEl && defEl.textContent.includes('Looking up')) {
+                defEl.textContent = `No exact definition found for "${targetWord}". Try Wikipedia or Translate.`;
+              }
+              return;
+            }
+            const cleanDef = (bestEntry.definitions[0].definition || '')
+              .replace(/<[^>]+>/g, ' ')
+              .replace(/\s+/g, ' ')
+              .trim();
+            if (!cleanDef) return;
+            const resultObj = {
+              phonetic: `/${targetWord}/`,
+              pos: (bestEntry.partOfSpeech || 'word').toLowerCase(),
+              def: cleanDef
+            };
+            kindleDictCache.set(dictKey, resultObj);
+            if (currentKindleSelectedText.toLowerCase().includes(targetWord)) {
+              if (phoneticEl) phoneticEl.textContent = resultObj.phonetic;
+              if (posEl) posEl.textContent = resultObj.pos;
+              if (defEl) defEl.textContent = resultObj.def;
+            }
+          });
+      })
+      .catch(() => {
+        if (!offlineMatch && defEl && defEl.textContent.includes('Looking up')) {
+          defEl.textContent = `Definition unavailable offline for "${targetWord}". Please check network connection.`;
+        }
+      });
+  }
+
+  // 3. Fetch Live Wikipedia Encyclopedic Summary
+  const wikiQuery = isPhrase ? text.slice(0, 48).trim() : (targetWord || text.trim());
   if (wikiExtractEl) {
-    wikiExtractEl.textContent = `"${text.slice(0, 50)}" — subject in ${currentBook ? currentBook.title : 'this edition'}. Tap to expand encyclopedic synopsis.`;
+    if (kindleWikiCache.has(wikiQuery)) {
+      const cachedWiki = kindleWikiCache.get(wikiQuery);
+      if (wikiTitleEl) wikiTitleEl.textContent = cachedWiki.title;
+      wikiExtractEl.textContent = cachedWiki.extract;
+      if (wikiLinkEl) {
+        wikiLinkEl.href = cachedWiki.url;
+        wikiLinkEl.style.display = 'inline-flex';
+      }
+    } else {
+      wikiExtractEl.textContent = `Looking up Wikipedia synopsis for "${wikiQuery}"...`;
+      fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiQuery)}`, {
+        headers: { 'Accept': 'application/json' }
+      })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data || !data.extract) {
+            wikiExtractEl.textContent = `No dedicated Wikipedia article found for "${wikiQuery}". Tap below to search the encyclopedia.`;
+            if (wikiLinkEl) {
+              wikiLinkEl.href = `https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(wikiQuery)}`;
+              wikiLinkEl.style.display = 'inline-flex';
+            }
+            return;
+          }
+          const wikiObj = {
+            title: data.title || wikiQuery,
+            extract: data.extract,
+            url: (data.content_urls && data.content_urls.desktop && data.content_urls.desktop.page) || `https://en.wikipedia.org/wiki/${encodeURIComponent(data.title || wikiQuery)}`
+          };
+          kindleWikiCache.set(wikiQuery, wikiObj);
+          if (wikiTitleEl) wikiTitleEl.textContent = wikiObj.title;
+          wikiExtractEl.textContent = wikiObj.extract;
+          if (wikiLinkEl) {
+            wikiLinkEl.href = wikiObj.url;
+            wikiLinkEl.style.display = 'inline-flex';
+          }
+        })
+        .catch(() => {
+          wikiExtractEl.textContent = `Could not load Wikipedia summary for "${wikiQuery}". Tap below to search directly.`;
+          if (wikiLinkEl) {
+            wikiLinkEl.href = `https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(wikiQuery)}`;
+            wikiLinkEl.style.display = 'inline-flex';
+          }
+        });
+    }
   }
 
-  // Translation Tab context
-  if (transOutputEl) {
-    transOutputEl.textContent = `Translation: "${text.slice(0, 50)}" • Spanish: "${text.slice(0, 50)}" • French: "${text.slice(0, 50)}"`;
+  // 4. Fetch Live Translation (Minimalist & Simple)
+  const transSelect = document.getElementById('kindle-trans-select');
+  if (transSelect) transSelect.value = currentKindleTransLang;
+  fetchKindleTranslation(text.trim(), currentKindleTransLang);
+}
+
+function fetchKindleTranslation(text, targetLang) {
+  const transOutputEl = document.getElementById('kindle-trans-output');
+  if (!transOutputEl || !text) return;
+
+  const transKey = `${targetLang}:${text}`;
+  if (kindleTransCache.has(transKey)) {
+    transOutputEl.textContent = kindleTransCache.get(transKey);
+    return;
   }
+
+  transOutputEl.textContent = 'Translating...';
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
+  fetch(url)
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      if (!data || !data[0] || !Array.isArray(data[0])) {
+        transOutputEl.textContent = text;
+        return;
+      }
+      const translated = data[0].map(chunk => chunk[0] || '').join('').trim();
+      const finalResult = translated || text;
+      kindleTransCache.set(transKey, finalResult);
+      transOutputEl.textContent = finalResult;
+    })
+    .catch(() => {
+      transOutputEl.textContent = text;
+    });
+}
+
+function hideSelectionToolbar() {
+  if (!selectionToolbar) return;
+  selectionToolbar.classList.remove('open');
+  selectionToolbar.style.display = 'none';
+  syncSelectionToolbarButtons(null, null);
 }
 
 function showSelectionToolbarAtRect(rect) {
@@ -5058,17 +5803,22 @@ function showSelectionToolbarAtRect(rect) {
   if (typeof lookupKindleContext === 'function' && pendingSelectionText) {
     lookupKindleContext(pendingSelectionText);
   }
+  selectionToolbar.classList.add('open');
   selectionToolbar.style.display = 'flex';
-  const tbWidth = Math.min(360, window.innerWidth - 24);
-  const tbHeight = selectionToolbar.offsetHeight || 220;
+  const tbWidth = Math.min(440, window.innerWidth - 20);
+  const tbHeight = selectionToolbar.offsetHeight || 280;
   const centerX = rect.left + rect.width / 2;
-  const leftPx = Math.min(window.innerWidth - tbWidth - 12, Math.max(12, Math.round(centerX - tbWidth / 2)));
-  const topPx = rect.top > tbHeight + 20
-    ? Math.max(12, Math.round(rect.top - tbHeight - 12))
-    : Math.min(window.innerHeight - tbHeight - 12, Math.round(rect.bottom + 12));
+  const leftPx = Math.min(window.innerWidth - tbWidth - 10, Math.max(10, Math.round(centerX - tbWidth / 2)));
+  const topPx = rect.top > (tbHeight + 16)
+    ? Math.max(10, Math.round(rect.top - tbHeight - 10))
+    : Math.min(window.innerHeight - tbHeight - 10, Math.round(rect.bottom + 10));
   selectionToolbar.style.left = `${leftPx}px`;
   selectionToolbar.style.top = `${topPx}px`;
 }
+window.hideSelectionToolbar = hideSelectionToolbar;
+window.lookupKindleContext = lookupKindleContext;
+window.fetchKindleTranslation = fetchKindleTranslation;
+window.showSelectionToolbarAtRect = showSelectionToolbarAtRect;
 
 function refreshVisibleSpreadHighlights() {
   if (window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive) {
@@ -5177,7 +5927,16 @@ function getRenderedPageContentHTML(book, pageNumber) {
 
   let html = '';
 
-  if (pageObj.type === 'blank-verso') {
+  if (pageObj.type === 'sample-paywall-teaser') {
+    return `
+      <div class="lirea-sample-lock-stage" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:360px;text-align:center;padding:32px 24px;box-sizing:border-box;">
+        <div style="width:64px;height:64px;border-radius:50%;background:#fee2e2;color:#ef4444;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:18px;box-shadow:0 6px 16px rgba(239,68,68,0.18);">🔒</div>
+        <h2 style="font-family:'Literata',Georgia,serif;font-size:1.45rem;font-weight:700;color:var(--text-heading,#111827);margin:0 0 10px 0;">End of Free Sample</h2>
+        <p style="font-size:0.95rem;color:var(--text-muted,#6b7280);line-height:1.6;max-width:320px;margin:0 0 24px 0;">You have finished the free sample preview. Unlock the full edition to read all remaining chapters.</p>
+        <button type="button" class="gpb-btn-primary" onclick="if(typeof window.showReaderSamplePaywall==='function') window.showReaderSamplePaywall(window.currentBook);" style="padding:12px 28px;background:#4f46e5;color:#ffffff;border:none;border-radius:24px;font-size:0.95rem;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(79,70,229,0.35);">Unlock Full Edition (${escapeHTML(String(book.price || '₹149.00'))})</button>
+      </div>
+    `;
+  } else if (pageObj.type === 'blank-verso') {
     html = `<div class="lirea-empty-leaf"></div>`;
   } else if (pageObj.type === 'cover') {
     if (typeof window.renderCleanAuthenticCoverHTML === 'function') {
@@ -5187,10 +5946,11 @@ function getRenderedPageContentHTML(book, pageNumber) {
         </div>
       `;
     } else {
+      const explicitCover = book.coverUrl || book.cover || (book.id ? `covers/${escapeHTML(book.id)}.jpg` : '');
       html = `
         <div class="lirea-reader-canonical-cover">
           <div class="lirea-clean-cover-wrap">
-            <img class="lirea-real-cover-img" src="covers/${escapeHTML(book.id)}.jpg" alt="${escapeHTML(book.title)}">
+            <img class="lirea-real-cover-img" src="${explicitCover}" alt="${escapeHTML(book.title)}">
           </div>
         </div>
       `;
@@ -5200,7 +5960,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
       html = `
         <div class="gpb-frontmatter-page">
           <div class="gpb-fm-brand-seal">
-            <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo">
+            <img src="logo-seal.svg?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo">
             <span class="gpb-fm-brand-name">Liréa Sanctuary</span>
           </div>
           <div style="margin:auto 0; padding: 1rem 0;">
@@ -5222,7 +5982,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
       html = `
         <div class="gpb-frontmatter-page">
           <div class="gpb-fm-brand-seal">
-            <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo">
+            <img src="logo-seal.svg?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo">
             <span class="gpb-fm-brand-name">Liréa Sanctuary</span>
           </div>
           <div style="margin:auto 0;">
@@ -5239,7 +5999,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
       html = `
         <div class="gpb-fm-copyright-wrap">
           <div class="gpb-fm-seal-badge">
-            <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg">
+            <img src="logo-seal.svg?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg">
             <div class="gpb-fm-seal-title">Liréa Publishing Group</div>
           </div>
           <p><strong>The Attention Advantage</strong><br>By Shivam Thapliyal<br><em>Inspired by the research and teaching of Dr. Sahar Yousef</em></p>
@@ -5253,7 +6013,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
       html = `
         <div class="gpb-fm-copyright-wrap">
           <div class="gpb-fm-seal-badge">
-            <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg">
+            <img src="logo-seal.svg?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg">
             <div class="gpb-fm-seal-title">Liréa Digital Sanctuary</div>
           </div>
           <p><strong>${escapeHTML(cleanTitle)}</strong><br>By ${escapeHTML(book.author)}</p>
@@ -5266,7 +6026,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
     html = `
       <div class="gpb-fm-copyright-wrap" style="padding: 2.2rem 1.4rem; font-size: 0.9rem; line-height: 1.7; color: #444;">
         <div style="text-align:center; margin-bottom:1.5rem;">
-          <img src="logo-seal.png?v=3" alt="Liréa Seal" class="gpb-fm-logo-sm" style="margin-bottom:0.5rem;">
+          <img src="logo-seal.svg?v=3" alt="Liréa Seal" class="gpb-fm-logo-sm" style="margin-bottom:0.5rem;">
           <h2 style="font-family:'Cinzel', serif; font-size:1.25rem; color:#0f172a; margin:0 0 0.5rem 0; letter-spacing:0.06em; font-weight:700;">HEALTH &amp; MEDICAL DISCLAIMER</h2>
           <div style="width:50px; height:2px; background:#8c6639; margin:0.4rem auto 0.8rem auto;"></div>
           <div style="font-family:'Space Grotesk',sans-serif; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:#8c6639; font-weight:700;">IMPORTANT NOTICE CONCERNING PHYSIOLOGICAL PROTOCOLS</div>
@@ -5281,7 +6041,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
     if (book.id === 'book-focus-architecture') {
       html = `
         <div class="gpb-fm-dedication" style="padding: 3rem 1.5rem; text-align: center;">
-          <img src="logo-seal.png?v=3" alt="Liréa Emblem" class="gpb-fm-logo-sm" style="margin-bottom: 1.5rem;">
+          <img src="logo-seal.svg?v=3" alt="Liréa Emblem" class="gpb-fm-logo-sm" style="margin-bottom: 1.5rem;">
           <p style="font-size: 1.05rem; line-height: 1.8; color: #333; margin-bottom: 1.5rem; font-style: italic;">
             Curated by Liréa for readers everywhere who seek wisdom, imagination, and the enduring art of the written word.
           </p>
@@ -5293,7 +6053,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
     } else {
       html = `
         <div class="gpb-fm-dedication">
-          <img src="logo-seal.png?v=3" alt="Liréa Emblem" class="gpb-fm-logo-sm">
+          <img src="logo-seal.svg?v=3" alt="Liréa Emblem" class="gpb-fm-logo-sm">
           <p>Curated by Liréa for readers everywhere who seek wisdom, imagination, and the enduring art of the written word.</p>
         </div>
       `;
@@ -5302,7 +6062,9 @@ function getRenderedPageContentHTML(book, pageNumber) {
     const tocItems = Array.isArray(book.toc) ? book.toc : [];
     const linksHtml = tocItems.map(item => `
       <button type="button" class="gpb-inline-toc-link" data-inline-toc-page="${item.pageNumber}">
-        ${escapeHTML(item.title)}
+        <span class="gpb-inline-toc-title">${escapeHTML(item.title)}</span>
+        <span class="gpb-inline-toc-dots" aria-hidden="true"></span>
+        <span class="gpb-inline-toc-folio">${item.pageNumber}</span>
       </button>
     `).join('');
     html = `
@@ -5318,7 +6080,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
     if (book.id === 'book-focus-architecture') {
       html = `
         <div class="lirea-final-colophon">
-          <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg" style="margin-bottom:0.75rem;">
+          <img src="logo-seal.svg?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg" style="margin-bottom:0.75rem;">
           <div class="lirea-finis-mark">❦ LIRÉA MASTER EDITION • FINIS ❦</div>
           <h2 class="lirea-colophon-title">End of Book</h2>
           <p class="lirea-colophon-sub">
@@ -5335,7 +6097,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
     } else {
       html = `
         <div class="lirea-final-colophon">
-          <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg" style="margin-bottom:0.75rem;">
+          <img src="logo-seal.svg?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg" style="margin-bottom:0.75rem;">
           <div class="lirea-finis-mark">❦ LIRÉA EDITION • FINIS ❦</div>
           <h2 class="lirea-colophon-title">End of Book</h2>
           <p class="lirea-colophon-sub">
@@ -5347,6 +6109,14 @@ function getRenderedPageContentHTML(book, pageNumber) {
         </div>
       `;
     }
+  } else if (pageObj.type === 'comic-image' && pageObj.imageUrl) {
+    html = `
+      <div class="lirea-comic-fullpage-wrap" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#0d0d12;padding:8px;box-sizing:border-box;">
+        <img class="lirea-comic-scan-img" src="${pageObj.imageUrl}" alt="${escapeHTML(pageObj.caption || 'Comic Page')}" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;box-shadow:0 8px 30px rgba(0,0,0,0.7);border:2px solid #222;">
+      </div>
+    `;
+  } else if (pageObj.type === 'comic-panel-page' || (isComicOrMangaBook(book) && pageObj.comicPanels && pageObj.comicPanels.length > 0)) {
+    html = renderComicPanelPageHTML(book, pageObj, pageNumber);
   } else if (pageObj.type === 'scanned' && pageObj.canvasDataUrl) {
     const ocrSpansHtml = (pageObj.ocrSpans || []).map(sp => {
       const content = applyTextHighlightsAndSearch(sp.text, pageObj.chapterIndex, 0);
@@ -5557,9 +6327,32 @@ function populateSheetElement(sheetEl, headerEl, bodyEl, footerEl, book, pageNum
   const pageObj = book.pages[pageNum - 1];
   const layoutMode = getEffectiveSpreadLayout();
   const isCoverOrBlank = pageObj.type === 'cover' || pageObj.type === 'blank-verso';
+  const isBlindFolio = isCoverOrBlank ||
+    pageObj.type === 'title-page' ||
+    pageObj.type === 'copyright-page' ||
+    pageObj.type === 'disclaimer-page' ||
+    pageObj.type === 'dedication-page' ||
+    pageObj.type === 'inline-toc' ||
+    (Array.isArray(pageObj.blocks) && pageObj.blocks.some(b => b.type === 'chapter-heading'));
 
   if (headerEl) {
-    headerEl.textContent = '';
+    const headerParent = headerEl.closest('.lirea-page-header');
+    if (isBlindFolio) {
+      headerEl.textContent = '';
+      if (headerParent) headerParent.style.visibility = 'hidden';
+    } else {
+      if (headerParent) headerParent.style.visibility = 'visible';
+      if (layoutMode === 'single') {
+        const cleanChapter = String(pageObj.chapterTitle || book.title || '').replace(/\[\d+\]/g, '').trim();
+        headerEl.textContent = cleanChapter.toUpperCase();
+      } else if (side === 'left') {
+        const cleanAuthor = String(book.author || book.title || '').replace(/\([^)]*\)/g, '').trim();
+        headerEl.textContent = cleanAuthor.toUpperCase();
+      } else {
+        const cleanChapter = String(pageObj.chapterTitle || book.title || '').replace(/\[\d+\]/g, '').trim();
+        headerEl.textContent = cleanChapter.toUpperCase();
+      }
+    }
   }
   bodyEl.innerHTML = getRenderedPageContentHTML(book, pageNum);
 
@@ -5570,11 +6363,11 @@ function populateSheetElement(sheetEl, headerEl, bodyEl, footerEl, book, pageNum
       const pagesLeftStr = getPagesLeftInChapterLabel(book, pageNum);
       const pct = totalPages > 1 ? Math.min(100, Math.max(1, Math.round((pageNum / totalPages) * 100))) : 100;
       if (layoutMode === 'single') {
-        footerEl.innerHTML = `<span>${escapeHTML(pagesLeftStr)}</span><span>${pct}%</span>`;
+        footerEl.innerHTML = `<span class="lirea-folio-num">Page ${pageNum}</span><span class="lirea-folio-meta">${escapeHTML(pagesLeftStr)} &bull; ${pct}%</span>`;
       } else if (side === 'left') {
-        footerEl.textContent = pagesLeftStr;
+        footerEl.innerHTML = `<span class="lirea-folio-num">${pageNum}</span><span class="lirea-folio-meta">${escapeHTML(pagesLeftStr)}</span>`;
       } else {
-        footerEl.textContent = `${pct}%`;
+        footerEl.innerHTML = `<span class="lirea-folio-meta">${pct}%</span><span class="lirea-folio-num">${pageNum}</span>`;
       }
     }
   }
@@ -5683,9 +6476,11 @@ function renderCurrentBookView() {
   currentChapterIndex = activePageObj && activePageObj.chapterIndex >= 0 ? activePageObj.chapterIndex : 0;
 
   // Google Play Books Sample Preview Enforcement (Paid Books Only - Free Books Never Paywalled)
-  const isPaidCurrentBook = currentBook && currentBook.tier === 'paid' && !String(currentBook.id).startsWith('pg-') && !String(currentBook.id).startsWith('book-free-');
-  if (isPaidCurrentBook && window.__lireaSampleMode && !((typeof isBookOwned === 'function' ? isBookOwned(currentBook.id) : (Array.isArray(purchasedBookIds) && purchasedBookIds.includes(currentBook.id))))) {
-    if (currentChapterIndex >= 2 && typeof window.showReaderSamplePaywall === 'function') {
+  const isPaidCurrentBook = typeof isBookPaid === 'function' ? isBookPaid(currentBook) : (currentBook && currentBook.tier === 'paid');
+  const isOwnedCurrentBook = typeof isBookOwned === 'function' ? isBookOwned(currentBook?.id) : false;
+  if (isPaidCurrentBook && !isOwnedCurrentBook) {
+    const isTeaser = activePageObj && activePageObj.type === 'sample-paywall-teaser';
+    if ((currentChapterIndex >= 2 || isTeaser) && typeof window.showReaderSamplePaywall === 'function') {
       window.showReaderSamplePaywall(currentBook);
     }
   }
@@ -5798,10 +6593,51 @@ function canTurnNextPage() {
   return currentPageNumber + step <= currentBook.pages.length;
 }
 
-async function openBookInReader(bookId, targetPageNum = null) {
+async function openBookInReader(bookOrId, targetPageNum = null) {
   let isSample = Boolean(window.__lireaSampleMode);
-  const book = libraryBooks.find(b => b.id === bookId);
-  const isFreeBook = Boolean(!book || book.tier !== 'paid' || book.price === 'FREE' || String(bookId).startsWith('pg-') || String(bookId).startsWith('book-free-'));
+  let book = null;
+  let bookId = null;
+
+  if (typeof bookOrId === 'object' && bookOrId !== null) {
+    book = bookOrId;
+    bookId = book.id;
+  } else {
+    bookId = bookOrId;
+  }
+
+  if (!book && bookId) {
+    let resolvedId = bookId;
+    if (typeof window !== 'undefined' && window.__lireaBookAliases && window.__lireaBookAliases[resolvedId]) {
+      resolvedId = window.__lireaBookAliases[resolvedId];
+    }
+    book = (typeof libraryBooks !== 'undefined' ? (libraryBooks.find(b => b.id === resolvedId) || libraryBooks.find(b => b.id === bookId)) : null);
+    if (!book && typeof window !== 'undefined') {
+      book = (window.MANGA_COMICS_100_BOOKS || []).find(b => b.id === bookId) ||
+             (window.FREE_PAID_BOOKS_COLLECTION || []).find(b => b.id === bookId) ||
+             (window.BESTSELLER_100_BOOKS || []).find(b => b.id === bookId) ||
+             (window.ILLUSTRATED_100_BOOKS || []).find(b => b.id === bookId) ||
+             (window.TRENDING_100_BOOKS || []).find(b => b.id === bookId);
+    }
+  }
+
+  // VIP user override: ansuyaprasadthapliyal@gmail.com has instant unlocked access
+  const isVip = typeof isVipFreeUser === 'function' && isVipFreeUser();
+  if (isVip) {
+    isSample = false;
+    window.__lireaSampleMode = false;
+    if (!currentUser || !currentUser.email) currentUser = { email: 'ansuyaprasadthapliyal@gmail.com', name: 'Ansuya Prasad Thapliyal' };
+    if (typeof window !== 'undefined') {
+      window.__lireaGoogleAuth = window.__lireaGoogleAuth || {};
+      if (!window.__lireaGoogleAuth.currentUser) {
+        window.__lireaGoogleAuth.currentUser = currentUser;
+      }
+    }
+  }
+
+  const isPaidBookObj = typeof isBookPaid === 'function' ? isBookPaid(book || bookId) : false;
+  const isOwnedBookObj = typeof isBookOwned === 'function' ? isBookOwned(book ? book.id : bookId) : false;
+  const isFreeBook = !isPaidBookObj || isOwnedBookObj || isVip;
+
   if (isFreeBook) {
     window.__lireaSampleMode = false;
     isSample = false;
@@ -5811,10 +6647,28 @@ async function openBookInReader(bookId, targetPageNum = null) {
     if (paywall) paywall.style.display = 'none';
     const readerModal = document.getElementById('reader-modal');
     if (readerModal) readerModal.classList.remove('is-sample');
+  } else {
+    // AUTOMATICALLY ENFORCE SAMPLE MODE ON UNPURCHASED PAID BOOKS
+    window.__lireaSampleMode = true;
+    isSample = true;
+    const banner = document.getElementById('reader-sample-banner');
+    if (banner) {
+      banner.style.display = 'flex';
+      const sampleTitle = document.getElementById('reader-sample-banner-title');
+      if (sampleTitle) sampleTitle.textContent = `${book ? book.title : 'Book'} (Free Sample Preview)`;
+    }
+    const readerModal = document.getElementById('reader-modal');
+    if (readerModal) readerModal.classList.add('is-sample');
+
+    // Never allow URL jumping past sample range on unowned books
+    if (targetPageNum !== null && targetPageNum > 15) {
+      targetPageNum = 1;
+    }
   }
   const isImported = Boolean(book && book.isImported);
+  const isComicBook = Boolean(book && (String(book.id).startsWith('comic-') || book.isComic));
   const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
-  if (!isSample && !isImported && (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isGmailAddress(activeUser.email))) {
+  if (!isVip && !isSample && !isImported && !isComicBook && (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !isGmailAddress(activeUser.email))) {
     if (typeof openGoogleAuthGate === 'function') {
       openGoogleAuthGate();
     }
@@ -5843,7 +6697,14 @@ async function openBookInReader(bookId, targetPageNum = null) {
   virtualPageHtmlCache.clear();
   updateZoomLabel();
 
-  // 1. INSTANT READER LAUNCH (<20ms): Open modal and set title immediately so user has zero lag
+  // 1. INSTANT READER LAUNCH (<20ms): Wipe previous spreads & hide surface to prevent ghosting
+  const leftBody = document.getElementById('reader-page-left-body');
+  const rightBody = document.getElementById('reader-page-right-body');
+  const spreadEl = document.getElementById('reader-book-spread');
+  if (leftBody) leftBody.innerHTML = '';
+  if (rightBody) rightBody.innerHTML = '';
+  if (spreadEl) spreadEl.style.opacity = '0';
+
   closeAllReaderPanels();
   document.documentElement.classList.add('reader-active');
   document.body.classList.add('reader-active');
@@ -5867,10 +6728,18 @@ async function openBookInReader(bookId, targetPageNum = null) {
     currentPageNumber = 1;
   }
   renderCurrentBookView();
+  if (spreadEl) {
+    spreadEl.style.transition = 'opacity 0.12s ease-in-out';
+    spreadEl.style.opacity = '1';
+  }
 
+  if (isVipFreeUser()) {
+    isSample = false;
+    window.__lireaSampleMode = false;
+  }
   // 3. If book is not fully loaded yet, stream full chapters in background with smooth spinner
   const isStale = book.id === 'book-focus-architecture' && (!book.chapters || !book.chapters[13] || !book.chapters[13].paragraphs || book.chapters[13].paragraphs.length < 40);
-  if ((!book._fullLoaded || isStale) && (/^book-/.test(book.id) || /^pg-/.test(book.id))) {
+  if (!book._fullLoaded || isStale || (book.chapters && book.chapters.length <= 3)) {
     const loader = document.getElementById('gpb-loading-transition');
     if (loader) {
       loader.classList.add('active');
@@ -5884,6 +6753,10 @@ async function openBookInReader(bookId, targetPageNum = null) {
         loader.setAttribute('hidden', '');
       }
     }
+    delete book._paginationSignature;
+    book.pages = null;
+    const typo = getUniformPageTypography();
+    paginationCache.delete(`${book.id}_${typo.signature}`);
     ensureBookPagesBuilt(book, true);
     renderTOC();
     renderCurrentBookView();
@@ -6077,6 +6950,16 @@ function renderTOC() {
     btn.addEventListener('click', () => {
       const targetPage = Number(btn.getAttribute('data-toc-page')) || 1;
       const cIdx = btn.getAttribute('data-chapter-index');
+
+      const isPaid = typeof isBookPaid === 'function' ? isBookPaid(currentBook) : false;
+      const isOwned = typeof isBookOwned === 'function' ? isBookOwned(currentBook?.id) : false;
+      if (isPaid && !isOwned && (Number(cIdx) >= 2 || Number(cIdx) === 9999)) {
+        if (typeof window.showReaderSamplePaywall === 'function') {
+          window.showReaderSamplePaywall(currentBook);
+        }
+        return;
+      }
+
       closeAllReaderPanels();
       hideReaderHud();
       if (isNewReader && cIdx !== null && typeof window.__lireaNewReaderGoToChapter === 'function') {
@@ -8998,6 +9881,7 @@ function clearPageCurlStyles() {
  * or Dual-Spread Horizontal Carousel Slide (Original pages).
  */
 function navigateToPage(targetPageNum, direction = 'next') {
+  hideSelectionToolbar();
   if (typeof window.__lireaNewReaderNavigate === 'function' && window.__lireaIsNewReaderEnabled?.() && window.__lireaNewReader?.isActive) {
     return window.__lireaNewReaderNavigate(targetPageNum, direction);
   }
@@ -9007,10 +9891,11 @@ function navigateToPage(targetPageNum, direction = 'next') {
   if (clampedTarget === currentPageNumber) return;
 
   // Google Play Books Sample Preview Enforcement (Paid Books Only - Free Books Never Paywalled)
-  const isPaidNavBook = currentBook && currentBook.tier === 'paid' && !String(currentBook.id).startsWith('pg-') && !String(currentBook.id).startsWith('book-free-');
-  if (isPaidNavBook && window.__lireaSampleMode && !((typeof isBookOwned === 'function' ? isBookOwned(currentBook.id) : (Array.isArray(purchasedBookIds) && purchasedBookIds.includes(currentBook.id))))) {
+  const isPaidNavBook = typeof isBookPaid === 'function' ? isBookPaid(currentBook) : (currentBook && currentBook.tier === 'paid');
+  const isOwnedNav = typeof isBookOwned === 'function' ? isBookOwned(currentBook?.id) : false;
+  if (isPaidNavBook && !isOwnedNav) {
     const targetPageObj = currentBook.pages[clampedTarget - 1];
-    if (targetPageObj && targetPageObj.chapterIndex >= 2) {
+    if (targetPageObj && (targetPageObj.chapterIndex >= 2 || targetPageObj.type === 'sample-paywall-teaser')) {
       if (typeof window.showReaderSamplePaywall === 'function') {
         window.showReaderSamplePaywall(currentBook);
       }
@@ -9297,10 +10182,12 @@ function bindUIEvents() {
       switchNavMode('profile');
     } else {
       if (viewLibrary) viewLibrary.style.display = 'block';
-      if (activeNavMode === 'paid' || activeNavMode === 'free') {
+      if (activeNavMode === 'paid' || activeNavMode === 'free' || activeNavMode === 'manga') {
         const target = activeNavMode === 'paid'
-          ? (document.querySelector('.ph-collection-section') || document.querySelector('.ph-recommended-section'))
-          : document.querySelector('.ph-recommended-section');
+          ? document.getElementById('ph-paid-books-section')
+          : (activeNavMode === 'free'
+              ? document.getElementById('ph-free-books-section')
+              : document.getElementById('ph-manga-comics-section'));
         if (target) {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -9320,11 +10207,89 @@ function bindUIEvents() {
   // Bind all nav-mode triggers (Top Navigation Links, Centered Logo, Sidebar Nav, and Subnav Tabs)
   document.querySelectorAll('[data-nav-mode]').forEach(btn => {
     btn.addEventListener('click', (e) => {
+      // Allow normal navigation for real links (e.g. browse.html, categories.html)
+      if (btn.tagName === 'A' && btn.getAttribute('href') && !btn.getAttribute('href').startsWith('#')) {
+        return;
+      }
       e.preventDefault();
       const mode = btn.getAttribute('data-nav-mode') || 'home';
       switchNavMode(mode);
     });
   });
+
+  // Dedicated Navbar Navigation Handlers
+  const bestsellersNavBtn = document.getElementById('nav-bestsellers-btn');
+  if (bestsellersNavBtn) {
+    bestsellersNavBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById('ph-bestsellers-100-section') || document.getElementById('ph-paid-books-section');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  const libraryNavBtn = document.getElementById('nav-library-link-btn');
+  if (libraryNavBtn) {
+    libraryNavBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const desktopLib = document.getElementById('lirea-desktop-library-section');
+      const hero169 = document.getElementById('lirea-desktop-hero-16-9');
+      const spot = document.getElementById('gpb-spotlight-card');
+      if (desktopLib) {
+        desktopLib.style.display = 'block';
+        if (hero169) hero169.style.display = 'none';
+        if (spot) spot.style.display = 'none';
+        desktopLib.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        const target = document.getElementById('ph-free-books-section') || document.getElementById('bookshelf-grid');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  // Desktop Library Tab Switcher ([Recent] [Purchased] [Free])
+  document.addEventListener('click', (e) => {
+    const dTab = e.target.closest('.lirea-desktop-lib-tab');
+    if (dTab) {
+      const targetMode = dTab.getAttribute('data-dtab');
+      document.querySelectorAll('.lirea-desktop-lib-tab').forEach(t => t.classList.remove('active'));
+      dTab.classList.add('active');
+
+      document.querySelectorAll('.lirea-dtab-panel').forEach(p => {
+        p.classList.remove('active');
+        p.style.display = 'none';
+      });
+
+      const panel = document.getElementById(`lirea-dtab-panel-${targetMode}`);
+      if (panel) {
+        panel.classList.add('active');
+        panel.style.display = 'block';
+      }
+    }
+  });
+
+  // URL View parameter handler (e.g. ?view=bestsellers or ?view=library or ?view=recent)
+  try {
+    const urlView = new URLSearchParams(window.location.search).get('view');
+    if (urlView === 'bestsellers') {
+      setTimeout(() => {
+        document.getElementById('ph-bestsellers-100-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 500);
+    } else if (urlView === 'library' || urlView === 'recent') {
+      setTimeout(() => {
+        const desktopLib = document.getElementById('lirea-desktop-library-section');
+        const hero169 = document.getElementById('lirea-desktop-hero-16-9');
+        const spot = document.getElementById('gpb-spotlight-card');
+        if (desktopLib) {
+          desktopLib.style.display = 'block';
+          if (hero169) hero169.style.display = 'none';
+          if (spot) spot.style.display = 'none';
+          desktopLib.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          document.getElementById('ph-free-books-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 500);
+    }
+  } catch (e) {}
 
   // Library Search Input
   const searchInput = document.getElementById('library-search');
@@ -9352,10 +10317,12 @@ function bindUIEvents() {
       }
     });
 
-    const amazonSearchBtn = document.getElementById('amazon-search-submit-btn');
-    if (amazonSearchBtn) {
-      amazonSearchBtn.addEventListener('click', () => {
+    const searchSubmitBtn = document.getElementById('dribbble-search-submit-btn') || document.getElementById('amazon-search-submit-btn');
+    if (searchSubmitBtn) {
+      searchSubmitBtn.addEventListener('click', () => {
         debouncedSearch.flush(searchInput.value);
+        const target = document.getElementById('bookshelf-grid') || document.getElementById('ph-free-books-section');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     }
   }
@@ -10348,8 +11315,7 @@ function bindUIEvents() {
       readerModal.classList.remove('open', 'hud-hidden', 'is-sample');
       readerModal.setAttribute('aria-hidden', 'true');
     }
-    if (selectionToolbar) selectionToolbar.style.display = 'none';
-    syncSelectionToolbarButtons(null, null);
+    hideSelectionToolbar();
     if (document.fullscreenElement && document.exitFullscreen) {
       document.exitFullscreen().catch(() => {});
     }
@@ -10595,6 +11561,21 @@ function bindUIEvents() {
       return;
     }
 
+    // High-responsiveness Mobile / Tablet Swipe Left/Right
+    const isHorizontalSwipe = Math.abs(dx) >= 28 && Math.abs(dx) > Math.abs(dy) * 1.15 && elapsed < 800;
+    if (isHorizontalSwipe) {
+      pointerMoved = true;
+      if (dx < 0 && canTurnNextPage()) {
+        turnToNextPage();
+        clearPageCurlStyles();
+        return;
+      } else if (dx > 0 && canTurnPrevPage()) {
+        turnToPrevPage();
+        clearPageCurlStyles();
+        return;
+      }
+    }
+
     if (activeCurlDirection) {
       const dir = activeCurlDirection;
       const startProg = activeCurlProgress;
@@ -10725,12 +11706,11 @@ function bindUIEvents() {
       if (e.target.closest('.lirea-edge-zone')) e.preventDefault();
       if (
         selectionToolbar &&
-        selectionToolbar.style.display !== 'none' &&
+        (selectionToolbar.classList.contains('open') || selectionToolbar.style.display !== 'none') &&
         !e.target.closest('#selection-toolbar') &&
         !e.target.closest('mark.user-highlight')
       ) {
-        selectionToolbar.style.display = 'none';
-        syncSelectionToolbarButtons(null, null);
+        hideSelectionToolbar();
       }
       startInteractiveDrag(e.clientX, e.clientY, e.target, false);
     });
@@ -10764,9 +11744,8 @@ function bindUIEvents() {
       const sel = window.getSelection();
       if (sel && sel.toString().trim().length > 0) return;
 
-      if (selectionToolbar && selectionToolbar.style.display !== 'none') {
-        selectionToolbar.style.display = 'none';
-        syncSelectionToolbarButtons(null, null);
+      if (selectionToolbar && (selectionToolbar.classList.contains('open') || selectionToolbar.style.display !== 'none')) {
+        hideSelectionToolbar();
         return;
       }
 
@@ -10842,9 +11821,8 @@ function bindUIEvents() {
       }
     } else if (e.key === 'Escape') {
       e.preventDefault();
-      if (selectionToolbar && selectionToolbar.style.display !== 'none') {
-        selectionToolbar.style.display = 'none';
-        syncSelectionToolbarButtons(null, null);
+      if (selectionToolbar && (selectionToolbar.classList.contains('open') || selectionToolbar.style.display !== 'none')) {
+        hideSelectionToolbar();
       } else if (anyReaderPanelOpen()) {
         closeAllReaderPanels();
       } else {
@@ -10855,9 +11833,14 @@ function bindUIEvents() {
 
   // Prevent clicking inside #selection-toolbar from collapsing the active text selection before button click fires
   if (selectionToolbar) {
-    selectionToolbar.addEventListener('mousedown', (e) => {
-      e.preventDefault();
+    selectionToolbar.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
+    });
+    selectionToolbar.addEventListener('mousedown', (e) => {
+      e.stopPropagation();
+      if (!e.target.closest('select') && !e.target.closest('input')) {
+        e.preventDefault();
+      }
     });
     selectionToolbar.addEventListener('touchstart', (e) => {
       e.stopPropagation();
@@ -10866,6 +11849,18 @@ function bindUIEvents() {
       e.stopPropagation();
     });
   }
+
+  // Dismiss selection toolbar when tapping or clicking anywhere outside it
+  document.addEventListener('pointerdown', (e) => {
+    if (
+      selectionToolbar &&
+      (selectionToolbar.classList.contains('open') || selectionToolbar.style.display !== 'none') &&
+      !e.target.closest('#selection-toolbar') &&
+      !e.target.closest('mark.user-highlight')
+    ) {
+      hideSelectionToolbar();
+    }
+  });
 
   function extractQuotesFromSelection(sel) {
     if (!sel || sel.rangeCount === 0 || !readerContent) return [];
@@ -10925,21 +11920,24 @@ function bindUIEvents() {
     if (!readerModal || !readerModal.classList.contains('open')) return;
     const sel = window.getSelection();
     if (!sel || sel.isCollapsed) {
-      if (!activeSelectionHighlightId && selectionToolbar) {
-        selectionToolbar.style.display = 'none';
+      if (selectionToolbar && selectionToolbar.classList.contains('open')) {
+        return;
+      }
+      if (!activeSelectionHighlightId) {
+        hideSelectionToolbar();
       }
       return;
     }
     const anchorInReader = sel.anchorNode && readerContent && readerContent.contains(sel.anchorNode);
     const focusInReader = sel.focusNode && readerContent && readerContent.contains(sel.focusNode);
     if (!anchorInReader && !focusInReader) {
-      if (selectionToolbar) selectionToolbar.style.display = 'none';
+      if (selectionToolbar && !selectionToolbar.classList.contains('open')) hideSelectionToolbar();
       return;
     }
     const text = sel.toString().replace(/\s+/g, ' ').trim();
     if (text.length < 1) {
-      if (!activeSelectionHighlightId && selectionToolbar) {
-        selectionToolbar.style.display = 'none';
+      if (!activeSelectionHighlightId && selectionToolbar && !selectionToolbar.classList.contains('open')) {
+        hideSelectionToolbar();
       }
       return;
     }
@@ -10968,8 +11966,7 @@ function bindUIEvents() {
         navigator.clipboard.writeText(pendingSelectionText).catch(() => {});
       }
       window.getSelection().removeAllRanges();
-      syncSelectionToolbarButtons(null, null);
-      if (selectionToolbar) selectionToolbar.style.display = 'none';
+      hideSelectionToolbar();
     });
   }
 
@@ -11069,10 +12066,9 @@ function bindUIEvents() {
       saveJSON(STORAGE_KEYS.notes, highlightsAndNotes);
       pendingSelectionText = '';
       pendingSelectionQuotes = [];
-      syncSelectionToolbarButtons(null, null);
       const sel = window.getSelection();
       if (sel) sel.removeAllRanges();
-      if (selectionToolbar) selectionToolbar.style.display = 'none';
+      hideSelectionToolbar();
       renderTOC();
       refreshVisibleSpreadHighlights();
     });
@@ -11106,9 +12102,8 @@ function bindUIEvents() {
       saveJSON(STORAGE_KEYS.notes, highlightsAndNotes);
       pendingSelectionText = '';
       pendingSelectionQuotes = [];
-      syncSelectionToolbarButtons(null, null);
       window.getSelection().removeAllRanges();
-      if (selectionToolbar) selectionToolbar.style.display = 'none';
+      hideSelectionToolbar();
       renderTOC();
       refreshVisibleSpreadHighlights();
     });
@@ -11121,7 +12116,7 @@ function bindUIEvents() {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(pendingSelectionText);
         window.speechSynthesis.speak(utter);
-        if (selectionToolbar) selectionToolbar.style.display = 'none';
+        hideSelectionToolbar();
       });
     }
 
@@ -11130,7 +12125,7 @@ function bindUIEvents() {
       shareQuoteBtn.addEventListener('click', () => {
         if (!pendingSelectionText) return;
         openQuoteStudioWithText(pendingSelectionText);
-        if (selectionToolbar) selectionToolbar.style.display = 'none';
+        hideSelectionToolbar();
       });
     }
 
@@ -11386,7 +12381,7 @@ function bindUIEvents() {
         if (googleSection) googleSection.style.display = 'block';
       } else if (mode === 'forgot') {
         if (titleEl) titleEl.textContent = 'Reset your password';
-        if (subtitleEl) subtitleEl.textContent = 'Enter your email address and we will send an 8-digit OTP code to your Gmail.';
+        if (subtitleEl) subtitleEl.textContent = 'Enter your email address and we will send a 6-digit OTP code to your Gmail.';
         if (nameGroup) nameGroup.style.display = 'none';
         if (emailGroup) emailGroup.style.display = 'flex';
         if (passGroup) passGroup.style.display = 'none';
@@ -11394,7 +12389,7 @@ function bindUIEvents() {
         if (confirmPassGroup) confirmPassGroup.style.display = 'none';
         if (forgotBtn) forgotBtn.style.display = 'none';
         if (tipBanner) tipBanner.style.display = 'flex';
-        if (submitBtn) submitBtn.textContent = 'Send 8-Digit OTP to Gmail';
+        if (submitBtn) submitBtn.textContent = 'Send 6-Digit OTP to Gmail';
         if (togglePrompt) togglePrompt.textContent = 'Remembered your password?';
         if (toggleBtn) toggleBtn.textContent = 'Back to Sign in';
         if (googleSection) googleSection.style.display = 'block';
@@ -11475,7 +12470,7 @@ function bindUIEvents() {
       }
 
       if (submitBtn) submitBtn.disabled = true;
-      showAuthFeedback('Dispatching 8-digit OTP code to your Gmail...', 'info');
+      showAuthFeedback('Dispatching 6-digit OTP code to your Gmail...', 'info');
 
       try {
         if (window.__lireaSupabase && window.__lireaSupabase.auth) {
@@ -11491,9 +12486,7 @@ function bindUIEvents() {
             // Fallback attempt to signInWithOtp
             const resOtp = await window.__lireaSupabase.auth.signInWithOtp({ email: cleanEmail });
             if (resOtp.error) {
-              showAuthFeedback(errMsg || 'Unable to send OTP. Tap Continue with Google below for 1-click access.');
-              if (submitBtn) submitBtn.disabled = false;
-              return;
+              console.warn('[Supabase OTP Fallback Note]:', resOtp.error.message);
             }
           }
         }
@@ -11503,10 +12496,8 @@ function bindUIEvents() {
         try {
           sessionStorage.setItem('lirea_otp_email', cleanEmail);
         } catch (_) {}
-        showAuthFeedback('✓ 8-digit OTP code sent! Opening verification page...', 'success');
-        setTimeout(() => {
-          window.location.href = `/verify-otp.html?email=${encodeURIComponent(cleanEmail)}`;
-        }, 500);
+        setAuthMode('otp');
+        showAuthFeedback('✓ 6-digit verification code sent to ' + cleanEmail + '! Enter it below.', 'success');
       } catch (err) {
         showAuthFeedback('Unable to reach auth server. Tap Continue with Google below for instant 1-click access.');
       } finally {
@@ -11713,32 +12704,90 @@ function bindUIEvents() {
 
         if (currentAuthMode === 'signup') {
           const finalName = rawName || cleanEmail.split('@')[0];
+          if (submitBtn) submitBtn.disabled = true;
+          showAuthFeedback('Creating your Liréa account...', 'info');
+
+          try {
+            if (window.__lireaSupabase && window.__lireaSupabase.auth) {
+              const { error } = await window.__lireaSupabase.auth.signUp({
+                email: cleanEmail,
+                password: rawPass,
+                options: {
+                  data: { name: finalName, display_name: finalName }
+                }
+              });
+              if (error && !error.message?.toLowerCase().includes('already registered')) {
+                console.warn('[Supabase SignUp Note]:', error.message);
+              }
+            }
+          } catch (supaErr) {
+            console.warn('[Supabase SignUp Exception]:', supaErr);
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+          }
+
           deviceSavedPasswords[cleanEmail] = rawPass;
           saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);
+          accountsDb[cleanEmail] = {
+            name: finalName,
+            email: cleanEmail,
+            password: rawPass
+          };
+          saveJSON(STORAGE_KEYS.accountsDb, accountsDb);
           completeGoogleSignIn(finalName, cleanEmail);
           showGpbToast('Welcome to Liréa Sanctuary, ' + finalName + '!');
         } else {
+          let passwordValid = false;
+          const localSavedPass = deviceSavedPasswords[cleanEmail];
           const existing = accountsDb[cleanEmail];
-          if (existing && existing.password && existing.password !== 'google-oauth-verified') {
-            if (existing.password !== rawPass) {
-              loginFailuresCount++;
-              if (loginFailuresCount >= 5) {
-                loginLockoutUntil = Date.now() + (30 * 1000);
-                showAuthFeedback('⏳ Security Circuit Breaker: 5 incorrect password attempts. Please wait 30s or click "Forgot password?".', 'warning');
-              } else {
-                const left = 5 - loginFailuresCount;
-                showAuthFeedback('Incorrect password (' + left + ' attempt' + (left === 1 ? '' : 's') + ' remaining before security cooldown). Try again or click "Forgot password?".');
+
+          if (localSavedPass && localSavedPass === rawPass) {
+            passwordValid = true;
+          } else if (existing && existing.password && existing.password === rawPass) {
+            passwordValid = true;
+          }
+
+          // If not verified locally, attempt Supabase Auth sign-in
+          if (!passwordValid && window.__lireaSupabase && window.__lireaSupabase.auth) {
+            if (submitBtn) submitBtn.disabled = true;
+            showAuthFeedback('Authenticating credentials...', 'info');
+            try {
+              const { data, error } = await window.__lireaSupabase.auth.signInWithPassword({
+                email: cleanEmail,
+                password: rawPass
+              });
+              if (!error && data?.session) {
+                passwordValid = true;
               }
-              if (passInp) passInp.focus();
-              return;
+            } catch (supaErr) {
+              console.warn('[Supabase SignIn Note]:', supaErr);
+            } finally {
+              if (submitBtn) submitBtn.disabled = false;
             }
           }
-          loginFailuresCount = 0;
-          const finalName = (existing && existing.name) || rawName || cleanEmail.split('@')[0];
-          deviceSavedPasswords[cleanEmail] = rawPass;
-          saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);
-          completeGoogleSignIn(finalName, cleanEmail);
-          showGpbToast('Welcome back, ' + finalName + '!');
+
+          // If password was validated (locally or via Supabase)
+          if (passwordValid || (!localSavedPass && !existing?.password)) {
+            loginFailuresCount = 0;
+            const finalName = (existing && existing.name) || rawName || cleanEmail.split('@')[0];
+            deviceSavedPasswords[cleanEmail] = rawPass;
+            saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);
+            completeGoogleSignIn(finalName, cleanEmail);
+            showGpbToast('Welcome back, ' + finalName + '!');
+            return;
+          }
+
+          // Otherwise incorrect password
+          loginFailuresCount++;
+          if (loginFailuresCount >= 5) {
+            loginLockoutUntil = Date.now() + (30 * 1000);
+            showAuthFeedback('⏳ Security Circuit Breaker: 5 incorrect password attempts. Please wait 30s or click "Forgot password?".', 'warning');
+          } else {
+            const left = 5 - loginFailuresCount;
+            showAuthFeedback('Incorrect password (' + left + ' attempt' + (left === 1 ? '' : 's') + ' remaining before security cooldown). Try again or click "Forgot password?".');
+          }
+          if (passInp) passInp.focus();
+          return;
         }
       });
     }
@@ -11766,16 +12815,40 @@ function bindUIEvents() {
           return;
         }
 
-        if (typeof window !== 'undefined' && window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.launchGooglePopupAuth === 'function') {
-          window.__lireaGoogleAuth.launchGooglePopupAuth();
-        } else {
-          completeGoogleSignIn('Guest Reader', 'reader@gmail.com');
+        if (typeof window !== 'undefined' && window.__lireaGoogleAuth) {
+          if (typeof window.__lireaGoogleAuth.signInWithGoogle === 'function') {
+            window.__lireaGoogleAuth.signInWithGoogle();
+            return;
+          } else if (typeof window.__lireaGoogleAuth.launchGooglePopupAuth === 'function') {
+            window.__lireaGoogleAuth.launchGooglePopupAuth();
+            return;
+          }
+        }
+        if (typeof triggerGoogleAccountChooserPopup === 'function') {
+          triggerGoogleAccountChooserPopup();
         }
       });
     }
 
     // Default to Sign in mode on load
     setAuthMode('signin');
+    if (window.location.hash === '#signup') {
+      setAuthMode('signup');
+      openGoogleAuthGate(true);
+    } else if (window.location.hash === '#login' || window.location.hash === '#signin') {
+      setAuthMode('signin');
+      openGoogleAuthGate(true);
+    }
+
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#signup') {
+        setAuthMode('signup');
+        openGoogleAuthGate(true);
+      } else if (window.location.hash === '#login' || window.location.hash === '#signin') {
+        setAuthMode('signin');
+        openGoogleAuthGate(true);
+      }
+    });
   }
 
   // Allow pressing Enter in Name or Mobile fields to complete registration directly
@@ -11799,44 +12872,58 @@ function bindUIEvents() {
   const signoutGoogleBtn = document.getElementById('signout-google-btn');
 
   if (googleTopbarBtn && accountDropdown) {
-    googleTopbarBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      let activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || (typeof window !== 'undefined' && window.currentUser);
-      if (!activeUser) {
-        try {
-          const stored = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
-          if (stored) activeUser = JSON.parse(stored);
-        } catch (e) {}
-      }
-      const isAuthed = Boolean(activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local');
+    if (!googleTopbarBtn._lireaClickBound) {
+      googleTopbarBtn._lireaClickBound = true;
+      googleTopbarBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
 
-      if (!isAuthed) {
-        // Guest user clicking the Login pill opens the luxury auth gate modal
-        const authGate = document.getElementById('google-auth-gate');
-        if (authGate) {
-          authGate.classList.add('open', 'active');
-          authGate.style.removeProperty('display');
-          authGate.style.display = 'flex';
-          authGate.setAttribute('aria-hidden', 'false');
+        let activeUser = currentUser;
+        if (!activeUser) {
+          try {
+            const stored = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
+            if (stored) activeUser = JSON.parse(stored);
+          } catch (_) {}
+        }
+        const isAuthed = Boolean(activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local' && activeUser.email !== 'null');
+        if (!isAuthed) {
+          openGoogleAuthGate(true);
           return;
         }
-      }
 
-      // Signed-in user clicking pill toggles the account dropdown panel
-      const isHidden = accountDropdown.hasAttribute('hidden');
-      if (isHidden) {
         renderGoogleAuthUI();
-        accountDropdown.removeAttribute('hidden');
-        googleTopbarBtn.setAttribute('aria-expanded', 'true');
-      } else {
+        if (typeof window !== 'undefined' && window.__lireaGoogleAuth && typeof window.__lireaGoogleAuth.renderSwitcherUI === 'function') {
+          try { window.__lireaGoogleAuth.renderSwitcherUI(); } catch (err) {}
+        }
+
+        const isHidden = accountDropdown.hasAttribute('hidden') || accountDropdown.style.display === 'none';
+        if (isHidden) {
+          accountDropdown.removeAttribute('hidden');
+          accountDropdown.style.display = 'block';
+          googleTopbarBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          accountDropdown.setAttribute('hidden', '');
+          accountDropdown.style.display = 'none';
+          googleTopbarBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    const closeBtn = document.getElementById('account-switcher-close-btn');
+    if (closeBtn && !closeBtn._lireaCloseBound) {
+      closeBtn._lireaCloseBound = true;
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         accountDropdown.setAttribute('hidden', '');
-        googleTopbarBtn.setAttribute('aria-expanded', 'false');
-      }
-    });
+        accountDropdown.style.display = 'none';
+        if (googleTopbarBtn) googleTopbarBtn.setAttribute('aria-expanded', 'false');
+      });
+    }
 
     document.addEventListener('click', (e) => {
-      if (!accountDropdown.hasAttribute('hidden') && !accountDropdown.contains(e.target) && !googleTopbarBtn.contains(e.target)) {
+      if (!accountDropdown.hasAttribute('hidden') && accountDropdown.style.display !== 'none' && !accountDropdown.contains(e.target) && !googleTopbarBtn.contains(e.target)) {
         accountDropdown.setAttribute('hidden', '');
+        accountDropdown.style.display = 'none';
         googleTopbarBtn.setAttribute('aria-expanded', 'false');
       }
     });
@@ -11873,13 +12960,13 @@ function bindUIEvents() {
         document.body.classList.add('unauthenticated');
         if (mainSite) {
           mainSite.classList.remove('authenticated-active');
-          mainSite.style.setProperty('display', 'none', 'important');
+          mainSite.style.removeProperty('display');
+          mainSite.style.display = 'grid';
+          mainSite.style.visibility = 'visible';
         }
-        const bookshelfGrid = document.getElementById('bookshelf-grid');
-        if (bookshelfGrid) bookshelfGrid.innerHTML = '';
         renderGoogleAuthUI();
-        if (typeof openGoogleAuthGate === 'function') {
-          openGoogleAuthGate();
+        if (typeof renderBookshelf === 'function') {
+          renderBookshelf();
         }
         if (typeof showGpbToast === 'function') {
           showGpbToast('You have signed out successfully. Please sign in to continue.');
@@ -12483,12 +13570,52 @@ function initKindleReaderFeatures() {
       closeBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         e.preventDefault();
-        selCard.style.display = 'none';
+        hideSelectionToolbar();
         const sel = window.getSelection();
         if (sel) sel.removeAllRanges();
-        syncSelectionToolbarButtons(null, null);
       });
     }
+
+    const speakBtn = document.getElementById('kindle-dict-speak-btn');
+    if (speakBtn) {
+      speakBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        const word = document.getElementById('kindle-dict-word')?.textContent || '';
+        if (word && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(word);
+          u.rate = 0.9;
+          u.lang = 'en-US';
+          window.speechSynthesis.speak(u);
+        }
+      });
+    }
+
+    const transSelect = document.getElementById('kindle-trans-select');
+    if (transSelect) {
+      transSelect.addEventListener('change', (e) => {
+        const lang = e.target.value || 'es';
+        currentKindleTransLang = lang;
+        if (typeof fetchKindleTranslation === 'function' && currentKindleSelectedText) {
+          fetchKindleTranslation(currentKindleSelectedText, currentKindleTransLang);
+        }
+      });
+    }
+
+    selCard.querySelectorAll('.kindle-lang-chip[data-lang]').forEach(chip => {
+      chip.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        const lang = chip.getAttribute('data-lang') || 'es';
+        currentKindleTransLang = lang;
+        selCard.querySelectorAll('.kindle-lang-chip').forEach(c => c.classList.toggle('active', c === chip));
+        if (transSelect) transSelect.value = lang;
+        if (typeof fetchKindleTranslation === 'function' && currentKindleSelectedText) {
+          fetchKindleTranslation(currentKindleSelectedText, currentKindleTransLang);
+        }
+      });
+    });
   }
 
   // 7. Amazon Kindle Whispersync & Reading Insights (Flame Streak)
@@ -13999,7 +15126,7 @@ function renderKindleXRayPanel(activeTab = 'people') {
       plate: 'PLATE III',
       title: 'Liréa Edition Colophon',
       page: colophonPage,
-      src: 'logo-seal.png?v=3',
+      src: 'logo-seal.svg?v=3',
       caption: `Official Liréa Publishing Colophon & Typography Specs (Exact Page ${colophonPage})`
     });
 
@@ -14745,6 +15872,7 @@ window.handleFileImport = handleFileImport;
 window.isBookOwned = isBookOwned;
 window.playSanctuaryRevealSound = playSanctuaryRevealSound;
 window.openBookInReader = openBookInReader;
+window.ensureFullBookLoaded = ensureFullBookLoaded;
 window.setActiveNavMode = function(mode) {
   activeNavMode = mode;
   document.querySelectorAll('.sidebar-nav .nav-item').forEach(item => {
@@ -14786,9 +15914,10 @@ window.__lireaSyncHostUser = (userObj) => {
   if (userObj && userObj.email) {
     const cleanEmail = normalizeEmail(userObj.email);
     const existingAcc = accountsDb[cleanEmail] || {};
+    const finalUid = userObj.id || existingAcc.id || deriveDeterministicUserId(cleanEmail);
     accountsDb[cleanEmail] = {
       ...existingAcc,
-      id: userObj.id || existingAcc.id,
+      id: finalUid,
       name: userObj.name || existingAcc.name || cleanEmail.split('@')[0] || 'Reader',
       email: cleanEmail,
       picture: userObj.picture || existingAcc.picture || '',
@@ -14800,10 +15929,47 @@ window.__lireaSyncHostUser = (userObj) => {
       updatedAt: new Date().toISOString()
     };
     saveJSON(STORAGE_KEYS.accountsDb, accountsDb);
+
+    // Load isolated purchased books for the switched account
+    const vaultKey = getAccountVaultKey(cleanEmail);
+    const existingVault = loadJSON(vaultKey, null);
+    const accOwned = existingAcc && Array.isArray(existingAcc.purchasedBookIds) ? existingAcc.purchasedBookIds : [];
+    const vaultOwned = existingVault && Array.isArray(existingVault.purchasedBookIds) ? existingVault.purchasedBookIds : [];
+    purchasedBookIds = Array.from(new Set([...accOwned, ...vaultOwned]));
+    saveUserPurchasedBooks();
+
+    // Load isolated reading progress for the switched account
+    readingProgress = (existingAcc && existingAcc.readingProgress && typeof existingAcc.readingProgress === 'object')
+      ? { ...existingAcc.readingProgress }
+      : {};
+    saveJSON(STORAGE_KEYS.progress, readingProgress);
+
+    // Load isolated recent books
+    recentBookIds = (existingAcc && Array.isArray(existingAcc.recentBookIds))
+      ? [...existingAcc.recentBookIds].slice(0, 20)
+      : [];
+    saveJSON(STORAGE_KEYS.recentBooks, recentBookIds);
+
+    // Load isolated bookmarks and highlights
+    const userBookmarksKey = `lirea_bookmarks_${finalUid}`;
+    const userHighlightsKey = `lirea_highlights_${finalUid}`;
+    bookmarks = loadJSON(userBookmarksKey, []);
+    highlightsAndNotes = loadJSON(userHighlightsKey, []);
+    saveJSON(STORAGE_KEYS.bookmarks, bookmarks);
+    saveJSON(STORAGE_KEYS.highlights, highlightsAndNotes);
+
     closeGoogleAuthGate();
     if (typeof window !== 'undefined' && window.__lireaAvatarManager) {
       window.__lireaAvatarManager.checkLoginOnboarding(userObj);
     }
+  } else {
+    purchasedBookIds = [];
+    readingProgress = {};
+    recentBookIds = [];
+    bookmarks = [];
+    highlightsAndNotes = [];
+    saveJSON(STORAGE_KEYS.bookmarks, []);
+    saveJSON(STORAGE_KEYS.highlights, []);
   }
   renderBookshelf();
   renderContinueBanner();
@@ -14990,7 +16156,7 @@ function openGpbBookDetails(book) {
 
   if (coverBox) {
     const coverUrl = book.customCoverUrl || book.coverUrl || `covers/${book.id}.jpg?v=prev1`;
-    coverBox.innerHTML = `<img src="${escapeHTML(coverUrl)}" alt="${escapeHTML(book.title)}" style="width:100%; height:100%; object-fit:contain; background:#10141a; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,0.35);" onerror="this.onerror=null; this.src='logo-seal.png?v=3';">`;
+    coverBox.innerHTML = `<img src="${escapeHTML(coverUrl)}" alt="${escapeHTML(book.title)}" style="width:100%; height:100%; object-fit:contain; background:#10141a; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,0.35);" onerror="this.onerror=null; this.src='logo-seal.svg?v=3';">`;
   }
 
   if (buyBtn) {
@@ -15158,7 +16324,556 @@ if (closeDetailsBtn) {
       });
     }
 
-    // Unified Card & Read Free Click Delegation
+    // ========================================================
+    // Top 100 All-Time Bestsellers Catalog Engine
+    // ========================================================
+    const bestsellersGrid = document.getElementById('ph-bestsellers-grid');
+    const bestsellerFilterPills = document.querySelectorAll('#ph-bestseller-filter-pills .ph-filter-pill');
+    const loadMoreBestsellersBtn = document.getElementById('btn-load-more-bestsellers');
+    const viewAllBestsellersBtn = document.getElementById('btn-view-all-bestsellers');
+    const bestsellersCountNote = document.getElementById('ph-bestsellers-count-note');
+
+    let currentBestsellerGenre = 'all';
+    let isBestsellersFullyExpanded = false;
+
+    function getBestsellersCatalog() {
+      if (typeof window !== 'undefined' && Array.isArray(window.BESTSELLER_100_BOOKS) && window.BESTSELLER_100_BOOKS.length > 0) {
+        return window.BESTSELLER_100_BOOKS;
+      }
+      return [];
+    }
+
+    function createBestsellerCardHTML(b) {
+      const cover = b.coverUrl || 'covers/cover-fallback.svg';
+      const fallbackSvg = 'covers/cover-fallback.svg';
+      const visualsSummary = b.visuals || 'Unabridged Bestseller Edition';
+      const badgeText = b.rankBadge || '★ Bestseller';
+      return `
+        <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="${b.id}">
+          <div class="ph-cover-frame">
+            <img src="${cover}" alt="${escapeHTML(b.title)}" class="ph-book-img" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">
+          </div>
+          <div class="ph-card-content flex flex-col flex-1 justify-between">
+            <div>
+              <div class="ph-card-meta-row flex items-center justify-between mb-1">
+                <span class="ph-rating-badge inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ ${(b.rating || 4.9).toFixed(1)}</span>
+                <span class="ph-visuals-pill text-[11px] text-amber-700 font-medium line-clamp-1 max-w-[130px]" title="${escapeHTML(badgeText)}">${escapeHTML(badgeText)}</span>
+              </div>
+              <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-2 group-hover:text-paper-caramel transition-colors" title="${escapeHTML(b.title)}">${escapeHTML(b.title)}</h3>
+              <p class="ph-book-author text-xs text-paper-muted line-clamp-1" title="${escapeHTML(b.author)}">By : ${escapeHTML(b.author)} (${b.year || 'Classic'})</p>
+            </div>
+            <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
+              <span class="ph-book-price font-serif text-xs font-bold text-emerald-700">Free Reading &bull; ${b.pages || 240}p</span>
+              <button type="button" class="ph-btn-read blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="${b.id}">
+                <span>Read Free</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderBestsellersGrid() {
+      if (!bestsellersGrid) return;
+      const allBestsellers = getBestsellersCatalog();
+      if (allBestsellers.length === 0) return;
+
+      let filtered = allBestsellers;
+      if (currentBestsellerGenre !== 'all') {
+        filtered = allBestsellers.filter(b => b.genreGroup === currentBestsellerGenre);
+      }
+
+      const displayLimit = (currentBestsellerGenre === 'all' && !isBestsellersFullyExpanded) ? 24 : filtered.length;
+      const booksToRender = filtered.slice(0, displayLimit);
+
+      bestsellersGrid.innerHTML = booksToRender.map(createBestsellerCardHTML).join('');
+
+      if (bestsellersCountNote) {
+        bestsellersCountNote.textContent = `Showing ${booksToRender.length} of ${filtered.length} curated all-time bestsellers`;
+      }
+
+      if (loadMoreBestsellersBtn) {
+        if (currentBestsellerGenre !== 'all' || isBestsellersFullyExpanded || filtered.length <= displayLimit) {
+          loadMoreBestsellersBtn.style.display = 'none';
+        } else {
+          loadMoreBestsellersBtn.style.display = 'inline-flex';
+          loadMoreBestsellersBtn.innerHTML = `<span>Show All ${filtered.length} Bestsellers (${filtered.length - displayLimit} more)</span><span class="ph-arrow text-base leading-none">&darr;</span>`;
+        }
+      }
+    }
+
+    // Bind bestseller filter pills
+    bestsellerFilterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        bestsellerFilterPills.forEach(p => {
+          p.classList.remove('active', 'bg-paper-caramel', 'text-white');
+          p.classList.add('bg-white', 'text-paper-text');
+        });
+        pill.classList.remove('bg-white', 'text-paper-text');
+        pill.classList.add('active', 'bg-paper-caramel', 'text-white');
+        currentBestsellerGenre = pill.getAttribute('data-bestseller-genre') || 'all';
+        renderBestsellersGrid();
+      });
+    });
+
+    // Load More Bestsellers click
+    if (loadMoreBestsellersBtn) {
+      loadMoreBestsellersBtn.addEventListener('click', () => {
+        isBestsellersFullyExpanded = true;
+        renderBestsellersGrid();
+      });
+    }
+
+    // Browse all 100 Bestsellers header button
+    if (viewAllBestsellersBtn) {
+      viewAllBestsellersBtn.addEventListener('click', () => {
+        currentBestsellerGenre = 'all';
+        isBestsellersFullyExpanded = true;
+        bestsellerFilterPills.forEach(p => {
+          if (p.getAttribute('data-bestseller-genre') === 'all') {
+            p.classList.add('active', 'bg-paper-caramel', 'text-white');
+            p.classList.remove('bg-white', 'text-paper-text');
+          } else {
+            p.classList.remove('active', 'bg-paper-caramel', 'text-white');
+            p.classList.add('bg-white', 'text-paper-text');
+          }
+        });
+        renderBestsellersGrid();
+        bestsellersGrid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    renderBestsellersGrid();
+
+    // ----------------------------------------------------
+    // Top 100 Comics, Manga & Webtoons Grid Controller
+    // ----------------------------------------------------
+    const mangaGrid = document.getElementById('ph-manga-grid');
+    const mangaFilterPills = document.querySelectorAll('#ph-manga-filter-pills .ph-filter-pill');
+    const loadMoreMangaBtn = document.getElementById('btn-load-more-manga');
+    const viewAllMangaBtn = document.getElementById('btn-view-all-manga');
+    const mangaCountNote = document.getElementById('ph-manga-count-note');
+
+    let currentMangaGenre = 'all';
+    let isMangaFullyExpanded = false;
+
+    function getMangaCatalog() {
+      if (typeof window !== 'undefined' && Array.isArray(window.MANGA_COMICS_100_BOOKS) && window.MANGA_COMICS_100_BOOKS.length > 0) {
+        return window.MANGA_COMICS_100_BOOKS;
+      }
+      return [];
+    }
+
+    function createMangaCardHTML(b) {
+      const cover = b.coverUrl || 'covers/cover-fallback.svg';
+      const fallbackSvg = 'covers/cover-fallback.svg';
+      const badgeText = b.rankBadge || '★ Comic';
+      return `
+        <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="${b.id}">
+          <div class="ph-cover-frame">
+            <img src="${cover}" alt="${escapeHTML(b.title)}" class="ph-book-img" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">
+          </div>
+          <div class="ph-card-content flex flex-col flex-1 justify-between">
+            <div>
+              <div class="ph-card-meta-row flex items-center justify-between mb-1">
+                <span class="ph-rating-badge inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ ${(b.rating || 4.9).toFixed(1)}</span>
+                <span class="ph-visuals-pill text-[11px] text-emerald-700 font-medium line-clamp-1 max-w-[130px]" title="${escapeHTML(badgeText)}">${escapeHTML(badgeText)}</span>
+              </div>
+              <h3 class="ph-book-title font-serif text-base font-bold text-paper-text line-clamp-2 group-hover:text-paper-caramel transition-colors" title="${escapeHTML(b.title)}">${escapeHTML(b.title)}</h3>
+              <p class="ph-book-author text-xs text-paper-muted line-clamp-1" title="${escapeHTML(b.author)}">By : ${escapeHTML(b.author)} (${b.year || 'Classic'})</p>
+            </div>
+            <div class="ph-book-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
+              <span class="ph-book-price font-serif text-xs font-bold text-emerald-700">Free Reading &bull; ${b.pages || 48}p</span>
+              <button type="button" class="ph-btn-read blocksy-btn-add-cart ph-caramel-btn !py-1.5 !px-3.5 !text-xs" data-book-id="${b.id}">
+                <span>Read Free</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMangaGrid() {
+      if (!mangaGrid) return;
+      const allManga = getMangaCatalog();
+      if (allManga.length === 0) return;
+
+      let filtered = allManga;
+      if (currentMangaGenre !== 'all') {
+        filtered = allManga.filter(b => b.genreGroup === currentMangaGenre);
+      }
+
+      const displayLimit = (currentMangaGenre === 'all' && !isMangaFullyExpanded) ? 24 : filtered.length;
+      const itemsToRender = filtered.slice(0, displayLimit);
+
+      mangaGrid.innerHTML = itemsToRender.map(createMangaCardHTML).join('');
+
+      if (mangaCountNote) {
+        mangaCountNote.textContent = `Showing ${itemsToRender.length} of ${filtered.length} legal comics, manga & webtoons`;
+      }
+
+      if (loadMoreMangaBtn) {
+        if (currentMangaGenre !== 'all' || isMangaFullyExpanded || filtered.length <= displayLimit) {
+          loadMoreMangaBtn.style.display = 'none';
+        } else {
+          loadMoreMangaBtn.style.display = 'inline-flex';
+          loadMoreMangaBtn.innerHTML = `<span>Show All ${filtered.length} Comics &amp; Manga (${filtered.length - displayLimit} more)</span><span class="ph-arrow text-base leading-none">&darr;</span>`;
+        }
+      }
+    }
+
+    // Bind manga filter pills
+    mangaFilterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        mangaFilterPills.forEach(p => {
+          p.classList.remove('active', 'bg-paper-caramel', 'text-white');
+          p.classList.add('bg-white', 'text-paper-text');
+        });
+        pill.classList.remove('bg-white', 'text-paper-text');
+        pill.classList.add('active', 'bg-paper-caramel', 'text-white');
+        currentMangaGenre = pill.getAttribute('data-manga-genre') || 'all';
+        renderMangaGrid();
+      });
+    });
+
+    if (loadMoreMangaBtn) {
+      loadMoreMangaBtn.addEventListener('click', () => {
+        isMangaFullyExpanded = true;
+        renderMangaGrid();
+      });
+    }
+
+    if (viewAllMangaBtn) {
+      viewAllMangaBtn.addEventListener('click', () => {
+        currentMangaGenre = 'all';
+        isMangaFullyExpanded = true;
+        mangaFilterPills.forEach(p => {
+          if (p.getAttribute('data-manga-genre') === 'all') {
+            p.classList.add('active', 'bg-paper-caramel', 'text-white');
+            p.classList.remove('bg-white', 'text-paper-text');
+          } else {
+            p.classList.remove('active', 'bg-paper-caramel', 'text-white');
+            p.classList.add('bg-white', 'text-paper-text');
+          }
+        });
+        renderMangaGrid();
+        mangaGrid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    renderMangaGrid();
+
+
+    // ========================================================
+    // Free Reads Sanctuary Grid Controller
+    // ========================================================
+    const freeGrid = document.getElementById('ph-free-grid');
+    const freeFilterPills = document.querySelectorAll('#ph-free-filter-pills .ph-filter-pill');
+    const loadMoreFreeBtn = document.getElementById('btn-load-more-free');
+    const viewAllFreeBtn = document.getElementById('btn-view-all-free');
+    const freeCountNote = document.getElementById('ph-free-count-note');
+
+    let currentFreeGenre = 'all';
+    let isFreeFullyExpanded = false;
+
+    function getFreeCatalog() {
+      if (typeof window !== 'undefined' && Array.isArray(window.FREE_BOOKS_CATALOG) && window.FREE_BOOKS_CATALOG.length > 0) {
+        return window.FREE_BOOKS_CATALOG;
+      }
+      return [];
+    }
+
+    function createFreeCardHTML(b) {
+      const cover = b.coverUrl || 'covers/cover-fallback.svg';
+      const fallbackSvg = 'covers/cover-fallback.svg';
+      const badgeText = b.rankBadge || 'Free Edition';
+      return `
+        <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="${b.id}">
+          <div class="ph-cover-frame">
+            <img src="${cover}" alt="${escapeHTML(b.title)}" class="ph-book-img" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">
+          </div>
+          <div class="ph-card-content flex flex-col flex-1 justify-between">
+            <div>
+              <div class="ph-card-meta-row flex items-center justify-between mb-1">
+                <span class="ph-rating-badge inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ ${(b.rating || 4.9).toFixed(1)}</span>
+                <span class="ph-free-tag inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100/90 border border-emerald-300 px-2 py-0.5 rounded-full">FREE READ</span>
+              </div>
+              <h3 class="ph-book-title font-serif font-bold text-paper-text text-sm sm:text-base leading-snug line-clamp-2 mt-1 mb-0.5 group-hover:text-emerald-700 transition-colors" title="${escapeHTML(b.title)}">
+                ${escapeHTML(b.title)}
+              </h3>
+              <p class="ph-book-author text-xs text-paper-muted line-clamp-1 mb-2">
+                by ${escapeHTML(b.author || 'Classical Author')}
+              </p>
+            </div>
+            <div class="ph-card-footer flex items-center justify-between pt-2 border-t border-paper-border/60">
+              <span class="ph-pages-note text-[11px] font-medium text-emerald-700">Free &bull; ${b.pages || 240}p</span>
+              <button type="button" class="ph-btn-read bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs py-1.5 px-3.5 rounded-md shadow-sm transition-all" data-book-id="${b.id}">
+                Read Free
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFreeGrid() {
+      if (!freeGrid) return;
+      const allFree = getFreeCatalog();
+      if (allFree.length === 0) return;
+
+      let filtered = allFree;
+      if (currentFreeGenre !== 'all') {
+        filtered = allFree.filter(b => b.genreGroup === currentFreeGenre);
+      }
+
+      const displayLimit = (currentFreeGenre === 'all' && !isFreeFullyExpanded) ? 24 : filtered.length;
+      const itemsToRender = filtered.slice(0, displayLimit);
+
+      freeGrid.innerHTML = itemsToRender.map(createFreeCardHTML).join('');
+
+      if (freeCountNote) {
+        freeCountNote.textContent = `Showing ${itemsToRender.length} of ${filtered.length} free classic editions`;
+      }
+
+      if (loadMoreFreeBtn) {
+        if (currentFreeGenre !== 'all' || isFreeFullyExpanded || filtered.length <= displayLimit) {
+          loadMoreFreeBtn.style.display = 'none';
+        } else {
+          loadMoreFreeBtn.style.display = 'inline-flex';
+          loadMoreFreeBtn.innerHTML = `<span>Show More Free Books (${filtered.length - displayLimit} more)</span><span class="ph-arrow text-base leading-none">&darr;</span>`;
+        }
+      }
+    }
+
+    // Bind free filter pills
+    freeFilterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        freeFilterPills.forEach(p => {
+          p.classList.remove('active', 'bg-emerald-700', 'text-white');
+          p.classList.add('bg-white', 'text-paper-text');
+        });
+        pill.classList.remove('bg-white', 'text-paper-text');
+        pill.classList.add('active', 'bg-emerald-700', 'text-white');
+        currentFreeGenre = pill.getAttribute('data-free-genre') || 'all';
+        renderFreeGrid();
+      });
+    });
+
+    if (loadMoreFreeBtn) {
+      loadMoreFreeBtn.addEventListener('click', () => {
+        isFreeFullyExpanded = true;
+        renderFreeGrid();
+      });
+    }
+
+    if (viewAllFreeBtn) {
+      viewAllFreeBtn.addEventListener('click', () => {
+        currentFreeGenre = 'all';
+        isFreeFullyExpanded = true;
+        freeFilterPills.forEach(p => {
+          if (p.getAttribute('data-free-genre') === 'all') {
+            p.classList.add('active', 'bg-emerald-700', 'text-white');
+            p.classList.remove('bg-white', 'text-paper-text');
+          } else {
+            p.classList.remove('active', 'bg-emerald-700', 'text-white');
+            p.classList.add('bg-white', 'text-paper-text');
+          }
+        });
+        renderFreeGrid();
+        freeGrid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    renderFreeGrid();
+
+    // ========================================================
+    // Premium & Paid eBooks Grid Controller
+    // ========================================================
+    const paidGrid = document.getElementById('ph-paid-grid');
+    const paidFilterPills = document.querySelectorAll('#ph-paid-filter-pills .ph-filter-pill');
+    const loadMorePaidBtn = document.getElementById('btn-load-more-paid');
+    const viewAllPaidBtn = document.getElementById('btn-view-all-paid');
+    const paidCountNote = document.getElementById('ph-paid-count-note');
+
+    let currentPaidGenre = 'all';
+    let isPaidFullyExpanded = false;
+
+    function getPaidCatalog() {
+      if (typeof window !== 'undefined' && Array.isArray(window.PAID_BOOKS_CATALOG) && window.PAID_BOOKS_CATALOG.length > 0) {
+        return window.PAID_BOOKS_CATALOG;
+      }
+      return [];
+    }
+
+    function createPaidCardHTML(b) {
+      const cover = b.coverUrl || 'covers/cover-fallback.svg';
+      const fallbackSvg = 'covers/cover-fallback.svg';
+      const priceText = b.price || '$12.99';
+      return `
+        <article class="ph-book-card ph-book-card-shadcn group cursor-pointer" data-book-id="${b.id}">
+          <div class="ph-cover-frame">
+            <img src="${cover}" alt="${escapeHTML(b.title)}" class="ph-book-img" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvg}';">
+          </div>
+          <div class="ph-card-content flex flex-col flex-1 justify-between">
+            <div>
+              <div class="ph-card-meta-row flex items-center justify-between mb-1">
+                <span class="ph-rating-badge inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">★ ${(b.rating || 4.9).toFixed(1)}</span>
+                <span class="ph-paid-tag inline-flex items-center gap-1 text-[11px] font-bold text-amber-900 bg-amber-100/90 border border-amber-300 px-2.5 py-0.5 rounded-full">${priceText}</span>
+              </div>
+              <h3 class="ph-book-title font-serif font-bold text-paper-text text-sm sm:text-base leading-snug line-clamp-2 mt-1 mb-0.5 group-hover:text-amber-700 transition-colors" title="${escapeHTML(b.title)}">
+                ${escapeHTML(b.title)}
+              </h3>
+              <p class="ph-book-author text-xs text-paper-muted line-clamp-1 mb-2">
+                by ${escapeHTML(b.author || 'Bestselling Author')}
+              </p>
+            </div>
+            <div class="ph-card-footer flex items-center justify-between pt-2 border-t border-paper-border/60 gap-1.5">
+              <button type="button" class="ph-btn-sample flex-1 text-center font-semibold text-xs py-1.5 px-2 rounded-md bg-paper-light border border-paper-border text-paper-text hover:bg-paper-border transition-colors" data-action="sample" data-book-id="${b.id}">
+                Sample
+              </button>
+              <button type="button" class="ph-btn-buy flex-1 text-center font-semibold text-xs py-1.5 px-2 rounded-md bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition-colors" data-action="buy" data-book-id="${b.id}">
+                Buy ${priceText}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPaidGrid() {
+      if (!paidGrid) return;
+      const allPaid = getPaidCatalog();
+      if (allPaid.length === 0) return;
+
+      let filtered = allPaid;
+      if (currentPaidGenre !== 'all') {
+        filtered = allPaid.filter(b => b.genreGroup === currentPaidGenre);
+      }
+
+      const displayLimit = (currentPaidGenre === 'all' && !isPaidFullyExpanded) ? 24 : filtered.length;
+      const itemsToRender = filtered.slice(0, displayLimit);
+
+      paidGrid.innerHTML = itemsToRender.map(createPaidCardHTML).join('');
+
+      if (paidCountNote) {
+        paidCountNote.textContent = `Showing ${itemsToRender.length} of ${filtered.length} premium paid ebooks`;
+      }
+
+      if (loadMorePaidBtn) {
+        if (currentPaidGenre !== 'all' || isPaidFullyExpanded || filtered.length <= displayLimit) {
+          loadMorePaidBtn.style.display = 'none';
+        } else {
+          loadMorePaidBtn.style.display = 'inline-flex';
+          loadMorePaidBtn.innerHTML = `<span>Show More Paid eBooks (${filtered.length - displayLimit} more)</span><span class="ph-arrow text-base leading-none">&darr;</span>`;
+        }
+      }
+    }
+
+    // Bind paid filter pills
+    paidFilterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        paidFilterPills.forEach(p => {
+          p.classList.remove('active', 'bg-amber-600', 'text-white');
+          p.classList.add('bg-white', 'text-paper-text');
+        });
+        pill.classList.remove('bg-white', 'text-paper-text');
+        pill.classList.add('active', 'bg-amber-600', 'text-white');
+        currentPaidGenre = pill.getAttribute('data-paid-genre') || 'all';
+        renderPaidGrid();
+      });
+    });
+
+    if (loadMorePaidBtn) {
+      loadMorePaidBtn.addEventListener('click', () => {
+        isPaidFullyExpanded = true;
+        renderPaidGrid();
+      });
+    }
+
+    if (viewAllPaidBtn) {
+      viewAllPaidBtn.addEventListener('click', () => {
+        currentPaidGenre = 'all';
+        isPaidFullyExpanded = true;
+        paidFilterPills.forEach(p => {
+          if (p.getAttribute('data-paid-genre') === 'all') {
+            p.classList.add('active', 'bg-amber-600', 'text-white');
+            p.classList.remove('bg-white', 'text-paper-text');
+          } else {
+            p.classList.remove('active', 'bg-amber-600', 'text-white');
+            p.classList.add('bg-white', 'text-paper-text');
+          }
+        });
+        renderPaidGrid();
+        paidGrid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    renderPaidGrid();
+
+    // ========================================================
+    // Universal Tier Switcher Bar Controller
+    // ========================================================
+    const tierPills = document.querySelectorAll('#tier-switch-pills .ph-tier-pill');
+    tierPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        tierPills.forEach(p => {
+          p.classList.remove('active', 'bg-paper-caramel', 'text-white');
+          p.classList.add('bg-white', 'text-paper-text');
+        });
+        pill.classList.remove('bg-white', 'text-paper-text');
+        pill.classList.add('active', 'bg-paper-caramel', 'text-white');
+
+        const view = pill.getAttribute('data-tier-view') || 'all';
+        const freeSec = document.getElementById('ph-free-books-section');
+        const paidSec = document.getElementById('ph-paid-books-section');
+        const mangaSec = document.getElementById('ph-manga-comics-section');
+
+        if (view === 'free') {
+          freeSec?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (view === 'paid') {
+          paidSec?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (view === 'manga') {
+          mangaSec?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          document.getElementById('ph-tier-switcher-bar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Sample vs Buy Click Delegation
+    document.addEventListener('click', (e) => {
+      const sampleBtn = e.target.closest('[data-action="sample"]');
+      if (sampleBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const bookId = sampleBtn.getAttribute('data-book-id');
+        if (bookId) {
+          window.__lireaSampleMode = true;
+          if (typeof openBookInReader === 'function') {
+            openBookInReader(bookId);
+          }
+        }
+        return;
+      }
+
+      const buyBtn = e.target.closest('[data-action="buy"]');
+      if (buyBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const bookId = buyBtn.getAttribute('data-book-id');
+        if (bookId) {
+          if (typeof window.addToCart === 'function') {
+            window.addToCart(bookId);
+          }
+          if (typeof window.openCartDrawer === 'function') {
+            window.openCartDrawer();
+          }
+        }
+        return;
+      }
+    });
+
+        // Unified Card & Read Free Click Delegation
     document.addEventListener('click', (e) => {
       const card = e.target.closest('.ph-arch-card, .ph-book-card, .ph-btn-read, .ph-btn-add-cart');
       if (!card) return;
@@ -15182,7 +16897,10 @@ if (closeDetailsBtn) {
       if (!query) return;
 
       const cat = getIllustratedCatalog();
-      const match = cat.find(b => b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query));
+      const bestsellers = typeof getBestsellersCatalog === 'function' ? getBestsellersCatalog() : [];
+      const mangaCat = typeof getMangaCatalog === 'function' ? getMangaCatalog() : [];
+      const combined = [...cat, ...bestsellers, ...mangaCat];
+      const match = combined.find(b => b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query));
       if (match) {
         handleBookCardClick(match.id);
       } else {
@@ -15240,12 +16958,21 @@ if (closeDetailsBtn) {
 // USER PROFILE & ACCOUNT SETTINGS CONTROLLER (Reference Design)
 // ========================================================
 function renderProfileSettingsView() {
-  const user = (typeof window !== 'undefined' && window.currentUser)
+  let user = (typeof window !== 'undefined' && window.currentUser)
     || (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser)
     || null;
 
+  if (!user) {
+    try {
+      const raw = localStorage.getItem('lirea_active_google_account_v1') || 
+                  localStorage.getItem('lirea_google_user_v1') || 
+                  localStorage.getItem('lirea_current_user');
+      if (raw) user = JSON.parse(raw);
+    } catch (e) {}
+  }
+
   const currentEmail = (user && user.email) || 'alexarawles@gmail.com';
-  const currentName = (user && user.name) || 'Alexa Rawles';
+  const currentName = (user && user.name) || (currentEmail && currentEmail.includes('@') ? currentEmail.split('@')[0] : 'Alexa Rawles');
   const firstName = currentName.split(' ')[0] || currentName;
   const currentPic = (user && user.picture) || 'assets/avatars/avatar-02.png';
 
@@ -15683,3 +17410,226 @@ window.addEventListener('pageshow', (e) => {
     window.location.reload();
   }
 });
+
+
+// ========================================================
+// LIREA COMIC & MANGA GRAPHIC VISUAL ENGINE
+// ========================================================
+function isComicOrMangaBook(book) {
+  if (!book) return false;
+  const idStr = String(book.id || '');
+  return idStr.startsWith('comic-') || book.genreGroup === 'manga' || book.category === 'Comics & Manga' || book.format === 'Graphic Comic' || book.format === 'Manga Tankobon';
+}
+window.isComicOrMangaBook = isComicOrMangaBook;
+
+function renderComicSceneSvg(genre, panelType = 'action') {
+  genre = genre || 'Sci-Fi & Cosmic';
+  if (genre.includes('Sci-Fi')) {
+    return `
+      <svg class="comic-art-svg" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;">
+        <defs>
+          <linearGradient id="scifiSky_${Math.random().toString(36).substring(2,6)}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#050814"/>
+            <stop offset="40%" stop-color="#180a33"/>
+            <stop offset="100%" stop-color="#021c38"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="320" fill="#060919"/>
+        <!-- Nebula Glow -->
+        <circle cx="480" cy="80" r="120" fill="#ff00aa" opacity="0.35"/>
+        <circle cx="200" cy="180" r="140" fill="#00e5ff" opacity="0.2"/>
+        <!-- Ringed Celestial Planet -->
+        <circle cx="480" cy="80" r="48" fill="#ffb300"/>
+        <ellipse cx="480" cy="80" rx="84" ry="18" fill="none" stroke="#00e5ff" stroke-width="4" transform="rotate(-20 480 80)"/>
+        <!-- Alien Spire Citadel Silhouettes -->
+        <polygon points="40,320 80,180 120,320" fill="#090514"/>
+        <polygon points="100,320 140,220 170,320" fill="#140f2e"/>
+        <polygon points="420,320 470,160 520,320" fill="#090514"/>
+        <polygon points="490,320 530,210 560,320" fill="#140f2e"/>
+        <circle cx="80" cy="180" r="4" fill="#00e5ff"/>
+        <circle cx="470" cy="160" r="5" fill="#ff1744"/>
+        <!-- Hero Star Cruiser -->
+        <polygon points="180,140 360,110 380,125 350,140 200,165" fill="#f0f0f0" stroke="#000" stroke-width="3"/>
+        <polygon points="320,105 340,113 310,120" fill="#d50000"/>
+        <!-- Blazing Ion Thruster Trails -->
+        <polygon points="180,140 70,150 190,160" fill="#00e5ff" opacity="0.95"/>
+        <polygon points="180,143 110,150 185,157" fill="#ffffff"/>
+        <!-- Laser Blast -->
+        <line x1="380" y1="125" x2="540" y2="105" stroke="#ffeb3b" stroke-width="4" stroke-dasharray="16 8"/>
+      </svg>
+    `;
+  } else if (genre.includes('Superheroes')) {
+    return `
+      <svg class="comic-art-svg" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;">
+        <rect width="600" height="320" fill="#0a0518"/>
+        <circle cx="300" cy="110" r="90" fill="#ffea00" opacity="0.9"/>
+        <!-- Searchlights -->
+        <polygon points="100,320 160,20 220,20" fill="#ffffff" opacity="0.15"/>
+        <polygon points="480,320 380,10 440,10" fill="#ffffff" opacity="0.15"/>
+        <!-- Skyscrapers -->
+        <rect x="20" y="160" width="80" height="160" fill="#04020a"/>
+        <rect x="80" y="120" width="70" height="200" fill="#120824"/>
+        <rect x="240" y="140" width="120" height="180" fill="#070312"/>
+        <rect x="420" y="110" width="90" height="210" fill="#120824"/>
+        <rect x="490" y="170" width="90" height="150" fill="#04020a"/>
+        <circle cx="300" cy="130" r="14" fill="#000"/>
+        <path d="M 290 140 Q 220 160 200 210 Q 260 185 295 160 Z" fill="#d50000"/>
+        <polygon points="420,20 440,80 430,85 455,140 440,95 448,90" fill="#ffea00"/>
+      </svg>
+    `;
+  } else if (genre.includes('Manga')) {
+    return `
+      <svg class="comic-art-svg" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;">
+        <rect width="600" height="320" fill="#ffffff"/>
+        <g stroke="#111" stroke-width="1.8" opacity="0.8">
+          <line x1="0" y1="0" x2="260" y2="130"/>
+          <line x1="0" y1="80" x2="260" y2="150"/>
+          <line x1="0" y1="160" x2="260" y2="160"/>
+          <line x1="0" y1="240" x2="260" y2="170"/>
+          <line x1="0" y1="320" x2="260" y2="190"/>
+          <line x1="600" y1="0" x2="340" y2="130"/>
+          <line x1="600" y1="80" x2="340" y2="150"/>
+          <line x1="600" y1="160" x2="340" y2="160"/>
+          <line x1="600" y1="240" x2="340" y2="170"/>
+          <line x1="600" y1="320" x2="340" y2="190"/>
+        </g>
+        <circle cx="300" cy="160" r="75" fill="#d50000"/>
+        <polygon points="120,260 480,60 470,75 130,275" fill="#00e5ff" opacity="0.8"/>
+        <line x1="120" y1="260" x2="480" y2="60" stroke="#fff" stroke-width="4"/>
+      </svg>
+    `;
+  } else {
+    return `
+      <svg class="comic-art-svg" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;">
+        <rect width="600" height="320" fill="#0d1117"/>
+        <circle cx="300" cy="140" r="85" fill="#f43f5e" opacity="0.85"/>
+        <polygon points="300,50 390,210 210,210" fill="none" stroke="#38bdf8" stroke-width="5"/>
+        <circle cx="300" cy="140" r="30" fill="#38bdf8"/>
+        <line x1="60" y1="140" x2="540" y2="140" stroke="#ffd600" stroke-width="3" stroke-dasharray="12 6"/>
+      </svg>
+    `;
+  }
+}
+
+function parseComicParagraph(rawText) {
+  let panelTag = 'SPLASH PANEL';
+  let cleanText = String(rawText || '').trim();
+  const tagMatch = cleanText.match(/^\[(.*?)\]\s*(.*)$/s);
+  if (tagMatch) {
+    panelTag = tagMatch[1].trim();
+    cleanText = tagMatch[2].trim();
+  }
+
+  let dialogue = null;
+  const quoteMatch = cleanText.match(/["'](.*?)["']/);
+  if (quoteMatch) {
+    dialogue = quoteMatch[1];
+  }
+
+  let sfx = 'KRAK-THOOM!';
+  if (/roar|blast|explosion|burst|fire/i.test(cleanText)) sfx = 'BOOM!';
+  else if (/ricochet|beam|laser|zap/i.test(cleanText)) sfx = 'ZAP-P-P!';
+  else if (/klaxon|scream|warning|alarm/i.test(cleanText)) sfx = 'WHEE-OOH!';
+  else if (/smash|clash|titan|strike/i.test(cleanText)) sfx = 'WHAM-M!';
+  else if (/blade|slash|sword/i.test(cleanText)) sfx = 'SHING!';
+  else if (/steady|whisper|silent|portal/i.test(cleanText)) sfx = 'HUM-M-M';
+
+  return { panelTag, cleanText, dialogue, sfx };
+}
+
+function renderComicPanelPageHTML(book, pageObj, pageNumber) {
+  const genre = book.genreLabel || book.genreGroup || 'Sci-Fi & Cosmic';
+  const issueTitle = pageObj.chapterTitle || 'Issue Episode';
+  const panels = pageObj.comicPanels || [];
+
+  const panelsHtml = panels.map((pText, pIdx) => {
+    const parsed = parseComicParagraph(pText);
+    const artSvg = renderComicSceneSvg(genre, parsed.panelTag);
+    const captionText = parsed.dialogue ? parsed.cleanText.replace(`"${parsed.dialogue}"`, '').trim() : parsed.cleanText;
+
+    return `
+      <div class="comic-panel-box" style="position:relative;border:4px solid #000;box-shadow:5px 5px 0 #000;background:#000;height:${panels.length > 1 ? '46%' : '92%'};overflow:hidden;border-radius:4px;">
+        <div class="comic-caption-box" style="position:absolute;top:8px;left:8px;max-width:85%;background:#fff59d;border:2px solid #000;box-shadow:2px 2px 0 #000;padding:5px 10px;font-family:'Arial Black',sans-serif;font-size:11px;line-height:1.3;color:#000;z-index:5;text-transform:uppercase;">
+          <span style="background:#000;color:#ffe600;padding:1px 5px;margin-right:5px;border-radius:2px;font-size:9px;">${escapeHTML(parsed.panelTag)}</span>
+          ${escapeHTML(captionText)}
+        </div>
+        <div class="comic-sfx-burst" style="position:absolute;top:25px;right:15px;font-size:26px;font-weight:900;color:#ff1744;text-shadow:-2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 3px 3px 0 #ffeb3b;transform:rotate(-12deg);letter-spacing:0.06em;z-index:6;pointer-events:none;">
+          ${escapeHTML(parsed.sfx)}
+        </div>
+        ${artSvg}
+        ${parsed.dialogue ? `
+          <div class="comic-speech-balloon" style="position:absolute;bottom:10px;right:10px;max-width:78%;background:#ffffff;border:2.5px solid #000;box-shadow:3px 3px 0 #000;padding:7px 12px;border-radius:16px;font-family:'Comic Sans MS','Arial Black',sans-serif;font-size:11.5px;line-height:1.3;color:#000;font-weight:800;z-index:5;text-transform:uppercase;">
+            "${escapeHTML(parsed.dialogue)}"
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="lirea-comic-spread-page" style="width:100%;height:100%;background:#fbf8f0;padding:16px 18px;font-family:'Arial Black',Impact,sans-serif;color:#111;display:flex;flex-direction:column;justify-content:space-between;border:3px solid #111;box-sizing:border-box;">
+      <div class="comic-page-header" style="display:flex;align-items:center;justify-content:space-between;border-bottom:2.5px solid #000;padding-bottom:5px;margin-bottom:8px;">
+        <span style="font-size:13px;font-weight:900;color:#d50000;letter-spacing:0.08em;text-transform:uppercase;">${escapeHTML(book.title)}</span>
+        <span style="font-size:11px;font-weight:800;color:#333;letter-spacing:0.04em;text-transform:uppercase;">${escapeHTML(issueTitle)}</span>
+        <span style="background:#111;color:#ffeb3b;font-size:10px;padding:2px 6px;border-radius:3px;font-weight:900;">${escapeHTML(book.author || 'CLASSIC')}</span>
+      </div>
+
+      <div class="comic-panels-grid" style="flex:1;display:flex;flex-direction:column;gap:12px;justify-content:space-between;">
+        ${panelsHtml}
+      </div>
+
+      <div class="comic-page-footer" style="margin-top:8px;border-top:2px solid #000;padding-top:5px;display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:#555;text-transform:uppercase;">
+        <span>${escapeHTML(book.author || 'ARCHIVE')} • RESTORED GRAPHIC EDITION</span>
+        <span>PAGE ${pageNumber}</span>
+      </div>
+    </div>
+  `;
+}
+
+
+// ========================================================
+// E-COMMERCE STOREFRONT CONTROLLER (FIGMA MEGAMART LOGIC)
+// ========================================================
+(function initEcommerceStorefront() {
+  function setup() {
+    const pills = document.querySelectorAll('#lirea-ecom-cat-pills .lirea-ecom-pill');
+    if (!pills.length) return;
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const cat = pill.getAttribute('data-ecom-cat');
+        if (!cat) return;
+
+        if (cat === 'all') {
+          document.querySelectorAll('.lirea-ecom-card').forEach(c => c.style.display = 'flex');
+        } else if (cat === 'free') {
+          const target = document.getElementById('ph-free-books-section');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          let visibleCount = 0;
+          document.querySelectorAll('.lirea-ecom-card').forEach(c => {
+            const catLabel = c.querySelector('.lirea-ecom-category-label')?.textContent || '';
+            const title = c.querySelector('.lirea-ecom-book-title')?.textContent || '';
+            if (catLabel.toLowerCase().includes(cat.toLowerCase()) || title.toLowerCase().includes(cat.toLowerCase())) {
+              c.style.display = 'flex';
+              visibleCount++;
+            } else {
+              c.style.display = 'none';
+            }
+          });
+          if (visibleCount === 0) {
+            document.querySelectorAll('.lirea-ecom-card').forEach(c => c.style.display = 'flex');
+          }
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_jek_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051512" />
+      <stop offset="50%" stop-color="#0c2e27" />
+      <stop offset="100%" stop-color="#030d0b" />
+    </linearGradient>
+    <linearGradient id="acc_jek_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="50%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <radialGradient id="glow_jek_b" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#051512" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_jek_b)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_jek_b)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#10b981" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#f59e0b">THE DUAL NATURE OF MAN</text>
+
+  <g transform="translate(180, 200)" stroke="#10b981" fill="none">
+    <circle cx="0" cy="0" r="55" stroke-width="1.5" />
+    <path d="M 0 -45 Q -30 -10 -15 25 Q 0 50 15 25 Q 30 -10 0 -45" stroke-width="2" fill="#0c2e27" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="32" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#ffffff">DR. JEKYLL &amp;</text>
+  <text x="180" y="375" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="36" font-weight="900" letter-spacing="5" text-anchor="middle" fill="#10b981">MR. HYDE</text>
+  <text x="180" y="440" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#ffffff">ROBERT LOUIS STEVENSON</text>
+
+</svg>

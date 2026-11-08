@@ -94,6 +94,8 @@ export class ModularReaderEngine {
     const height = scrollArea.clientHeight || window.innerHeight;
 
     const bridge = this.getBridge();
+    delete book._paginationSignature;
+    delete book._cachedPagination;
     const settings = bridge ? bridge.getReaderSettings() : {};
     const isScrollMode = settings && (settings.layoutMode === 'scroll' || settings.spreadMode === 'scroll');
 
@@ -180,14 +182,23 @@ export class ModularReaderEngine {
     if (bridge) bridge.setCurrentBook(book);
 
     // Ensure unabridged chapters are loaded before pagination
-    if ((!book._fullLoaded) && /^book-/.test(book.id)) {
-      if (bridge && typeof bridge.ensureFullBookLoaded === 'function') {
+    if (!book._fullLoaded || (book.chapters && book.chapters.length <= 3)) {
+      if (typeof window.ensureFullBookLoaded === 'function') {
+        await window.ensureFullBookLoaded(book, targetLocation);
+      } else if (bridge && typeof bridge.ensureFullBookLoaded === 'function') {
         await bridge.ensureFullBookLoaded(book, targetLocation);
       } else {
         try {
-          const resp = await fetch(`books/${book.id}.json`);
+          const map = window.LIREA_BOOK_FULLTEXT_MAP;
+          const targetFile = (map && map[book.id]) || (book.fullTextFile || `${book.id}.json`);
+          let resp = await fetch(`books/${targetFile}?v=v121_fast`);
+          if (!resp.ok && targetFile !== `${book.id}.json`) {
+            resp = await fetch(`books/${book.id}.json?v=v121_fast`);
+          }
           if (resp.ok) {
-            const data = await resp.json();
+            let rawText = await resp.text();
+            if (rawText.charCodeAt(0) === 0xFEFF) rawText = rawText.slice(1);
+            const data = JSON.parse(rawText);
             if (data && Array.isArray(data.chapters)) {
               book.chapters = data.chapters;
               book._fullLoaded = true;
@@ -197,6 +208,8 @@ export class ModularReaderEngine {
       }
     }
 
+    delete book._paginationSignature;
+    delete book._cachedPagination;
     const settings = bridge ? bridge.getReaderSettings() : {};
     applyReaderSettingsToDOM(settings, readerModal);
 
@@ -207,6 +220,15 @@ export class ModularReaderEngine {
     }
 
     this.gestureController.attach(readerModal);
+
+    const isPaid = typeof window.isBookPaid === 'function' ? window.isBookPaid(book) : false;
+    const isOwned = typeof window.isBookOwned === 'function' ? window.isBookOwned(book?.id) : false;
+    if (isPaid && !isOwned) {
+      window.__lireaSampleMode = true;
+      if (typeof targetLocation === 'number' && targetLocation > 15) {
+        targetLocation = 1;
+      }
+    }
 
     // Initial Layout & Cooperative Pagination
     const scrollArea = document.getElementById('reader-scroll-area');
@@ -325,9 +347,24 @@ export class ModularReaderEngine {
 
   goToPage(pageNum) {
     if (!this.computedPages || this.computedPages.length === 0) return;
+    const book = this.currentBook;
+    const isPaid = typeof window.isBookPaid === 'function' ? window.isBookPaid(book) : false;
+    const isOwned = typeof window.isBookOwned === 'function' ? window.isBookOwned(book?.id) : false;
+
     const clampedPage = Math.max(1, Math.min(this.computedPages.length, pageNum));
     const targetIdx = this.computedPages.findIndex(p => p.pageNumber === clampedPage);
-    this.currentPageIndex = targetIdx !== -1 ? targetIdx : (clampedPage - 1);
+    const resolvedIdx = targetIdx !== -1 ? targetIdx : (clampedPage - 1);
+
+    if (isPaid && !isOwned) {
+      const targetPageObj = this.computedPages[resolvedIdx];
+      if (targetPageObj && (targetPageObj.chapterIndex >= 2 || targetPageObj.type === 'sample-paywall-teaser')) {
+        if (typeof window.showReaderSamplePaywall === 'function') {
+          window.showReaderSamplePaywall(book);
+        }
+        return;
+      }
+    }
+    this.currentPageIndex = resolvedIdx;
 
     const curPage = this.computedPages[this.currentPageIndex];
     if (curPage) {
@@ -359,6 +396,15 @@ export class ModularReaderEngine {
 
   goToChapter(chapterIndex) {
     if (!this.computedPages || this.computedPages.length === 0) return;
+    const book = this.currentBook;
+    const isPaid = typeof window.isBookPaid === 'function' ? window.isBookPaid(book) : false;
+    const isOwned = typeof window.isBookOwned === 'function' ? window.isBookOwned(book?.id) : false;
+    if (isPaid && !isOwned && chapterIndex >= 2) {
+      if (typeof window.showReaderSamplePaywall === 'function') {
+        window.showReaderSamplePaywall(book);
+      }
+      return;
+    }
     const foundIdx = this.computedPages.findIndex(p => p.chapterIndex === chapterIndex);
     const targetPage = foundIdx !== -1 ? (foundIdx + 1) : 1;
     this.goToPage(targetPage);
@@ -379,6 +425,8 @@ export class ModularReaderEngine {
     if (!readerModal || !scrollArea) return;
 
     const bridge = this.getBridge();
+    delete book._paginationSignature;
+    delete book._cachedPagination;
     const settings = bridge ? bridge.getReaderSettings() : {};
     applyReaderSettingsToDOM(settings, readerModal);
 
@@ -405,6 +453,11 @@ export class ModularReaderEngine {
 
   triggerTurnAnimation(direction = 'next') {
     const bridge = this.getBridge();
+    const book = this.currentBook;
+    if (book) {
+      delete book._paginationSignature;
+      delete book._cachedPagination;
+    }
     const settings = bridge ? bridge.getReaderSettings() : {};
     const animMode = getEffectiveAnimationMode(settings, this.layoutState?.isTwoPage);
 
@@ -440,7 +493,21 @@ export class ModularReaderEngine {
     const book = this.currentBook;
     if (!book || !this.computedPages.length) return;
 
+    const isPaid = typeof window.isBookPaid === 'function' ? window.isBookPaid(book) : false;
+    const isOwned = typeof window.isBookOwned === 'function' ? window.isBookOwned(book.id) : false;
     const step = (this.layoutState && this.layoutState.isTwoPage) ? 2 : 1;
+
+    if (isPaid && !isOwned) {
+      const nextIdx = this.currentPageIndex + step;
+      const targetPageObj = this.computedPages[nextIdx];
+      if (targetPageObj && (targetPageObj.chapterIndex >= 2 || targetPageObj.type === 'sample-paywall-teaser')) {
+        if (typeof window.showReaderSamplePaywall === 'function') {
+          window.showReaderSamplePaywall(book);
+        }
+        return;
+      }
+    }
+
     if (this.currentPageIndex + step < this.computedPages.length) {
       this.currentPageIndex += step;
     } else {

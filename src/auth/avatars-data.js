@@ -16,7 +16,7 @@ export const PRESET_AVATARS = [
   {
     id: "avatar-03",
     title: "Sakura Dreamer",
-    subtitle: "Manga, Webtoons & Graphic Novels",
+    subtitle: "Literary Classics & Master Editions",
     src: "assets/avatars/avatar-03.png",
     path: "assets/avatars/avatar-03.png"
   },

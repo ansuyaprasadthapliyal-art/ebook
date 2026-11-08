@@ -89,7 +89,7 @@ export class ReaderGestureController {
       const elapsed = Date.now() - this.touchStartTime;
 
       // Minimum swipe distance 45px, mostly horizontal, within 500ms
-      if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5 && elapsed < 600) {
+      if (Math.abs(deltaX) >= 28 && Math.abs(deltaX) > Math.abs(deltaY) * 1.15 && elapsed < 800) {
         if (deltaX < 0) {
           // Swiped left -> Next page
           this.onNext();

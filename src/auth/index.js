@@ -549,6 +549,10 @@ export class LireaGoogleAuthManager {
    * Starts Google OAuth sign-in with the project's existing Supabase client:
    * `supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } })`
    */
+  launchGooglePopupAuth(extraOptions = {}) {
+    return this.signInWithGoogle(extraOptions);
+  }
+
   async signInWithGoogle(extraOptions = {}) {
     if (this.isSigningInWithGoogle) {
       return { busy: true };
@@ -560,13 +564,15 @@ export class LireaGoogleAuthManager {
     );
     const redirectTo = this.getOAuthRedirectUrl();
     const options = {
-      redirectTo
+      redirectTo,
+      queryParams: {
+        prompt: 'select_account',
+        access_type: 'offline',
+        ...(extraOptions?.queryParams && typeof extraOptions.queryParams === 'object' ? extraOptions.queryParams : {})
+      }
     };
     if (skipRedirect) {
       options.skipBrowserRedirect = true;
-    }
-    if (extraOptions?.queryParams && typeof extraOptions.queryParams === 'object') {
-      options.queryParams = extraOptions.queryParams;
     }
 
     const oauthPayload = {
@@ -1005,13 +1011,14 @@ export class LireaGoogleAuthManager {
     const mainSite = document.getElementById('main-site');
     if (mainSite) {
       mainSite.classList.remove('authenticated-active');
-      mainSite.style.setProperty('display', 'none', 'important');
+      mainSite.style.removeProperty('display');
+      mainSite.style.display = 'grid';
+      mainSite.style.visibility = 'visible';
     }
 
-    const bookshelfGrid = document.getElementById('bookshelf-grid');
-    if (bookshelfGrid) bookshelfGrid.innerHTML = '';
-    const continueCard = document.getElementById('continue-reading-card');
-    if (continueCard) continueCard.innerHTML = '';
+    if (typeof window.renderBookshelf === 'function') {
+      try { window.renderBookshelf(); } catch (e) {}
+    }
 
     if (typeof window !== 'undefined') {
       if (typeof window.renderGoogleAuthUI === 'function') {
@@ -1048,6 +1055,9 @@ export class LireaGoogleAuthManager {
     const dropAvatar = document.getElementById('dropdown-avatar');
     const dropName = document.getElementById('dropdown-user-name');
     const dropEmail = document.getElementById('dropdown-user-email');
+    const popoverSigninBtn = document.getElementById('popover-signin-btn');
+    const changeAvatarBtn = document.getElementById('change-avatar-trigger-btn');
+    const editBadge = document.getElementById('dropdown-avatar-edit-badge');
     const otherListEl = document.getElementById('account-switcher-other-list');
     const listWrapEl = document.getElementById('account-switcher-list-wrap');
     const toggleChevronBtn = document.getElementById('account-list-toggle-btn');
@@ -1098,7 +1108,7 @@ export class LireaGoogleAuthManager {
     }
 
     // 2. Update Active Account Header in Switcher Card
-    if (active && active.email) {
+    if (isAuthed) {
       if (activeCard) activeCard.removeAttribute('hidden');
       const initial = String(active.name || active.email || 'G').trim().charAt(0).toUpperCase();
       const bg = active.avatarColor || pickAvatarColor(active.email);
@@ -1112,23 +1122,49 @@ export class LireaGoogleAuthManager {
         }
       }
       if (dropName) dropName.textContent = active.name;
-      if (dropEmail) dropEmail.textContent = active.email;
-      if (signoutAllBtn) signoutAllBtn.style.display = 'flex';
+      if (dropEmail) {
+        dropEmail.textContent = active.email;
+        dropEmail.title = active.email;
+      }
+      if (popoverSigninBtn) {
+        popoverSigninBtn.style.setProperty('display', 'none', 'important');
+      }
+      if (changeAvatarBtn) {
+        changeAvatarBtn.style.setProperty('display', 'flex', 'important');
+      }
+      if (signoutAllBtn) {
+        signoutAllBtn.style.setProperty('display', 'flex', 'important');
+      }
+      if (editBadge) {
+        editBadge.style.setProperty('display', 'flex', 'important');
+      }
       if (signoutLabel) {
-        signoutLabel.textContent = this.rememberedAccounts.length > 1
-          ? 'Sign out of all accounts'
-          : 'Sign out';
+        signoutLabel.textContent = 'Sign out of all accounts';
       }
     } else {
       if (dropAvatar) {
-        dropAvatar.textContent = 'G';
-        dropAvatar.style.background = '#4285F4';
-        dropAvatar.style.color = '#ffffff';
+        dropAvatar.innerHTML = '<img src="assets/avatars/avatar-02.png" alt="Guest Reader" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">';
+        dropAvatar.style.background = 'transparent';
       }
-      if (dropName) dropName.textContent = 'Not signed in';
-      if (dropEmail) dropEmail.textContent = 'Choose or add a Google account';
+      if (dropName) dropName.textContent = 'Guest Reader';
+      if (dropEmail) {
+        dropEmail.textContent = 'Sign in to sync your library';
+        dropEmail.title = 'Sign in to sync your library';
+      }
+      if (popoverSigninBtn) {
+        popoverSigninBtn.style.setProperty('display', 'flex', 'important');
+      }
+      if (changeAvatarBtn) {
+        changeAvatarBtn.style.setProperty('display', 'none', 'important');
+      }
       if (signoutAllBtn) {
-        signoutAllBtn.style.display = this.rememberedAccounts.length > 0 ? 'flex' : 'none';
+        signoutAllBtn.style.setProperty('display', 'none', 'important');
+      }
+      if (editBadge) {
+        editBadge.style.setProperty('display', 'none', 'important');
+      }
+      if (signoutLabel) {
+        signoutLabel.textContent = 'Sign in with Google';
       }
     }
 
@@ -1187,6 +1223,40 @@ export class LireaGoogleAuthManager {
     const addAnotherBtn = document.getElementById('account-add-another-btn');
     const signoutAllBtn = document.getElementById('account-signout-all-btn');
 
+    const topbarPill = document.getElementById('google-topbar-btn');
+    if (topbarPill && !topbarPill._lireaClickBound) {
+      topbarPill._lireaClickBound = true;
+      topbarPill.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (dropdown) {
+          const isHidden = dropdown.hasAttribute('hidden') || dropdown.style.display === 'none';
+          if (isHidden) {
+            this.renderSwitcherUI();
+            dropdown.removeAttribute('hidden');
+            dropdown.style.display = 'block';
+            topbarPill.setAttribute('aria-expanded', 'true');
+          } else {
+            dropdown.setAttribute('hidden', '');
+            dropdown.style.display = 'none';
+            topbarPill.setAttribute('aria-expanded', 'false');
+          }
+        }
+      });
+    }
+
+    if (!window._accountDropdownOutsideBound) {
+      window._accountDropdownOutsideBound = true;
+      document.addEventListener('click', (e) => {
+        if (dropdown && !dropdown.hasAttribute('hidden')) {
+          if (!dropdown.contains(e.target) && (!topbarPill || !topbarPill.contains(e.target))) {
+            dropdown.setAttribute('hidden', '');
+            if (topbarPill) topbarPill.setAttribute('aria-expanded', 'false');
+          }
+        }
+      });
+    }
+
     if (closeBtn && !closeBtn._gBound) {
       closeBtn._gBound = true;
       closeBtn.addEventListener('click', (e) => {
@@ -1235,7 +1305,21 @@ export class LireaGoogleAuthManager {
       signoutAllBtn._gBound = true;
       signoutAllBtn.addEventListener('click', async (e) => {
         e.stopPropagation();
-        await this.signOutAllAccounts(true);
+        if (dropdown) {
+          dropdown.setAttribute('hidden', '');
+          dropdown.style.display = 'none';
+        }
+        if (this.currentUser && this.currentUser.email && this.currentUser.email !== 'reader@lirea.local') {
+          await this.signOutAllAccounts(true);
+        } else {
+          const authGate = document.getElementById('google-auth-gate');
+          if (authGate) {
+            authGate.classList.add('open', 'active');
+            authGate.style.removeProperty('display');
+            authGate.style.display = 'flex';
+            authGate.setAttribute('aria-hidden', 'false');
+          }
+        }
       });
     }
 
@@ -1250,6 +1334,56 @@ export class LireaGoogleAuthManager {
           window.switchNavMode('profile');
         } else {
           window.location.href = '/profile.html';
+        }
+      });
+    }
+
+    // Wire new dropdown items
+    const popoverLibBtn = document.getElementById('popover-library-btn');
+    if (popoverLibBtn && !popoverLibBtn._gBound) {
+      popoverLibBtn._gBound = true;
+      popoverLibBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (dropdown) { dropdown.setAttribute('hidden', ''); dropdown.style.display = 'none'; }
+        const target = document.getElementById('ph-free-books-section') || document.getElementById('bookshelf-grid');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else window.location.href = '/browse.html?category=free';
+      });
+    }
+
+    const popoverAvatarBtn = document.getElementById('popover-choose-avatar-btn');
+    if (popoverAvatarBtn && !popoverAvatarBtn._gBound) {
+      popoverAvatarBtn._gBound = true;
+      popoverAvatarBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (dropdown) { dropdown.setAttribute('hidden', ''); dropdown.style.display = 'none'; }
+        const avModal = document.getElementById('lirea-avatar-modal');
+        if (avModal) {
+          avModal.style.setProperty('display', 'flex', 'important');
+          avModal.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('avatar-modal-open');
+        }
+      });
+    }
+
+    const popoverRegionBtn = document.getElementById('popover-region-btn');
+    if (popoverRegionBtn && !popoverRegionBtn._gBound) {
+      popoverRegionBtn._gBound = true;
+      popoverRegionBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (dropdown) { dropdown.setAttribute('hidden', ''); dropdown.style.display = 'none'; }
+        if (typeof window.checkMandatoryRegionalPreferences === 'function') {
+          window.checkMandatoryRegionalPreferences(true);
+        } else {
+          const regModal = document.getElementById('regional-preference-modal');
+          if (regModal) {
+            regModal.style.removeProperty('display');
+            regModal.style.display = 'flex';
+            regModal.setAttribute('aria-hidden', 'false');
+          }
         }
       });
     }
@@ -1297,28 +1431,47 @@ export class LireaGoogleAuthManager {
 
     // Listen to Supabase Auth state changes (including returning from Google OAuth redirect)
     if (supabase && supabase.auth) {
+      const isOAuthCallback = typeof window !== 'undefined' && (
+        (window.location.hash && window.location.hash.includes('access_token=')) ||
+        (window.location.search && window.location.search.includes('code='))
+      );
+
       supabase.auth.onAuthStateChange((event, session) => {
         if (
-          (event === 'INITIAL_SESSION' || event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') &&
+          (event === 'SIGNED_IN' || event === 'USER_UPDATED') &&
           session?.user
         ) {
           this.handleSupabaseUserSession(session.user);
+        } else if (event === 'INITIAL_SESSION' && session?.user) {
+          if (isOAuthCallback || !this.currentUser) {
+            this.handleSupabaseUserSession(session.user);
+          } else if (this.currentUser && session.user.email && normalizeGmail(session.user.email) === normalizeGmail(this.currentUser.email)) {
+            this.ensureSupabaseProfileRow(session.user);
+          }
         }
       });
 
       // Also check existing / URL-detected session on initial page load
-      supabase.auth.getSession().then(({ data, error }) => {
-        if (error) {
+      if (isOAuthCallback || !this.currentUser) {
+        supabase.auth.getSession().then(({ data, error }) => {
+          if (error) {
+            this.setGoogleSignInLoading(false);
+            this.showAuthError(error.message || 'Authentication session could not be verified.');
+            return;
+          }
+          if (data?.session?.user) {
+            this.handleSupabaseUserSession(data.session.user);
+          }
+        }).catch(() => {
           this.setGoogleSignInLoading(false);
-          this.showAuthError(error.message || 'Authentication session could not be verified.');
-          return;
-        }
-        if (data?.session?.user) {
-          this.handleSupabaseUserSession(data.session.user);
-        }
-      }).catch(() => {
-        this.setGoogleSignInLoading(false);
-      });
+        });
+      } else {
+        supabase.auth.getSession().then(({ data }) => {
+          if (data?.session?.user && this.currentUser && data.session.user.email && normalizeGmail(data.session.user.email) === normalizeGmail(this.currentUser.email)) {
+            this.ensureSupabaseProfileRow(data.session.user);
+          }
+        }).catch(() => {});
+      }
     }
 
     const onReady = () => {

@@ -1,8 +1,8 @@
 // ========================================================
-// Liréa Service Worker (v5) — Vite Hashed Assets, Whispersync Background Sync & Web Share Target
+// Liréa Service Worker (v57) — Lightning Fast Speed, Cache-First Static Assets, Whispersync Background Sync & Web Share Target
 // ========================================================
 
-const CACHE_NAME = 'paper-haven-clean-v49';
+const CACHE_NAME = 'lirea-sanctuary-v57';
 const WHISPERSYNC_DB = 'lirea_whispersync_db';
 const WHISPERSYNC_STORE = 'lirea_sync_queue';
 const WHISPERSYNC_TAG = 'lirea-whispersync-queue';
@@ -13,10 +13,10 @@ const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/style.css',
-  '/app.js',
   '/manifest.json',
+  '/manifest.webmanifest',
   '/favicon.ico',
-  '/logo-seal.png',
+  '/logo-seal.svg',
   '/icon-seal-192.png',
   '/icon-seal-512.png',
   '/icon-seal-maskable-192.png',
@@ -129,11 +129,21 @@ async function handleWebShareTargetPost(request) {
   return Response.redirect('/?shared_import=1', 303);
 }
 
-// 1. Install: Precache shell & immediately take over
+// 1. Install: Precache shell resiliently & immediately take over
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(PRECACHE_URLS);
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await Promise.allSettled(
+        PRECACHE_URLS.map((url) =>
+          fetch(url, { cache: 'no-cache' })
+            .then((res) => {
+              if (res && res.status === 200) {
+                return cache.put(url, res);
+              }
+            })
+            .catch(() => {})
+        )
+      );
     }).then(() => self.skipWaiting())
   );
 });
@@ -143,7 +153,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys.filter((key) => key !== CACHE_NAME && key !== 'gpb-fonts-v1').map((key) => caches.delete(key))
       );
     }).then(() => self.clients.claim())
   );
@@ -166,6 +176,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Permanently suppress legacy Scholar Mochi / Wobnimo requests
+  if (url.pathname.includes('reading-companion') || url.pathname.includes('wobnimo')) {
+    event.respondWith(
+      new Response('// Scholar Mochi permanently eradicated\nif (typeof window !== "undefined") { document.querySelectorAll(".lirea-companion-dock, wobnimo-mascot").forEach(el => el.remove()); }', {
+        status: 200,
+        headers: { 'Content-Type': 'application/javascript' }
+      })
+    );
+    return;
+  }
+
   // Google Fonts caching for offline reading
   if (url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com') {
     event.respondWith(
@@ -183,7 +204,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Bypass non-GET requests or external API calls (e.g. Supabase, Google)
+  // Bypass non-GET requests or external API calls (e.g. Supabase, Google, Razorpay)
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) {
     return;
   }
@@ -193,18 +214,50 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation requests (HTML pages): Network-first with fast fallback to cached /index.html
-  if (event.request.mode === 'navigate') {
+  // Book covers & image assets: Cache-First for instant 0ms loads
+  if (url.pathname.startsWith('/covers/') || url.pathname.endsWith('.jpg') || url.pathname.endsWith('.png') || url.pathname.endsWith('.svg') || url.pathname.endsWith('.webp') || url.pathname.endsWith('.ico')) {
     event.respondWith(
-      fetch(event.request)
-        .then((networkResponse) => {
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200) {
             const clone = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
           }
           return networkResponse;
-        })
-        .catch(() => caches.match('/index.html').then((cached) => cached || caches.match('/')))
+        }).catch(() => {
+          if (url.pathname.startsWith('/covers/')) {
+            return caches.match('/covers/cover-fallback.svg');
+          }
+          return new Response('', { status: 404 });
+        });
+      })
+    );
+    return;
+  }
+
+  // Book JSON content (/books/*.json): Cache-First for instant offline reading
+  if (url.pathname.startsWith('/books/') && url.pathname.endsWith('.json')) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return caches.open('lirea-books-offline-v1').then((offlineCache) => {
+          return offlineCache.match(event.request).then((offlineCached) => {
+            if (offlineCached) return offlineCached;
+            return fetch(event.request).then((networkRes) => {
+              if (networkRes && networkRes.status === 200) {
+                const clone = networkRes.clone();
+                offlineCache.put(event.request, clone);
+              }
+              return networkRes;
+            }).catch(() => {
+              return new Response(JSON.stringify({ error: 'Book offline unavailable', chapters: [] }), {
+                headers: { 'Content-Type': 'application/json' }
+              });
+            });
+          });
+        });
+      })
     );
     return;
   }
@@ -228,7 +281,27 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // General static assets (CSS, JS, images, icons, manifest): Stale-While-Revalidate for 0ms loads
+  // Navigation requests (HTML pages): Network-First to guarantee latest code without stale companion
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return networkResponse;
+        })
+        .catch(() => {
+          return caches.match(event.request).then((cached) => {
+            return cached || caches.match('/index.html') || caches.match('/');
+          });
+        })
+    );
+    return;
+  }
+
+  // General static assets (CSS, JS, manifests): Stale-While-Revalidate
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       const fetchPromise = fetch(event.request)
@@ -243,12 +316,8 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(() => null);
 
-      // Return cached copy instantly if present; otherwise await network response
       return cachedResponse || fetchPromise.then((networkResponse) => {
         if (networkResponse) return networkResponse;
-        if (url.pathname.endsWith('.html') || event.request.mode === 'navigate') {
-          return caches.match('/index.html');
-        }
         return new Response('Offline: Resource not in local cache', { status: 503, statusText: 'Offline' });
       });
     })

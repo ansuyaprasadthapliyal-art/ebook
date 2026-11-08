@@ -7,16 +7,7 @@ export function initBlocksyStore() {
   if (typeof document === 'undefined') return;
 
   // Cart State
-  let cartItems = [
-    {
-      id: 'astral-journey',
-      title: 'Astral Journey',
-      cover: 'covers/blocksy-astral-journey.png',
-      edition: 'Hardcover Edition',
-      price: 28.0,
-      qty: 1
-    }
-  ];
+  let cartItems = [];
 
   const FREE_SHIPPING_THRESHOLD = 50.0;
   const SHIPPING_COST = 5.0;
@@ -156,28 +147,7 @@ export function initBlocksyStore() {
   }
 
   // Open & Close Cart Modal
-  if (topbarCartBtn && cartModal) {
-    topbarCartBtn.addEventListener('click', () => {
-      cartModal.classList.add('open');
-      cartModal.setAttribute('aria-hidden', 'false');
-    });
-  }
-
-  if (closeCartBtn && cartModal) {
-    closeCartBtn.addEventListener('click', () => {
-      cartModal.classList.remove('open');
-      cartModal.setAttribute('aria-hidden', 'true');
-    });
-  }
-
-  if (cartModal) {
-    cartModal.addEventListener('click', (e) => {
-      if (e.target === cartModal) {
-        cartModal.classList.remove('open');
-        cartModal.setAttribute('aria-hidden', 'true');
-      }
-    });
-  }
+  // blocksy cart modal disabled in favor of unified digital cart
 
   // 3. Single Product Modal / Quick View
   const productModal = document.getElementById('blocksy-product-modal');
@@ -333,7 +303,12 @@ export function initBlocksyStore() {
       setTimeout(() => {
         productAddCartBtn.innerHTML = originalText;
         if (productModal) productModal.classList.remove('open');
-        if (cartModal) cartModal.classList.add('open');
+        if (typeof window.addToCart === 'function') {
+          window.addToCart(activeProduct.id || activeProduct.title.toLowerCase().replace(/\s+/g, '-'));
+        }
+        if (typeof window.openCartDrawer === 'function') {
+          window.openCartDrawer();
+        }
       }, 500);
     });
   }
