@@ -6,8 +6,8 @@
   "category": "Sci-Fi",
   "tier": "paid",
   "price": "₹149.00",
-  "cover": "/covers/bestseller-10.svg",
-  "coverUrl": "/covers/bestseller-10.svg",
+  "cover": "/covers/wells-island-dr-moreau.svg",
+  "coverUrl": "/covers/wells-island-dr-moreau.svg",
   "badge": "★ Gothic Science Fiction",
   "desc": "A shipwrecked voyager stumbles upon a remote South Seas island where a disgraced physiologist creates human-animal hybrids.",
   "chapterCount": 27,
@@ -1288,5 +1288,6 @@
     }
   ],
   "source": "Liréa Verified Public Domain Master Edition (1896)",
-  "_fullLoaded": true
+  "_fullLoaded": true,
+  "coverImage": "/covers/wells-island-dr-moreau.svg"
 }

@@ -782,8 +782,8 @@
       }
     ]
   },
-  "bestseller-77": {
-    "id": "bestseller-77",
+  "bestseller-40": {
+    "id": "bestseller-40",
     "title": "Letters from a Stoic",
     "author": "Seneca",
     "category": "Philosophy",
@@ -927,8 +927,8 @@
       }
     ]
   },
-  "bestseller-82": {
-    "id": "bestseller-82",
+  "bestseller-49": {
+    "id": "bestseller-49",
     "title": "Tao Te Ching",
     "author": "Laozi",
     "category": "Spirituality",
@@ -944,35 +944,6 @@
     "discountTag": "100% Free",
     "badge": "Unabridged Edition",
     "desc": "The Tao that can be spoken of is not the eternal Tao. The name that can be named is not the eternal name.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-83": {
-    "id": "bestseller-83",
-    "title": "The Prophet",
-    "author": "Kahlil Gibran",
-    "category": "Spirituality",
-    "genreLabel": "Spirituality",
-    "pages": 128,
-    "rating": 5,
-    "reviews": 2284,
-    "readingTime": "~2.8 hr",
-    "cover": "/covers/the-prophet.jpg?v=prophet1",
-    "tier": "free",
-    "price": "FREE",
-    "strikethroughPrice": "",
-    "discountTag": "100% Free",
-    "badge": "Unabridged Edition",
-    "desc": "Almustafa, the chosen and the beloved, who was a dawn unto his own day, had waited twelve years in the city of Orphalese for his ship that was to return and bear him back to the isle of his birth.",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm"
@@ -1217,8 +1188,8 @@
       }
     ]
   },
-  "bestseller-92": {
-    "id": "bestseller-92",
+  "bestseller-39": {
+    "id": "bestseller-39",
     "title": "The Enchiridion (Handbook)",
     "author": "Epictetus",
     "category": "Philosophy",
@@ -1449,8 +1420,8 @@
       }
     ]
   },
-  "bestseller-100": {
-    "id": "bestseller-100",
+  "bestseller-41": {
+    "id": "bestseller-41",
     "title": "Discourses of Epictetus",
     "author": "Epictetus",
     "category": "Philosophy",
@@ -2928,35 +2899,6 @@
       }
     ]
   },
-  "bestseller-251": {
-    "id": "bestseller-251",
-    "title": "On the Shortness of Life",
-    "author": "Seneca",
-    "category": "Philosophy",
-    "genreLabel": "Philosophy",
-    "pages": 112,
-    "rating": 5,
-    "reviews": 2284,
-    "readingTime": "~2.5 hr",
-    "cover": "/covers/book-free-62.jpg?v=prev1",
-    "tier": "free",
-    "price": "FREE",
-    "strikethroughPrice": "",
-    "discountTag": "100% Free",
-    "badge": "Unabridged Edition",
-    "desc": "In the timeless pages of On the Shortness of Life, Seneca invites the seeker to withdraw from the clamor of superficial opinions and examine the fundamental nature of existence with unsparing clarity.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
   "bestseller-252": {
     "id": "bestseller-252",
     "title": "On Peace of Mind",
@@ -3450,8 +3392,8 @@
       }
     ]
   },
-  "bestseller-269": {
-    "id": "bestseller-269",
+  "bestseller-42": {
+    "id": "bestseller-42",
     "title": "The Art of Worldly Wisdom",
     "author": "Baltasar Gracián",
     "category": "Philosophy",
@@ -4233,8 +4175,8 @@
       }
     ]
   },
-  "bestseller-296": {
-    "id": "bestseller-296",
+  "bestseller-50": {
+    "id": "bestseller-50",
     "title": "The Dhammapada: Sayings of the Buddha",
     "author": "Gautama Buddha",
     "category": "Philosophy",
@@ -4697,8 +4639,8 @@
       }
     ]
   },
-  "bestseller-37": {
-    "id": "bestseller-37",
+  "bestseller-206": {
+    "id": "bestseller-206",
     "title": "Self-Reliance and Other Essays",
     "author": "Ralph Waldo Emerson",
     "category": "Philosophy",
@@ -4743,122 +4685,6 @@
     "discountTag": "50% off",
     "badge": "Verified Bestseller Edition",
     "desc": "Produced by Eric Eldred and Chetan K Jain.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-39": {
-    "id": "bestseller-39",
-    "title": "The Enchiridion (Handbook)",
-    "author": "Epictetus",
-    "category": "Philosophy",
-    "genreLabel": "Philosophy",
-    "pages": 256,
-    "rating": 4.9,
-    "reviews": 2284,
-    "readingTime": "~5.7 hr",
-    "cover": "/covers/bestseller-39.jpg?v=real1",
-    "tier": "paid",
-    "price": "₹99.00",
-    "strikethroughPrice": "₹198.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "In this definitive chapter of \"The Enchiridion (Handbook)\", Epictetus investigates the core principles and structural mechanisms underlying Chapter I · Foundational Paradigm & The Core Architecture. The exposition deconstructs the foundational paradigm that separates conventional assumptions from higher-order strategic and narrative mastery.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-40": {
-    "id": "bestseller-40",
-    "title": "Letters from a Stoic",
-    "author": "Seneca",
-    "category": "Philosophy",
-    "genreLabel": "Philosophy",
-    "pages": 352,
-    "rating": 4.9,
-    "reviews": 2284,
-    "readingTime": "~7.8 hr",
-    "cover": "/covers/bestseller-40.jpg?v=real1",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "In this definitive chapter of \"On the Shortness of Life\", Seneca investigates the core principles and structural mechanisms underlying Chapter I · Foundational Paradigm & The Core Architecture. The exposition deconstructs the foundational paradigm that separates conventional assumptions from higher-order strategic and narrative mastery.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-41": {
-    "id": "bestseller-41",
-    "title": "Discourses of Epictetus",
-    "author": "Epictetus",
-    "category": "Philosophy",
-    "genreLabel": "Philosophy",
-    "pages": 364,
-    "rating": 5,
-    "reviews": 2284,
-    "readingTime": "~8.1 hr",
-    "cover": "/covers/bestseller-41.jpg?v=real1",
-    "tier": "paid",
-    "price": "₹179.00",
-    "strikethroughPrice": "₹358.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "In this definitive chapter of \"Discourses of Epictetus\", Epictetus investigates the core principles and structural mechanisms underlying Chapter I · Foundational Paradigm & The Core Architecture. The exposition deconstructs the foundational paradigm that separates conventional assumptions from higher-order strategic and narrative mastery.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-42": {
-    "id": "bestseller-42",
-    "title": "The Art of Worldly Wisdom",
-    "author": "Baltasar Gracián",
-    "category": "Strategy",
-    "genreLabel": "Strategy",
-    "pages": 288,
-    "rating": 5,
-    "reviews": 2284,
-    "readingTime": "~6.4 hr",
-    "cover": "/covers/bestseller-42.jpg?v=real1",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "In this definitive chapter of \"On the Shortness of Life\", Seneca investigates the core principles and structural mechanisms underlying Chapter I · Foundational Paradigm & The Core Architecture. The exposition deconstructs the foundational paradigm that separates conventional assumptions from higher-order strategic and narrative mastery.",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm"
@@ -5033,64 +4859,6 @@
     "discountTag": "50% off",
     "badge": "Verified Bestseller Edition",
     "desc": "The aphorism, 'As a man thinketh in his heart so is he,' not only embraces the whole of a man's being, but is so comprehensive as to reach out to every condition and circumstance of his life.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-49": {
-    "id": "bestseller-49",
-    "title": "Tao Te Ching",
-    "author": "Laozi",
-    "category": "Philosophy",
-    "genreLabel": "Philosophy",
-    "pages": 256,
-    "rating": 4.8,
-    "reviews": 2284,
-    "readingTime": "~5.7 hr",
-    "cover": "/covers/bestseller-49.svg",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "In this definitive chapter of \"Tao Te Ching\", Laozi investigates the core principles and structural mechanisms underlying Chapter I · Foundational Paradigm & The Core Architecture. The exposition deconstructs the foundational paradigm that separates conventional assumptions from higher-order strategic and narrative mastery.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-50": {
-    "id": "bestseller-50",
-    "title": "The Dhammapada: Sayings of the Buddha",
-    "author": "Gautama Buddha",
-    "category": "Philosophy",
-    "genreLabel": "Philosophy",
-    "pages": 352,
-    "rating": 4.9,
-    "reviews": 2284,
-    "readingTime": "~7.8 hr",
-    "cover": "/covers/bestseller-50.svg",
-    "tier": "paid",
-    "price": "₹179.00",
-    "strikethroughPrice": "₹358.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "1. All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts. If a man speaks or acts with an evil thought, pain follows him, as the wheel follows the foot of the ox that draws the carriage.",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm"
@@ -5451,8 +5219,8 @@
       }
     ]
   },
-  "bestseller-63": {
-    "id": "bestseller-63",
+  "bestseller-162": {
+    "id": "bestseller-162",
     "title": "The Sign of the Four",
     "author": "Sir Arthur Conan Doyle",
     "category": "Thriller",
@@ -5538,35 +5306,6 @@
       }
     ]
   },
-  "bestseller-66": {
-    "id": "bestseller-66",
-    "title": "The War of the Worlds",
-    "author": "H. G. Wells",
-    "category": "Sci-Fi",
-    "genreLabel": "Sci-Fi",
-    "pages": 287,
-    "rating": 4.9,
-    "reviews": 2284,
-    "readingTime": "~6.4 hr",
-    "cover": "/covers/bestseller-8.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "No one would have believed in the last years of the nineteenth century that this world was being watched keenly and closely by intelligences greater than man’s and yet as mortal as his own.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
   "bestseller-67": {
     "id": "bestseller-67",
     "title": "The Time Machine",
@@ -5596,93 +5335,6 @@
       }
     ]
   },
-  "bestseller-68": {
-    "id": "bestseller-68",
-    "title": "The Invisible Man",
-    "author": "H. G. Wells",
-    "category": "Sci-Fi",
-    "genreLabel": "Sci-Fi",
-    "pages": 192,
-    "rating": 4.8,
-    "reviews": 2284,
-    "readingTime": "~4.3 hr",
-    "cover": "/covers/book-free-44.jpg?v=prev1",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "The stranger came early in February, one wintry day, through a biting wind and a driving snow, the last snowfall of the year, over the down, walking from Bramblehurst railway station.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-69": {
-    "id": "bestseller-69",
-    "title": "The Island of Doctor Moreau",
-    "author": "H. G. Wells",
-    "category": "Sci-Fi",
-    "genreLabel": "Sci-Fi",
-    "pages": 208,
-    "rating": 4.8,
-    "reviews": 2284,
-    "readingTime": "~4.6 hr",
-    "cover": "/covers/book-free-45.jpg?v=prev1",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "I do not propose to add anything to what has already been written concerning the loss of the Lady Vain. As everyone knows, she collided with a derelict when ten days out from Callao.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-70": {
-    "id": "bestseller-70",
-    "title": "The Moonstone",
-    "author": "Wilkie Collins",
-    "category": "Thriller",
-    "genreLabel": "Thriller",
-    "pages": 528,
-    "rating": 4.9,
-    "reviews": 2284,
-    "readingTime": "~11.7 hr",
-    "cover": "/covers/book-free-104.jpg?v=prev1",
-    "tier": "paid",
-    "price": "₹199.00",
-    "strikethroughPrice": "₹398.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "I address these lines—written in India—to my relatives in England. My purpose is to declare the reasons which have induced me to refuse all further communication with my cousin, John Herncastle.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
   "bestseller-71": {
     "id": "bestseller-71",
     "title": "The Woman in White",
@@ -5700,35 +5352,6 @@
     "discountTag": "50% off",
     "badge": "Verified Bestseller Edition",
     "desc": "This is the story of what a Woman's patience can endure, and what a Man's resolution can achieve.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-72": {
-    "id": "bestseller-72",
-    "title": "The Phantom of the Opera",
-    "author": "Gaston Leroux",
-    "category": "Horror",
-    "genreLabel": "Horror",
-    "pages": 284,
-    "rating": 4.9,
-    "reviews": 2284,
-    "readingTime": "~6.3 hr",
-    "cover": "/covers/book-free-109.jpg?v=prev1",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "The Opera ghost really existed. He was not, as was long believed, a creature of the imagination of the artists, the superstition of the managers, or a product of the absurd and impressionable brains of the young ladies of the ballet.",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm"
@@ -5799,35 +5422,6 @@
       }
     ]
   },
-  "bestseller-75": {
-    "id": "bestseller-75",
-    "title": "The Thirty-Nine Steps",
-    "author": "John Buchan",
-    "category": "Thriller",
-    "genreLabel": "Thriller",
-    "pages": 184,
-    "rating": 4.8,
-    "reviews": 2284,
-    "readingTime": "~4.1 hr",
-    "cover": "/covers/book-free-103.jpg?v=prev1",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "I returned from the City about three o’clock on that May afternoon pretty well disgusted with life. I had been back in England three months, and was thoroughly fed up with it.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
   "bestseller-151": {
     "id": "bestseller-151",
     "title": "The Murders in the Rue Morgue",
@@ -5845,35 +5439,6 @@
     "discountTag": "50% off",
     "badge": "Verified Bestseller Edition",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Murders in the Rue Morgue, Edgar Allan Poe draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-152": {
-    "id": "bestseller-152",
-    "title": "The Fall of the House of Usher",
-    "author": "Edgar Allan Poe",
-    "category": "Mystery",
-    "genreLabel": "Mystery",
-    "pages": 72,
-    "rating": 4.9,
-    "reviews": 2284,
-    "readingTime": "~1.6 hr",
-    "cover": "/covers/twenty-thousand-leagues.svg",
-    "tier": "paid",
-    "price": "₹129.00",
-    "strikethroughPrice": "₹258.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Fall of the House of Usher, Edgar Allan Poe draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm"
@@ -6147,35 +5712,6 @@
       }
     ]
   },
-  "bestseller-162": {
-    "id": "bestseller-162",
-    "title": "The Sign of the Four",
-    "author": "Sir Arthur Conan Doyle",
-    "category": "Mystery",
-    "genreLabel": "Mystery",
-    "pages": 256,
-    "rating": 4.9,
-    "reviews": 2284,
-    "readingTime": "~5.7 hr",
-    "cover": "/covers/bestseller-162.svg",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "In this definitive chapter of \"The Valley of Fear\", Sir Arthur Conan Doyle investigates the core principles and structural mechanisms underlying Chapter I · Foundational Paradigm & The Core Architecture. The exposition deconstructs the foundational paradigm that separates conventional assumptions from higher-order strategic and narrative mastery.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
   "bestseller-163": {
     "id": "bestseller-163",
     "title": "The Maltese Falcon",
@@ -6292,64 +5828,6 @@
       }
     ]
   },
-  "bestseller-167": {
-    "id": "bestseller-167",
-    "title": "Journey to the Center of the Earth",
-    "author": "Jules Verne",
-    "category": "Mystery",
-    "genreLabel": "Mystery",
-    "pages": 254,
-    "rating": 4.9,
-    "reviews": 2284,
-    "readingTime": "~5.6 hr",
-    "cover": "/covers/book-paid-18.jpg?v=prev1",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Journey to the Center of the Earth, Jules Verne draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-168": {
-    "id": "bestseller-168",
-    "title": "Twenty Thousand Leagues Under the Sea",
-    "author": "Jules Verne",
-    "category": "Mystery",
-    "genreLabel": "Mystery",
-    "pages": 440,
-    "rating": 5,
-    "reviews": 2284,
-    "readingTime": "~9.8 hr",
-    "cover": "/covers/sherlock-holmes.svg",
-    "tier": "paid",
-    "price": "₹179.00",
-    "strikethroughPrice": "₹358.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Twenty Thousand Leagues Under the Sea, Jules Verne draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
   "bestseller-169": {
     "id": "bestseller-169",
     "title": "Around the World in Eighty Days",
@@ -6425,35 +5903,6 @@
     "discountTag": "50% off",
     "badge": "Verified Bestseller Edition",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Call of Cthulhu, H. P. Lovecraft draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-172": {
-    "id": "bestseller-172",
-    "title": "At the Mountains of Madness",
-    "author": "H. P. Lovecraft",
-    "category": "Mystery",
-    "genreLabel": "Mystery",
-    "pages": 176,
-    "rating": 4.8,
-    "reviews": 2284,
-    "readingTime": "~3.9 hr",
-    "cover": "/covers/book-paid-23.jpg?v=prev1",
-    "tier": "paid",
-    "price": "₹129.00",
-    "strikethroughPrice": "₹258.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In At the Mountains of Madness, H. P. Lovecraft draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm"
@@ -6628,35 +6077,6 @@
     "discountTag": "50% off",
     "badge": "Verified Bestseller Edition",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In She: A History of Adventure, H. Rider Haggard draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-179": {
-    "id": "bestseller-179",
-    "title": "The Lost World",
-    "author": "Sir Arthur Conan Doyle",
-    "category": "Mystery",
-    "genreLabel": "Mystery",
-    "pages": 310,
-    "rating": 4.9,
-    "reviews": 2284,
-    "readingTime": "~6.9 hr",
-    "cover": "/covers/book-paid-30.jpg?v=prev1",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Lost World, Sir Arthur Conan Doyle draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm"
@@ -7075,35 +6495,6 @@
       }
     ]
   },
-  "bestseller-194": {
-    "id": "bestseller-194",
-    "title": "The Red House Mystery",
-    "author": "A. A. Milne",
-    "category": "Mystery",
-    "genreLabel": "Mystery",
-    "pages": 224,
-    "rating": 4.8,
-    "reviews": 2284,
-    "readingTime": "~5.0 hr",
-    "cover": "/covers/twenty-thousand-leagues.svg",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Red House Mystery, A. A. Milne draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
   "bestseller-195": {
     "id": "bestseller-195",
     "title": "Trent's Last Case",
@@ -7133,35 +6524,6 @@
       }
     ]
   },
-  "bestseller-196": {
-    "id": "bestseller-196",
-    "title": "The Circular Staircase",
-    "author": "Mary Roberts Rinehart",
-    "category": "Mystery",
-    "genreLabel": "Mystery",
-    "pages": 288,
-    "rating": 4.8,
-    "reviews": 2284,
-    "readingTime": "~6.4 hr",
-    "cover": "/covers/book-paid-17.jpg?v=prev1",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Circular Staircase, Mary Roberts Rinehart draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
   "bestseller-197": {
     "id": "bestseller-197",
     "title": "The Man Who Was Thursday",
@@ -7179,35 +6541,6 @@
     "discountTag": "50% off",
     "badge": "Verified Bestseller Edition",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Man Who Was Thursday, G. K. Chesterton draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-198": {
-    "id": "bestseller-198",
-    "title": "The Innocence of Father Brown",
-    "author": "G. K. Chesterton",
-    "category": "Mystery",
-    "genreLabel": "Mystery",
-    "pages": 248,
-    "rating": 5,
-    "reviews": 2284,
-    "readingTime": "~5.5 hr",
-    "cover": "/covers/sherlock-holmes.svg",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In The Innocence of Father Brown, G. K. Chesterton draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm"
@@ -7266,64 +6599,6 @@
     "discountTag": "50% off",
     "badge": "Verified Bestseller Edition",
     "desc": "The silence of the evening was broken only by a summons that could neither be ignored nor easily explained. In Greenmantle, John Buchan draws the curtain upon an intricate tapestry of suspense, atmospheric tension, and calculating intellect.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-201": {
-    "id": "bestseller-201",
-    "title": "The Master Key System",
-    "author": "Charles F. Haanel",
-    "category": "Mindset",
-    "genreLabel": "Mindset",
-    "pages": 240,
-    "rating": 4.9,
-    "reviews": 2284,
-    "readingTime": "~5.3 hr",
-    "cover": "/covers/bestseller-28.svg",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "In The Master Key System, Charles F. Haanel presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-202": {
-    "id": "bestseller-202",
-    "title": "The Science of Getting Rich",
-    "author": "Wallace D. Wattles",
-    "category": "Mindset",
-    "genreLabel": "Mindset",
-    "pages": 128,
-    "rating": 5,
-    "reviews": 2284,
-    "readingTime": "~2.8 hr",
-    "cover": "/covers/bestseller-26.svg",
-    "tier": "paid",
-    "price": "₹129.00",
-    "strikethroughPrice": "₹258.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "In The Science of Getting Rich, Wallace D. Wattles presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm"
@@ -7411,35 +6686,6 @@
     "discountTag": "50% off",
     "badge": "Verified Bestseller Edition",
     "desc": "In How to Win Friends and Influence People, Dale Carnegie presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-206": {
-    "id": "bestseller-206",
-    "title": "Self-Reliance and Other Essays",
-    "author": "Ralph Waldo Emerson",
-    "category": "Mindset",
-    "genreLabel": "Mindset",
-    "pages": 192,
-    "rating": 5,
-    "reviews": 2284,
-    "readingTime": "~4.3 hr",
-    "cover": "/covers/bestseller-37.jpg?v=fineart2",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "In Self-Reliance and Other Essays, Ralph Waldo Emerson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm"
@@ -7568,64 +6814,6 @@
       }
     ]
   },
-  "bestseller-211": {
-    "id": "bestseller-211",
-    "title": "The Game of Life and How to Play It",
-    "author": "Florence Scovel Shinn",
-    "category": "Mindset",
-    "genreLabel": "Mindset",
-    "pages": 120,
-    "rating": 5,
-    "reviews": 2284,
-    "readingTime": "~2.7 hr",
-    "cover": "/covers/book-paid-31.jpg?v=prev1",
-    "tier": "paid",
-    "price": "₹129.00",
-    "strikethroughPrice": "₹258.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "In The Game of Life and How to Play It, Florence Scovel Shinn presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-212": {
-    "id": "bestseller-212",
-    "title": "Your Forces and How to Use Them",
-    "author": "Christian D. Larson",
-    "category": "Mindset",
-    "genreLabel": "Mindset",
-    "pages": 288,
-    "rating": 4.8,
-    "reviews": 2284,
-    "readingTime": "~6.4 hr",
-    "cover": "/covers/psychology-of-money.svg",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "In Your Forces and How to Use Them, Christian D. Larson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
   "bestseller-213": {
     "id": "bestseller-213",
     "title": "The Ideal Made Real",
@@ -7684,35 +6872,6 @@
       }
     ]
   },
-  "bestseller-215": {
-    "id": "bestseller-215",
-    "title": "Memory: How to Develop, Train, and Use It",
-    "author": "William Walker Atkinson",
-    "category": "Mindset",
-    "genreLabel": "Mindset",
-    "pages": 210,
-    "rating": 4.8,
-    "reviews": 2284,
-    "readingTime": "~4.7 hr",
-    "cover": "/covers/book-paid-35.jpg?v=prev1",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "In Memory: How to Develop, Train, and Use It, William Walker Atkinson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
   "bestseller-216": {
     "id": "bestseller-216",
     "title": "The Secret of Success",
@@ -7730,35 +6889,6 @@
     "discountTag": "50% off",
     "badge": "Verified Bestseller Edition",
     "desc": "In The Secret of Success, William Walker Atkinson presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-217": {
-    "id": "bestseller-217",
-    "title": "Acres of Diamonds",
-    "author": "Russell H. Conwell",
-    "category": "Mindset",
-    "genreLabel": "Mindset",
-    "pages": 96,
-    "rating": 4.9,
-    "reviews": 2284,
-    "readingTime": "~2.1 hr",
-    "cover": "/covers/atomic-habits.svg",
-    "tier": "paid",
-    "price": "₹129.00",
-    "strikethroughPrice": "₹258.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "In Acres of Diamonds, Russell H. Conwell presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm"
@@ -8339,64 +7469,6 @@
     "discountTag": "50% off",
     "badge": "Verified Bestseller Edition",
     "desc": "In Jnana Yoga: Path of Knowledge, Swami Vivekananda presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-238": {
-    "id": "bestseller-238",
-    "title": "Character Building Thought Power",
-    "author": "Ralph Waldo Trine",
-    "category": "Mindset",
-    "genreLabel": "Mindset",
-    "pages": 72,
-    "rating": 4.8,
-    "reviews": 2284,
-    "readingTime": "~1.6 hr",
-    "cover": "/covers/bestseller-238.jpg?v=real1",
-    "tier": "paid",
-    "price": "₹129.00",
-    "strikethroughPrice": "₹258.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "In Character Building Thought Power, Ralph Waldo Trine presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
-    "chapters": [
-      {
-        "title": "Chapter I · Foundational Paradigm"
-      },
-      {
-        "title": "Chapter II · Strategic Execution"
-      },
-      {
-        "title": "Chapter III · Mastery"
-      }
-    ]
-  },
-  "bestseller-239": {
-    "id": "bestseller-239",
-    "title": "In Tune with the Infinite",
-    "author": "Ralph Waldo Trine",
-    "category": "Mindset",
-    "genreLabel": "Mindset",
-    "pages": 224,
-    "rating": 4.9,
-    "reviews": 2284,
-    "readingTime": "~5.0 hr",
-    "cover": "/covers/book-paid-59.jpg?v=prev1",
-    "tier": "paid",
-    "price": "₹149.00",
-    "strikethroughPrice": "₹298.00",
-    "discountTag": "50% off",
-    "badge": "Verified Bestseller Edition",
-    "desc": "In In Tune with the Infinite, Ralph Waldo Trine presents a foundational shift in how we perceive our potential, our habits, and the silent patterns that govern daily human achievement.",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm"

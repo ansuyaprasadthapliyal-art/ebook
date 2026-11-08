@@ -1089,7 +1089,9 @@
     (function() {
       try {
         var p = new URLSearchParams(window.location.search);
-        var id = p.get('id') || 'book-focus-architecture';
+        var rawId = p.get('id') || 'book-focus-architecture';
+        var aliases = window.__LIREA_BOOK_ALIASES || {};
+        var id = aliases[rawId] || rawId;
         var catalog = window.__LIREA_MICRO_CATALOG || {};
         var book = catalog[id] || null;
 
@@ -1594,7 +1596,9 @@
       }
 
       var urlParams = new URLSearchParams(window.location.search);
-      var currentId = urlParams.get('id') || 'book-focus-architecture';
+      var rawCurrentId = urlParams.get('id') || 'book-focus-architecture';
+      var aliases = window.__LIREA_BOOK_ALIASES || {};
+      var currentId = aliases[rawCurrentId] || rawCurrentId;
 
       var ALL_BOOKS = [];
       var seenIds = new Set();

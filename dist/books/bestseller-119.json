@@ -416,5 +416,8 @@
   ],
   "source": "Liréa Sanctuary Comprehensive Master Volume",
   "_fullLoaded": true,
-  "price": "₹0.00"
+  "price": "₹0.00",
+  "cover": "/covers/hemingway-for-whom-bell-tolls.svg",
+  "coverUrl": "/covers/hemingway-for-whom-bell-tolls.svg",
+  "coverImage": "/covers/hemingway-for-whom-bell-tolls.svg"
 }

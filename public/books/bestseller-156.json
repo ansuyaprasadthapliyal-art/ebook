@@ -250,5 +250,8 @@
     }
   ],
   "source": "Liréa Full-Length Unabridged Edition (Source: pg-2347.json)",
-  "price": "₹0.00"
+  "price": "₹0.00",
+  "cover": "/covers/doyle-memoirs-sherlock-holmes.svg",
+  "coverUrl": "/covers/doyle-memoirs-sherlock-holmes.svg",
+  "coverImage": "/covers/doyle-memoirs-sherlock-holmes.svg"
 }

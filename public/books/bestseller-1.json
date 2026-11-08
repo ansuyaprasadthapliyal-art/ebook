@@ -1664,5 +1664,8 @@
     }
   ],
   "source": "Liréa Full-Length Unabridged Edition (Source: book-paid-5.json)",
-  "price": "₹0.00"
+  "price": "₹0.00",
+  "cover": "/covers/fitzgerald-great-gatsby.svg",
+  "coverUrl": "/covers/fitzgerald-great-gatsby.svg",
+  "coverImage": "/covers/fitzgerald-great-gatsby.svg"
 }

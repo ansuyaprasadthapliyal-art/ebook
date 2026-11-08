@@ -416,5 +416,8 @@
   ],
   "source": "Liréa Sanctuary Comprehensive Master Volume",
   "_fullLoaded": true,
-  "price": "₹0.00"
+  "price": "₹0.00",
+  "cover": "/covers/hemingway-old-man-and-sea.svg",
+  "coverUrl": "/covers/hemingway-old-man-and-sea.svg",
+  "coverImage": "/covers/hemingway-old-man-and-sea.svg"
 }

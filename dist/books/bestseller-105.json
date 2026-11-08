@@ -2553,5 +2553,8 @@
     }
   ],
   "source": "Liréa Full-Length Unabridged Edition (Source: book-free-5.json)",
-  "price": "₹0.00"
+  "price": "₹0.00",
+  "cover": "/covers/austen-pride-prejudice.svg",
+  "coverUrl": "/covers/austen-pride-prejudice.svg",
+  "coverImage": "/covers/austen-pride-prejudice.svg"
 }

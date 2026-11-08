@@ -6,8 +6,8 @@
   "category": "Sci-Fi",
   "tier": "paid",
   "price": "₹149.00",
-  "cover": "covers/bestseller-8.jpg?v=fineart2",
-  "coverUrl": "covers/bestseller-8.jpg?v=fineart2",
+  "cover": "/covers/wells-war-of-the-worlds.svg",
+  "coverUrl": "/covers/wells-war-of-the-worlds.svg",
   "badge": "★ Pioneering Sci-Fi",
   "desc": "The landmark alien invasion saga chronicling humanity's terrifying encounter with Martian war machines.",
   "chapterCount": 15,
@@ -1048,5 +1048,6 @@
     }
   ],
   "source": "Liréa Verified Public Domain Master Edition (1898)",
-  "_fullLoaded": true
+  "_fullLoaded": true,
+  "coverImage": "/covers/wells-war-of-the-worlds.svg"
 }

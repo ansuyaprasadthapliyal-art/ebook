@@ -11939,5 +11939,8 @@
     }
   ],
   "source": "Liréa Full-Length Unabridged Edition (Source: book-free-58.json)",
-  "price": "₹0.00"
+  "price": "₹0.00",
+  "cover": "/covers/tolstoy-war-and-peace.svg",
+  "coverUrl": "/covers/tolstoy-war-and-peace.svg",
+  "coverImage": "/covers/tolstoy-war-and-peace.svg"
 }

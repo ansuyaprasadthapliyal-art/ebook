@@ -2315,5 +2315,8 @@
     }
   ],
   "source": "Liréa Full-Length Unabridged Edition (Source: book-free-166.json)",
-  "price": "₹0.00"
+  "price": "₹0.00",
+  "cover": "/covers/austen-mansfield-park.svg",
+  "coverUrl": "/covers/austen-mansfield-park.svg",
+  "coverImage": "/covers/austen-mansfield-park.svg"
 }

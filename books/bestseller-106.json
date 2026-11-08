@@ -2271,5 +2271,8 @@
     }
   ],
   "source": "Liréa Full-Length Unabridged Edition (Source: book-free-51.json)",
-  "price": "₹0.00"
+  "price": "₹0.00",
+  "cover": "/covers/austen-sense-sensibility.svg",
+  "coverUrl": "/covers/austen-sense-sensibility.svg",
+  "coverImage": "/covers/austen-sense-sensibility.svg"
 }

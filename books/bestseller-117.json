@@ -253,6 +253,7 @@
   ],
   "source": "Liréa Full-Length Unabridged Edition (Source: book-free-34.json)",
   "price": "₹0.00",
-  "cover": "/covers/kafka-metamorphosis.jpg",
-  "coverUrl": "/covers/kafka-metamorphosis.jpg"
+  "cover": "/covers/kafka-metamorphosis.svg",
+  "coverUrl": "/covers/kafka-metamorphosis.svg",
+  "coverImage": "/covers/kafka-metamorphosis.svg"
 }

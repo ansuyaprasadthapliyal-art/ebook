@@ -3109,5 +3109,8 @@
     }
   ],
   "source": "Liréa Full-Length Unabridged Edition (Source: pg-108.json)",
-  "price": "₹0.00"
+  "price": "₹0.00",
+  "cover": "/covers/doyle-return-sherlock-holmes.svg",
+  "coverUrl": "/covers/doyle-return-sherlock-holmes.svg",
+  "coverImage": "/covers/doyle-return-sherlock-holmes.svg"
 }

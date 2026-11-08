@@ -384,5 +384,7 @@
   ],
   "source": "Liréa Full-Length Unabridged Edition (Source: book-free-12.json)",
   "price": "₹0.00",
-  "coverUrl": "covers/bestseller-67.jpg?v=fineart2"
+  "coverUrl": "/covers/wells-time-machine.svg",
+  "cover": "/covers/wells-time-machine.svg",
+  "coverImage": "/covers/wells-time-machine.svg"
 }

@@ -1290,5 +1290,8 @@
     }
   ],
   "source": "Liréa Full-Length Unabridged Edition (Source: book-free-53.json)",
-  "price": "₹0.00"
+  "price": "₹0.00",
+  "cover": "/covers/austen-persuasion.svg",
+  "coverUrl": "/covers/austen-persuasion.svg",
+  "coverImage": "/covers/austen-persuasion.svg"
 }

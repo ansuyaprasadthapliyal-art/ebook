@@ -416,5 +416,8 @@
   ],
   "source": "Liréa Sanctuary Comprehensive Master Volume",
   "_fullLoaded": true,
-  "price": "₹0.00"
+  "price": "₹0.00",
+  "cover": "/covers/nietzsche-twilight-of-idols.svg",
+  "coverUrl": "/covers/nietzsche-twilight-of-idols.svg",
+  "coverImage": "/covers/nietzsche-twilight-of-idols.svg"
 }

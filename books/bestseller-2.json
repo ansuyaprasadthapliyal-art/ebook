@@ -418,5 +418,6 @@
   "_fullLoaded": true,
   "price": "₹0.00",
   "coverUrl": "/covers/orwell-1984.svg",
-  "cover": "/covers/orwell-1984.svg"
+  "cover": "/covers/orwell-1984.svg",
+  "coverImage": "/covers/orwell-1984.svg"
 }

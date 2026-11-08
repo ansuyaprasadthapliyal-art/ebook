@@ -1401,5 +1401,8 @@
     }
   ],
   "source": "Liréa Full-Length Unabridged Edition (Source: book-free-54.json)",
-  "price": "₹0.00"
+  "price": "₹0.00",
+  "cover": "/covers/austen-northanger-abbey.svg",
+  "coverUrl": "/covers/austen-northanger-abbey.svg",
+  "coverImage": "/covers/austen-northanger-abbey.svg"
 }

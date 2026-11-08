@@ -6,8 +6,8 @@
   "category": "Sci-Fi",
   "tier": "paid",
   "price": "₹149.00",
-  "cover": "/covers/bestseller-9.svg",
-  "coverUrl": "/covers/bestseller-9.svg",
+  "cover": "/covers/wells-invisible-man.svg",
+  "coverUrl": "/covers/wells-invisible-man.svg",
   "badge": "★ Classic Suspense",
   "desc": "A brilliant scientist unlocks the secret of invisibility, only to spiral into madness and terror.",
   "chapterCount": 27,
@@ -1288,5 +1288,6 @@
     }
   ],
   "source": "Liréa Verified Public Domain Master Edition (1897)",
-  "_fullLoaded": true
+  "_fullLoaded": true,
+  "coverImage": "/covers/wells-invisible-man.svg"
 }

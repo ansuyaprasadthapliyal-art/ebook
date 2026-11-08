@@ -6,8 +6,8 @@
   "category": "History",
   "tier": "paid",
   "price": "₹149.00",
-  "cover": "/covers/bestseller-87.svg",
-  "coverUrl": "/covers/bestseller-87.svg",
+  "cover": "/covers/wells-short-history-world.svg",
+  "coverUrl": "/covers/wells-short-history-world.svg",
   "badge": "★ Epic World Chronicle",
   "desc": "H.G. Wells' celebrated comprehensive chronicle of human evolution, civilizations, empires, and scientific discovery.",
   "chapterCount": 13,
@@ -387,5 +387,6 @@
     }
   ],
   "source": "Liréa Verified Public Domain Master Edition (1922)",
-  "_fullLoaded": true
+  "_fullLoaded": true,
+  "coverImage": "/covers/wells-short-history-world.svg"
 }

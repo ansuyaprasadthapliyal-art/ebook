@@ -1208,5 +1208,8 @@
     }
   ],
   "source": "Liréa Full-Length Unabridged Edition (Source: book-free-189.json)",
-  "price": "₹0.00"
+  "price": "₹0.00",
+  "cover": "https://www.gutenberg.org/cache/epub/17157/pg17157.cover.medium.jpg",
+  "coverUrl": "https://www.gutenberg.org/cache/epub/17157/pg17157.cover.medium.jpg",
+  "coverImage": "https://www.gutenberg.org/cache/epub/17157/pg17157.cover.medium.jpg"
 }

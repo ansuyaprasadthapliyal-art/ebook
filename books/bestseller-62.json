@@ -934,5 +934,8 @@
     }
   ],
   "source": "Liréa Full-Length Unabridged Edition (Source: book-free-39.json)",
-  "price": "₹0.00"
+  "price": "₹0.00",
+  "cover": "/covers/doyle-study-in-scarlet.svg",
+  "coverUrl": "/covers/doyle-study-in-scarlet.svg",
+  "coverImage": "/covers/doyle-study-in-scarlet.svg"
 }

@@ -406,5 +406,8 @@
     }
   ],
   "source": "Liréa Full-Length Unabridged Edition (Source: book-free-13.json)",
-  "price": "₹0.00"
+  "price": "₹0.00",
+  "cover": "/covers/nietzsche-beyond-good-and-evil.svg",
+  "coverUrl": "/covers/nietzsche-beyond-good-and-evil.svg",
+  "coverImage": "/covers/nietzsche-beyond-good-and-evil.svg"
 }

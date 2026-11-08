@@ -1102,5 +1102,6 @@
   "source": "Liréa Full-Length Unabridged Edition (Source: book-free-9.json)",
   "price": "₹0.00",
   "coverUrl": "/covers/bestseller-78.svg",
-  "cover": "/covers/bestseller-78.svg"
+  "cover": "/covers/bestseller-78.svg",
+  "coverImage": "/covers/bestseller-78.svg"
 }

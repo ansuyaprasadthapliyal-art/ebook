@@ -6,8 +6,8 @@
   "category": "Philosophy",
   "tier": "paid",
   "price": "₹149.00",
-  "cover": "covers/bestseller-3.jpg",
-  "coverUrl": "covers/bestseller-3.jpg",
+  "cover": "/covers/gibran-the-prophet.svg",
+  "coverUrl": "/covers/gibran-the-prophet.svg",
   "badge": "★ World Classic Edition",
   "desc": "A poetic masterpiece of 26 poetic essays on love, marriage, children, giving, work, and joy by Kahlil Gibran.",
   "chapterCount": 13,
@@ -869,5 +869,6 @@
     }
   ],
   "source": "Liréa Verified Public Domain Master Edition (1923)",
-  "_fullLoaded": true
+  "_fullLoaded": true,
+  "coverImage": "/covers/gibran-the-prophet.svg"
 }

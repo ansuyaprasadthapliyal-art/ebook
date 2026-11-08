@@ -7635,5 +7635,8 @@
     }
   ],
   "source": "Liréa Full-Length Unabridged Edition (Source: book-free-59.json)",
-  "price": "₹0.00"
+  "price": "₹0.00",
+  "cover": "/covers/tolstoy-anna-karenina.svg",
+  "coverUrl": "/covers/tolstoy-anna-karenina.svg",
+  "coverImage": "/covers/tolstoy-anna-karenina.svg"
 }
