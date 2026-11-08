@@ -33,7 +33,7 @@
       }
     })();
   </script>
-  <script type="module" crossorigin src="/assets/admin-BA_q6WAm.js"></script>
+  <script type="module" crossorigin src="/assets/admin-RypG2uuG.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="stylesheet" crossorigin href="/assets/admin-CAg-2Yt2.css">
 </head>
@@ -128,14 +128,7 @@
           </div>
         </div>
 
-        <!-- + New Button (Primary Emerald) -->
-        <button type="button" class="admin-btn-primary" id="admin-create-new-btn" title="Add New Book Edition">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-          </svg>
-          <span>New Book</span>
-        </button>
+
 
         <!-- User Profile Pill -->
         <div class="admin-user-wrap">
@@ -221,7 +214,6 @@
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
             </svg>
-            <span class="admin-dock-badge red" id="admin-dock-catalog-count">632</span>
           </button>
 
           <!-- 3: Reader Sessions / Orders -->
@@ -301,16 +293,6 @@
               </div>
               <h1 class="admin-welcome-headline">Welcome back,<br><span id="admin-greeting-bold">Shivam!</span></h1>
               <p class="admin-welcome-sub">Pre-launch staging environment — <strong>632 curated editions</strong> indexed and verified, <strong>0 public sales</strong> recorded prior to release.</p>
-              <div class="admin-welcome-cta-row">
-                <button type="button" class="admin-btn-pill-emerald" id="admin-overview-new-book">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                  <span>Add Book</span>
-                </button>
-                <button type="button" class="admin-btn-pill-ghost" id="admin-overview-import-btn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                  <span>Import EPUB / PDF</span>
-                </button>
-              </div>
             </div>
 
             <!-- Metric Card 1: Catalog Editions -->
@@ -513,10 +495,7 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
                 <span>Sync CDNs</span>
               </button>
-              <button type="button" class="admin-btn-pill-emerald" id="catalog-add-book-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                <span>Add Book</span>
-              </button>
+
             </div>
           </div>
 
@@ -1064,11 +1043,7 @@
         </div>
         <div class="admin-modal-results">
           <div class="admin-res-group-title">Publishing Quick Actions</div>
-          <button type="button" class="admin-cmd-item" id="cmd-add-book">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            <span>Add new legal edition to catalog</span>
-            <kbd>↵</kbd>
-          </button>
+
           <button type="button" class="admin-cmd-item" id="cmd-export-csv">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             <span>Download Master Catalog CSV (632 books)</span>
@@ -1081,60 +1056,7 @@
       </div>
     </div>
 
-    <!-- ========================================================
-         MODAL 2: ADD NEW REAL BOOK EDITION
-         ======================================================== -->
-    <!-- ========================================================
-         MODAL 1: CREATE NEW BOOK EDITION
-         ======================================================== -->
-    <div class="admin-modal-backdrop" id="admin-create-modal" style="display: none;" hidden>
-      <div class="admin-modal-dialog small">
-        <div class="admin-modal-form-header">
-          <h3 class="admin-modal-title">Publish New Book Edition</h3>
-          <button type="button" class="admin-modal-x" id="admin-create-close-btn">&times;</button>
-        </div>
-        <form id="admin-new-book-form" class="admin-modal-form">
-          <div class="admin-form-group">
-            <label for="book-title-input">Book Title *</label>
-            <input type="text" id="book-title-input" class="admin-form-input" placeholder="e.g. Beyond the Horizon" required>
-          </div>
-          <div class="admin-form-group">
-            <label for="book-author-input">Author *</label>
-            <input type="text" id="book-author-input" class="admin-form-input" placeholder="e.g. Shivam Thapliyal" required>
-          </div>
-          <div class="admin-form-row">
-            <div class="admin-form-group half">
-              <label for="book-category-input">Category</label>
-              <select id="book-category-input" class="admin-form-input">
-                <option value="Psychology">Psychology</option>
-                <option value="Self-Help">Self-Help</option>
-                <option value="Classics">Classics</option>
-                <option value="Romance">Romance</option>
-                <option value="Career">Career &amp; Finance</option>
-                <option value="Thriller">Thriller &amp; Horror</option>
-                <option value="Sci-Fi">Science Fiction</option>
-              </select>
-            </div>
-            <div class="admin-form-group half">
-              <label for="book-pages-input">Page Count</label>
-              <input type="number" id="book-pages-input" class="admin-form-input" value="220" min="10">
-            </div>
-          </div>
-          <div class="admin-form-group">
-            <label for="book-sku-input">ISBN / Catalog Code</label>
-            <input type="text" id="book-sku-input" class="admin-form-input" placeholder="e.g. LIR-PUB-2026">
-          </div>
-          <div class="admin-form-group">
-            <label for="book-desc-input">Synopsis</label>
-            <textarea id="book-desc-input" class="admin-form-input textarea" rows="3" placeholder="Brief synopsis or opening excerpt..."></textarea>
-          </div>
-          <div class="admin-modal-actions">
-            <button type="button" class="admin-btn-pill-light" id="admin-batch-cancel">Cancel</button>
-            <button type="submit" class="admin-btn-pill-emerald" style="background: #10b981; color: white; font-weight: 700;">Publish Edition</button>
-          </div>
-        </form>
-      </div>
-    </div>
+
 
     <!-- ========================================================
          MODAL 2: EDIT BOOK & COVER ARTWORK
@@ -1260,6 +1182,77 @@
     </div>
   </div>
 </div>
+
+    <!-- ========================================================
+         MODAL 3: PUBLISHING & SANCTUARY SETTINGS
+         ======================================================== -->
+    <div class="admin-modal-backdrop" id="admin-settings-modal" hidden>
+      <div class="admin-modal-dialog" style="max-width: 560px; width: 95vw; max-height: 90vh; overflow-y: auto; padding: 28px; background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: 20px; box-shadow: 0 25px 60px rgba(0,0,0,0.5);">
+        
+        <!-- Header -->
+        <div class="admin-modal-form-header" style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--admin-border); margin-bottom: 20px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25); display: flex; align-items: center; justify-content: center; color: #10b981;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="admin-modal-title" style="margin: 0; font-size: 1.15rem; font-weight: 700;">Publishing & Sanctuary Settings</h3>
+              <p style="margin: 0; font-size: 0.8rem; color: var(--admin-text-muted);">Manage store operations, catalog synchronization & security</p>
+            </div>
+          </div>
+          <button type="button" class="admin-modal-x" id="admin-settings-close-btn" style="background: none; border: none; font-size: 1.5rem; color: var(--admin-text-muted); cursor: pointer; line-height: 1;">&times;</button>
+        </div>
+
+        <!-- Settings Body -->
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          
+          <!-- Section 1: Storefront Identity -->
+          <div style="background: var(--admin-card-bg); border: 1px solid var(--admin-border); border-radius: 12px; padding: 16px;">
+            <div style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--admin-text-muted); margin-bottom: 12px;">Storefront Configuration</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div>
+                <label style="font-size: 0.75rem; color: var(--admin-text-muted); display: block; margin-bottom: 4px;">Bookstore Name</label>
+                <input type="text" value="Liréa Books" readonly style="width: 100%; padding: 8px 12px; background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: 8px; color: var(--admin-text); font-size: 0.88rem;">
+              </div>
+              <div>
+                <label style="font-size: 0.75rem; color: var(--admin-text-muted); display: block; margin-bottom: 4px;">Active Verified Catalog</label>
+                <input type="text" value="632 Editions (0 Stubs)" readonly style="width: 100%; padding: 8px 12px; background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: 8px; color: #10b981; font-weight: 600; font-size: 0.88rem;">
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Security & Server Gate -->
+          <div style="background: var(--admin-card-bg); border: 1px solid var(--admin-border); border-radius: 12px; padding: 16px;">
+            <div style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--admin-text-muted); margin-bottom: 12px;">Security & Server Gate</div>
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--admin-border);">
+              <div>
+                <div style="font-size: 0.86rem; font-weight: 600;">Zero-DOM-Leak Gate</div>
+                <div style="font-size: 0.76rem; color: var(--admin-text-muted);">Blocks unauthorized direct visits to /admin and /admin.html</div>
+              </div>
+              <span style="font-size: 0.72rem; font-weight: 700; background: rgba(16, 185, 129, 0.15); color: #10b981; padding: 4px 10px; border-radius: 999px;">ACTIVE</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0;">
+              <div>
+                <div style="font-size: 0.86rem; font-weight: 600;">Checkout Price Lockdown</div>
+                <div style="font-size: 0.76rem; color: var(--admin-text-muted);">Immutable catalog price verification on server</div>
+              </div>
+              <span style="font-size: 0.72rem; font-weight: 700; background: rgba(16, 185, 129, 0.15); color: #10b981; padding: 4px 10px; border-radius: 999px;">ACTIVE</span>
+            </div>
+          </div>
+
+          <!-- Section 3: Actions -->
+          <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px;">
+            <button type="button" class="admin-btn-pill-light" id="admin-settings-done-btn" style="padding: 9px 18px; border-radius: 8px; font-weight: 600; cursor: pointer;">Close</button>
+            <button type="button" class="admin-btn-pill-emerald" id="admin-settings-logout-btn" style="padding: 9px 18px; border-radius: 8px; font-weight: 700; background: #ef4444; color: white; border: none; cursor: pointer;">Logout Session</button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
 
 </body>
 </html>

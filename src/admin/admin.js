@@ -5,8 +5,8 @@
  * interactive PDP & cover editing modal, live edition creation, and CSV export.
  */
 
-import REAL_CATALOG_DATA from './real_books_catalog.json';
-import CURATED_OPTIONS from './curated_options.json';
+import REAL_CATALOG_DATA from './real_books_catalog_data.js';
+import CURATED_OPTIONS from './curated_options_data.js';
 
 // Local storage keys
 const CUSTOM_BOOKS_KEY = 'lirea_custom_books_v1';
@@ -667,6 +667,72 @@ function initModalsAndPopovers() {
       closeCreateModal();
     }
   });
+
+  // Settings Modal Handlers (Dock Gear & Top Bar Gear)
+  const settingsModal = document.getElementById('admin-settings-modal');
+  const settingsBtns = [
+    document.getElementById('admin-dock-settings'),
+    document.getElementById('admin-settings-btn'),
+    document.getElementById('admin-settings-item')
+  ];
+  const settingsCloseBtn = document.getElementById('admin-settings-close-btn');
+  const settingsDoneBtn = document.getElementById('admin-settings-done-btn');
+  const settingsLogoutBtn = document.getElementById('admin-settings-logout-btn');
+
+  function openSettingsModal() {
+    closeSearch();
+    if (settingsModal) {
+      settingsModal.removeAttribute('hidden');
+      settingsModal.style.display = 'flex';
+      settingsModal.style.visibility = 'visible';
+      settingsModal.style.opacity = '1';
+      settingsModal.style.pointerEvents = 'auto';
+      settingsModal.style.zIndex = '99999';
+    }
+  }
+
+  function closeSettingsModal() {
+    if (settingsModal) {
+      settingsModal.setAttribute('hidden', '');
+      settingsModal.style.display = 'none';
+      settingsModal.style.pointerEvents = 'none';
+    }
+  }
+
+  settingsBtns.forEach(btn => {
+    if (btn) {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openSettingsModal();
+      });
+    }
+  });
+
+  if (settingsCloseBtn) settingsCloseBtn.addEventListener('click', closeSettingsModal);
+  if (settingsDoneBtn) settingsDoneBtn.addEventListener('click', closeSettingsModal);
+  if (settingsModal) {
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) closeSettingsModal();
+    });
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && settingsModal && !settingsModal.hasAttribute('hidden')) {
+      closeSettingsModal();
+    }
+  });
+
+  if (settingsLogoutBtn) {
+    settingsLogoutBtn.addEventListener('click', async () => {
+      if (confirm('Are you sure you want to terminate your Master Admin session?')) {
+        try {
+          await fetch('/api/admin/logout', { method: 'POST' });
+        } catch (_) {}
+        localStorage.removeItem('lirea_admin_session_v1');
+        window.location.replace('/admin');
+      }
+    });
+  }
 
   // Command Palette Items
   const cmdExport = document.getElementById('cmd-export-csv');
