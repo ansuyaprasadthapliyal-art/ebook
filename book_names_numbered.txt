@@ -1,0 +1,648 @@
+1. The Attention Advantage
+2. The Great Gatsby
+3. 1984
+4. To Kill a Mockingbird
+5. Brave New World
+6. Animal Farm
+7. The Catcher in the Rye
+8. The Old Man and the Sea
+9. Fahrenheit 451
+10. Lord of the Flies
+11. Of Mice and Men
+12. The Grapes of Wrath
+13. East of Eden
+14. One Hundred Years of Solitude
+15. The Stranger
+16. The Trial
+17. Crime and Punishment
+18. The Brothers Karamazov
+19. War and Peace
+20. Anna Karenina
+21. Wuthering Heights
+22. Jane Eyre
+23. The Picture of Dorian Gray
+24. Frankenstein
+25. Dracula
+26. Don Quixote
+27. Atomic Habits
+28. Thinking, Fast and Slow
+29. Man's Search for Meaning
+30. The 7 Habits of Highly Effective People
+31. Think and Grow Rich
+32. Deep Work
+33. The Psychology of Money
+34. The Power of Habit
+35. Flow: The Psychology of Optimal Experience
+36. Mindset: The New Psychology of Success
+37. Influence: The Psychology of Persuasion
+38. Outliers: The Story of Success
+39. Essentialism: The Disciplined Pursuit of Less
+40. Start with Why
+41. Quiet: The Power of Introverts
+42. Can't Hurt Me
+43. Never Split the Difference
+44. Grit: The Power of Passion and Perseverance
+45. Digital Minimalism
+46. Drive: The Surprising Truth About Motivation
+47. Blink: The Power of Thinking Without Thinking
+48. The Richest Man in Babylon
+49. As a Man Thinketh
+50. Effortless: Make It Easier to Do What Matters
+51. Leaders Eat Last
+52. The Da Vinci Code
+53. And Then There Were None
+54. Dune
+55. The Hound of the Baskervilles
+56. Murder on the Orient Express
+57. Foundation
+58. The Shining
+59. The Martian
+60. Jurassic Park
+61. The Hitchhiker's Guide to the Galaxy
+62. Neuromancer
+63. A Study in Scarlet
+64. The Sign of the Four
+65. The Strange Case of Dr. Jekyll and Mr. Hyde
+66. Treasure Island
+67. The War of the Worlds
+68. The Time Machine
+69. The Invisible Man
+70. The Island of Doctor Moreau
+71. The Moonstone
+72. The Woman in White
+73. The Phantom of the Opera
+74. The Legend of Sleepy Hollow
+75. The Turn of the Screw
+76. The Thirty-Nine Steps
+77. Meditations
+78. Letters from a Stoic
+79. The Art of War
+80. The Republic
+81. The Prince
+82. The Book of Five Rings
+83. Tao Te Ching
+84. The Prophet
+85. The Alchemist
+86. Siddhartha
+87. The Little Prince
+88. Sapiens: A Brief History of Humankind
+89. Cosmos
+90. A Brief History of Time
+91. Walden: Or, Life in the Woods
+92. Thus Spoke Zarathustra
+93. The Enchiridion (Handbook)
+94. The Daily Stoic
+95. Stillness Is the Key
+96. Homo Deus: A Brief History of Tomorrow
+97. Guns, Germs, and Steel
+98. The Selfish Gene
+99. Nicomachean Ethics
+100. The Symposium
+101. Discourses of Epictetus
+102. Ulysses
+103. Madame Bovary
+104. The Count of Monte Cristo
+105. Les Misérables
+106. Pride and Prejudice
+107. Sense and Sensibility
+108. Emma
+109. Great Expectations
+110. A Tale of Two Cities
+111. David Copperfield
+112. Oliver Twist
+113. A Christmas Carol
+114. Moby-Dick
+115. The Odyssey
+116. The Iliad
+117. The Divine Comedy: Inferno
+118. The Metamorphosis
+119. The Sun Also Rises
+120. For Whom the Bell Tolls
+121. A Farewell to Arms
+122. The Sound and the Fury
+123. As I Lay Dying
+124. The Red and the Black
+125. Middlemarch
+126. Silas Marner
+127. The Death of Ivan Ilyich
+128. Resurrection
+129. Notes from Underground
+130. The Idiot
+131. Fathers and Sons
+132. Heart of Darkness
+133. Lord Jim
+134. Dubliners
+135. A Portrait of the Artist as a Young Man
+136. The Scarlet Letter
+137. The Age of Innocence
+138. The House of Mirth
+139. Tess of the d'Urbervilles
+140. Far from the Madding Crowd
+141. Jude the Obscure
+142. Vanity Fair
+143. The Three Musketeers
+144. The Hunchback of Notre-Dame
+145. Candide
+146. Gulliver's Travels
+147. Robinson Crusoe
+148. Persuasion
+149. Mansfield Park
+150. Northanger Abbey
+151. In Search of Lost Time: Swann's Way
+152. The Murders in the Rue Morgue
+153. The Fall of the House of Usher
+154. The Tell-Tale Heart and Other Tales
+155. The Valley of Fear
+156. The Adventures of Sherlock Holmes
+157. The Memoirs of Sherlock Holmes
+158. The Return of Sherlock Holmes
+159. The Mystery of the Blue Train
+160. The Secret Adversary
+161. The Murder of Roger Ackroyd
+162. Death on the Nile
+163. The ABC Murders
+164. The Maltese Falcon
+165. The Big Sleep
+166. Farewell, My Lovely
+167. Rebecca
+168. Journey to the Center of the Earth
+169. Twenty Thousand Leagues Under the Sea
+170. Around the World in Eighty Days
+171. The Mysterious Island
+172. The Call of Cthulhu
+173. At the Mountains of Madness
+174. The Shadow over Innsmouth
+175. The Dunwich Horror
+176. The Riddle of the Sands
+177. The Moon Pool
+178. King Solomon's Mines
+179. She: A History of Adventure
+180. The Lost World
+181. The Prisoner of Zenda
+182. The Scarlet Pimpernel
+183. Scaramouche
+184. Captain Blood
+185. The Sea-Wolf
+186. The Call of the Wild
+187. White Fang
+188. The Beetle
+189. Carmilla
+190. Uncle Silas
+191. The Castle of Otranto
+192. The Mysteries of Udolpho
+193. The Monk
+194. The Lodger
+195. The Red House Mystery
+196. Trent's Last Case
+197. The Circular Staircase
+198. The Man Who Was Thursday
+199. The Innocence of Father Brown
+200. The Wisdom of Father Brown
+201. Greenmantle
+202. The Master Key System
+203. The Science of Getting Rich
+204. The Art of Public Speaking
+205. How to Stop Worrying and Start Living
+206. How to Win Friends and Influence People
+207. Self-Reliance and Other Essays
+208. Nature and Selected Essays
+209. The Magic of Thinking Big
+210. The Power of Your Subconscious Mind
+211. Creative Mind and Success
+212. The Game of Life and How to Play It
+213. Your Forces and How to Use Them
+214. The Ideal Made Real
+215. Thought Vibration, or the Law of Attraction
+216. Memory: How to Develop, Train, and Use It
+217. The Secret of Success
+218. Acres of Diamonds
+219. What to Say When You Talk to Yourself
+220. The Will to Believe
+221. Talks to Teachers on Psychology
+222. Habit and Its Psychological Foundations
+223. The Energies of Men
+224. Dynamic Thought
+225. Within You Is the Power
+226. The Power of Awareness
+227. Feeling Is the Secret
+228. Awakened Imagination
+229. At Your Command
+230. Your Invisible Power
+231. Attaining Your Desires
+232. The Edinburgh Lectures on Mental Science
+233. The Doré Lectures on Mental Science
+234. Concentration and Will Power
+235. Raja Yoga: Mental Conquering
+236. Karma Yoga: The Yoga of Action
+237. Bhakti Yoga: Path of Devotion
+238. Jnana Yoga: Path of Knowledge
+239. Character Building Thought Power
+240. In Tune with the Infinite
+241. The Greatest Thing in the World
+242. Compensation
+243. Circles and Spiritual Laws
+244. The Magic of Believing
+245. TNT: It Rocks the Earth
+246. Push: Turning Obstacles into Stepping Stones
+247. Pushing to the Front
+248. The Miracle of Right Thought
+249. An Iron Will
+250. How They Succeeded
+251. Character: The Grandest Thing in the World
+252. On the Shortness of Life
+253. On Peace of Mind
+254. On the Happy Life
+255. On Anger
+256. Apology of Socrates
+257. Crito
+258. Phaedo: On the Soul
+259. Gorgias: On Rhetoric and Truth
+260. Meno: On Virtue
+261. Politics
+262. Poetics
+263. Rhetoric
+264. Metaphysics
+265. The Art of Rhetoric
+266. On Duties
+267. On Friendship
+268. On Old Age
+269. The Analects of Confucius
+270. The Art of Worldly Wisdom
+271. Essays of Michel de Montaigne
+272. Discourse on the Method
+273. Meditations on First Philosophy
+274. Ethics: Demonstrated in Geometrical Order
+275. Leviathan
+276. Two Treatises of Government
+277. An Enquiry Concerning Human Understanding
+278. The Social Contract
+279. Critique of Pure Reason
+280. Groundwork of the Metaphysics of Morals
+281. The World as Will and Representation
+282. The Art of Being Right
+283. Studies in Pessimism
+284. Beyond Good and Evil
+285. On the Genealogy of Morality
+286. The Antichrist
+287. Twilight of the Idols
+288. Ecce Homo: How One Becomes What One Is
+289. Fear and Trembling
+290. The Sickness unto Death
+291. Either/Or: A Fragment of Life
+292. Pragmatism: A New Name for Old Thinking
+293. The Varieties of Religious Experience
+294. The Problems of Philosophy
+295. The Conquest of Happiness
+296. In Praise of Idleness and Other Essays
+297. The Dhammapada: Sayings of the Buddha
+298. The Bhagavad Gita: The Song of God
+299. The Upanishads: Classic Teachings on Reality
+300. Autobiography of Benjamin Franklin
+301. The Autobiography of Malcolm X
+302. Alice's Adventures in Wonderland
+303. Through the Looking-Glass
+304. The Wonderful Wizard of Oz
+305. The Marvelous Land of Oz
+306. Ozma of Oz
+307. Peter and Wendy (Peter Pan)
+308. Peter Pan in Kensington Gardens
+309. The Wind in the Willows
+310. The Jungle Book
+311. The Second Jungle Book
+312. Just So Stories
+313. The Tale of Peter Rabbit (Complete Beatrix Potter Collection)
+314. The Adventures of Pinocchio
+315. Grimms' Fairy Tales
+316. Hans Christian Andersen's Fairy Tales
+317. The Arabian Nights (One Thousand and One Nights)
+318. The Blue Fairy Book
+319. The Red Fairy Book
+320. Aesop's Fables
+321. The Princess and the Goblin
+322. At the Back of the North Wind
+323. East of the Sun and West of the Moon
+324. A Wonder-Book for Girls and Boys
+325. The Water-Babies
+326. Winnie-the-Pooh (1926 Original Edition)
+327. Kidnapped
+328. Twenty Thousand Leagues Under the Seas
+329. From the Earth to the Moon
+330. The Swiss Family Robinson
+331. The Adventures of Tom Sawyer
+332. Adventures of Huckleberry Finn
+333. A Connecticut Yankee in King Arthur's Court
+334. The Merry Adventures of Robin Hood
+335. The Story of King Arthur and His Knights
+336. Men of Iron
+337. The Count of Monte Cristo (Illustrated Edition)
+338. The Gold-Bug and Other Tales
+339. A Princess of Mars
+340. Flatland: A Romance of Many Dimensions
+341. The Life and Opinions of Tristram Shandy
+342. The Divine Comedy (Inferno, Purgatorio, Paradiso)
+343. Paradise Lost
+344. Bleak House
+345. Les Misérables (Original Illustrated Edition)
+346. Pride and Prejudice (Peacock Edition)
+347. Jane Eyre (Illustrated Edition)
+348. Little Women
+349. Black Beauty
+350. The Legend of Sleepy Hollow & Rip Van Winkle
+351. Gitanjali & The Crescent Moon
+352. The Panchatantra (Arthur W. Ryder Translation)
+353. Vikram and the Vampire (Baital Pachisi)
+354. Indian Fairy Tales
+355. The Chemical History of a Candle
+356. The Boy Electrician
+357. The Canterbury Puzzles
+358. Amusements in Mathematics
+359. Sam Loyd's Cyclopedia of 5000 Puzzles
+360. Chess Fundamentals
+361. My System (Mein System)
+362. Relativity: The Special and the General Theory
+363. On the Origin of Species
+364. The Expression of the Emotions in Man and Animals
+365. The Voyage of the Beagle
+366. Astronomy with an Opera-Glass
+367. The Elements of Euclid (Oliver Byrne's Color Edition)
+368. Gray's Anatomy (1918 Classic Edition)
+369. Art Forms in Nature (Kunstformen der Natur)
+370. The Notebooks of Leonardo da Vinci
+371. Micrographia
+372. Constructive Anatomy
+373. Line and Form
+374. Scouting for Boys (1908 Original Edition)
+375. The Book of Camping and Woodcraft
+376. The Art of War (Lionel Giles Annotated Edition)
+377. Opticks
+378. De Revolutionibus / Popular History of Astronomy
+379. Planet Comics
+380. Space Detective
+381. Mystery in Space
+382. Captain Science
+383. Space Squadron
+384. Out of This World
+385. Strange Worlds
+386. Space Adventures
+387. Lars of Mars
+388. Rocketman
+389. Spaceman
+390. Flying Saucers
+391. Atomic War!
+392. The Beyond: Space Chronicles
+393. Flash Gordon: Vintage Daily Strips
+394. Chamber of Chills
+395. Adventures into the Unknown
+396. Dark Mysteries
+397. Haunted Thrills
+398. Tomb of Terror
+399. Ghost Comics
+400. Web of Mystery
+401. Baffling Mysteries
+402. Voodoo
+403. The Thing!
+404. Strange Terrors
+405. Tales of Horror
+406. Witches Tales
+407. Mysterious Adventures
+408. Crime Does Not Pay
+409. Justice Traps the Guilty
+410. Headline Comics: Police Casework
+411. Crime SuspenStories: Golden Run
+412. Lawbreakers Always Lose
+413. Gangsters Can't Win
+414. Underworld
+415. Murder Incorporated
+416. True Crime Comics
+417. Official True Crime Cases
+418. All-True Crime Cases
+419. Manhunt
+420. Women Outlaws
+421. Exposed
+422. Sheena, Queen of the Jungle
+423. Jumbo Comics
+424. Jungle Comics
+425. Rulah, Jungle Goddess
+426. Nyoka the Jungle Girl
+427. Zomba
+428. Jo-Jo, Congo King
+429. White Princess of the Jungle
+430. Taanda: White Savage
+431. Tiger Girl
+432. Lorna, the Jungle Girl
+433. Congo Bill: Golden Age Safari
+434. Ka'a'nga, Lord of the Jungle
+435. Camilla, Queen of the Lost Empire
+436. Wambi the Jungle Boy
+437. Phantom Lady
+438. Blue Beetle: Dan Garret Origins
+439. Daredevil Battles Hitler
+440. Black Cat
+441. The Flame
+442. Airboy: Valkyrie & Birdplane
+443. Catman Comics
+444. Silver Streak Comics
+445. The Black Terror
+446. Fighting Yank
+447. Miss Fury
+448. Captain Marvel Adventures: Golden Age
+449. Spy Smasher
+450. The Owl
+451. Bulletman & Bulletgirl
+452. Wings Comics: Eagle Squadron
+453. Fight Comics: Tiger Squadron
+454. Black Diamond Western
+455. Robin Hood Tales
+456. The Black Knight
+457. Pirates Comics
+458. Buccaneers
+459. Lorna Doone Illustrated
+460. King Arthur & His Knights
+461. Ivanhoe: Graphic Illustrated
+462. Tagosaku to Mokube no Tokyo Kenbutsu
+463. Tokyo Pakku: Illustrated Satire
+464. Shochan no Boken: The Flying Cap
+465. Ogon Bat: The Golden Bat
+466. Chameko to Dekoboko
+467. Hokusai Manga: Master Sketches
+468. Choju-jinbutsu-giga: The Animal Scrolls
+469. Norakuro: Early Recruit Adventures
+470. Boken Dankichi: Island Explorer
+471. Manga Taro: Early Chronicles
+472. Pepper&Carrot: The Complete Chronicles
+473. The Wormworld Saga: The Journey Begins
+474. Sintel: The Graphic Novel
+475. Tears of Steel: Cyberpunk Chronicles
+476. Sita Sings the Blues: Graphic Vignettes
+477. The Ramayana & Mahabharata
+478. The Mysterious Affair at Styles
+479. Eloquent JavaScript
+480. Pro Git
+481. Raja Yoga & Karma Yoga
+482. The Wealth of Nations
+483. Up from Slavery
+484. The Interpretation of Dreams
+485. Bushido: The Soul of Japan
+486. Anne of Green Gables
+487. The Science of Being Well
+488. Notes on Nursing & Health
+489. The Home and the World
+490. The Hungry Stones & Kabuliwala
+491. The Common Law
+492. On Liberty
+493. Leaves of Grass
+494. Gitanjali · Song Offerings
+495. The Ten Books on Architecture
+496. The Seven Lamps of Architecture
+497. The Montessori Method
+498. Emile, or On Education
+499. The Travels of Marco Polo
+500. Hamlet & Macbeth
+501. The Importance of Being Earnest
+502. Les Miserables
+503. The Prince and the Pauper
+504. Walden, and On The Duty Of Civil Disobedience
+505. Thus Spake Zarathustra
+506. Beowulf
+507. The Aeneid
+508. Metamorphoses
+509. Peter Pan
+510. The Secret Garden
+511. A Little Princess
+512. Romeo and Juliet
+513. Macbeth
+514. Othello
+515. King Lear
+516. A Midsummer Night's Dream
+517. The Tempest
+518. Pygmalion
+519. A Doll's House
+520. Tarzan of the Apes
+521. The Murder on the Links
+522. The Works of Edgar Allan Poe
+523. The Yellow Wallpaper
+524. Notes from the Underground
+525. How to Live on 24 Hours a Day
+526. The Way to Wealth
+527. Lombard Street: A Description of the Money Market
+528. Principles of Economics
+529. The Theory of the Leisure Class
+530. Second Treatise of Government
+531. Utilitarianism
+532. The Federalist Papers
+533. Narrative of the Life of Frederick Douglass
+534. Twelve Years a Slave
+535. The Confessions of St. Augustine
+536. The Canon of Reason and Virtue (Tao Te Ching)
+537. Mind Power: The Secret of Mental Magic
+538. The Kybalion: Hermetic Philosophy
+539. Talks to Teachers on Psychology and Life's Ideals
+540. How to Get What You Want
+541. From Poverty to Power
+542. Psychopathology of Everyday Life
+543. The Mastery of Destiny
+544. Cosmic Consciousness: A Study in the Evolution of the Human Mind
+545. Poise and Power
+546. The Hindu-Yogi Science of Breath
+547. The Light of Asia
+548. The Book of Tea
+549. Principles of War
+550. The Power of Concentration
+551. The Gospel of Wealth and Other Timely Essays
+552. The Hidden Power and Other Papers upon Mental Science
+553. Random Reminiscences of Men and Events
+554. The Dore Lectures on Mental Science
+555. Lessons in Truth
+556. New Hampshire: A Poem with Notes and Grace Notes
+557. North of Boston
+558. Thrift
+559. The Waste Land
+560. The Rubaiyat of Omar Khayyam
+561. Songs of Innocence and of Experience
+562. Extraordinary Popular Delusions and the Madness of Crowds
+563. The Mill on the Floss
+564. The Mayor of Casterbridge
+565. The Tenant of Wildfell Hall
+566. Villette
+567. North and South
+568. Cranford
+569. Hard Times
+570. The Pickwick Papers
+571. Nicholas Nickleby
+572. Our Mutual Friend
+573. The Portrait of a Lady
+574. The Ambassadors
+575. Daisy Miller
+576. Ethan Frome
+577. My Antonia
+578. O Pioneers!
+579. The Awakening
+580. The Red Badge of Courage
+581. Life on the Mississippi
+582. The Innocents Abroad
+583. A Modest Proposal
+584. Moll Flanders
+585. A Journal of the Plague Year
+586. The History of Tom Jones, a Foundling
+587. The Life and Opinions of Tristram Shandy, Gentleman
+588. Evelina
+589. The Pilgrim's Progress
+590. Rob Roy
+591. The Last of the Mohicans
+592. The Deerslayer
+593. The Blithedale Romance
+594. The House of the Seven Gables
+595. Uncle Tom's Cabin
+596. Bartleby, the Scrivener
+597. The Piazza Tales
+598. Typee: A Peep at Polynesian Life
+599. The Secret Agent
+600. Poems by Emily Dickinson
+601. Shakespeare's Sonnets
+602. Utopia
+603. Women in Love
+604. Sons and Lovers
+605. Howard's End
+606. A Room with a View
+607. Of Human Bondage
+608. The Moon and Sixpence
+609. Discourse on the Method of Rightly Conducting One's Reason
+610. The Iron Heel
+611. Herland
+612. Looking Backward: 2000 to 1887
+613. The Victorious Attitude
+614. The Science of Being Great
+615. The Principles of Psychology
+616. A General Introduction to Psychoanalysis
+617. Totem and Taboo
+618. Women and Economics
+619. Psychology of the Unconscious
+620. Above Life's Turmoil
+621. Fourteen Lessons in Yogi Philosophy and Oriental Occultism
+622. The Holy Science
+623. Thoughts Are Things
+624. Thought Vibration or the Law of Attraction in the Thought World
+625. Kwaidan: Stories and Studies of Strange Things
+626. Glimpses of Unfamiliar Japan
+627. On War
+628. The Influence of Sea Power Upon History
+629. Democracy in America
+630. On the Principles of Political Economy and Taxation
+631. The Economic Consequences of the Peace
+632. Progress and Poverty
+633. The Art and Science of Personal Magnetism
+634. The Empire of Business
+635. My Life and Work
+636. This Side of Paradise
+637. The Beautiful and Damned
+638. The Dialogues of Plato
+639. The Art of Money Getting; or, Golden Rules for Making Money
+640. The Principles of Scientific Management
+641. Nostromo: A Tale of the Seaboard
+642. Under Western Eyes
+643. The Praise of Folly
+644. The Analysis of Mind
+645. Tractatus Logico-Philosophicus
+646. Martin Eden
+647. An Essay Concerning Human Understanding
+648. A Treatise of Human Nature
