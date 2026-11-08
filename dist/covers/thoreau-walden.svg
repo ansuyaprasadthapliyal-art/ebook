@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="360" height="540">
+  <defs>
+    <linearGradient id="bg_wald_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111d13" />
+      <stop offset="50%" stop-color="#1c3020" />
+      <stop offset="100%" stop-color="#0a120b" />
+    </linearGradient>
+    <linearGradient id="acc_wald_b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74c69d" />
+      <stop offset="50%" stop-color="#b7e4c7" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+    <radialGradient id="glow_wald_b" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#74c69d" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#111d13" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg_wald_b)" />
+  <circle cx="180" cy="225" r="140" fill="url(#glow_wald_b)" />
+  
+  <rect x="16" y="16" width="328" height="508" fill="none" stroke="#74c69d" stroke-width="1.8" opacity="0.85" />
+  <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#b7e4c7">TRANSCENDENTALIST REFLECTIONS</text>
+
+  <g transform="translate(180, 200)" stroke="#74c69d" fill="none">
+    <circle cx="0" cy="0" r="55" stroke-width="1.5" />
+    <path d="M 0 -45 Q -25 0 0 45 Q 25 0 0 -45" stroke-width="2" fill="#1c3020" />
+    <line x1="0" y1="-45" x2="0" y2="45" stroke-width="1.5" />
+  </g>
+
+  <text x="180" y="340" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="40" font-weight="900" letter-spacing="6" text-anchor="middle" fill="#ffffff">WALDEN</text>
+  <text x="180" y="435" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="#74c69d">HENRY DAVID THOREAU</text>
+
+</svg>

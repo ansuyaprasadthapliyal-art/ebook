@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-title" content="Liréa Books">
   <meta name="application-name" content="Liréa Books">
   <link rel="manifest" href="/manifest.json?v=5">
-  <script type="module" crossorigin src="/assets/admin-DW_EBUk0.js"></script>
+  <script type="module" crossorigin src="/assets/admin-DwNteIe8.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="stylesheet" crossorigin href="/assets/admin-CAg-2Yt2.css">
 </head>
@@ -346,7 +346,7 @@
               </div>
               <div class="admin-kpi-subtext">3 legal formats · 4 archives</div>
               <div class="admin-kpi-mini-preview">
-                <img src="/assets/book-focus-architecture-BRP2fnnb.jpg" alt="Preview" onerror="this.src='covers/book-paid-1.jpg'">
+                <img src="/assets/book-focus-architecture-C4mgiZBa.jpg" alt="Preview" onerror="this.src='covers/book-paid-1.jpg'">
               </div>
             </div>
 
@@ -1063,7 +1063,10 @@
     <!-- ========================================================
          MODAL 2: ADD NEW REAL BOOK EDITION
          ======================================================== -->
-    <div class="admin-modal-backdrop" id="admin-create-modal" hidden>
+    <!-- ========================================================
+         MODAL 1: CREATE NEW BOOK EDITION
+         ======================================================== -->
+    <div class="admin-modal-backdrop" id="admin-create-modal" style="display: none;" hidden>
       <div class="admin-modal-dialog small">
         <div class="admin-modal-form-header">
           <h3 class="admin-modal-title">Publish New Book Edition</h3>
@@ -1080,7 +1083,7 @@
           </div>
           <div class="admin-form-row">
             <div class="admin-form-group half">
-              <label for="book-category-input">Category / Genre</label>
+              <label for="book-category-input">Category</label>
               <select id="book-category-input" class="admin-form-input">
                 <option value="Psychology">Psychology</option>
                 <option value="Self-Help">Self-Help</option>
@@ -1106,13 +1109,136 @@
           </div>
           <div class="admin-modal-actions">
             <button type="button" class="admin-btn-pill-light" id="admin-batch-cancel">Cancel</button>
-            <button type="submit" class="admin-btn-pill-emerald">Publish Edition</button>
+            <button type="submit" class="admin-btn-pill-emerald" style="background: #10b981; color: white; font-weight: 700;">Publish Edition</button>
           </div>
         </form>
       </div>
     </div>
 
+    <!-- ========================================================
+         MODAL 2: EDIT BOOK & COVER ARTWORK
+         ======================================================== -->
+    <div class="admin-modal-backdrop" id="admin-edit-book-modal" style="display: none;" hidden>
+      <div class="admin-modal-dialog" style="max-width: 900px; width: 95vw; max-height: 92vh; display: flex; flex-direction: column; padding: 24px; background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: 16px; box-shadow: 0 25px 60px rgba(0,0,0,0.5);">
+        
+        <!-- Header -->
+        <div class="admin-modal-form-header" style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--admin-border);">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span id="edit-modal-badge" class="admin-tag-pill green" style="font-family: monospace; font-size: 0.75rem; letter-spacing: 0.5px;">EDITION</span>
+            <div>
+              <h3 class="admin-modal-title" style="margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--admin-text-main);">Edit Book &amp; Cover</h3>
+              <p style="font-size: 0.75rem; color: var(--admin-text-muted); margin: 0;">Update cover artwork, catalog details, pricing, and book description</p>
+            </div>
+          </div>
+          <button type="button" class="admin-modal-x" id="admin-edit-close-btn" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--admin-text-muted);">&times;</button>
+        </div>
+
+        <!-- Form -->
+        <form id="admin-edit-book-form" class="admin-modal-form" style="display: flex; gap: 24px; padding-top: 16px; overflow-y: auto; flex: 1; flex-wrap: wrap;">
+          
+          <!-- Left Column: Cover & Visual Identity -->
+          <div style="flex: 1; min-width: 270px; max-width: 310px; display: flex; flex-direction: column; gap: 12px;">
+            <div style="position: relative; width: 100%; aspect-ratio: 2/3; background: var(--admin-surface-subtle); border-radius: 12px; border: 1px solid var(--admin-border); overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.18);">
+              <img id="edit-cover-preview" src="/assets/book-focus-architecture-C4mgiZBa.jpg" alt="Cover Preview" style="width: 100%; height: 100%; object-fit: cover;">
+              <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); color: #10b981; font-weight: 700; font-size: 10px; padding: 2px 8px; border-radius: 4px; backdrop-filter: blur(4px);">Live Cover Preview</span>
+            </div>
+
+            <div class="admin-form-group">
+              <label for="edit-cover-url-input" style="font-size: 0.8rem; font-weight: 600;">Cover Artwork URL / Path *</label>
+              <input type="text" id="edit-cover-url-input" class="admin-form-input" style="font-family: monospace; font-size: 0.75rem;" placeholder="e.g. covers/bestseller-78.jpg or https://..." required>
+            </div>
+
+            <!-- Upload File -->
+            <div style="display: flex; gap: 8px;">
+              <label for="edit-cover-file-input" class="admin-btn-pill-light" style="flex: 1; text-align: center; cursor: pointer; font-size: 0.75rem; padding: 7px 10px; border-radius: 8px; background: var(--admin-surface-subtle); border: 1px solid var(--admin-border);">
+                Upload Local Cover
+              </label>
+              <input type="file" id="edit-cover-file-input" accept="image/*" style="display: none;">
+            </div>
+
+            <!-- Curated Alternative Editions -->
+            <div>
+              <label style="font-size: 0.75rem; font-weight: 600; color: var(--admin-text-muted); display: block; margin-bottom: 6px;">Select Alternate Cover:</label>
+              <div id="edit-cover-alternates-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
+                <!-- dynamic options populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Metadata & Details -->
+          <div style="flex: 2; min-width: 320px; display: flex; flex-direction: column; gap: 12px;">
+            <input type="hidden" id="edit-book-id">
+            
+            <div class="admin-form-group">
+              <label for="edit-book-title-input" style="font-size: 0.8rem; font-weight: 600;">Book Title *</label>
+              <input type="text" id="edit-book-title-input" class="admin-form-input" style="font-size: 0.95rem; font-weight: 600;" required>
+            </div>
+
+            <div class="admin-form-row" style="display: flex; gap: 12px;">
+              <div class="admin-form-group half" style="flex: 1;">
+                <label for="edit-book-author-input" style="font-size: 0.8rem; font-weight: 600;">Author *</label>
+                <input type="text" id="edit-book-author-input" class="admin-form-input" required>
+              </div>
+              <div class="admin-form-group half" style="flex: 1;">
+                <label for="edit-book-category-input" style="font-size: 0.8rem; font-weight: 600;">Category</label>
+                <select id="edit-book-category-input" class="admin-form-input">
+                  <option value="Classics">Classics</option>
+                  <option value="Psychology">Psychology</option>
+                  <option value="Self-Help">Self-Help</option>
+                  <option value="Philosophy &amp; Wisdom">Philosophy &amp; Wisdom</option>
+                  <option value="Finance &amp; Wealth">Finance &amp; Wealth</option>
+                  <option value="Productivity">Productivity</option>
+                  <option value="Sci-Fi">Science Fiction</option>
+                  <option value="Thriller">Thriller &amp; Horror</option>
+                  <option value="Romance">Romance</option>
+                  <option value="Historical">Historical</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="admin-form-row" style="display: flex; gap: 12px;">
+              <div class="admin-form-group" style="flex: 1;">
+                <label for="edit-book-price-input" style="font-size: 0.8rem; font-weight: 600;">Price / Tier</label>
+                <input type="text" id="edit-book-price-input" class="admin-form-input" placeholder="e.g. ₹149.00 or FREE">
+              </div>
+              <div class="admin-form-group" style="flex: 1;">
+                <label for="edit-book-pages-input" style="font-size: 0.8rem; font-weight: 600;">Page Count</label>
+                <input type="number" id="edit-book-pages-input" class="admin-form-input">
+              </div>
+              <div class="admin-form-group" style="flex: 1;">
+                <label for="edit-book-rating-input" style="font-size: 0.8rem; font-weight: 600;">Rating</label>
+                <input type="text" id="edit-book-rating-input" class="admin-form-input" placeholder="5.0">
+              </div>
+            </div>
+
+            <div class="admin-form-group">
+              <label for="edit-book-badge-input" style="font-size: 0.8rem; font-weight: 600;">Promotional Badge</label>
+              <input type="text" id="edit-book-badge-input" class="admin-form-input" placeholder="e.g. 50% OFF, FOUNDER EDITION, BESTSELLER">
+            </div>
+
+            <div class="admin-form-group" style="flex: 1;">
+              <label for="edit-book-desc-input" style="font-size: 0.8rem; font-weight: 600;">Description &amp; Synopsis *</label>
+              <textarea id="edit-book-desc-input" class="admin-form-input" rows="5" style="resize: vertical; font-size: 0.85rem; line-height: 1.5;" placeholder="Enter book synopsis and description..."></textarea>
+            </div>
+          </div>
+        </form>
+
+        <!-- Footer Actions -->
+        <div class="admin-modal-actions" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--admin-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <button type="button" class="admin-btn-pill-light" id="edit-book-copy-cmd-btn" style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem;">
+              <span>Copy CLI Sync Command</span>
+            </button>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="admin-btn-pill-light" id="admin-edit-cancel-btn">Cancel</button>
+            <button type="button" class="admin-btn-pill-emerald" id="admin-edit-save-btn" style="font-weight: 700; background: #10b981; color: white; padding: 8px 18px; border-radius: 8px;">Save Changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
+</div>
 
 </body>
 </html>

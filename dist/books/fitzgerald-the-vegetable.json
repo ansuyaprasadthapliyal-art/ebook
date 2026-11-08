@@ -1,0 +1,24 @@
+{
+  "id": "fitzgerald-the-vegetable",
+  "title": "The Vegetable: From President to Postman",
+  "author": "F. Scott Fitzgerald",
+  "year": 1923,
+  "category": "Jazz Age & Modernist Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/fitzgerald-the-vegetable.svg",
+  "coverUrl": "/covers/fitzgerald-the-vegetable.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Fitzgerald’s sharp, satirical comic play following Jerry Frost, an ordinary clerk who dreams of the White House and ends up happily delivering letters.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Act 1: The Living Room of Jerry Frost",
+      "paragraphs": [
+        "Jerry Frost sits in his armchair reading the evening paper. \"Any man can be President of the United States,\" he declares solemnly to his wife Charlotte, \"though personally, I would rather be a postman.\""
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

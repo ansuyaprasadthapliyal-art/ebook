@@ -1,0 +1,26 @@
+{
+  "id": "wilde-canterville-ghost",
+  "title": "The Canterville Ghost and Other Stories",
+  "author": "Oscar Wilde",
+  "year": 1887,
+  "category": "Gothic, Drama & Wit",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/wilde-canterville-ghost.svg",
+  "coverUrl": "/covers/wilde-canterville-ghost.svg",
+  "badge": "Titan Masterwork",
+  "desc": "An aristocratic English specter meets his match when a pragmatic American family buys Canterville Chase armed with stain remover and pillows.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Chapter 1: Bloodstains and Detergent",
+      "paragraphs": [
+        "When Mr. Hiram B. Otis, the American Minister, bought Canterville Chase, every one told him he was doing a very foolish thing, as there was no doubt at all that the place was haunted.",
+        "Mrs. Umney, the housekeeper, pointed to the hearth: \"That is the blood of Lady Eleanore de Canterville, who was murdered on that spot in 1575.\"",
+        "Washington Otis pulled out Pinkerton’s Champion Stain Remover: \"That is all nonsense,\" and scrubbed it out in thirty seconds."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

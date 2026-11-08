@@ -1,0 +1,25 @@
+{
+  "id": "orwell-coming-up-for-air",
+  "title": "Coming Up for Air",
+  "author": "George Orwell",
+  "year": 1939,
+  "category": "Dystopian & Political Classic",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/orwell-coming-up-for-air.svg",
+  "coverUrl": "/covers/orwell-coming-up-for-air.svg",
+  "badge": "Titan Masterwork",
+  "desc": "George Bowling escapes his dreary suburban routine to revisit his childhood fishing pond, only to find pre-WWII industrial dread and lost innocence.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Part 1: A New Set of False Teeth",
+      "paragraphs": [
+        "The idea really came to me the day I got my new false teeth. I remember the morning well—dull, raw, early January.",
+        "I was forty-five, fat, with an insurance inspector’s job and a mortgage in West Bletchley, but the smell of spring suddenly made me think of the huge carp in the pool at Binfield when I was a boy."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

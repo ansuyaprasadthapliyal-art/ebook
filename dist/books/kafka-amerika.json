@@ -1,0 +1,25 @@
+{
+  "id": "kafka-amerika",
+  "title": "Amerika (The Man Who Disappeared)",
+  "author": "Franz Kafka",
+  "year": 1927,
+  "category": "Existential & Surreal Fiction",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/kafka-amerika.svg",
+  "coverUrl": "/covers/kafka-amerika.svg",
+  "badge": "Titan Masterwork",
+  "desc": "Young Karl Rossmann is banished to the surreal, towering metropolis of New York, seeking fortune amid bizarre trials.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Chapter 1: The Stoker",
+      "paragraphs": [
+        "As Karl Rossmann, a poor boy of sixteen who had been packed off to America by his parents, stood on the liner slowly entering the harbour of New York, a sudden burst of sunshine seemed to illuminate the Statue of Liberty.",
+        "The arm with the sword rose up as if newly stretched aloft, and round the figure blew the free winds of high heaven."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

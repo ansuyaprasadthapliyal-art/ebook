@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 440" width="300" height="440">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2C2723" />
+      <stop offset="50%" stop-color="#1F1B18" />
+      <stop offset="100%" stop-color="#14110F" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5C07B" />
+      <stop offset="50%" stop-color="#C89745" />
+      <stop offset="100%" stop-color="#966432" />
+    </linearGradient>
+    <linearGradient id="spineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.4" />
+      <stop offset="40%" stop-color="#000000" stop-opacity="0.1" />
+      <stop offset="70%" stop-color="#FFFFFF" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Book Background -->
+  <rect x="0" y="0" width="300" height="440" rx="8" fill="url(#bgGrad)" />
+  
+  <!-- Outer Gold Border -->
+  <rect x="14" y="14" width="272" height="412" rx="4" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-opacity="0.6" />
+  <!-- Inner Border -->
+  <rect x="20" y="20" width="260" height="400" rx="2" fill="none" stroke="url(#goldGrad)" stroke-width="0.75" stroke-opacity="0.3" stroke-dasharray="4 2" />
+  
+  <!-- Seal Logo / Ornament -->
+  <circle cx="150" cy="140" r="36" fill="#B37D44" fill-opacity="0.15" stroke="url(#goldGrad)" stroke-width="1.5" />
+  <path d="M150 118 L155 132 L168 135 L158 144 L161 158 L150 150 L139 158 L142 144 L132 135 L145 132 Z" fill="url(#goldGrad)" />
+  
+  <!-- Header Text -->
+  <text x="150" y="70" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="11" letter-spacing="3" fill="#C89745" font-weight="600">LIRÉA MASTERWORK</text>
+  <line x1="80" y1="82" x2="220" y2="82" stroke="url(#goldGrad)" stroke-width="0.8" stroke-opacity="0.5" />
+  
+  <!-- Title Placeholders -->
+  <text x="150" y="230" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" fill="#FAF7F2">CLASSIC EDITION</text>
+  <text x="150" y="255" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" letter-spacing="2" fill="#C89745">ILLUSTRATED HERITAGE</text>
+  
+  <!-- Divider -->
+  <path d="M120 280 Q150 286 180 280" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.7" />
+  
+  <!-- Footer Tag -->
+  <text x="150" y="380" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" letter-spacing="2" fill="#8C827A">UNABRIDGED PUBLIC DOMAIN</text>
+  
+  <!-- Spine Shadow Overlay -->
+  <rect x="0" y="0" width="22" height="440" rx="8" fill="url(#spineGrad)" />
+</svg>

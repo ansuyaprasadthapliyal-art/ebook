@@ -1,0 +1,25 @@
+{
+  "id": "orwell-road-to-wigan-pier",
+  "title": "The Road to Wigan Pier",
+  "author": "George Orwell",
+  "year": 1937,
+  "category": "Dystopian & Political Classic",
+  "tier": "free",
+  "price": "₹0.00",
+  "cover": "/covers/orwell-road-to-wigan-pier.svg",
+  "coverUrl": "/covers/orwell-road-to-wigan-pier.svg",
+  "badge": "Titan Masterwork",
+  "desc": "A devastating social investigation into the harsh realities of Northern English coal miners, poverty, and the moral case for democratic socialism.",
+  "chapterCount": 1,
+  "chapters": [
+    {
+      "title": "Chapter 1: The Brookers’ Lodging House",
+      "paragraphs": [
+        "The first sound in the morning was the clumping of the mill-girls’ clogs down the cobbled street. Earlier than that it was dark, but the sound of iron clogs told you another day of toil had begun.",
+        "Down the mine, in conditions of heat, coal dust, and danger that middle-class Londoners could scarcely imagine, men bent double to feed the furnaces that powered the Empire."
+      ]
+    }
+  ],
+  "source": "Verified Public Domain Masterwork",
+  "_fullLoaded": true
+}

@@ -30111,3 +30111,66 @@ header.ph-navbar,
 [data-app-theme="obsidian-slate"] .lirea-ecom-trust-text p {
   color: #94a3b8;
 }
+
+
+/* ========================================================
+   FIGMA MEGAMART-STYLE DEAL BADGES & BAG BUTTONS
+   ======================================================== */
+.lirea-ecom-badge-discount {
+  background: #0284c7;
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+}
+.lirea-ecom-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.lirea-ecom-btn-bag {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.65rem;
+  background: #0284c7;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.82rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.lirea-ecom-btn-bag:hover {
+  background: #0369a1;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+  transform: translateY(-1px);
+}
+.lirea-ecom-btn-preview {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.65rem;
+  background: transparent;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.82rem;
+  border: 1px solid #cbd5e1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-btn-preview,
+[data-app-theme="obsidian-slate"] .lirea-ecom-btn-preview {
+  color: #94a3b8;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+.lirea-ecom-btn-preview:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+[data-app-theme="midnight-nebula"] .lirea-ecom-btn-preview:hover,
+[data-app-theme="obsidian-slate"] .lirea-ecom-btn-preview:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+}

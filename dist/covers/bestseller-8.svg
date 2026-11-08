@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    
+    <linearGradient id="bgGrad_wotw" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0814" />
+      <stop offset="50%" stop-color="#170c1e" />
+      <stop offset="100%" stop-color="#260f15" />
+    </linearGradient>
+    <linearGradient id="accentGrad_wotw" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff5722" />
+      <stop offset="50%" stop-color="#ff9800" />
+      <stop offset="100%" stop-color="#ffd54f" />
+    </linearGradient>
+    <radialGradient id="glow_wotw" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#ff5722" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0a0814" stop-opacity="0" />
+    </radialGradient>
+  
+    <linearGradient id="heatRay" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="25%" stop-color="#ffd54f" />
+      <stop offset="60%" stop-color="#ff3d00" />
+      <stop offset="100%" stop-color="#ff0000" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bgGrad_wotw)" />
+  <circle cx="200" cy="220" r="150" fill="url(#glow_wotw)" />
+
+  <rect x="18" y="18" width="364" height="564" fill="none" stroke="#ff5722" stroke-width="1.8" opacity="0.85" />
+  <rect x="24" y="24" width="352" height="552" fill="none" stroke="#ffd54f" stroke-width="0.8" opacity="0.4" />
+
+  <text x="200" y="58" font-family="'Cinzel', Georgia, serif" font-size="9.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#ffd54f">
+    SPECULATIVE MASTERPIECE • FOLIO EDITION
+  </text>
+  <line x1="80" y1="70" x2="320" y2="70" stroke="#ff5722" stroke-width="0.8" opacity="0.5" />
+
+  <!-- Giant Martian Tripod War Machine in Silhouette -->
+  <g transform="translate(200, 190)">
+    <!-- Heat Ray Beam firing into Thames -->
+    <polygon points="0,-10 140,110 90,110" fill="url(#heatRay)" opacity="0.85" />
+
+    <!-- Hood / Cowl of the Fighting Machine -->
+    <path d="M -30 -30 Q 0 -55 30 -30 Q 38 -15 25 5 Q 0 15 -25 5 Q -38 -15 -30 -30 Z" fill="#2d1b28" stroke="#ff5722" stroke-width="2" />
+    <!-- Glowing Tentacle Heat Ray Projector -->
+    <ellipse cx="0" cy="-12" rx="12" ry="6" fill="#ffd54f" />
+    <!-- Three Articulated Steel Legs -->
+    <path d="M -25 0 Q -70 60 -110 115" stroke="#ff5722" stroke-width="3" fill="none" />
+    <path d="M 0 5 Q 10 65 30 115" stroke="#ff5722" stroke-width="2.5" fill="none" opacity="0.75" />
+    <path d="M 25 0 Q 75 55 125 115" stroke="#ff5722" stroke-width="3" fill="none" />
+    <!-- Joint Rivets -->
+    <circle cx="-50" cy="35" r="4" fill="#ffd54f" />
+    <circle cx="50" cy="35" r="4" fill="#ffd54f" />
+  </g>
+
+  <!-- Victorian London River Thames Silhouette -->
+  <path d="M 24 300 Q 120 290 200 300 T 376 295 L 376 308 L 24 308 Z" fill="#120614" />
+  <!-- Big Ben Clock Tower Spire Silhouette -->
+  <polygon points="80,300 85,250 88,230 90,250 95,300" fill="#120614" stroke="#ff5722" stroke-width="0.8" />
+
+  <!-- Title -->
+  <text x="200" y="360" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="24" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#ffffff">
+    THE WAR OF
+  </text>
+  <text x="200" y="398" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="30" font-weight="900" letter-spacing="4" text-anchor="middle" fill="#ffd54f">
+    THE WORLDS
+  </text>
+
+  <line x1="90" y1="428" x2="310" y2="428" stroke="#ff5722" stroke-width="1.2" opacity="0.6" />
+
+  <text x="200" y="475" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" letter-spacing="3" text-anchor="middle" fill="url(#accentGrad_wotw)">
+    H. G. WELLS
+  </text>
+  <text x="200" y="505" font-family="'Inter', sans-serif" font-size="8.5" font-weight="600" letter-spacing="2" text-anchor="middle" fill="#ffffff" opacity="0.7">
+    THE ORIGINAL ALIEN INVASION NOVEL • 1898
+  </text>
+
+  <circle cx="200" cy="540" r="6" fill="#ff5722" />
+</svg>
