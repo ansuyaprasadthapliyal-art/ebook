@@ -765,6 +765,7 @@
   </footer>
 
   <!-- Book Catalogs -->
+  <script src="/books/pdp_catalog_micro.js"></script>
   <script src="/books/free_paid_catalog.js"></script>
   <script src="/books/titan_authors_catalog.js"></script>
   <script src="/books/bestsellers_100_catalog.js"></script>
@@ -806,8 +807,13 @@
         var category = (raw.category || defaultCategory || 'Classics').toLowerCase();
         var badge = raw.rankBadge || raw.badge || 'Curated Edition';
 
+        var micro = window.__LIREA_MICRO_CATALOG || {};
+        var microBook = micro[id] || {};
+        var slug = raw.slug || microBook.slug || id;
+
         MASTER_CATALOG.push({
           id: id,
+          slug: slug,
           title: title,
           author: author,
           category: category,
@@ -839,6 +845,15 @@
       CORE_FOUNDER_BOOKS.forEach(function(b) {
         addCatalogBook(b, b.tier, b.category);
       });
+
+      // Priority 1.5: Unified Master Micro-Catalog
+      try {
+        if (window.__LIREA_MICRO_CATALOG) {
+          Object.values(window.__LIREA_MICRO_CATALOG).forEach(function(b) {
+            addCatalogBook(b, b.tier || 'paid', b.category || 'classics');
+          });
+        }
+      } catch (_) {}
 
       // Priority 2: Ingest from all verified loaded global catalogs (covers 100% on disk)
       try {
@@ -1017,15 +1032,16 @@
           var cleanTitle = (b.title || '').replace(/"/g, '&quot;');
           var cleanAuthor = (b.author || '').replace(/"/g, '&quot;');
 
-          return '<article class="browse-card" data-book-id="' + b.id + '" onclick="if(!event.target.closest(\'button, a\')) window.location.href=\'/book.html?id=\' + encodeURIComponent(\'' + b.id + '\');" style="cursor:pointer;">' +
-            '<a href="/book.html?id=' + encodeURIComponent(b.id) + '" class="browse-card-cover-wrap" style="text-decoration:none;">' +
+          var targetSlug = b.slug || b.id;
+          return '<article class="browse-card" data-book-id="' + targetSlug + '" onclick="if(!event.target.closest(\'button, a\')) window.location.href=\'/book.html?id=\' + encodeURIComponent(\'' + targetSlug + '\');" style="cursor:pointer;">' +
+            '<a href="/book.html?id=' + encodeURIComponent(targetSlug) + '" class="browse-card-cover-wrap" style="text-decoration:none;">' +
               '<span class="browse-card-badge">' + (b.badge || 'Classic') + '</span>' +
               '<span class="browse-card-price ' + (isPaid ? 'paid' : '') + '">' + (b.price || 'FREE') + '</span>' +
               '<img src="' + coverSrc + '" alt="' + cleanTitle + '" class="browse-card-cover" loading="lazy" onerror="this.onerror=null;this.src=\'/logo-seal.svg?v=3\';">' +
             '</a>' +
             '<div class="browse-card-body">' +
               '<div class="browse-card-rating">★ ' + (b.rating || 4.8).toFixed(1) + '</div>' +
-              '<h3 class="browse-card-title" title="' + cleanTitle + '"><a href="/book.html?id=' + encodeURIComponent(b.id) + '" style="color:inherit;text-decoration:none;">' + b.title + '</a></h3>' +
+              '<h3 class="browse-card-title" title="' + cleanTitle + '"><a href="/book.html?id=' + encodeURIComponent(targetSlug) + '" style="color:inherit;text-decoration:none;">' + b.title + '</a></h3>' +
               '<div class="browse-card-author" title="' + cleanAuthor + '">By ' + b.author + '</div>' +
               '<div class="browse-card-actions">' +
                 '<a href="/book.html?id=' + encodeURIComponent(b.id) + '" class="btn-tactile btn-tactile-obsidian tactile-sm" style="flex:1;display:grid;">' +

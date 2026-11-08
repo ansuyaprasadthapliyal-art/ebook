@@ -1089,11 +1089,17 @@
     (function() {
       try {
         var p = new URLSearchParams(window.location.search);
-        var rawId = p.get('id') || 'book-focus-architecture';
+        var rawId = p.get('id') || 'the-attention-advantage';
         var aliases = window.__LIREA_BOOK_ALIASES || {};
         var id = aliases[rawId] || rawId;
         var catalog = window.__LIREA_MICRO_CATALOG || {};
-        var book = catalog[id] || null;
+        var book = catalog[id] || catalog[rawId] || null;
+        if (!book && typeof Object.values === 'function') {
+          var allEntries = Object.values(catalog);
+          book = allEntries.find(function(b) {
+            return b.slug === rawId || b.id === rawId || b.slug === id || b.id === id;
+          }) || null;
+        }
 
         // Check user session edits & custom local edits
         try {
@@ -1782,10 +1788,32 @@
 
       // 3. Find Book
       var activePreloaded = window.__LIREA_ACTIVE_BOOK;
-      var book = (activePreloaded && activePreloaded.id === currentId) ? activePreloaded : ALL_BOOKS.find(function(b) { return b.id === currentId; });
-      if (!book && window.__LIREA_MICRO_CATALOG && window.__LIREA_MICRO_CATALOG[currentId]) {
-        book = window.__LIREA_MICRO_CATALOG[currentId];
+      var catalog = window.__LIREA_MICRO_CATALOG || {};
+      var aliases = window.__LIREA_BOOK_ALIASES || {};
+      var resolvedId = aliases[currentId] || currentId;
+
+      var book = null;
+      if (activePreloaded && (activePreloaded.id === currentId || activePreloaded.slug === currentId || activePreloaded.id === resolvedId || activePreloaded.slug === resolvedId)) {
+        book = activePreloaded;
       }
+
+      if (!book) {
+        book = catalog[resolvedId] || catalog[currentId] || null;
+      }
+
+      if (!book && ALL_BOOKS.length > 0) {
+        book = ALL_BOOKS.find(function(b) {
+          return b.id === currentId || b.id === resolvedId || b.slug === currentId || b.slug === resolvedId;
+        }) || null;
+      }
+
+      if (!book && typeof Object.values === 'function') {
+        var allEntries = Object.values(catalog);
+        book = allEntries.find(function(b) {
+          return b.slug === currentId || b.id === currentId || b.slug === resolvedId || b.id === resolvedId;
+        }) || null;
+      }
+
       if (!book && currentId) {
         // Fetch book JSON dynamically from server if not preloaded in catalog memory
         try {
@@ -1800,13 +1828,23 @@
         } catch (_) {}
       }
 
-      if (!book && (!currentId || currentId === 'book-focus-architecture')) {
-        book = ALL_BOOKS.find(function(b) { return b.id === 'book-focus-architecture'; }) || ALL_BOOKS[0];
+      if (!book && (!currentId || currentId === 'book-focus-architecture' || currentId === 'the-attention-advantage')) {
+        book = catalog['the-attention-advantage'] || catalog['book-focus-architecture'] || ALL_BOOKS.find(function(b) { return b.id === 'book-focus-architecture'; });
       }
-      if (!book && ALL_BOOKS.length > 0) {
-        book = ALL_BOOKS.find(function(b) { return b.id === currentId; }) || ALL_BOOKS[0];
+
+      if (!book) {
+        // NEVER silently fallback to ALL_BOOKS[0]! Render clean, elegant 404 state.
+        var pdpMain = document.getElementById('pdp-main-content') || document.querySelector('main');
+        if (pdpMain) {
+          pdpMain.innerHTML = '<div style="max-width:720px;margin:80px auto;text-align:center;padding:48px 24px;background:#ffffff;border-radius:24px;box-shadow:0 20px 40px rgba(0,0,0,0.06);border:1px solid #e2e8f0;">' +
+            '<div style="font-size:3.5rem;margin-bottom:16px;">📚</div>' +
+            '<h1 style="font-family:\'Playfair Display\',serif;font-size:2rem;color:#0f172a;margin-bottom:12px;">Edition Not Found</h1>' +
+            '<p style="color:#64748b;font-size:1rem;line-height:1.6;margin-bottom:28px;">We could not locate an edition matching &ldquo;<strong>' + (currentId || '').replace(/</g, '&lt;') + '</strong>&rdquo; in the sanctuary archives.</p>' +
+            '<a href="/browse.html" style="display:inline-block;padding:14px 32px;background:#059669;color:#ffffff;text-decoration:none;font-weight:700;border-radius:9999px;box-shadow:0 10px 20px rgba(5,150,105,0.25);">Explore All 633 Masterworks →</a>' +
+          '</div>';
+        }
+        return;
       }
-      if (!book) return;
 
       // 4. Update Document Title
       document.title = book.title + ' — Liréa Books';

@@ -8,6 +8,7 @@ export function init3DBookCarousel() {
   const curatedBooks = [
     {
       id: 'book-focus-architecture',
+      slug: 'the-attention-advantage',
       title: 'The Attention Advantage',
       author: 'Shivam Thapliyal',
       tier: 'author_special',
@@ -18,6 +19,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-1',
+      slug: 'the-great-gatsby',
       title: 'The Great Gatsby',
       author: 'F. Scott Fitzgerald',
       tier: 'paid',
@@ -28,6 +30,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-30',
+      slug: 'think-and-grow-rich',
       title: 'Think and Grow Rich',
       author: 'Napoleon Hill',
       tier: 'paid',
@@ -38,6 +41,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-155',
+      slug: 'the-adventures-of-sherlock-holmes',
       title: 'The Adventures of Sherlock Holmes',
       author: 'Sir Arthur Conan Doyle',
       tier: 'paid',
@@ -48,6 +52,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-85',
+      slug: 'siddhartha',
       title: 'Siddhartha',
       author: 'Hermann Hesse',
       tier: 'paid',
@@ -58,6 +63,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-47',
+      slug: 'the-richest-man-in-babylon',
       title: 'The Richest Man in Babylon',
       author: 'George S. Clason',
       tier: 'paid',
@@ -68,6 +74,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-78',
+      slug: 'the-art-of-war',
       title: 'The Art of War',
       author: 'Sun Tzu',
       tier: 'free',
@@ -78,6 +85,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-76',
+      slug: 'meditations',
       title: 'Meditations',
       author: 'Marcus Aurelius',
       tier: 'paid',
@@ -88,6 +96,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-67',
+      slug: 'the-time-machine',
       title: 'The Time Machine',
       author: 'H. G. Wells',
       tier: 'free',
@@ -98,6 +107,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-103',
+      slug: 'the-count-of-monte-cristo',
       title: 'The Count of Monte Cristo',
       author: 'Alexandre Dumas',
       tier: 'free',
@@ -108,6 +118,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-297',
+      slug: 'the-bhagavad-gita',
       title: 'The Bhagavad Gita',
       author: 'Edwin Arnold / Vyasa',
       tier: 'free',
@@ -118,6 +129,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-48',
+      slug: 'as-a-man-thinketh',
       title: 'As a Man Thinketh',
       author: 'James Allen',
       tier: 'paid',
@@ -128,6 +140,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-23',
+      slug: 'frankenstein',
       title: 'Frankenstein',
       author: 'Mary Shelley',
       tier: 'free',
@@ -138,6 +151,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-24',
+      slug: 'dracula',
       title: 'Dracula',
       author: 'Bram Stoker',
       tier: 'free',
@@ -148,6 +162,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-283',
+      slug: 'beyond-good-and-evil',
       title: 'Beyond Good and Evil',
       author: 'Friedrich Nietzsche',
       tier: 'free',
@@ -158,6 +173,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-22',
+      slug: 'the-picture-of-dorian-gray',
       title: 'The Picture of Dorian Gray',
       author: 'Oscar Wilde',
       tier: 'free',
@@ -168,6 +184,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-117',
+      slug: 'the-metamorphosis',
       title: 'The Metamorphosis',
       author: 'Franz Kafka',
       tier: 'free',
@@ -178,6 +195,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-80',
+      slug: 'the-prince',
       title: 'The Prince',
       author: 'Niccolò Machiavelli',
       tier: 'free',
@@ -188,6 +206,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-18',
+      slug: 'war-and-peace',
       title: 'War and Peace',
       author: 'Leo Tolstoy',
       tier: 'free',
@@ -198,6 +217,7 @@ export function init3DBookCarousel() {
     },
     {
       id: 'bestseller-26',
+      slug: 'the-science-of-getting-rich',
       title: 'The Science of Getting Rich',
       author: 'Wallace D. Wattles',
       tier: 'paid',
@@ -233,7 +253,8 @@ export function init3DBookCarousel() {
         window.__lireaNavigatingToPdp = true;
         try {
           sessionStorage.setItem('lirea_pdp_preview', JSON.stringify({
-            id: book.id,
+            id: book.slug || book.id,
+            canonicalId: book.id,
             title: book.title,
             author: book.author,
             cover: book.cover,
@@ -242,7 +263,8 @@ export function init3DBookCarousel() {
             tier: book.tier || (book.price === 'FREE' ? 'free' : 'paid')
           }));
         } catch (_) {}
-        const targetUrl = `/book.html?id=${encodeURIComponent(book.id)}`;
+        const targetSlug = book.slug || book.id;
+        const targetUrl = `/book.html?id=${encodeURIComponent(targetSlug)}`;
         console.log('[3D Carousel] Navigating to product description with instant preview:', book.title, targetUrl);
         window.location.href = targetUrl;
         setTimeout(() => { window.__lireaNavigatingToPdp = false; }, 3000);

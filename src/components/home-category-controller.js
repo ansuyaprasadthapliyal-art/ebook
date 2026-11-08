@@ -3,6 +3,8 @@
  * Powers dynamic category shelves, "View All" expanders, and category pill navigation on desktop.
  */
 
+import REAL_BOOKS_CATALOG from '../admin/real_books_catalog_data.js';
+
 export function initHomeCategories() {
   if (typeof document === 'undefined') return;
 
@@ -91,43 +93,23 @@ export function initHomeCategories() {
       });
     };
 
-    // 1. Founder Masterpiece
-    add({
-      id: 'book-focus-architecture',
-      title: 'The Attention Advantage',
-      author: 'Shivam Thapliyal',
-      category: 'Psychology & Focus',
-      cover: '/covers/book-focus-architecture.jpg?v=prev2',
-      rating: 5.0,
-      tier: 'paid',
-      price: 399,
-      origPrice: 799,
-      badge: 'FOUNDER EDITION',
-      desc: 'Reclaim your focus, master your biological prime time, and build cognitive sovereignty.'
-    });
+    // 1. Master Curated Catalog (Primary Truth)
+    if (typeof REAL_BOOKS_CATALOG !== 'undefined' && Array.isArray(REAL_BOOKS_CATALOG) && REAL_BOOKS_CATALOG.length > 0) {
+      REAL_BOOKS_CATALOG.forEach(b => add(b, b.tier || 'paid'));
+    }
 
-    // 2. Catalogs
+    // 2. Micro-Catalog (Fast Window Cache)
+    if (typeof window !== 'undefined' && window.__LIREA_MICRO_CATALOG) {
+      Object.values(window.__LIREA_MICRO_CATALOG).forEach(b => add(b, b.tier || 'paid'));
+    }
+
+    // 3. Fallback Legacy Global Arrays
     if (typeof window !== 'undefined') {
       if (window.PAID_BOOKS_CATALOG && Array.isArray(window.PAID_BOOKS_CATALOG)) {
         window.PAID_BOOKS_CATALOG.forEach(b => add(b, 'paid'));
       }
       if (window.FREE_BOOKS_CATALOG && Array.isArray(window.FREE_BOOKS_CATALOG)) {
         window.FREE_BOOKS_CATALOG.forEach(b => add(b, 'free'));
-      }
-      if (window.BESTSELLER_100_BOOKS && Array.isArray(window.BESTSELLER_100_BOOKS)) {
-        window.BESTSELLER_100_BOOKS.forEach(b => add(b, b.tier || 'paid'));
-      }
-      if (window.TRENDING_100_BOOKS && Array.isArray(window.TRENDING_100_BOOKS)) {
-        window.TRENDING_100_BOOKS.forEach(b => add(b, 'free'));
-      }
-      if (window.NEW_100_BESTSELLERS_CATALOG && Array.isArray(window.NEW_100_BESTSELLERS_CATALOG)) {
-        window.NEW_100_BESTSELLERS_CATALOG.forEach(b => add(b, 'paid'));
-      }
-      if (window.TITAN_AUTHORS_CATALOG && Array.isArray(window.TITAN_AUTHORS_CATALOG)) {
-        window.TITAN_AUTHORS_CATALOG.forEach(b => add(b, 'free'));
-      }
-      if (window.ILLUSTRATED_100_BOOKS && Array.isArray(window.ILLUSTRATED_100_BOOKS)) {
-        window.ILLUSTRATED_100_BOOKS.forEach(b => add(b, 'free'));
       }
     }
 
@@ -158,8 +140,10 @@ export function initHomeCategories() {
     const badgeStyle = isFree ? 'background:#059669;color:#fff;' : (b.id === 'book-focus-architecture' ? 'background:#7c3aed;color:#fff;' : '');
     const priceCurrentStyle = isFree ? 'color:#059669;font-weight:800;' : '';
     const savePillStyle = isFree ? 'background:#ecfdf5;color:#047857;' : '';
+    const targetSlug = b.slug || b.id;
     const previewData = encodeURIComponent(JSON.stringify({
-      id: b.id,
+      id: targetSlug,
+      canonicalId: b.id,
       title: b.title,
       author: b.author,
       cover: b.cover,
@@ -169,7 +153,7 @@ export function initHomeCategories() {
     }));
 
     return `
-      <div class="lirea-ecom-card group" data-book-id="${b.id}" data-preview-enc="${previewData}" onclick="if (window.__lireaNavigateFromEnc) window.__lireaNavigateFromEnc(this); else window.location.href='/book.html?id=' + encodeURIComponent('${b.id}');">
+      <div class="lirea-ecom-card group" data-book-id="${targetSlug}" data-preview-enc="${previewData}" onclick="if (window.__lireaNavigateFromEnc) window.__lireaNavigateFromEnc(this); else window.location.href='/book.html?id=' + encodeURIComponent('${targetSlug}');">
         <div class="lirea-ecom-card-badge ${isFree ? 'lirea-ecom-badge-free' : 'lirea-ecom-badge-discount'}" style="${badgeStyle}">
           ${b.badge}
         </div>
@@ -193,17 +177,17 @@ export function initHomeCategories() {
             <span class="lirea-ecom-save-pill" style="${savePillStyle}">${b.savePill}</span>
           </div>
           ${isFree ? `
-            <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); window.location.href='/?book=' + encodeURIComponent('${b.id}');">
+            <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); window.location.href='/?book=' + encodeURIComponent('${targetSlug}');">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
               <span>Read Free</span>
             </button>
           ` : `
             <div class="lirea-ecom-btn-row">
-              <button type="button" class="lirea-ecom-btn-bag" onclick="event.stopPropagation(); if (window.__lireaNavigateFromEnc) window.__lireaNavigateFromEnc(this.closest('.lirea-ecom-card')); else window.location.href='/book.html?id=' + encodeURIComponent('${b.id}');">
+              <button type="button" class="lirea-ecom-btn-bag" onclick="event.stopPropagation(); if (window.__lireaNavigateFromEnc) window.__lireaNavigateFromEnc(this.closest('.lirea-ecom-card')); else window.location.href='/book.html?id=' + encodeURIComponent('${targetSlug}');">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                 <span>Buy Edition</span>
               </button>
-              <button type="button" class="lirea-ecom-btn-preview" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('${b.id}', 1); else window.location.href='/?book=' + encodeURIComponent('${b.id}');">
+              <button type="button" class="lirea-ecom-btn-preview" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('${targetSlug}', 1); else window.location.href='/?book=' + encodeURIComponent('${targetSlug}');">
                 <span>Preview</span>
               </button>
             </div>

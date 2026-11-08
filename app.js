@@ -6607,16 +6607,25 @@ async function openBookInReader(bookOrId, targetPageNum = null) {
 
   if (!book && bookId) {
     let resolvedId = bookId;
-    if (typeof window !== 'undefined' && window.__lireaBookAliases && window.__lireaBookAliases[resolvedId]) {
-      resolvedId = window.__lireaBookAliases[resolvedId];
+    if (typeof window !== 'undefined') {
+      const aliases = window.__LIREA_BOOK_ALIASES || window.__lireaBookAliases || {};
+      if (aliases[resolvedId]) resolvedId = aliases[resolvedId];
     }
-    book = (typeof libraryBooks !== 'undefined' ? (libraryBooks.find(b => b.id === resolvedId) || libraryBooks.find(b => b.id === bookId)) : null);
+    if (typeof window !== 'undefined' && window.__LIREA_MICRO_CATALOG) {
+      book = window.__LIREA_MICRO_CATALOG[resolvedId] || window.__LIREA_MICRO_CATALOG[bookId] || null;
+      if (!book) {
+        book = Object.values(window.__LIREA_MICRO_CATALOG).find(b => b.slug === resolvedId || b.slug === bookId || b.id === resolvedId || b.id === bookId) || null;
+      }
+    }
+    if (!book && typeof libraryBooks !== 'undefined') {
+      book = libraryBooks.find(b => b.id === resolvedId || b.slug === resolvedId || b.id === bookId || b.slug === bookId) || null;
+    }
     if (!book && typeof window !== 'undefined') {
-      book = (window.MANGA_COMICS_100_BOOKS || []).find(b => b.id === bookId) ||
-             (window.FREE_PAID_BOOKS_COLLECTION || []).find(b => b.id === bookId) ||
-             (window.BESTSELLER_100_BOOKS || []).find(b => b.id === bookId) ||
-             (window.ILLUSTRATED_100_BOOKS || []).find(b => b.id === bookId) ||
-             (window.TRENDING_100_BOOKS || []).find(b => b.id === bookId);
+      book = (window.MANGA_COMICS_100_BOOKS || []).find(b => b.id === bookId || b.slug === bookId) ||
+             (window.FREE_PAID_BOOKS_COLLECTION || []).find(b => b.id === bookId || b.slug === bookId) ||
+             (window.BESTSELLER_100_BOOKS || []).find(b => b.id === bookId || b.slug === bookId) ||
+             (window.ILLUSTRATED_100_BOOKS || []).find(b => b.id === bookId || b.slug === bookId) ||
+             (window.TRENDING_100_BOOKS || []).find(b => b.id === bookId || b.slug === bookId);
     }
   }
 
@@ -15835,20 +15844,10 @@ window.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const targetBookParam = urlParams.get('book') || urlParams.get('open');
     if (targetBookParam) {
-      const cleanParam = targetBookParam.toLowerCase().trim();
-      const matchedBook = libraryBooks.find(b => 
-        !isBookQuarantined(b) && (
-          b.id === cleanParam || 
-          b.id === `book-${cleanParam}` || 
-          (b.title && b.title.toLowerCase().includes(cleanParam))
-        )
-      );
-      if (matchedBook) {
-        const pageParam = parseInt(urlParams.get('page'), 10);
-        setTimeout(() => {
-          openBookInReader(matchedBook.id, isNaN(pageParam) ? null : pageParam);
-        }, 120);
-      }
+      const pageParam = parseInt(urlParams.get('page'), 10);
+      setTimeout(() => {
+        openBookInReader(targetBookParam, isNaN(pageParam) ? null : pageParam);
+      }, 120);
     }
   } catch (err) {
     console.warn('URL auto-open check:', err);

@@ -15,7 +15,8 @@ export default [
     "sku": "LIR-1001",
     "isbn": "978-1-950000-001-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-great-gatsby"
   },
   {
     "id": "bestseller-10",
@@ -33,7 +34,8 @@ export default [
     "sku": "LIR-1010",
     "isbn": "978-1-950000-010-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-island-of-doctor-moreau"
   },
   {
     "id": "bestseller-101",
@@ -51,7 +53,8 @@ export default [
     "sku": "LIR-1051",
     "isbn": "978-1-950000-051-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "ulysses"
   },
   {
     "id": "bestseller-102",
@@ -69,7 +72,8 @@ export default [
     "sku": "LIR-1052",
     "isbn": "978-1-950000-052-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "madame-bovary"
   },
   {
     "id": "bestseller-103",
@@ -87,7 +91,8 @@ export default [
     "sku": "LIR-1053",
     "isbn": "978-1-950000-053-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-count-of-monte-cristo"
   },
   {
     "id": "bestseller-104",
@@ -105,7 +110,8 @@ export default [
     "sku": "LIR-1054",
     "isbn": "978-1-950000-054-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "les-mis-rables"
   },
   {
     "id": "bestseller-105",
@@ -123,7 +129,8 @@ export default [
     "sku": "LIR-1055",
     "isbn": "978-1-950000-055-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "pride-and-prejudice"
   },
   {
     "id": "bestseller-106",
@@ -141,7 +148,8 @@ export default [
     "sku": "LIR-1056",
     "isbn": "978-1-950000-056-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "sense-and-sensibility"
   },
   {
     "id": "bestseller-107",
@@ -159,7 +167,8 @@ export default [
     "sku": "LIR-1057",
     "isbn": "978-1-950000-057-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "emma"
   },
   {
     "id": "bestseller-108",
@@ -177,7 +186,8 @@ export default [
     "sku": "LIR-1058",
     "isbn": "978-1-950000-058-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "great-expectations"
   },
   {
     "id": "bestseller-109",
@@ -195,7 +205,8 @@ export default [
     "sku": "LIR-1059",
     "isbn": "978-1-950000-059-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-tale-of-two-cities"
   },
   {
     "id": "bestseller-11",
@@ -213,7 +224,8 @@ export default [
     "sku": "LIR-1011",
     "isbn": "978-1-950000-011-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "twenty-thousand-leagues-under-the-sea"
   },
   {
     "id": "bestseller-110",
@@ -231,7 +243,8 @@ export default [
     "sku": "LIR-1060",
     "isbn": "978-1-950000-060-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "david-copperfield"
   },
   {
     "id": "bestseller-111",
@@ -249,7 +262,8 @@ export default [
     "sku": "LIR-1061",
     "isbn": "978-1-950000-061-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "oliver-twist"
   },
   {
     "id": "bestseller-112",
@@ -267,7 +281,8 @@ export default [
     "sku": "LIR-1062",
     "isbn": "978-1-950000-062-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-christmas-carol"
   },
   {
     "id": "bestseller-113",
@@ -285,7 +300,8 @@ export default [
     "sku": "LIR-1063",
     "isbn": "978-1-950000-063-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "moby-dick"
   },
   {
     "id": "bestseller-114",
@@ -303,7 +319,8 @@ export default [
     "sku": "LIR-1064",
     "isbn": "978-1-950000-064-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-odyssey"
   },
   {
     "id": "bestseller-115",
@@ -321,7 +338,8 @@ export default [
     "sku": "LIR-1065",
     "isbn": "978-1-950000-065-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-iliad"
   },
   {
     "id": "bestseller-116",
@@ -339,7 +357,8 @@ export default [
     "sku": "LIR-1066",
     "isbn": "978-1-950000-066-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-divine-comedy-inferno"
   },
   {
     "id": "bestseller-117",
@@ -357,7 +376,8 @@ export default [
     "sku": "LIR-1067",
     "isbn": "978-1-950000-067-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-metamorphosis"
   },
   {
     "id": "bestseller-118",
@@ -375,7 +395,8 @@ export default [
     "sku": "LIR-1068",
     "isbn": "978-1-950000-068-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-sun-also-rises"
   },
   {
     "id": "bestseller-119",
@@ -393,7 +414,8 @@ export default [
     "sku": "LIR-1069",
     "isbn": "978-1-950000-069-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "for-whom-the-bell-tolls"
   },
   {
     "id": "bestseller-12",
@@ -411,7 +433,8 @@ export default [
     "sku": "LIR-1012",
     "isbn": "978-1-950000-012-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "journey-to-the-center-of-the-earth"
   },
   {
     "id": "bestseller-120",
@@ -429,7 +452,8 @@ export default [
     "sku": "LIR-1070",
     "isbn": "978-1-950000-070-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-farewell-to-arms"
   },
   {
     "id": "bestseller-121",
@@ -447,7 +471,8 @@ export default [
     "sku": "LIR-1071",
     "isbn": "978-1-950000-071-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-sound-and-the-fury"
   },
   {
     "id": "bestseller-122",
@@ -465,7 +490,8 @@ export default [
     "sku": "LIR-1072",
     "isbn": "978-1-950000-072-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "as-i-lay-dying"
   },
   {
     "id": "bestseller-123",
@@ -483,7 +509,8 @@ export default [
     "sku": "LIR-1073",
     "isbn": "978-1-950000-073-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-red-and-the-black"
   },
   {
     "id": "bestseller-124",
@@ -501,7 +528,8 @@ export default [
     "sku": "LIR-1074",
     "isbn": "978-1-950000-074-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "middlemarch"
   },
   {
     "id": "bestseller-125",
@@ -519,7 +547,8 @@ export default [
     "sku": "LIR-1075",
     "isbn": "978-1-950000-075-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "silas-marner"
   },
   {
     "id": "bestseller-126",
@@ -537,7 +566,8 @@ export default [
     "sku": "LIR-1076",
     "isbn": "978-1-950000-076-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-death-of-ivan-ilyich"
   },
   {
     "id": "bestseller-127",
@@ -555,7 +585,8 @@ export default [
     "sku": "LIR-1077",
     "isbn": "978-1-950000-077-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "resurrection"
   },
   {
     "id": "bestseller-128",
@@ -573,7 +604,8 @@ export default [
     "sku": "LIR-1078",
     "isbn": "978-1-950000-078-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "notes-from-underground"
   },
   {
     "id": "bestseller-129",
@@ -591,7 +623,8 @@ export default [
     "sku": "LIR-1079",
     "isbn": "978-1-950000-079-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-idiot"
   },
   {
     "id": "bestseller-13",
@@ -609,7 +642,8 @@ export default [
     "sku": "LIR-1013",
     "isbn": "978-1-950000-013-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-moonstone"
   },
   {
     "id": "bestseller-130",
@@ -627,7 +661,8 @@ export default [
     "sku": "LIR-1080",
     "isbn": "978-1-950000-080-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "fathers-and-sons"
   },
   {
     "id": "bestseller-131",
@@ -645,7 +680,8 @@ export default [
     "sku": "LIR-1081",
     "isbn": "978-1-950000-081-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "heart-of-darkness"
   },
   {
     "id": "bestseller-132",
@@ -663,7 +699,8 @@ export default [
     "sku": "LIR-1082",
     "isbn": "978-1-950000-082-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "lord-jim"
   },
   {
     "id": "bestseller-133",
@@ -681,7 +718,8 @@ export default [
     "sku": "LIR-1083",
     "isbn": "978-1-950000-083-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "dubliners"
   },
   {
     "id": "bestseller-134",
@@ -699,7 +737,8 @@ export default [
     "sku": "LIR-1084",
     "isbn": "978-1-950000-084-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-portrait-of-the-artist-as-a-young-man"
   },
   {
     "id": "bestseller-135",
@@ -717,7 +756,8 @@ export default [
     "sku": "LIR-1085",
     "isbn": "978-1-950000-085-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-scarlet-letter"
   },
   {
     "id": "bestseller-136",
@@ -735,7 +775,8 @@ export default [
     "sku": "LIR-1086",
     "isbn": "978-1-950000-086-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-age-of-innocence"
   },
   {
     "id": "bestseller-137",
@@ -753,7 +794,8 @@ export default [
     "sku": "LIR-1087",
     "isbn": "978-1-950000-087-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-house-of-mirth"
   },
   {
     "id": "bestseller-138",
@@ -771,7 +813,8 @@ export default [
     "sku": "LIR-1088",
     "isbn": "978-1-950000-088-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "tess-of-the-durbervilles"
   },
   {
     "id": "bestseller-139",
@@ -789,7 +832,8 @@ export default [
     "sku": "LIR-1089",
     "isbn": "978-1-950000-089-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "far-from-the-madding-crowd"
   },
   {
     "id": "bestseller-14",
@@ -807,7 +851,8 @@ export default [
     "sku": "LIR-1014",
     "isbn": "978-1-950000-014-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-stranger"
   },
   {
     "id": "bestseller-140",
@@ -825,7 +870,8 @@ export default [
     "sku": "LIR-1090",
     "isbn": "978-1-950000-090-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "jude-the-obscure"
   },
   {
     "id": "bestseller-141",
@@ -843,7 +889,8 @@ export default [
     "sku": "LIR-1091",
     "isbn": "978-1-950000-091-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "vanity-fair"
   },
   {
     "id": "bestseller-142",
@@ -861,7 +908,8 @@ export default [
     "sku": "LIR-1092",
     "isbn": "978-1-950000-092-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-three-musketeers"
   },
   {
     "id": "bestseller-143",
@@ -879,7 +927,8 @@ export default [
     "sku": "LIR-1093",
     "isbn": "978-1-950000-093-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-hunchback-of-notre-dame"
   },
   {
     "id": "bestseller-144",
@@ -897,7 +946,8 @@ export default [
     "sku": "LIR-1094",
     "isbn": "978-1-950000-094-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "candide"
   },
   {
     "id": "bestseller-145",
@@ -915,7 +965,8 @@ export default [
     "sku": "LIR-1095",
     "isbn": "978-1-950000-095-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "gullivers-travels"
   },
   {
     "id": "bestseller-146",
@@ -933,7 +984,8 @@ export default [
     "sku": "LIR-1096",
     "isbn": "978-1-950000-096-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "robinson-crusoe"
   },
   {
     "id": "bestseller-147",
@@ -951,7 +1003,8 @@ export default [
     "sku": "LIR-1097",
     "isbn": "978-1-950000-097-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "persuasion"
   },
   {
     "id": "bestseller-148",
@@ -969,7 +1022,8 @@ export default [
     "sku": "LIR-1098",
     "isbn": "978-1-950000-098-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "mansfield-park"
   },
   {
     "id": "bestseller-149",
@@ -987,7 +1041,8 @@ export default [
     "sku": "LIR-1099",
     "isbn": "978-1-950000-099-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "northanger-abbey"
   },
   {
     "id": "bestseller-15",
@@ -1005,7 +1060,8 @@ export default [
     "sku": "LIR-1015",
     "isbn": "978-1-950000-015-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-trial"
   },
   {
     "id": "bestseller-150",
@@ -1023,7 +1079,8 @@ export default [
     "sku": "LIR-1100",
     "isbn": "978-1-950000-100-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "in-search-of-lost-time-swanns-way"
   },
   {
     "id": "bestseller-151",
@@ -1041,7 +1098,8 @@ export default [
     "sku": "LIR-1301",
     "isbn": "978-1-950000-301-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-murders-in-the-rue-morgue"
   },
   {
     "id": "bestseller-153",
@@ -1059,7 +1117,8 @@ export default [
     "sku": "LIR-1303",
     "isbn": "978-1-950000-303-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-tell-tale-heart-and-other-tales"
   },
   {
     "id": "bestseller-154",
@@ -1077,7 +1136,8 @@ export default [
     "sku": "LIR-1304",
     "isbn": "978-1-950000-304-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-valley-of-fear"
   },
   {
     "id": "bestseller-155",
@@ -1095,7 +1155,8 @@ export default [
     "sku": "LIR-1305",
     "isbn": "978-1-950000-305-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-adventures-of-sherlock-holmes"
   },
   {
     "id": "bestseller-156",
@@ -1113,7 +1174,8 @@ export default [
     "sku": "LIR-1306",
     "isbn": "978-1-950000-306-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-memoirs-of-sherlock-holmes"
   },
   {
     "id": "bestseller-157",
@@ -1131,7 +1193,8 @@ export default [
     "sku": "LIR-1307",
     "isbn": "978-1-950000-307-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-return-of-sherlock-holmes"
   },
   {
     "id": "bestseller-158",
@@ -1149,7 +1212,8 @@ export default [
     "sku": "LIR-1308",
     "isbn": "978-1-950000-308-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-mystery-of-the-yellow-room"
   },
   {
     "id": "bestseller-159",
@@ -1167,7 +1231,8 @@ export default [
     "sku": "LIR-1309",
     "isbn": "978-1-950000-309-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-circular-staircase"
   },
   {
     "id": "bestseller-16",
@@ -1185,7 +1250,8 @@ export default [
     "sku": "LIR-1016",
     "isbn": "978-1-950000-016-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "crime-and-punishment"
   },
   {
     "id": "bestseller-160",
@@ -1203,7 +1269,8 @@ export default [
     "sku": "LIR-1310",
     "isbn": "978-1-950000-310-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-red-house-mystery"
   },
   {
     "id": "bestseller-161",
@@ -1221,7 +1288,8 @@ export default [
     "sku": "LIR-1311",
     "isbn": "978-1-950000-311-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-four-just-men"
   },
   {
     "id": "bestseller-162",
@@ -1239,7 +1307,8 @@ export default [
     "sku": "LIR-1288",
     "isbn": "978-1-950000-288-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-sign-of-the-four"
   },
   {
     "id": "bestseller-163",
@@ -1257,7 +1326,8 @@ export default [
     "sku": "LIR-1313",
     "isbn": "978-1-950000-313-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-maltese-falcon"
   },
   {
     "id": "bestseller-164",
@@ -1275,7 +1345,8 @@ export default [
     "sku": "LIR-1314",
     "isbn": "978-1-950000-314-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-big-sleep"
   },
   {
     "id": "bestseller-165",
@@ -1293,7 +1364,8 @@ export default [
     "sku": "LIR-1315",
     "isbn": "978-1-950000-315-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "farewell-my-lovely"
   },
   {
     "id": "bestseller-166",
@@ -1311,7 +1383,8 @@ export default [
     "sku": "LIR-1316",
     "isbn": "978-1-950000-316-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "rebecca"
   },
   {
     "id": "bestseller-169",
@@ -1329,7 +1402,8 @@ export default [
     "sku": "LIR-1319",
     "isbn": "978-1-950000-319-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "around-the-world-in-eighty-days"
   },
   {
     "id": "bestseller-17",
@@ -1347,7 +1421,8 @@ export default [
     "sku": "LIR-1017",
     "isbn": "978-1-950000-017-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-brothers-karamazov"
   },
   {
     "id": "bestseller-170",
@@ -1365,7 +1440,8 @@ export default [
     "sku": "LIR-1320",
     "isbn": "978-1-950000-320-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-mysterious-island"
   },
   {
     "id": "bestseller-171",
@@ -1383,7 +1459,8 @@ export default [
     "sku": "LIR-1321",
     "isbn": "978-1-950000-321-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-call-of-cthulhu"
   },
   {
     "id": "bestseller-173",
@@ -1401,7 +1478,8 @@ export default [
     "sku": "LIR-1323",
     "isbn": "978-1-950000-323-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-shadow-over-innsmouth"
   },
   {
     "id": "bestseller-174",
@@ -1419,7 +1497,8 @@ export default [
     "sku": "LIR-1324",
     "isbn": "978-1-950000-324-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-dunwich-horror"
   },
   {
     "id": "bestseller-175",
@@ -1437,7 +1516,8 @@ export default [
     "sku": "LIR-1325",
     "isbn": "978-1-950000-325-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-riddle-of-the-sands"
   },
   {
     "id": "bestseller-176",
@@ -1455,7 +1535,8 @@ export default [
     "sku": "LIR-1326",
     "isbn": "978-1-950000-326-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-moon-pool"
   },
   {
     "id": "bestseller-177",
@@ -1473,7 +1554,8 @@ export default [
     "sku": "LIR-1327",
     "isbn": "978-1-950000-327-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "king-solomons-mines"
   },
   {
     "id": "bestseller-178",
@@ -1491,7 +1573,8 @@ export default [
     "sku": "LIR-1328",
     "isbn": "978-1-950000-328-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "she-a-history-of-adventure"
   },
   {
     "id": "bestseller-18",
@@ -1509,7 +1592,8 @@ export default [
     "sku": "LIR-1018",
     "isbn": "978-1-950000-018-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "war-and-peace"
   },
   {
     "id": "bestseller-180",
@@ -1527,7 +1611,8 @@ export default [
     "sku": "LIR-1330",
     "isbn": "978-1-950000-330-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-prisoner-of-zenda"
   },
   {
     "id": "bestseller-181",
@@ -1545,7 +1630,8 @@ export default [
     "sku": "LIR-1331",
     "isbn": "978-1-950000-331-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-scarlet-pimpernel"
   },
   {
     "id": "bestseller-182",
@@ -1563,7 +1649,8 @@ export default [
     "sku": "LIR-1332",
     "isbn": "978-1-950000-332-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "scaramouche"
   },
   {
     "id": "bestseller-183",
@@ -1581,7 +1668,8 @@ export default [
     "sku": "LIR-1333",
     "isbn": "978-1-950000-333-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "captain-blood"
   },
   {
     "id": "bestseller-184",
@@ -1599,7 +1687,8 @@ export default [
     "sku": "LIR-1334",
     "isbn": "978-1-950000-334-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-sea-wolf"
   },
   {
     "id": "bestseller-185",
@@ -1617,7 +1706,8 @@ export default [
     "sku": "LIR-1335",
     "isbn": "978-1-950000-335-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-call-of-the-wild"
   },
   {
     "id": "bestseller-186",
@@ -1635,7 +1725,8 @@ export default [
     "sku": "LIR-1336",
     "isbn": "978-1-950000-336-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "white-fang"
   },
   {
     "id": "bestseller-187",
@@ -1653,7 +1744,8 @@ export default [
     "sku": "LIR-1337",
     "isbn": "978-1-950000-337-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-beetle"
   },
   {
     "id": "bestseller-188",
@@ -1671,7 +1763,8 @@ export default [
     "sku": "LIR-1338",
     "isbn": "978-1-950000-338-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "carmilla"
   },
   {
     "id": "bestseller-189",
@@ -1689,7 +1782,8 @@ export default [
     "sku": "LIR-1339",
     "isbn": "978-1-950000-339-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "uncle-silas"
   },
   {
     "id": "bestseller-19",
@@ -1707,7 +1801,8 @@ export default [
     "sku": "LIR-1019",
     "isbn": "978-1-950000-019-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "anna-karenina"
   },
   {
     "id": "bestseller-190",
@@ -1725,7 +1820,8 @@ export default [
     "sku": "LIR-1340",
     "isbn": "978-1-950000-340-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-castle-of-otranto"
   },
   {
     "id": "bestseller-191",
@@ -1743,7 +1839,8 @@ export default [
     "sku": "LIR-1341",
     "isbn": "978-1-950000-341-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-mysteries-of-udolpho"
   },
   {
     "id": "bestseller-192",
@@ -1761,7 +1858,8 @@ export default [
     "sku": "LIR-1342",
     "isbn": "978-1-950000-342-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-monk"
   },
   {
     "id": "bestseller-193",
@@ -1779,7 +1877,8 @@ export default [
     "sku": "LIR-1343",
     "isbn": "978-1-950000-343-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-lodger"
   },
   {
     "id": "bestseller-195",
@@ -1797,7 +1896,8 @@ export default [
     "sku": "LIR-1345",
     "isbn": "978-1-950000-345-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "trents-last-case"
   },
   {
     "id": "bestseller-197",
@@ -1815,7 +1915,8 @@ export default [
     "sku": "LIR-1347",
     "isbn": "978-1-950000-347-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-man-who-was-thursday"
   },
   {
     "id": "bestseller-199",
@@ -1833,7 +1934,8 @@ export default [
     "sku": "LIR-1349",
     "isbn": "978-1-950000-349-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-wisdom-of-father-brown"
   },
   {
     "id": "bestseller-2",
@@ -1851,7 +1953,8 @@ export default [
     "sku": "LIR-1002",
     "isbn": "978-1-950000-002-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "1984"
   },
   {
     "id": "bestseller-20",
@@ -1869,7 +1972,8 @@ export default [
     "sku": "LIR-1020",
     "isbn": "978-1-950000-020-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "wuthering-heights"
   },
   {
     "id": "bestseller-200",
@@ -1887,7 +1991,8 @@ export default [
     "sku": "LIR-1350",
     "isbn": "978-1-950000-350-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "greenmantle"
   },
   {
     "id": "bestseller-203",
@@ -1905,7 +2010,8 @@ export default [
     "sku": "LIR-1353",
     "isbn": "978-1-950000-353-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-art-of-public-speaking"
   },
   {
     "id": "bestseller-204",
@@ -1923,7 +2029,8 @@ export default [
     "sku": "LIR-1354",
     "isbn": "978-1-950000-354-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "how-to-stop-worrying-and-start-living"
   },
   {
     "id": "bestseller-205",
@@ -1941,7 +2048,8 @@ export default [
     "sku": "LIR-1355",
     "isbn": "978-1-950000-355-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "how-to-win-friends-and-influence-people"
   },
   {
     "id": "bestseller-206",
@@ -1959,7 +2067,8 @@ export default [
     "sku": "LIR-1262",
     "isbn": "978-1-950000-262-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "self-reliance-and-other-essays"
   },
   {
     "id": "bestseller-207",
@@ -1977,7 +2086,8 @@ export default [
     "sku": "LIR-1357",
     "isbn": "978-1-950000-357-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "nature-and-selected-essays"
   },
   {
     "id": "bestseller-208",
@@ -1995,7 +2105,8 @@ export default [
     "sku": "LIR-1358",
     "isbn": "978-1-950000-358-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-magic-of-thinking-big"
   },
   {
     "id": "bestseller-209",
@@ -2013,7 +2124,8 @@ export default [
     "sku": "LIR-1359",
     "isbn": "978-1-950000-359-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-power-of-your-subconscious-mind"
   },
   {
     "id": "bestseller-21",
@@ -2031,7 +2143,8 @@ export default [
     "sku": "LIR-1021",
     "isbn": "978-1-950000-021-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "jane-eyre"
   },
   {
     "id": "bestseller-210",
@@ -2049,7 +2162,8 @@ export default [
     "sku": "LIR-1360",
     "isbn": "978-1-950000-360-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "creative-mind-and-success"
   },
   {
     "id": "bestseller-213",
@@ -2067,7 +2181,8 @@ export default [
     "sku": "LIR-1363",
     "isbn": "978-1-950000-363-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-ideal-made-real"
   },
   {
     "id": "bestseller-214",
@@ -2085,7 +2200,8 @@ export default [
     "sku": "LIR-1364",
     "isbn": "978-1-950000-364-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "thought-vibration-or-the-law-of-attraction"
   },
   {
     "id": "bestseller-216",
@@ -2103,7 +2219,8 @@ export default [
     "sku": "LIR-1366",
     "isbn": "978-1-950000-366-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-secret-of-success"
   },
   {
     "id": "bestseller-218",
@@ -2121,7 +2238,8 @@ export default [
     "sku": "LIR-1368",
     "isbn": "978-1-950000-368-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "self-suggestion-the-art-of-healing"
   },
   {
     "id": "bestseller-219",
@@ -2139,7 +2257,8 @@ export default [
     "sku": "LIR-1369",
     "isbn": "978-1-950000-369-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-will-to-believe"
   },
   {
     "id": "bestseller-22",
@@ -2157,7 +2276,8 @@ export default [
     "sku": "LIR-1022",
     "isbn": "978-1-950000-022-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-picture-of-dorian-gray"
   },
   {
     "id": "bestseller-220",
@@ -2175,7 +2295,8 @@ export default [
     "sku": "LIR-1370",
     "isbn": "978-1-950000-370-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "talks-to-teachers-on-psychology"
   },
   {
     "id": "bestseller-221",
@@ -2193,7 +2314,8 @@ export default [
     "sku": "LIR-1371",
     "isbn": "978-1-950000-371-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "habit-and-its-psychological-foundations"
   },
   {
     "id": "bestseller-222",
@@ -2211,7 +2333,8 @@ export default [
     "sku": "LIR-1372",
     "isbn": "978-1-950000-372-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-energies-of-men"
   },
   {
     "id": "bestseller-223",
@@ -2229,7 +2352,8 @@ export default [
     "sku": "LIR-1373",
     "isbn": "978-1-950000-373-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "dynamic-thought"
   },
   {
     "id": "bestseller-224",
@@ -2247,7 +2371,8 @@ export default [
     "sku": "LIR-1374",
     "isbn": "978-1-950000-374-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "within-you-is-the-power"
   },
   {
     "id": "bestseller-225",
@@ -2265,7 +2390,8 @@ export default [
     "sku": "LIR-1375",
     "isbn": "978-1-950000-375-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-power-of-awareness"
   },
   {
     "id": "bestseller-226",
@@ -2283,7 +2409,8 @@ export default [
     "sku": "LIR-1376",
     "isbn": "978-1-950000-376-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "feeling-is-the-secret"
   },
   {
     "id": "bestseller-227",
@@ -2301,7 +2428,8 @@ export default [
     "sku": "LIR-1377",
     "isbn": "978-1-950000-377-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "awakened-imagination"
   },
   {
     "id": "bestseller-228",
@@ -2319,7 +2447,8 @@ export default [
     "sku": "LIR-1378",
     "isbn": "978-1-950000-378-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "at-your-command"
   },
   {
     "id": "bestseller-229",
@@ -2337,7 +2466,8 @@ export default [
     "sku": "LIR-1379",
     "isbn": "978-1-950000-379-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "your-invisible-power"
   },
   {
     "id": "bestseller-23",
@@ -2355,7 +2485,8 @@ export default [
     "sku": "LIR-1023",
     "isbn": "978-1-950000-023-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "frankenstein"
   },
   {
     "id": "bestseller-230",
@@ -2373,7 +2504,8 @@ export default [
     "sku": "LIR-1380",
     "isbn": "978-1-950000-380-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "attaining-your-desires"
   },
   {
     "id": "bestseller-231",
@@ -2391,7 +2523,8 @@ export default [
     "sku": "LIR-1381",
     "isbn": "978-1-950000-381-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-edinburgh-lectures-on-mental-science"
   },
   {
     "id": "bestseller-232",
@@ -2409,7 +2542,8 @@ export default [
     "sku": "LIR-1382",
     "isbn": "978-1-950000-382-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-dor-lectures-on-mental-science"
   },
   {
     "id": "bestseller-233",
@@ -2427,7 +2561,8 @@ export default [
     "sku": "LIR-1383",
     "isbn": "978-1-950000-383-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "concentration-and-will-power"
   },
   {
     "id": "bestseller-234",
@@ -2445,7 +2580,8 @@ export default [
     "sku": "LIR-1384",
     "isbn": "978-1-950000-384-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "raja-yoga-mental-conquering"
   },
   {
     "id": "bestseller-235",
@@ -2463,7 +2599,8 @@ export default [
     "sku": "LIR-1385",
     "isbn": "978-1-950000-385-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "karma-yoga-the-yoga-of-action"
   },
   {
     "id": "bestseller-236",
@@ -2481,7 +2618,8 @@ export default [
     "sku": "LIR-1386",
     "isbn": "978-1-950000-386-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "bhakti-yoga-path-of-devotion"
   },
   {
     "id": "bestseller-237",
@@ -2499,7 +2637,8 @@ export default [
     "sku": "LIR-1387",
     "isbn": "978-1-950000-387-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "jnana-yoga-path-of-knowledge"
   },
   {
     "id": "bestseller-24",
@@ -2517,7 +2656,8 @@ export default [
     "sku": "LIR-1024",
     "isbn": "978-1-950000-024-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "dracula"
   },
   {
     "id": "bestseller-240",
@@ -2535,7 +2675,8 @@ export default [
     "sku": "LIR-1390",
     "isbn": "978-1-950000-390-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-greatest-thing-in-the-world"
   },
   {
     "id": "bestseller-241",
@@ -2553,7 +2694,8 @@ export default [
     "sku": "LIR-1391",
     "isbn": "978-1-950000-391-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "compensation"
   },
   {
     "id": "bestseller-242",
@@ -2571,7 +2713,8 @@ export default [
     "sku": "LIR-1392",
     "isbn": "978-1-950000-392-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "circles-and-spiritual-laws"
   },
   {
     "id": "bestseller-243",
@@ -2589,7 +2732,8 @@ export default [
     "sku": "LIR-1393",
     "isbn": "978-1-950000-393-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-magic-of-believing"
   },
   {
     "id": "bestseller-244",
@@ -2607,7 +2751,8 @@ export default [
     "sku": "LIR-1394",
     "isbn": "978-1-950000-394-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "tnt-it-rocks-the-earth"
   },
   {
     "id": "bestseller-245",
@@ -2625,7 +2770,8 @@ export default [
     "sku": "LIR-1395",
     "isbn": "978-1-950000-395-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "push-turning-obstacles-into-stepping-stones"
   },
   {
     "id": "bestseller-246",
@@ -2643,7 +2789,8 @@ export default [
     "sku": "LIR-1396",
     "isbn": "978-1-950000-396-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "pushing-to-the-front"
   },
   {
     "id": "bestseller-247",
@@ -2661,7 +2808,8 @@ export default [
     "sku": "LIR-1397",
     "isbn": "978-1-950000-397-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-miracle-of-right-thought"
   },
   {
     "id": "bestseller-248",
@@ -2679,7 +2827,8 @@ export default [
     "sku": "LIR-1398",
     "isbn": "978-1-950000-398-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "an-iron-will"
   },
   {
     "id": "bestseller-249",
@@ -2697,7 +2846,8 @@ export default [
     "sku": "LIR-1399",
     "isbn": "978-1-950000-399-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "how-they-succeeded"
   },
   {
     "id": "bestseller-25",
@@ -2715,7 +2865,8 @@ export default [
     "sku": "LIR-1025",
     "isbn": "978-1-950000-025-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "don-quixote"
   },
   {
     "id": "bestseller-250",
@@ -2733,7 +2884,8 @@ export default [
     "sku": "LIR-1400",
     "isbn": "978-1-950000-400-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "character-the-grandest-thing-in-the-world"
   },
   {
     "id": "bestseller-252",
@@ -2751,7 +2903,8 @@ export default [
     "sku": "LIR-1102",
     "isbn": "978-1-950000-102-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "on-peace-of-mind"
   },
   {
     "id": "bestseller-253",
@@ -2769,7 +2922,8 @@ export default [
     "sku": "LIR-1103",
     "isbn": "978-1-950000-103-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "on-the-happy-life"
   },
   {
     "id": "bestseller-254",
@@ -2787,7 +2941,8 @@ export default [
     "sku": "LIR-1104",
     "isbn": "978-1-950000-104-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "on-anger"
   },
   {
     "id": "bestseller-255",
@@ -2805,7 +2960,8 @@ export default [
     "sku": "LIR-1105",
     "isbn": "978-1-950000-105-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "apology-of-socrates"
   },
   {
     "id": "bestseller-256",
@@ -2823,7 +2979,8 @@ export default [
     "sku": "LIR-1106",
     "isbn": "978-1-950000-106-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "crito"
   },
   {
     "id": "bestseller-257",
@@ -2841,7 +2998,8 @@ export default [
     "sku": "LIR-1107",
     "isbn": "978-1-950000-107-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "phaedo-on-the-soul"
   },
   {
     "id": "bestseller-258",
@@ -2859,7 +3017,8 @@ export default [
     "sku": "LIR-1108",
     "isbn": "978-1-950000-108-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "gorgias-on-rhetoric-and-truth"
   },
   {
     "id": "bestseller-259",
@@ -2877,7 +3036,8 @@ export default [
     "sku": "LIR-1109",
     "isbn": "978-1-950000-109-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "meno-on-virtue"
   },
   {
     "id": "bestseller-26",
@@ -2895,7 +3055,8 @@ export default [
     "sku": "LIR-1251",
     "isbn": "978-1-950000-251-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-science-of-getting-rich"
   },
   {
     "id": "bestseller-260",
@@ -2913,7 +3074,8 @@ export default [
     "sku": "LIR-1110",
     "isbn": "978-1-950000-110-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "politics"
   },
   {
     "id": "bestseller-261",
@@ -2931,7 +3093,8 @@ export default [
     "sku": "LIR-1111",
     "isbn": "978-1-950000-111-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "poetics"
   },
   {
     "id": "bestseller-262",
@@ -2949,7 +3112,8 @@ export default [
     "sku": "LIR-1112",
     "isbn": "978-1-950000-112-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "rhetoric"
   },
   {
     "id": "bestseller-263",
@@ -2967,7 +3131,8 @@ export default [
     "sku": "LIR-1113",
     "isbn": "978-1-950000-113-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "metaphysics"
   },
   {
     "id": "bestseller-264",
@@ -2985,7 +3150,8 @@ export default [
     "sku": "LIR-1114",
     "isbn": "978-1-950000-114-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-art-of-rhetoric"
   },
   {
     "id": "bestseller-265",
@@ -3003,7 +3169,8 @@ export default [
     "sku": "LIR-1115",
     "isbn": "978-1-950000-115-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "on-duties"
   },
   {
     "id": "bestseller-266",
@@ -3021,7 +3188,8 @@ export default [
     "sku": "LIR-1116",
     "isbn": "978-1-950000-116-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "on-friendship"
   },
   {
     "id": "bestseller-267",
@@ -3039,7 +3207,8 @@ export default [
     "sku": "LIR-1117",
     "isbn": "978-1-950000-117-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "on-old-age"
   },
   {
     "id": "bestseller-268",
@@ -3057,7 +3226,8 @@ export default [
     "sku": "LIR-1118",
     "isbn": "978-1-950000-118-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-analects-of-confucius"
   },
   {
     "id": "bestseller-27",
@@ -3075,7 +3245,8 @@ export default [
     "sku": "LIR-1252",
     "isbn": "978-1-950000-252-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-crowd-a-study-of-the-popular-mind"
   },
   {
     "id": "bestseller-270",
@@ -3093,7 +3264,8 @@ export default [
     "sku": "LIR-1120",
     "isbn": "978-1-950000-120-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "essays-of-michel-de-montaigne"
   },
   {
     "id": "bestseller-271",
@@ -3111,7 +3283,8 @@ export default [
     "sku": "LIR-1121",
     "isbn": "978-1-950000-121-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "discourse-on-the-method"
   },
   {
     "id": "bestseller-272",
@@ -3129,7 +3302,8 @@ export default [
     "sku": "LIR-1122",
     "isbn": "978-1-950000-122-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "meditations-on-first-philosophy"
   },
   {
     "id": "bestseller-273",
@@ -3147,7 +3321,8 @@ export default [
     "sku": "LIR-1123",
     "isbn": "978-1-950000-123-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "ethics-demonstrated-in-geometrical-order"
   },
   {
     "id": "bestseller-274",
@@ -3165,7 +3340,8 @@ export default [
     "sku": "LIR-1124",
     "isbn": "978-1-950000-124-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "leviathan"
   },
   {
     "id": "bestseller-275",
@@ -3183,7 +3359,8 @@ export default [
     "sku": "LIR-1125",
     "isbn": "978-1-950000-125-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "two-treatises-of-government"
   },
   {
     "id": "bestseller-276",
@@ -3201,7 +3378,8 @@ export default [
     "sku": "LIR-1126",
     "isbn": "978-1-950000-126-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "an-enquiry-concerning-human-understanding"
   },
   {
     "id": "bestseller-277",
@@ -3219,7 +3397,8 @@ export default [
     "sku": "LIR-1127",
     "isbn": "978-1-950000-127-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-social-contract"
   },
   {
     "id": "bestseller-278",
@@ -3237,7 +3416,8 @@ export default [
     "sku": "LIR-1128",
     "isbn": "978-1-950000-128-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "critique-of-pure-reason"
   },
   {
     "id": "bestseller-279",
@@ -3255,7 +3435,8 @@ export default [
     "sku": "LIR-1129",
     "isbn": "978-1-950000-129-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "groundwork-of-the-metaphysics-of-morals"
   },
   {
     "id": "bestseller-28",
@@ -3273,7 +3454,8 @@ export default [
     "sku": "LIR-1253",
     "isbn": "978-1-950000-253-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-master-key-system"
   },
   {
     "id": "bestseller-280",
@@ -3291,7 +3473,8 @@ export default [
     "sku": "LIR-1130",
     "isbn": "978-1-950000-130-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-world-as-will-and-representation"
   },
   {
     "id": "bestseller-281",
@@ -3309,7 +3492,8 @@ export default [
     "sku": "LIR-1131",
     "isbn": "978-1-950000-131-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-art-of-being-right"
   },
   {
     "id": "bestseller-282",
@@ -3327,7 +3511,8 @@ export default [
     "sku": "LIR-1132",
     "isbn": "978-1-950000-132-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "studies-in-pessimism"
   },
   {
     "id": "bestseller-283",
@@ -3345,7 +3530,8 @@ export default [
     "sku": "LIR-1133",
     "isbn": "978-1-950000-133-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "beyond-good-and-evil"
   },
   {
     "id": "bestseller-284",
@@ -3363,7 +3549,8 @@ export default [
     "sku": "LIR-1134",
     "isbn": "978-1-950000-134-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "on-the-genealogy-of-morality"
   },
   {
     "id": "bestseller-285",
@@ -3381,7 +3568,8 @@ export default [
     "sku": "LIR-1135",
     "isbn": "978-1-950000-135-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-antichrist"
   },
   {
     "id": "bestseller-286",
@@ -3399,7 +3587,8 @@ export default [
     "sku": "LIR-1136",
     "isbn": "978-1-950000-136-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "twilight-of-the-idols"
   },
   {
     "id": "bestseller-287",
@@ -3417,7 +3606,8 @@ export default [
     "sku": "LIR-1137",
     "isbn": "978-1-950000-137-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "ecce-homo-how-one-becomes-what-one-is"
   },
   {
     "id": "bestseller-288",
@@ -3435,7 +3625,8 @@ export default [
     "sku": "LIR-1138",
     "isbn": "978-1-950000-138-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "fear-and-trembling"
   },
   {
     "id": "bestseller-289",
@@ -3453,7 +3644,8 @@ export default [
     "sku": "LIR-1139",
     "isbn": "978-1-950000-139-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-sickness-unto-death"
   },
   {
     "id": "bestseller-29",
@@ -3471,7 +3663,8 @@ export default [
     "sku": "LIR-1254",
     "isbn": "978-1-950000-254-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "human-nature-and-conduct"
   },
   {
     "id": "bestseller-290",
@@ -3489,7 +3682,8 @@ export default [
     "sku": "LIR-1140",
     "isbn": "978-1-950000-140-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "either-or-a-fragment-of-life"
   },
   {
     "id": "bestseller-291",
@@ -3507,7 +3701,8 @@ export default [
     "sku": "LIR-1141",
     "isbn": "978-1-950000-141-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "pragmatism-a-new-name-for-old-thinking"
   },
   {
     "id": "bestseller-292",
@@ -3525,7 +3720,8 @@ export default [
     "sku": "LIR-1142",
     "isbn": "978-1-950000-142-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-varieties-of-religious-experience"
   },
   {
     "id": "bestseller-293",
@@ -3543,7 +3739,8 @@ export default [
     "sku": "LIR-1143",
     "isbn": "978-1-950000-143-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-problems-of-philosophy"
   },
   {
     "id": "bestseller-294",
@@ -3561,7 +3758,8 @@ export default [
     "sku": "LIR-1144",
     "isbn": "978-1-950000-144-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-conquest-of-happiness"
   },
   {
     "id": "bestseller-295",
@@ -3579,7 +3777,8 @@ export default [
     "sku": "LIR-1145",
     "isbn": "978-1-950000-145-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "in-praise-of-idleness-and-other-essays"
   },
   {
     "id": "bestseller-297",
@@ -3597,7 +3796,8 @@ export default [
     "sku": "LIR-1147",
     "isbn": "978-1-950000-147-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-bhagavad-gita-the-song-of-god"
   },
   {
     "id": "bestseller-298",
@@ -3615,7 +3815,8 @@ export default [
     "sku": "LIR-1148",
     "isbn": "978-1-950000-148-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-upanishads-classic-teachings-on-reality"
   },
   {
     "id": "bestseller-299",
@@ -3633,7 +3834,8 @@ export default [
     "sku": "LIR-1149",
     "isbn": "978-1-950000-149-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "autobiography-of-benjamin-franklin"
   },
   {
     "id": "bestseller-3",
@@ -3651,7 +3853,8 @@ export default [
     "sku": "LIR-1003",
     "isbn": "978-1-950000-003-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-prophet"
   },
   {
     "id": "bestseller-30",
@@ -3669,7 +3872,8 @@ export default [
     "sku": "LIR-1255",
     "isbn": "978-1-950000-255-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "think-and-grow-rich"
   },
   {
     "id": "bestseller-300",
@@ -3687,7 +3891,8 @@ export default [
     "sku": "LIR-1150",
     "isbn": "978-1-950000-150-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-autobiography-of-malcolm-x"
   },
   {
     "id": "bestseller-31",
@@ -3705,7 +3910,8 @@ export default [
     "sku": "LIR-1256",
     "isbn": "978-1-950000-256-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "your-forces-and-how-to-use-them"
   },
   {
     "id": "bestseller-32",
@@ -3723,7 +3929,8 @@ export default [
     "sku": "LIR-1257",
     "isbn": "978-1-950000-257-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-art-of-money-getting"
   },
   {
     "id": "bestseller-33",
@@ -3741,7 +3948,8 @@ export default [
     "sku": "LIR-1258",
     "isbn": "978-1-950000-258-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "memory-how-to-develop-train-and-use-it"
   },
   {
     "id": "bestseller-34",
@@ -3759,7 +3967,8 @@ export default [
     "sku": "LIR-1259",
     "isbn": "978-1-950000-259-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-psychology-of-salesmanship"
   },
   {
     "id": "bestseller-35",
@@ -3777,7 +3986,8 @@ export default [
     "sku": "LIR-1260",
     "isbn": "978-1-950000-260-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "acres-of-diamonds"
   },
   {
     "id": "bestseller-36",
@@ -3795,7 +4005,8 @@ export default [
     "sku": "LIR-1261",
     "isbn": "978-1-950000-261-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-interpretation-of-dreams"
   },
   {
     "id": "bestseller-38",
@@ -3813,7 +4024,8 @@ export default [
     "sku": "LIR-1263",
     "isbn": "978-1-950000-263-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "sadhana-the-realisation-of-life"
   },
   {
     "id": "bestseller-39",
@@ -3831,7 +4043,8 @@ export default [
     "sku": "LIR-1042",
     "isbn": "978-1-950000-042-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-enchiridion-handbook"
   },
   {
     "id": "bestseller-4",
@@ -3849,7 +4062,8 @@ export default [
     "sku": "LIR-1004",
     "isbn": "978-1-950000-004-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "brave-new-world"
   },
   {
     "id": "bestseller-40",
@@ -3867,7 +4081,8 @@ export default [
     "sku": "LIR-1027",
     "isbn": "978-1-950000-027-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "letters-from-a-stoic"
   },
   {
     "id": "bestseller-41",
@@ -3885,7 +4100,8 @@ export default [
     "sku": "LIR-1050",
     "isbn": "978-1-950000-050-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "discourses-of-epictetus"
   },
   {
     "id": "bestseller-42",
@@ -3903,7 +4119,8 @@ export default [
     "sku": "LIR-1119",
     "isbn": "978-1-950000-119-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-art-of-worldly-wisdom"
   },
   {
     "id": "bestseller-43",
@@ -3921,7 +4138,8 @@ export default [
     "sku": "LIR-1268",
     "isbn": "978-1-950000-268-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "character-building-thought-power"
   },
   {
     "id": "bestseller-44",
@@ -3939,7 +4157,8 @@ export default [
     "sku": "LIR-1269",
     "isbn": "978-1-950000-269-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "in-tune-with-the-infinite"
   },
   {
     "id": "bestseller-45",
@@ -3957,7 +4176,8 @@ export default [
     "sku": "LIR-1270",
     "isbn": "978-1-950000-270-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-hidden-power"
   },
   {
     "id": "bestseller-46",
@@ -3975,7 +4195,8 @@ export default [
     "sku": "LIR-1271",
     "isbn": "978-1-950000-271-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-creative-process-in-the-individual"
   },
   {
     "id": "bestseller-47",
@@ -3993,7 +4214,8 @@ export default [
     "sku": "LIR-1272",
     "isbn": "978-1-950000-272-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-richest-man-in-babylon"
   },
   {
     "id": "bestseller-48",
@@ -4011,7 +4233,8 @@ export default [
     "sku": "LIR-1273",
     "isbn": "978-1-950000-273-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "as-a-man-thinketh"
   },
   {
     "id": "bestseller-49",
@@ -4029,7 +4252,8 @@ export default [
     "sku": "LIR-1032",
     "isbn": "978-1-950000-032-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "tao-te-ching"
   },
   {
     "id": "bestseller-5",
@@ -4047,7 +4271,8 @@ export default [
     "sku": "LIR-1005",
     "isbn": "978-1-950000-005-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "animal-farm"
   },
   {
     "id": "bestseller-50",
@@ -4065,7 +4290,8 @@ export default [
     "sku": "LIR-1146",
     "isbn": "978-1-950000-146-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-dhammapada-sayings-of-the-buddha"
   },
   {
     "id": "bestseller-51",
@@ -4083,7 +4309,8 @@ export default [
     "sku": "LIR-1276",
     "isbn": "978-1-950000-276-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-phantom-of-the-opera"
   },
   {
     "id": "bestseller-52",
@@ -4101,7 +4328,8 @@ export default [
     "sku": "LIR-1277",
     "isbn": "978-1-950000-277-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-thirty-nine-steps"
   },
   {
     "id": "bestseller-53",
@@ -4119,7 +4347,8 @@ export default [
     "sku": "LIR-1278",
     "isbn": "978-1-950000-278-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-princess-of-mars"
   },
   {
     "id": "bestseller-54",
@@ -4137,7 +4366,8 @@ export default [
     "sku": "LIR-1279",
     "isbn": "978-1-950000-279-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-hound-of-the-baskervilles"
   },
   {
     "id": "bestseller-55",
@@ -4155,7 +4385,8 @@ export default [
     "sku": "LIR-1280",
     "isbn": "978-1-950000-280-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-innocence-of-father-brown"
   },
   {
     "id": "bestseller-56",
@@ -4173,7 +4404,8 @@ export default [
     "sku": "LIR-1281",
     "isbn": "978-1-950000-281-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-lost-world"
   },
   {
     "id": "bestseller-57",
@@ -4191,7 +4423,8 @@ export default [
     "sku": "LIR-1282",
     "isbn": "978-1-950000-282-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-fall-of-the-house-of-usher"
   },
   {
     "id": "bestseller-58",
@@ -4209,7 +4442,8 @@ export default [
     "sku": "LIR-1283",
     "isbn": "978-1-950000-283-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "from-the-earth-to-the-moon"
   },
   {
     "id": "bestseller-59",
@@ -4227,7 +4461,8 @@ export default [
     "sku": "LIR-1284",
     "isbn": "978-1-950000-284-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "at-the-mountains-of-madness"
   },
   {
     "id": "bestseller-6",
@@ -4245,7 +4480,8 @@ export default [
     "sku": "LIR-1006",
     "isbn": "978-1-950000-006-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-game-of-life-and-how-to-play-it"
   },
   {
     "id": "bestseller-60",
@@ -4263,7 +4499,8 @@ export default [
     "sku": "LIR-1285",
     "isbn": "978-1-950000-285-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "flatland-a-romance-of-many-dimensions"
   },
   {
     "id": "bestseller-61",
@@ -4281,7 +4518,8 @@ export default [
     "sku": "LIR-1286",
     "isbn": "978-1-950000-286-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "r-u-r-rossums-universal-robots"
   },
   {
     "id": "bestseller-62",
@@ -4299,7 +4537,8 @@ export default [
     "sku": "LIR-1287",
     "isbn": "978-1-950000-287-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-study-in-scarlet"
   },
   {
     "id": "bestseller-64",
@@ -4317,7 +4556,8 @@ export default [
     "sku": "LIR-1289",
     "isbn": "978-1-950000-289-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "dr-jekyll-and-mr-hyde"
   },
   {
     "id": "bestseller-65",
@@ -4335,7 +4575,8 @@ export default [
     "sku": "LIR-1290",
     "isbn": "978-1-950000-290-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "treasure-island"
   },
   {
     "id": "bestseller-67",
@@ -4353,7 +4594,8 @@ export default [
     "sku": "LIR-1292",
     "isbn": "978-1-950000-292-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-time-machine"
   },
   {
     "id": "bestseller-7",
@@ -4371,7 +4613,8 @@ export default [
     "sku": "LIR-1007",
     "isbn": "978-1-950000-007-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-old-man-and-the-sea"
   },
   {
     "id": "bestseller-71",
@@ -4389,7 +4632,8 @@ export default [
     "sku": "LIR-1296",
     "isbn": "978-1-950000-296-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-woman-in-white"
   },
   {
     "id": "bestseller-73",
@@ -4407,7 +4651,8 @@ export default [
     "sku": "LIR-1298",
     "isbn": "978-1-950000-298-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-legend-of-sleepy-hollow"
   },
   {
     "id": "bestseller-74",
@@ -4425,7 +4670,8 @@ export default [
     "sku": "LIR-1299",
     "isbn": "978-1-950000-299-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-turn-of-the-screw"
   },
   {
     "id": "bestseller-76",
@@ -4443,7 +4689,8 @@ export default [
     "sku": "LIR-1026",
     "isbn": "978-1-950000-026-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "meditations"
   },
   {
     "id": "bestseller-78",
@@ -4461,7 +4708,8 @@ export default [
     "sku": "LIR-1028",
     "isbn": "978-1-950000-028-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-art-of-war"
   },
   {
     "id": "bestseller-79",
@@ -4479,7 +4727,8 @@ export default [
     "sku": "LIR-1029",
     "isbn": "978-1-950000-029-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-republic"
   },
   {
     "id": "bestseller-8",
@@ -4497,7 +4746,8 @@ export default [
     "sku": "LIR-1008",
     "isbn": "978-1-950000-008-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-war-of-the-worlds"
   },
   {
     "id": "bestseller-80",
@@ -4515,7 +4765,8 @@ export default [
     "sku": "LIR-1030",
     "isbn": "978-1-950000-030-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-prince"
   },
   {
     "id": "bestseller-81",
@@ -4533,7 +4784,8 @@ export default [
     "sku": "LIR-1031",
     "isbn": "978-1-950000-031-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-book-of-five-rings"
   },
   {
     "id": "bestseller-84",
@@ -4551,7 +4803,8 @@ export default [
     "sku": "LIR-1034",
     "isbn": "978-1-950000-034-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "siddhartha-collectors-edition"
   },
   {
     "id": "bestseller-85",
@@ -4569,7 +4822,8 @@ export default [
     "sku": "LIR-1035",
     "isbn": "978-1-950000-035-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "siddhartha"
   },
   {
     "id": "bestseller-86",
@@ -4587,7 +4841,8 @@ export default [
     "sku": "LIR-1036",
     "isbn": "978-1-950000-036-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-little-prince"
   },
   {
     "id": "bestseller-87",
@@ -4605,7 +4860,8 @@ export default [
     "sku": "LIR-1037",
     "isbn": "978-1-950000-037-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-short-history-of-the-world"
   },
   {
     "id": "bestseller-88",
@@ -4623,7 +4879,8 @@ export default [
     "sku": "LIR-1038",
     "isbn": "978-1-950000-038-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "astronomy-for-amateurs"
   },
   {
     "id": "bestseller-89",
@@ -4641,7 +4898,8 @@ export default [
     "sku": "LIR-1039",
     "isbn": "978-1-950000-039-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "relativity-the-special-and-general-theory"
   },
   {
     "id": "bestseller-9",
@@ -4659,7 +4917,8 @@ export default [
     "sku": "LIR-1009",
     "isbn": "978-1-950000-009-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-invisible-man"
   },
   {
     "id": "bestseller-90",
@@ -4677,7 +4936,8 @@ export default [
     "sku": "LIR-1040",
     "isbn": "978-1-950000-040-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "walden-or-life-in-the-woods"
   },
   {
     "id": "bestseller-91",
@@ -4695,7 +4955,8 @@ export default [
     "sku": "LIR-1041",
     "isbn": "978-1-950000-041-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "thus-spoke-zarathustra"
   },
   {
     "id": "bestseller-93",
@@ -4713,7 +4974,8 @@ export default [
     "sku": "LIR-1043",
     "isbn": "978-1-950000-043-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "golden-sayings-of-epictetus"
   },
   {
     "id": "bestseller-94",
@@ -4731,7 +4993,8 @@ export default [
     "sku": "LIR-1044",
     "isbn": "978-1-950000-044-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "on-the-shortness-of-life"
   },
   {
     "id": "bestseller-95",
@@ -4749,7 +5012,8 @@ export default [
     "sku": "LIR-1045",
     "isbn": "978-1-950000-045-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "erewhon-over-the-range"
   },
   {
     "id": "bestseller-96",
@@ -4767,7 +5031,8 @@ export default [
     "sku": "LIR-1046",
     "isbn": "978-1-950000-046-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-origin-of-species"
   },
   {
     "id": "bestseller-97",
@@ -4785,7 +5050,8 @@ export default [
     "sku": "LIR-1047",
     "isbn": "978-1-950000-047-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-descent-of-man"
   },
   {
     "id": "bestseller-98",
@@ -4803,7 +5069,8 @@ export default [
     "sku": "LIR-1048",
     "isbn": "978-1-950000-048-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "nicomachean-ethics"
   },
   {
     "id": "bestseller-99",
@@ -4821,7 +5088,8 @@ export default [
     "sku": "LIR-1049",
     "isbn": "978-1-950000-049-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-symposium"
   },
   {
     "id": "book-focus-architecture",
@@ -4839,7 +5107,8 @@ export default [
     "sku": "LIR-FOUNDER-01",
     "isbn": "978-1-950000-001-1",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-attention-advantage"
   },
   {
     "id": "book-free-1",
@@ -4857,7 +5126,8 @@ export default [
     "sku": "LIR-1269",
     "isbn": "978-1-950000-469-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "how-to-analyze-people-on-sight"
   },
   {
     "id": "book-free-10",
@@ -4875,7 +5145,8 @@ export default [
     "sku": "LIR-1270",
     "isbn": "978-1-950000-470-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-autobiography-of-benjamin-franklin"
   },
   {
     "id": "book-free-101",
@@ -4893,7 +5164,8 @@ export default [
     "sku": "LIR-1271",
     "isbn": "978-1-950000-471-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-poisoned-pen"
   },
   {
     "id": "book-free-102",
@@ -4911,7 +5183,8 @@ export default [
     "sku": "LIR-1272",
     "isbn": "978-1-950000-472-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-middle-temple-murder"
   },
   {
     "id": "book-free-108",
@@ -4929,7 +5202,8 @@ export default [
     "sku": "LIR-1273",
     "isbn": "978-1-950000-473-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-works-of-edgar-allan-poe"
   },
   {
     "id": "book-free-111",
@@ -4947,7 +5221,8 @@ export default [
     "sku": "LIR-1274",
     "isbn": "978-1-950000-474-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-yellow-wallpaper"
   },
   {
     "id": "book-free-112",
@@ -4965,7 +5240,8 @@ export default [
     "sku": "LIR-1275",
     "isbn": "978-1-950000-475-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "notes-from-the-underground"
   },
   {
     "id": "book-free-116",
@@ -4983,7 +5259,8 @@ export default [
     "sku": "LIR-1276",
     "isbn": "978-1-950000-476-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "how-to-live-on-24-hours-a-day"
   },
   {
     "id": "book-free-117",
@@ -5001,7 +5278,8 @@ export default [
     "sku": "LIR-1277",
     "isbn": "978-1-950000-477-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-way-to-wealth"
   },
   {
     "id": "book-free-118",
@@ -5019,7 +5297,8 @@ export default [
     "sku": "LIR-1278",
     "isbn": "978-1-950000-478-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "lombard-street-a-description-of-the-money-market"
   },
   {
     "id": "book-free-119",
@@ -5037,7 +5316,8 @@ export default [
     "sku": "LIR-1279",
     "isbn": "978-1-950000-479-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "principles-of-economics"
   },
   {
     "id": "book-free-120",
@@ -5055,7 +5335,8 @@ export default [
     "sku": "LIR-1280",
     "isbn": "978-1-950000-480-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-theory-of-the-leisure-class"
   },
   {
     "id": "book-free-122",
@@ -5073,7 +5354,8 @@ export default [
     "sku": "LIR-1281",
     "isbn": "978-1-950000-481-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "second-treatise-of-government"
   },
   {
     "id": "book-free-124",
@@ -5091,7 +5373,8 @@ export default [
     "sku": "LIR-1282",
     "isbn": "978-1-950000-482-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "utilitarianism"
   },
   {
     "id": "book-free-125",
@@ -5109,7 +5392,8 @@ export default [
     "sku": "LIR-1283",
     "isbn": "978-1-950000-483-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-federalist-papers"
   },
   {
     "id": "book-free-126",
@@ -5127,7 +5411,8 @@ export default [
     "sku": "LIR-1284",
     "isbn": "978-1-950000-484-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "narrative-of-the-life-of-frederick-douglass"
   },
   {
     "id": "book-free-127",
@@ -5145,7 +5430,8 @@ export default [
     "sku": "LIR-1285",
     "isbn": "978-1-950000-485-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "twelve-years-a-slave"
   },
   {
     "id": "book-free-128",
@@ -5163,7 +5449,8 @@ export default [
     "sku": "LIR-1286",
     "isbn": "978-1-950000-486-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-confessions-of-st-augustine"
   },
   {
     "id": "book-free-129",
@@ -5181,7 +5468,8 @@ export default [
     "sku": "LIR-1287",
     "isbn": "978-1-950000-487-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-canon-of-reason-and-virtue-tao-te-ching"
   },
   {
     "id": "book-free-130",
@@ -5199,7 +5487,8 @@ export default [
     "sku": "LIR-1288",
     "isbn": "978-1-950000-488-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-dhammapada"
   },
   {
     "id": "book-free-131",
@@ -5217,7 +5506,8 @@ export default [
     "sku": "LIR-1290",
     "isbn": "978-1-950000-490-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "mind-power-the-secret-of-mental-magic"
   },
   {
     "id": "book-free-132",
@@ -5235,7 +5525,8 @@ export default [
     "sku": "LIR-1291",
     "isbn": "978-1-950000-491-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-kybalion-hermetic-philosophy"
   },
   {
     "id": "book-free-133",
@@ -5253,7 +5544,8 @@ export default [
     "sku": "LIR-1292",
     "isbn": "978-1-950000-492-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "talks-to-teachers-on-psychology-and-lifes-ideals"
   },
   {
     "id": "book-free-134",
@@ -5271,7 +5563,8 @@ export default [
     "sku": "LIR-1293",
     "isbn": "978-1-950000-493-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "how-to-get-what-you-want"
   },
   {
     "id": "book-free-135",
@@ -5289,7 +5582,8 @@ export default [
     "sku": "LIR-1294",
     "isbn": "978-1-950000-494-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "from-poverty-to-power"
   },
   {
     "id": "book-free-136",
@@ -5307,7 +5601,8 @@ export default [
     "sku": "LIR-1295",
     "isbn": "978-1-950000-495-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "psychopathology-of-everyday-life"
   },
   {
     "id": "book-free-137",
@@ -5325,7 +5620,8 @@ export default [
     "sku": "LIR-1296",
     "isbn": "978-1-950000-496-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-mastery-of-destiny"
   },
   {
     "id": "book-free-138",
@@ -5343,7 +5639,8 @@ export default [
     "sku": "LIR-1297",
     "isbn": "978-1-950000-497-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "cosmic-consciousness-a-study-in-the-evolution-of-the-human-mind"
   },
   {
     "id": "book-free-139",
@@ -5361,7 +5658,8 @@ export default [
     "sku": "LIR-1298",
     "isbn": "978-1-950000-498-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "poise-and-power"
   },
   {
     "id": "book-free-141",
@@ -5379,7 +5677,8 @@ export default [
     "sku": "LIR-1299",
     "isbn": "978-1-950000-499-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-hindu-yogi-science-of-breath"
   },
   {
     "id": "book-free-142",
@@ -5397,7 +5696,8 @@ export default [
     "sku": "LIR-1300",
     "isbn": "978-1-950000-500-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-light-of-asia"
   },
   {
     "id": "book-free-143",
@@ -5415,7 +5715,8 @@ export default [
     "sku": "LIR-1301",
     "isbn": "978-1-950000-501-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-book-of-tea"
   },
   {
     "id": "book-free-144",
@@ -5433,7 +5734,8 @@ export default [
     "sku": "LIR-1302",
     "isbn": "978-1-950000-502-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "principles-of-war"
   },
   {
     "id": "book-free-145",
@@ -5451,7 +5753,8 @@ export default [
     "sku": "LIR-1303",
     "isbn": "978-1-950000-503-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-power-of-concentration"
   },
   {
     "id": "book-free-146",
@@ -5469,7 +5772,8 @@ export default [
     "sku": "LIR-1304",
     "isbn": "978-1-950000-504-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-gospel-of-wealth-and-other-timely-essays"
   },
   {
     "id": "book-free-147",
@@ -5487,7 +5791,8 @@ export default [
     "sku": "LIR-1305",
     "isbn": "978-1-950000-505-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-hidden-power-and-other-papers-upon-mental-science"
   },
   {
     "id": "book-free-148",
@@ -5505,7 +5810,8 @@ export default [
     "sku": "LIR-1306",
     "isbn": "978-1-950000-506-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "random-reminiscences-of-men-and-events"
   },
   {
     "id": "book-free-149",
@@ -5523,7 +5829,8 @@ export default [
     "sku": "LIR-1307",
     "isbn": "978-1-950000-507-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-dore-lectures-on-mental-science"
   },
   {
     "id": "book-free-15",
@@ -5541,7 +5848,8 @@ export default [
     "sku": "LIR-1307",
     "isbn": "978-1-950000-507-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "bushido-the-soul-of-japan"
   },
   {
     "id": "book-free-150",
@@ -5559,7 +5867,8 @@ export default [
     "sku": "LIR-1309",
     "isbn": "978-1-950000-509-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "lessons-in-truth"
   },
   {
     "id": "book-free-151",
@@ -5577,7 +5886,8 @@ export default [
     "sku": "LIR-1310",
     "isbn": "978-1-950000-510-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "new-hampshire-a-poem-with-notes-and-grace-notes"
   },
   {
     "id": "book-free-152",
@@ -5595,7 +5905,8 @@ export default [
     "sku": "LIR-1311",
     "isbn": "978-1-950000-511-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "north-of-boston"
   },
   {
     "id": "book-free-153",
@@ -5613,7 +5924,8 @@ export default [
     "sku": "LIR-1312",
     "isbn": "978-1-950000-512-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "thrift"
   },
   {
     "id": "book-free-154",
@@ -5631,7 +5943,8 @@ export default [
     "sku": "LIR-1313",
     "isbn": "978-1-950000-513-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-waste-land"
   },
   {
     "id": "book-free-155",
@@ -5649,7 +5962,8 @@ export default [
     "sku": "LIR-1314",
     "isbn": "978-1-950000-514-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-rubaiyat-of-omar-khayyam"
   },
   {
     "id": "book-free-156",
@@ -5667,7 +5981,8 @@ export default [
     "sku": "LIR-1315",
     "isbn": "978-1-950000-515-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "songs-of-innocence-and-of-experience"
   },
   {
     "id": "book-free-157",
@@ -5685,7 +6000,8 @@ export default [
     "sku": "LIR-1316",
     "isbn": "978-1-950000-516-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "extraordinary-popular-delusions-and-the-madness-of-crowds"
   },
   {
     "id": "book-free-161",
@@ -5703,7 +6019,8 @@ export default [
     "sku": "LIR-1317",
     "isbn": "978-1-950000-517-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-mill-on-the-floss"
   },
   {
     "id": "book-free-164",
@@ -5721,7 +6038,8 @@ export default [
     "sku": "LIR-1318",
     "isbn": "978-1-950000-518-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-mayor-of-casterbridge"
   },
   {
     "id": "book-free-167",
@@ -5739,7 +6057,8 @@ export default [
     "sku": "LIR-1319",
     "isbn": "978-1-950000-519-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-tenant-of-wildfell-hall"
   },
   {
     "id": "book-free-168",
@@ -5757,7 +6076,8 @@ export default [
     "sku": "LIR-1320",
     "isbn": "978-1-950000-520-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "villette"
   },
   {
     "id": "book-free-169",
@@ -5775,7 +6095,8 @@ export default [
     "sku": "LIR-1321",
     "isbn": "978-1-950000-521-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "north-and-south"
   },
   {
     "id": "book-free-17",
@@ -5793,7 +6114,8 @@ export default [
     "sku": "LIR-1321",
     "isbn": "978-1-950000-521-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "anne-of-green-gables"
   },
   {
     "id": "book-free-170",
@@ -5811,7 +6133,8 @@ export default [
     "sku": "LIR-1323",
     "isbn": "978-1-950000-523-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "cranford"
   },
   {
     "id": "book-free-172",
@@ -5829,7 +6152,8 @@ export default [
     "sku": "LIR-1324",
     "isbn": "978-1-950000-524-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "hard-times"
   },
   {
     "id": "book-free-173",
@@ -5847,7 +6171,8 @@ export default [
     "sku": "LIR-1325",
     "isbn": "978-1-950000-525-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-pickwick-papers"
   },
   {
     "id": "book-free-174",
@@ -5865,7 +6190,8 @@ export default [
     "sku": "LIR-1326",
     "isbn": "978-1-950000-526-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "nicholas-nickleby"
   },
   {
     "id": "book-free-175",
@@ -5883,7 +6209,8 @@ export default [
     "sku": "LIR-1327",
     "isbn": "978-1-950000-527-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "our-mutual-friend"
   },
   {
     "id": "book-free-176",
@@ -5901,7 +6228,8 @@ export default [
     "sku": "LIR-1328",
     "isbn": "978-1-950000-528-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-portrait-of-a-lady"
   },
   {
     "id": "book-free-177",
@@ -5919,7 +6247,8 @@ export default [
     "sku": "LIR-1329",
     "isbn": "978-1-950000-529-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-ambassadors"
   },
   {
     "id": "book-free-178",
@@ -5937,7 +6266,8 @@ export default [
     "sku": "LIR-1330",
     "isbn": "978-1-950000-530-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "daisy-miller"
   },
   {
     "id": "book-free-18",
@@ -5955,7 +6285,8 @@ export default [
     "sku": "LIR-1330",
     "isbn": "978-1-950000-530-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "notes-on-nursing-health"
   },
   {
     "id": "book-free-181",
@@ -5973,7 +6304,8 @@ export default [
     "sku": "LIR-1332",
     "isbn": "978-1-950000-532-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "ethan-frome"
   },
   {
     "id": "book-free-182",
@@ -5991,7 +6323,8 @@ export default [
     "sku": "LIR-1333",
     "isbn": "978-1-950000-533-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "my-antonia"
   },
   {
     "id": "book-free-183",
@@ -6009,7 +6342,8 @@ export default [
     "sku": "LIR-1334",
     "isbn": "978-1-950000-534-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "o-pioneers"
   },
   {
     "id": "book-free-184",
@@ -6027,7 +6361,8 @@ export default [
     "sku": "LIR-1335",
     "isbn": "978-1-950000-535-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-awakening"
   },
   {
     "id": "book-free-185",
@@ -6045,7 +6380,8 @@ export default [
     "sku": "LIR-1336",
     "isbn": "978-1-950000-536-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-red-badge-of-courage"
   },
   {
     "id": "book-free-186",
@@ -6063,7 +6399,8 @@ export default [
     "sku": "LIR-1337",
     "isbn": "978-1-950000-537-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "life-on-the-mississippi"
   },
   {
     "id": "book-free-187",
@@ -6081,7 +6418,8 @@ export default [
     "sku": "LIR-1338",
     "isbn": "978-1-950000-538-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-innocents-abroad"
   },
   {
     "id": "book-free-188",
@@ -6099,7 +6437,8 @@ export default [
     "sku": "LIR-1339",
     "isbn": "978-1-950000-539-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-modest-proposal"
   },
   {
     "id": "book-free-19",
@@ -6117,7 +6456,8 @@ export default [
     "sku": "LIR-1339",
     "isbn": "978-1-950000-539-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "self-reliance-essays"
   },
   {
     "id": "book-free-191",
@@ -6135,7 +6475,8 @@ export default [
     "sku": "LIR-1341",
     "isbn": "978-1-950000-541-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "moll-flanders"
   },
   {
     "id": "book-free-192",
@@ -6153,7 +6494,8 @@ export default [
     "sku": "LIR-1342",
     "isbn": "978-1-950000-542-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-journal-of-the-plague-year"
   },
   {
     "id": "book-free-193",
@@ -6171,7 +6513,8 @@ export default [
     "sku": "LIR-1343",
     "isbn": "978-1-950000-543-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-history-of-tom-jones-a-foundling"
   },
   {
     "id": "book-free-194",
@@ -6189,7 +6532,8 @@ export default [
     "sku": "LIR-1344",
     "isbn": "978-1-950000-544-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-life-and-opinions-of-tristram-shandy-gentleman"
   },
   {
     "id": "book-free-195",
@@ -6207,7 +6551,8 @@ export default [
     "sku": "LIR-1345",
     "isbn": "978-1-950000-545-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "evelina"
   },
   {
     "id": "book-free-198",
@@ -6225,7 +6570,8 @@ export default [
     "sku": "LIR-1346",
     "isbn": "978-1-950000-546-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-monk-a-romance"
   },
   {
     "id": "book-free-199",
@@ -6243,7 +6589,8 @@ export default [
     "sku": "LIR-1347",
     "isbn": "978-1-950000-547-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-pilgrims-progress"
   },
   {
     "id": "book-free-200",
@@ -6261,7 +6608,8 @@ export default [
     "sku": "LIR-1348",
     "isbn": "978-1-950000-548-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "ivanhoe"
   },
   {
     "id": "book-free-201",
@@ -6279,7 +6627,8 @@ export default [
     "sku": "LIR-1349",
     "isbn": "978-1-950000-549-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "rob-roy"
   },
   {
     "id": "book-free-202",
@@ -6297,7 +6646,8 @@ export default [
     "sku": "LIR-1350",
     "isbn": "978-1-950000-550-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-last-of-the-mohicans"
   },
   {
     "id": "book-free-203",
@@ -6315,7 +6665,8 @@ export default [
     "sku": "LIR-1351",
     "isbn": "978-1-950000-551-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-deerslayer"
   },
   {
     "id": "book-free-204",
@@ -6333,7 +6684,8 @@ export default [
     "sku": "LIR-1352",
     "isbn": "978-1-950000-552-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-blithedale-romance"
   },
   {
     "id": "book-free-205",
@@ -6351,7 +6703,8 @@ export default [
     "sku": "LIR-1353",
     "isbn": "978-1-950000-553-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-house-of-the-seven-gables"
   },
   {
     "id": "book-free-206",
@@ -6369,7 +6722,8 @@ export default [
     "sku": "LIR-1354",
     "isbn": "978-1-950000-554-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "uncle-toms-cabin"
   },
   {
     "id": "book-free-207",
@@ -6387,7 +6741,8 @@ export default [
     "sku": "LIR-1355",
     "isbn": "978-1-950000-555-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "bartleby-the-scrivener"
   },
   {
     "id": "book-free-208",
@@ -6405,7 +6760,8 @@ export default [
     "sku": "LIR-1356",
     "isbn": "978-1-950000-556-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-piazza-tales"
   },
   {
     "id": "book-free-209",
@@ -6423,7 +6779,8 @@ export default [
     "sku": "LIR-1357",
     "isbn": "978-1-950000-557-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "typee-a-peep-at-polynesian-life"
   },
   {
     "id": "book-free-211",
@@ -6441,7 +6798,8 @@ export default [
     "sku": "LIR-1358",
     "isbn": "978-1-950000-558-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-secret-agent"
   },
   {
     "id": "book-free-212",
@@ -6459,7 +6817,8 @@ export default [
     "sku": "LIR-1359",
     "isbn": "978-1-950000-559-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "poems-by-emily-dickinson"
   },
   {
     "id": "book-free-213",
@@ -6477,7 +6836,8 @@ export default [
     "sku": "LIR-1360",
     "isbn": "978-1-950000-560-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "shakespeares-sonnets"
   },
   {
     "id": "book-free-216",
@@ -6495,7 +6855,8 @@ export default [
     "sku": "LIR-1361",
     "isbn": "978-1-950000-561-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "utopia"
   },
   {
     "id": "book-free-217",
@@ -6513,7 +6874,8 @@ export default [
     "sku": "LIR-1362",
     "isbn": "978-1-950000-562-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "women-in-love"
   },
   {
     "id": "book-free-218",
@@ -6531,7 +6893,8 @@ export default [
     "sku": "LIR-1363",
     "isbn": "978-1-950000-563-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "sons-and-lovers"
   },
   {
     "id": "book-free-219",
@@ -6549,7 +6912,8 @@ export default [
     "sku": "LIR-1364",
     "isbn": "978-1-950000-564-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "howards-end"
   },
   {
     "id": "book-free-22",
@@ -6567,7 +6931,8 @@ export default [
     "sku": "LIR-1364",
     "isbn": "978-1-950000-564-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-hungry-stones-kabuliwala"
   },
   {
     "id": "book-free-220",
@@ -6585,7 +6950,8 @@ export default [
     "sku": "LIR-1366",
     "isbn": "978-1-950000-566-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-room-with-a-view"
   },
   {
     "id": "book-free-221",
@@ -6603,7 +6969,8 @@ export default [
     "sku": "LIR-1367",
     "isbn": "978-1-950000-567-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "of-human-bondage"
   },
   {
     "id": "book-free-222",
@@ -6621,7 +6988,8 @@ export default [
     "sku": "LIR-1368",
     "isbn": "978-1-950000-568-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-moon-and-sixpence"
   },
   {
     "id": "book-free-227",
@@ -6639,7 +7007,8 @@ export default [
     "sku": "LIR-1369",
     "isbn": "978-1-950000-569-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "discourse-on-the-method-of-rightly-conducting-ones-reason"
   },
   {
     "id": "book-free-228",
@@ -6657,7 +7026,8 @@ export default [
     "sku": "LIR-1370",
     "isbn": "978-1-950000-570-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-iron-heel"
   },
   {
     "id": "book-free-229",
@@ -6675,7 +7045,8 @@ export default [
     "sku": "LIR-1371",
     "isbn": "978-1-950000-571-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "herland"
   },
   {
     "id": "book-free-23",
@@ -6693,7 +7064,8 @@ export default [
     "sku": "LIR-1371",
     "isbn": "978-1-950000-571-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "on-liberty"
   },
   {
     "id": "book-free-230",
@@ -6711,7 +7083,8 @@ export default [
     "sku": "LIR-1373",
     "isbn": "978-1-950000-573-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "looking-backward-2000-to-1887"
   },
   {
     "id": "book-free-24",
@@ -6729,7 +7102,8 @@ export default [
     "sku": "LIR-1373",
     "isbn": "978-1-950000-573-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "gitanjali"
   },
   {
     "id": "book-free-25",
@@ -6747,7 +7121,8 @@ export default [
     "sku": "LIR-1374",
     "isbn": "978-1-950000-574-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-seven-lamps-of-architecture"
   },
   {
     "id": "book-free-26",
@@ -6765,7 +7140,8 @@ export default [
     "sku": "LIR-1375",
     "isbn": "978-1-950000-575-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "emile-or-on-education"
   },
   {
     "id": "book-free-3",
@@ -6783,7 +7159,8 @@ export default [
     "sku": "LIR-1376",
     "isbn": "978-1-950000-576-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-bhagavad-gita"
   },
   {
     "id": "book-free-55",
@@ -6801,7 +7178,8 @@ export default [
     "sku": "LIR-1377",
     "isbn": "978-1-950000-577-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "les-miserables"
   },
   {
     "id": "book-free-66",
@@ -6819,7 +7197,8 @@ export default [
     "sku": "LIR-1378",
     "isbn": "978-1-950000-578-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-prince-and-the-pauper"
   },
   {
     "id": "book-free-68",
@@ -6837,7 +7216,8 @@ export default [
     "sku": "LIR-1379",
     "isbn": "978-1-950000-579-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "walden-and-on-the-duty-of-civil-disobedience"
   },
   {
     "id": "book-free-69",
@@ -6855,7 +7235,8 @@ export default [
     "sku": "LIR-1380",
     "isbn": "978-1-950000-580-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "thus-spake-zarathustra"
   },
   {
     "id": "book-free-7",
@@ -6873,7 +7254,8 @@ export default [
     "sku": "LIR-1382",
     "isbn": "978-1-950000-582-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "pro-git-open-source-engineering"
   },
   {
     "id": "book-free-73",
@@ -6891,7 +7273,8 @@ export default [
     "sku": "LIR-1382",
     "isbn": "978-1-950000-582-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-divine-comedy"
   },
   {
     "id": "book-free-75",
@@ -6909,7 +7292,8 @@ export default [
     "sku": "LIR-1383",
     "isbn": "978-1-950000-583-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "beowulf"
   },
   {
     "id": "book-free-76",
@@ -6927,7 +7311,8 @@ export default [
     "sku": "LIR-1384",
     "isbn": "978-1-950000-584-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-aeneid"
   },
   {
     "id": "book-free-77",
@@ -6945,7 +7330,8 @@ export default [
     "sku": "LIR-1385",
     "isbn": "978-1-950000-585-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "metamorphoses"
   },
   {
     "id": "book-free-79",
@@ -6963,7 +7349,8 @@ export default [
     "sku": "LIR-1386",
     "isbn": "978-1-950000-586-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "peter-pan"
   },
   {
     "id": "book-free-8",
@@ -6981,7 +7368,8 @@ export default [
     "sku": "LIR-1387",
     "isbn": "978-1-950000-587-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "raja-yoga-karma-yoga"
   },
   {
     "id": "book-free-80",
@@ -6999,7 +7387,8 @@ export default [
     "sku": "LIR-1388",
     "isbn": "978-1-950000-588-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-secret-garden"
   },
   {
     "id": "book-free-81",
@@ -7017,7 +7406,8 @@ export default [
     "sku": "LIR-1389",
     "isbn": "978-1-950000-589-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-little-princess"
   },
   {
     "id": "book-free-87",
@@ -7035,7 +7425,8 @@ export default [
     "sku": "LIR-1390",
     "isbn": "978-1-950000-590-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "romeo-and-juliet"
   },
   {
     "id": "book-free-88",
@@ -7053,7 +7444,8 @@ export default [
     "sku": "LIR-1391",
     "isbn": "978-1-950000-591-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "macbeth"
   },
   {
     "id": "book-free-89",
@@ -7071,7 +7463,8 @@ export default [
     "sku": "LIR-1392",
     "isbn": "978-1-950000-592-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "othello"
   },
   {
     "id": "book-free-90",
@@ -7089,7 +7482,8 @@ export default [
     "sku": "LIR-1393",
     "isbn": "978-1-950000-593-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "king-lear"
   },
   {
     "id": "book-free-91",
@@ -7107,7 +7501,8 @@ export default [
     "sku": "LIR-1394",
     "isbn": "978-1-950000-594-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-midsummer-nights-dream"
   },
   {
     "id": "book-free-92",
@@ -7125,7 +7520,8 @@ export default [
     "sku": "LIR-1395",
     "isbn": "978-1-950000-595-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-tempest"
   },
   {
     "id": "book-free-93",
@@ -7143,7 +7539,8 @@ export default [
     "sku": "LIR-1396",
     "isbn": "978-1-950000-596-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "pygmalion"
   },
   {
     "id": "book-free-94",
@@ -7161,7 +7558,8 @@ export default [
     "sku": "LIR-1397",
     "isbn": "978-1-950000-597-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-dolls-house"
   },
   {
     "id": "book-free-99",
@@ -7179,7 +7577,8 @@ export default [
     "sku": "LIR-1398",
     "isbn": "978-1-950000-598-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "tarzan-of-the-apes"
   },
   {
     "id": "book-paid-10",
@@ -7197,7 +7596,8 @@ export default [
     "sku": "LIR-1399",
     "isbn": "978-1-950000-599-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "up-from-slavery"
   },
   {
     "id": "book-paid-15",
@@ -7215,7 +7615,8 @@ export default [
     "sku": "LIR-1400",
     "isbn": "978-1-950000-600-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-book-of-five-rings-samurai-classics"
   },
   {
     "id": "book-paid-18",
@@ -7233,7 +7634,8 @@ export default [
     "sku": "LIR-1401",
     "isbn": "978-1-950000-601-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-science-of-being-well"
   },
   {
     "id": "book-paid-21",
@@ -7251,7 +7653,8 @@ export default [
     "sku": "LIR-1402",
     "isbn": "978-1-950000-602-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "letters-discourses-of-the-stoics"
   },
   {
     "id": "book-paid-22",
@@ -7269,7 +7672,8 @@ export default [
     "sku": "LIR-1403",
     "isbn": "978-1-950000-603-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-home-and-the-world"
   },
   {
     "id": "book-paid-23",
@@ -7287,7 +7691,8 @@ export default [
     "sku": "LIR-1404",
     "isbn": "978-1-950000-604-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-common-law"
   },
   {
     "id": "book-paid-24",
@@ -7305,7 +7710,8 @@ export default [
     "sku": "LIR-1405",
     "isbn": "978-1-950000-605-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "leaves-of-grass"
   },
   {
     "id": "book-paid-25",
@@ -7323,7 +7729,8 @@ export default [
     "sku": "LIR-1406",
     "isbn": "978-1-950000-606-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-ten-books-on-architecture"
   },
   {
     "id": "book-paid-26",
@@ -7341,7 +7748,8 @@ export default [
     "sku": "LIR-1407",
     "isbn": "978-1-950000-607-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-montessori-method"
   },
   {
     "id": "book-paid-28",
@@ -7359,7 +7767,8 @@ export default [
     "sku": "LIR-1408",
     "isbn": "978-1-950000-608-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-travels-of-marco-polo"
   },
   {
     "id": "book-paid-3",
@@ -7377,7 +7786,8 @@ export default [
     "sku": "LIR-1409",
     "isbn": "978-1-950000-609-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-ramayana-and-mahabharata"
   },
   {
     "id": "book-paid-30",
@@ -7395,7 +7805,8 @@ export default [
     "sku": "LIR-1410",
     "isbn": "978-1-950000-610-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "hamlet"
   },
   {
     "id": "book-paid-31",
@@ -7413,7 +7824,8 @@ export default [
     "sku": "LIR-1411",
     "isbn": "978-1-950000-611-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-victorious-attitude"
   },
   {
     "id": "book-paid-32",
@@ -7431,7 +7843,8 @@ export default [
     "sku": "LIR-1413",
     "isbn": "978-1-950000-613-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-science-of-being-great"
   },
   {
     "id": "book-paid-35",
@@ -7449,7 +7862,8 @@ export default [
     "sku": "LIR-1414",
     "isbn": "978-1-950000-614-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-principles-of-psychology"
   },
   {
     "id": "book-paid-36",
@@ -7467,7 +7881,8 @@ export default [
     "sku": "LIR-1415",
     "isbn": "978-1-950000-615-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-general-introduction-to-psychoanalysis"
   },
   {
     "id": "book-paid-37",
@@ -7485,7 +7900,8 @@ export default [
     "sku": "LIR-1416",
     "isbn": "978-1-950000-616-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "totem-and-taboo"
   },
   {
     "id": "book-paid-38",
@@ -7503,7 +7919,8 @@ export default [
     "sku": "LIR-1417",
     "isbn": "978-1-950000-617-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "foundation-stones-to-happiness-and-success"
   },
   {
     "id": "book-paid-39",
@@ -7521,7 +7938,8 @@ export default [
     "sku": "LIR-1418",
     "isbn": "978-1-950000-618-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "psychology-of-the-unconscious"
   },
   {
     "id": "book-paid-40",
@@ -7539,7 +7957,8 @@ export default [
     "sku": "LIR-1419",
     "isbn": "978-1-950000-619-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "above-lifes-turmoil"
   },
   {
     "id": "book-paid-41",
@@ -7557,7 +7976,8 @@ export default [
     "sku": "LIR-1420",
     "isbn": "978-1-950000-620-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "fourteen-lessons-in-yogi-philosophy-and-oriental-occultism"
   },
   {
     "id": "book-paid-43",
@@ -7575,7 +7995,8 @@ export default [
     "sku": "LIR-1421",
     "isbn": "978-1-950000-621-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-holy-science"
   },
   {
     "id": "book-paid-44",
@@ -7593,7 +8014,8 @@ export default [
     "sku": "LIR-1422",
     "isbn": "978-1-950000-622-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "thoughts-are-things"
   },
   {
     "id": "book-paid-45",
@@ -7611,7 +8033,8 @@ export default [
     "sku": "LIR-1423",
     "isbn": "978-1-950000-623-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "thought-vibration-or-the-law-of-attraction-in-the-thought-world"
   },
   {
     "id": "book-paid-46",
@@ -7629,7 +8052,8 @@ export default [
     "sku": "LIR-1424",
     "isbn": "978-1-950000-624-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "kwaidan-stories-and-studies-of-strange-things"
   },
   {
     "id": "book-paid-47",
@@ -7647,7 +8071,8 @@ export default [
     "sku": "LIR-1425",
     "isbn": "978-1-950000-625-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "glimpses-of-unfamiliar-japan"
   },
   {
     "id": "book-paid-48",
@@ -7665,7 +8090,8 @@ export default [
     "sku": "LIR-1426",
     "isbn": "978-1-950000-626-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "on-war"
   },
   {
     "id": "book-paid-50",
@@ -7683,7 +8109,8 @@ export default [
     "sku": "LIR-1427",
     "isbn": "978-1-950000-627-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-influence-of-sea-power-upon-history"
   },
   {
     "id": "book-paid-51",
@@ -7701,7 +8128,8 @@ export default [
     "sku": "LIR-1428",
     "isbn": "978-1-950000-628-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "democracy-in-america"
   },
   {
     "id": "book-paid-52",
@@ -7719,7 +8147,8 @@ export default [
     "sku": "LIR-1429",
     "isbn": "978-1-950000-629-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "on-the-principles-of-political-economy-and-taxation"
   },
   {
     "id": "book-paid-53",
@@ -7737,7 +8166,8 @@ export default [
     "sku": "LIR-1430",
     "isbn": "978-1-950000-630-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-economic-consequences-of-the-peace"
   },
   {
     "id": "book-paid-54",
@@ -7755,7 +8185,8 @@ export default [
     "sku": "LIR-1431",
     "isbn": "978-1-950000-631-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "progress-and-poverty"
   },
   {
     "id": "book-paid-55",
@@ -7773,7 +8204,8 @@ export default [
     "sku": "LIR-1432",
     "isbn": "978-1-950000-632-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "other-peoples-money-and-how-the-bankers-use-it"
   },
   {
     "id": "book-paid-56",
@@ -7791,7 +8223,8 @@ export default [
     "sku": "LIR-1433",
     "isbn": "978-1-950000-633-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-art-and-science-of-personal-magnetism"
   },
   {
     "id": "book-paid-57",
@@ -7809,7 +8242,8 @@ export default [
     "sku": "LIR-1434",
     "isbn": "978-1-950000-634-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-empire-of-business"
   },
   {
     "id": "book-paid-58",
@@ -7827,7 +8261,8 @@ export default [
     "sku": "LIR-1435",
     "isbn": "978-1-950000-635-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "my-life-and-work"
   },
   {
     "id": "book-paid-6",
@@ -7845,7 +8280,8 @@ export default [
     "sku": "LIR-1435",
     "isbn": "978-1-950000-635-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-mysterious-affair-at-styles"
   },
   {
     "id": "book-paid-62",
@@ -7863,7 +8299,8 @@ export default [
     "sku": "LIR-1437",
     "isbn": "978-1-950000-637-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "letters-from-a-self-made-merchant-to-his-son"
   },
   {
     "id": "book-paid-63",
@@ -7881,7 +8318,8 @@ export default [
     "sku": "LIR-1438",
     "isbn": "978-1-950000-638-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "self-help-with-illustrations-of-conduct-and-perseverance"
   },
   {
     "id": "book-paid-64",
@@ -7899,7 +8337,8 @@ export default [
     "sku": "LIR-1439",
     "isbn": "978-1-950000-639-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "character"
   },
   {
     "id": "book-paid-65",
@@ -7917,7 +8356,8 @@ export default [
     "sku": "LIR-1440",
     "isbn": "978-1-950000-640-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-art-of-money-getting-or-golden-rules-for-making-money"
   },
   {
     "id": "book-paid-66",
@@ -7935,7 +8375,8 @@ export default [
     "sku": "LIR-1441",
     "isbn": "978-1-950000-641-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-principles-of-scientific-management"
   },
   {
     "id": "book-paid-67",
@@ -7953,7 +8394,8 @@ export default [
     "sku": "LIR-1442",
     "isbn": "978-1-950000-642-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "nostromo-a-tale-of-the-seaboard"
   },
   {
     "id": "book-paid-68",
@@ -7971,7 +8413,8 @@ export default [
     "sku": "LIR-1443",
     "isbn": "978-1-950000-643-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "under-western-eyes"
   },
   {
     "id": "book-paid-69",
@@ -7989,7 +8432,8 @@ export default [
     "sku": "LIR-1444",
     "isbn": "978-1-950000-644-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-praise-of-folly"
   },
   {
     "id": "book-paid-7",
@@ -8007,7 +8451,8 @@ export default [
     "sku": "LIR-1445",
     "isbn": "978-1-950000-645-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "eloquent-javascript"
   },
   {
     "id": "book-paid-72",
@@ -8025,7 +8470,8 @@ export default [
     "sku": "LIR-1446",
     "isbn": "978-1-950000-646-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-analysis-of-mind"
   },
   {
     "id": "book-paid-73",
@@ -8043,7 +8489,8 @@ export default [
     "sku": "LIR-1447",
     "isbn": "978-1-950000-647-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "tractatus-logico-philosophicus"
   },
   {
     "id": "book-paid-75",
@@ -8061,7 +8508,8 @@ export default [
     "sku": "LIR-1448",
     "isbn": "978-1-950000-648-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-critique-of-pure-reason"
   },
   {
     "id": "book-paid-76",
@@ -8079,7 +8527,8 @@ export default [
     "sku": "LIR-1449",
     "isbn": "978-1-950000-649-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "martin-eden"
   },
   {
     "id": "book-paid-77",
@@ -8097,7 +8546,8 @@ export default [
     "sku": "LIR-1450",
     "isbn": "978-1-950000-650-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "ethics"
   },
   {
     "id": "book-paid-78",
@@ -8115,7 +8565,8 @@ export default [
     "sku": "LIR-1451",
     "isbn": "978-1-950000-651-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "an-essay-concerning-human-understanding"
   },
   {
     "id": "book-paid-79",
@@ -8133,7 +8584,8 @@ export default [
     "sku": "LIR-1452",
     "isbn": "978-1-950000-652-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-treatise-of-human-nature"
   },
   {
     "id": "book-paid-9",
@@ -8151,7 +8603,8 @@ export default [
     "sku": "LIR-1452",
     "isbn": "978-1-950000-652-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-wealth-of-nations"
   },
   {
     "id": "comic-1",
@@ -8169,7 +8622,8 @@ export default [
     "sku": "LIR-1453",
     "isbn": "978-1-950000-653-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "planet-comics"
   },
   {
     "id": "comic-10",
@@ -8187,7 +8641,8 @@ export default [
     "sku": "LIR-1454",
     "isbn": "978-1-950000-654-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "rocketman"
   },
   {
     "id": "comic-100",
@@ -8205,7 +8660,8 @@ export default [
     "sku": "LIR-1455",
     "isbn": "978-1-950000-655-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "sita-sings-the-blues-graphic-vignettes"
   },
   {
     "id": "comic-11",
@@ -8223,7 +8679,8 @@ export default [
     "sku": "LIR-1456",
     "isbn": "978-1-950000-656-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "spaceman"
   },
   {
     "id": "comic-12",
@@ -8241,7 +8698,8 @@ export default [
     "sku": "LIR-1457",
     "isbn": "978-1-950000-657-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "flying-saucers"
   },
   {
     "id": "comic-13",
@@ -8259,7 +8717,8 @@ export default [
     "sku": "LIR-1458",
     "isbn": "978-1-950000-658-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "atomic-war"
   },
   {
     "id": "comic-14",
@@ -8277,7 +8736,8 @@ export default [
     "sku": "LIR-1459",
     "isbn": "978-1-950000-659-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-beyond-space-chronicles"
   },
   {
     "id": "comic-15",
@@ -8295,7 +8755,8 @@ export default [
     "sku": "LIR-1460",
     "isbn": "978-1-950000-660-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "flash-gordon-vintage-daily-strips"
   },
   {
     "id": "comic-16",
@@ -8313,7 +8774,8 @@ export default [
     "sku": "LIR-1461",
     "isbn": "978-1-950000-661-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "chamber-of-chills"
   },
   {
     "id": "comic-17",
@@ -8331,7 +8793,8 @@ export default [
     "sku": "LIR-1462",
     "isbn": "978-1-950000-662-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "frankenstein-dick-briefer-series"
   },
   {
     "id": "comic-18",
@@ -8349,7 +8812,8 @@ export default [
     "sku": "LIR-1463",
     "isbn": "978-1-950000-663-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "adventures-into-the-unknown"
   },
   {
     "id": "comic-19",
@@ -8367,7 +8831,8 @@ export default [
     "sku": "LIR-1464",
     "isbn": "978-1-950000-664-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "dark-mysteries"
   },
   {
     "id": "comic-2",
@@ -8385,7 +8850,8 @@ export default [
     "sku": "LIR-1465",
     "isbn": "978-1-950000-665-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "space-detective"
   },
   {
     "id": "comic-20",
@@ -8403,7 +8869,8 @@ export default [
     "sku": "LIR-1466",
     "isbn": "978-1-950000-666-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "haunted-thrills"
   },
   {
     "id": "comic-21",
@@ -8421,7 +8888,8 @@ export default [
     "sku": "LIR-1467",
     "isbn": "978-1-950000-667-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "tomb-of-terror"
   },
   {
     "id": "comic-22",
@@ -8439,7 +8907,8 @@ export default [
     "sku": "LIR-1468",
     "isbn": "978-1-950000-668-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "ghost-comics"
   },
   {
     "id": "comic-23",
@@ -8457,7 +8926,8 @@ export default [
     "sku": "LIR-1469",
     "isbn": "978-1-950000-669-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "web-of-mystery"
   },
   {
     "id": "comic-24",
@@ -8475,7 +8945,8 @@ export default [
     "sku": "LIR-1470",
     "isbn": "978-1-950000-670-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "baffling-mysteries"
   },
   {
     "id": "comic-25",
@@ -8493,7 +8964,8 @@ export default [
     "sku": "LIR-1471",
     "isbn": "978-1-950000-671-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "voodoo"
   },
   {
     "id": "comic-26",
@@ -8511,7 +8983,8 @@ export default [
     "sku": "LIR-1472",
     "isbn": "978-1-950000-672-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-thing"
   },
   {
     "id": "comic-27",
@@ -8529,7 +9002,8 @@ export default [
     "sku": "LIR-1473",
     "isbn": "978-1-950000-673-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "strange-terrors"
   },
   {
     "id": "comic-28",
@@ -8547,7 +9021,8 @@ export default [
     "sku": "LIR-1474",
     "isbn": "978-1-950000-674-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "tales-of-horror"
   },
   {
     "id": "comic-29",
@@ -8565,7 +9040,8 @@ export default [
     "sku": "LIR-1475",
     "isbn": "978-1-950000-675-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "witches-tales"
   },
   {
     "id": "comic-3",
@@ -8583,7 +9059,8 @@ export default [
     "sku": "LIR-1476",
     "isbn": "978-1-950000-676-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "mystery-in-space"
   },
   {
     "id": "comic-30",
@@ -8601,7 +9078,8 @@ export default [
     "sku": "LIR-1477",
     "isbn": "978-1-950000-677-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "mysterious-adventures"
   },
   {
     "id": "comic-31",
@@ -8619,7 +9097,8 @@ export default [
     "sku": "LIR-1478",
     "isbn": "978-1-950000-678-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "crime-does-not-pay"
   },
   {
     "id": "comic-32",
@@ -8637,7 +9116,8 @@ export default [
     "sku": "LIR-1479",
     "isbn": "978-1-950000-679-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "justice-traps-the-guilty"
   },
   {
     "id": "comic-33",
@@ -8655,7 +9135,8 @@ export default [
     "sku": "LIR-1480",
     "isbn": "978-1-950000-680-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "headline-comics-police-casework"
   },
   {
     "id": "comic-34",
@@ -8673,7 +9154,8 @@ export default [
     "sku": "LIR-1481",
     "isbn": "978-1-950000-681-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "crime-suspenstories-golden-run"
   },
   {
     "id": "comic-35",
@@ -8691,7 +9173,8 @@ export default [
     "sku": "LIR-1482",
     "isbn": "978-1-950000-682-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "lawbreakers-always-lose"
   },
   {
     "id": "comic-36",
@@ -8709,7 +9192,8 @@ export default [
     "sku": "LIR-1483",
     "isbn": "978-1-950000-683-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "gangsters-cant-win"
   },
   {
     "id": "comic-37",
@@ -8727,7 +9211,8 @@ export default [
     "sku": "LIR-1484",
     "isbn": "978-1-950000-684-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "underworld"
   },
   {
     "id": "comic-38",
@@ -8745,7 +9230,8 @@ export default [
     "sku": "LIR-1485",
     "isbn": "978-1-950000-685-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "murder-incorporated"
   },
   {
     "id": "comic-39",
@@ -8763,7 +9249,8 @@ export default [
     "sku": "LIR-1486",
     "isbn": "978-1-950000-686-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "true-crime-comics"
   },
   {
     "id": "comic-4",
@@ -8781,7 +9268,8 @@ export default [
     "sku": "LIR-1487",
     "isbn": "978-1-950000-687-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "captain-science"
   },
   {
     "id": "comic-40",
@@ -8799,7 +9287,8 @@ export default [
     "sku": "LIR-1488",
     "isbn": "978-1-950000-688-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "official-true-crime-cases"
   },
   {
     "id": "comic-41",
@@ -8817,7 +9306,8 @@ export default [
     "sku": "LIR-1489",
     "isbn": "978-1-950000-689-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "crime-and-punishment-the-law"
   },
   {
     "id": "comic-42",
@@ -8835,7 +9325,8 @@ export default [
     "sku": "LIR-1490",
     "isbn": "978-1-950000-690-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "all-true-crime-cases"
   },
   {
     "id": "comic-43",
@@ -8853,7 +9344,8 @@ export default [
     "sku": "LIR-1491",
     "isbn": "978-1-950000-691-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "manhunt"
   },
   {
     "id": "comic-44",
@@ -8871,7 +9363,8 @@ export default [
     "sku": "LIR-1492",
     "isbn": "978-1-950000-692-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "women-outlaws"
   },
   {
     "id": "comic-45",
@@ -8889,7 +9382,8 @@ export default [
     "sku": "LIR-1493",
     "isbn": "978-1-950000-693-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "exposed"
   },
   {
     "id": "comic-46",
@@ -8907,7 +9401,8 @@ export default [
     "sku": "LIR-1494",
     "isbn": "978-1-950000-694-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "sheena-queen-of-the-jungle"
   },
   {
     "id": "comic-47",
@@ -8925,7 +9420,8 @@ export default [
     "sku": "LIR-1495",
     "isbn": "978-1-950000-695-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "jumbo-comics"
   },
   {
     "id": "comic-48",
@@ -8943,7 +9439,8 @@ export default [
     "sku": "LIR-1496",
     "isbn": "978-1-950000-696-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "jungle-comics"
   },
   {
     "id": "comic-49",
@@ -8961,7 +9458,8 @@ export default [
     "sku": "LIR-1497",
     "isbn": "978-1-950000-697-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "rulah-jungle-goddess"
   },
   {
     "id": "comic-5",
@@ -8979,7 +9477,8 @@ export default [
     "sku": "LIR-1498",
     "isbn": "978-1-950000-698-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "space-squadron"
   },
   {
     "id": "comic-50",
@@ -8997,7 +9496,8 @@ export default [
     "sku": "LIR-1499",
     "isbn": "978-1-950000-699-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "nyoka-the-jungle-girl"
   },
   {
     "id": "comic-51",
@@ -9015,7 +9515,8 @@ export default [
     "sku": "LIR-1500",
     "isbn": "978-1-950000-700-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "zomba"
   },
   {
     "id": "comic-52",
@@ -9033,7 +9534,8 @@ export default [
     "sku": "LIR-1501",
     "isbn": "978-1-950000-701-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "jo-jo-congo-king"
   },
   {
     "id": "comic-53",
@@ -9051,7 +9553,8 @@ export default [
     "sku": "LIR-1502",
     "isbn": "978-1-950000-702-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "white-princess-of-the-jungle"
   },
   {
     "id": "comic-54",
@@ -9069,7 +9572,8 @@ export default [
     "sku": "LIR-1503",
     "isbn": "978-1-950000-703-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "taanda-white-savage"
   },
   {
     "id": "comic-55",
@@ -9087,7 +9591,8 @@ export default [
     "sku": "LIR-1504",
     "isbn": "978-1-950000-704-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "tiger-girl"
   },
   {
     "id": "comic-56",
@@ -9105,7 +9610,8 @@ export default [
     "sku": "LIR-1505",
     "isbn": "978-1-950000-705-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "lorna-the-jungle-girl"
   },
   {
     "id": "comic-57",
@@ -9123,7 +9629,8 @@ export default [
     "sku": "LIR-1506",
     "isbn": "978-1-950000-706-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "congo-bill-golden-age-safari"
   },
   {
     "id": "comic-58",
@@ -9141,7 +9648,8 @@ export default [
     "sku": "LIR-1507",
     "isbn": "978-1-950000-707-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "kaanga-lord-of-the-jungle"
   },
   {
     "id": "comic-59",
@@ -9159,7 +9667,8 @@ export default [
     "sku": "LIR-1508",
     "isbn": "978-1-950000-708-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "camilla-queen-of-the-lost-empire"
   },
   {
     "id": "comic-6",
@@ -9177,7 +9686,8 @@ export default [
     "sku": "LIR-1509",
     "isbn": "978-1-950000-709-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "out-of-this-world"
   },
   {
     "id": "comic-60",
@@ -9195,7 +9705,8 @@ export default [
     "sku": "LIR-1510",
     "isbn": "978-1-950000-710-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "wambi-the-jungle-boy"
   },
   {
     "id": "comic-61",
@@ -9213,7 +9724,8 @@ export default [
     "sku": "LIR-1511",
     "isbn": "978-1-950000-711-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "phantom-lady"
   },
   {
     "id": "comic-62",
@@ -9231,7 +9743,8 @@ export default [
     "sku": "LIR-1512",
     "isbn": "978-1-950000-712-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "blue-beetle-dan-garret-origins"
   },
   {
     "id": "comic-63",
@@ -9249,7 +9762,8 @@ export default [
     "sku": "LIR-1513",
     "isbn": "978-1-950000-713-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "daredevil-battles-hitler"
   },
   {
     "id": "comic-64",
@@ -9267,7 +9781,8 @@ export default [
     "sku": "LIR-1514",
     "isbn": "978-1-950000-714-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "black-cat"
   },
   {
     "id": "comic-65",
@@ -9285,7 +9800,8 @@ export default [
     "sku": "LIR-1515",
     "isbn": "978-1-950000-715-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-flame"
   },
   {
     "id": "comic-66",
@@ -9303,7 +9819,8 @@ export default [
     "sku": "LIR-1516",
     "isbn": "978-1-950000-716-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "airboy-valkyrie-birdplane"
   },
   {
     "id": "comic-67",
@@ -9321,7 +9838,8 @@ export default [
     "sku": "LIR-1517",
     "isbn": "978-1-950000-717-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "catman-comics"
   },
   {
     "id": "comic-68",
@@ -9339,7 +9857,8 @@ export default [
     "sku": "LIR-1518",
     "isbn": "978-1-950000-718-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "silver-streak-comics"
   },
   {
     "id": "comic-69",
@@ -9357,7 +9876,8 @@ export default [
     "sku": "LIR-1519",
     "isbn": "978-1-950000-719-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-black-terror"
   },
   {
     "id": "comic-7",
@@ -9375,7 +9895,8 @@ export default [
     "sku": "LIR-1520",
     "isbn": "978-1-950000-720-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "strange-worlds"
   },
   {
     "id": "comic-70",
@@ -9393,7 +9914,8 @@ export default [
     "sku": "LIR-1521",
     "isbn": "978-1-950000-721-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "fighting-yank"
   },
   {
     "id": "comic-71",
@@ -9411,7 +9933,8 @@ export default [
     "sku": "LIR-1522",
     "isbn": "978-1-950000-722-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "miss-fury"
   },
   {
     "id": "comic-72",
@@ -9429,7 +9952,8 @@ export default [
     "sku": "LIR-1523",
     "isbn": "978-1-950000-723-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "captain-marvel-adventures-golden-age"
   },
   {
     "id": "comic-73",
@@ -9447,7 +9971,8 @@ export default [
     "sku": "LIR-1524",
     "isbn": "978-1-950000-724-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "spy-smasher"
   },
   {
     "id": "comic-74",
@@ -9465,7 +9990,8 @@ export default [
     "sku": "LIR-1525",
     "isbn": "978-1-950000-725-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-owl"
   },
   {
     "id": "comic-75",
@@ -9483,7 +10009,8 @@ export default [
     "sku": "LIR-1526",
     "isbn": "978-1-950000-726-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "bulletman-bulletgirl"
   },
   {
     "id": "comic-76",
@@ -9501,7 +10028,8 @@ export default [
     "sku": "LIR-1527",
     "isbn": "978-1-950000-727-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "wings-comics-eagle-squadron"
   },
   {
     "id": "comic-77",
@@ -9519,7 +10047,8 @@ export default [
     "sku": "LIR-1528",
     "isbn": "978-1-950000-728-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "fight-comics-tiger-squadron"
   },
   {
     "id": "comic-78",
@@ -9537,7 +10066,8 @@ export default [
     "sku": "LIR-1529",
     "isbn": "978-1-950000-729-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "black-diamond-western"
   },
   {
     "id": "comic-79",
@@ -9555,7 +10085,8 @@ export default [
     "sku": "LIR-1530",
     "isbn": "978-1-950000-730-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "robin-hood-tales"
   },
   {
     "id": "comic-8",
@@ -9573,7 +10104,8 @@ export default [
     "sku": "LIR-1531",
     "isbn": "978-1-950000-731-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "space-adventures"
   },
   {
     "id": "comic-80",
@@ -9591,7 +10123,8 @@ export default [
     "sku": "LIR-1532",
     "isbn": "978-1-950000-732-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-black-knight"
   },
   {
     "id": "comic-81",
@@ -9609,7 +10142,8 @@ export default [
     "sku": "LIR-1533",
     "isbn": "978-1-950000-733-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "pirates-comics"
   },
   {
     "id": "comic-82",
@@ -9627,7 +10161,8 @@ export default [
     "sku": "LIR-1534",
     "isbn": "978-1-950000-734-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "buccaneers"
   },
   {
     "id": "comic-83",
@@ -9645,7 +10180,8 @@ export default [
     "sku": "LIR-1535",
     "isbn": "978-1-950000-735-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "lorna-doone-illustrated"
   },
   {
     "id": "comic-84",
@@ -9663,7 +10199,8 @@ export default [
     "sku": "LIR-1536",
     "isbn": "978-1-950000-736-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "king-arthur-his-knights"
   },
   {
     "id": "comic-85",
@@ -9681,7 +10218,8 @@ export default [
     "sku": "LIR-1537",
     "isbn": "978-1-950000-737-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "ivanhoe-graphic-illustrated"
   },
   {
     "id": "comic-86",
@@ -9699,7 +10237,8 @@ export default [
     "sku": "LIR-1538",
     "isbn": "978-1-950000-738-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "tagosaku-to-mokube-no-tokyo-kenbutsu"
   },
   {
     "id": "comic-87",
@@ -9717,7 +10256,8 @@ export default [
     "sku": "LIR-1539",
     "isbn": "978-1-950000-739-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "tokyo-pakku-illustrated-satire"
   },
   {
     "id": "comic-88",
@@ -9735,7 +10275,8 @@ export default [
     "sku": "LIR-1540",
     "isbn": "978-1-950000-740-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "shochan-no-boken-the-flying-cap"
   },
   {
     "id": "comic-89",
@@ -9753,7 +10294,8 @@ export default [
     "sku": "LIR-1541",
     "isbn": "978-1-950000-741-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "ogon-bat-the-golden-bat"
   },
   {
     "id": "comic-9",
@@ -9771,7 +10313,8 @@ export default [
     "sku": "LIR-1542",
     "isbn": "978-1-950000-742-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "lars-of-mars"
   },
   {
     "id": "comic-90",
@@ -9789,7 +10332,8 @@ export default [
     "sku": "LIR-1543",
     "isbn": "978-1-950000-743-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "chameko-to-dekoboko"
   },
   {
     "id": "comic-91",
@@ -9807,7 +10351,8 @@ export default [
     "sku": "LIR-1544",
     "isbn": "978-1-950000-744-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "hokusai-manga-master-sketches"
   },
   {
     "id": "comic-92",
@@ -9825,7 +10370,8 @@ export default [
     "sku": "LIR-1545",
     "isbn": "978-1-950000-745-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "choju-jinbutsu-giga-the-animal-scrolls"
   },
   {
     "id": "comic-93",
@@ -9843,7 +10389,8 @@ export default [
     "sku": "LIR-1546",
     "isbn": "978-1-950000-746-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "norakuro-early-recruit-adventures"
   },
   {
     "id": "comic-94",
@@ -9861,7 +10408,8 @@ export default [
     "sku": "LIR-1547",
     "isbn": "978-1-950000-747-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "boken-dankichi-island-explorer"
   },
   {
     "id": "comic-95",
@@ -9879,7 +10427,8 @@ export default [
     "sku": "LIR-1548",
     "isbn": "978-1-950000-748-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "manga-taro-early-chronicles"
   },
   {
     "id": "comic-96",
@@ -9897,7 +10446,8 @@ export default [
     "sku": "LIR-1549",
     "isbn": "978-1-950000-749-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "pepper-carrot-the-complete-chronicles"
   },
   {
     "id": "comic-97",
@@ -9915,7 +10465,8 @@ export default [
     "sku": "LIR-1550",
     "isbn": "978-1-950000-750-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-wormworld-saga-the-journey-begins"
   },
   {
     "id": "comic-98",
@@ -9933,7 +10484,8 @@ export default [
     "sku": "LIR-1551",
     "isbn": "978-1-950000-751-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "sintel-the-graphic-novel"
   },
   {
     "id": "comic-99",
@@ -9951,7 +10503,8 @@ export default [
     "sku": "LIR-1552",
     "isbn": "978-1-950000-752-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "tears-of-steel-cyberpunk-chronicles"
   },
   {
     "id": "fitzgerald-beautiful-and-damned",
@@ -9969,7 +10522,8 @@ export default [
     "sku": "LIR-1553",
     "isbn": "978-1-950000-753-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-beautiful-and-damned"
   },
   {
     "id": "fitzgerald-this-side-of-paradise",
@@ -9987,7 +10541,8 @@ export default [
     "sku": "LIR-1554",
     "isbn": "978-1-950000-754-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "this-side-of-paradise"
   },
   {
     "id": "fulltext_map",
@@ -10005,7 +10560,8 @@ export default [
     "sku": "LIR-1556",
     "isbn": "978-1-950000-756-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "untitled-classic"
   },
   {
     "id": "kafka-the-castle",
@@ -10023,7 +10579,8 @@ export default [
     "sku": "LIR-1556",
     "isbn": "978-1-950000-756-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-castle"
   },
   {
     "id": "nietzsche-the-antichrist",
@@ -10041,7 +10598,8 @@ export default [
     "sku": "LIR-1557",
     "isbn": "978-1-950000-757-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-antichrist-curse-on-christianity"
   },
   {
     "id": "nietzsche-untimely-meditations",
@@ -10059,7 +10617,8 @@ export default [
     "sku": "LIR-1558",
     "isbn": "978-1-950000-758-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "untimely-meditations"
   },
   {
     "id": "pg-10148",
@@ -10077,7 +10636,8 @@ export default [
     "sku": "LIR-1559",
     "isbn": "978-1-950000-759-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-merry-adventures-of-robin-hood"
   },
   {
     "id": "pg-1023",
@@ -10095,7 +10655,8 @@ export default [
     "sku": "LIR-1560",
     "isbn": "978-1-950000-760-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "bleak-house"
   },
   {
     "id": "pg-1079",
@@ -10113,7 +10674,8 @@ export default [
     "sku": "LIR-1561",
     "isbn": "978-1-950000-761-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-life-and-opinions-of-tristram-shandy"
   },
   {
     "id": "pg-11339",
@@ -10131,7 +10693,8 @@ export default [
     "sku": "LIR-1562",
     "isbn": "978-1-950000-762-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "aesops-fables"
   },
   {
     "id": "pg-11703",
@@ -10149,7 +10712,8 @@ export default [
     "sku": "LIR-1563",
     "isbn": "978-1-950000-763-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-swiss-family-robinson"
   },
   {
     "id": "pg-1184",
@@ -10167,7 +10731,8 @@ export default [
     "sku": "LIR-1564",
     "isbn": "978-1-950000-764-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-count-of-monte-cristo-illustrated-edition"
   },
   {
     "id": "pg-11860",
@@ -10185,7 +10750,8 @@ export default [
     "sku": "LIR-1565",
     "isbn": "978-1-950000-765-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "black-beauty"
   },
   {
     "id": "pg-12",
@@ -10203,7 +10769,8 @@ export default [
     "sku": "LIR-1566",
     "isbn": "978-1-950000-766-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "through-the-looking-glass"
   },
   {
     "id": "pg-1227",
@@ -10221,7 +10788,8 @@ export default [
     "sku": "LIR-1567",
     "isbn": "978-1-950000-767-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-expression-of-the-emotions-in-man-and-animals"
   },
   {
     "id": "pg-1260",
@@ -10239,7 +10807,8 @@ export default [
     "sku": "LIR-1568",
     "isbn": "978-1-950000-768-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "jane-eyre-illustrated-edition"
   },
   {
     "id": "pg-128",
@@ -10257,7 +10826,8 @@ export default [
     "sku": "LIR-1569",
     "isbn": "978-1-950000-769-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-arabian-nights-one-thousand-and-one-nights"
   },
   {
     "id": "pg-1332",
@@ -10275,7 +10845,8 @@ export default [
     "sku": "LIR-1570",
     "isbn": "978-1-950000-770-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "peter-pan-in-kensington-gardens"
   },
   {
     "id": "pg-135",
@@ -10293,7 +10864,8 @@ export default [
     "sku": "LIR-1571",
     "isbn": "978-1-950000-771-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "les-mis-rables-original-illustrated-edition"
   },
   {
     "id": "pg-14474",
@@ -10311,7 +10883,8 @@ export default [
     "sku": "LIR-1572",
     "isbn": "978-1-950000-772-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-chemical-history-of-a-candle"
   },
   {
     "id": "pg-14565",
@@ -10329,7 +10902,8 @@ export default [
     "sku": "LIR-1573",
     "isbn": "978-1-950000-773-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "cosmos-a-sketch-of-a-physical-description-of-the-universe"
   },
   {
     "id": "pg-15",
@@ -10347,7 +10921,8 @@ export default [
     "sku": "LIR-1574",
     "isbn": "978-1-950000-774-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "moby-dick-or-the-whale"
   },
   {
     "id": "pg-15491",
@@ -10365,7 +10940,8 @@ export default [
     "sku": "LIR-1575",
     "isbn": "978-1-950000-775-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "micrographia"
   },
   {
     "id": "pg-16713",
@@ -10383,7 +10959,8 @@ export default [
     "sku": "LIR-1576",
     "isbn": "978-1-950000-776-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "amusements-in-mathematics"
   },
   {
     "id": "pg-16865",
@@ -10401,7 +10978,8 @@ export default [
     "sku": "LIR-1577",
     "isbn": "978-1-950000-777-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-adventures-of-pinocchio"
   },
   {
     "id": "pg-17405",
@@ -10419,7 +10997,8 @@ export default [
     "sku": "LIR-1578",
     "isbn": "978-1-950000-778-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-art-of-war-lionel-giles-annotated-edition"
   },
   {
     "id": "pg-18525",
@@ -10437,7 +11016,8 @@ export default [
     "sku": "LIR-1579",
     "isbn": "978-1-950000-779-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-book-of-camping-and-woodcraft"
   },
   {
     "id": "pg-18614",
@@ -10455,7 +11035,8 @@ export default [
     "sku": "LIR-1580",
     "isbn": "978-1-950000-780-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "at-the-back-of-the-north-wind"
   },
   {
     "id": "pg-19033",
@@ -10473,7 +11054,8 @@ export default [
     "sku": "LIR-1581",
     "isbn": "978-1-950000-781-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "alices-adventures-in-wonderland"
   },
   {
     "id": "pg-2048",
@@ -10491,7 +11073,8 @@ export default [
     "sku": "LIR-1582",
     "isbn": "978-1-950000-782-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-legend-of-sleepy-hollow-rip-van-winkle"
   },
   {
     "id": "pg-22764",
@@ -10509,7 +11092,8 @@ export default [
     "sku": "LIR-1583",
     "isbn": "978-1-950000-783-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "on-the-origin-of-species"
   },
   {
     "id": "pg-236",
@@ -10527,7 +11111,8 @@ export default [
     "sku": "LIR-1584",
     "isbn": "978-1-950000-784-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-jungle-book"
   },
   {
     "id": "pg-2488",
@@ -10545,7 +11130,8 @@ export default [
     "sku": "LIR-1585",
     "isbn": "978-1-950000-785-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "twenty-thousand-leagues-under-the-seas"
   },
   {
     "id": "pg-25438",
@@ -10563,7 +11149,8 @@ export default [
     "sku": "LIR-1586",
     "isbn": "978-1-950000-786-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "astronomy-with-an-opera-glass"
   },
   {
     "id": "pg-27805",
@@ -10581,7 +11168,8 @@ export default [
     "sku": "LIR-1587",
     "isbn": "978-1-950000-787-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-wind-in-the-willows"
   },
   {
     "id": "pg-2781",
@@ -10599,7 +11187,8 @@ export default [
     "sku": "LIR-1588",
     "isbn": "978-1-950000-788-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "just-so-stories"
   },
   {
     "id": "pg-27900",
@@ -10617,7 +11206,8 @@ export default [
     "sku": "LIR-1589",
     "isbn": "978-1-950000-789-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-canterbury-puzzles"
   },
   {
     "id": "pg-28247",
@@ -10635,7 +11225,8 @@ export default [
     "sku": "LIR-1590",
     "isbn": "978-1-950000-790-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "de-revolutionibus-popular-history-of-astronomy"
   },
   {
     "id": "pg-30541",
@@ -10653,7 +11244,8 @@ export default [
     "sku": "LIR-1591",
     "isbn": "978-1-950000-791-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "grays-anatomy-1918-classic-edition"
   },
   {
     "id": "pg-30580",
@@ -10671,7 +11263,8 @@ export default [
     "sku": "LIR-1592",
     "isbn": "978-1-950000-792-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-red-fairy-book"
   },
   {
     "id": "pg-30973",
@@ -10689,7 +11282,8 @@ export default [
     "sku": "LIR-1593",
     "isbn": "978-1-950000-793-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "east-of-the-sun-and-west-of-the-moon"
   },
   {
     "id": "pg-32242",
@@ -10707,7 +11301,8 @@ export default [
     "sku": "LIR-1594",
     "isbn": "978-1-950000-794-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-wonder-book-for-girls-and-boys"
   },
   {
     "id": "pg-32572",
@@ -10725,7 +11320,8 @@ export default [
     "sku": "LIR-1595",
     "isbn": "978-1-950000-795-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "hans-christian-andersens-fairy-tales"
   },
   {
     "id": "pg-33318",
@@ -10743,7 +11339,8 @@ export default [
     "sku": "LIR-1596",
     "isbn": "978-1-950000-796-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-gold-bug-and-other-tales"
   },
   {
     "id": "pg-33361",
@@ -10761,7 +11358,8 @@ export default [
     "sku": "LIR-1597",
     "isbn": "978-1-950000-797-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "ozma-of-oz"
   },
   {
     "id": "pg-33504",
@@ -10779,7 +11377,8 @@ export default [
     "sku": "LIR-1598",
     "isbn": "978-1-950000-798-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "opticks"
   },
   {
     "id": "pg-33870",
@@ -10797,7 +11396,8 @@ export default [
     "sku": "LIR-1599",
     "isbn": "978-1-950000-799-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "chess-fundamentals"
   },
   {
     "id": "pg-34339",
@@ -10815,7 +11415,8 @@ export default [
     "sku": "LIR-1600",
     "isbn": "978-1-950000-800-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-princess-and-the-goblin"
   },
   {
     "id": "pg-36309",
@@ -10833,7 +11434,8 @@ export default [
     "sku": "LIR-1601",
     "isbn": "978-1-950000-801-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-water-babies"
   },
   {
     "id": "pg-3704",
@@ -10851,7 +11453,8 @@ export default [
     "sku": "LIR-1602",
     "isbn": "978-1-950000-802-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-voyage-of-the-beagle"
   },
   {
     "id": "pg-37106",
@@ -10869,7 +11472,8 @@ export default [
     "sku": "LIR-1603",
     "isbn": "978-1-950000-803-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "little-women"
   },
   {
     "id": "pg-37364",
@@ -10887,7 +11491,8 @@ export default [
     "sku": "LIR-1604",
     "isbn": "978-1-950000-804-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-second-jungle-book"
   },
   {
     "id": "pg-40739",
@@ -10905,7 +11510,8 @@ export default [
     "sku": "LIR-1605",
     "isbn": "978-1-950000-805-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "peter-and-wendy-peter-pan"
   },
   {
     "id": "pg-42671",
@@ -10923,7 +11529,8 @@ export default [
     "sku": "LIR-1606",
     "isbn": "978-1-950000-806-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "pride-and-prejudice-peacock-edition"
   },
   {
     "id": "pg-43440",
@@ -10941,7 +11548,8 @@ export default [
     "sku": "LIR-1607",
     "isbn": "978-1-950000-807-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "constructive-anatomy"
   },
   {
     "id": "pg-43936",
@@ -10959,7 +11567,8 @@ export default [
     "sku": "LIR-1608",
     "isbn": "978-1-950000-808-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-wonderful-wizard-of-oz"
   },
   {
     "id": "pg-48511",
@@ -10977,7 +11586,8 @@ export default [
     "sku": "LIR-1609",
     "isbn": "978-1-950000-809-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "vikram-and-the-vampire-baital-pachisi"
   },
   {
     "id": "pg-5000",
@@ -10995,7 +11605,8 @@ export default [
     "sku": "LIR-1610",
     "isbn": "978-1-950000-810-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-notebooks-of-leonardo-da-vinci"
   },
   {
     "id": "pg-502",
@@ -11013,7 +11624,8 @@ export default [
     "sku": "LIR-1611",
     "isbn": "978-1-950000-811-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "men-of-iron"
   },
   {
     "id": "pg-503",
@@ -11031,7 +11643,8 @@ export default [
     "sku": "LIR-1612",
     "isbn": "978-1-950000-812-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-blue-fairy-book"
   },
   {
     "id": "pg-5314",
@@ -11049,7 +11662,8 @@ export default [
     "sku": "LIR-1613",
     "isbn": "978-1-950000-813-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "grimms-fairy-tales"
   },
   {
     "id": "pg-54",
@@ -11067,7 +11681,8 @@ export default [
     "sku": "LIR-1614",
     "isbn": "978-1-950000-814-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-marvelous-land-of-oz"
   },
   {
     "id": "pg-5614",
@@ -11085,7 +11700,8 @@ export default [
     "sku": "LIR-1615",
     "isbn": "978-1-950000-815-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "my-system-mein-system"
   },
   {
     "id": "pg-56562",
@@ -11103,7 +11719,8 @@ export default [
     "sku": "LIR-1616",
     "isbn": "978-1-950000-816-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "kidnapped"
   },
   {
     "id": "pg-60184",
@@ -11121,7 +11738,8 @@ export default [
     "sku": "LIR-1617",
     "isbn": "978-1-950000-817-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-story-of-king-arthur-and-his-knights"
   },
   {
     "id": "pg-62514",
@@ -11139,7 +11757,8 @@ export default [
     "sku": "LIR-1618",
     "isbn": "978-1-950000-818-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-panchatantra-arthur-w-ryder-translation"
   },
   {
     "id": "pg-63207",
@@ -11157,7 +11776,8 @@ export default [
     "sku": "LIR-1619",
     "isbn": "978-1-950000-819-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-boy-electrician"
   },
   {
     "id": "pg-6520",
@@ -11175,7 +11795,8 @@ export default [
     "sku": "LIR-1620",
     "isbn": "978-1-950000-820-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "gitanjali-the-crescent-moon"
   },
   {
     "id": "pg-65993",
@@ -11193,7 +11814,8 @@ export default [
     "sku": "LIR-1621",
     "isbn": "978-1-950000-821-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "scouting-for-boys-1908-original-edition"
   },
   {
     "id": "pg-67098",
@@ -11211,7 +11833,8 @@ export default [
     "sku": "LIR-1622",
     "isbn": "978-1-950000-822-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "winnie-the-pooh-1926-original-edition"
   },
   {
     "id": "pg-67886",
@@ -11229,7 +11852,8 @@ export default [
     "sku": "LIR-1623",
     "isbn": "978-1-950000-823-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "sam-loyds-cyclopedia-of-5000-puzzles"
   },
   {
     "id": "pg-7128",
@@ -11247,7 +11871,8 @@ export default [
     "sku": "LIR-1624",
     "isbn": "978-1-950000-824-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "indian-fairy-tales"
   },
   {
     "id": "pg-74",
@@ -11265,7 +11890,8 @@ export default [
     "sku": "LIR-1625",
     "isbn": "978-1-950000-825-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-adventures-of-tom-sawyer"
   },
   {
     "id": "pg-76",
@@ -11283,7 +11909,8 @@ export default [
     "sku": "LIR-1626",
     "isbn": "978-1-950000-826-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "adventures-of-huckleberry-finn"
   },
   {
     "id": "pg-86",
@@ -11301,7 +11928,8 @@ export default [
     "sku": "LIR-1627",
     "isbn": "978-1-950000-827-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-connecticut-yankee-in-king-arthurs-court"
   },
   {
     "id": "pg-8710",
@@ -11319,7 +11947,8 @@ export default [
     "sku": "LIR-1628",
     "isbn": "978-1-950000-828-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "paradise-lost"
   },
   {
     "id": "pg-8800",
@@ -11337,7 +11966,8 @@ export default [
     "sku": "LIR-1629",
     "isbn": "978-1-950000-829-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-divine-comedy-inferno-purgatorio-paradiso"
   },
   {
     "id": "tolstoy-first-step",
@@ -11355,7 +11985,8 @@ export default [
     "sku": "LIR-1630",
     "isbn": "978-1-950000-830-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-first-step-vegetarianism-ethics"
   },
   {
     "id": "wells-modern-utopia",
@@ -11373,7 +12004,8 @@ export default [
     "sku": "LIR-1631",
     "isbn": "978-1-950000-831-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "a-modern-utopia"
   },
   {
     "id": "wilde-importance-earnest",
@@ -11391,6 +12023,7 @@ export default [
     "sku": "LIR-1632",
     "isbn": "978-1-950000-832-0",
     "syncStatus": "Verified",
-    "verified": true
+    "verified": true,
+    "slug": "the-importance-of-being-earnest"
   }
 ];
