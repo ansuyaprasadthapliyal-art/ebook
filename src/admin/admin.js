@@ -358,9 +358,7 @@ function renderCatalogGrid(books) {
     card.innerHTML = `
       <div class="admin-pcard-img-wrap" style="height: 250px; background: var(--admin-surface-subtle); display: flex; align-items: center; justify-content: center; padding: 12px; position: relative;">
         <img src="${coverSrc}" alt="${b.title}" style="max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);" onerror="this.src='covers/book-focus-architecture.jpg'">
-        <div class="admin-edit-badge" style="position: absolute; top: 10px; right: 10px; background: rgba(16, 185, 129, 0.9); color: white; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 6px; backdrop-filter: blur(4px); box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
-          ✏️ Edit PDP
-        </div>
+        
       </div>
       <div class="admin-pcard-body">
         <div class="admin-pcard-top">
@@ -386,12 +384,23 @@ function renderCatalogGrid(books) {
       </div>
     `;
 
-    // Click to open Editor
-    card.addEventListener('click', (e) => {
+    // Directly click book to open editing section inside admin panel
+    card.style.cursor = 'pointer';
+    card.onclick = function(e) {
       e.preventDefault();
       e.stopPropagation();
       openEditBookModal(b.id);
-    });
+    };
+    card.onmouseenter = function() {
+      card.style.borderColor = '#10b981';
+      card.style.boxShadow = '0 10px 25px rgba(16, 185, 129, 0.2)';
+      card.style.transform = 'translateY(-3px)';
+    };
+    card.onmouseleave = function() {
+      card.style.borderColor = '';
+      card.style.boxShadow = '';
+      card.style.transform = '';
+    };
 
     grid.appendChild(card);
   });
@@ -751,12 +760,25 @@ function initModalsAndPopovers() {
    ======================================================== */
 function closeEditBookModal() {
   const modal = document.getElementById('admin-edit-book-modal');
-  if (modal) modal.hidden = true;
+  if (modal) {
+    modal.setAttribute('hidden', '');
+    modal.style.display = 'none';
+    modal.style.pointerEvents = 'none';
+  }
 }
 
 function openEditBookModal(bookId) {
   const modal = document.getElementById('admin-edit-book-modal');
-  if (!modal) return;
+  if (!modal) {
+    console.error('admin-edit-book-modal element not found!');
+    return;
+  }
+  modal.removeAttribute('hidden');
+  modal.style.display = 'flex';
+  modal.style.visibility = 'visible';
+  modal.style.opacity = '1';
+  modal.style.pointerEvents = 'auto';
+  modal.style.zIndex = '99999';
 
   const book = ALL_BOOKS.find(b => b.id === bookId);
   if (!book) return;

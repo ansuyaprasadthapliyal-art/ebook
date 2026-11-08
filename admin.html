@@ -1110,27 +1110,31 @@
       </div>
     
     <!-- ========================================================
-         EDIT BOOK & PRODUCT DESCRIPTION PAGE (PDP) MODAL / DRAWER
+         EDIT BOOK & COVER MODAL (INSIDE ADMIN PANEL)
          ======================================================== -->
-    <div class="admin-modal-backdrop" id="admin-edit-book-modal" hidden>
-      <div class="admin-modal-dialog" style="max-width: 920px; width: 95vw; max-height: 92vh; display: flex; flex-direction: column; padding: 24px;">
+    <div class="admin-modal-backdrop" id="admin-edit-book-modal" style="display: none;" hidden>
+      <div class="admin-modal-dialog" style="max-width: 900px; width: 95vw; max-height: 92vh; display: flex; flex-direction: column; padding: 24px; background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: 16px; box-shadow: 0 25px 60px rgba(0,0,0,0.5);">
+        
+        <!-- Header -->
         <div class="admin-modal-form-header" style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--admin-border);">
           <div style="display: flex; align-items: center; gap: 10px;">
-            <span id="edit-modal-badge" class="admin-tag-pill green" style="font-family: monospace; font-size: 0.75rem; letter-spacing: 0.5px;">EDITING</span>
+            <span id="edit-modal-badge" class="admin-tag-pill green" style="font-family: monospace; font-size: 0.75rem; letter-spacing: 0.5px;">EDITION</span>
             <div>
-              <h3 class="admin-modal-title" style="margin: 0; font-size: 1.15rem; font-weight: 700;">Edit Book &amp; Product Description Page</h3>
-              <p style="font-size: 0.75rem; color: var(--admin-text-muted); margin: 0;">Update cover artwork, catalog metadata, pricing, and live storefront synopsis</p>
+              <h3 class="admin-modal-title" style="margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--admin-text-main);">Edit Book &amp; Cover Artwork</h3>
+              <p style="font-size: 0.75rem; color: var(--admin-text-muted); margin: 0;">Update cover artwork, catalog details, pricing, and book description right inside the admin panel</p>
             </div>
           </div>
-          <button type="button" class="admin-modal-x" id="admin-edit-close-btn">&times;</button>
+          <button type="button" class="admin-modal-x" id="admin-edit-close-btn" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--admin-text-muted);">&times;</button>
         </div>
 
+        <!-- Form -->
         <form id="admin-edit-book-form" class="admin-modal-form" style="display: flex; gap: 24px; padding-top: 16px; overflow-y: auto; flex: 1; flex-wrap: wrap;">
+          
           <!-- Left Column: Cover & Visual Identity -->
-          <div style="flex: 1; min-width: 280px; max-width: 320px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="flex: 1; min-width: 270px; max-width: 310px; display: flex; flex-direction: column; gap: 12px;">
             <div style="position: relative; width: 100%; aspect-ratio: 2/3; background: var(--admin-surface-subtle); border-radius: 12px; border: 1px solid var(--admin-border); overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.18);">
               <img id="edit-cover-preview" src="covers/book-focus-architecture.jpg" alt="Cover Preview" style="width: 100%; height: 100%; object-fit: cover;">
-              <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.75); color: #fff; font-size: 10px; padding: 2px 8px; border-radius: 4px; backdrop-filter: blur(4px);">Live Cover</span>
+              <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); color: #10b981; font-weight: 700; font-size: 10px; padding: 2px 8px; border-radius: 4px; backdrop-filter: blur(4px);">Live Cover Preview</span>
             </div>
 
             <div class="admin-form-group">
@@ -1140,22 +1144,22 @@
 
             <!-- Upload File -->
             <div style="display: flex; gap: 8px;">
-              <label for="edit-cover-file-input" class="admin-btn-pill-light" style="flex: 1; text-align: center; cursor: pointer; font-size: 0.75rem; padding: 6px 10px; border-radius: 8px;">
-                📁 Upload Local Image
+              <label for="edit-cover-file-input" class="admin-btn-pill-light" style="flex: 1; text-align: center; cursor: pointer; font-size: 0.75rem; padding: 7px 10px; border-radius: 8px; background: var(--admin-surface-subtle); border: 1px solid var(--admin-border);">
+                📁 Upload Local Cover
               </label>
               <input type="file" id="edit-cover-file-input" accept="image/*" style="display: none;">
             </div>
 
             <!-- Curated Alternative Editions -->
             <div>
-              <label style="font-size: 0.75rem; font-weight: 600; color: var(--admin-text-muted); display: block; margin-bottom: 6px;">Select Alternate Edition Cover:</label>
+              <label style="font-size: 0.75rem; font-weight: 600; color: var(--admin-text-muted); display: block; margin-bottom: 6px;">Click Any Alternate Cover to Apply:</label>
               <div id="edit-cover-alternates-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
                 <!-- dynamic options populated by JS -->
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Metadata & PDP Details -->
+          <!-- Right Column: Metadata & Details -->
           <div style="flex: 2; min-width: 320px; display: flex; flex-direction: column; gap: 12px;">
             <input type="hidden" id="edit-book-id">
             
@@ -1196,7 +1200,7 @@
                 <input type="number" id="edit-book-pages-input" class="admin-form-input">
               </div>
               <div class="admin-form-group" style="flex: 1;">
-                <label for="edit-book-rating-input" style="font-size: 0.8rem; font-weight: 600;">Rating (1-5)</label>
+                <label for="edit-book-rating-input" style="font-size: 0.8rem; font-weight: 600;">Rating</label>
                 <input type="text" id="edit-book-rating-input" class="admin-form-input" placeholder="5.0">
               </div>
             </div>
@@ -1207,33 +1211,28 @@
             </div>
 
             <div class="admin-form-group" style="flex: 1;">
-              <label for="edit-book-desc-input" style="font-size: 0.8rem; font-weight: 600;">Product Description Page (PDP) Synopsis *</label>
-              <textarea id="edit-book-desc-input" class="admin-form-input" rows="5" style="resize: vertical; font-size: 0.85rem; line-height: 1.5;" placeholder="Enter complete synopsis displayed to readers on book product page..."></textarea>
+              <label for="edit-book-desc-input" style="font-size: 0.8rem; font-weight: 600;">Description &amp; Synopsis *</label>
+              <textarea id="edit-book-desc-input" class="admin-form-input" rows="5" style="resize: vertical; font-size: 0.85rem; line-height: 1.5;" placeholder="Enter book synopsis and description..."></textarea>
             </div>
           </div>
         </form>
 
         <!-- Footer Actions -->
         <div class="admin-modal-actions" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--admin-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-          <div style="display: flex; gap: 8px;">
-            <button type="button" class="admin-btn-pill-light" id="edit-book-preview-pdp-btn" style="display: flex; align-items: center; gap: 6px;">
-              <span>👁️ View Live Product Page (PDP)</span>
-            </button>
-            <button type="button" class="admin-btn-pill-light" id="edit-book-copy-cmd-btn" style="display: flex; align-items: center; gap: 6px;">
-              <span>📋 Copy Sync Command</span>
+          <div>
+            <button type="button" class="admin-btn-pill-light" id="edit-book-copy-cmd-btn" style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem;">
+              <span>📋 Copy CLI Sync Command</span>
             </button>
           </div>
           <div style="display: flex; gap: 8px;">
             <button type="button" class="admin-btn-pill-light" id="admin-edit-cancel-btn">Cancel</button>
-            <button type="button" class="admin-btn-pill-emerald" id="admin-edit-save-btn" style="font-weight: 700;">Save &amp; Update Live Storefront</button>
+            <button type="button" class="admin-btn-pill-emerald" id="admin-edit-save-btn" style="font-weight: 700; background: #10b981; color: white; padding: 8px 18px; border-radius: 8px;">Save Changes to Catalog</button>
           </div>
         </div>
       </div>
     </div>
-
-</div>
-
   </div>
+</div>
 
   <script type="module" src="./src/admin/admin.js"></script>
 </body>
