@@ -3978,7 +3978,7 @@
     "rating": 4.9,
     "rankBadge": "★ Pioneering Sci-Fi",
     "visuals": "Salamander Emblem Art",
-    "coverUrl": "covers/bestseller-8.jpg?v=real1",
+    "coverUrl": "covers/bestseller-8.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter 1",
@@ -5021,7 +5021,7 @@
     "isPaid": true,
     "currency": "INR",
     "cleanAuthor": "H. G. Wells",
-    "cover": "covers/bestseller-8.jpg?v=real1",
+    "cover": "covers/bestseller-8.jpg?v=fineart2",
     "badge": "★ Pioneering Sci-Fi",
     "desc": "The landmark alien invasion saga chronicling humanity's terrifying encounter with Martian war machines.",
     "description": "The landmark alien invasion saga chronicling humanity's terrifying encounter with Martian war machines."
@@ -17186,7 +17186,7 @@
     "rating": 4.8,
     "rankBadge": "★ #1 Metaphysical Mystery",
     "visuals": "Prague Cathedral Engravings",
-    "coverUrl": "/covers/bestseller-15.svg",
+    "coverUrl": "covers/bestseller-15.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I · The Arrest",
@@ -17216,7 +17216,7 @@
     "rating": 5,
     "rankBadge": "★ Psychological Masterpiece",
     "visuals": "St. Petersburg Canal Plates",
-    "coverUrl": "/covers/dostoevsky-crime-and-punishment.svg",
+    "coverUrl": "covers/bestseller-16.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I · The Garret in S. Place",
@@ -17246,7 +17246,7 @@
     "rating": 5,
     "rankBadge": "★ The Summit of World Literature",
     "visuals": "Optina Pustyn Monastery Folio",
-    "coverUrl": "/covers/bestseller-17.svg",
+    "coverUrl": "covers/bestseller-17.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I · Fyodor Pavlovitch Karamazov",
@@ -17393,7 +17393,7 @@
     "rating": 4.9,
     "rankBadge": "★ #1 Aesthetic Masterwork",
     "visuals": "Basil Hallward's Studio Folio",
-    "coverUrl": "covers/bestseller-22.jpg?v=real1",
+    "coverUrl": "covers/bestseller-22.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I · The Studio and the Portrait",
@@ -17423,7 +17423,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Birth of Science Fiction",
     "visuals": "Geneva Laboratory Engravings",
-    "coverUrl": "covers/bestseller-23.jpg?v=real1",
+    "coverUrl": "covers/bestseller-23.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I · Walton's Letters from the Ice",
@@ -17452,7 +17452,7 @@
     "rating": 4.9,
     "rankBadge": "★ Vampire Lore Blueprint",
     "visuals": "Transylvanian Castle Maps",
-    "coverUrl": "covers/bestseller-24.jpg?v=real1",
+    "coverUrl": "covers/bestseller-24.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I · Jonathan Harker's Journal",
@@ -17511,7 +17511,7 @@
     "rating": 5,
     "rankBadge": "★ Prosperity Masterwork",
     "visuals": "Habit Loop Infographic Plates",
-    "coverUrl": "covers/bestseller-26.jpg?v=real1",
+    "coverUrl": "covers/bestseller-26.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I: Whatever may be said in praise",
@@ -18153,7 +18153,7 @@
     "isPaid": true,
     "currency": "INR",
     "cleanAuthor": "Wallace D. Wattles",
-    "cover": "covers/bestseller-26.jpg?v=real1",
+    "cover": "covers/bestseller-26.jpg?v=fineart2",
     "badge": "★ Prosperity Masterwork",
     "desc": "The original 1910 masterwork on wealth creation, creative thought, and practical abundance that inspired The Secret.",
     "description": "The original 1910 masterwork on wealth creation, creative thought, and practical abundance that inspired The Secret."
@@ -18171,7 +18171,7 @@
     "rating": 4.9,
     "rankBadge": "★ Mass Psychology Classic",
     "visuals": "Cognitive Dual-System Flowcharts",
-    "coverUrl": "covers/bestseller-27.jpg?v=real1",
+    "coverUrl": "covers/bestseller-27.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm & The Core Architecture",
@@ -18585,7 +18585,7 @@
     "isPaid": true,
     "currency": "INR",
     "cleanAuthor": "Gustave Le Bon",
-    "cover": "covers/bestseller-27.jpg?v=real1",
+    "cover": "covers/bestseller-27.jpg?v=fineart2",
     "badge": "★ Mass Psychology Classic",
     "desc": "The seminal psychological work exploring crowd mentality, collective behavior, and subconscious mass influence.",
     "description": "The seminal psychological work exploring crowd mentality, collective behavior, and subconscious mass influence."
@@ -18603,7 +18603,7 @@
     "rating": 5,
     "rankBadge": "★ Creative Mindset Classic",
     "visuals": "Logotherapy Archival Notes",
-    "coverUrl": "/covers/bestseller-28.svg",
+    "coverUrl": "covers/bestseller-28.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I: Whatever may be said in praise",
@@ -19245,7 +19245,7 @@
     "isPaid": true,
     "currency": "INR",
     "cleanAuthor": "Charles F. Haanel",
-    "cover": "/covers/bestseller-28.svg",
+    "cover": "covers/bestseller-28.jpg?v=fineart2",
     "badge": "★ Creative Mindset Classic",
     "desc": "The legendary 24-lesson system that unlocks mental precision, creative visualization, and peak performance.",
     "description": "The legendary 24-lesson system that unlocks mental precision, creative visualization, and peak performance."
@@ -19263,7 +19263,7 @@
     "rating": 4.9,
     "rankBadge": "★ Habit Psychology",
     "visuals": "Maturity Continuum Matrix",
-    "coverUrl": "covers/bestseller-29.jpg?v=real1",
+    "coverUrl": "covers/bestseller-29.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm & The Core Architecture",
@@ -19677,7 +19677,7 @@
     "isPaid": true,
     "currency": "INR",
     "cleanAuthor": "John Dewey",
-    "cover": "covers/bestseller-29.jpg?v=real1",
+    "cover": "covers/bestseller-29.jpg?v=fineart2",
     "badge": "★ Habit Psychology",
     "desc": "An inquiry into social psychology, habits, instinct, and intelligent human action.",
     "description": "An inquiry into social psychology, habits, instinct, and intelligent human action."
@@ -33326,7 +33326,7 @@
     "rating": 4.8,
     "rankBadge": "★ Individual Sovereignty",
     "visuals": "10,000-Hour Practice Timelines",
-    "coverUrl": "covers/bestseller-37.jpg?v=real1",
+    "coverUrl": "covers/bestseller-37.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I · Foundational Paradigm & The Core Architecture",
@@ -33740,7 +33740,7 @@
     "isPaid": true,
     "currency": "INR",
     "cleanAuthor": "Ralph Waldo Emerson",
-    "cover": "covers/bestseller-37.jpg?v=real1",
+    "cover": "covers/bestseller-37.jpg?v=fineart2",
     "badge": "★ Individual Sovereignty",
     "desc": "Trust thyself: every heart vibrates to that iron string. An indispensable hymn to personal independence.",
     "description": "Trust thyself: every heart vibrates to that iron string. An indispensable hymn to personal independence."
@@ -58997,7 +58997,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Classic Duality of Man",
     "visuals": "Soho London Laboratory Woodcuts",
-    "coverUrl": "covers/bestseller-64.jpg?v=real1",
+    "coverUrl": "covers/bestseller-64.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I · Story of the Door",
@@ -59055,7 +59055,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Original Alien Invasion",
     "visuals": "Martian Tripod Engravings",
-    "coverUrl": "covers/bestseller-66.jpg?v=real1",
+    "coverUrl": "covers/bestseller-8.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I · The Eve of the War",
@@ -59084,7 +59084,7 @@
     "rating": 4.8,
     "rankBadge": "★ Fourth Dimension Pioneer",
     "visuals": "Year 802,701 Eloi & Morlock Folio",
-    "coverUrl": "/covers/wells-the-time-machine.svg",
+    "coverUrl": "covers/bestseller-67.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I · The Fourth Dimension",
@@ -59412,7 +59412,7 @@
     "rating": 5,
     "rankBadge": "★ #1 Supreme Strategy Text",
     "visuals": "Bamboo Strip Military Treatises",
-    "coverUrl": "covers/art-of-war.jpg?v=artofwar1",
+    "coverUrl": "covers/bestseller-78.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I · Laying Plans",
@@ -59450,7 +59450,7 @@
     "rating": 5,
     "rankBadge": "★ The Foundation of Western Thought",
     "visuals": "The Allegory of the Cave Engravings",
-    "coverUrl": "covers/bestseller-79.jpg?v=real1",
+    "coverUrl": "covers/bestseller-79.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Book I · What is Justice?",
@@ -59487,7 +59487,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Handbook of Realpolitik",
     "visuals": "Florentine Renaissance Signet Plates",
-    "coverUrl": "covers/bestseller-80.jpg?v=real1",
+    "coverUrl": "covers/bestseller-80.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I · How Many Kinds of Principalities There Are",
@@ -61564,7 +61564,7 @@
     "rating": 4.9,
     "rankBadge": "★ The Manifesto of Intentional Living",
     "visuals": "Concord Walden Pond Cabin Drawings",
-    "coverUrl": "covers/bestseller-90.jpg?v=real1",
+    "coverUrl": "covers/bestseller-90.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Chapter I · Economy & Deliberate Living",
@@ -84973,7 +84973,7 @@
     "rating": 5,
     "rankBadge": "★ Act in the Certain Way",
     "visuals": "Formless Substance Classic",
-    "coverUrl": "covers/bestseller-202.jpg?v=real1",
+    "coverUrl": "covers/bestseller-26.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Principle I · The Architecture of Awareness",
@@ -85169,7 +85169,7 @@
     "rating": 5,
     "rankBadge": "★ Trust Thyself Every Heart Vibrates",
     "visuals": "Concord Transcendental Archive",
-    "coverUrl": "covers/bestseller-206.jpg?v=real1",
+    "coverUrl": "covers/bestseller-37.jpg?v=fineart2",
     "chapters": [
       {
         "title": "Principle I · The Architecture of Awareness",

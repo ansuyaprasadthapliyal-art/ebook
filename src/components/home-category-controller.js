@@ -46,47 +46,33 @@ export function initHomeCategories() {
       let author = b.cleanAuthor || b.author || 'Author';
       author = author.replace(/\s*\(\d+.*?\)$/, '');
 
-      let cover = b.coverUrl || b.cover || '/logo-seal.svg?v=3';
+      let cover = b.coverUrl || b.cover || '/covers/book-paid-2.jpg';
       if (b.id === 'book-focus-architecture') cover = '/covers/book-focus-architecture.jpg?v=prev2';
       if (b.id === 'bestseller-76' || /meditations/i.test(title)) cover = '/covers/meditations.jpg';
-      if (b.id === 'bestseller-2' || /^1984$/i.test(title) || title.includes('1984')) cover = '/covers/orwell-1984.svg';
-      if (b.id === 'bestseller-66' || /war of the worlds/i.test(title)) cover = '/covers/wells-the-war-of-the-worlds.svg';
-      if (b.id === 'bestseller-67' || /time machine/i.test(title)) cover = '/covers/wells-the-time-machine.svg';
-      if (b.id === 'bestseller-1' || /great gatsby/i.test(title)) cover = '/covers/fitzgerald-great-gatsby.svg';
-      if (b.id === 'bestseller-26' || /science of getting rich/i.test(title)) cover = '/covers/bestseller-26.svg';
-      if (b.id === 'bestseller-27' || /the crowd/i.test(title)) cover = '/covers/bestseller-27.svg';
-      if (b.id === 'bestseller-28' || /master key system/i.test(title)) cover = '/covers/bestseller-28.svg';
-      if (b.id === 'bestseller-29' || /human nature and conduct/i.test(title)) cover = '/covers/bestseller-29.svg';
-      if (b.id === 'bestseller-37' || /self-reliance/i.test(title)) cover = '/covers/bestseller-37.svg';
-      if (b.id === 'bestseller-38' || /sadhana/i.test(title)) cover = '/covers/bestseller-38.svg';
-      if (b.id === 'bestseller-39' || /enchiridion/i.test(title)) cover = '/covers/bestseller-39.svg';
-      if (b.id === 'bestseller-40' || /letters from a stoic/i.test(title)) cover = '/covers/bestseller-40.svg';
-      if (b.id === 'bestseller-41' || /discourses of epictetus/i.test(title)) cover = '/covers/bestseller-41.svg';
-      if (b.id === 'bestseller-42' || /worldly wisdom/i.test(title)) cover = '/covers/bestseller-42.svg';
-      if (b.id === 'bestseller-43' || /character building thought power/i.test(title)) cover = '/covers/bestseller-43.svg';
-      if (b.id === 'bestseller-45' || /hidden power/i.test(title)) cover = '/covers/bestseller-45.svg';
-      if (b.id === 'bestseller-46' || /creative process in the individual/i.test(title)) cover = '/covers/bestseller-46.svg';
-      if (b.id === 'bestseller-18' || /war and peace/i.test(title)) cover = '/covers/tolstoy-war-and-peace.svg';
-      if (b.id === 'bestseller-19' || /anna karenina/i.test(title)) cover = '/covers/tolstoy-anna-karenina.svg';
-      if (b.id === 'bestseller-15' || /the trial/i.test(title)) cover = '/covers/bestseller-15.svg';
-      if (b.id === 'bestseller-17' || /brothers karamazov/i.test(title)) cover = '/covers/bestseller-17.svg';
-      if (b.id === 'bestseller-5' || /animal farm/i.test(title)) cover = '/covers/bestseller-5.svg';
-      if (b.id === 'bestseller-16' || /crime and punishment/i.test(title)) cover = '/covers/dostoevsky-crime-and-punishment.svg';
-      if (b.id === 'bestseller-79' || /the republic/i.test(title)) cover = '/covers/plato-the-republic.svg';
-      if (b.id === 'bestseller-80' || /the prince/i.test(title)) cover = '/covers/machiavelli-the-prince.svg';
-      if (b.id === 'bestseller-81' || /five rings/i.test(title)) cover = '/covers/musashi-the-book-of-five-rings.svg';
-      if (b.id === 'bestseller-23' || /frankenstein/i.test(title)) cover = '/covers/shelley-frankenstein.svg';
-      if (b.id === 'bestseller-24' || /dracula/i.test(title)) cover = '/covers/stoker-dracula.svg';
-      if (b.id === 'bestseller-22' || /dorian gray/i.test(title)) cover = '/covers/wilde-the-picture-of-dorian-gray.svg';
-      if (b.id === 'bestseller-85' || /siddhartha/i.test(title)) cover = '/covers/hesse-siddhartha.svg';
-      if (b.id === 'bestseller-90' || /walden/i.test(title)) cover = '/covers/thoreau-walden.svg';
-      if (b.id === 'bestseller-47' || /richest man in babylon/i.test(title)) cover = '/covers/clason-the-richest-man-in-babylon.svg';
-      if (b.id === 'bestseller-64' || /jekyll/i.test(title)) cover = '/covers/stevenson-dr-jekyll-and-mr-hyde.svg';
-      if (b.id === 'bestseller-54' || /hound of the baskervilles/i.test(title)) cover = '/covers/doyle-hound-baskervilles.svg';
-      if (cover.includes('book-free-43.jpg')) {
-        cover = /war of the worlds/i.test(title) ? '/covers/wells-the-war-of-the-worlds.svg' : '/covers/orwell-1984.svg';
+      if (b.id === 'bestseller-78' || /art of war/i.test(title)) cover = '/covers/bestseller-78.jpg?v=fineart1';
+      if (b.id === 'bestseller-67' || /time machine/i.test(title)) cover = '/covers/bestseller-67.jpg?v=fineart1';
+      if (b.id === 'bestseller-22' || /dorian gray/i.test(title)) cover = '/covers/bestseller-22.jpg?v=fineart1';
+      if (b.id === 'bestseller-16' || /crime and punishment/i.test(title)) cover = '/covers/bestseller-16.jpg?v=fineart1';
+      if (b.id === 'bestseller-17' || /brothers karamazov/i.test(title)) cover = '/covers/bestseller-17.jpg?v=fineart1';
+      if (b.id === 'bestseller-15' || /metamorphosis/i.test(title)) cover = '/covers/bestseller-15.jpg?v=fineart1';
+      if (b.id === 'bestseller-26' || /science of getting rich/i.test(title)) cover = '/covers/bestseller-26.jpg?v=fineart1';
+      if (b.id === 'bestseller-27' || /the crowd/i.test(title)) cover = '/covers/bestseller-27.jpg?v=fineart1';
+      if (b.id === 'bestseller-28' || /master key system/i.test(title)) cover = '/covers/bestseller-28.jpg?v=fineart1';
+      if (b.id === 'bestseller-29' || /human nature and conduct/i.test(title)) cover = '/covers/bestseller-29.jpg?v=fineart1';
+      if (b.id === 'bestseller-37' || /self-reliance/i.test(title)) cover = '/covers/bestseller-37.jpg?v=fineart1';
+      if (b.id === 'bestseller-8' || b.id === 'bestseller-66' || /war of the worlds/i.test(title)) cover = '/covers/bestseller-8.jpg?v=fineart1';
+      if (b.id === 'bestseller-23' || /frankenstein/i.test(title)) cover = '/covers/bestseller-23.jpg?v=fineart1';
+      if (b.id === 'bestseller-24' || /dracula/i.test(title)) cover = '/covers/bestseller-24.jpg?v=fineart1';
+      if (b.id === 'bestseller-80' || /the prince/i.test(title)) cover = '/covers/bestseller-80.jpg?v=fineart1';
+      if (b.id === 'bestseller-79' || /the republic/i.test(title)) cover = '/covers/bestseller-79.jpg?v=fineart1';
+      if (b.id === 'bestseller-90' || /walden/i.test(title)) cover = '/covers/bestseller-90.jpg?v=fineart1';
+      if (b.id === 'bestseller-64' || /jekyll/i.test(title)) cover = '/covers/bestseller-64.jpg?v=fineart1';
+      if (b.id === 'bestseller-18' || /war and peace/i.test(title)) cover = '/covers/bestseller-18.jpg';
+      if (b.id === 'bestseller-19' || /anna karenina/i.test(title)) cover = '/covers/bestseller-19.jpg';
+      if (cover.includes('.svg')) {
+        // Safe fallback for any residual .svg string
+        cover = `/covers/${b.id}.jpg?v=fineart1`;
       }
-      if (cover.includes('book-free-21.jpg')) cover = '/covers/meditations.jpg';
       if (!cover.startsWith('/') && !cover.startsWith('http')) cover = '/' + cover;
 
       const category = b.genreLabel || b.category || (isFree ? 'Classic Literature' : 'Premier Bestseller');
