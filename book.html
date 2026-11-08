@@ -1911,7 +1911,8 @@
       var buyBtnText = document.getElementById('pdp-buy-btn-text');
       var cartBtn = document.getElementById('pdp-btn-add-cart');
 
-      var isFreeBook = (book.tier === 'free' || book.price === 'FREE' || book.price === '₹0.00' || book.price === '₹0' || book.price === 0) && book.id !== 'book-focus-architecture';
+      var cleanNumPrice = parseFloat(String(book.price || '').replace(/[^0-9.]/g, ''));
+      var isFreeBook = (book.tier === 'free' || book.price === 'FREE' || book.price === '₹0.00' || book.price === '₹0' || cleanNumPrice === 0 || book.price === 0) && book.id !== 'book-focus-architecture';
       if (isFreeBook) {
         // FREE BOOK RENDERING
         if (priceDisplay) {
@@ -1988,14 +1989,14 @@
           if (buyBtn) {
             buyBtn.onclick = function(e) {
               e.preventDefault();
-              var paise = 14900;
-              if (book.price) {
-                var cleanPrice = String(book.price).replace(/[^0-9.]/g, '');
-                var numPrice = parseFloat(cleanPrice);
-                if (!isNaN(numPrice) && numPrice > 0) {
-                  paise = Math.round(numPrice * 100);
-                }
+              var cleanPrice = String(book.price || '').replace(/[^0-9.]/g, '');
+              var numPrice = parseFloat(cleanPrice);
+              if (book.tier === 'free' || book.price === 'FREE' || cleanPrice === '0' || cleanPrice === '0.00' || numPrice === 0) {
+                window.location.href = '/?book=' + encodeURIComponent(book.slug || book.id);
+                return;
               }
+
+              var paise = (!isNaN(numPrice) && numPrice > 0) ? Math.round(numPrice * 100) : 14900;
               if (paise < 100) paise = 100;
 
               buyBtnText.textContent = 'Opening Checkout...';
