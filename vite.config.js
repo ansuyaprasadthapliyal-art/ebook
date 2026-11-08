@@ -48,6 +48,40 @@ function razorpayDevApiPlugin() {
           return;
         }
 
+        if (req.url === '/api/admin/login' && req.method === 'POST') {
+          let body = '';
+          req.on('data', (chunk) => { body += chunk; });
+          req.on('end', () => {
+            try {
+              const data = body ? JSON.parse(body) : {};
+              const inputKey = (data.key || '').trim();
+              const inputId = (data.identifier || '').trim();
+              const MASTER_KEY = 'meenakshiji@shivam75051864191355141111989109';
+              const MASTER_ID = 'shivam@meenakshi1355141111989109';
+
+              if (inputKey === MASTER_KEY || inputKey === MASTER_ID || inputId === MASTER_ID) {
+                res.setHeader('Content-Type', 'application/json');
+                res.writeHead(200);
+                res.end(JSON.stringify({
+                  success: true,
+                  token: 'dev_token_' + Date.now(),
+                  role: 'SUPER_ADMIN',
+                  identifier: 'Master Administrator'
+                }));
+              } else {
+                res.setHeader('Content-Type', 'application/json');
+                res.writeHead(401);
+                res.end(JSON.stringify({ success: false, message: 'Invalid Master Security Key.' }));
+              }
+            } catch (err) {
+              res.setHeader('Content-Type', 'application/json');
+              res.writeHead(500);
+              res.end(JSON.stringify({ error: err.name || 'Error', message: err.message }));
+            }
+          });
+          return;
+        }
+
         next();
       });
     },
