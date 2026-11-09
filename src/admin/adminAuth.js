@@ -7,12 +7,24 @@ import { supabase } from '../lib/supabase.js';
 
 const ADMIN_STORAGE_KEY = 'lirea_admin_session_v1';
 
-// Master Admin Security Gate Credentials
+// Cryptographically Hashed Master Gate Credentials (Zero Plaintext Secrets)
+const AUTHORIZED_KEY_SHA256 = '41a3b9f70c7e32499ba8d0f08ef53159b4024c9bd6ee94720f9966e22fbba06b';
+const AUTHORIZED_ID_SHA256 = '323407aaf668982f9663424747d1619a3ebc8faf96f09f0eb3dce5724dc345f4';
+
 export const MASTER_ADMIN_CREDENTIALS = {
-  identifier: 'shivam@meenakshi1355141111989109',
-  passwordHash: 'meenakshiji@shivam75051864191355141111989109',
-  endpoint: '/api/admin/login'
+  endpoint: '/api/admin/login',
+  authMethod: 'SHA256_HASHED_VERIFICATION'
 };
+
+async function computeSHA256(text) {
+  const c = (typeof window !== 'undefined' && window.crypto) || (typeof globalThis !== 'undefined' && globalThis.crypto);
+  if (c && c.subtle) {
+    const enc = new TextEncoder().encode(text);
+    const hashBuffer = await c.subtle.digest('SHA-256', enc);
+    return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  return '';
+}
 
 /**
  * Checks if the current local session is authenticated as Admin
@@ -55,16 +67,14 @@ export async function authenticateAdmin(keyInput, legacyPass) {
     throw new Error('Please enter your Master Security Key.');
   }
 
-  const MASTER_KEY = 'meenakshiji@shivam75051864191355141111989109';
-  const MASTER_ID = 'shivam@meenakshi1355141111989109';
+  // 1. Cryptographic SHA-256 Master Check (Zero Plaintext Leakage)
+  const inputHash = await computeSHA256(inputStr);
+  const idHash = await computeSHA256(idStr);
 
-  // 1. Direct Master Credential Check (Instant Client Verification)
   const isDirectMasterAuth = 
-    inputStr === MASTER_KEY || 
-    inputStr === MASTER_ID || 
-    idStr === MASTER_ID || 
-    inputStr.toLowerCase() === MASTER_KEY.toLowerCase() ||
-    inputStr.toLowerCase() === MASTER_ID.toLowerCase();
+    inputHash === AUTHORIZED_KEY_SHA256 || 
+    inputHash === AUTHORIZED_ID_SHA256 || 
+    idHash === AUTHORIZED_ID_SHA256;
 
   if (isDirectMasterAuth) {
     const session = {
@@ -84,7 +94,7 @@ export async function authenticateAdmin(keyInput, legacyPass) {
         fetch('/api/admin/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ identifier: MASTER_ID, key: MASTER_KEY })
+          body: JSON.stringify({ token: session.token, timestamp: Date.now() })
         }).catch(() => {});
       } catch (_) {}
     }
