@@ -74,7 +74,8 @@ export class ThreeDBookCarousel {
 
     // 2. Camera with Framer perspective
     this.camera = new THREE.PerspectiveCamera(this.fov, width / height, 0.1, 1000);
-    this.camera.position.z = this.cameraZ;
+    const initialZ = width < 480 ? 17.0 : (width < 768 ? 15.2 : (width < 1024 ? 14.2 : this.cameraZ));
+    this.camera.position.z = initialZ;
     this.camera.position.y = 0;
     this.camera.rotation.x = THREE.MathUtils.degToRad(this.tiltAngle);
 
@@ -458,6 +459,7 @@ export class ThreeDBookCarousel {
       for (const entry of entries) {
         const { width, height } = entry.contentRect;
         if (width <= 0 || height <= 0) return;
+        this.camera.position.z = width < 480 ? 17.0 : (width < 768 ? 15.2 : (width < 1024 ? 14.2 : this.cameraZ));
         this.camera.aspect = width / height;
         this.camera.updateProjectionMatrix();
         this.renderer.setSize(width, height);
