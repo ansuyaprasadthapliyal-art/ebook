@@ -1,6 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    // Liréa Zero-Disruption Live Update & ChunkLoadError Recovery
+    window.addEventListener('error', function(e) {
+      var msg = (e && e.message) || '';
+      var isChunkError = /Loading chunk [\d]+ failed|Failed to fetch dynamically imported module|error loading dynamically imported module/i.test(msg);
+      if (isChunkError) {
+        var key = 'lirea_chunk_retry_ts';
+        var now = Date.now();
+        var last = parseInt(sessionStorage.getItem(key) || '0', 10);
+        if (now - last > 12000) {
+          sessionStorage.setItem(key, String(now));
+          console.warn('[Liréa Auto-Recovery]: New release detected on server. Seamlessly synchronizing...');
+          window.location.reload(true);
+        }
+      }
+    }, true);
+  </script>
+
   <meta charset="UTF-8">
   <script>
     // Redirect browse section to Home section

@@ -28,3 +28,15 @@ console.log(`Covers: ${coversSync.total} files (${coversSync.synced} updated to 
   if (fs.existsSync(f)) fs.copyFileSync(f, path.join('public', f));
 });
 console.log('Legal files synchronized to public/');
+
+// Automatically update Service Worker cache name with build timestamp for instant cache-busting
+const swPath = 'sw.js';
+if (fs.existsSync(swPath)) {
+  let swContent = fs.readFileSync(swPath, 'utf8');
+  const buildId = Date.now().toString(36);
+  swContent = swContent.replace(/const CACHE_NAME = ['"]lirea-sanctuary-[^'"]+['"];/, `const CACHE_NAME = 'lirea-sanctuary-${buildId}';`);
+  fs.writeFileSync(swPath, swContent, 'utf8');
+  if (!fs.existsSync('public')) fs.mkdirSync('public', { recursive: true });
+  fs.writeFileSync(path.join('public', 'sw.js'), swContent, 'utf8');
+  console.log(`Service Worker updated with build tag: lirea-sanctuary-${buildId}`);
+}

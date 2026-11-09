@@ -1,7 +1,7 @@
 const assert = require('assert');
 const fs = require('fs');
 
-console.log('🧪 Starting Liréa Books — Real Payment Gateway Test Suite...');
+console.log('🧪 Starting Liréa Books — Real Payment & Zero-Disruption Update Test Suite...');
 
 // 1. Verify razorpay-checkout.js opens official Razorpay with live key and NO free loophole
 const rzpJs = fs.readFileSync('src/billing/razorpay-checkout.js', 'utf8');
@@ -30,4 +30,18 @@ const bookHtml = fs.readFileSync('book.html', 'utf8');
 assert(bookHtml.includes('cleanPrice === \'0.00\' || numPrice === 0'), 'book.html must guard against 0-price books triggering checkout');
 console.log('✓ book.html verified: zero-price books bypass checkout');
 
-console.log('\n🎉 ALL REAL PAYMENT GATEWAY TESTS PASSED 100%!');
+// 5. Verify Zero-Disruption ChunkLoadError Recovery in entrypoints
+const indexHtml = fs.readFileSync('index.html', 'utf8');
+assert(indexHtml.includes('lirea_chunk_retry_ts'), 'index.html must have ChunkLoadError auto-recovery listener');
+assert(bookHtml.includes('lirea_chunk_retry_ts'), 'book.html must have ChunkLoadError auto-recovery listener');
+console.log('✓ HTML entrypoints verified: ChunkLoadError auto-recovery active on all pages');
+
+// 6. Verify Service Worker dynamic build stamping and update notification engine
+const swJs = fs.readFileSync('sw.js', 'utf8');
+assert(swJs.includes('const CACHE_NAME = \'lirea-sanctuary-'), 'sw.js must have dynamic build-stamped CACHE_NAME');
+assert(fs.existsSync('src/pwa/update-notification.js'), 'update-notification.js must exist');
+const mainJs = fs.readFileSync('src/main.js', 'utf8');
+assert(mainJs.includes('initUpdateNotification'), 'main.js must initialize update notification engine');
+console.log('✓ PWA & SW verified: Dynamic build cache-busting and update notification active');
+
+console.log('\n🎉 ALL REAL PAYMENT & ZERO-DISRUPTION UPDATE TESTS PASSED 100%!');

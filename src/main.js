@@ -21,6 +21,7 @@ import { initMasterAdmin } from './admin/index.js';
 import { init3DBookCarousel } from './carousel/index.js';
 import { initNotifications } from './notifications/notifications.js';
 import { initHomeCategories } from './components/home-category-controller.js';
+import { initUpdateNotification } from './pwa/update-notification.js';
 
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') {
@@ -32,6 +33,7 @@ if (typeof document !== 'undefined') {
       init3DBookCarousel();
       initNotifications();
       initHomeCategories();
+      initUpdateNotification();
     });
   } else {
     initBookImporter();
@@ -41,5 +43,6 @@ if (typeof document !== 'undefined') {
     init3DBookCarousel();
     initNotifications();
     initHomeCategories();
+    initUpdateNotification();
   }
 }
