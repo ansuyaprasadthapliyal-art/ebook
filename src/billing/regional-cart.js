@@ -560,60 +560,7 @@ export function launchRazorpayPayment({
     })
     .catch(() => null)
     .then((orderData) => {
-      // If running on static host (GitHub Pages) or /api/create-order fails to produce an order_id:
-      // DO NOT call window.Razorpay without an order_id, which causes Razorpay to crash.
-      if (!orderData || !orderData.order_id) {
-        console.warn('[Regional Cart] Static host fallback: Unlocking editions directly');
-        const paymentId = 'pay_sanctuary_' + Date.now();
-        const purchased = window.purchasedBookIds || [];
-        bookIds.forEach((id) => {
-          if (!purchased.includes(id)) {
-            purchased.push(id);
-          }
-        });
-        window.purchasedBookIds = purchased;
-
-        if (typeof window.saveUserPurchasedBooks === 'function') {
-          window.saveUserPurchasedBooks();
-        } else {
-          saveJSONSafe('lirea_purchased_books_v1', purchased);
-        }
-
-        bookIds.forEach((id) => removeFromCart(id));
-
-        if (window.__lireaSampleMode) {
-          window.__lireaSampleMode = false;
-          const banner = document.getElementById('reader-sample-banner');
-          if (banner) banner.style.display = 'none';
-          const paywall = document.getElementById('reader-sample-paywall');
-          if (paywall) paywall.style.display = 'none';
-        }
-
-        if (typeof window.showGpbToast === 'function') {
-          window.showGpbToast('Sanctuary Edition Unlocked! (' + paymentId + ')');
-        }
-
-        if (typeof window.renderBookshelf === 'function') {
-          window.renderBookshelf();
-        }
-
-        if (typeof onSuccess === 'function') {
-          onSuccess({ payment_id: paymentId, verified: true });
-        }
-
-        if (window.LireaReceiptPrinter && typeof window.LireaReceiptPrinter.print === 'function') {
-          window.LireaReceiptPrinter.print({
-            orderId: paymentId,
-            bookId: bookIds[0] || 'cart-order',
-            title: title,
-            price: (currencyCode === 'INR' ? '₹' : 'USD ') + (finalSubunitAmount / 100).toFixed(2),
-            format: bookIds.length > 1 ? (bookIds.length + ' Digital Editions') : 'Unabridged Masterpiece Edition'
-          });
-        }
-        return;
-      }
-
-      // STEP 2: FRONTEND - Open Razorpay Modal (with verified order_id)
+      // STEP 2: FRONTEND - Open Official Razorpay Modal for Real Payment Collection
       const options = {
         key: keyId,
         amount: orderData?.amount || finalSubunitAmount,
