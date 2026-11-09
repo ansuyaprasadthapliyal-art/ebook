@@ -28,7 +28,7 @@
   </text>
   <line x1="80" y1="70" x2="320" y2="70" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
 
-  <!-- Dazzling Art Deco Skyscraper Spire & Green Dock Light Across Long Island Sound -->
+  <!-- Dazzling Art Deco Skyscraper Spire &amp; Green Dock Light Across Long Island Sound -->
   <g transform="translate(200, 205)" stroke="#d4af37" fill="none">
     <!-- Art Deco Sunburst Lines -->
     <g stroke-width="1.2" opacity="0.6">

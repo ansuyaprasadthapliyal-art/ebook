@@ -28,7 +28,7 @@
   </text>
   <line x1="80" y1="70" x2="320" y2="70" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
 
-  <!-- Sacred Geometry Strategic Compass & Tactical Seal -->
+  <!-- Sacred Geometry Strategic Compass &amp; Tactical Seal -->
   <g transform="translate(200, 210)" stroke="#d4af37" fill="none">
     <!-- Eight Directions / Octagonal Formations -->
     <g stroke-width="1.2" opacity="0.75">
@@ -41,7 +41,7 @@
       <line x1="0" y1="0" x2="-88" y2="0" />
       <line x1="0" y1="0" x2="-62" y2="-62" />
     </g>
-    <!-- Concentric Celestial & Terrestrial Rings -->
+    <!-- Concentric Celestial &amp; Terrestrial Rings -->
     <circle cx="0" cy="0" r="64" stroke-width="1.5" />
     <circle cx="0" cy="0" r="54" stroke-width="0.8" stroke-dasharray="4,4" />
     <circle cx="0" cy="0" r="36" stroke-width="1.5" />

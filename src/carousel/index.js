@@ -4,6 +4,12 @@ export function init3DBookCarousel() {
   const container = document.getElementById('lirea-3d-carousel-stage');
   if (!container) return;
 
+  // Gracefully tear down any existing carousel instance to avoid duplicate WebGL loops & context loss
+  if (window.__lirea3DCarousel && typeof window.__lirea3DCarousel.dispose === 'function') {
+    window.__lirea3DCarousel.dispose();
+    window.__lirea3DCarousel = null;
+  }
+
   // Curated High-Resolution Boutique Books (20 Premier Editions)
   const curatedBooks = [
     {
@@ -13,8 +19,8 @@ export function init3DBookCarousel() {
       author: 'Shivam Thapliyal',
       tier: 'author_special',
       tierLabel: 'Author Premier Edition',
-      coverUrl: 'covers/book-focus-architecture.jpg',
-      fallbackCoverUrl: 'covers/book-focus-architecture.jpg',
+      coverUrl: '/covers/book-focus-architecture.jpg',
+      fallbackCoverUrl: '/covers/book-focus-architecture.jpg',
       description: 'The definitive neuro-architectural guide to sustained focus, dopamine equilibrium, and elite cognitive performance.'
     },
     {
@@ -24,8 +30,8 @@ export function init3DBookCarousel() {
       author: 'F. Scott Fitzgerald',
       tier: 'paid',
       tierLabel: 'Classic Masterpiece',
-      coverUrl: 'covers/book-paid-5.jpg',
-      fallbackCoverUrl: 'covers/book-paid-5.jpg',
+      coverUrl: '/covers/book-paid-5.jpg',
+      fallbackCoverUrl: '/covers/book-paid-5.jpg',
       description: 'A lavish portrait of the Jazz Age, obsessed love, and the elusive nature of the American Dream.'
     },
     {
@@ -35,8 +41,8 @@ export function init3DBookCarousel() {
       author: 'Napoleon Hill',
       tier: 'paid',
       tierLabel: 'Collector Edition',
-      coverUrl: 'covers/book-paid-2.jpg',
-      fallbackCoverUrl: 'covers/book-paid-2.jpg',
+      coverUrl: '/covers/book-paid-2.jpg',
+      fallbackCoverUrl: '/covers/book-paid-2.jpg',
       description: 'The landmark philosophy of individual achievement and wealth consciousness synthesized from 500 titans of industry.'
     },
     {
@@ -46,8 +52,8 @@ export function init3DBookCarousel() {
       author: 'Sir Arthur Conan Doyle',
       tier: 'paid',
       tierLabel: 'Baker Street Edition',
-      coverUrl: 'covers/book-paid-6.jpg',
-      fallbackCoverUrl: 'covers/book-paid-6.jpg',
+      coverUrl: '/covers/book-paid-6.jpg',
+      fallbackCoverUrl: '/covers/book-paid-6.jpg',
       description: 'Twelve quintessential investigations featuring the world’s most celebrated consulting detective.'
     },
     {
@@ -57,8 +63,8 @@ export function init3DBookCarousel() {
       author: 'Hermann Hesse',
       tier: 'paid',
       tierLabel: 'Spiritual Classic',
-      coverUrl: 'covers/book-paid-8.jpg',
-      fallbackCoverUrl: 'covers/book-paid-8.jpg',
+      coverUrl: '/covers/book-paid-8.jpg',
+      fallbackCoverUrl: '/covers/book-paid-8.jpg',
       description: 'An evocative journey through ancient India exploring enlightenment, detachment, and inner peace.'
     },
     {
@@ -68,8 +74,8 @@ export function init3DBookCarousel() {
       author: 'George S. Clason',
       tier: 'paid',
       tierLabel: 'Timeless Wealth',
-      coverUrl: 'covers/book-paid-4.jpg',
-      fallbackCoverUrl: 'covers/book-paid-4.jpg',
+      coverUrl: '/covers/book-paid-4.jpg',
+      fallbackCoverUrl: '/covers/book-paid-4.jpg',
       description: 'Ancient Babylonian financial parables providing timeless principles of acquiring, compounding, and safeguarding wealth.'
     },
     {
@@ -79,8 +85,8 @@ export function init3DBookCarousel() {
       author: 'Sun Tzu',
       tier: 'free',
       tierLabel: 'Ancient Strategy',
-      coverUrl: 'covers/book-free-9.jpg',
-      fallbackCoverUrl: 'covers/book-free-9.jpg',
+      coverUrl: '/covers/book-free-9.jpg',
+      fallbackCoverUrl: '/covers/book-free-9.jpg',
       description: 'Timeless military treatise on strategy, psychology, tactics, and triumph without physical confrontation.'
     },
     {
@@ -90,8 +96,8 @@ export function init3DBookCarousel() {
       author: 'Marcus Aurelius',
       tier: 'paid',
       tierLabel: 'Stoic Philosophy',
-      coverUrl: 'covers/book-paid-15.jpg',
-      fallbackCoverUrl: 'covers/book-paid-15.jpg',
+      coverUrl: '/covers/book-paid-15.jpg',
+      fallbackCoverUrl: '/covers/book-paid-15.jpg',
       description: 'Intimate personal reflections of the Roman Emperor on virtue, duty, and tranquility amidst chaos.'
     },
     {
@@ -101,8 +107,8 @@ export function init3DBookCarousel() {
       author: 'H. G. Wells',
       tier: 'free',
       tierLabel: 'Sci-Fi Benchmark',
-      coverUrl: 'covers/book-free-12.jpg',
-      fallbackCoverUrl: 'covers/book-free-12.jpg',
+      coverUrl: '/covers/book-free-12.jpg',
+      fallbackCoverUrl: '/covers/book-free-12.jpg',
       description: 'The pioneering journey into the distant year 802,701 AD exploring the evolution and fate of human civilization.'
     },
     {
@@ -112,8 +118,8 @@ export function init3DBookCarousel() {
       author: 'Alexandre Dumas',
       tier: 'free',
       tierLabel: 'Epic Adventure',
-      coverUrl: 'covers/book-free-24.jpg',
-      fallbackCoverUrl: 'covers/book-free-24.jpg',
+      coverUrl: '/covers/book-free-24.jpg',
+      fallbackCoverUrl: '/covers/book-free-24.jpg',
       description: 'The legendary epic of unjust imprisonment, escape from the Château d’If, and calculated retribution.'
     },
     {
@@ -123,8 +129,8 @@ export function init3DBookCarousel() {
       author: 'Edwin Arnold / Vyasa',
       tier: 'free',
       tierLabel: 'Sacred Philosophy',
-      coverUrl: 'covers/book-free-68.jpg',
-      fallbackCoverUrl: 'covers/book-free-68.jpg',
+      coverUrl: '/covers/book-free-68.jpg',
+      fallbackCoverUrl: '/covers/book-free-68.jpg',
       description: 'The timeless spiritual dialogue on duty, dharma, devotion, and the nature of selfless action.'
     },
     {
@@ -134,8 +140,8 @@ export function init3DBookCarousel() {
       author: 'James Allen',
       tier: 'paid',
       tierLabel: 'Mindset Masterpiece',
-      coverUrl: 'covers/book-paid-3.jpg',
-      fallbackCoverUrl: 'covers/book-paid-3.jpg',
+      coverUrl: '/covers/book-paid-3.jpg',
+      fallbackCoverUrl: '/covers/book-paid-3.jpg',
       description: 'The inspirational guide to cultivating noble thoughts, personal mastery, and inner power.'
     },
     {
@@ -145,8 +151,8 @@ export function init3DBookCarousel() {
       author: 'Mary Shelley',
       tier: 'free',
       tierLabel: 'Gothic Pioneer',
-      coverUrl: 'covers/book-free-41.jpg',
-      fallbackCoverUrl: 'covers/book-free-41.jpg',
+      coverUrl: '/covers/book-free-41.jpg',
+      fallbackCoverUrl: '/covers/book-free-41.jpg',
       description: 'The groundbreaking myth of forbidden creation, hubris, and the search for belonging.'
     },
     {
@@ -156,8 +162,8 @@ export function init3DBookCarousel() {
       author: 'Bram Stoker',
       tier: 'free',
       tierLabel: 'Gothic Classic',
-      coverUrl: 'covers/book-free-110.jpg',
-      fallbackCoverUrl: 'covers/book-free-110.jpg',
+      coverUrl: '/covers/book-free-110.jpg',
+      fallbackCoverUrl: '/covers/book-free-110.jpg',
       description: 'The quintessential vampire epic of dark desire, suspense, and the battle between ancient evil and courage.'
     },
     {
@@ -167,8 +173,8 @@ export function init3DBookCarousel() {
       author: 'Friedrich Nietzsche',
       tier: 'free',
       tierLabel: 'Philosophy',
-      coverUrl: 'covers/book-free-54.jpg',
-      fallbackCoverUrl: 'covers/book-free-54.jpg',
+      coverUrl: '/covers/book-free-54.jpg',
+      fallbackCoverUrl: '/covers/book-free-54.jpg',
       description: 'A provocative critique of traditional dogma and morality, exploring the will to power.'
     },
     {
@@ -178,8 +184,8 @@ export function init3DBookCarousel() {
       author: 'Oscar Wilde',
       tier: 'free',
       tierLabel: 'Literary Gothic',
-      coverUrl: 'covers/book-free-31.jpg',
-      fallbackCoverUrl: 'covers/book-free-31.jpg',
+      coverUrl: '/covers/book-free-31.jpg',
+      fallbackCoverUrl: '/covers/book-free-31.jpg',
       description: 'A dazzling, cautionary story of aesthetic obsession, moral decay, and eternal youth.'
     },
     {
@@ -189,8 +195,8 @@ export function init3DBookCarousel() {
       author: 'Franz Kafka',
       tier: 'free',
       tierLabel: 'Modernist Classic',
-      coverUrl: 'covers/book-free-38.jpg',
-      fallbackCoverUrl: 'covers/book-free-38.jpg',
+      coverUrl: '/covers/book-free-38.jpg',
+      fallbackCoverUrl: '/covers/book-free-38.jpg',
       description: 'The haunting psychological narrative of Gregor Samsa’s surreal alienation and transformation.'
     },
     {
@@ -200,8 +206,8 @@ export function init3DBookCarousel() {
       author: 'Niccolò Machiavelli',
       tier: 'free',
       tierLabel: 'Political Realism',
-      coverUrl: 'covers/book-free-144.jpg',
-      fallbackCoverUrl: 'covers/book-free-144.jpg',
+      coverUrl: '/covers/book-free-144.jpg',
+      fallbackCoverUrl: '/covers/book-free-144.jpg',
       description: 'The frank Renaissance masterwork on statecraft, pragmatism, and the acquisition of influence.'
     },
     {
@@ -211,8 +217,8 @@ export function init3DBookCarousel() {
       author: 'Leo Tolstoy',
       tier: 'free',
       tierLabel: 'Monumental Epic',
-      coverUrl: 'covers/book-free-58.jpg',
-      fallbackCoverUrl: 'covers/book-free-58.jpg',
+      coverUrl: '/covers/book-free-58.jpg',
+      fallbackCoverUrl: '/covers/book-free-58.jpg',
       description: 'A panoramic masterpiece intertwining the lives of five aristocratic families with Napoleon’s invasion of Russia.'
     },
     {
@@ -222,8 +228,8 @@ export function init3DBookCarousel() {
       author: 'Wallace D. Wattles',
       tier: 'paid',
       tierLabel: 'Prosperity Masterwork',
-      coverUrl: 'covers/bestseller-26.svg',
-      fallbackCoverUrl: 'covers/bestseller-26.svg',
+      coverUrl: '/covers/bestseller-26.svg',
+      fallbackCoverUrl: '/covers/bestseller-26.svg',
       description: 'The definitive 1910 philosophical masterwork on creative thought, mental abundance, and practical wealth creation.'
     }
   ];

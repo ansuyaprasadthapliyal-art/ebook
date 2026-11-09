@@ -28,7 +28,7 @@
   </text>
   <line x1="80" y1="70" x2="320" y2="70" stroke="#f4a261" stroke-width="0.8" opacity="0.5" />
 
-  <!-- Steampunk Rotating Clockwork Gears & Time Vortex -->
+  <!-- Steampunk Rotating Clockwork Gears &amp; Time Vortex -->
   <g transform="translate(200, 215)" stroke="#f4a261" fill="none">
     <!-- Outer Gear Ring with Teeth -->
     <circle cx="0" cy="0" r="75" stroke-width="2.5" />

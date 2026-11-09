@@ -28,7 +28,7 @@
   </text>
   <line x1="80" y1="70" x2="320" y2="70" stroke="#38bdf8" stroke-width="0.8" opacity="0.5" />
 
-  <!-- Classical Balance Scales of Conduct & Interlocking Mind Gears -->
+  <!-- Classical Balance Scales of Conduct &amp; Interlocking Mind Gears -->
   <g transform="translate(200, 215)" stroke="#38bdf8" fill="none">
     <!-- Scales Beam -->
     <line x1="-65" y1="-30" x2="65" y2="-30" stroke-width="2.5" />

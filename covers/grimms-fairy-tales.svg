@@ -9,7 +9,7 @@
   <rect x="12" y="12" width="276" height="426" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4,2"/>
   <rect x="18" y="18" width="264" height="414" fill="none" stroke="#6366f1" stroke-width="0.8"/>
   
-  <text x="150" y="52" font-family="'Inter', -apple-system, sans-serif" font-size="8" font-weight="700" letter-spacing="2.2" text-anchor="middle" fill="#818cf8">40 COLOR PLATES & 55 INK DRAWINGS</text>
+  <text x="150" y="52" font-family="'Inter', -apple-system, sans-serif" font-size="8" font-weight="700" letter-spacing="2.2" text-anchor="middle" fill="#818cf8">40 COLOR PLATES &amp; 55 INK DRAWINGS</text>
   
   <line x1="60" y1="70" x2="240" y2="70" stroke="#6366f1" stroke-width="0.8"/>
   
@@ -20,9 +20,9 @@
   <path d="M 143 245 L 157 245 M 150 238 L 150 252" stroke="#818cf8" stroke-width="1"/>
   
   <text x="150" y="295" font-family="'Inter', -apple-system, sans-serif" font-size="9" font-weight="600" letter-spacing="1.5" text-anchor="middle" fill="#818cf8">ILLUSTRATED EDITION</text>
-  <text x="150" y="315" font-family="'Inter', -apple-system, sans-serif" font-size="8.5" text-anchor="middle" fill="#e0e7ff" opacity="0.8">Walter Crane & Arthur Rackham</text>
+  <text x="150" y="315" font-family="'Inter', -apple-system, sans-serif" font-size="8.5" text-anchor="middle" fill="#e0e7ff" opacity="0.8">Walter Crane &amp; Arthur Rackham</text>
   
   <line x1="60" y1="360" x2="240" y2="360" stroke="#6366f1" stroke-width="0.8"/>
   
-  <text x="150" y="398" font-family="'Playfair Display', Georgia, serif" font-size="18" font-weight="700" letter-spacing="1.2" text-anchor="middle" fill="#e0e7ff">Jacob & Wilhelm Grimm</text>
+  <text x="150" y="398" font-family="'Playfair Display', Georgia, serif" font-size="18" font-weight="700" letter-spacing="1.2" text-anchor="middle" fill="#e0e7ff">Jacob &amp; Wilhelm Grimm</text>
 </svg>

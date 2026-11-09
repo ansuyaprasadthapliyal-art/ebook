@@ -549,6 +549,7 @@ export function launchRazorpayPayment({
       notes: {
         book_ids: bookIds.join(','),
         title: title,
+            author: (typeof window !== 'undefined' && window.__LIREA_MICRO_CATALOG && window.__LIREA_MICRO_CATALOG[bookIds[0]] && window.__LIREA_MICRO_CATALOG[bookIds[0]].author) || 'Author',
         platform: 'Liréa Books Digital Sanctuary'
       }
     })

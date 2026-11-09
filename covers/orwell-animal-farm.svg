@@ -28,7 +28,7 @@
   </text>
   <line x1="80" y1="70" x2="320" y2="70" stroke="#e63946" stroke-width="0.8" opacity="0.5" />
 
-  <!-- Barn Windmill Silhouette & Crossed Hoof and Horn in Red Star -->
+  <!-- Barn Windmill Silhouette &amp; Crossed Hoof and Horn in Red Star -->
   <g transform="translate(200, 215)" stroke="#e63946" fill="none">
     <!-- Star Emblem -->
     <polygon points="0,-65 18,-20 65,-20 28,10 42,55 0,25 -42,55 -28,10 -65,-20 -18,-20" fill="#260f0f" stroke-width="2" />

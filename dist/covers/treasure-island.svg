@@ -9,7 +9,7 @@
   <rect x="12" y="12" width="276" height="426" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,2"/>
   <rect x="18" y="18" width="264" height="414" fill="none" stroke="#334155" stroke-width="0.8"/>
   
-  <text x="150" y="52" font-family="'Inter', -apple-system, sans-serif" font-size="8" font-weight="700" letter-spacing="2.2" text-anchor="middle" fill="#f59e0b">MAP OF TREASURE ISLAND & OIL PLATES</text>
+  <text x="150" y="52" font-family="'Inter', -apple-system, sans-serif" font-size="8" font-weight="700" letter-spacing="2.2" text-anchor="middle" fill="#f59e0b">MAP OF TREASURE ISLAND &amp; OIL PLATES</text>
   
   <line x1="60" y1="70" x2="240" y2="70" stroke="#334155" stroke-width="0.8"/>
   

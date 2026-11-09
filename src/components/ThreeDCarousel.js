@@ -180,25 +180,69 @@ export class ThreeDBookCarousel {
       const bookData = this.books[i % numBooks];
       const coverUrl = bookData.coverUrl;
 
-      let texture = this.textures[coverUrl];
-      if (!texture && coverUrl) {
-        texture = this.textureLoader.load(coverUrl, () => {
-          this.updatePositions();
-        });
-        texture.colorSpace = THREE.SRGBColorSpace;
-        texture.anisotropy = maxAnisotropy;
-        texture.minFilter = THREE.LinearMipmapLinearFilter;
-        texture.magFilter = THREE.LinearFilter;
-        texture.generateMipmaps = true;
-        this.textures[coverUrl] = texture;
+      let fullCoverUrl = coverUrl;
+      if (fullCoverUrl && !fullCoverUrl.startsWith('/') && !fullCoverUrl.startsWith('http')) {
+        fullCoverUrl = '/' + fullCoverUrl;
       }
 
       const material = new THREE.MeshStandardMaterial({
-        map: texture || null,
-        color: texture ? 0xffffff : 0x1a1a1a,
+        map: null,
+        color: 0xffffff,
         roughness: Math.max(0.15, 0.45 - this.sheen * 0.3),
         metalness: 0.05
       });
+
+      let texture = this.textures[fullCoverUrl];
+      if (texture) {
+        material.map = texture;
+        material.needsUpdate = true;
+      } else if (fullCoverUrl) {
+        texture = this.textureLoader.load(
+          fullCoverUrl,
+          (loadedTex) => {
+            loadedTex.colorSpace = THREE.SRGBColorSpace;
+            loadedTex.anisotropy = maxAnisotropy;
+            loadedTex.minFilter = THREE.LinearMipmapLinearFilter;
+            loadedTex.magFilter = THREE.LinearFilter;
+            loadedTex.generateMipmaps = true;
+            loadedTex.needsUpdate = true;
+            material.map = loadedTex;
+            material.needsUpdate = true;
+            this.updatePositions();
+          },
+          undefined,
+          (err) => {
+            console.warn('[ThreeDCarousel] Texture failed to load for', fullCoverUrl, err);
+            // Procedural luxury book cover fallback
+            const canvas = document.createElement('canvas');
+            canvas.width = 300;
+            canvas.height = 450;
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+              ctx.fillStyle = '#18181b';
+              ctx.fillRect(0, 0, 300, 450);
+              ctx.strokeStyle = '#c5a059';
+              ctx.lineWidth = 3;
+              ctx.strokeRect(12, 12, 276, 426);
+              ctx.fillStyle = '#f4f4f5';
+              ctx.font = 'bold 22px Georgia, serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(bookData.title || 'Liréa Book', 150, 200, 260);
+              ctx.font = '14px sans-serif';
+              ctx.fillStyle = '#c5a059';
+              ctx.fillText(bookData.author || 'Renowned Author', 150, 240, 260);
+              const fbTex = new THREE.CanvasTexture(canvas);
+              fbTex.colorSpace = THREE.SRGBColorSpace;
+              material.map = fbTex;
+              material.needsUpdate = true;
+            }
+          }
+        );
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = maxAnisotropy;
+        this.textures[fullCoverUrl] = texture;
+        material.map = texture;
+      }
 
       const group = new THREE.Group();
       const bookMesh = new THREE.Mesh(this.boxGeometry, material);

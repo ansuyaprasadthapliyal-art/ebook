@@ -28,7 +28,7 @@
   </text>
   <line x1="80" y1="70" x2="320" y2="70" stroke="#e9c46a" stroke-width="0.8" opacity="0.5" />
 
-  <!-- Mountain Sunrise & Stately Pine Forest Silhouette -->
+  <!-- Mountain Sunrise &amp; Stately Pine Forest Silhouette -->
   <g transform="translate(200, 205)">
     <!-- Rising Sun with Golden Beams -->
     <circle cx="0" cy="-20" r="45" fill="#e9c46a" opacity="0.25" />

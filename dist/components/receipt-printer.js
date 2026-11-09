@@ -100,7 +100,7 @@
       const orderId = data.orderId || ('RZP-' + Math.random().toString(36).substring(2, 9).toUpperCase());
       const bookId = data.bookId || 'book-focus-architecture';
       const title = data.title || 'The Attention Advantage';
-      const author = data.author || 'Shivam Thapliyal';
+      const author = data.author || (typeof window !== 'undefined' && window.__LIREA_MICRO_CATALOG && window.__LIREA_MICRO_CATALOG[bookId] && window.__LIREA_MICRO_CATALOG[bookId].author) || 'Masterwork Author';
       const price = data.price || '₹399.00';
       const format = data.format || 'Unabridged Masterpiece Edition';
       const dateStr = new Date().toLocaleDateString('en-US', {

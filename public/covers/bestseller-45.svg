@@ -28,7 +28,7 @@
   </text>
   <line x1="80" y1="70" x2="320" y2="70" stroke="#e0aaff" stroke-width="0.8" opacity="0.5" />
 
-  <!-- Sacred Pyramid of Luminous Power & Radiant Eye of Illumination -->
+  <!-- Sacred Pyramid of Luminous Power &amp; Radiant Eye of Illumination -->
   <g transform="translate(200, 215)" stroke="#ffd166" fill="none">
     <!-- Radiant Solar Rays -->
     <g stroke-width="1" opacity="0.6">

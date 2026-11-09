@@ -319,6 +319,7 @@ export async function openRazorpayCheckout({
         notes: {
           book_id: bookId,
           book_title: bookTitle,
+          author: (typeof window !== 'undefined' && window.__LIREA_MICRO_CATALOG && window.__LIREA_MICRO_CATALOG[bookId] && window.__LIREA_MICRO_CATALOG[bookId].author) || 'Author',
         },
       });
     } catch (orderErr) {

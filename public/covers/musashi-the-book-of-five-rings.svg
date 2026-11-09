@@ -22,7 +22,7 @@
   <text x="180" y="52" font-family="'Cinzel', Georgia, serif" font-size="9" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#ffd166">THE WAY OF THE SWORD</text>
   <line x1="80" y1="64" x2="280" y2="64" stroke="#e63946" stroke-width="0.8" opacity="0.5" />
 
-  <!-- Zen Enso Brush Circle & Crimson Sun -->
+  <!-- Zen Enso Brush Circle &amp; Crimson Sun -->
   <g transform="translate(180, 200)">
     <circle cx="0" cy="0" r="50" fill="#e63946" opacity="0.85" />
     <!-- Dynamic Enso Circle Path -->

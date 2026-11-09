@@ -21,7 +21,7 @@
   <rect x="16" y="16" width="328" height="508" fill="none" stroke="#64ffda" stroke-width="1.5" opacity="0.8" />
   <text x="180" y="52" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#64ffda">HELLENIC CLASSIC • PLATO</text>
 
-  <!-- Large Stylized Greek Phi Symbol of Harmony & Proportion -->
+  <!-- Large Stylized Greek Phi Symbol of Harmony &amp; Proportion -->
   <g transform="translate(180, 205)" stroke="#64ffda" fill="none" stroke-width="2.5">
     <circle cx="0" cy="0" r="55" />
     <line x1="0" y1="-80" x2="0" y2="80" stroke-width="3" />

@@ -28,7 +28,7 @@
   </text>
   <line x1="80" y1="70" x2="320" y2="70" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
 
-  <!-- Baroque Spanish Heraldic Shield & Chess Knight of Strategy -->
+  <!-- Baroque Spanish Heraldic Shield &amp; Chess Knight of Strategy -->
   <g transform="translate(200, 215)" stroke="#d4af37" fill="none">
     <!-- Crossed Rapiers behind Shield -->
     <g stroke-width="2" opacity="0.8">

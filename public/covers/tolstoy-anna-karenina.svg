@@ -46,7 +46,7 @@
     </g>
     <!-- Train Headlamp Giant Glow -->
     <circle cx="0" cy="0" r="70" fill="url(#trainLight)" />
-    <!-- Locomotive Cowcatcher & Smoke Silhouette -->
+    <!-- Locomotive Cowcatcher &amp; Smoke Silhouette -->
     <path d="M -45 55 L 45 55 L 35 25 L 0 10 L -35 25 Z" fill="#0b101d" stroke="#cbd5e1" stroke-width="1.8" />
     <circle cx="0" cy="15" r="10" fill="#ffffff" />
     <!-- Railroad Tracks -->

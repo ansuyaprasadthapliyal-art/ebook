@@ -38,7 +38,7 @@
   </text>
   <line x1="100" y1="72" x2="300" y2="72" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
 
-  <!-- Greek Temple Pediment & Columns Silhouette -->
+  <!-- Greek Temple Pediment &amp; Columns Silhouette -->
   <g transform="translate(140, 110)" stroke="#d4af37" stroke-width="1.2" fill="none" opacity="0.75">
     <!-- Pediment Triangle -->
     <polygon points="60,0 0,30 120,30" />
@@ -68,7 +68,7 @@
     <ellipse cx="63" cy="-5" rx="10" ry="5" transform="rotate(10 63 -5)" fill="#d4af37" opacity="0.85" />
     <ellipse cx="52" cy="-40" rx="10" ry="5" transform="rotate(-25 52 -40)" fill="#d4af37" opacity="0.85" />
     <ellipse cx="25" cy="-68" rx="10" ry="5" transform="rotate(-50 25 -68)" fill="#d4af37" opacity="0.85" />
-    <!-- Greek Alpha & Omega -->
+    <!-- Greek Alpha &amp; Omega -->
     <text x="0" y="-10" font-family="'Cinzel', Georgia, serif" font-size="28" font-weight="bold" fill="#ffffff" text-anchor="middle">Ε</text>
   </g>
 

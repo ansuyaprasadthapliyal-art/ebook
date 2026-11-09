@@ -26,7 +26,7 @@
   <g transform="translate(180, 200)" stroke="#f4a261" fill="none">
     <circle cx="0" cy="0" r="65" stroke-width="2" />
     <circle cx="0" cy="0" r="55" stroke-dasharray="3,3" opacity="0.6" />
-    <!-- Lion Mane Crest & Fox Snout Geometry -->
+    <!-- Lion Mane Crest &amp; Fox Snout Geometry -->
     <path d="M 0 -55 Q -40 0 0 55" stroke-width="2.5" stroke="#e76f51" />
     <path d="M 0 -55 Q 40 0 0 55" stroke-width="2.5" stroke="#e9c46a" />
     <polygon points="-15,-10 0,-30 15,-10" fill="#f4a261" />

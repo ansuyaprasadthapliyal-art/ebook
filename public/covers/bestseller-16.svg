@@ -28,7 +28,7 @@
   </text>
   <line x1="80" y1="70" x2="320" y2="70" stroke="#e63946" stroke-width="0.8" opacity="0.5" />
 
-  <!-- St. Petersburg Lamplit Bridge Arch & Raskolnikov's Axe Silhouette -->
+  <!-- St. Petersburg Lamplit Bridge Arch &amp; Raskolnikov's Axe Silhouette -->
   <g transform="translate(200, 215)" stroke="#e63946" fill="none">
     <!-- Canal Bridge Arch -->
     <path d="M -80 50 Q 0 -20 80 50" stroke-width="2.5" />

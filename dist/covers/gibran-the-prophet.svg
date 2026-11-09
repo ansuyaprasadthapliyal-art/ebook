@@ -50,7 +50,7 @@
   <line x1="120" y1="78" x2="280" y2="78" stroke="url(#gold_prophet)" stroke-width="0.8" opacity="0.6" />
   <circle cx="200" cy="78" r="2.5" fill="url(#gold_prophet)" />
 
-  <!-- Sacred Mystical Centerpiece: The Dawn & The Winged Vessel -->
+  <!-- Sacred Mystical Centerpiece: The Dawn &amp; The Winged Vessel -->
   <g transform="translate(200, 230)" filter="url(#goldShine)">
     <!-- Expanding Radiance Rings -->
     <circle cx="0" cy="0" r="76" fill="none" stroke="url(#gold_prophet)" stroke-width="0.8" opacity="0.35" stroke-dasharray="3 4" />
@@ -70,7 +70,7 @@
       <line x1="46" y1="-46" x2="60" y2="-60" />
     </g>
 
-    <!-- Spiritual Emblem: The Sun & Rising Ship of Orphalese -->
+    <!-- Spiritual Emblem: The Sun &amp; Rising Ship of Orphalese -->
     <path d="M -28 14 C -14 26, 14 26, 28 14 C 20 20, -20 20, -28 14 Z" fill="url(#gold_prophet)" opacity="0.9" />
     <path d="M 0 -24 L 0 16" stroke="url(#gold_prophet)" stroke-width="1.5" />
     <path d="M 0 -22 C 14 -12, 18 2, 0 10 C -18 2, -14 -12, 0 -22 Z" fill="none" stroke="url(#gold_prophet)" stroke-width="1.2" opacity="0.8" />
@@ -80,7 +80,7 @@
     <path d="M -52 -4 C -36 -28, -12 -38, 0 -38 C 12 -38, 36 -28, 52 -4 C 32 -16, 10 -20, 0 -20 C -10 -20, -32 -16, -52 -4 Z" fill="url(#gold_prophet)" opacity="0.85" />
   </g>
 
-  <!-- Title & Author Section -->
+  <!-- Title &amp; Author Section -->
   <g text-anchor="middle">
     <!-- Main Title -->
     <text x="200" y="375" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="34" font-weight="700" fill="url(#gold_prophet)" letter-spacing="5" filter="url(#goldShine)">THE PROPHET</text>

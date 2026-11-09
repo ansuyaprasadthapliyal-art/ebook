@@ -51,6 +51,7 @@ export function initHomeCategories() {
       let cover = b.coverUrl || b.cover || '/covers/book-paid-2.jpg';
       if (b.id === 'book-focus-architecture') cover = '/covers/book-focus-architecture.jpg?v=prev2';
       if (b.id === 'bestseller-76' || /meditations/i.test(title)) cover = '/covers/meditations_master_edition.jpg';
+      if (b.id === 'bestseller-102' || /madame bovary/i.test(title)) cover = '/covers/bestseller-102.svg';
       if (b.id === 'bestseller-78' || /art of war/i.test(title)) cover = '/covers/bestseller-78.svg';
       if (b.id === 'bestseller-67' || /time machine/i.test(title)) cover = '/covers/bestseller-67.jpg?v=fineart1';
       if (b.id === 'bestseller-22' || /dorian gray/i.test(title)) cover = '/covers/bestseller-22.jpg?v=fineart1';

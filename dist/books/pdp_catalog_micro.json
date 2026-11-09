@@ -219,7 +219,7 @@
     "rating": 4.8,
     "reviews": 120,
     "readingTime": "~7.3 hr",
-    "cover": "/covers/book-free-102.jpg",
+    "cover": "/covers/bestseller-102.svg",
     "tier": "free",
     "price": "FREE",
     "strikethroughPrice": null,
@@ -238,7 +238,7 @@
       }
     ],
     "slug": "madame-bovary",
-    "coverUrl": "/covers/book-free-102.jpg"
+    "coverUrl": "/covers/bestseller-102.svg"
   },
   "madame-bovary": {
     "id": "bestseller-102",
@@ -250,7 +250,7 @@
     "rating": 4.8,
     "reviews": 120,
     "readingTime": "~7.3 hr",
-    "cover": "/covers/book-free-102.jpg",
+    "cover": "/covers/bestseller-102.svg",
     "tier": "free",
     "price": "FREE",
     "strikethroughPrice": null,
@@ -269,7 +269,7 @@
       }
     ],
     "slug": "madame-bovary",
-    "coverUrl": "/covers/book-free-102.jpg"
+    "coverUrl": "/covers/bestseller-102.svg"
   },
   "bestseller-103": {
     "id": "bestseller-103",

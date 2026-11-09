@@ -33,7 +33,7 @@
   </text>
   <line x1="80" y1="70" x2="320" y2="70" stroke="#52b788" stroke-width="0.8" opacity="0.5" />
 
-  <!-- Phosphorescent Spectral Hound & Moonlit Dartmoor Crag -->
+  <!-- Phosphorescent Spectral Hound &amp; Moonlit Dartmoor Crag -->
   <g transform="translate(200, 215)">
     <!-- Giant Yellow Moon over Grimpen Mire -->
     <circle cx="0" cy="-25" r="50" fill="#ffd166" opacity="0.3" />
@@ -42,7 +42,7 @@
     <polygon points="-120,70 -30,10 40,30 120,70" fill="#051512" stroke="#52b788" stroke-width="1.8" />
     <!-- Glowing Spectral Hound Silhouette with Phosphorescent Eyes -->
     <circle cx="0" cy="5" r="22" fill="url(#houndGlow)" />
-    <!-- Hound Head & Jaw Baying at the Moon -->
+    <!-- Hound Head &amp; Jaw Baying at the Moon -->
     <path d="M -15 20 L 0 -15 L 25 -10 L 15 5 L 10 20 Z" fill="#030d0b" stroke="#52b788" stroke-width="2" />
     <!-- Glowing Green Eyes -->
     <circle cx="8" cy="-5" r="2.5" fill="#52b788" />

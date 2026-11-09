@@ -28,7 +28,7 @@
   </text>
   <line x1="80" y1="70" x2="320" y2="70" stroke="#d4af37" stroke-width="0.8" opacity="0.5" />
 
-  <!-- Three Golden Cathedral Bells & Orthodox Onion Dome -->
+  <!-- Three Golden Cathedral Bells &amp; Orthodox Onion Dome -->
   <g transform="translate(200, 215)" stroke="#d4af37" fill="none">
     <!-- Onion Dome Silhouette -->
     <path d="M 0 -75 Q -30 -35 0 -15 Q 30 -35 0 -75 Z" fill="#2d1420" stroke-width="2" />

@@ -28,7 +28,7 @@
   </text>
   <line x1="80" y1="70" x2="320" y2="70" stroke="#64dfdf" stroke-width="0.8" opacity="0.5" />
 
-  <!-- Cosmic Golden Spiral of Evolution & Creative Thought -->
+  <!-- Cosmic Golden Spiral of Evolution &amp; Creative Thought -->
   <g transform="translate(200, 215)" stroke="#64dfdf" fill="none">
     <!-- Concentric Celestial Coordinate Rings -->
     <circle cx="0" cy="0" r="70" stroke-width="1" stroke-dasharray="2,4" opacity="0.6" />

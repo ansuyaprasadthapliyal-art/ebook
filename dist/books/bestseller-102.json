@@ -418,6 +418,7 @@
   "_fullLoaded": true,
   "price": "FREE",
   "tier": "free",
-  "cover": "/covers/book-free-102.jpg",
-  "coverUrl": "/covers/book-free-102.jpg"
+  "cover": "/covers/bestseller-102.svg",
+  "coverUrl": "/covers/bestseller-102.svg",
+  "coverImage": "/covers/bestseller-102.svg"
 }

@@ -28,7 +28,7 @@
   </text>
   <line x1="80" y1="70" x2="320" y2="70" stroke="#f72585" stroke-width="0.8" opacity="0.5" />
 
-  <!-- Victorian Paris Streetlamp & Silhouetted Sea of Faces -->
+  <!-- Victorian Paris Streetlamp &amp; Silhouetted Sea of Faces -->
   <g transform="translate(200, 205)">
     <!-- Streetlamp Glow -->
     <circle cx="0" cy="-40" r="45" fill="#f72585" opacity="0.3" />

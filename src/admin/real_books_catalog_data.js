@@ -1,4 +1,4 @@
-export default [
+export const REAL_BOOKS_CATALOG = [
   {
     "id": "bestseller-1",
     "title": "The Great Gatsby",
@@ -69,8 +69,8 @@ export default [
     "rating": 4.8,
     "reviews": 120,
     "pages": 328,
-    "cover": "/covers/book-free-102.jpg",
-    "coverUrl": "/covers/book-free-102.jpg",
+    "cover": "/covers/bestseller-102.svg",
+    "coverUrl": "/covers/bestseller-102.svg",
     "description": "In the opening moments of Madame Bovary, Gustave Flaubert immediately establishes the unmistakable atmosphere and moral gravity that would define the work for generations of readers worldwide.",
     "sku": "LIR-1052",
     "isbn": "978-1-950000-052-0",
@@ -79,7 +79,8 @@ export default [
     "slug": "madame-bovary",
     "strikethroughPrice": null,
     "discountTag": "100% Free",
-    "badge": "Free Masterwork"
+    "badge": "Free Masterwork",
+    "coverImage": "/covers/bestseller-102.svg"
   },
   {
     "id": "bestseller-103",
@@ -13734,3 +13735,4 @@ export default [
     "badge": "Free Masterwork"
   }
 ];
+export default REAL_BOOKS_CATALOG;

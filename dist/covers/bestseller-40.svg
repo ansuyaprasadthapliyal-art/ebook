@@ -33,7 +33,7 @@
   </text>
   <line x1="90" y1="72" x2="310" y2="72" stroke="#e0a96d" stroke-width="0.8" opacity="0.5" />
 
-  <!-- Roman Imperial Wax Seal with Owl & Quill -->
+  <!-- Roman Imperial Wax Seal with Owl &amp; Quill -->
   <g transform="translate(200, 215)">
     <!-- Wax Seal Base with organic edge -->
     <path d="M 0 -65 C 25 -67 45 -55 58 -40 C 70 -25 68 0 65 20 C 60 45 40 60 15 65 C -15 70 -45 58 -58 35 C -70 12 -65 -15 -55 -40 C -45 -60 -25 -63 0 -65 Z" fill="url(#sealGrad)" stroke="#4a0404" stroke-width="2" />
