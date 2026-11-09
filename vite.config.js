@@ -56,10 +56,12 @@ function razorpayDevApiPlugin() {
               const data = body ? JSON.parse(body) : {};
               const inputKey = (data.key || '').trim();
               const inputId = (data.identifier || '').trim();
-              const MASTER_KEY = 'meenakshiji@shivam75051864191355141111989109';
-              const MASTER_ID = 'shivam@meenakshi1355141111989109';
+              const AUTH_KEY_HASH = '41a3b9f70c7e32499ba8d0f08ef53159b4024c9bd6ee94720f9966e22fbba06b';
+              const AUTH_ID_HASH = '323407aaf668982f9663424747d1619a3ebc8faf96f09f0eb3dce5724dc345f4';
+              const keyHash = crypto.createHash('sha256').update(inputKey).digest('hex');
+              const idHash = crypto.createHash('sha256').update(inputId).digest('hex');
 
-              if (inputKey === MASTER_KEY || inputKey === MASTER_ID || inputId === MASTER_ID) {
+              if (keyHash === AUTH_KEY_HASH || keyHash === AUTH_ID_HASH || idHash === AUTH_ID_HASH) {
                 res.setHeader('Content-Type', 'application/json');
                 res.writeHead(200);
                 res.end(JSON.stringify({
@@ -108,6 +110,8 @@ export default defineConfig({
         contact: resolve(__dirname, 'contact.html'),
         verify_otp: resolve(__dirname, 'verify-otp.html'),
         admin: resolve(__dirname, 'admin.html'),
+        privacy: resolve(__dirname, 'privacy.html'),
+        terms: resolve(__dirname, 'terms.html'),
       },
       output: {
         manualChunks(id) {
