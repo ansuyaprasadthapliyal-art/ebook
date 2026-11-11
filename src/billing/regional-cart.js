@@ -251,12 +251,28 @@ export function updateTopbarRegionBadge() {
   if (cartText) cartText.textContent = `Billed in ${prefs.currency || prefs.code || 'INR'} (${prefs.symbol || '₹'})`;
 }
 
-export function parseUsdNumeric(priceVal) {
-  if (typeof priceVal === 'number') return priceVal;
-  if (!priceVal) return 12.99;
-  const clean = String(priceVal).replace(/[^0-9.]/g, '');
+export function parseInrNumeric(priceVal) {
+  if (typeof priceVal === 'number') {
+    return priceVal < 10 ? Math.round(priceVal * 83) : priceVal;
+  }
+  if (!priceVal) return 99;
+  const str = String(priceVal).trim();
+  if (str === 'FREE' || str === 'Free' || str === '0') return 0;
+  if (str.startsWith('$')) {
+    const usd = parseFloat(str.replace(/[^0-9.]/g, '')) || 1.19;
+    return Math.round(usd * 83);
+  }
+  const clean = str.replace(/[^0-9.]/g, '');
   const num = parseFloat(clean);
-  return isNaN(num) || num <= 0 ? 12.99 : num;
+  if (isNaN(num) || num <= 0) return 99;
+  if (num > 199) return 149; // Affordable hard cap
+  return num;
+}
+
+export function parseUsdNumeric(priceVal) {
+  const inr = parseInrNumeric(priceVal);
+  if (inr === 0) return 0;
+  return parseFloat((inr / 83.0).toFixed(2));
 }
 
 export function formatPrice(rawPrice, targetCountry = null) {
@@ -264,15 +280,21 @@ export function formatPrice(rawPrice, targetCountry = null) {
   const prefs = getBillingPreferences();
   const countryCode = (targetCountry || (prefs && prefs.country) || 'IN').toUpperCase();
   const cfg = REGIONAL_CURRENCIES[countryCode] || REGIONAL_CURRENCIES.IN;
-  const usd = parseUsdNumeric(rawPrice);
-  const converted = usd * cfg.rate;
+  
+  const inr = parseInrNumeric(rawPrice);
+  if (inr === 0) return 'FREE';
 
-  if (cfg.roundRule === 'clean99') {
-    const rounded = Math.max(99, Math.round(converted / 100) * 100 - 1);
-    return `${cfg.symbol}${rounded.toLocaleString()}`;
-  } else if (cfg.roundRule === 'integer') {
-    const rounded = Math.round(converted);
-    return `${cfg.symbol}${rounded.toLocaleString()}`;
+  // For India (INR), use the native affordable rupee price directly (₹19 to ₹199)
+  if (countryCode === 'IN') {
+    const cappedInr = Math.min(199, Math.max(19, inr));
+    return `₹${cappedInr.toFixed(2)}`;
+  }
+
+  // For international countries, convert from the USD equivalent
+  const usd = inr / 83.0;
+  const converted = usd * cfg.rate;
+  if (cfg.roundRule === 'integer') {
+    return `${cfg.symbol}${Math.round(converted).toLocaleString()}`;
   } else {
     return `${cfg.symbol}${converted.toFixed(2)}`;
   }
@@ -525,9 +547,10 @@ export function launchRazorpayPayment({
   const targetAmount = amountUsd * exchangeRate;
   const subunitMultiplier = (currencyCode === 'JPY') ? 1 : 100;
   let finalSubunitAmount = Math.max(100, Math.round(targetAmount * subunitMultiplier));
-  if (currencyCode === 'INR' && prefs.roundRule === 'clean99') {
-    const roundedRupees = Math.max(99, Math.round(targetAmount / 100) * 100 - 1);
-    finalSubunitAmount = roundedRupees * 100;
+  if (currencyCode === 'INR') {
+    const maxAllowedInr = bookIds.length > 1 ? Math.min(599, bookIds.length * 149) : 199;
+    const boundedInr = Math.min(maxAllowedInr, Math.max(19, Math.round(targetAmount)));
+    finalSubunitAmount = boundedInr * 100;
   }
 
   const keyId = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_RAZORPAY_KEY_ID) ||

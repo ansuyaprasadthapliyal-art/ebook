@@ -2,18 +2,19 @@
 <html lang="en">
 <head>
   <script>
-    // Liréa Zero-Disruption Live Update & ChunkLoadError Recovery
+    // Liréa Hardened Error Boundary & Single-Shot Recovery Circuit Breaker
     window.addEventListener('error', function(e) {
       var msg = (e && e.message) || '';
-      var isChunkError = /Loading chunk [\d]+ failed|Failed to fetch dynamically imported module|error loading dynamically imported module/i.test(msg);
+      var isChunkError = /Loading chunk [\d]+ failed|Failed to fetch dynamically imported module/i.test(msg);
       if (isChunkError) {
-        var key = 'lirea_chunk_retry_ts';
-        var now = Date.now();
-        var last = parseInt(sessionStorage.getItem(key) || '0', 10);
-        if (now - last > 12000) {
-          sessionStorage.setItem(key, String(now));
-          console.warn('[Liréa Auto-Recovery]: New release detected on server. Seamlessly synchronizing...');
+        var key = 'lirea_reload_circuit_breaker';
+        var attempts = parseInt(sessionStorage.getItem(key) || '0', 10);
+        if (attempts < 1) {
+          sessionStorage.setItem(key, String(attempts + 1));
+          console.warn('[Liréa Circuit Breaker]: Recovering missing bundle once...');
           window.location.reload(true);
+        } else {
+          console.error('[Liréa Circuit Breaker]: Reload limit reached. Suppressing reload loop.', msg);
         }
       }
     }, true);
@@ -853,7 +854,7 @@
           category: "philosophy",
           rating: 5.0,
           cover: "/covers/book-focus-architecture.jpg?v=prev2",
-          price: "₹399.00",
+          price: "₹99.00",
           tier: "paid",
           badge: "Founder Edition",
           desc: "Reclaim Your Focus • Master Your Mind • Build a Better You."

@@ -96,7 +96,11 @@ export async function openRazorpayCheckout({
       return;
     }
 
-    const paiseAmount = Math.max(100, Math.round(numAmount));
+    let paiseAmount = Math.max(100, Math.round(numAmount));
+    if (currency === 'INR' && paiseAmount > 19900 && (!bookId || !bookId.includes(','))) {
+      console.warn('[Pricing Safety Clamp] Limiting single book order to affordable maximum of ₹199.00 (19900 paise)');
+      paiseAmount = 19900;
+    }
     const amountFormatted = (currency === 'INR' ? '₹' : '$') + (paiseAmount / 100).toFixed(2);
 
     if (typeof onLoading === 'function') onLoading(true);

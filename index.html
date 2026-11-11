@@ -2,18 +2,19 @@
 <html lang="en" data-app-theme="paper-haven">
 <head>
   <script>
-    // Liréa Zero-Disruption Live Update & ChunkLoadError Recovery
+    // Liréa Hardened Error Boundary & Single-Shot Recovery Circuit Breaker
     window.addEventListener('error', function(e) {
       var msg = (e && e.message) || '';
-      var isChunkError = /Loading chunk [\d]+ failed|Failed to fetch dynamically imported module|error loading dynamically imported module/i.test(msg);
+      var isChunkError = /Loading chunk [\d]+ failed|Failed to fetch dynamically imported module/i.test(msg);
       if (isChunkError) {
-        var key = 'lirea_chunk_retry_ts';
-        var now = Date.now();
-        var last = parseInt(sessionStorage.getItem(key) || '0', 10);
-        if (now - last > 12000) {
-          sessionStorage.setItem(key, String(now));
-          console.warn('[Liréa Auto-Recovery]: New release detected on server. Seamlessly synchronizing...');
+        var key = 'lirea_reload_circuit_breaker';
+        var attempts = parseInt(sessionStorage.getItem(key) || '0', 10);
+        if (attempts < 1) {
+          sessionStorage.setItem(key, String(attempts + 1));
+          console.warn('[Liréa Circuit Breaker]: Recovering missing bundle once...');
           window.location.reload(true);
+        } else {
+          console.error('[Liréa Circuit Breaker]: Reload limit reached. Suppressing reload loop.', msg);
         }
       }
     }, true);
@@ -32,10 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta http-equiv="Permissions-Policy" content="autoplay=*, speaker-selection=*">
-  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,600&family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,600&family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  </noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="manifest" href="/manifest.json?v=5">
   <meta name="theme-color" content="#0d1117">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -852,7 +850,7 @@
               <div class="lirea-ecom-card group" data-book-id="think-and-grow-rich" onclick="window.location.href='/book.html?id=think-and-grow-rich';">
                 <div class="lirea-ecom-card-badge lirea-ecom-badge-discount">60% OFF</div>
                 <div class="lirea-ecom-cover-container">
-                  <img src="covers/book-paid-2.jpg" alt="Think and Grow Rich" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+                  <img src="covers/book-paid-2.jpg" alt="Think and Grow Rich" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
                 </div>
                 <div class="lirea-ecom-card-info">
                   <span class="lirea-ecom-category-label">Wealth & Mindset</span>
@@ -886,7 +884,7 @@
               <div class="lirea-ecom-card group" data-book-id="the-richest-man-in-babylon" onclick="window.location.href='/book.html?id=the-richest-man-in-babylon';">
                 <div class="lirea-ecom-card-badge lirea-ecom-badge-discount">55% OFF</div>
                 <div class="lirea-ecom-cover-container">
-                  <img src="covers/book-paid-4.jpg" alt="The Richest Man in Babylon" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+                  <img src="covers/book-paid-4.jpg" alt="The Richest Man in Babylon" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
                 </div>
                 <div class="lirea-ecom-card-info">
                   <span class="lirea-ecom-category-label">Wealth & Prosperity</span>
@@ -900,9 +898,9 @@
                   <div class="lirea-ecom-price-row">
                     <div class="lirea-ecom-price-group">
                       <span class="lirea-ecom-price-current">₹179</span>
-                      <span class="lirea-ecom-price-orig">₹399</span>
+                      <span class="lirea-ecom-price-orig">₹199</span>
                     </div>
-                    <span class="lirea-ecom-save-pill">Save ₹220 (55%)</span>
+                    <span class="lirea-ecom-save-pill">Save ₹20 (10%)</span>
                   </div>
                   <div class="lirea-ecom-btn-row">
                     <button type="button" class="lirea-ecom-btn-bag" onclick="event.stopPropagation(); window.location.href='/book.html?id=bestseller-47';">
@@ -920,7 +918,7 @@
               <div class="lirea-ecom-card group" data-book-id="the-great-gatsby" onclick="window.location.href='/book.html?id=the-great-gatsby';">
                 <div class="lirea-ecom-card-badge lirea-ecom-badge-discount">50% OFF</div>
                 <div class="lirea-ecom-cover-container">
-                  <img src="covers/book-paid-5.jpg" alt="The Great Gatsby" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+                  <img src="covers/book-paid-5.jpg" alt="The Great Gatsby" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
                 </div>
                 <div class="lirea-ecom-card-info">
                   <span class="lirea-ecom-category-label">American Masterwork</span>
@@ -934,9 +932,9 @@
                   <div class="lirea-ecom-price-row">
                     <div class="lirea-ecom-price-group">
                       <span class="lirea-ecom-price-current">₹129</span>
-                      <span class="lirea-ecom-price-orig">₹259</span>
+                      <span class="lirea-ecom-price-orig">₹199</span>
                     </div>
-                    <span class="lirea-ecom-save-pill">Save ₹130 (50%)</span>
+                    <span class="lirea-ecom-save-pill">Save ₹70 (35%)</span>
                   </div>
                   <div class="lirea-ecom-btn-row">
                     <button type="button" class="lirea-ecom-btn-bag" onclick="event.stopPropagation(); window.location.href='/book.html?id=bestseller-1';">
@@ -954,7 +952,7 @@
               <div class="lirea-ecom-card group" data-book-id="meditations" onclick="window.location.href='/book.html?id=meditations';">
                 <div class="lirea-ecom-card-badge lirea-ecom-badge-discount">50% OFF</div>
                 <div class="lirea-ecom-cover-container">
-                  <img src="covers/meditations.jpg" alt="Meditations" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+                  <img src="covers/meditations.jpg" alt="Meditations" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
                 </div>
                 <div class="lirea-ecom-card-info">
                   <span class="lirea-ecom-category-label">Philosophy & Wisdom</span>
@@ -988,7 +986,7 @@
               <div class="lirea-ecom-card group" data-book-id="the-count-of-monte-cristo" onclick="window.location.href='/book.html?id=the-count-of-monte-cristo';">
                 <div class="lirea-ecom-card-badge lirea-ecom-badge-discount">70% OFF</div>
                 <div class="lirea-ecom-cover-container">
-                  <img src="covers/book-free-11.jpg" alt="The Count of Monte Cristo" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+                  <img src="covers/book-free-11.jpg" alt="The Count of Monte Cristo" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
                 </div>
                 <div class="lirea-ecom-card-info">
                   <span class="lirea-ecom-category-label">Classic Adventure</span>
@@ -1120,7 +1118,7 @@
               <div class="lirea-ecom-card group" data-book-id="the-attention-advantage" onclick="window.location.href='/book.html?id=the-attention-advantage';">
                 <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
                 <div class="lirea-ecom-cover-container">
-                  <img src="covers/book-focus-architecture.jpg?v=prev2" alt="The Attention Advantage" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+                  <img src="covers/book-focus-architecture.jpg?v=prev2" alt="The Attention Advantage" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
                 </div>
                 <div class="lirea-ecom-card-info">
                   <span class="lirea-ecom-category-label">Psychology & Focus</span>
@@ -1134,9 +1132,9 @@
                   <div class="lirea-ecom-price-row">
                     <div class="lirea-ecom-price-group">
                       <span class="lirea-ecom-price-current">₹0</span>
-                      <span class="lirea-ecom-price-orig">₹499</span>
+                      <span class="lirea-ecom-price-orig">₹199</span>
                     </div>
-                    <span class="lirea-ecom-save-pill">Save ₹499 (100%)</span>
+                    <span class="lirea-ecom-save-pill">Save ₹199 (100%)</span>
                   </div>
                   <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture');">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
@@ -1149,7 +1147,7 @@
               <div class="lirea-ecom-card group" data-book-id="the-art-of-war" onclick="window.location.href='/book.html?id=the-art-of-war';">
                 <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
                 <div class="lirea-ecom-cover-container">
-                  <img src="covers/book-free-9.jpg" alt="The Art of War" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+                  <img src="covers/book-free-9.jpg" alt="The Art of War" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
                 </div>
                 <div class="lirea-ecom-card-info">
                   <span class="lirea-ecom-category-label">Strategy & Tactics</span>
@@ -1178,7 +1176,7 @@
               <div class="lirea-ecom-card group" data-book-id="meditations" onclick="window.location.href='/book.html?id=meditations';">
                 <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
                 <div class="lirea-ecom-cover-container">
-                  <img src="covers/book-paid-15.jpg" alt="Meditations" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+                  <img src="covers/book-paid-15.jpg" alt="Meditations" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
                 </div>
                 <div class="lirea-ecom-card-info">
                   <span class="lirea-ecom-category-label">Philosophy & Stoicism</span>
@@ -1192,9 +1190,9 @@
                   <div class="lirea-ecom-price-row">
                     <div class="lirea-ecom-price-group">
                       <span class="lirea-ecom-price-current">₹0</span>
-                      <span class="lirea-ecom-price-orig">₹399</span>
+                      <span class="lirea-ecom-price-orig">₹199</span>
                     </div>
-                    <span class="lirea-ecom-save-pill">Save ₹399 (100%)</span>
+                    <span class="lirea-ecom-save-pill">Save ₹199 (100%)</span>
                   </div>
                   <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('meditations');">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
@@ -1207,7 +1205,7 @@
               <div class="lirea-ecom-card group" data-book-id="the-time-machine" onclick="window.location.href='/book.html?id=the-time-machine';">
                 <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
                 <div class="lirea-ecom-cover-container">
-                  <img src="covers/book-free-12.jpg" alt="The Time Machine" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+                  <img src="covers/book-free-12.jpg" alt="The Time Machine" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
                 </div>
                 <div class="lirea-ecom-card-info">
                   <span class="lirea-ecom-category-label">Sci-Fi & Speculative</span>
@@ -1221,9 +1219,9 @@
                   <div class="lirea-ecom-price-row">
                     <div class="lirea-ecom-price-group">
                       <span class="lirea-ecom-price-current">₹0</span>
-                      <span class="lirea-ecom-price-orig">₹349</span>
+                      <span class="lirea-ecom-price-orig">₹199</span>
                     </div>
-                    <span class="lirea-ecom-save-pill">Save ₹349 (100%)</span>
+                    <span class="lirea-ecom-save-pill">Save ₹199 (100%)</span>
                   </div>
                   <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('the-time-machine');">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
@@ -1236,7 +1234,7 @@
               <div class="lirea-ecom-card group" data-book-id="dr-jekyll-and-mr-hyde" onclick="window.location.href='/book.html?id=dr-jekyll-and-mr-hyde';">
                 <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
                 <div class="lirea-ecom-cover-container">
-                  <img src="covers/book-free-10.jpg" alt="Dr. Jekyll and Mr. Hyde" class="lirea-ecom-cover-img" loading="lazy" onerror="this.src='covers/cover-fallback.svg'">
+                  <img src="covers/book-free-10.jpg" alt="Dr. Jekyll and Mr. Hyde" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
                 </div>
                 <div class="lirea-ecom-card-info">
                   <span class="lirea-ecom-category-label">Classic Mystery</span>
@@ -2030,7 +2028,7 @@
         <p>You have reached the end of the free sample. Unlock the complete unabridged 200+ page edition with instant Razorpay checkout to continue reading.</p>
         <div class="sample-paywall-price-box">
           <span class="price-label">Complete Edition:</span>
-          <strong id="sample-paywall-price">&#x20B9;999</strong>
+          <strong id="sample-paywall-price">&#x20B9;99.00</strong>
         </div>
         <div class="sample-paywall-actions">
           <button type="button" id="sample-paywall-buy-btn" class="sample-paywall-buy-btn">
@@ -3575,7 +3573,7 @@
 
   <!-- PDF Text Extraction Engine, On-Demand 310-Book Catalog, Real Cover Registry & Cover Discovery Studio -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+  <!-- Razorpay Checkout is loaded on-demand via loadRazorpayScript() when user clicks checkout -->
   <script src="/books/trending_100_catalog.js" defer></script>
   <script src="/books/illustrated_100_catalog.js" defer></script>
   <script src="/books/bestsellers_100_catalog.js" defer></script>
@@ -3734,7 +3732,8 @@
   </div>
 
     <!-- Google Play Books Mobile Bottom Navigation Bar -->
-    <nav id="gpb-bottom-nav" class="gpb-bottom-nav" aria-label="Mobile Navigation">
+    <!-- Google Play Books Mobile Bottom Navigation Bar (Disabled for Unified Sanctuary) -->
+    <nav id="gpb-bottom-nav" class="gpb-bottom-nav" style="display: none !important;" aria-hidden="true" aria-label="Mobile Navigation">
       <button type="button" class="gpb-bottom-nav-item active" data-bottom-nav="home">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
           <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path>

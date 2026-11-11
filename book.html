@@ -2,18 +2,19 @@
 <html lang="en">
 <head>
   <script>
-    // Liréa Zero-Disruption Live Update & ChunkLoadError Recovery
+    // Liréa Hardened Error Boundary & Single-Shot Recovery Circuit Breaker
     window.addEventListener('error', function(e) {
       var msg = (e && e.message) || '';
-      var isChunkError = /Loading chunk [\d]+ failed|Failed to fetch dynamically imported module|error loading dynamically imported module/i.test(msg);
+      var isChunkError = /Loading chunk [\d]+ failed|Failed to fetch dynamically imported module/i.test(msg);
       if (isChunkError) {
-        var key = 'lirea_chunk_retry_ts';
-        var now = Date.now();
-        var last = parseInt(sessionStorage.getItem(key) || '0', 10);
-        if (now - last > 12000) {
-          sessionStorage.setItem(key, String(now));
-          console.warn('[Liréa Auto-Recovery]: New release detected on server. Seamlessly synchronizing...');
+        var key = 'lirea_reload_circuit_breaker';
+        var attempts = parseInt(sessionStorage.getItem(key) || '0', 10);
+        if (attempts < 1) {
+          sessionStorage.setItem(key, String(attempts + 1));
+          console.warn('[Liréa Circuit Breaker]: Recovering missing bundle once...');
           window.location.reload(true);
+        } else {
+          console.error('[Liréa Circuit Breaker]: Reload limit reached. Suppressing reload loop.', msg);
         }
       }
     }, true);
@@ -861,10 +862,17 @@
     }
     @media (max-width: 860px) {
       .pdp-similar-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 480px) {
+      .pdp-similar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
       }
     }
     .pdp-similar-card {
+      min-width: 0;
       text-decoration: none;
       color: inherit;
       display: flex;
@@ -1032,7 +1040,16 @@
     }
     .pdp-footer-links {
       display: flex;
-      gap: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .lirea-ambient-chips {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .lirea-audio-dock {
+      max-width: 100vw;
+      box-sizing: border-box;
     }
     .pdp-footer-links a {
       color: inherit;
@@ -1274,8 +1291,8 @@
         <!-- High-Converting Buy Box -->
         <div class="pdp-buy-panel">
           <div class="pdp-pricing-row">
-            <span class="pdp-price-now" id="pdp-price-display">₹149.00</span>
-            <span class="pdp-price-original" id="pdp-strikethrough-price">₹298.00</span>
+            <span class="pdp-price-now" id="pdp-price-display">₹99.00</span>
+            <span class="pdp-price-original" id="pdp-strikethrough-price">₹199.00</span>
             <span class="pdp-discount-tag" id="pdp-discount-tag">50% off</span>
           </div>
 
@@ -1569,7 +1586,7 @@
         <p>From my governor, to be neither of the green nor of the blue faction at the games in the Circus, nor a partizan either of the Parmularius or the Scutarius at the gladiators' fights; from him too I learned endurance of labour, and to want little, and to work with my own hands, and not to meddle with other people's affairs, and not to be ready to listen to slander.</p>
       </div>
       <div class="pdp-sample-footer">
-        <span style="font-size:0.88rem;color:var(--text-muted);">Enjoying the sample? Unlock full book for <strong id="sample-modal-price" style="color:var(--text-heading);">₹149.00</strong></span>
+        <span style="font-size:0.88rem;color:var(--text-muted);">Enjoying the sample? Unlock full book for <strong id="sample-modal-price" style="color:var(--text-heading);">₹99.00</strong></span>
         <button type="button" class="pdp-btn-primary" id="sample-modal-buy" style="padding:10px 20px;font-size:0.9rem;">Buy Full Book</button>
       </div>
     </div>
@@ -1640,13 +1657,14 @@
       var seenIds = new Set();
 
       var PREMIER_PRICE_MAP = {
-        'book-focus-architecture': '₹399.00',
+        'book-focus-architecture': '₹99.00',
+        'the-attention-advantage': '₹99.00',
         'bestseller-30': '₹99.00',
-        'bestseller-47': '₹179.00',
+        'bestseller-47': '₹149.00',
         'bestseller-1': '₹129.00',
         'bestseller-76': '₹149.00',
         'bestseller-103': '₹89.00',
-        'bestseller-26': '₹199.00',
+        'bestseller-26': '₹149.00',
         'bestseller-27': '₹99.00',
         'bestseller-28': '₹149.00',
         'bestseller-29': '₹149.00',
@@ -1716,9 +1734,9 @@
         var tier = 'free';
         var price = 'FREE';
 
-        if (PREMIER_PRICE_MAP[id] || id === 'book-focus-architecture') {
+        if (PREMIER_PRICE_MAP[id] || id === 'book-focus-architecture' || id === 'the-attention-advantage') {
           tier = 'paid';
-          var pVal = PREMIER_PRICE_MAP[id] || '₹399.00';
+          var pVal = PREMIER_PRICE_MAP[id] || '₹99.00';
           price = pVal.includes('.') ? pVal : (pVal + '.00');
         } else if (isExplicitlyPaid && !isExplicitlyFree) {
           tier = 'paid';
@@ -1783,7 +1801,7 @@
         rating: 5.0,
         cover: "/covers/the-attention-advantage.jpg",
         tier: "paid",
-        price: "₹399.00",
+        price: "₹99.00",
         badge: "★ #1 Bestseller • Productivity",
         desc: "Reclaim Your Focus • Master Your Mind • Build a Better You. A foundational guide to cognitive sovereignty and biological prime time in the distracted digital age.",
         chapters: (window.THE_ATTENTION_ADVANTAGE && window.THE_ATTENTION_ADVANTAGE.chapters) ? window.THE_ATTENTION_ADVANTAGE.chapters : []
@@ -1972,8 +1990,9 @@
         }
         if (strikethroughPrice) {
           strikethroughPrice.style.display = 'inline';
-          var cleanNum = parseFloat(String(book.price).replace(/[^0-9.]/g, '')) || 149;
-          strikethroughPrice.textContent = '₹' + Math.round(cleanNum * 2) + '.00';
+          var cleanNum = parseFloat(String(book.price).replace(/[^0-9.]/g, '')) || 99;
+          var strikeVal = book.strikethroughPrice ? book.strikethroughPrice : ('₹' + Math.min(199, Math.round(cleanNum * 2)) + '.00');
+          strikethroughPrice.textContent = strikeVal;
         }
         if (discountTag) {
           discountTag.style.display = 'inline-block';
@@ -2014,8 +2033,9 @@
                 return;
               }
 
-              var paise = (!isNaN(numPrice) && numPrice > 0) ? Math.round(numPrice * 100) : 14900;
+              var paise = (!isNaN(numPrice) && numPrice > 0) ? Math.round(numPrice * 100) : 9900;
               if (paise < 100) paise = 100;
+              if (paise > 19900) paise = 19900; // Strict ₹199 hard ceiling
 
               buyBtnText.textContent = 'Opening Checkout...';
 

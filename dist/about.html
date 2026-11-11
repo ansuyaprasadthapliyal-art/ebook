@@ -1,6 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    // Liréa Hardened Error Boundary & Single-Shot Recovery Circuit Breaker
+    window.addEventListener('error', function(e) {
+      var msg = (e && e.message) || '';
+      var isChunkError = /Loading chunk [\d]+ failed|Failed to fetch dynamically imported module/i.test(msg);
+      if (isChunkError) {
+        var key = 'lirea_reload_circuit_breaker';
+        var attempts = parseInt(sessionStorage.getItem(key) || '0', 10);
+        if (attempts < 1) {
+          sessionStorage.setItem(key, String(attempts + 1));
+          console.warn('[Liréa Circuit Breaker]: Recovering missing bundle once...');
+          window.location.reload(true);
+        } else {
+          console.error('[Liréa Circuit Breaker]: Reload limit reached. Suppressing reload loop.', msg);
+        }
+      }
+    }, true);
+  </script>
+
   <!-- Mandatory Authentication Route Guard -->
   <script>
     (function () {
