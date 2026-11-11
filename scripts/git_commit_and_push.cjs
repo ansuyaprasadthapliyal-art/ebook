@@ -23,7 +23,7 @@ try {
   // dist/ is ignored and built automatically by GitHub Actions workflow
 
   console.log('--- Step 2: Committing ---');
-  const commitMsg = 'feat(categories): live 648-book folio catalog with museum-grade covers and affordable pricing';
+  const commitMsg = 'feat(homepage): sync categories row with 648 masterworks and affordable pricing ceiling';
   try {
     const commitOut = runGit(['commit', '-m', commitMsg]);
     console.log(commitOut);
