@@ -20,6 +20,53 @@
     }, true);
   </script>
 
+  
+  <!-- Liréa Game-Style Frame-0 Deep-Link Router & Ghost Stubs -->
+  <script>
+    (function() {
+      var search = window.location.search || '';
+      var params = new URLSearchParams(search);
+      var bookParam = params.get('book') || params.get('id');
+      var viewParam = params.get('view');
+      
+      window.__LIREA_ROUTER = {
+        deepLinkBook: bookParam,
+        deepLinkView: viewParam,
+        isDeepLink: Boolean(bookParam || (viewParam && viewParam !== 'home')),
+        pendingActions: []
+      };
+
+      if (!window.openBookInReader) {
+        window.openBookInReader = function(bookId, page) {
+          window.__LIREA_ROUTER.pendingActions.push({ type: 'openReader', bookId: bookId, page: page });
+        };
+      }
+
+      if (!window.addToCart) {
+        window.addToCart = function(bookId) {
+          window.__LIREA_ROUTER.pendingActions.push({ type: 'addToCart', bookId: bookId });
+        };
+      }
+
+      window.__LIREA_REPLAY_QUEUED_ACTIONS = function() {
+        if (!window.__LIREA_ROUTER || !window.__LIREA_ROUTER.pendingActions) return;
+        var queue = window.__LIREA_ROUTER.pendingActions;
+        window.__LIREA_ROUTER.pendingActions = [];
+        queue.forEach(function(action) {
+          try {
+            if (action.type === 'openReader' && typeof window.openBookInReader === 'function') {
+              window.openBookInReader(action.bookId, action.page);
+            } else if (action.type === 'addToCart' && typeof window.addToCart === 'function') {
+              window.addToCart(action.bookId);
+            }
+          } catch (e) {
+            console.warn('[Liréa Replay Error]:', e);
+          }
+        });
+      };
+    })();
+  </script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="google-site-verification" content="do2qvKvnQQjkXM51Itsg0Hy2E__UBALdckmWtafluRU">
@@ -41,6 +88,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Liréa Books">
   <meta name="application-name" content="Liréa Books">
+  <link rel="icon" type="image/svg+xml" href="/logo-seal.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-seal-32.png">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-seal-32.png">
@@ -3572,19 +3621,56 @@
   <input type="file" id="file-import-input" style="display:none;" accept=".pdf,.epub,.txt,.md,.html" aria-hidden="true">
 
   <!-- PDF Text Extraction Engine, On-Demand 310-Book Catalog, Real Cover Registry & Cover Discovery Studio -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <!-- Razorpay Checkout is loaded on-demand via loadRazorpayScript() when user clicks checkout -->
-  <script src="/books/trending_100_catalog.js" defer></script>
-  <script src="/books/illustrated_100_catalog.js" defer></script>
-  <script src="/books/bestsellers_100_catalog.js" defer></script>
-    <script src="/books/the_attention_advantage.js" defer></script>
-  <script src="/books/free_paid_catalog.js" defer></script>
-  <script src="/books/new_100_bestsellers_catalog.js" defer></script>
-  <script src="/covers/cover_registry.js" defer></script>
+  <!-- Deferred Heavy Catalogs & Engines: Loaded during browser IDLE cycles only -->
+  <script>
+    (function() {
+      // Lazy load PDF.js only on demand
+      window.__lireaEnsurePdfJs = function() {
+        return new Promise(function(resolve, reject) {
+          if (window.pdfjsLib) return resolve(window.pdfjsLib);
+          var s = document.createElement('script');
+          s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+          s.crossOrigin = 'anonymous';
+          s.onload = function() { resolve(window.pdfjsLib); };
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      };
+
+      // Idle Pre-warmer for background catalogs (Game Level-1 Background Stream)
+      function streamBackgroundCatalogs() {
+        var catalogs = [
+          '/books/trending_100_catalog.js',
+          '/books/illustrated_100_catalog.js',
+          '/books/new_100_bestsellers_catalog.js'
+        ];
+        var idx = 0;
+        function loadNext() {
+          if (idx >= catalogs.length) return;
+          var url = catalogs[idx++];
+          var s = document.createElement('script');
+          s.src = url;
+          s.async = true;
+          s.onload = function() {
+            setTimeout(loadNext, 200); // 200ms stagger between files to prevent CPU spikes
+          };
+          s.onerror = function() { loadNext(); };
+          document.head.appendChild(s);
+        }
+        setTimeout(loadNext, 1000); // Wait 1 second after home render before background streaming
+      }
+
+      if (window.requestIdleCallback) {
+        requestIdleCallback(streamBackgroundCatalogs, { timeout: 3000 });
+      } else {
+        setTimeout(streamBackgroundCatalogs, 2000);
+      }
+    })();
+  </script>
   <script src="/books/pdp_catalog_micro.js"></script>
   <script type="module" src="/src/main.js"></script>
   <script src="/cover_engine.js" defer></script>
-  <script src="/components/receipt-printer.js" defer></script>
+  <!-- receipt-printer loaded on demand -->
   <!-- Mandatory Non-Optional Regional & Language Preferences Modal -->
   <div id="regional-preference-modal" class="regional-preference-modal" aria-hidden="true" style="display:none !important;">
     <div class="regional-modal-backdrop"></div>

@@ -5205,6 +5205,11 @@ function getChapterTitleForPage(book, pageNumber) {
 
 async function ensurePdfDocLoaded(book) {
   if (!book || book._pdfDoc || !book.pdfUrl) return;
+  if (typeof window !== 'undefined' && !window.pdfjsLib && typeof window.__lireaEnsurePdfJs === 'function') {
+    try {
+      await window.__lireaEnsurePdfJs();
+    } catch (_) {}
+  }
   if (typeof window === 'undefined' || !window.pdfjsLib) return;
   try {
     if (!window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
@@ -15872,6 +15877,11 @@ window.isBookOwned = isBookOwned;
 window.playSanctuaryRevealSound = playSanctuaryRevealSound;
 window.openBookInReader = openBookInReader;
 window.ensureFullBookLoaded = ensureFullBookLoaded;
+if (typeof window !== 'undefined' && typeof window.__LIREA_REPLAY_QUEUED_ACTIONS === 'function') {
+  try {
+    window.__LIREA_REPLAY_QUEUED_ACTIONS();
+  } catch (_) {}
+}
 window.setActiveNavMode = function(mode) {
   activeNavMode = mode;
   document.querySelectorAll('.sidebar-nav .nav-item').forEach(item => {
