@@ -1,3 +1,4 @@
+import './security/anti-inspect.js';
 // Liréa Books — Main Application Entry Point
 import './styles/tailwind.css';
 // style.css is already loaded via <link rel="stylesheet" href="/style.css"> in HTML to avoid ES module MIME conflicts

@@ -96,7 +96,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
-    sourcemap: true,
+    sourcemap: false,
     minify: 'esbuild',
     chunkSizeWarningLimit: 1000,
     rollupOptions: {
