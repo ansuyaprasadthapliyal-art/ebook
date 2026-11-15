@@ -138,11 +138,11 @@ export async function openRazorpayCheckout({
 
     if (typeof onLoading === 'function') onLoading(true);
 
-    // 1. Attempt backend order creation if an API server is reachable
+    // 1. Attempt backend order creation with Server-Side Price Authority
     let orderData = null;
     try {
       orderData = await createBackendOrder({
-        amount: paiseAmount,
+        bookId: bookId,
         currency: (currency || 'INR').toUpperCase(),
         receipt: `rcpt_${bookId || 'store'}_${Date.now()}`,
         notes: {

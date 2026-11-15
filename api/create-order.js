@@ -1,4 +1,5 @@
 import { createRazorpayOrder } from './razorpay-service.js';
+import { calculateAuthoritativeAmount } from './price-authority.js';
 
 export default async function handler(req, res) {
   // CORS Headers
@@ -15,20 +16,39 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { amount, currency = 'INR', receipt, notes } = req.body || {};
+    const { bookId, bookIds, promoCode, currency = 'INR', receipt, notes } = req.body || {};
 
-    if (!amount) {
-      return res.status(400).json({
-        error: 'Bad Request',
-        message: 'Amount is required in paise (minimum 100 paise)',
-      });
-    }
+    // 🔒 SERVER-SIDE PRICE AUTHORITY: Client amount is strictly IGNORED!
+    // Price is authoritatively derived from the immutable server-side catalog.
+    const pricing = calculateAuthoritativeAmount({
+      bookId,
+      bookIds,
+      promoCode,
+      currency
+    });
 
-    const orderData = await createRazorpayOrder({ amount, currency, receipt, notes });
-    return res.status(200).json(orderData);
+    const orderData = await createRazorpayOrder({
+      amount: pricing.amount,
+      currency: pricing.currency,
+      receipt: receipt || `rcpt_${pricing.bookId}_${Date.now()}`,
+      notes: {
+        ...(notes || {}),
+        bookId: pricing.bookId,
+        bookTitle: pricing.bookTitle,
+        promoCode: pricing.promoCode || 'none',
+        verifiedByServer: 'true'
+      }
+    });
+
+    return res.status(200).json({
+      ...orderData,
+      authoritativePrice: pricing.amount,
+      appliedDiscount: pricing.appliedDiscount,
+      bookId: pricing.bookId
+    });
   } catch (error) {
     console.error('[API Create Order Error]:', error.message);
-    const statusCode = error.statusCode || 500;
+    const statusCode = error.statusCode || 400;
     return res.status(statusCode).json({
       error: error.name || 'OrderCreationError',
       message: error.message || 'Failed to create Razorpay order',

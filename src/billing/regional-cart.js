@@ -580,13 +580,14 @@ export function launchRazorpayPayment({
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      amount: finalSubunitAmount,
+      bookIds,
+      promoCode: appliedPromoCode,
       currency: currencyCode,
       receipt: `rcpt_cart_${Date.now()}`,
       notes: {
         book_ids: bookIds.join(','),
         title: title,
-            author: (typeof window !== 'undefined' && window.__LIREA_MICRO_CATALOG && window.__LIREA_MICRO_CATALOG[bookIds[0]] && window.__LIREA_MICRO_CATALOG[bookIds[0]].author) || 'Author',
+        author: (typeof window !== 'undefined' && window.__LIREA_MICRO_CATALOG && window.__LIREA_MICRO_CATALOG[bookIds[0]] && window.__LIREA_MICRO_CATALOG[bookIds[0]].author) || 'Author',
         platform: 'Liréa Books Digital Sanctuary'
       }
     })

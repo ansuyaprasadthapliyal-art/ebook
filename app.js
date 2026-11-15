@@ -2005,6 +2005,14 @@ function isBookOwned(bookId) {
   if (String(bookId).startsWith('pg-') || String(bookId).startsWith('book-free-')) {
     return true;
   }
+
+  // Anti-Tampering Security Guard: Paid books strictly require an authenticated Google user
+  const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
+  const isAuthed = Boolean(activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local' && activeUser.email.includes('@'));
+  if (!isAuthed) {
+    return false; // Paid books can NEVER be owned by unauthenticated or guest users
+  }
+
   return Array.isArray(purchasedBookIds) && purchasedBookIds.includes(bookId);
 }
 window.isBookOwned = isBookOwned;
