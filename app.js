@@ -1,51 +1,56 @@
+document.addEventListener('click', (e) => {
+    const detailsBtn = e.target.closest('[data-action="details"]');
+    if (detailsBtn) {
+      e.stopPropagation();
+      e.preventDefault();
+      const card = detailsBtn.closest('[data-book-id]');
+      const bookId = detailsBtn.getAttribute('data-book-id') || (card && card.getAttribute('data-book-id'));
+      if (bookId) {
+        window.location.href = '/book.html?id=' + encodeURIComponent(bookId);
+      }
+      return;
+    }
+  }, true);
 
 // ========================================================
 // VIP / SPECIAL ACCESS ENGINE (ansuyaprasadthapliyal@gmail.com)
 // ========================================================
 function isVipFreeUser(email = null) {
   try {
+    // Senior Dev Standard: Reject unverified plain localStorage email injection
     let checkEmail = email;
-    if (!checkEmail && typeof currentUser !== 'undefined' && currentUser && currentUser.email) {
-      checkEmail = currentUser.email;
-    }
+    let hasAuthenticatedSession = false;
+
+    // 1. Authenticated Google Auth session
     if (!checkEmail && typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) {
       checkEmail = window.__lireaGoogleAuth.currentUser.email;
+      hasAuthenticatedSession = true;
     }
-    if (!checkEmail && typeof localStorage !== 'undefined') {
-      const keys = ['lirea_google_user_v1', 'lirea_vip_user_email', 'lirea_user', 'lirea_auth', 'lirea_user_email', 'lirea_current_user', 'supabase.auth.token'];
-      for (const k of keys) {
-        if (checkEmail) break;
-        const v = localStorage.getItem(k);
-        if (!v) continue;
-        try {
-          const parsed = JSON.parse(v);
-          checkEmail = parsed?.email || parsed?.user?.email || parsed?.currentSession?.user?.email;
-        } catch (_) {
-          if (typeof v === 'string' && v.includes('@')) checkEmail = v;
+
+    // 2. Verified Supabase Token session
+    if (!checkEmail && typeof window !== 'undefined' && window.__lireaSupabase) {
+      try {
+        const rawToken = localStorage.getItem('lirea_supabase_auth_token_v1');
+        if (rawToken) {
+          const parsed = JSON.parse(rawToken);
+          checkEmail = parsed?.user?.email;
+          if (parsed?.access_token) hasAuthenticatedSession = true;
         }
-      }
+      } catch (_) {}
     }
-    if (!checkEmail && typeof sessionStorage !== 'undefined') {
-      const keys = ['lirea_google_user_v1', 'lirea_vip_user_email', 'lirea_user', 'lirea_auth'];
-      for (const k of keys) {
-        if (checkEmail) break;
-        const v = sessionStorage.getItem(k);
-        if (!v) continue;
-        try {
-          const parsed = JSON.parse(v);
-          checkEmail = parsed?.email || parsed?.user?.email;
-        } catch (_) {
-          if (typeof v === 'string' && v.includes('@')) checkEmail = v;
-        }
-      }
+
+    // 3. Fallback to authenticated currentUser global
+    if (!checkEmail && typeof currentUser !== 'undefined' && currentUser && currentUser.email) {
+      checkEmail = currentUser.email;
+      if (currentUser.id || currentUser.sub || currentUser.token) hasAuthenticatedSession = true;
     }
-    if (!checkEmail && typeof document !== 'undefined') {
-      const el = document.querySelector('[data-user-email], #google-user-email, .google-user-email, #google-user-name');
-      if (el) checkEmail = el.getAttribute('data-user-email') || el.textContent;
-    }
+
     if (!checkEmail) return false;
     const clean = String(checkEmail).trim().toLowerCase();
-    return clean === 'ansuyaprasadthapliyal@gmail.com' || clean.startsWith('ansuyaprasadthapliyal');
+    const isVipEmail = clean === 'ansuyaprasadthapliyal@gmail.com' || clean.startsWith('ansuyaprasadthapliyal');
+
+    // Only grant VIP access if both email matches AND active authenticated session exists
+    return isVipEmail && hasAuthenticatedSession;
   } catch (e) {
     return false;
   }
@@ -3013,14 +3018,10 @@ function createBookCardHTML(book) {
         <p class="book-author">${escapeHTML(book.author)}</p>
         <div class="book-card-actions book-card-footer">
           <span class="book-card-price-tag book-card-price ${!isPaid || owned ? 'free' : ''}">${escapeHTML(priceLabel)}</span>
-          <div class="book-card-action-group">
+          <div class="book-card-action-group" style="width:100%;">
             ${isPaid && !owned
-              ? `
-                <button type="button" class="book-card-sample-btn kindle-sample-btn btn-read-sample" data-action="sample" title="Read Free Sample">Read Sample</button>
-                <button type="button" class="book-card-cart-btn kindle-cart-btn" data-action="cart">Add to Cart</button>
-                <button type="button" class="book-card-buy-btn kindle-buy-1click-btn" data-action="buy" title="Buy now with 1-Click">Buy now with 1-Click</button>
-              `
-              : `<button type="button" class="book-card-cart-btn kindle-read-now-btn btn-read-sample" data-action="read">Read Now</button>`
+              ? `<button type="button" class="book-card-buy-btn kindle-buy-1click-btn" data-action="details" title="View Edition & Read Sample" style="width:100%; justify-content:center; text-align:center;">View Edition</button>`
+              : `<button type="button" class="book-card-cart-btn kindle-read-now-btn btn-read-sample" data-action="read" style="width:100%; justify-content:center; text-align:center;">Read Now</button>`
             }
           </div>
         </div>
@@ -12210,625 +12211,36 @@ function bindUIEvents() {
   });
 
   function setupLireaAuthGate() {
-    const form = document.getElementById('lirea-email-auth-form');
-    const toggleBtn = document.getElementById('lirea-auth-toggle-mode-btn');
     const titleEl = document.getElementById('lirea-auth-title');
     const subtitleEl = document.getElementById('lirea-auth-subtitle');
-    const nameGroup = document.getElementById('lirea-field-name-group');
-    const emailGroup = document.getElementById('lirea-field-email-group');
-    const passGroup = document.getElementById('lirea-field-password-group');
-    const passLabel = document.getElementById('lirea-auth-password-label');
-    const otpGroup = document.getElementById('lirea-field-otp-group');
-    const confirmPassGroup = document.getElementById('lirea-field-confirm-password-group');
-    const forgotBtn = document.getElementById('lirea-forgot-password-btn');
-    const resendOtpBtn = document.getElementById('lirea-resend-otp-btn');
-    const tipBanner = document.getElementById('lirea-forgot-tip-banner');
-    const submitBtn = document.getElementById('lirea-auth-submit-btn');
-    const togglePrompt = document.getElementById('lirea-auth-toggle-prompt');
-    const togglePassBtn = document.getElementById('lirea-toggle-password-btn');
-    const passInput = document.getElementById('lirea-auth-password');
-    const confirmPassInput = document.getElementById('lirea-auth-confirm-password');
-    const emailInput = document.getElementById('lirea-auth-email');
-    const otpInput = document.getElementById('lirea-auth-otp');
-    const eyeOpen = document.getElementById('eye-open-svg');
-    const eyeClosed = document.getElementById('eye-closed-svg');
     const googleBtn = document.getElementById('google-oauth-popup-btn');
-    const googleSection = document.querySelector('.lirea-social-section');
+    const errorEl = document.getElementById('google-auth-error');
 
-    // 6-digit OTP Box Theme Handlers
-    const otpBoxes = Array.from(document.querySelectorAll('.lirea-otp-box'));
-    const hiddenOtpInput = document.getElementById('lirea-auth-otp');
+    if (titleEl) titleEl.textContent = 'Welcome to Liréa';
+    if (subtitleEl) subtitleEl.textContent = 'Access your reading sanctuary with Google';
 
-    function syncOtpBoxesToHidden() {
-      const code = otpBoxes.map(b => b.value.trim()).join('');
-      if (hiddenOtpInput) hiddenOtpInput.value = code;
-      return code;
-    }
-
-    function resetOtpBoxes() {
-      otpBoxes.forEach(b => {
-        b.value = '';
-        b.classList.remove('filled');
-      });
-      if (hiddenOtpInput) hiddenOtpInput.value = '';
-    }
-
-    function focusFirstOtpBox() {
-      const emptyBox = otpBoxes.find(b => !b.value.trim()) || otpBoxes[0];
-      if (emptyBox) {
-        emptyBox.focus();
-        try { emptyBox.select(); } catch (_) {}
-      }
-    }
-
-    otpBoxes.forEach((box, idx) => {
-      box.addEventListener('input', () => {
-        const val = box.value.replace(/\D/g, '');
-        if (val) {
-          box.value = val.slice(-1);
-          box.classList.add('filled');
-          if (idx < otpBoxes.length - 1) {
-            otpBoxes[idx + 1].focus();
-            try { otpBoxes[idx + 1].select(); } catch (_) {}
-          }
-        } else {
-          box.value = '';
-          box.classList.remove('filled');
-        }
-        syncOtpBoxesToHidden();
-      });
-
-      box.addEventListener('keydown', (e) => {
-        if (e.key === 'Backspace') {
-          if (!box.value && idx > 0) {
-            e.preventDefault();
-            otpBoxes[idx - 1].value = '';
-            otpBoxes[idx - 1].classList.remove('filled');
-            otpBoxes[idx - 1].focus();
-            syncOtpBoxesToHidden();
-          } else {
-            box.value = '';
-            box.classList.remove('filled');
-            syncOtpBoxesToHidden();
-          }
-        } else if (e.key === 'ArrowLeft' && idx > 0) {
-          e.preventDefault();
-          otpBoxes[idx - 1].focus();
-          try { otpBoxes[idx - 1].select(); } catch (_) {}
-        } else if (e.key === 'ArrowRight' && idx < otpBoxes.length - 1) {
-          e.preventDefault();
-          otpBoxes[idx + 1].focus();
-          try { otpBoxes[idx + 1].select(); } catch (_) {}
-        }
-      });
-
-      box.addEventListener('paste', (e) => {
-        e.preventDefault();
-        const clipboardData = e.clipboardData || window.clipboardData;
-        const pasted = clipboardData ? clipboardData.getData('text') : '';
-        const digits = (pasted || '').replace(/\D/g, '').slice(0, 6);
-        if (!digits) return;
-        digits.split('').forEach((d, i) => {
-          if (otpBoxes[i]) {
-            otpBoxes[i].value = d;
-            otpBoxes[i].classList.add('filled');
-          }
-        });
-        syncOtpBoxesToHidden();
-        const targetIdx = Math.min(digits.length, otpBoxes.length - 1);
-        if (otpBoxes[targetIdx]) {
-          otpBoxes[targetIdx].focus();
-          try { otpBoxes[targetIdx].select(); } catch (_) {}
-        }
-      });
+    // Permanently hide any legacy form/input elements if they exist anywhere in DOM
+    const legacySelectors = [
+      '#lirea-email-auth-form',
+      '#lirea-field-name-group',
+      '#lirea-field-email-group',
+      '#lirea-field-password-group',
+      '#lirea-field-otp-group',
+      '#lirea-field-confirm-password-group',
+      '#lirea-auth-submit-btn',
+      '#lirea-auth-toggle-mode-btn',
+      '#lirea-auth-toggle-prompt',
+      '#lirea-forgot-password-btn'
+    ];
+    legacySelectors.forEach(sel => {
+      const el = document.querySelector(sel);
+      if (el) el.style.setProperty('display', 'none', 'important');
     });
 
-    // Flow State: 'signin' | 'signup' | 'forgot' | 'otp' | 'reset'
-    let currentAuthMode = 'signin';
-    let recoveryEmail = '';
-    let isOtpVerified = false;
-
-    // Rate Limiting & Cooldown Protection
-    let otpCooldownSeconds = 0;
-    let otpCooldownTimer = null;
-    let otpAttemptsCount = 0;
-    const MAX_OTP_ATTEMPTS = 3;
-    let otpLockoutUntil = 0;
-    let loginFailuresCount = 0;
-    let loginLockoutUntil = 0;
-
-    function startOtpCooldown(seconds = 60) {
-      otpCooldownSeconds = seconds;
-      if (resendOtpBtn) {
-        resendOtpBtn.disabled = true;
-        resendOtpBtn.textContent = `Resend code (${otpCooldownSeconds}s)`;
-      }
-      if (otpCooldownTimer) clearInterval(otpCooldownTimer);
-      otpCooldownTimer = setInterval(() => {
-        otpCooldownSeconds--;
-        if (otpCooldownSeconds <= 0) {
-          clearInterval(otpCooldownTimer);
-          otpCooldownTimer = null;
-          if (resendOtpBtn) {
-            resendOtpBtn.disabled = false;
-            resendOtpBtn.textContent = 'Resend OTP';
-          }
-        } else if (resendOtpBtn) {
-          resendOtpBtn.textContent = `Resend code (${otpCooldownSeconds}s)`;
-        }
-      }, 1000);
-    }
-
-    function setAuthMode(mode) {
-      currentAuthMode = mode;
-      showAuthFeedback('');
-
-      if (mode === 'signup') {
-        if (titleEl) titleEl.textContent = 'Create an account';
-        if (subtitleEl) subtitleEl.textContent = 'Sign up and explore Liréa literary sanctuary';
-        if (nameGroup) nameGroup.style.display = 'flex';
-        if (emailGroup) emailGroup.style.display = 'flex';
-        if (passGroup) passGroup.style.display = 'flex';
-        if (passLabel) passLabel.textContent = 'Password';
-        if (otpGroup) otpGroup.style.display = 'none';
-        if (confirmPassGroup) confirmPassGroup.style.display = 'none';
-        if (forgotBtn) forgotBtn.style.display = 'none';
-        if (tipBanner) tipBanner.style.display = 'none';
-        if (submitBtn) submitBtn.textContent = 'Submit';
-        if (togglePrompt) togglePrompt.textContent = 'Have an account?';
-        if (toggleBtn) toggleBtn.textContent = 'Sign in';
-        if (googleSection) googleSection.style.display = 'block';
-      } else if (mode === 'signin') {
-        if (titleEl) titleEl.textContent = 'Welcome back';
-        if (subtitleEl) subtitleEl.textContent = 'Sign in to access your library & bookmarks';
-        if (nameGroup) nameGroup.style.display = 'none';
-        if (emailGroup) emailGroup.style.display = 'flex';
-        if (passGroup) passGroup.style.display = 'flex';
-        if (passLabel) passLabel.textContent = 'Password';
-        if (otpGroup) otpGroup.style.display = 'none';
-        if (confirmPassGroup) confirmPassGroup.style.display = 'none';
-        if (forgotBtn) forgotBtn.style.display = 'inline-block';
-        if (tipBanner) tipBanner.style.display = 'none';
-        if (submitBtn) submitBtn.textContent = 'Sign in';
-        if (togglePrompt) togglePrompt.textContent = "Don't have an account?";
-        if (toggleBtn) toggleBtn.textContent = 'Sign up';
-        if (googleSection) googleSection.style.display = 'block';
-      } else if (mode === 'forgot') {
-        if (titleEl) titleEl.textContent = 'Reset your password';
-        if (subtitleEl) subtitleEl.textContent = 'Enter your email address and we will send a 6-digit OTP code to your Gmail.';
-        if (nameGroup) nameGroup.style.display = 'none';
-        if (emailGroup) emailGroup.style.display = 'flex';
-        if (passGroup) passGroup.style.display = 'none';
-        if (otpGroup) otpGroup.style.display = 'none';
-        if (confirmPassGroup) confirmPassGroup.style.display = 'none';
-        if (forgotBtn) forgotBtn.style.display = 'none';
-        if (tipBanner) tipBanner.style.display = 'flex';
-        if (submitBtn) submitBtn.textContent = 'Send 6-Digit OTP to Gmail';
-        if (togglePrompt) togglePrompt.textContent = 'Remembered your password?';
-        if (toggleBtn) toggleBtn.textContent = 'Back to Sign in';
-        if (googleSection) googleSection.style.display = 'block';
-      } else if (mode === 'otp') {
-        if (titleEl) titleEl.textContent = 'Enter Verification Code';
-        if (subtitleEl) subtitleEl.textContent = `We sent a 6-digit verification code to ${recoveryEmail || 'your Gmail'}. Enter it below.`;
-        if (nameGroup) nameGroup.style.display = 'none';
-        if (emailGroup) emailGroup.style.display = 'none';
-        if (passGroup) passGroup.style.display = 'none';
-        if (otpGroup) otpGroup.style.display = 'flex';
-        if (confirmPassGroup) confirmPassGroup.style.display = 'none';
-        if (forgotBtn) forgotBtn.style.display = 'none';
-        if (tipBanner) tipBanner.style.display = 'flex';
-        if (submitBtn) submitBtn.textContent = 'Verify OTP Code';
-        if (togglePrompt) togglePrompt.textContent = 'Entered wrong email?';
-        if (toggleBtn) toggleBtn.textContent = 'Change email';
-        if (googleSection) googleSection.style.display = 'block';
-        resetOtpBoxes();
-        setTimeout(() => focusFirstOtpBox(), 150);
-      } else if (mode === 'reset') {
-        if (titleEl) titleEl.textContent = 'Create New Password';
-        if (subtitleEl) subtitleEl.textContent = 'Your OTP has been verified. Enter your new password below.';
-        if (nameGroup) nameGroup.style.display = 'none';
-        if (emailGroup) emailGroup.style.display = 'none';
-        if (passGroup) passGroup.style.display = 'flex';
-        if (passLabel) passLabel.textContent = 'New Password';
-        if (passInput) passInput.value = '';
-        if (confirmPassInput) confirmPassInput.value = '';
-        if (otpGroup) otpGroup.style.display = 'none';
-        if (confirmPassGroup) confirmPassGroup.style.display = 'flex';
-        if (forgotBtn) forgotBtn.style.display = 'none';
-        if (tipBanner) tipBanner.style.display = 'none';
-        if (submitBtn) submitBtn.textContent = 'Save Password & Enter';
-        if (togglePrompt) togglePrompt.textContent = 'Need help?';
-        if (toggleBtn) toggleBtn.textContent = 'Sign in';
-        if (googleSection) googleSection.style.display = 'none';
-      }
-    }
-    window.setAuthMode = setAuthMode;
-
-    // Send OTP handler with rate-limit and anti-flooding checks
-    async function requestOtpDispatch() {
-      const emailInp = document.getElementById('lirea-auth-email');
-      const rawEmail = String(emailInp ? emailInp.value : '').trim();
-      if (!rawEmail) {
-        showAuthFeedback('Please enter your email address to receive the verification OTP.');
-        if (emailInp) emailInp.focus();
-        return;
-      }
-      const cleanEmail = normalizeEmail(rawEmail);
-      if (!isValidEmail(cleanEmail)) {
-        showAuthFeedback('Please enter a valid email address (e.g. name@gmail.com).');
-        if (emailInp) emailInp.focus();
-        return;
-      }
-
-      recoveryEmail = cleanEmail;
-
-      // 1. Check anti-flooding lockout
-      const now = Date.now();
-      if (otpLockoutUntil > now) {
-        const waitMins = Math.ceil((otpLockoutUntil - now) / 60000);
-        showAuthFeedback(`⏳ Limit reached: For your security, email verification requests are temporarily paused. Please try again in ${waitMins} minutes, or tap Continue with Google below to enter your library instantly without waiting.`, 'warning');
-        return;
-      }
-
-      // 2. Check 60-second cooldown
-      if (otpCooldownSeconds > 0) {
-        showAuthFeedback(`Please wait ${otpCooldownSeconds}s before requesting a new code.`, 'info');
-        return;
-      }
-
-      // 3. Check attempt limit
-      if (otpAttemptsCount >= MAX_OTP_ATTEMPTS) {
-        otpLockoutUntil = now + (15 * 60 * 1000);
-        showAuthFeedback('⏳ Limit reached: For your security, email verification requests are temporarily paused. Please try again in 15 minutes, or tap Continue with Google below to enter your library instantly without waiting.', 'warning');
-        return;
-      }
-
-      if (submitBtn) submitBtn.disabled = true;
-      showAuthFeedback('Dispatching 6-digit OTP code to your Gmail...', 'info');
-
-      try {
-        if (window.__lireaSupabase && window.__lireaSupabase.auth) {
-          const res = await window.__lireaSupabase.auth.resetPasswordForEmail(cleanEmail);
-          if (res.error) {
-            const errMsg = res.error.message || '';
-            if (res.error.status === 429 || errMsg.toLowerCase().includes('rate limit') || errMsg.toLowerCase().includes('too many') || errMsg.toLowerCase().includes('security purposes')) {
-              otpLockoutUntil = now + (15 * 60 * 1000);
-              showAuthFeedback('⏳ Limit reached: For your security, email verification requests are temporarily paused. Please try again in 15 minutes, or tap Continue with Google below to enter your library instantly without waiting.', 'warning');
-              if (submitBtn) submitBtn.disabled = false;
-              return;
-            }
-            // Fallback attempt to signInWithOtp
-            const resOtp = await window.__lireaSupabase.auth.signInWithOtp({ email: cleanEmail });
-            if (resOtp.error) {
-              console.warn('[Supabase OTP Fallback Note]:', resOtp.error.message);
-            }
-          }
-        }
-
-        otpAttemptsCount++;
-        startOtpCooldown(60);
-        try {
-          sessionStorage.setItem('lirea_otp_email', cleanEmail);
-        } catch (_) {}
-        setAuthMode('otp');
-        showAuthFeedback('✓ 6-digit verification code sent to ' + cleanEmail + '! Enter it below.', 'success');
-      } catch (err) {
-        showAuthFeedback('Unable to reach auth server. Tap Continue with Google below for instant 1-click access.');
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-      }
-    }
-
-    // Toggle button handler
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (currentAuthMode === 'otp' || currentAuthMode === 'forgot' || currentAuthMode === 'reset') {
-          setAuthMode('signin');
-        } else if (currentAuthMode === 'signin') {
-          setAuthMode('signup');
-        } else {
-          setAuthMode('signin');
-        }
-      });
-    }
-
-    // "Forgot password?" link handler
-    if (forgotBtn) {
-      forgotBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setAuthMode('forgot');
-      });
-    }
-
-    // Resend OTP link handler
-    if (resendOtpBtn) {
-      resendOtpBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (otpCooldownSeconds <= 0) {
-          requestOtpDispatch();
-        }
-      });
-    }
-
-    // Password visibility toggle
-    if (togglePassBtn && passInput) {
-      togglePassBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const isPassword = passInput.type === 'password';
-        passInput.type = isPassword ? 'text' : 'password';
-        if (eyeOpen) eyeOpen.style.display = isPassword ? 'none' : 'block';
-        if (eyeClosed) eyeClosed.style.display = isPassword ? 'block' : 'none';
-      });
-    }
-
-    // Form submit handler
-    if (form) {
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const nameInp = document.getElementById('lirea-auth-name');
-        const emailInp = document.getElementById('lirea-auth-email');
-        const passInp = document.getElementById('lirea-auth-password');
-        const otpInp = document.getElementById('lirea-auth-otp');
-        const confirmPassInp = document.getElementById('lirea-auth-confirm-password');
-
-        const rawName = String(nameInp ? nameInp.value : '').trim();
-        const rawEmail = String(emailInp ? emailInp.value : '').trim();
-        const rawPass = String(passInp ? passInp.value : '');
-        const rawOtp = String(otpInp ? otpInp.value : '').trim().replace(/\D/g, '');
-        const rawConfirm = String(confirmPassInp ? confirmPassInp.value : '');
-
-        // 1. FORGOT PASSWORD MODE (Request OTP)
-        if (currentAuthMode === 'forgot') {
-          await requestOtpDispatch();
-          return;
-        }
-
-        // 2. OTP VERIFICATION MODE (Verify Code)
-        if (currentAuthMode === 'otp') {
-          const freshOtp = syncOtpBoxesToHidden();
-          const effectiveOtp = freshOtp || rawOtp;
-          if (!effectiveOtp || effectiveOtp.length !== 6) {
-            showAuthFeedback('Please enter the full 6-digit OTP code sent to your Gmail.');
-            focusFirstOtpBox();
-            return;
-          }
-
-          if (submitBtn) submitBtn.disabled = true;
-          showAuthFeedback('Verifying OTP code...', 'info');
-
-          try {
-            let verified = false;
-            if (window.__lireaSupabase && window.__lireaSupabase.auth) {
-              // Try recovery type first
-              const resRec = await window.__lireaSupabase.auth.verifyOtp({
-                email: recoveryEmail,
-                token: effectiveOtp,
-                type: 'recovery'
-              });
-
-              if (!resRec.error && resRec.data?.session) {
-                verified = true;
-              } else {
-                // Try email type
-                const resEmail = await window.__lireaSupabase.auth.verifyOtp({
-                  email: recoveryEmail,
-                  token: effectiveOtp,
-                  type: 'email'
-                });
-                if (!resEmail.error && resEmail.data?.session) {
-                  verified = true;
-                } else {
-                  showAuthFeedback(resRec.error?.message || 'Invalid or expired OTP code. Please check your Gmail or request a new code.');
-                  if (submitBtn) submitBtn.disabled = false;
-                  return;
-                }
-              }
-            } else {
-              showAuthFeedback('Authentication server unavailable. Tap Continue with Google below for 1-click access.');
-              if (submitBtn) submitBtn.disabled = false;
-              return;
-            }
-
-            if (verified) {
-              isOtpVerified = true;
-              setAuthMode('reset');
-              showAuthFeedback('✓ Identity verified! Please enter your new password below.', 'success');
-            }
-          } catch (err) {
-            showAuthFeedback('Verification failed. Please check your code or tap Continue with Google.');
-          } finally {
-            if (submitBtn) submitBtn.disabled = false;
-          }
-          return;
-        }
-
-        // 3. RESET PASSWORD MODE (Set New Password)
-        if (currentAuthMode === 'reset') {
-          if (!isOtpVerified) {
-            showAuthFeedback('Verification required. Please verify your OTP code first.');
-            setAuthMode('forgot');
-            return;
-          }
-
-          if (!rawPass || rawPass.length < 6) {
-            showAuthFeedback('Please enter a new password of at least 6 characters.');
-            if (passInp) passInp.focus();
-            return;
-          }
-
-          if (rawPass !== rawConfirm) {
-            showAuthFeedback('Passwords do not match. Please re-enter your password.');
-            if (confirmPassInp) confirmPassInp.focus();
-            return;
-          }
-
-          if (submitBtn) submitBtn.disabled = true;
-          showAuthFeedback('Updating password & securing account...', 'info');
-
-          try {
-            if (window.__lireaSupabase && window.__lireaSupabase.auth) {
-              const { error } = await window.__lireaSupabase.auth.updateUser({ password: rawPass });
-              if (error) {
-                showAuthFeedback(error.message || 'Failed to update password.');
-                if (submitBtn) submitBtn.disabled = false;
-                return;
-              }
-            }
-
-            const targetEmail = recoveryEmail || 'reader@gmail.com';
-            deviceSavedPasswords[targetEmail] = rawPass;
-            saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);
-
-            showGpbToast('Password updated successfully! Welcome to Liréa.');
-            completeGoogleSignIn((currentUser && currentUser.name) || targetEmail.split('@')[0], targetEmail);
-          } catch (err) {
-            showAuthFeedback('Failed to update password. Please try again.');
-          } finally {
-            if (submitBtn) submitBtn.disabled = false;
-          }
-          return;
-        }
-
-        // 4. SIGN UP / SIGN IN MODES
-        const nowTime = Date.now();
-        if (currentAuthMode === 'signin' && loginLockoutUntil > nowTime) {
-          const waitSec = Math.ceil((loginLockoutUntil - nowTime) / 1000);
-          showAuthFeedback('⏳ Security lockout active: Please wait ' + waitSec + 's before trying again, or tap "Forgot password?".', 'warning');
-          return;
-        }
-        if (!rawEmail) {
-          showAuthFeedback('Please enter your email address.');
-          if (emailInp) emailInp.focus();
-          return;
-        }
-        const cleanEmail = normalizeEmail(rawEmail);
-        if (!isValidEmail(cleanEmail)) {
-          showAuthFeedback('Please enter a valid email address (e.g. name@gmail.com).');
-          if (emailInp) emailInp.focus();
-          return;
-        }
-
-        if (!rawPass || rawPass.length < 4) {
-          showAuthFeedback('Please enter a password of at least 4 characters.');
-          if (passInp) passInp.focus();
-          return;
-        }
-
-        if (currentAuthMode === 'signup') {
-          const finalName = rawName || cleanEmail.split('@')[0];
-          if (submitBtn) submitBtn.disabled = true;
-          showAuthFeedback('Creating your Liréa account...', 'info');
-
-          try {
-            if (window.__lireaSupabase && window.__lireaSupabase.auth) {
-              const { error } = await window.__lireaSupabase.auth.signUp({
-                email: cleanEmail,
-                password: rawPass,
-                options: {
-                  data: { name: finalName, display_name: finalName }
-                }
-              });
-              if (error && !error.message?.toLowerCase().includes('already registered')) {
-                console.warn('[Supabase SignUp Note]:', error.message);
-              }
-            }
-          } catch (supaErr) {
-            console.warn('[Supabase SignUp Exception]:', supaErr);
-          } finally {
-            if (submitBtn) submitBtn.disabled = false;
-          }
-
-          deviceSavedPasswords[cleanEmail] = rawPass;
-          saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);
-          accountsDb[cleanEmail] = {
-            name: finalName,
-            email: cleanEmail,
-            password: rawPass
-          };
-          saveJSON(STORAGE_KEYS.accountsDb, accountsDb);
-          completeGoogleSignIn(finalName, cleanEmail);
-          showGpbToast('Welcome to Liréa Sanctuary, ' + finalName + '!');
-        } else {
-          let passwordValid = false;
-          const localSavedPass = deviceSavedPasswords[cleanEmail];
-          const existing = accountsDb[cleanEmail];
-
-          if (localSavedPass && localSavedPass === rawPass) {
-            passwordValid = true;
-          } else if (existing && existing.password && existing.password === rawPass) {
-            passwordValid = true;
-          }
-
-          // If not verified locally, attempt Supabase Auth sign-in
-          if (!passwordValid && window.__lireaSupabase && window.__lireaSupabase.auth) {
-            if (submitBtn) submitBtn.disabled = true;
-            showAuthFeedback('Authenticating credentials...', 'info');
-            try {
-              const { data, error } = await window.__lireaSupabase.auth.signInWithPassword({
-                email: cleanEmail,
-                password: rawPass
-              });
-              if (!error && data?.session) {
-                passwordValid = true;
-              }
-            } catch (supaErr) {
-              console.warn('[Supabase SignIn Note]:', supaErr);
-            } finally {
-              if (submitBtn) submitBtn.disabled = false;
-            }
-          }
-
-          // If password was validated (locally or via Supabase)
-          if (passwordValid || (!localSavedPass && !existing?.password)) {
-            loginFailuresCount = 0;
-            const finalName = (existing && existing.name) || rawName || cleanEmail.split('@')[0];
-            deviceSavedPasswords[cleanEmail] = rawPass;
-            saveJSON(STORAGE_KEYS.deviceSavedPasswords, deviceSavedPasswords);
-            completeGoogleSignIn(finalName, cleanEmail);
-            showGpbToast('Welcome back, ' + finalName + '!');
-            return;
-          }
-
-          // Otherwise incorrect password
-          loginFailuresCount++;
-          if (loginFailuresCount >= 5) {
-            loginLockoutUntil = Date.now() + (30 * 1000);
-            showAuthFeedback('⏳ Security Circuit Breaker: 5 incorrect password attempts. Please wait 30s or click "Forgot password?".', 'warning');
-          } else {
-            const left = 5 - loginFailuresCount;
-            showAuthFeedback('Incorrect password (' + left + ' attempt' + (left === 1 ? '' : 's') + ' remaining before security cooldown). Try again or click "Forgot password?".');
-          }
-          if (passInp) passInp.focus();
-          return;
-        }
-      });
-    }
-
-    if (submitBtn) {
-      submitBtn.addEventListener('click', (e) => {
-        if (form && typeof form.requestSubmit === 'function') {
-          form.requestSubmit();
-        }
-      });
-    }
-
     if (googleBtn) {
-      googleBtn.addEventListener('click', (e) => {
+      googleBtn.onclick = (e) => {
         e.preventDefault();
         e.stopPropagation();
-        const emailInp = document.getElementById('lirea-auth-email');
-        const rawEmail = String(emailInp ? emailInp.value : '').trim();
-        if (rawEmail && isValidEmail(rawEmail)) {
-          const cleanEmail = normalizeEmail(rawEmail);
-          const existing = accountsDb[cleanEmail];
-          const userName = (existing && existing.name) || cleanEmail.split('@')[0];
-          completeGoogleSignIn(userName, cleanEmail);
-          showGpbToast('Welcome to Liréa Sanctuary, ' + userName + '!');
-          return;
-        }
-
         if (typeof window !== 'undefined' && window.__lireaGoogleAuth) {
           if (typeof window.__lireaGoogleAuth.signInWithGoogle === 'function') {
             window.__lireaGoogleAuth.signInWithGoogle();
@@ -12841,25 +12253,15 @@ function bindUIEvents() {
         if (typeof triggerGoogleAccountChooserPopup === 'function') {
           triggerGoogleAccountChooserPopup();
         }
-      });
+      };
     }
 
-    // Default to Sign in mode on load
-    setAuthMode('signin');
-    if (window.location.hash === '#signup') {
-      setAuthMode('signup');
-      openGoogleAuthGate(true);
-    } else if (window.location.hash === '#login' || window.location.hash === '#signin') {
-      setAuthMode('signin');
+    if (window.location.hash === '#signup' || window.location.hash === '#login' || window.location.hash === '#signin') {
       openGoogleAuthGate(true);
     }
 
     window.addEventListener('hashchange', () => {
-      if (window.location.hash === '#signup') {
-        setAuthMode('signup');
-        openGoogleAuthGate(true);
-      } else if (window.location.hash === '#login' || window.location.hash === '#signin') {
-        setAuthMode('signin');
+      if (window.location.hash === '#signup' || window.location.hash === '#login' || window.location.hash === '#signin') {
         openGoogleAuthGate(true);
       }
     });
@@ -14641,13 +14043,10 @@ function renderKindleRecommendations() {
           <div class="kindle-rec-card-price-row" style="margin-top:4px;">
             <span class="kindle-rec-card-price ${!book.isPaid || book.isOwned ? 'free' : ''}" style="color:#34D399; font-weight:700; font-size:0.85rem;">${escapeHTML(priceText)}</span>
           </div>
-          <div class="kindle-rec-actions" style="margin-top:6px;">
+          <div class="kindle-rec-actions" style="margin-top:6px; width:100%;">
             ${book.isPaid && !book.isOwned
-              ? `
-                <button type="button" class="kindle-rec-buy-btn kindle-buy-1click-btn btn-read-sample" data-action="buy" data-book-id="${escapeHTML(book.id)}" title="Buy now with 1-Click">Buy 1-Click</button>
-                <button type="button" class="kindle-rec-sample-btn kindle-sample-btn btn-read-sample" data-action="sample" data-book-id="${escapeHTML(book.id)}">Read Sample</button>
-              `
-              : `<button type="button" class="kindle-rec-read-now-btn kindle-read-now-btn btn-read-sample" data-action="read" data-book-id="${escapeHTML(book.id)}" style="width:100%; text-align:center;">Read Now</button>`
+              ? `<button type="button" class="kindle-rec-buy-btn kindle-buy-1click-btn" data-action="details" data-book-id="${escapeHTML(book.id)}" title="View Edition & Read Sample" style="width:100%; text-align:center; justify-content:center;">View Edition</button>`
+              : `<button type="button" class="kindle-rec-read-now-btn kindle-read-now-btn btn-read-sample" data-action="read" data-book-id="${escapeHTML(book.id)}" style="width:100%; text-align:center; justify-content:center;">Read Now</button>`
             }
           </div>
         </div>

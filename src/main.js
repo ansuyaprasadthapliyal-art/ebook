@@ -1,6 +1,6 @@
 // Liréa Books — Main Application Entry Point
 import './styles/tailwind.css';
-import '../style.css';
+// style.css is already loaded via <link rel="stylesheet" href="/style.css"> in HTML to avoid ES module MIME conflicts
 import './billing/regional-cart.js';
 import './billing/razorpay-checkout.js';
 import '../app.js';
@@ -14,35 +14,64 @@ import './reader/xray.js';
 import './search/library-search.js';
 import './reader/index.js';
 import './reader/audio-controller.js';
-import { initBookImporter } from './importer/book-importer.js';
 import { initBlocksyStore } from './blocksy/blocksy-store.js';
 import { initDesktopHero } from './hero/desktop-hero.js';
 import { initMasterAdmin } from './admin/index.js';
-import { init3DBookCarousel } from './carousel/index.js';
 import { initNotifications } from './notifications/notifications.js';
 import { initHomeCategories } from './components/home-category-controller.js';
 import { initUpdateNotification } from './pwa/update-notification.js';
 
-if (typeof document !== 'undefined') {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      initBookImporter();
-      initBlocksyStore();
-      initDesktopHero();
-      initMasterAdmin();
-      init3DBookCarousel();
-      initNotifications();
-      initHomeCategories();
-      initUpdateNotification();
-    });
+// Lazy-load Three.js 3D Book Carousel on demand / when scrolled into view
+function lazyLoad3DCarousel() {
+  const container = document.getElementById('lirea-3d-carousel-stage');
+  if (!container) return;
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0] && entries[0].isIntersecting) {
+        observer.disconnect();
+        import('./carousel/index.js')
+          .then(m => m.init3DBookCarousel())
+          .catch(err => console.warn('[3D Carousel Lazy Load Error]:', err));
+      }
+    }, { rootMargin: '300px' });
+    observer.observe(container);
   } else {
-    initBookImporter();
+    setTimeout(() => {
+      import('./carousel/index.js')
+        .then(m => m.init3DBookCarousel())
+        .catch(() => {});
+    }, 2500);
+  }
+}
+
+// Lazy-load Book Importer on demand
+function lazyLoadBookImporter() {
+  const importInput = document.getElementById('file-import-input');
+  if (!importInput) return;
+  const triggerImport = () => {
+    import('./importer/book-importer.js')
+      .then(m => m.initBookImporter())
+      .catch(() => {});
+  };
+  importInput.addEventListener('change', triggerImport, { once: true });
+}
+
+if (typeof document !== 'undefined') {
+  const onReady = () => {
     initBlocksyStore();
     initDesktopHero();
     initMasterAdmin();
-    init3DBookCarousel();
     initNotifications();
     initHomeCategories();
     initUpdateNotification();
+    lazyLoad3DCarousel();
+    lazyLoadBookImporter();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', onReady);
+  } else {
+    onReady();
   }
 }

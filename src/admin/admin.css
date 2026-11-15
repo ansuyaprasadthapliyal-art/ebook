@@ -1,3 +1,24 @@
+
+/* ========================================================
+   UNIVERSAL CLEAN TACTILE SCROLLING (ZERO VISIBLE SCROLLBAR LINES)
+   ======================================================== */
+html, body, .admin-main-wrap, .admin-view, .admin-modal-form, .admin-table-responsive, aside, nav, div, section, main, article {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+*::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+div::-webkit-scrollbar,
+section::-webkit-scrollbar,
+aside::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
 /**
  * Liréa Admin — Operations & Sanctuary Management Dashboard
  * Faithfully matches the exact Vessa/Marlow & Fern interface design from reference video

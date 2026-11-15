@@ -68,6 +68,7 @@
   </script>
 
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://checkout.razorpay.com https://cdnjs.cloudflare.com; style-src 'self' https: 'unsafe-inline'; font-src 'self' https: data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https: wss: data: blob:;">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="google-site-verification" content="do2qvKvnQQjkXM51Itsg0Hy2E__UBALdckmWtafluRU">
   <title>Liréa Books</title>
@@ -126,6 +127,31 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <link rel="stylesheet" href="/styles/tactile-ui.css">
+
+  <script>
+    // Global Figma Occasion Theme Listener
+    (function() {
+      try {
+        var activeTheme = localStorage.getItem('lirea_active_theme') || 'default';
+        if (activeTheme !== 'default') {
+          document.documentElement.setAttribute('data-theme', activeTheme);
+        }
+      } catch(_) {}
+
+      window.setLireaOccasionTheme = function(themeName) {
+        if (!themeName || themeName === 'default') {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.removeItem('lirea_active_theme');
+          console.log('[Theme Engine]: Reset to Default Sanctuary');
+        } else {
+          document.documentElement.setAttribute('data-theme', themeName);
+          localStorage.setItem('lirea_active_theme', themeName);
+          console.log('[Theme Engine]: Activated occasion theme ->', themeName);
+        }
+      };
+    })();
+  </script>
+
 </head>
 <body>
 
@@ -273,92 +299,17 @@
 
         <!-- Heading & Subtitle -->
         <div class="lirea-auth-header">
-          <h2 id="lirea-auth-title" class="lirea-auth-title">Create an account</h2>
-          <p id="lirea-auth-subtitle" class="lirea-auth-subtitle">Sign up and explore Liréa literary sanctuary</p>
+          <h2 id="lirea-auth-title" class="lirea-auth-title">Welcome to Liréa</h2>
+          <p id="lirea-auth-subtitle" class="lirea-auth-subtitle">Sign in with Google for instant 1-tap access to your reading sanctuary</p>
         </div>
 
         <!-- Status / Error Banner -->
         <div id="google-auth-error" class="lirea-auth-feedback" hidden></div>
 
-        <!-- Form: Name, Email & Password -->
-        <form id="lirea-email-auth-form" class="lirea-auth-form" onsubmit="return false;" novalidate>
-          <!-- Full Name Field (visible in sign-up mode) -->
-          <div class="lirea-form-group" id="lirea-field-name-group">
-            <label for="lirea-auth-name" class="lirea-form-label">Full name</label>
-            <input type="text" id="lirea-auth-name" class="lirea-form-input" placeholder="Your full name" autocomplete="name">
-          </div>
-
-          <!-- Email Field -->
-          <div class="lirea-form-group" id="lirea-field-email-group">
-            <label for="lirea-auth-email" class="lirea-form-label">Email</label>
-            <input type="email" id="lirea-auth-email" class="lirea-form-input" placeholder="yourname@gmail.com" required autocomplete="email" inputmode="email">
-          </div>
-
-          <!-- Password Field with Show/Hide Eye Toggle -->
-          <div class="lirea-form-group" id="lirea-field-password-group">
-            <div class="lirea-password-label-row">
-              <label for="lirea-auth-password" id="lirea-auth-password-label" class="lirea-form-label">Password</label>
-              <button type="button" id="lirea-forgot-password-btn" class="lirea-forgot-password-link" style="display:none;">Forgot password?</button>
-            </div>
-            <div class="lirea-password-wrap">
-              <input type="password" id="lirea-auth-password" class="lirea-form-input" placeholder="••••••••••••••••" required autocomplete="current-password">
-              <button type="button" id="lirea-toggle-password-btn" class="lirea-password-toggle" aria-label="Toggle password visibility">
-                <svg id="eye-open-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-                <svg id="eye-closed-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-                  <line x1="1" y1="1" x2="23" y2="23"></line>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Primary Submit Button (Warm Golden Yellow Pill) -->
-          
-          <!-- 6-Digit OTP Field (Shown in OTP Verification mode) -->
-          <div class="lirea-form-group" id="lirea-field-otp-group" style="display:none;">
-            <div class="lirea-password-label-row">
-              <label class="lirea-form-label">6-Digit OTP Code</label>
-              <button type="button" id="lirea-resend-otp-btn" class="lirea-resend-link" disabled>Resend code (60s)</button>
-            </div>
-            <div class="lirea-otp-boxes-row" id="lirea-otp-boxes-container">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="0" autocomplete="off" aria-label="OTP digit 1">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="1" autocomplete="off" aria-label="OTP digit 2">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="2" autocomplete="off" aria-label="OTP digit 3">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="3" autocomplete="off" aria-label="OTP digit 4">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="4" autocomplete="off" aria-label="OTP digit 5">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="5" autocomplete="off" aria-label="OTP digit 6">
-            </div>
-            <input type="hidden" id="lirea-auth-otp" value="">
-          </div>
-
-          <!-- Confirm Password Field (Shown in Reset Password mode) -->
-          <div class="lirea-form-group" id="lirea-field-confirm-password-group" style="display:none;">
-            <label for="lirea-auth-confirm-password" class="lirea-form-label">Confirm New Password</label>
-            <div class="lirea-password-wrap">
-              <input type="password" id="lirea-auth-confirm-password" class="lirea-form-input" placeholder="••••••••••••••••" autocomplete="new-password">
-            </div>
-          </div>
-
-          <!-- Quick Tip Banner (Shown in Forgot Password mode) -->
-          <div id="lirea-forgot-tip-banner" class="lirea-auth-tip-banner" style="display:none;">
-            <div class="lirea-auth-tip-icon">💡</div>
-            <div class="lirea-auth-tip-content">
-              <strong>Quick tip:</strong> Tap <strong>Continue with Google</strong> below to enter your library instantly without waiting for an email or OTP verification code.
-            </div>
-          </div>
-
-          <button type="submit" id="lirea-auth-submit-btn" class="lirea-btn-submit">
-            Submit
-          </button>
-        </form>
-
-        <!-- Centralized Google Login (Fills space of Apple login) -->
-        <div class="lirea-social-section">
-          <button type="button" id="google-oauth-popup-btn" class="lirea-btn-google">
-            <svg class="google-g-icon" width="20" height="20" viewBox="0 0 48 48">
+        <!-- Centralized 1-Click Google Login -->
+        <div class="lirea-social-section lirea-google-hero-section">
+          <button type="button" id="google-oauth-popup-btn" class="lirea-btn-google lirea-btn-google-primary">
+            <svg class="google-g-icon" width="22" height="22" viewBox="0 0 48 48">
               <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
               <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
               <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
@@ -369,13 +320,25 @@
           <div id="google-gsi-btn-container" class="google-gsi-btn-container" style="display:none;"></div>
         </div>
 
-        <!-- Footer: Toggle Mode & Terms -->
-        <div class="lirea-auth-footer">
-          <div class="lirea-auth-toggle-wrap">
-            <span id="lirea-auth-toggle-prompt">Have an account?</span>
-            <button type="button" id="lirea-auth-toggle-mode-btn" class="lirea-auth-toggle-btn">Sign in</button>
+        <!-- Zero-Password Value Badges -->
+        <div class="lirea-auth-value-props">
+          <div class="lirea-auth-value-item">
+            <span class="lirea-auth-value-icon">⚡</span>
+            <span>Zero passwords to remember or reset &bull; Zero OTP wait</span>
           </div>
-          <span class="lirea-terms-text">Terms &amp; Conditions</span>
+          <div class="lirea-auth-value-item">
+            <span class="lirea-auth-value-icon">📖</span>
+            <span>Whispersync reading progress across all your devices</span>
+          </div>
+          <div class="lirea-auth-value-item">
+            <span class="lirea-auth-value-icon">🛡️</span>
+            <span>Secured via Google Identity &amp; Supabase Auth</span>
+          </div>
+        </div>
+
+        <!-- Footer: Terms -->
+        <div class="lirea-auth-footer">
+          <span class="lirea-terms-text">By continuing, you agree to Liréa's Terms &amp; Conditions and Privacy Policy.</span>
         </div>
       </div>
 
@@ -920,11 +883,9 @@
                   <div class="lirea-ecom-btn-row">
                     <button type="button" class="lirea-ecom-btn-bag" onclick="event.stopPropagation(); window.location.href='/book.html?id=bestseller-30';">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-                      <span>Buy Edition</span>
+                      <span>View Edition</span>
                     </button>
-                    <button type="button" class="lirea-ecom-btn-preview" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('think-and-grow-rich', 1);">
-                      <span>Preview</span>
-                    </button>
+                    
                   </div>
                 </div>
               </div>
@@ -954,11 +915,9 @@
                   <div class="lirea-ecom-btn-row">
                     <button type="button" class="lirea-ecom-btn-bag" onclick="event.stopPropagation(); window.location.href='/book.html?id=bestseller-47';">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-                      <span>Buy Edition</span>
+                      <span>View Edition</span>
                     </button>
-                    <button type="button" class="lirea-ecom-btn-preview" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('the-richest-man-in-babylon', 1);">
-                      <span>Preview</span>
-                    </button>
+                    
                   </div>
                 </div>
               </div>
@@ -988,11 +947,9 @@
                   <div class="lirea-ecom-btn-row">
                     <button type="button" class="lirea-ecom-btn-bag" onclick="event.stopPropagation(); window.location.href='/book.html?id=bestseller-1';">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-                      <span>Buy Edition</span>
+                      <span>View Edition</span>
                     </button>
-                    <button type="button" class="lirea-ecom-btn-preview" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('the-great-gatsby', 1);">
-                      <span>Preview</span>
-                    </button>
+                    
                   </div>
                 </div>
               </div>
@@ -1022,11 +979,9 @@
                   <div class="lirea-ecom-btn-row">
                     <button type="button" class="lirea-ecom-btn-bag" onclick="event.stopPropagation(); window.location.href='/book.html?id=bestseller-76';">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-                      <span>Buy Edition</span>
+                      <span>View Edition</span>
                     </button>
-                    <button type="button" class="lirea-ecom-btn-preview" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('meditations', 1);">
-                      <span>Preview</span>
-                    </button>
+                    
                   </div>
                 </div>
               </div>
@@ -1056,11 +1011,9 @@
                   <div class="lirea-ecom-btn-row">
                     <button type="button" class="lirea-ecom-btn-bag" onclick="event.stopPropagation(); window.location.href='/book.html?id=bestseller-103';">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-                      <span>Buy Edition</span>
+                      <span>View Edition</span>
                     </button>
-                    <button type="button" class="lirea-ecom-btn-preview" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('the-count-of-monte-cristo', 1);">
-                      <span>Preview</span>
-                    </button>
+                    
                   </div>
                 </div>
               </div>

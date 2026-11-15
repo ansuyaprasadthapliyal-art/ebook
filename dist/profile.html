@@ -338,90 +338,28 @@
       </div>
 
       <!-- Two-Column Profile Form Fields -->
+      <!-- Sleek 2-Field Profile Form -->
       <form id="profile-settings-form" class="profile-form-grid" onsubmit="return false;">
-        <!-- Row 1: Full Name & Nick Name -->
         <div class="profile-field-group">
           <label for="profile-field-fullname" class="profile-field-label">Full Name</label>
-          <input type="text" id="profile-field-fullname" class="profile-field-input" placeholder="Enter your full name" value="Alexa Rawles" disabled>
+          <input type="text" id="profile-field-fullname" class="profile-field-input" placeholder="Your full name" value="Reader" disabled>
         </div>
-
         <div class="profile-field-group">
-          <label for="profile-field-nickname" class="profile-field-label">Nick Name</label>
-          <input type="text" id="profile-field-nickname" class="profile-field-input" placeholder="Enter your nickname" value="Alexa" disabled>
-        </div>
-
-        <!-- Row 2: Gender & Country -->
-        <div class="profile-field-group">
-          <label for="profile-field-gender" class="profile-field-label">Gender</label>
-          <div class="profile-select-wrap">
-            <select id="profile-field-gender" class="profile-field-select" disabled>
-              <option value="" disabled selected>Select Gender</option>
-              <option value="Female">Female</option>
-              <option value="Male">Male</option>
-              <option value="Non-binary">Non-binary</option>
-              <option value="Prefer not to say">Prefer not to say</option>
-            </select>
-            <svg class="profile-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-        </div>
-
-        <div class="profile-field-group">
-          <label for="profile-field-country" class="profile-field-label">Country</label>
-          <div class="profile-select-wrap">
-            <select id="profile-field-country" class="profile-field-select" disabled>
-              <option value="" disabled selected>Select Country</option>
-              <option value="United States">United States</option>
-              <option value="United Kingdom">United Kingdom</option>
-              <option value="Canada">Canada</option>
-              <option value="Australia">Australia</option>
-              <option value="India">India</option>
-              <option value="Germany">Germany</option>
-              <option value="France">France</option>
-              <option value="Japan">Japan</option>
-              <option value="Other">Other</option>
-            </select>
-            <svg class="profile-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-        </div>
-
-        <!-- Row 3: Language & Time Zone -->
-        <div class="profile-field-group">
-          <label for="profile-field-language" class="profile-field-label">Language</label>
-          <div class="profile-select-wrap">
-            <select id="profile-field-language" class="profile-field-select" disabled>
-              <option value="" disabled selected>Select Language</option>
-              <option value="English">English</option>
-              <option value="Spanish">Spanish</option>
-              <option value="French">French</option>
-              <option value="German">German</option>
-              <option value="Japanese">Japanese</option>
-              <option value="Hindi">Hindi</option>
-            </select>
-            <svg class="profile-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-        </div>
-
-        <div class="profile-field-group">
-          <label for="profile-field-timezone" class="profile-field-label">Time Zone</label>
-          <div class="profile-select-wrap">
-            <select id="profile-field-timezone" class="profile-field-select" disabled>
-              <option value="" disabled selected>Select Time Zone</option>
-              <option value="GMT-05:00 Eastern Time">(GMT-05:00) Eastern Time</option>
-              <option value="GMT-08:00 Pacific Time">(GMT-08:00) Pacific Time</option>
-              <option value="GMT+00:00 UTC">(GMT+00:00) UTC</option>
-              <option value="GMT+01:00 Central European Time">(GMT+01:00) Central European Time</option>
-              <option value="GMT+05:30 IST">(GMT+05:30) India Standard Time</option>
-              <option value="GMT+09:00 JST">(GMT+09:00) Japan Standard Time</option>
-            </select>
-            <svg class="profile-select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
+          <label for="profile-field-nickname" class="profile-field-label">Reader Handle / Nickname</label>
+          <input type="text" id="profile-field-nickname" class="profile-field-input" placeholder="Choose a nickname" value="Reader" disabled>
         </div>
       </form>
 
       <!-- My email Address Section -->
-      <div class="profile-emails-section">
-        <h3 class="profile-emails-title">My email Address</h3>
-        
+      <!-- Connected Account & Cloud Whispersync Status -->
+      <div class="profile-emails-section" style="margin-top: 20px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+          <h3 class="profile-emails-title" style="margin: 0;">Connected Account &amp; Whispersync</h3>
+          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 700; color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 9999px;">
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
+            <span>Cloud Whispersync Active</span>
+          </span>
+        </div>
         <div class="profile-emails-list" id="profile-emails-list">
           <div class="profile-email-item">
             <div class="profile-email-icon-circle">
@@ -430,16 +368,13 @@
               </svg>
             </div>
             <div class="profile-email-info">
-              <div class="profile-email-text" id="profile-primary-email">alexarawles@gmail.com</div>
-              <div class="profile-email-date" id="profile-primary-email-date">1 month ago</div>
+              <div class="profile-email-text" id="profile-primary-email">reader@lireabooks.me</div>
+              <div class="profile-email-date" id="profile-primary-email-date">Verified Reader Account • Continuous Sync</div>
             </div>
           </div>
         </div>
-
-        <button type="button" class="profile-add-email-btn" id="profile-add-email-btn">
-          +Add Email Address
-        </button>
       </div>
+
 
       <!-- DPDP Act (2023) Privacy & Data Rights Card -->
       <div class="profile-dpdp-section" style="margin-top: 28px; padding: 20px 24px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0;">
@@ -467,31 +402,28 @@
       <div class="profile-purchases-container" id="profile-purchases-container">
         <div class="profile-purchases-header">
           <div class="profile-purchases-title-row">
-            <span style="font-size: 22px;">🛍️</span>
+            <span style="font-size: 22px;">📚</span>
             <div>
-              <h2 class="profile-purchases-title">Your Purchases &amp; Sanctuary</h2>
-              <p class="profile-purchases-sub">Active reading progress, unlocked editions &amp; book store</p>
+              <h2 class="profile-purchases-title">Your Reading Sanctuary</h2>
+              <p class="profile-purchases-sub">Active reading progress, bookmarks &amp; unlocked editions</p>
             </div>
           </div>
-          <span class="profile-purchases-badge">Synced</span>
+          <span class="profile-purchases-badge">✓ Synced</span>
         </div>
 
-        <!-- Segmented Tab Switcher -->
+        <!-- Segmented Tab Switcher (Focused 2 Tabs) -->
         <div class="profile-purchases-tabs" role="tablist">
           <button type="button" class="profile-p-tab active" data-ptab="recent">
-            <span>📖 Recent Reads</span>
+            <span>📖 Currently Reading</span>
           </button>
           <button type="button" class="profile-p-tab" data-ptab="purchased">
-            <span>💎 Purchased</span>
-          </button>
-          <button type="button" class="profile-p-tab" data-ptab="available">
-            <span>📚 Books to Buy</span>
+            <span>💎 My Purchased Library</span>
           </button>
         </div>
 
-        <!-- Panel 1: Recent Books with Continue button -->
+        <!-- Panel 1: Currently Reading Books with Continue button -->
         <div class="profile-p-panel active" id="profile-p-panel-recent">
-          <div class="profile-book-list">
+          <div class="profile-book-list" id="profile-currently-reading-list">
             <div class="profile-book-item">
               <img src="/assets/book-focus-architecture-C4mgiZBa.jpg?v=prev2" alt="The Attention Advantage" class="profile-book-thumb" onerror="this.src='covers/cover-fallback.svg'">
               <div class="profile-book-details">
@@ -526,7 +458,7 @@
 
         <!-- Panel 2: Purchased Books -->
         <div class="profile-p-panel" id="profile-p-panel-purchased" style="display:none;">
-          <div class="profile-book-list">
+          <div class="profile-book-list" id="profile-purchased-library-list">
             <div class="profile-book-item">
               <img src="/assets/book-focus-architecture-C4mgiZBa.jpg?v=prev2" alt="The Attention Advantage" class="profile-book-thumb" onerror="this.src='covers/cover-fallback.svg'">
               <div class="profile-book-details">
@@ -554,70 +486,16 @@
             </div>
           </div>
         </div>
-
-        <!-- Panel 3: Books to be Purchased (Prominently shows FREE option) -->
-        <div class="profile-p-panel" id="profile-p-panel-available" style="display:none;">
-          <div class="profile-book-list">
-            <div class="profile-book-item">
-              <img src="/assets/book-free-9-Bzm8dndm.jpg" alt="The Art of War" class="profile-book-thumb" onerror="this.src='covers/cover-fallback.svg'">
-              <div class="profile-book-details">
-                <span class="profile-badge-free">🌿 100% FREE</span>
-                <h3 class="profile-book-title">The Art of War</h3>
-                <div class="profile-book-author">Sun Tzu &bull; 112 Pages</div>
-                <div class="profile-book-desc">Ancient Chinese tactical and psychological masterpiece.</div>
-              </div>
-              <a href="/?read=bestseller-78" class="profile-btn-free">
-                <span>Read Free</span>
-              </a>
-            </div>
-
-            <div class="profile-book-item">
-              <img src="/assets/book-paid-6-BReuwTk9.jpg" alt="The Adventures of Sherlock Holmes" class="profile-book-thumb" onerror="this.src='covers/cover-fallback.svg'">
-              <div class="profile-book-details">
-                <span class="profile-badge-free">🌿 100% FREE</span>
-                <h3 class="profile-book-title">The Adventures of Sherlock Holmes</h3>
-                <div class="profile-book-author">Sir Arthur Conan Doyle &bull; 307 Pages</div>
-                <div class="profile-book-desc">Twelve classic Victorian detective cases with Dr. Watson.</div>
-              </div>
-              <a href="/?read=bestseller-155" class="profile-btn-free">
-                <span>Read Free</span>
-              </a>
-            </div>
-
-            <div class="profile-book-item">
-              <img src="/assets/book-paid-5-DiR-1Ump.jpg" alt="The Great Gatsby" class="profile-book-thumb" onerror="this.src='covers/cover-fallback.svg'">
-              <div class="profile-book-details">
-                <span class="profile-badge-paid">💎 Paid Edition &bull; $12.99</span>
-                <h3 class="profile-book-title">The Great Gatsby</h3>
-                <div class="profile-book-author">F. Scott Fitzgerald &bull; 180 Pages</div>
-                <div class="profile-book-desc">Lavish portrait of the Jazz Age and obsessed love.</div>
-              </div>
-              <a href="/?book=bestseller-1" class="profile-btn-buy">
-                <span>Buy $12.99</span>
-              </a>
-            </div>
-
-            <div class="profile-book-item">
-              <img src="/assets/book-paid-4-DRhWZy7N.jpg" alt="The Richest Man in Babylon" class="profile-book-thumb" onerror="this.src='covers/cover-fallback.svg'">
-              <div class="profile-book-details">
-                <span class="profile-badge-paid">💎 Paid Edition &bull; $9.99</span>
-                <h3 class="profile-book-title">The Richest Man in Babylon</h3>
-                <div class="profile-book-author">George S. Clason &bull; 144 Pages</div>
-                <div class="profile-book-desc">Ancient Babylonian financial parables for lifelong wealth.</div>
-              </div>
-              <a href="/?book=bestseller-47" class="profile-btn-buy">
-                <span>Buy $9.99</span>
-              </a>
-            </div>
-          </div>
-        </div>
       </div>
       <!-- Return Navigation Bar -->
-      <div class="profile-card-footer-nav">
+      <div class="profile-card-footer-nav" style="margin-top: 24px; display: flex; justify-content: space-between; align-items: center;">
         <a href="/" class="profile-back-store-btn" id="profile-return-library-btn" style="text-decoration:none;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
           <span>Return to Library Sanctuary</span>
         </a>
+        <button type="button" id="profile-quick-logout-btn" style="background: transparent; border: 1px solid #cbd5e1; color: #64748b; font-weight: 600; font-size: 0.82rem; padding: 8px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s;">
+          Sign Out
+        </button>
       </div>
     </div>
   </div>
@@ -697,10 +575,7 @@
       const nnInp = document.getElementById('profile-field-nickname');
       if (fnInp) fnInp.value = name;
       if (nnInp) nnInp.value = (user && user.nickname) || firstName;
-      if (user && user.gender) document.getElementById('profile-field-gender').value = user.gender;
-      if (user && user.country) document.getElementById('profile-field-country').value = user.country;
-      if (user && user.language) document.getElementById('profile-field-language').value = user.language;
-      if (user && user.timezone) document.getElementById('profile-field-timezone').value = user.timezone;
+
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -735,10 +610,7 @@
       saveBtn.addEventListener('click', () => {
         const fn = document.getElementById('profile-field-fullname').value.trim() || 'Alexa Rawles';
         const nn = document.getElementById('profile-field-nickname').value.trim();
-        const gender = document.getElementById('profile-field-gender').value;
-        const country = document.getElementById('profile-field-country').value;
-        const language = document.getElementById('profile-field-language').value;
-        const timezone = document.getElementById('profile-field-timezone').value;
+
 
         let user = {};
         try {
@@ -748,10 +620,7 @@
 
         user.name = fn;
         user.nickname = nn;
-        user.gender = gender;
-        user.country = country;
-        user.language = language;
-        user.timezone = timezone;
+
 
         localStorage.setItem('lirea_google_user_v1', JSON.stringify(user));
         localStorage.setItem('lirea_active_google_account_v1', JSON.stringify(user));
@@ -987,6 +856,18 @@
             localStorage.clear();
             sessionStorage.clear();
             alert('Your personal data has been erased in accordance with Section 12 of the DPDP Act, 2023.');
+            window.location.replace('/');
+          }
+        });
+      }
+      // Quick Sign Out Handler
+      const logoutBtn = document.getElementById('profile-quick-logout-btn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+          if (confirm('Sign out of your Liréa Reader profile on this device?')) {
+            localStorage.removeItem('lirea_active_google_account_v1');
+            localStorage.removeItem('lirea_google_user_v1');
+            localStorage.removeItem('lirea_user');
             window.location.replace('/');
           }
         });

@@ -58,6 +58,23 @@
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
   opacity: 0;
   pointer-events: none;
+  max-width: calc(100vw - 20px);
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  #lirea-audio-dock {
+    bottom: 14px;
+    padding: 8px 12px;
+    gap: 8px;
+    max-width: calc(100vw - 16px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #lirea-audio-dock::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 #lirea-audio-dock.visible {

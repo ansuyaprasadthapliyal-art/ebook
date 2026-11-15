@@ -11,16 +11,16 @@ function fetchUrl(url) {
 }
 
 async function main() {
-  console.log('Polling live https://lireabooks.me/index.html for deployment of commit 08fbdb9...');
+  console.log('Polling live https://lireabooks.me/index.html for deployment of commit d1b711c...');
   for (let i = 1; i <= 15; i++) {
     const url = 'https://lireabooks.me/index.html?t=' + Date.now();
     try {
       const res = await fetchUrl(url);
-      const has648 = res.data.includes('648 Editions');
-      const has249 = res.data.includes('₹249');
-      console.log(`[Attempt ${i}/15] Status: ${res.status}, has648Editions: ${has648}, has249: ${has249}, lastMod: ${res.headers['last-modified']}`);
-      if (has648 && !has249) {
-        console.log('\n SUCCESS: Live production index.html has deployed with synchronized 648 masterwork categories & strict ₹199 pricing!');
+      const hasGhostRouter = res.data.includes('__LIREA_ROUTER');
+      const hasNo20MB = !res.data.includes('bestsellers_100_catalog.js');
+      console.log(`[Attempt ${i}/15] Status: ${res.status}, hasGhostRouter: ${hasGhostRouter}, removed20MB: ${hasNo20MB}, lastMod: ${res.headers['last-modified']}`);
+      if (hasGhostRouter && hasNo20MB) {
+        console.log('\n SUCCESS: Live production index.html has deployed with Game-Style Level-0 Speed & Ghost Router!');
         process.exit(0);
       }
     } catch (e) {

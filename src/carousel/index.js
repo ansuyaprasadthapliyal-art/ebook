@@ -222,15 +222,15 @@ export function init3DBookCarousel() {
       description: 'A panoramic masterpiece intertwining the lives of five aristocratic families with Napoleon’s invasion of Russia.'
     },
     {
-      id: 'bestseller-26',
-      slug: 'the-science-of-getting-rich',
-      title: 'The Science of Getting Rich',
-      author: 'Wallace D. Wattles',
+      id: 'bestseller-79',
+      slug: 'the-republic',
+      title: 'The Republic',
+      author: 'Plato',
       tier: 'paid',
-      tierLabel: 'Prosperity Masterwork',
-      coverUrl: '/covers/bestseller-26.svg',
-      fallbackCoverUrl: '/covers/bestseller-26.svg',
-      description: 'The definitive 1910 philosophical masterwork on creative thought, mental abundance, and practical wealth creation.'
+      tierLabel: 'Philosophical Monument',
+      coverUrl: '/covers/bestseller-79.jpg',
+      fallbackCoverUrl: '/covers/the-republic.jpg',
+      description: 'The foundational cornerstone of Western political thought, justice, virtue, and the allegory of the cave.'
     }
   ];
 

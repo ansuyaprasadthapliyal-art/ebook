@@ -9,11 +9,19 @@ let refreshing = false;
 export function initUpdateNotification() {
   if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
 
-  // Listen for controllerchange: when new SW takes over, reload once cleanly
+  // Track if page was already controlled when script loaded.
+  // First-time installs must NOT trigger a page reload when claiming clients!
+  let hadController = Boolean(navigator.serviceWorker.controller);
+
+  // Listen for controllerchange: only reload if reader explicitly requested update
   navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!window.__lirea_user_requested_update) {
+      console.log('[Liréa Update Engine]: New service worker active in background. Ready for next visit.');
+      return;
+    }
     if (refreshing) return;
     refreshing = true;
-    console.log('[Liréa Update Engine]: New version activated. Reloading page cleanly...');
+    console.log('[Liréa Update Engine]: Reader-initiated update applied. Reloading cleanly...');
     window.location.reload();
   });
 
@@ -174,6 +182,7 @@ function promptUpdate(worker) {
   document.body.appendChild(pill);
 
   document.getElementById('lirea-apply-update-btn')?.addEventListener('click', () => {
+    window.__lirea_user_requested_update = true;
     pill.innerHTML = '<span class="lirea-update-icon">✦</span><span>Updating sanctuary...</span>';
     worker.postMessage({ type: 'SKIP_WAITING' });
   });

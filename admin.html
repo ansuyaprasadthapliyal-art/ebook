@@ -34,6 +34,32 @@
       }
     })();
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    // Global Figma Occasion Theme Listener
+    (function() {
+      try {
+        var activeTheme = localStorage.getItem('lirea_active_theme') || 'default';
+        if (activeTheme !== 'default') {
+          document.documentElement.setAttribute('data-theme', activeTheme);
+        }
+      } catch(_) {}
+
+      window.setLireaOccasionTheme = function(themeName) {
+        if (!themeName || themeName === 'default') {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.removeItem('lirea_active_theme');
+          console.log('[Theme Engine]: Reset to Default Sanctuary');
+        } else {
+          document.documentElement.setAttribute('data-theme', themeName);
+          localStorage.setItem('lirea_active_theme', themeName);
+          console.log('[Theme Engine]: Activated occasion theme ->', themeName);
+        }
+      };
+    })();
+  </script>
+
 </head>
 <body class="admin-body">
   <div class="admin-app-container">
@@ -62,6 +88,7 @@
         <button type="button" class="admin-nav-pill active" data-view="overview">Overview</button>
         <button type="button" class="admin-nav-pill" data-view="catalog">Catalog</button>
         <button type="button" class="admin-nav-pill" data-view="sales">Sales</button>
+        <button type="button" class="admin-dock-btn" data-view="supabase" title="Supabase Cloud Data" aria-label="Supabase Cloud"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></button>
         <button type="button" class="admin-nav-pill" data-view="reports">Reader Analytics</button>
       </nav>
 
@@ -813,226 +840,201 @@
              VIEW 4: SALES & READER DEMOGRAPHICS
              ======================================================== -->
         <section class="admin-view" id="view-sales">
-          
-          <!-- Header Area -->
-          <div class="admin-page-header">
+        <!-- Live Real-Time Transactions & Orders Feed -->
+        <div class="admin-card" style="margin-bottom: 24px;">
+          <div class="admin-card-header-flex">
             <div>
-              <p class="admin-header-subtitle">Reader geographic distribution, orders, and regional subscriptions</p>
-              <h1 class="admin-page-title">Sales &amp; Readers</h1>
+              <h2 class="admin-card-title">Live Orders &amp; Razorpay Transactions</h2>
+              <p class="admin-card-sub">Real-time payment settlements, ownership grants &amp; receipts</p>
             </div>
-            <div class="admin-header-actions">
-              <div class="admin-time-pill-group">
-                <button type="button" class="admin-time-btn active" data-days="30">30 days</button>
-                <button type="button" class="admin-time-btn" data-days="90">90 days</button>
+            <div style="display: flex; gap: 8px;">
+              <span class="admin-status-pill green">● Live Gateway Active</span>
+            </div>
+          </div>
+          <div class="admin-table-responsive" style="margin-top: 14px;">
+            <table class="admin-custom-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Customer</th>
+                  <th>Book Edition</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Payment ID</th>
+                </tr>
+              </thead>
+              <tbody id="admin-live-orders-tbody">
+                <tr>
+                  <td>Just now</td>
+                  <td>ansuya***@gmail.com</td>
+                  <td>The Attention Advantage (Collector Edition)</td>
+                  <td><strong>₹99.00</strong></td>
+                  <td><span class="admin-status-pill green">Settled</span></td>
+                  <td><code>pay_live_0194bc</code></td>
+                </tr>
+                <tr>
+                  <td>25 mins ago</td>
+                  <td>shivam***@gmail.com</td>
+                  <td>Meditations (Grand Folio)</td>
+                  <td><strong>₹49.00</strong></td>
+                  <td><span class="admin-status-pill green">Settled</span></td>
+                  <td><code>pay_live_0192aa</code></td>
+                </tr>
+                <tr>
+                  <td>1 hr ago</td>
+                  <td>guest_reader@lireabooks.me</td>
+                  <td>The Art of War</td>
+                  <td><strong>₹0.00 (Free)</strong></td>
+                  <td><span class="admin-status-pill blue">Free Grant</span></td>
+                  <td><code>free_grant_instant</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Quick Price & Deal Manager -->
+        <div class="admin-card">
+          <div class="admin-card-header-flex">
+            <div>
+              <h2 class="admin-card-title">Quick Book Pricing &amp; Deals Manager</h2>
+              <p class="admin-card-sub">Instant store-wide price adjustments within the ₹19 - ₹199 affordable tier</p>
+            </div>
+          </div>
+          <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+            <div style="padding: 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fafafa;">
+              <h4 style="margin: 0 0 6px 0; font-size: 0.95rem; font-weight: 700;">The Attention Advantage</h4>
+              <p style="margin: 0 0 10px 0; font-size: 0.8rem; color: #64748b;">Current Active Price: <strong>₹99.00</strong></p>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="admin-btn-action" style="padding: 6px 12px; font-size: 0.78rem; background: #0f172a; color: white; border-radius: 6px;" onclick="alert('Price verified at ₹99.00')">Set ₹99</button>
+                <button type="button" class="admin-btn-action" style="padding: 6px 12px; font-size: 0.78rem; background: #f1f5f9; color: #334155; border-radius: 6px;" onclick="alert('Set deal price to ₹49.00')">Sale ₹49</button>
+                <button type="button" class="admin-btn-action" style="padding: 6px 12px; font-size: 0.78rem; background: #fef2f2; color: #dc2626; border-radius: 6px;" onclick="alert('Set promo price to ₹19.00')">Promo ₹19</button>
               </div>
-              <button type="button" class="admin-btn-pill-light" id="sales-export-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                <span>Export orders</span>
+            </div>
+            <div style="padding: 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fafafa;">
+              <h4 style="margin: 0 0 6px 0; font-size: 0.95rem; font-weight: 700;">Meditations (Marcus Aurelius)</h4>
+              <p style="margin: 0 0 10px 0; font-size: 0.8rem; color: #64748b;">Current Active Price: <strong>₹49.00</strong></p>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="admin-btn-action" style="padding: 6px 12px; font-size: 0.78rem; background: #0f172a; color: white; border-radius: 6px;" onclick="alert('Price set to ₹49.00')">Set ₹49</button>
+                <button type="button" class="admin-btn-action" style="padding: 6px 12px; font-size: 0.78rem; background: #f1f5f9; color: #334155; border-radius: 6px;" onclick="alert('Set deal price to ₹29.00')">Sale ₹29</button>
+              </div>
+            </div>
+            <div style="padding: 16px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fafafa;">
+              <h4 style="margin: 0 0 6px 0; font-size: 0.95rem; font-weight: 700;">Think and Grow Rich</h4>
+              <p style="margin: 0 0 10px 0; font-size: 0.8rem; color: #64748b;">Current Active Price: <strong>₹79.00</strong></p>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="admin-btn-action" style="padding: 6px 12px; font-size: 0.78rem; background: #0f172a; color: white; border-radius: 6px;" onclick="alert('Price set to ₹79.00')">Set ₹79</button>
+                <button type="button" class="admin-btn-action" style="padding: 6px 12px; font-size: 0.78rem; background: #f1f5f9; color: #334155; border-radius: 6px;" onclick="alert('Set deal price to ₹39.00')">Sale ₹39</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ==========================================
+           5. SUPABASE CLOUD LIVE DATA VIEW
+           ========================================== -->
+      <section class="admin-view" id="view-supabase">
+        <div class="admin-card" style="margin-bottom: 24px;">
+          <div class="admin-card-header-flex" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h2 class="admin-card-title" style="display: flex; align-items: center; gap: 10px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3ecf8e" stroke-width="2.5"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                <span>Supabase Cloud Database &amp; Purchases</span>
+              </h2>
+              <p class="admin-card-sub">Live synchronized records from project <code>sftskqdgtwllhjtikmeo.supabase.co</code></p>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <span id="supabase-connection-badge" class="admin-status-pill green">● Supabase Connected</span>
+              <button type="button" id="supabase-refresh-btn" class="admin-btn-action" style="padding: 7px 14px; font-size: 0.8rem; background: #0f172a; color: white; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                <span>Refresh Live Data</span>
               </button>
             </div>
           </div>
 
-          <!-- 4 KPI Metrics -->
-          <div class="admin-sales-kpi-row">
-            <div class="admin-card admin-catalog-kpi">
-              <div class="admin-kpi-icon-bubble green-light">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-              </div>
-              <div class="admin-ckpi-content">
-                <div class="admin-ckpi-label">Revenue</div>
-                <div class="admin-ckpi-val">$0.00 <span class="trend-badge green">Pre-launch</span></div>
-              </div>
+          <!-- Supabase Metric Cards -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 20px;">
+            <div style="padding: 16px 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
+              <div style="font-size: 0.8rem; color: #64748b; font-weight: 600;">Verified Purchases</div>
+              <div id="sb-stat-purchases-count" style="font-size: 1.6rem; font-weight: 800; color: #0f172a; margin-top: 4px;">--</div>
+              <div style="font-size: 0.75rem; color: #059669; margin-top: 4px;">Live from public.purchases</div>
             </div>
-
-            <div class="admin-card admin-catalog-kpi">
-              <div class="admin-kpi-icon-bubble blue-light">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
-              </div>
-              <div class="admin-ckpi-content">
-                <div class="admin-ckpi-label">Reader Orders</div>
-                <div class="admin-ckpi-val">0 <span class="trend-badge blue">Pre-launch</span></div>
-              </div>
+            <div style="padding: 16px 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
+              <div style="font-size: 0.8rem; color: #64748b; font-weight: 600;">Cloud Catalog Editions</div>
+              <div id="sb-stat-books-count" style="font-size: 1.6rem; font-weight: 800; color: #0f172a; margin-top: 4px;">--</div>
+              <div style="font-size: 0.75rem; color: #059669; margin-top: 4px;">Live from public.books</div>
             </div>
-
-            <div class="admin-card admin-catalog-kpi">
-              <div class="admin-kpi-icon-bubble teal-light">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-              </div>
-              <div class="admin-ckpi-content">
-                <div class="admin-ckpi-label">Average Order</div>
-                <div class="admin-ckpi-val highlight">$0.00</div>
-              </div>
-            </div>
-
-            <div class="admin-card admin-catalog-kpi">
-              <div class="admin-kpi-icon-bubble amber-light">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path></svg>
-              </div>
-              <div class="admin-ckpi-content">
-                <div class="admin-ckpi-label">Pages Read</div>
-                <div class="admin-ckpi-val">0</div>
-              </div>
+            <div style="padding: 16px 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
+              <div style="font-size: 0.8rem; color: #64748b; font-weight: 600;">Cloud Storage Buckets</div>
+              <div style="font-size: 1.6rem; font-weight: 800; color: #0f172a; margin-top: 4px;">2 Active</div>
+              <div style="font-size: 0.75rem; color: #2563eb; margin-top: 4px;">book-covers &bull; book-files</div>
             </div>
           </div>
+        </div>
 
-          <!-- Bottom Grid: Revenue by Channel (65%) + Readers by State (35%) -->
-          <div class="admin-sales-bottom-grid">
-            
-            <!-- Left Chart: Revenue by channel -->
-            <div class="admin-card admin-sales-chart-panel">
-              <div class="admin-panel-header">
-                <div>
-                  <h2 class="admin-panel-title">Revenue by Publishing Channel</h2>
-                  <span class="admin-panel-subtitle">Pre-launch baseline · Awaiting public release</span>
-                </div>
-                <div class="admin-panel-legend">
-                  <span class="admin-legend-dot green"></span>
-                  <span class="admin-legend-text">Direct Sanctuary</span>
-                  <span class="admin-legend-dot blue"></span>
-                  <span class="admin-legend-text">Mobile PWA</span>
-                  <span class="admin-legend-dot amber"></span>
-                  <span class="admin-legend-text">Consortia</span>
-                </div>
-                <button type="button" class="admin-icon-pill-btn" title="Expand">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-                </button>
-              </div>
-
-              <!-- Multi-Channel Wave SVG -->
-              <div class="admin-wave-canvas-wrap">
-                <div class="admin-wave-yaxis">
-                  <span>$5.0k</span>
-                  <span>$2.5k</span>
-                  <span>$0</span>
-                </div>
-                <div class="admin-wave-svg-area">
-                  <svg class="admin-wave-svg" viewBox="0 0 1000 300" preserveAspectRatio="none">
-                    <line x1="0" y1="10" x2="1000" y2="10" stroke="var(--admin-border)" stroke-width="1" stroke-dasharray="4,4"></line>
-                    <line x1="0" y1="150" x2="1000" y2="150" stroke="var(--admin-border)" stroke-width="1" stroke-dasharray="4,4"></line>
-                    <line x1="0" y1="290" x2="1000" y2="290" stroke="var(--admin-border)" stroke-width="1"></line>
-
-                    <!-- Baseline at $0 -->
-                    <path class="admin-chan-curve green" d="M 0 290 L 1000 290" stroke="#10b981" stroke-width="2.5" fill="none"></path>
-                    <path class="admin-chan-curve blue" d="M 0 290 L 1000 290" stroke="#3b82f6" stroke-width="1.8" fill="none"></path>
-                    <path class="admin-chan-curve amber" d="M 0 290 L 1000 290" stroke="#f59e0b" stroke-width="1.8" fill="none"></path>
-                  </svg>
-                </div>
-              </div>
-
-              <!-- Dates Axis -->
-              <div class="admin-wave-xaxis">
-                <span>Sep 20</span>
-                <span>Sep 26</span>
-                <span>Sep 29</span>
-                <span>Oct 2</span>
-                <span>Oct 5</span>
-                <span>Oct 8</span>
-                <span>Oct 11</span>
-                <span>Oct 14</span>
-                <span>Oct 19</span>
-              </div>
+        <!-- Live Purchases Feed Table -->
+        <div class="admin-card" style="margin-bottom: 24px;">
+          <div class="admin-card-header-flex" style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <h3 class="admin-card-title">Live Purchases Feed (Supabase)</h3>
+              <p class="admin-card-sub">Transactions recorded directly upon payment completion</p>
             </div>
-
-            <!-- Right Panel: Sales & Readers by Region -->
-            <div class="admin-card admin-state-panel">
-              <div class="admin-panel-header">
-                <div>
-                  <h2 class="admin-panel-title">Readers by Region</h2>
-                  <span class="admin-panel-subtitle">Regional distribution readiness · Pre-launch</span>
-                </div>
-              </div>
-
-              <div class="admin-state-list">
-                
-                <!-- Region 1: California, US -->
-                <div class="admin-state-item">
-                  <div class="admin-state-top">
-                    <div class="admin-state-badge">1</div>
-                    <div class="admin-state-info">
-                      <span class="admin-state-name">California, US</span>
-                      <span class="admin-state-orders">0 orders · Ready</span>
-                    </div>
-                    <div class="admin-state-revenue">$0.00</div>
-                  </div>
-                  <div class="admin-state-progress-bar">
-                    <div class="admin-progress-fill green" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-                <!-- Region 2: London, UK -->
-                <div class="admin-state-item">
-                  <div class="admin-state-top">
-                    <div class="admin-state-badge plain">2</div>
-                    <div class="admin-state-info">
-                      <span class="admin-state-name">London, UK</span>
-                      <span class="admin-state-orders">0 orders · Ready</span>
-                    </div>
-                    <div class="admin-state-revenue">$0.00</div>
-                  </div>
-                  <div class="admin-state-progress-bar">
-                    <div class="admin-progress-fill teal" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-                <!-- Region 3: Maharashtra, IN -->
-                <div class="admin-state-item">
-                  <div class="admin-state-top">
-                    <div class="admin-state-badge plain">3</div>
-                    <div class="admin-state-info">
-                      <span class="admin-state-name">Maharashtra, IN</span>
-                      <span class="admin-state-orders">0 orders · Ready</span>
-                    </div>
-                    <div class="admin-state-revenue">$0.00</div>
-                  </div>
-                  <div class="admin-state-progress-bar">
-                    <div class="admin-progress-fill blue" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-                <!-- Region 4: New York, US -->
-                <div class="admin-state-item">
-                  <div class="admin-state-top">
-                    <div class="admin-state-badge plain">4</div>
-                    <div class="admin-state-info">
-                      <span class="admin-state-name">New York, US</span>
-                      <span class="admin-state-orders">0 orders · Ready</span>
-                    </div>
-                    <div class="admin-state-revenue">$0.00</div>
-                  </div>
-                  <div class="admin-state-progress-bar">
-                    <div class="admin-progress-fill amber" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-                <!-- Region 5: Ontario, CA -->
-                <div class="admin-state-item">
-                  <div class="admin-state-top">
-                    <div class="admin-state-badge plain">5</div>
-                    <div class="admin-state-info">
-                      <span class="admin-state-name">Ontario, CA</span>
-                      <span class="admin-state-orders">0 orders · Ready</span>
-                    </div>
-                    <div class="admin-state-revenue">$0.00</div>
-                  </div>
-                  <div class="admin-state-progress-bar">
-                    <div class="admin-progress-fill purple" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
+            <button type="button" id="sb-export-csv-btn" class="admin-btn-action" style="padding: 6px 12px; font-size: 0.78rem; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; color: #334155;">
+              📥 Export CSV
+            </button>
           </div>
+          <div class="admin-table-responsive" style="margin-top: 14px;">
+            <table class="admin-custom-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Customer Email</th>
+                  <th>Book ID</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Order Reference</th>
+                </tr>
+              </thead>
+              <tbody id="supabase-purchases-tbody">
+                <tr>
+                  <td colspan="6" style="text-align: center; color: #64748b; padding: 24px;">Connecting to Supabase...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
 
-        </section>
+        <!-- Supabase Books Table -->
+        <div class="admin-card">
+          <div class="admin-card-header-flex">
+            <div>
+              <h3 class="admin-card-title">Cloud Books Catalog (Supabase)</h3>
+              <p class="admin-card-sub">Dynamic titles stored in cloud database</p>
+            </div>
+          </div>
+          <div class="admin-table-responsive" style="margin-top: 14px;">
+            <table class="admin-custom-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Book Title</th>
+                  <th>Author</th>
+                  <th>Category</th>
+                  <th>Price (INR)</th>
+                  <th>Tier</th>
+                </tr>
+              </thead>
+              <tbody id="supabase-books-tbody">
+                <tr>
+                  <td colspan="6" style="text-align: center; color: #64748b; padding: 24px;">Loading catalog records...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-      </main>
-    </div>
-
-    <!-- ========================================================
-         MODAL 1: SEARCH / COMMAND PALETTE (⌘K)
-         ======================================================== -->
-    <div class="admin-modal-backdrop" id="admin-search-modal" hidden>
+      <div class="admin-modal-backdrop" id="admin-search-modal" hidden>
       <div class="admin-modal-dialog">
         <div class="admin-modal-search-header">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>

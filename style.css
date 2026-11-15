@@ -15037,10 +15037,7 @@ body {
 
 @media (max-width: 768px) {
   .gpb-bottom-nav {
-    display: flex;
-  }
-  body {
-    padding-bottom: 64px;
+    display: none !important;
   }
 }
 
@@ -21163,6 +21160,7 @@ html.dark .lirea-hero-stage-16-9 {
 
 .lirea-hero-search-input {
   flex: 1;
+  min-width: 0;
   border: none;
   background: transparent;
   outline: none;
@@ -23955,10 +23953,10 @@ body::-webkit-scrollbar,
   pointer-events: auto;
 }
 
+/* Main site remains active beneath video overlay to allow 3D carousel & DOM hydration */
 body.intro-playing #main-site {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
+  display: grid !important;
+  visibility: visible !important;
 }
 
 /* Ensure the Login Gate is fully non-dismissible and visible when opened */
@@ -27919,6 +27917,7 @@ html, body {
     height: 32px !important;
   }
   /* Nav text links on mobile: hidden from top row to avoid horizontal blowout */
+  .ph-navbar .ph-nav-menu,
   .ph-nav-menu {
     display: none !important;
   }
@@ -29240,6 +29239,19 @@ html, body {
   align-items: center;
   gap: 0.5rem;
   margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+@media (max-width: 400px) {
+  .lirea-ecom-btn-row {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .lirea-ecom-btn-bag,
+  .lirea-ecom-btn-preview {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
 }
 .lirea-ecom-btn-bag {
   flex: 1;
@@ -29286,4 +29298,123 @@ html, body {
 [data-app-theme="obsidian-slate"] .lirea-ecom-btn-preview:hover {
   background: rgba(255, 255, 255, 0.08);
   color: #f8fafc;
+}
+
+/* ========================================================
+   LIRÉA PURE 1-CLICK GOOGLE SIGN-IN & FIGMA OCCASIONS THEMES
+   ======================================================== */
+.lirea-google-hero-section {
+  margin: 20px 0 16px 0;
+  width: 100%;
+}
+
+.lirea-btn-google-primary {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 24px;
+  border-radius: 999px;
+  border: 1.5px solid #E2DED4;
+  background: #FFFFFF;
+  color: #1F2937;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lirea-btn-google-primary:hover {
+  background: #FDFBF8;
+  border-color: var(--theme-accent, #C5A059);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--theme-glow, rgba(197, 160, 89, 0.2));
+}
+
+.lirea-auth-value-props {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(245, 239, 230, 0.55);
+  border: 1px solid rgba(226, 222, 212, 0.8);
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+
+.lirea-auth-value-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.86rem;
+  color: #4B5563;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.lirea-auth-value-icon {
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+/* FIGMA OCCASION DESIGN TOKENS */
+:root, [data-theme="default"] {
+  --theme-accent: #C5A059;
+  --theme-accent-hover: #DFB76C;
+  --theme-glow: rgba(197, 160, 89, 0.25);
+  --theme-tag-bg: rgba(197, 160, 89, 0.12);
+  --theme-festival-badge: "Classic Sanctuary";
+}
+
+[data-theme="diwali"] {
+  --theme-accent: #FF7700;
+  --theme-accent-hover: #FFA040;
+  --theme-glow: rgba(255, 119, 0, 0.35);
+  --theme-tag-bg: rgba(255, 99, 71, 0.18);
+  --theme-festival-badge: "✨ Diwali Festival of Lights";
+}
+
+[data-theme="christmas"] {
+  --theme-accent: #1B8A4D;
+  --theme-accent-hover: #29A863;
+  --theme-glow: rgba(27, 138, 77, 0.32);
+  --theme-tag-bg: rgba(219, 58, 58, 0.18);
+  --theme-festival-badge: "🎄 Holiday Season";
+}
+
+[data-theme="halloween"] {
+  --theme-accent: #FF6600;
+  --theme-accent-hover: #FF8533;
+  --theme-glow: rgba(138, 43, 226, 0.35);
+  --theme-tag-bg: rgba(255, 102, 0, 0.18);
+  --theme-festival-badge: "🎃 Midnight Mystery";
+}
+
+/* ========================================================
+   STRICT PERMANENT ERADICATION OF EMAIL/PASSWORD INPUTS
+   ======================================================== */
+#lirea-email-auth-form,
+.lirea-auth-form,
+.lirea-password-label-row,
+.lirea-password-wrap,
+#lirea-field-name-group,
+#lirea-field-email-group,
+#lirea-field-password-group,
+#lirea-field-otp-group,
+#lirea-field-confirm-password-group,
+#lirea-auth-submit-btn,
+.lirea-btn-submit,
+.lirea-auth-toggle-wrap,
+#lirea-forgot-password-btn,
+#lirea-resend-otp-btn {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
 }

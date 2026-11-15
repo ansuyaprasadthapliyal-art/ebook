@@ -20,7 +20,55 @@
     }, true);
   </script>
 
+  
+  <!-- Liréa Game-Style Frame-0 Deep-Link Router & Ghost Stubs -->
+  <script>
+    (function() {
+      var search = window.location.search || '';
+      var params = new URLSearchParams(search);
+      var bookParam = params.get('book') || params.get('id');
+      var viewParam = params.get('view');
+      
+      window.__LIREA_ROUTER = {
+        deepLinkBook: bookParam,
+        deepLinkView: viewParam,
+        isDeepLink: Boolean(bookParam || (viewParam && viewParam !== 'home')),
+        pendingActions: []
+      };
+
+      if (!window.openBookInReader) {
+        window.openBookInReader = function(bookId, page) {
+          window.__LIREA_ROUTER.pendingActions.push({ type: 'openReader', bookId: bookId, page: page });
+        };
+      }
+
+      if (!window.addToCart) {
+        window.addToCart = function(bookId) {
+          window.__LIREA_ROUTER.pendingActions.push({ type: 'addToCart', bookId: bookId });
+        };
+      }
+
+      window.__LIREA_REPLAY_QUEUED_ACTIONS = function() {
+        if (!window.__LIREA_ROUTER || !window.__LIREA_ROUTER.pendingActions) return;
+        var queue = window.__LIREA_ROUTER.pendingActions;
+        window.__LIREA_ROUTER.pendingActions = [];
+        queue.forEach(function(action) {
+          try {
+            if (action.type === 'openReader' && typeof window.openBookInReader === 'function') {
+              window.openBookInReader(action.bookId, action.page);
+            } else if (action.type === 'addToCart' && typeof window.addToCart === 'function') {
+              window.addToCart(action.bookId);
+            }
+          } catch (e) {
+            console.warn('[Liréa Replay Error]:', e);
+          }
+        });
+      };
+    })();
+  </script>
+
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://checkout.razorpay.com https://cdnjs.cloudflare.com; style-src 'self' https: 'unsafe-inline'; font-src 'self' https: data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https: wss: data: blob:;">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="google-site-verification" content="do2qvKvnQQjkXM51Itsg0Hy2E__UBALdckmWtafluRU">
   <title>Liréa Books</title>
@@ -41,6 +89,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Liréa Books">
   <meta name="application-name" content="Liréa Books">
+  <link rel="icon" type="image/svg+xml" href="/logo-seal.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-seal-32.png">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-seal-32.png">
@@ -77,12 +127,36 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <link rel="stylesheet" href="/styles/tactile-ui.css">
-  <script type="module" crossorigin src="/assets/main-B354V8RU.js"></script>
+
+  <script>
+    // Global Figma Occasion Theme Listener
+    (function() {
+      try {
+        var activeTheme = localStorage.getItem('lirea_active_theme') || 'default';
+        if (activeTheme !== 'default') {
+          document.documentElement.setAttribute('data-theme', activeTheme);
+        }
+      } catch(_) {}
+
+      window.setLireaOccasionTheme = function(themeName) {
+        if (!themeName || themeName === 'default') {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.removeItem('lirea_active_theme');
+          console.log('[Theme Engine]: Reset to Default Sanctuary');
+        } else {
+          document.documentElement.setAttribute('data-theme', themeName);
+          localStorage.setItem('lirea_active_theme', themeName);
+          console.log('[Theme Engine]: Activated occasion theme ->', themeName);
+        }
+      };
+    })();
+  </script>
+
+  <script type="module" crossorigin src="/assets/main-DgRXqIqj.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="/assets/audio-controller-DkLghMf8.js">
+  <link rel="modulepreload" crossorigin href="/assets/audio-controller-kwqtYhNR.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-supabase-B12s50R_.js">
   <link rel="modulepreload" crossorigin href="/assets/supabase-DFjduNZR.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-three-D5FfiBMz.js">
   <link rel="modulepreload" crossorigin href="/assets/real_books_catalog_data-CHK56MVT.js">
   <link rel="stylesheet" crossorigin href="/assets/audio-controller-Qd01mh-2.css">
   <link rel="stylesheet" crossorigin href="/assets/main-B_FkwYPH.css">
@@ -233,92 +307,17 @@
 
         <!-- Heading & Subtitle -->
         <div class="lirea-auth-header">
-          <h2 id="lirea-auth-title" class="lirea-auth-title">Create an account</h2>
-          <p id="lirea-auth-subtitle" class="lirea-auth-subtitle">Sign up and explore Liréa literary sanctuary</p>
+          <h2 id="lirea-auth-title" class="lirea-auth-title">Welcome to Liréa</h2>
+          <p id="lirea-auth-subtitle" class="lirea-auth-subtitle">Sign in with Google for instant 1-tap access to your reading sanctuary</p>
         </div>
 
         <!-- Status / Error Banner -->
         <div id="google-auth-error" class="lirea-auth-feedback" hidden></div>
 
-        <!-- Form: Name, Email & Password -->
-        <form id="lirea-email-auth-form" class="lirea-auth-form" onsubmit="return false;" novalidate>
-          <!-- Full Name Field (visible in sign-up mode) -->
-          <div class="lirea-form-group" id="lirea-field-name-group">
-            <label for="lirea-auth-name" class="lirea-form-label">Full name</label>
-            <input type="text" id="lirea-auth-name" class="lirea-form-input" placeholder="Your full name" autocomplete="name">
-          </div>
-
-          <!-- Email Field -->
-          <div class="lirea-form-group" id="lirea-field-email-group">
-            <label for="lirea-auth-email" class="lirea-form-label">Email</label>
-            <input type="email" id="lirea-auth-email" class="lirea-form-input" placeholder="yourname@gmail.com" required autocomplete="email" inputmode="email">
-          </div>
-
-          <!-- Password Field with Show/Hide Eye Toggle -->
-          <div class="lirea-form-group" id="lirea-field-password-group">
-            <div class="lirea-password-label-row">
-              <label for="lirea-auth-password" id="lirea-auth-password-label" class="lirea-form-label">Password</label>
-              <button type="button" id="lirea-forgot-password-btn" class="lirea-forgot-password-link" style="display:none;">Forgot password?</button>
-            </div>
-            <div class="lirea-password-wrap">
-              <input type="password" id="lirea-auth-password" class="lirea-form-input" placeholder="••••••••••••••••" required autocomplete="current-password">
-              <button type="button" id="lirea-toggle-password-btn" class="lirea-password-toggle" aria-label="Toggle password visibility">
-                <svg id="eye-open-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-                <svg id="eye-closed-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-                  <line x1="1" y1="1" x2="23" y2="23"></line>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Primary Submit Button (Warm Golden Yellow Pill) -->
-          
-          <!-- 6-Digit OTP Field (Shown in OTP Verification mode) -->
-          <div class="lirea-form-group" id="lirea-field-otp-group" style="display:none;">
-            <div class="lirea-password-label-row">
-              <label class="lirea-form-label">6-Digit OTP Code</label>
-              <button type="button" id="lirea-resend-otp-btn" class="lirea-resend-link" disabled>Resend code (60s)</button>
-            </div>
-            <div class="lirea-otp-boxes-row" id="lirea-otp-boxes-container">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="0" autocomplete="off" aria-label="OTP digit 1">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="1" autocomplete="off" aria-label="OTP digit 2">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="2" autocomplete="off" aria-label="OTP digit 3">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="3" autocomplete="off" aria-label="OTP digit 4">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="4" autocomplete="off" aria-label="OTP digit 5">
-              <input type="text" class="lirea-otp-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-index="5" autocomplete="off" aria-label="OTP digit 6">
-            </div>
-            <input type="hidden" id="lirea-auth-otp" value="">
-          </div>
-
-          <!-- Confirm Password Field (Shown in Reset Password mode) -->
-          <div class="lirea-form-group" id="lirea-field-confirm-password-group" style="display:none;">
-            <label for="lirea-auth-confirm-password" class="lirea-form-label">Confirm New Password</label>
-            <div class="lirea-password-wrap">
-              <input type="password" id="lirea-auth-confirm-password" class="lirea-form-input" placeholder="••••••••••••••••" autocomplete="new-password">
-            </div>
-          </div>
-
-          <!-- Quick Tip Banner (Shown in Forgot Password mode) -->
-          <div id="lirea-forgot-tip-banner" class="lirea-auth-tip-banner" style="display:none;">
-            <div class="lirea-auth-tip-icon">💡</div>
-            <div class="lirea-auth-tip-content">
-              <strong>Quick tip:</strong> Tap <strong>Continue with Google</strong> below to enter your library instantly without waiting for an email or OTP verification code.
-            </div>
-          </div>
-
-          <button type="submit" id="lirea-auth-submit-btn" class="lirea-btn-submit">
-            Submit
-          </button>
-        </form>
-
-        <!-- Centralized Google Login (Fills space of Apple login) -->
-        <div class="lirea-social-section">
-          <button type="button" id="google-oauth-popup-btn" class="lirea-btn-google">
-            <svg class="google-g-icon" width="20" height="20" viewBox="0 0 48 48">
+        <!-- Centralized 1-Click Google Login -->
+        <div class="lirea-social-section lirea-google-hero-section">
+          <button type="button" id="google-oauth-popup-btn" class="lirea-btn-google lirea-btn-google-primary">
+            <svg class="google-g-icon" width="22" height="22" viewBox="0 0 48 48">
               <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
               <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
               <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
@@ -329,13 +328,25 @@
           <div id="google-gsi-btn-container" class="google-gsi-btn-container" style="display:none;"></div>
         </div>
 
-        <!-- Footer: Toggle Mode & Terms -->
-        <div class="lirea-auth-footer">
-          <div class="lirea-auth-toggle-wrap">
-            <span id="lirea-auth-toggle-prompt">Have an account?</span>
-            <button type="button" id="lirea-auth-toggle-mode-btn" class="lirea-auth-toggle-btn">Sign in</button>
+        <!-- Zero-Password Value Badges -->
+        <div class="lirea-auth-value-props">
+          <div class="lirea-auth-value-item">
+            <span class="lirea-auth-value-icon">⚡</span>
+            <span>Zero passwords to remember or reset &bull; Zero OTP wait</span>
           </div>
-          <span class="lirea-terms-text">Terms &amp; Conditions</span>
+          <div class="lirea-auth-value-item">
+            <span class="lirea-auth-value-icon">📖</span>
+            <span>Whispersync reading progress across all your devices</span>
+          </div>
+          <div class="lirea-auth-value-item">
+            <span class="lirea-auth-value-icon">🛡️</span>
+            <span>Secured via Google Identity &amp; Supabase Auth</span>
+          </div>
+        </div>
+
+        <!-- Footer: Terms -->
+        <div class="lirea-auth-footer">
+          <span class="lirea-terms-text">By continuing, you agree to Liréa's Terms &amp; Conditions and Privacy Policy.</span>
         </div>
       </div>
 
@@ -831,7 +842,7 @@
                   <img src="/assets/book-paid-15-GHH9xvNS.jpg" alt="Meditations" onerror="this.src='covers/cover-fallback.svg'">
                 </div>
                 <div class="lirea-ecom-book-stack center-main">
-                  <img src="/assets/book-focus-architecture-C4mgiZBa.jpg?v=prev2" alt="The Attention Advantage" onerror="this.src='covers/cover-fallback.svg'">
+                  <img src="/assets/book-paid-15-GHH9xvNS.jpg" alt="Meditations" onerror="this.src='covers/cover-fallback.svg'">
                   <div class="lirea-ecom-book-tag">★ PREMIER EDITION</div>
                 </div>
                 <div class="lirea-ecom-book-stack back-right">
@@ -873,18 +884,16 @@
                   <div class="lirea-ecom-price-row">
                     <div class="lirea-ecom-price-group">
                       <span class="lirea-ecom-price-current">₹99</span>
-                      <span class="lirea-ecom-price-orig">₹249</span>
+                      <span class="lirea-ecom-price-orig">₹199</span>
                     </div>
-                    <span class="lirea-ecom-save-pill">Save ₹150 (60%)</span>
+                    <span class="lirea-ecom-save-pill">Save ₹100 (50%)</span>
                   </div>
                   <div class="lirea-ecom-btn-row">
                     <button type="button" class="lirea-ecom-btn-bag" onclick="event.stopPropagation(); window.location.href='/book.html?id=bestseller-30';">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-                      <span>Buy Edition</span>
+                      <span>View Edition</span>
                     </button>
-                    <button type="button" class="lirea-ecom-btn-preview" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('think-and-grow-rich', 1);">
-                      <span>Preview</span>
-                    </button>
+                    
                   </div>
                 </div>
               </div>
@@ -914,11 +923,9 @@
                   <div class="lirea-ecom-btn-row">
                     <button type="button" class="lirea-ecom-btn-bag" onclick="event.stopPropagation(); window.location.href='/book.html?id=bestseller-47';">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-                      <span>Buy Edition</span>
+                      <span>View Edition</span>
                     </button>
-                    <button type="button" class="lirea-ecom-btn-preview" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('the-richest-man-in-babylon', 1);">
-                      <span>Preview</span>
-                    </button>
+                    
                   </div>
                 </div>
               </div>
@@ -948,11 +955,9 @@
                   <div class="lirea-ecom-btn-row">
                     <button type="button" class="lirea-ecom-btn-bag" onclick="event.stopPropagation(); window.location.href='/book.html?id=bestseller-1';">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-                      <span>Buy Edition</span>
+                      <span>View Edition</span>
                     </button>
-                    <button type="button" class="lirea-ecom-btn-preview" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('the-great-gatsby', 1);">
-                      <span>Preview</span>
-                    </button>
+                    
                   </div>
                 </div>
               </div>
@@ -982,11 +987,9 @@
                   <div class="lirea-ecom-btn-row">
                     <button type="button" class="lirea-ecom-btn-bag" onclick="event.stopPropagation(); window.location.href='/book.html?id=bestseller-76';">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-                      <span>Buy Edition</span>
+                      <span>View Edition</span>
                     </button>
-                    <button type="button" class="lirea-ecom-btn-preview" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('meditations', 1);">
-                      <span>Preview</span>
-                    </button>
+                    
                   </div>
                 </div>
               </div>
@@ -1016,11 +1019,9 @@
                   <div class="lirea-ecom-btn-row">
                     <button type="button" class="lirea-ecom-btn-bag" onclick="event.stopPropagation(); window.location.href='/book.html?id=bestseller-103';">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-                      <span>Buy Edition</span>
+                      <span>View Edition</span>
                     </button>
-                    <button type="button" class="lirea-ecom-btn-preview" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('the-count-of-monte-cristo', 1);">
-                      <span>Preview</span>
-                    </button>
+                    
                   </div>
                 </div>
               </div>
@@ -1042,68 +1043,68 @@
             </div>
             <div class="lirea-ecom-categories-row">
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=All%20Books';">
+              <div class="lirea-ecom-cat-card" onclick="window.location.href='/categories.html?category=all';">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #e0f2fe, #bae6fd);">
                   <span>✨</span>
                 </div>
-                <span class="lirea-ecom-cat-title">All Books</span>
-                <span class="lirea-ecom-cat-count">400+ Books</span>
+                <span class="lirea-ecom-cat-title">All Masterworks</span>
+                <span class="lirea-ecom-cat-count">648 Editions</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Top%20Free';">
-                <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #dcfce7, #bbf7d0);">
-                  <span>🌿</span>
-                </div>
-                <span class="lirea-ecom-cat-title">Top Free</span>
-                <span class="lirea-ecom-cat-count">350+ Books</span>
-              </div>
-
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Philosophy';">
+              <div class="lirea-ecom-cat-card" onclick="window.location.href='/categories.html?category=philosophy';">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #fef3c7, #fde68a);">
-                  <span>📜</span>
-                </div>
-                <span class="lirea-ecom-cat-title">Philosophy</span>
-                <span class="lirea-ecom-cat-count">48 Books</span>
-              </div>
-
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Psychology';">
-                <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #f3e8ff, #e9d5ff);">
-                  <span>🧠</span>
-                </div>
-                <span class="lirea-ecom-cat-title">Psychology</span>
-                <span class="lirea-ecom-cat-count">35 Books</span>
-              </div>
-
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Classic%20Fiction';">
-                <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #fed7aa, #fdba74);">
                   <span>🏛️</span>
                 </div>
-                <span class="lirea-ecom-cat-title">Classic Fiction</span>
-                <span class="lirea-ecom-cat-count">120 Books</span>
+                <span class="lirea-ecom-cat-title">Philosophy</span>
+                <span class="lirea-ecom-cat-count">75 Editions</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Strategy';">
-                <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #ffe4e6, #fecdd3);">
-                  <span>⚔️</span>
+              <div class="lirea-ecom-cat-card" onclick="window.location.href='/categories.html?category=classics';">
+                <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #fed7aa, #fdba74);">
+                  <span>📜</span>
                 </div>
-                <span class="lirea-ecom-cat-title">Strategy</span>
-                <span class="lirea-ecom-cat-count">28 Books</span>
+                <span class="lirea-ecom-cat-title">Classics & Epics</span>
+                <span class="lirea-ecom-cat-count">78 Editions</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Sci-Fi';">
+              <div class="lirea-ecom-cat-card" onclick="window.location.href='/categories.html?category=gothic';">
+                <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #ffe4e6, #fecdd3);">
+                  <span>🕯️</span>
+                </div>
+                <span class="lirea-ecom-cat-title">Gothic & Horror</span>
+                <span class="lirea-ecom-cat-count">36 Editions</span>
+              </div>
+
+              <div class="lirea-ecom-cat-card" onclick="window.location.href='/categories.html?category=scifi';">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #cffafe, #a5f3fc);">
-                  <span>🌌</span>
+                  <span>🚀</span>
                 </div>
                 <span class="lirea-ecom-cat-title">Sci-Fi</span>
-                <span class="lirea-ecom-cat-count">42 Books</span>
+                <span class="lirea-ecom-cat-count">42 Editions</span>
               </div>
 
-              <div class="lirea-ecom-cat-card" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?category=Epics%20%26%20Myth';">
+              <div class="lirea-ecom-cat-card" onclick="window.location.href='/categories.html?category=strategy';">
+                <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #dcfce7, #bbf7d0);">
+                  <span>⚔️</span>
+                </div>
+                <span class="lirea-ecom-cat-title">Strategy & War</span>
+                <span class="lirea-ecom-cat-count">38 Editions</span>
+              </div>
+
+              <div class="lirea-ecom-cat-card" onclick="window.location.href='/categories.html?category=illustrated';">
+                <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #f3e8ff, #e9d5ff);">
+                  <span>🎨</span>
+                </div>
+                <span class="lirea-ecom-cat-title">Fine Art</span>
+                <span class="lirea-ecom-cat-count">30 Editions</span>
+              </div>
+
+              <div class="lirea-ecom-cat-card" onclick="window.location.href='/categories.html?category=illustrated';">
                 <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #fef08a, #fde047);">
                   <span>⚡</span>
                 </div>
-                <span class="lirea-ecom-cat-title">Epics & Myth</span>
-                <span class="lirea-ecom-cat-count">36 Books</span>
+                <span class="lirea-ecom-cat-title">Comics & Graphic</span>
+                <span class="lirea-ecom-cat-count">98 Editions</span>
               </div>
 
             </div>
@@ -1123,16 +1124,16 @@
             </div>
             <div class="lirea-ecom-grid" id="lirea-ecom-free-grid">
 
-              <!-- Free Book 1: The Attention Advantage -->
-              <div class="lirea-ecom-card group" data-book-id="the-attention-advantage" onclick="window.location.href='/book.html?id=the-attention-advantage';">
+              <!-- Free Book 1: Meditations -->
+              <div class="lirea-ecom-card group" data-book-id="meditations" onclick="window.location.href='/book.html?id=meditations';">
                 <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
                 <div class="lirea-ecom-cover-container">
                   <img src="/assets/book-focus-architecture-C4mgiZBa.jpg?v=prev2" alt="The Attention Advantage" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
                 </div>
                 <div class="lirea-ecom-card-info">
                   <span class="lirea-ecom-category-label">Psychology & Focus</span>
-                  <h3 class="lirea-ecom-book-title" title="The Attention Advantage">The Attention Advantage</h3>
-                  <p class="lirea-ecom-book-author">Shivam Thapliyal</p>
+                  <h3 class="lirea-ecom-book-title" title="Meditations">Meditations</h3>
+                  <p class="lirea-ecom-book-author">Marcus Aurelius</p>
                   <div class="lirea-ecom-rating-row">
                     <span class="lirea-ecom-stars">★★★★★</span>
                     <span class="lirea-ecom-rating-num">5.0</span>
@@ -1145,7 +1146,7 @@
                     </div>
                     <span class="lirea-ecom-save-pill">Save ₹199 (100%)</span>
                   </div>
-                  <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture');">
+                  <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('meditations');">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
                     <span>Read Now</span>
                   </button>
@@ -3581,18 +3582,55 @@
   <input type="file" id="file-import-input" style="display:none;" accept=".pdf,.epub,.txt,.md,.html" aria-hidden="true">
 
   <!-- PDF Text Extraction Engine, On-Demand 310-Book Catalog, Real Cover Registry & Cover Discovery Studio -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <!-- Razorpay Checkout is loaded on-demand via loadRazorpayScript() when user clicks checkout -->
-  <script src="/books/trending_100_catalog.js" defer></script>
-  <script src="/books/illustrated_100_catalog.js" defer></script>
-  <script src="/books/bestsellers_100_catalog.js" defer></script>
-    <script src="/books/the_attention_advantage.js" defer></script>
-  <script src="/books/free_paid_catalog.js" defer></script>
-  <script src="/books/new_100_bestsellers_catalog.js" defer></script>
-  <script src="/covers/cover_registry.js" defer></script>
+  <!-- Deferred Heavy Catalogs & Engines: Loaded during browser IDLE cycles only -->
+  <script>
+    (function() {
+      // Lazy load PDF.js only on demand
+      window.__lireaEnsurePdfJs = function() {
+        return new Promise(function(resolve, reject) {
+          if (window.pdfjsLib) return resolve(window.pdfjsLib);
+          var s = document.createElement('script');
+          s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+          s.crossOrigin = 'anonymous';
+          s.onload = function() { resolve(window.pdfjsLib); };
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      };
+
+      // Idle Pre-warmer for background catalogs (Game Level-1 Background Stream)
+      function streamBackgroundCatalogs() {
+        var catalogs = [
+          '/books/trending_100_catalog.js',
+          '/books/illustrated_100_catalog.js',
+          '/books/new_100_bestsellers_catalog.js'
+        ];
+        var idx = 0;
+        function loadNext() {
+          if (idx >= catalogs.length) return;
+          var url = catalogs[idx++];
+          var s = document.createElement('script');
+          s.src = url;
+          s.async = true;
+          s.onload = function() {
+            setTimeout(loadNext, 200); // 200ms stagger between files to prevent CPU spikes
+          };
+          s.onerror = function() { loadNext(); };
+          document.head.appendChild(s);
+        }
+        setTimeout(loadNext, 1000); // Wait 1 second after home render before background streaming
+      }
+
+      if (window.requestIdleCallback) {
+        requestIdleCallback(streamBackgroundCatalogs, { timeout: 3000 });
+      } else {
+        setTimeout(streamBackgroundCatalogs, 2000);
+      }
+    })();
+  </script>
   <script src="/books/pdp_catalog_micro.js"></script>
   <script src="/cover_engine.js" defer></script>
-  <script src="/components/receipt-printer.js" defer></script>
+  <!-- receipt-printer loaded on demand -->
   <!-- Mandatory Non-Optional Regional & Language Preferences Modal -->
   <div id="regional-preference-modal" class="regional-preference-modal" aria-hidden="true" style="display:none !important;">
     <div class="regional-modal-backdrop"></div>
