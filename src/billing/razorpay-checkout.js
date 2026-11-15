@@ -85,6 +85,39 @@ export async function openRazorpayCheckout({
   onLoading = null,
 } = {}) {
   try {
+    // 0. Strict Authentication Lockdown: Paying without login is unfair & strictly forbidden
+    const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) 
+      || (typeof window !== 'undefined' && window.currentUser)
+      || user;
+
+    const isValidUser = Boolean(
+      activeUser && 
+      activeUser.email && 
+      activeUser.email !== 'reader@lirea.local' && 
+      !activeUser.email.endsWith('@lirea.local') &&
+      activeUser.email.includes('@')
+    );
+
+    if (!isValidUser) {
+      console.warn('[Razorpay Guard] Unauthenticated purchase attempt blocked. Enforcing Google sign-in.');
+      if (typeof onLoading === 'function') onLoading(false);
+      if (typeof window !== 'undefined') {
+        document.documentElement.classList.add('lirea-locked-out');
+        const mainSite = document.getElementById('main-site');
+        if (mainSite) mainSite.style.setProperty('display', 'none', 'important');
+        if (typeof window.showGpbToast === 'function') {
+          window.showGpbToast('Please sign in with Google first before purchasing.');
+        }
+        if (typeof window.openGoogleAuthGate === 'function') {
+          window.openGoogleAuthGate(true);
+        }
+      }
+      if (typeof onFailure === 'function') {
+        onFailure(new Error('Authentication required: Please sign in with Google to purchase.'));
+      }
+      return;
+    }
+
     const numAmount = Number(amount) || 0;
 
     // 0. Free Book Guard: Never call Razorpay for free or 0-rupee editions!

@@ -2157,6 +2157,20 @@
                 return;
               }
 
+              // Strict Authentication Guard: Unfair to purchase without login
+              var activeUser = null;
+              try {
+                var rawUser = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
+                if (rawUser) activeUser = JSON.parse(rawUser);
+              } catch (_) {}
+              if (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !activeUser.email.includes('@')) {
+                showToast('⚠️ Please sign in with Google first to secure your book ownership.');
+                setTimeout(function() {
+                  window.location.href = '/#signin';
+                }, 1200);
+                return;
+              }
+
               var paise = (!isNaN(numPrice) && numPrice > 0) ? Math.round(numPrice * 100) : 9900;
               if (paise < 100) paise = 100;
               if (paise > 19900) paise = 19900; // Strict ₹199 hard ceiling

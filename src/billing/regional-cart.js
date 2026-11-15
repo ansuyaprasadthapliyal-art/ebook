@@ -524,16 +524,30 @@ export function launchRazorpayPayment({
   onSuccess = null,
   onFailure = null
 }) {
-  const activeUser = (window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || window.currentUser;
-  if (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !activeUser.email.endsWith('@gmail.com')) {
+  const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || (typeof window !== 'undefined' && window.currentUser);
+  const isValidUser = Boolean(
+    activeUser && 
+    activeUser.email && 
+    activeUser.email !== 'reader@lirea.local' && 
+    !activeUser.email.endsWith('@lirea.local') &&
+    activeUser.email.includes('@')
+  );
+
+  if (!isValidUser) {
     closeCartDrawer();
-    const gate = document.getElementById('google-auth-gate');
-    if (gate) {
-      gate.style.display = 'flex';
-      gate.setAttribute('aria-hidden', 'false');
+    if (typeof window !== 'undefined') {
+      document.documentElement.classList.add('lirea-locked-out');
+      const mainSite = document.getElementById('main-site');
+      if (mainSite) mainSite.style.setProperty('display', 'none', 'important');
+      if (typeof window.showGpbToast === 'function') {
+        window.showGpbToast('Please sign in with Google first before purchasing.');
+      }
+      if (typeof window.openGoogleAuthGate === 'function') {
+        window.openGoogleAuthGate(true);
+      }
     }
-    if (typeof window.showGpbToast === 'function') {
-      window.showGpbToast('Please sign in with Google first to secure your book ownership.');
+    if (typeof onFailure === 'function') {
+      onFailure(new Error('Authentication required for checkout.'));
     }
     return;
   }

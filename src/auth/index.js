@@ -714,6 +714,19 @@ export class LireaGoogleAuthManager {
     this.currentUser = accountRecord;
     this._saveActiveAccount(accountRecord);
 
+    // Remove lockdown and reveal main site for authenticated user
+    if (typeof document !== 'undefined') {
+      document.documentElement.classList.remove('unauthenticated', 'lirea-locked-out');
+      document.body.classList.remove('unauthenticated', 'lirea-locked-out');
+      const mainSiteEl = document.getElementById('main-site');
+      if (mainSiteEl) {
+        mainSiteEl.style.removeProperty('display');
+        mainSiteEl.style.display = 'grid';
+        mainSiteEl.style.visibility = 'visible';
+        mainSiteEl.classList.add('authenticated-active');
+      }
+    }
+
     // Sync with host app.js `window.currentUser` if setter exists
     if (typeof window !== 'undefined' && typeof window.__lireaSyncHostUser === 'function') {
       window.__lireaSyncHostUser(accountRecord);
@@ -1005,15 +1018,14 @@ export class LireaGoogleAuthManager {
     if (guestView) guestView.style.setProperty('display', 'inline-flex', 'important');
     if (userView) userView.style.setProperty('display', 'none', 'important');
 
-    document.documentElement.classList.add('unauthenticated');
-    document.body.classList.add('unauthenticated');
+    document.documentElement.classList.add('unauthenticated', 'lirea-locked-out');
+    document.body.classList.add('unauthenticated', 'lirea-locked-out');
 
     const mainSite = document.getElementById('main-site');
     if (mainSite) {
       mainSite.classList.remove('authenticated-active');
-      mainSite.style.removeProperty('display');
-      mainSite.style.display = 'grid';
-      mainSite.style.visibility = 'visible';
+      mainSite.style.setProperty('display', 'none', 'important');
+      mainSite.style.visibility = 'hidden';
     }
 
     if (typeof window.renderBookshelf === 'function') {

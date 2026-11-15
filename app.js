@@ -439,29 +439,27 @@ function finishIntro(instant = false) {
     }, 600);
   }
 
-  if (mainSite) {
-    mainSite.style.removeProperty('display');
-    mainSite.style.display = 'grid';
-    mainSite.style.visibility = 'visible';
-  }
-
   if (authenticated) {
-    document.documentElement.classList.remove('unauthenticated');
-    document.body.classList.remove('unauthenticated');
+    document.documentElement.classList.remove('unauthenticated', 'lirea-locked-out');
+    document.body.classList.remove('unauthenticated', 'lirea-locked-out');
     if (mainSite) {
+      mainSite.style.removeProperty('display');
+      mainSite.style.display = 'grid';
+      mainSite.style.visibility = 'visible';
       mainSite.classList.add('authenticated-active');
     }
     activateHomeTabAfterIntro();
     closeGoogleAuthGate();
   } else {
-    document.documentElement.classList.add('unauthenticated');
-    document.body.classList.add('unauthenticated');
+    document.documentElement.classList.add('unauthenticated', 'lirea-locked-out');
+    document.body.classList.add('unauthenticated', 'lirea-locked-out');
     if (mainSite) {
       mainSite.classList.remove('authenticated-active');
+      mainSite.style.setProperty('display', 'none', 'important');
+      mainSite.style.visibility = 'hidden';
     }
-    activateHomeTabAfterIntro();
     renderGoogleAuthUI();
-    closeGoogleAuthGate();
+    openGoogleAuthGate(true);
   }
 }
 window.finishIntro = finishIntro;
@@ -2400,10 +2398,26 @@ function maybeShowGoogleAuthAfterIntro() {
 }
 
 function enforceMandatoryAuthCheck() {
-  if (mainSite) {
-    mainSite.classList.add('authenticated-active');
-    mainSite.style.removeProperty('display');
-    mainSite.style.display = 'grid';
+  const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
+  const isAuthed = Boolean(activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local' && activeUser.email.includes('@'));
+  if (isAuthed) {
+    document.documentElement.classList.remove('unauthenticated', 'lirea-locked-out');
+    document.body.classList.remove('unauthenticated', 'lirea-locked-out');
+    if (mainSite) {
+      mainSite.classList.add('authenticated-active');
+      mainSite.style.removeProperty('display');
+      mainSite.style.display = 'grid';
+      mainSite.style.visibility = 'visible';
+    }
+  } else {
+    document.documentElement.classList.add('unauthenticated', 'lirea-locked-out');
+    document.body.classList.add('unauthenticated', 'lirea-locked-out');
+    if (mainSite) {
+      mainSite.classList.remove('authenticated-active');
+      mainSite.style.setProperty('display', 'none', 'important');
+      mainSite.style.visibility = 'hidden';
+    }
+    openGoogleAuthGate(true);
   }
 }
 window.enforceMandatoryAuthCheck = enforceMandatoryAuthCheck;
@@ -2427,6 +2441,14 @@ function openGoogleAuthGate(force = false) {
 window.openGoogleAuthGate = openGoogleAuthGate;
 
 function closeGoogleAuthGate() {
+  if (document.documentElement.classList.contains('lirea-locked-out')) {
+    const active = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
+    if (!active || !active.email || active.email === 'reader@lirea.local' || !active.email.includes('@')) {
+      return; // Never dismiss gate while locked out
+    }
+    document.documentElement.classList.remove('lirea-locked-out');
+    document.body.classList.remove('lirea-locked-out');
+  }
   const authGate = document.getElementById('google-auth-gate');
   if (!authGate) return;
   showAuthFeedback('');
@@ -2438,13 +2460,17 @@ function closeGoogleAuthGate() {
 }
 window.closeGoogleAuthGate = closeGoogleAuthGate;
 
-// Allow tap-outside to dismiss auth modal
+// Allow tap-outside to dismiss auth modal ONLY if not locked out
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', () => {
     const authGate = document.getElementById('google-auth-gate');
     if (authGate) {
       authGate.addEventListener('click', (e) => {
-        if (e.target === authGate) closeGoogleAuthGate();
+        if (e.target === authGate) {
+          if (!document.documentElement.classList.contains('lirea-locked-out')) {
+            closeGoogleAuthGate();
+          }
+        }
       });
     }
   });
@@ -12372,20 +12398,17 @@ function bindUIEvents() {
           localStorage.removeItem(STORAGE_KEYS.currentUser);
           sessionStorage.clear();
         } catch (e) {}
-        document.documentElement.classList.add('unauthenticated');
-        document.body.classList.add('unauthenticated');
+        document.documentElement.classList.add('unauthenticated', 'lirea-locked-out');
+        document.body.classList.add('unauthenticated', 'lirea-locked-out');
         if (mainSite) {
           mainSite.classList.remove('authenticated-active');
-          mainSite.style.removeProperty('display');
-          mainSite.style.display = 'grid';
-          mainSite.style.visibility = 'visible';
+          mainSite.style.setProperty('display', 'none', 'important');
+          mainSite.style.visibility = 'hidden';
         }
         renderGoogleAuthUI();
-        if (typeof renderBookshelf === 'function') {
-          renderBookshelf();
-        }
+        openGoogleAuthGate(true);
         if (typeof showGpbToast === 'function') {
-          showGpbToast('You have signed out successfully. Please sign in to continue.');
+          showGpbToast('You have signed out. Please sign in with Google to enter Liréa.');
         }
       }
     });
@@ -12399,9 +12422,14 @@ function bindUIEvents() {
   if (confirmPurchaseBtn) {
     confirmPurchaseBtn.addEventListener('click', () => {
       if (!pendingPurchaseBookId) return;
-      if (!currentUser || !currentUser.email) {
-        currentUser = { name: 'Reader', email: 'reader@gmail.com', phone: '' };
-        saveJSON(STORAGE_KEYS.currentUser, currentUser);
+      const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
+      if (!activeUser || !activeUser.email || activeUser.email === 'reader@lirea.local' || !activeUser.email.includes('@')) {
+        if (typeof showGpbToast === 'function') {
+          showGpbToast('Please sign in with Google to purchase and own this book.');
+        }
+        closePurchaseModal();
+        openGoogleAuthGate(true);
+        return;
       }
       const unlockedBookId = pendingPurchaseBookId;
       if (!purchasedBookIds.includes(unlockedBookId)) {
@@ -15366,11 +15394,27 @@ window.__lireaSyncHostUser = (userObj) => {
     saveJSON(STORAGE_KEYS.bookmarks, bookmarks);
     saveJSON(STORAGE_KEYS.highlights, highlightsAndNotes);
 
+    document.documentElement.classList.remove('unauthenticated', 'lirea-locked-out');
+    document.body.classList.remove('unauthenticated', 'lirea-locked-out');
+    if (mainSite) {
+      mainSite.style.removeProperty('display');
+      mainSite.style.display = 'grid';
+      mainSite.style.visibility = 'visible';
+      mainSite.classList.add('authenticated-active');
+    }
+
     closeGoogleAuthGate();
     if (typeof window !== 'undefined' && window.__lireaAvatarManager) {
       window.__lireaAvatarManager.checkLoginOnboarding(userObj);
     }
   } else {
+    document.documentElement.classList.add('unauthenticated', 'lirea-locked-out');
+    document.body.classList.add('unauthenticated', 'lirea-locked-out');
+    if (mainSite) {
+      mainSite.classList.remove('authenticated-active');
+      mainSite.style.setProperty('display', 'none', 'important');
+      mainSite.style.visibility = 'hidden';
+    }
     purchasedBookIds = [];
     readingProgress = {};
     recentBookIds = [];
@@ -15378,6 +15422,7 @@ window.__lireaSyncHostUser = (userObj) => {
     highlightsAndNotes = [];
     saveJSON(STORAGE_KEYS.bookmarks, []);
     saveJSON(STORAGE_KEYS.highlights, []);
+    openGoogleAuthGate(true);
   }
   renderBookshelf();
   renderContinueBanner();

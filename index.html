@@ -1,6 +1,38 @@
 <!DOCTYPE html>
 <html lang="en" data-app-theme="paper-haven">
 <head>
+  <!-- Liréa Instant Anti-FOUC Mandatory Auth Lockdown Guard -->
+  <script>
+    (function() {
+      try {
+        var isAuthed = false;
+        var activeGoogle = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
+        if (activeGoogle && activeGoogle !== 'null' && activeGoogle !== '{}' && activeGoogle !== '""') {
+          var parsed = JSON.parse(activeGoogle);
+          if (parsed && parsed.email && parsed.email !== 'reader@lirea.local' && parsed.email.indexOf('@') !== -1) {
+            isAuthed = true;
+          }
+        }
+        if (!isAuthed) {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf('-auth-token') !== -1) {
+              var val = localStorage.getItem(k);
+              if (val && val.indexOf('"access_token"') !== -1) {
+                isAuthed = true;
+                break;
+              }
+            }
+          }
+        }
+        if (!isAuthed) {
+          document.documentElement.classList.add('lirea-locked-out', 'unauthenticated');
+        }
+      } catch (err) {
+        document.documentElement.classList.add('lirea-locked-out', 'unauthenticated');
+      }
+    })();
+  </script>
   <script>
     // Liréa Hardened Error Boundary & Single-Shot Recovery Circuit Breaker
     window.addEventListener('error', function(e) {

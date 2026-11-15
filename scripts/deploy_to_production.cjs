@@ -34,7 +34,7 @@ async function deploy() {
 
   // 2. Commit
   console.log('\n--- Step 2: Committing changes ---');
-  const commitMsg = 'feat(auth): pure 1-click Google OAuth, zero passwords, Figma Occasions engine, and PWA cache bust';
+  const commitMsg = 'feat(auth-lockdown): enforce mandatory Google auth lockdown on logout and strict payment decouple';
   try {
     const commitOut = runGit(['commit', '-m', commitMsg]);
     console.log(commitOut);
@@ -65,13 +65,13 @@ async function deploy() {
         }).on('error', reject);
       });
 
-      const hasPureGoogle = data.includes('Continue with Google') && !data.includes('lirea-email-auth-form');
-      const hasOccasions = data.includes('setLireaOccasionTheme');
+      const hasLockdown = data.includes('lirea-locked-out');
+      const hasPureGoogle = data.includes('Continue with Google');
 
-      console.log(`[Poll ${attempt}/20] Live Pure Google: ${hasPureGoogle}, Live Occasions: ${hasOccasions}`);
+      console.log(`[Poll ${attempt}/20] Live Lockdown Guard: ${hasLockdown}, Pure Google: ${hasPureGoogle}`);
 
-      if (hasPureGoogle) {
-        console.log('\n🎉 SUCCESS: Live production https://lireabooks.me is 100% DEPLOYED with Pure 1-Click Google OAuth!');
+      if (hasLockdown) {
+        console.log('\n🎉 SUCCESS: Live production https://lireabooks.me is 100% DEPLOYED with Mandatory Auth Lockdown & Payment Decouple!');
         return;
       }
     } catch (e) {
