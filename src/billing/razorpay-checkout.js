@@ -232,13 +232,32 @@ export async function openRazorpayCheckout({
           try {
             const { data: { user: supaUser } } = await window.__lireaSupabase.auth.getUser();
             if (supaUser && supaUser.id) {
-              await window.__lireaSupabase.from('purchases').upsert({
+              const { error: supaErr } = await window.__lireaSupabase.from('purchases').upsert({
                 user_id: supaUser.id,
                 book_id: bookId,
-                payment_id: paymentId,
-                order_id: orderId || null,
                 created_at: new Date().toISOString()
               });
+              if (supaErr) {
+                console.warn('[Supabase Sync Warning]:', supaErr.message);
+              } else {
+                console.log('[Supabase Sync Success]: Verified book added to cloud profile.');
+              }
+            }
+          } catch (syncErr) {
+            console.warn('[Supabase Sync Exception]:', syncErr.message);
+          }
+        }
+
+        // Per-user offline vault sync
+        if (activeUser && activeUser.email) {
+          const cleanEmail = activeUser.email.trim().toLowerCase();
+          try {
+            const accountsDb = JSON.parse(localStorage.getItem('lirea_users_database_v1') || '{}');
+            if (!accountsDb[cleanEmail]) accountsDb[cleanEmail] = { email: cleanEmail, purchasedBookIds: [] };
+            if (!Array.isArray(accountsDb[cleanEmail].purchasedBookIds)) accountsDb[cleanEmail].purchasedBookIds = [];
+            if (!accountsDb[cleanEmail].purchasedBookIds.includes(bookId)) {
+              accountsDb[cleanEmail].purchasedBookIds.push(bookId);
+              localStorage.setItem('lirea_users_database_v1', JSON.stringify(accountsDb));
             }
           } catch (_) {}
         }

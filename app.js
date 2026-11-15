@@ -2603,6 +2603,29 @@ function completeGoogleSignIn(name, email, phone = '', countryCode = '', phoneNu
   const vaultOwned = existingVault && Array.isArray(existingVault.purchasedBookIds) ? existingVault.purchasedBookIds : [];
   purchasedBookIds = Array.from(new Set([...accOwned, ...vaultOwned]));
 
+  // Background Cloud Sync from Supabase verified purchases table
+  if (typeof window !== 'undefined' && window.__lireaSupabase) {
+    try {
+      window.__lireaSupabase.auth.getUser().then(({ data }) => {
+        const supaUser = data && data.user;
+        if (supaUser && supaUser.id) {
+          window.__lireaSupabase.from('purchases').select('book_id').eq('user_id', supaUser.id).then(({ data: cloudPurchases }) => {
+            if (Array.isArray(cloudPurchases) && cloudPurchases.length > 0) {
+              const cloudBookIds = cloudPurchases.map(p => p.book_id).filter(Boolean);
+              purchasedBookIds = Array.from(new Set([...purchasedBookIds, ...cloudBookIds]));
+              saveJSON(STORAGE_KEYS.purchasedBooks, purchasedBookIds);
+              if (accountsDb[cleanEmail]) {
+                accountsDb[cleanEmail].purchasedBookIds = purchasedBookIds;
+                saveJSON(STORAGE_KEYS.usersDb, accountsDb);
+              }
+              if (typeof updateLibraryUI === 'function') updateLibraryUI();
+            }
+          }).catch(() => {});
+        }
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
   readingProgress = (existingAcc && existingAcc.readingProgress && typeof existingAcc.readingProgress === 'object')
     ? { ...existingAcc.readingProgress }
     : {};
