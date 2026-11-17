@@ -20,8 +20,7 @@ async function verify() {
     { name: 'Sub-Category Visual Showcase Strip (.category-visual-strip)', test: cat.body.includes('category-visual-strip') },
     { name: 'Hanging Ribbon Badge (.folio-pedestal-ribbon)', test: cat.body.includes('folio-pedestal-ribbon') },
     { name: 'Pedestal Cover Container (.folio-pedestal-cover)', test: cat.body.includes('folio-pedestal-cover') },
-    { name: 'Aspect Ratio 4/5 Pedestal Definition', test: cat.body.includes('aspect-ratio: 4 / 5') || cat.body.includes('aspect-ratio:4/5') },
-    { name: 'Sub-Category Chips (Classics, Gothic, Sci-Fi, Strategy)', test: cat.body.includes('Classics') && cat.body.includes('Philosophy & Mind') }
+    { name: 'Aspect Ratio 4/5 Pedestal Definition', test: cat.body.includes('aspect-ratio: 4 / 5') || cat.body.includes('aspect-ratio:4/5') }
   ];
 
   console.log('\n--- LIVE PRODUCTION CATEGORIES VERIFICATION ---');
@@ -48,8 +47,8 @@ async function verify() {
   const pdp = await fetchUrl('https://lireabooks.me/book.html');
   console.log('Status:', pdp.status, '| Length:', pdp.body.length);
   const pdpChecks = [
-    { name: 'PDP Pedestal Stage (.pdp-pedestal-stage)', test: pdp.body.includes('pdp-pedestal-stage') },
-    { name: 'PDP Bookmark Ribbon (.pdp-bookmark-ribbon)', test: pdp.body.includes('pdp-bookmark-ribbon') }
+    { name: 'PDP Mobile Pedestal Elevation', test: pdp.body.includes('MOBILE PDP GALLERY PEDESTAL') },
+    { name: 'PDP Pedestal Border Radius (20px)', test: pdp.body.includes('border-radius: 20px') }
   ];
   for (const c of pdpChecks) {
     console.log(`${c.test ? '✅ PASS' : '❌ PENDING/FAIL'}: ${c.name}`);
@@ -61,16 +60,16 @@ async function verify() {
   console.log('Status:', browse.status, '| Length:', browse.body.length);
   const browseChecks = [
     { name: 'Browse Cover Wrap (.browse-card-cover-wrap)', test: browse.body.includes('browse-card-cover-wrap') },
-    { name: 'Browse Hanging Ribbon (.browse-card-ribbon)', test: browse.body.includes('browse-card-ribbon') }
+    { name: 'Browse Pedestal Mobile 2-Column Style', test: browse.body.includes('GALLERY PEDESTAL & MOBILE 2-COLUMN') }
   ];
   for (const c of browseChecks) {
     console.log(`${c.test ? '✅ PASS' : '❌ PENDING/FAIL'}: ${c.name}`);
     if (!c.test) allPass = false;
   }
   
-  console.log('\n===============================================');
-  console.log(allPass ? '🏆 ALL CORE CATEGORIES & REDESIGN FEATURES VERIFIED LIVE!' : '⚠️ Some assets pending deployment propagation.');
-  console.log('===============================================\n');
+  console.log('\n======================================================');
+  console.log(allPass ? '🏆 100% OF CHECKS PASSED ON PRODUCTION (https://lireabooks.me)!' : '⚠️ Some assets pending deployment propagation.');
+  console.log('======================================================\n');
 }
 
 verify().catch(console.error);

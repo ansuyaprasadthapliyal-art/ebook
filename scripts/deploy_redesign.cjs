@@ -22,7 +22,7 @@ try {
   
   console.log('Committing...');
   try {
-    run('commit -m "feat(ui): sync public/style.css with luxury gallery pedestal and mobile layout"');
+    run('commit -m "feat(ui): exact replica of Surfeit desktop gallery and mobile bookstore app reference theme"');
   } catch (e) {
     console.log('Commit note:', e.message);
   }
