@@ -23,11 +23,11 @@ const coversSync = syncDir('covers', 'public/covers', f => f.endsWith('.svg') ||
 console.log(`Books: ${booksSync.total} files (${booksSync.synced} updated to public/books)`);
 console.log(`Covers: ${coversSync.total} files (${coversSync.synced} updated to public/covers)`);
 
-// Sync root legal files to public
-['privacy.html', 'terms.html'].forEach(f => {
+// Sync root legal and style files to public
+['privacy.html', 'terms.html', 'style.css'].forEach(f => {
   if (fs.existsSync(f)) fs.copyFileSync(f, path.join('public', f));
 });
-console.log('Legal files synchronized to public/');
+console.log('Legal and style files synchronized to public/');
 
 // Automatically update Service Worker cache name with build timestamp for instant cache-busting
 const swPath = 'sw.js';

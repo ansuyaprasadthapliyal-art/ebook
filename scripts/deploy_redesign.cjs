@@ -15,14 +15,14 @@ function run(cmd) {
 
 try {
   console.log('Staging files...');
-  run('add categories.html style.css book.html browse.html scripts/ package.json');
+  run('add categories.html style.css public/style.css book.html browse.html scripts/ package.json sw.js public/sw.js');
   
   console.log('Status:');
-  run('status --short');
+  run('status --short -uno');
   
   console.log('Committing...');
   try {
-    run('commit -m "feat(ui): luxury gallery pedestal alignment, mobile 2-col grid, and bookmark ribbons"');
+    run('commit -m "feat(ui): sync public/style.css with luxury gallery pedestal and mobile layout"');
   } catch (e) {
     console.log('Commit note:', e.message);
   }
