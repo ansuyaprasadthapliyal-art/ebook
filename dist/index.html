@@ -1,6 +1,87 @@
 <!DOCTYPE html>
 <html lang="en" data-app-theme="paper-haven">
 <head>
+  <!-- Liréa Instant Anti-FOUC Mandatory Auth Lockdown Guard -->
+  <script>
+    (function() {
+      try {
+        var isAuthed = false;
+        var activeGoogle = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
+        if (activeGoogle && activeGoogle !== 'null' && activeGoogle !== '{}' && activeGoogle !== '""') {
+          var parsed = JSON.parse(activeGoogle);
+          if (parsed && parsed.email && parsed.email !== 'reader@lirea.local' && parsed.email.indexOf('@') !== -1) {
+            isAuthed = true;
+          }
+        }
+        if (!isAuthed) {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf('-auth-token') !== -1) {
+              var val = localStorage.getItem(k);
+              if (val && val.indexOf('"access_token"') !== -1) {
+                isAuthed = true;
+                break;
+              }
+            }
+          }
+        }
+        if (!isAuthed) {
+          document.documentElement.classList.add('lirea-locked-out', 'unauthenticated');
+        }
+      } catch (err) {
+        document.documentElement.classList.add('lirea-locked-out', 'unauthenticated');
+      }
+    })();
+  </script>
+  <style>
+    /* Liréa Instant Anti-FOUC Lockdown Guarantee */
+    html.lirea-locked-out body {
+      overflow: hidden !important;
+      background: #0d1117 !important;
+    }
+
+    html.lirea-locked-out #main-site,
+    html.lirea-locked-out .app-shell,
+    html.lirea-locked-out header,
+    html.lirea-locked-out aside,
+    html.lirea-locked-out #cart-drawer,
+    html.lirea-locked-out #reader-view,
+    html.lirea-locked-out #settings-modal,
+    html.lirea-locked-out #purchase-book-modal,
+    html.lirea-locked-out .modal-backdrop,
+    html.lirea-locked-out .lirea-reader-overlay {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    html.lirea-locked-out #google-auth-gate,
+    html.lirea-locked-out .lirea-auth-overlay {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 999999 !important;
+      background: rgba(10, 10, 14, 0.97) !important;
+      backdrop-filter: blur(28px) !important;
+      -webkit-backdrop-filter: blur(28px) !important;
+    }
+
+    html.lirea-locked-out #google-auth-gate .lirea-auth-card {
+      transform: translateY(0) scale(1) !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+
+    html.lirea-locked-out #lirea-auth-close-btn {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
   <script>
     // Liréa Hardened Error Boundary & Single-Shot Recovery Circuit Breaker
     window.addEventListener('error', function(e) {
@@ -100,7 +181,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-seal-512.png">
   <link rel="apple-touch-icon" href="/icon-seal-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-seal-192.png">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=mwhfyta8">
 
   <!-- Google Play Books Structured Data Schema -->
   <script type="application/ld+json">
@@ -152,9 +233,10 @@
     })();
   </script>
 
-  <script type="module" crossorigin src="/assets/main-DgRXqIqj.js"></script>
+  <script type="module" crossorigin src="/assets/main-CLfdsgHS.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="/assets/audio-controller-kwqtYhNR.js">
+  <link rel="modulepreload" crossorigin href="/assets/anti-inspect-C4zvNk-F.js">
+  <link rel="modulepreload" crossorigin href="/assets/audio-controller-DTD3OG2r.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-supabase-B12s50R_.js">
   <link rel="modulepreload" crossorigin href="/assets/supabase-DFjduNZR.js">
   <link rel="modulepreload" crossorigin href="/assets/real_books_catalog_data-CHK56MVT.js">

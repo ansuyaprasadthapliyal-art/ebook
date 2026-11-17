@@ -250,191 +250,266 @@
       cursor: pointer;
     }
 
-    /* Folio Book Showcase Grid */
+    /* ========================================================
+       GALLERY PEDESTAL SHOWCASE & NATIVE READER ARCHITECTURE
+       ======================================================== */
     .folio-books-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 24px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px 24px;
       margin-bottom: 48px;
     }
 
-    @media (max-width: 1200px) {
-      .folio-books-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    @media (max-width: 1100px) {
+      .folio-books-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px 20px;
+      }
     }
 
-    @media (max-width: 992px) {
-      .folio-books-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    }
-
-    @media (max-width: 680px) {
-      .folio-books-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 768px) {
+      .folio-books-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 14px;
+      }
     }
 
     @media (max-width: 360px) {
-      .folio-books-grid { grid-template-columns: 1fr; gap: 16px; }
+      .folio-books-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px 10px;
+      }
     }
 
-    /* Individual Luxury Book Card */
+    /* Luxury Pedestal Book Card (Surfeit Reference Theme) */
     .folio-book-card {
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--card-radius);
-      padding: 14px;
+      background: transparent;
+      border: none;
+      border-radius: 16px;
+      padding: 0;
       display: flex;
       flex-direction: column;
       position: relative;
       cursor: pointer;
       text-decoration: none;
       color: inherit;
-      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.28s ease;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
-      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .folio-book-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
-      border-color: rgba(180, 83, 9, 0.4);
+      transform: translateY(-6px);
     }
 
-    /* Cover Presentation (2:3 Aspect Ratio) */
-    .folio-cover-wrap {
+    /* Soft Neutral Floating Gallery Pedestal Frame */
+    .folio-pedestal-frame {
       width: 100%;
-      aspect-ratio: 2 / 3;
+      aspect-ratio: 4 / 5;
+      background: #f4f5f7;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       position: relative;
-      border-radius: 10px;
       overflow: hidden;
-      background: #1e293b;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
-      margin-bottom: 14px;
+      border: 1px solid rgba(226, 232, 240, 0.6);
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .folio-cover-img {
-      width: 100%;
-      height: 100%;
-      -o-object-fit: cover;
-         object-fit: cover;
+    .folio-book-card:hover .folio-pedestal-frame {
+      background: #eef1f5;
+      border-color: rgba(180, 83, 9, 0.25);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Floating Book Cover with 3D Spine Shadow */
+    .folio-pedestal-cover {
+      max-height: 82%;
+      max-width: 80%;
+      width: auto;
+      height: auto;
+      -o-object-fit: contain;
+         object-fit: contain;
+      border-radius: 3px 6px 6px 3px;
+      box-shadow: 6px 10px 22px -3px rgba(15, 23, 42, 0.28), 2px 4px 8px -2px rgba(15, 23, 42, 0.15), -1px 0 3px rgba(0, 0, 0, 0.1);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       display: block;
-      transition: transform 0.35s ease;
     }
 
-    .folio-book-card:hover .folio-cover-img {
-      transform: scale(1.04);
+    .folio-book-card:hover .folio-pedestal-cover {
+      transform: scale(1.05) translateY(-3px) rotate(0.5deg);
     }
 
-    /* Luxury Foil Badges on Cover */
-    .folio-tier-badge {
+    /* Classy Crimson Bookmark Ribbon Badge */
+    .folio-pedestal-ribbon {
       position: absolute;
-      top: 8px;
-      left: 8px;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 4px;
-      backdrop-filter: blur(8px);
-      z-index: 2;
+      top: 0;
+      right: 16px;
+      width: 16px;
+      height: 28px;
+      background: #dc2626;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+      z-index: 4;
+      transition: height 0.25s ease;
     }
 
-    .folio-tier-badge.badge-paid {
-      background: rgba(180, 83, 9, 0.9);
-      color: #fff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    .folio-book-card:hover .folio-pedestal-ribbon {
+      height: 32px;
+      background: #b91c1c;
     }
 
-    .folio-tier-badge.badge-free {
-      background: rgba(15, 23, 42, 0.82);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+    /* Free Ribbon Variant */
+    .folio-pedestal-ribbon.ribbon-free {
+      background: #059669;
+    }
+    .folio-book-card:hover .folio-pedestal-ribbon.ribbon-free {
+      background: #047857;
     }
 
-    .folio-tier-badge.badge-special {
-      background: linear-gradient(135deg, #b45309, #d97706);
-      color: #fff;
-    }
-
-    .folio-price-pill {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: rgba(255, 255, 255, 0.95);
-      color: #0f172a;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 9999px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-      z-index: 2;
-    }
-
-    .folio-price-pill.free {
-      background: #10b981;
-      color: #ffffff;
-    }
-
-    /* Meta Details */
-    .folio-meta-wrap {
+    /* Minimal Editorial Details Stack */
+    .folio-pedestal-meta {
+      padding: 12px 4px 6px 4px;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
 
-    .folio-category-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-      margin-bottom: 4px;
-    }
-
-    .folio-title {
+    .folio-pedestal-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--text-title);
-      margin: 0 0 4px 0;
-      line-height: 1.3;
+      line-height: 1.35;
+      margin: 0 0 3px 0;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      min-height: 2.6em;
+      min-height: 2.7em;
+      transition: color 0.2s ease;
     }
 
-    .folio-author {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin: 0 0 12px 0;
+    .folio-book-card:hover .folio-pedestal-title {
+      color: var(--accent-gold-dark);
+    }
+
+    .folio-pedestal-collection {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin: 0 0 2px 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .folio-action-btn {
-      margin-top: auto;
+    .folio-pedestal-author {
+      font-size: 0.85rem;
+      color: #334155;
+      margin: 0 0 8px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .folio-pedestal-bottom {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      color: #334155;
-      font-size: 0.82rem;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 4px;
+      border-top: 1px solid rgba(226, 232, 240, 0.6);
+    }
+
+    .folio-pedestal-price {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .folio-pedestal-price.free {
+      color: #059669;
+    }
+
+    .folio-pedestal-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 8px 12px;
-      border-radius: 8px;
-      transition: all 0.2s ease;
+      color: #b45309;
+      background: rgba(180, 83, 9, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
     }
 
-    .folio-book-card:hover .folio-action-btn {
-      background: var(--accent-gold);
-      color: #ffffff;
+    /* Sub-Category Visual Showcase Strip (Reference 1) */
+    .category-visual-strip {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 8px 4px 18px 4px;
+      margin-bottom: 28px;
+    }
+
+    .category-visual-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-visual-card {
+      flex: 0 0 auto;
+      width: 110px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .category-visual-card:hover {
       border-color: var(--accent-gold);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
     }
 
-    /* Load More Button */
+    .category-visual-card.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+    }
+
+    .category-visual-thumb {
+      width: 44px;
+      height: 60px;
+      -o-object-fit: cover;
+         object-fit: cover;
+      border-radius: 4px;
+      box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .category-visual-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .category-visual-card.active .category-visual-name {
+      color: #ffffff;
+    }
+
+        /* Load More Button */
     .sanctuary-load-more-wrap {
       text-align: center;
       margin-top: 12px;
@@ -501,6 +576,8 @@
   <meta name="apple-mobile-web-app-title" content="Liréa Books">
   <meta name="application-name" content="Liréa Books">
   <link rel="manifest" href="/manifest.json?v=5">
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/anti-inspect-C4zvNk-F.js"></script>
 </head>
 <body>
 
@@ -656,6 +733,38 @@
       </div>
     </nav>
 
+    <!-- Visual Category Shelf Strip (Reference Theme) -->
+    <div class="category-visual-strip" id="category-visual-strip" aria-label="Visual Category Selector">
+      <div class="category-visual-card active" data-cat="all">
+        <img class="category-visual-thumb" src="/covers/book-focus-architecture.jpg" alt="All">
+        <span class="category-visual-name">All</span>
+      </div>
+      <div class="category-visual-card" data-cat="classics">
+        <img class="category-visual-thumb" src="/covers/book-paid-5.jpg" alt="Classics">
+        <span class="category-visual-name">Classics</span>
+      </div>
+      <div class="category-visual-card" data-cat="philosophy">
+        <img class="category-visual-thumb" src="/covers/book-paid-15.jpg" alt="Philosophy">
+        <span class="category-visual-name">Philosophy</span>
+      </div>
+      <div class="category-visual-card" data-cat="gothic">
+        <img class="category-visual-thumb" src="/covers/book-paid-4.jpg" alt="Gothic">
+        <span class="category-visual-name">Gothic</span>
+      </div>
+      <div class="category-visual-card" data-cat="scifi">
+        <img class="category-visual-thumb" src="/covers/book-free-10.jpg" alt="Sci-Fi">
+        <span class="category-visual-name">Sci-Fi</span>
+      </div>
+      <div class="category-visual-card" data-cat="strategy">
+        <img class="category-visual-thumb" src="/covers/book-paid-2.jpg" alt="Strategy">
+        <span class="category-visual-name">Strategy</span>
+      </div>
+      <div class="category-visual-card" data-cat="illustrated">
+        <img class="category-visual-thumb" src="/covers/book-free-12.jpg" alt="Fine Art">
+        <span class="category-visual-name">Fine Art</span>
+      </div>
+    </div>
+
     <!-- Controls Bar: Search & Result Counter & Sort -->
     <div class="sanctuary-controls-bar">
       <div class="sanctuary-search-box">
@@ -796,29 +905,33 @@
         card.className = 'folio-book-card';
         card.setAttribute('role', 'article');
         card.setAttribute('aria-label', b.title + ' by ' + b.author);
+        card.setAttribute('data-book-id', b.id);
+        card.setAttribute('data-category', (b.category || '').toLowerCase());
+        card.setAttribute('data-tier', b.tier || (b.price === 'FREE' ? 'free' : 'paid'));
 
         var coverSrc = b.cover || '/covers/book-focus-architecture.jpg';
-        var tierHtml = getTierBadge(b);
-        var priceHtml = getPricePill(b);
-        var catName = b.category || 'Classics';
+        var isFree = (b.price === 'FREE' || b.tier === 'free' || b.price === '₹0.00');
+        var priceFormatted = isFree ? 'FREE' : escapeHtml(b.price || '₹149.00');
+        var ribbonClass = isFree ? 'folio-pedestal-ribbon ribbon-free' : 'folio-pedestal-ribbon';
+        var catName = b.category || 'Masterwork';
+        var ratingVal = b.rating ? b.rating.toFixed(1) : '4.8';
 
         card.innerHTML = 
-          '<div class="folio-cover-wrap">' +
-            tierHtml +
-            priceHtml +
-            '<img class="folio-cover-img" loading="lazy" decoding="async" src="' + escapeHtml(coverSrc) + '" alt="' + escapeHtml(b.title) + ' Cover" onerror="this.onerror=null;this.src=\'/covers/book-focus-architecture.jpg\';">' +
+          '<div class="folio-pedestal-frame">' +
+            '<div class="' + ribbonClass + '" aria-hidden="true" title="' + (isFree ? 'Free Reading' : 'Collector Edition') + '"></div>' +
+            '<img class="folio-pedestal-cover" loading="lazy" decoding="async" src="' + escapeHtml(coverSrc) + '" alt="' + escapeHtml(b.title) + ' Cover" onerror="this.onerror=null;this.src=\'/covers/book-focus-architecture.jpg\';">' +
           '</div>' +
-          '<div class="folio-meta-wrap">' +
-            '<div class="folio-category-tag">' + escapeHtml(catName) + '</div>' +
-            '<h3 class="folio-title">' + escapeHtml(b.title) + '</h3>' +
-            '<div class="folio-author">' + escapeHtml(b.author) + '</div>' +
-            '<button type="button" class="folio-action-btn">' +
-              '<span>Explore Edition</span>' +
-              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>' +
-            '</button>' +
+          '<div class="folio-pedestal-meta">' +
+            '<h3 class="folio-pedestal-title">' + escapeHtml(b.title) + '</h3>' +
+            '<div class="folio-pedestal-collection">' + escapeHtml(catName) + ' &bull; UNABRIDGED</div>' +
+            '<div class="folio-pedestal-author">' + escapeHtml(b.author) + '</div>' +
+            '<div class="folio-pedestal-bottom">' +
+              '<span class="folio-pedestal-price' + (isFree ? ' free' : '') + '">' + priceFormatted + '</span>' +
+              '<span class="folio-pedestal-rating">★ ' + ratingVal + '</span>' +
+            '</div>' +
           '</div>';
 
-        card.addEventListener('click', function() {
+          card.addEventListener('click', function() {
           try {
             sessionStorage.setItem('lirea_pdp_preview', JSON.stringify({
               id: b.slug || b.id,
