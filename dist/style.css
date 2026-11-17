@@ -29776,3 +29776,335 @@ html.lirea-locked-out #lirea-auth-close-btn {
     color: #059669 !important;
   }
 }
+
+
+/* ========================================================
+   MONEY-MAKER HIGH-AOV BUNDLES & TROJAN HORSE SAMPLE SYSTEM
+   Engineered for maximum reader conversion, high perceived value,
+   and frictionless 1-tap checkout.
+   ======================================================== */
+
+.lirea-bundles-section {
+  margin: 3.5rem 0;
+  padding: 2.5rem 1.5rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 24px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-app-theme="midnight-nebula"] .lirea-bundles-section,
+[data-app-theme="obsidian-slate"] .lirea-bundles-section {
+  background: linear-gradient(180deg, #0f172a 0%, #020617 100%);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.lirea-bundles-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 2.5rem auto;
+}
+
+.lirea-bundles-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
+}
+
+.lirea-bundles-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.2;
+}
+
+[data-app-theme="midnight-nebula"] .lirea-bundles-title,
+[data-app-theme="obsidian-slate"] .lirea-bundles-title {
+  color: #f8fafc;
+}
+
+.lirea-bundles-subtitle {
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+[data-app-theme="midnight-nebula"] .lirea-bundles-subtitle,
+[data-app-theme="obsidian-slate"] .lirea-bundles-subtitle {
+  color: #94a3b8;
+}
+
+.lirea-bundles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .lirea-bundles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .lirea-bundles-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.lirea-bundle-card {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+}
+
+.lirea-bundle-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
+}
+
+[data-app-theme="midnight-nebula"] .lirea-bundle-card,
+[data-app-theme="obsidian-slate"] .lirea-bundle-card {
+  background: #1e293b;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Fanned 3-Book Visual Showcase */
+.lirea-bundle-fan {
+  height: 180px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  perspective: 800px;
+}
+
+.lirea-bundle-fan-cover {
+  width: 95px;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  position: absolute;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.lirea-bundle-fan-cover.fan-left {
+  transform: translateX(-35px) rotate(-10deg) scale(0.9);
+  z-index: 1;
+  opacity: 0.88;
+}
+
+.lirea-bundle-fan-cover.fan-center {
+  transform: translateX(0) scale(1);
+  z-index: 2;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+
+.lirea-bundle-fan-cover.fan-right {
+  transform: translateX(35px) rotate(10deg) scale(0.9);
+  z-index: 1;
+  opacity: 0.88;
+}
+
+.lirea-bundle-card:hover .lirea-bundle-fan-cover.fan-left {
+  transform: translateX(-48px) rotate(-14deg) scale(0.92);
+}
+
+.lirea-bundle-card:hover .lirea-bundle-fan-cover.fan-center {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.lirea-bundle-card:hover .lirea-bundle-fan-cover.fan-right {
+  transform: translateX(48px) rotate(14deg) scale(0.92);
+}
+
+.lirea-bundle-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.lirea-bundle-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #b45309;
+  margin-bottom: 0.35rem;
+}
+
+.lirea-bundle-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.35rem 0;
+  line-height: 1.25;
+}
+
+[data-app-theme="midnight-nebula"] .lirea-bundle-name,
+[data-app-theme="obsidian-slate"] .lirea-bundle-name {
+  color: #f8fafc;
+}
+
+.lirea-bundle-desc {
+  font-size: 0.84rem;
+  color: #64748b;
+  line-height: 1.45;
+  margin: 0 0 1rem 0;
+  flex: 1;
+}
+
+[data-app-theme="midnight-nebula"] .lirea-bundle-desc,
+[data-app-theme="obsidian-slate"] .lirea-bundle-desc {
+  color: #94a3b8;
+}
+
+.lirea-bundle-pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.lirea-bundle-price {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+[data-app-theme="midnight-nebula"] .lirea-bundle-price,
+[data-app-theme="obsidian-slate"] .lirea-bundle-price {
+  color: #38bdf8;
+}
+
+.lirea-bundle-orig-price {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.lirea-bundle-save-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #dcfce7;
+  color: #15803d;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.lirea-bundle-btn {
+  width: 100%;
+  padding: 12px 18px;
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.lirea-bundle-btn:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+}
+
+[data-app-theme="midnight-nebula"] .lirea-bundle-btn,
+[data-app-theme="obsidian-slate"] .lirea-bundle-btn {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+/* ========================================================
+   RED RIBBON BOOKMARK BADGE (Reference Design Screen 1)
+   Notched V-cut crimson ribbon in the top right of pedestals
+   ======================================================== */
+.lirea-red-bookmark-ribbon {
+  position: absolute;
+  top: 0;
+  right: 14px;
+  width: 22px;
+  height: 30px;
+  background: #dc2626;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+  z-index: 5;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.4);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lirea-red-bookmark-ribbon:hover {
+  transform: translateY(2px);
+  background: #b91c1c;
+}
+
+.lirea-red-bookmark-ribbon svg {
+  display: none;
+}
+
+/* 1-Click Instant Preview / Trojan Horse Read Sample Button */
+.lirea-btn-read-sample {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0f172a;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  flex: 1;
+}
+
+.lirea-btn-read-sample:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+  color: #020617;
+}
+
+[data-app-theme="midnight-nebula"] .lirea-btn-read-sample,
+[data-app-theme="obsidian-slate"] .lirea-btn-read-sample {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #f8fafc;
+}
