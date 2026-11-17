@@ -696,7 +696,7 @@
       <!-- Left: Brand -->
       <div class="ph-navbar-brand-wrap">
         <a href="/" class="ph-brand" aria-label="Liréa Books Home">
-          <img src="/logo-seal.svg?v=3" alt="Liréa Books Logo" class="ph-brand-logo">
+          <img src="/logo-seal.png?v=4" alt="Liréa Books Logo" class="ph-brand-logo">
           <span class="ph-brand-text">Liréa Books</span>
         </a>
       </div>
@@ -1127,7 +1127,7 @@
 
         grid.innerHTML = visibleList.map(function(b) {
           var isPaid = true;
-          var coverSrc = b.cover || '/logo-seal.svg?v=3';
+          var coverSrc = b.cover || '/logo-seal.png?v=4';
           var cleanTitle = (b.title || '').replace(/"/g, '&quot;');
           var cleanAuthor = (b.author || '').replace(/"/g, '&quot;');
 
@@ -1136,7 +1136,7 @@
             '<a href="/book.html?id=' + encodeURIComponent(targetSlug) + '" class="browse-card-cover-wrap" style="text-decoration:none;">' +
               '<span class="browse-card-badge">' + (b.badge || 'Classic') + '</span>' +
               '<span class="browse-card-price ' + (isPaid ? 'paid' : '') + '">' + (b.price || 'FREE') + '</span>' +
-              '<img src="' + coverSrc + '" alt="' + cleanTitle + '" class="browse-card-cover" loading="lazy" onerror="this.onerror=null;this.src=\'/logo-seal.svg?v=3\';">' +
+              '<img src="' + coverSrc + '" alt="' + cleanTitle + '" class="browse-card-cover" loading="lazy" onerror="this.onerror=null;this.src=\'/logo-seal.png?v=4\';">' +
             '</a>' +
             '<div class="browse-card-body">' +
               '<div class="browse-card-rating">★ ' + (b.rating || 4.8).toFixed(1) + '</div>' +

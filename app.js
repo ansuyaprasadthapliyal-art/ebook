@@ -6023,7 +6023,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
       html = `
         <div class="gpb-frontmatter-page">
           <div class="gpb-fm-brand-seal">
-            <img src="logo-seal.svg?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo">
+            <img src="logo-seal.png?v=4" alt="Liréa Wax Seal" class="gpb-fm-logo">
             <span class="gpb-fm-brand-name">Liréa Sanctuary</span>
           </div>
           <div style="margin:auto 0; padding: 1rem 0;">
@@ -6045,7 +6045,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
       html = `
         <div class="gpb-frontmatter-page">
           <div class="gpb-fm-brand-seal">
-            <img src="logo-seal.svg?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo">
+            <img src="logo-seal.png?v=4" alt="Liréa Wax Seal" class="gpb-fm-logo">
             <span class="gpb-fm-brand-name">Liréa Sanctuary</span>
           </div>
           <div style="margin:auto 0;">
@@ -6062,7 +6062,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
       html = `
         <div class="gpb-fm-copyright-wrap">
           <div class="gpb-fm-seal-badge">
-            <img src="logo-seal.svg?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg">
+            <img src="logo-seal.png?v=4" alt="Liréa Wax Seal" class="gpb-fm-logo-lg">
             <div class="gpb-fm-seal-title">Liréa Publishing Group</div>
           </div>
           <p><strong>The Attention Advantage</strong><br>By Shivam Thapliyal<br><em>Inspired by the research and teaching of Dr. Sahar Yousef</em></p>
@@ -6076,7 +6076,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
       html = `
         <div class="gpb-fm-copyright-wrap">
           <div class="gpb-fm-seal-badge">
-            <img src="logo-seal.svg?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg">
+            <img src="logo-seal.png?v=4" alt="Liréa Wax Seal" class="gpb-fm-logo-lg">
             <div class="gpb-fm-seal-title">Liréa Digital Sanctuary</div>
           </div>
           <p><strong>${escapeHTML(cleanTitle)}</strong><br>By ${escapeHTML(book.author)}</p>
@@ -6089,7 +6089,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
     html = `
       <div class="gpb-fm-copyright-wrap" style="padding: 2.2rem 1.4rem; font-size: 0.9rem; line-height: 1.7; color: #444;">
         <div style="text-align:center; margin-bottom:1.5rem;">
-          <img src="logo-seal.svg?v=3" alt="Liréa Seal" class="gpb-fm-logo-sm" style="margin-bottom:0.5rem;">
+          <img src="logo-seal.png?v=4" alt="Liréa Seal" class="gpb-fm-logo-sm" style="margin-bottom:0.5rem;">
           <h2 style="font-family:'Cinzel', serif; font-size:1.25rem; color:#0f172a; margin:0 0 0.5rem 0; letter-spacing:0.06em; font-weight:700;">HEALTH &amp; MEDICAL DISCLAIMER</h2>
           <div style="width:50px; height:2px; background:#8c6639; margin:0.4rem auto 0.8rem auto;"></div>
           <div style="font-family:'Space Grotesk',sans-serif; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:#8c6639; font-weight:700;">IMPORTANT NOTICE CONCERNING PHYSIOLOGICAL PROTOCOLS</div>
@@ -6104,7 +6104,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
     if (book.id === 'book-focus-architecture') {
       html = `
         <div class="gpb-fm-dedication" style="padding: 3rem 1.5rem; text-align: center;">
-          <img src="logo-seal.svg?v=3" alt="Liréa Emblem" class="gpb-fm-logo-sm" style="margin-bottom: 1.5rem;">
+          <img src="logo-seal.png?v=4" alt="Liréa Emblem" class="gpb-fm-logo-sm" style="margin-bottom: 1.5rem;">
           <p style="font-size: 1.05rem; line-height: 1.8; color: #333; margin-bottom: 1.5rem; font-style: italic;">
             Curated by Liréa for readers everywhere who seek wisdom, imagination, and the enduring art of the written word.
           </p>
@@ -6116,7 +6116,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
     } else {
       html = `
         <div class="gpb-fm-dedication">
-          <img src="logo-seal.svg?v=3" alt="Liréa Emblem" class="gpb-fm-logo-sm">
+          <img src="logo-seal.png?v=4" alt="Liréa Emblem" class="gpb-fm-logo-sm">
           <p>Curated by Liréa for readers everywhere who seek wisdom, imagination, and the enduring art of the written word.</p>
         </div>
       `;
@@ -6143,7 +6143,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
     if (book.id === 'book-focus-architecture') {
       html = `
         <div class="lirea-final-colophon">
-          <img src="logo-seal.svg?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg" style="margin-bottom:0.75rem;">
+          <img src="logo-seal.png?v=4" alt="Liréa Wax Seal" class="gpb-fm-logo-lg" style="margin-bottom:0.75rem;">
           <div class="lirea-finis-mark">❦ LIRÉA MASTER EDITION • FINIS ❦</div>
           <h2 class="lirea-colophon-title">End of Book</h2>
           <p class="lirea-colophon-sub">
@@ -6160,7 +6160,7 @@ function getRenderedPageContentHTML(book, pageNumber) {
     } else {
       html = `
         <div class="lirea-final-colophon">
-          <img src="logo-seal.svg?v=3" alt="Liréa Wax Seal" class="gpb-fm-logo-lg" style="margin-bottom:0.75rem;">
+          <img src="logo-seal.png?v=4" alt="Liréa Wax Seal" class="gpb-fm-logo-lg" style="margin-bottom:0.75rem;">
           <div class="lirea-finis-mark">❦ LIRÉA EDITION • FINIS ❦</div>
           <h2 class="lirea-colophon-title">End of Book</h2>
           <p class="lirea-colophon-sub">
@@ -14598,7 +14598,7 @@ function renderKindleXRayPanel(activeTab = 'people') {
       plate: 'PLATE III',
       title: 'Liréa Edition Colophon',
       page: colophonPage,
-      src: 'logo-seal.svg?v=3',
+      src: 'logo-seal.png?v=4',
       caption: `Official Liréa Publishing Colophon & Typography Specs (Exact Page ${colophonPage})`
     });
 
@@ -15640,7 +15640,7 @@ function openGpbBookDetails(book) {
 
   if (coverBox) {
     const coverUrl = book.customCoverUrl || book.coverUrl || `covers/${book.id}.jpg?v=prev1`;
-    coverBox.innerHTML = `<img src="${escapeHTML(coverUrl)}" alt="${escapeHTML(book.title)}" style="width:100%; height:100%; object-fit:contain; background:#10141a; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,0.35);" onerror="this.onerror=null; this.src='logo-seal.svg?v=3';">`;
+    coverBox.innerHTML = `<img src="${escapeHTML(coverUrl)}" alt="${escapeHTML(book.title)}" style="width:100%; height:100%; object-fit:contain; background:#10141a; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,0.35);" onerror="this.onerror=null; this.src='logo-seal.png?v=4';">`;
   }
 
   if (buyBtn) {

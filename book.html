@@ -1543,7 +1543,7 @@
   <header class="pdp-nav">
     <div class="pdp-nav-inner">
       <a href="/" class="pdp-brand">
-        <img src="/logo-seal.svg?v=3" alt="Liréa Books" class="pdp-brand-logo">
+        <img src="/logo-seal.png?v=4" alt="Liréa Books" class="pdp-brand-logo">
         <span>Liréa Books</span>
       </a>
 
@@ -1565,7 +1565,7 @@
         </a>
 
         <button type="button" class="pdp-avatar-btn" id="pdp-profile-btn" title="Account">
-          <img src="/logo-seal.svg?v=3" alt="Profile" class="pdp-avatar-img" id="pdp-avatar-img">
+          <img src="/logo-seal.png?v=4" alt="Profile" class="pdp-avatar-img" id="pdp-avatar-img">
         </button>
       </div>
     </div>
@@ -1978,7 +1978,7 @@
     <div class="pdp-footer-inner">
       <div class="pdp-footer-row">
         <div style="display:flex;align-items:center;gap:10px;">
-          <img src="/logo-seal.svg?v=3" alt="Liréa" style="width:26px;height:26px;">
+          <img src="/logo-seal.png?v=4" alt="Liréa" style="width:26px;height:26px;">
           <span style="font-weight:700;color:var(--text-heading);">Liréa Books</span>
         </div>
         <div class="pdp-footer-links">
@@ -2091,14 +2091,14 @@
         } catch (_) {}
 
         var cover = PREMIER_COVER_MAP[id] || raw.coverUrl || raw.cover;
-        if (!cover || cover === '/logo-seal.svg?v=3' || cover.includes('meditations.jpg') || cover.includes('book-free-21.jpg')) {
+        if (!cover || cover === '/logo-seal.png?v=4' || cover.includes('meditations.jpg') || cover.includes('book-free-21.jpg')) {
           if (id === 'bestseller-76') {
             cover = '/covers/meditations_master_edition.jpg';
           } else if (id && (id.startsWith('book-') || id.startsWith('bestseller-'))) {
             cover = '/covers/' + id + '.jpg';
           }
         }
-        if (!cover) cover = '/logo-seal.svg?v=3';
+        if (!cover) cover = '/logo-seal.png?v=4';
         if (!cover.startsWith('/') && !cover.startsWith('http')) {
           cover = '/' + cover;
         }

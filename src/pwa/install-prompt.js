@@ -100,7 +100,7 @@ export class LireaInstallPromptManager {
       </style>
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="/logo-seal.svg?v=3" alt="Liréa" style="width:40px;height:40px;border-radius:8px;object-fit:contain;background:rgba(255,255,255,0.05);padding:4px;" />
+          <img src="/logo-seal.png?v=4" alt="Liréa" style="width:40px;height:40px;border-radius:8px;object-fit:contain;background:rgba(255,255,255,0.05);padding:4px;" />
           <div>
             <div style="font-weight:600;font-size:0.95rem;color:#f0f6fc;letter-spacing:-0.01em;">Install Liréa Books</div>
             <div style="font-size:0.80rem;color:#8b949e;line-height:1.3;">Read anywhere &bull; Instant offline access &bull; 0 latency</div>

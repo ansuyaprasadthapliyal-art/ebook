@@ -2,7 +2,7 @@
 // Liréa Service Worker (v57) — Lightning Fast Speed, Cache-First Static Assets, Whispersync Background Sync & Web Share Target
 // ========================================================
 
-const CACHE_NAME = 'lirea-sanctuary-mwkx0bc6';
+const CACHE_NAME = 'lirea-sanctuary-mwkxhf44';
 const WHISPERSYNC_DB = 'lirea_whispersync_db';
 const WHISPERSYNC_STORE = 'lirea_sync_queue';
 const WHISPERSYNC_TAG = 'lirea-whispersync-queue';
@@ -16,7 +16,7 @@ const PRECACHE_URLS = [
   '/manifest.json',
   '/manifest.webmanifest',
   '/favicon.ico',
-  '/logo-seal.svg',
+  '/logo-seal.png?v=4',
   '/icon-seal-192.png',
   '/icon-seal-512.png',
   '/icon-seal-maskable-192.png',

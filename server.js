@@ -300,7 +300,7 @@ app.get(['/admin', '/admin.html'], (req, res, next) => {
 </head>
 <body>
   <div class="gate-card">
-    <img src="/logo-seal.svg?v=3" alt="Liréa Seal" class="seal-logo">
+    <img src="/logo-seal.png?v=4" alt="Liréa Seal" class="seal-logo">
     <h1>Liréa Operations Vault</h1>
     <p>Administrative access is restricted. Enter your Master Security Key to decrypt the session.</p>
     <form id="gateForm">
