@@ -154,8 +154,7 @@ body::-webkit-scrollbar,
   background: transparent !important;
 }
 
-body.intro-playing,
-body:has(#intro-container:not(.fade-out):not([style*="display: none"])) {
+body.intro-playing {
   overflow: hidden !important;
   height: 100vh !important;
   height: 100dvh !important;
@@ -30669,5 +30668,46 @@ body,
 @media (max-width: 768px) {
   .lirea-update-pill {
     bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* ========================================================
+   DESKTOP / LAPTOP APPLE-STYLE OVERLAY SCROLLBAR
+   Provides smooth, non-intrusive scroll feedback & draggable thumb on laptops
+   ======================================================== */
+@media (min-width: 769px) {
+  html {
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(0, 0, 0, 0.22) transparent !important;
+    overflow-y: auto !important;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-y: auto !important;
+    min-height: 100vh !important;
+    height: auto !important;
+  }
+
+  html::-webkit-scrollbar {
+    display: block !important;
+    width: 9px !important;
+    height: 9px !important;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.20) !important;
+    border-radius: 999px !important;
+    border: 2px solid transparent !important;
+    background-clip: padding-box !important;
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.38) !important;
+    background-clip: padding-box !important;
   }
 }

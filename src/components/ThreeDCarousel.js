@@ -369,13 +369,20 @@ export class ThreeDBookCarousel {
       if (!this.isDragging) return;
       const dx = t.clientX - this.startX;
       const dy = t.clientY - this.startY;
-      if (Math.hypot(dx, dy) > 10) this.hasMoved = true;
-      const now = performance.now();
-      const dt = Math.max(1, now - this.lastTime);
-      this.velocity = ((t.clientX - this.lastX) / dt) * 0.032;
-      this.lastX = t.clientX;
-      this.lastTime = now;
-      this.targetOffset = this.startOffset - dx * this.dragSpeed * 0.010;
+      
+      // If movement is predominantly horizontal, capture pointer and rotate carousel
+      if (Math.abs(dx) > Math.abs(dy) + 4) {
+        if (!this.hasMoved && el.setPointerCapture && this.activePointerId !== undefined) {
+          try { el.setPointerCapture(this.activePointerId); } catch (_) {}
+        }
+        this.hasMoved = true;
+        const now = performance.now();
+        const dt = Math.max(1, now - this.lastTime);
+        this.velocity = ((t.clientX - this.lastX) / dt) * 0.032;
+        this.lastX = t.clientX;
+        this.lastTime = now;
+        this.targetOffset = this.startOffset - dx * this.dragSpeed * 0.010;
+      }
     };
 
     let lastSelectTime = 0;
@@ -426,8 +433,11 @@ export class ThreeDBookCarousel {
     };
 
     this.onWheel = (e) => {
-      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      this.targetOffset += delta * 0.0016;
+      // Laptop / Trackpad Scroll Fix: Only capture explicit horizontal scroll gestures (deltaX)
+      // When the user scrolls vertically (deltaY), DO NOT TOUCH IT so the browser scrolls the page down naturally!
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 4) {
+        this.targetOffset += e.deltaX * 0.0016;
+      }
     };
 
     this.onHoverMove = (e) => {
