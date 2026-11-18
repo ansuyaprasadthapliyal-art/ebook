@@ -702,7 +702,7 @@
      - Digital Ebook Platform & Single Purchase License
      - Instant Cloud Delivery & Razorpay Checkout Integration
      ======================================================== -->
-<div id="lirea-digital-cart-modal" class="lirea-cart-modal" role="dialog" aria-modal="true" aria-hidden="true" style="display:none;">
+<div id="lirea-digital-cart-modal" class="lirea-cart-modal" role="dialog" aria-modal="true" style="display:none;" inert>
   <div class="lirea-cart-backdrop" id="lirea-cart-backdrop"></div>
   <div class="lirea-cart-container">
     <!-- Top Action Bar -->
@@ -821,6 +821,49 @@
            MAIN LIBRARY WORKSPACE (HOME, RECENT, PAID BOOK, FREE BOOK)
            ==================================================== -->
       <section id="view-library" class="view-section active">
+
+        <!-- ========================================================
+             DEDICATED APPLE MOBILE DISCOVERY HEADER (Active <= 768px)
+             Matching Reference Design Screen 1:
+             "Search For You / Books Right Here" + Search Pill + Categories
+             ======================================================== -->
+        <div class="lirea-apple-mobile-hero" id="lirea-apple-mobile-hero">
+          <h2 class="lirea-mobile-title">
+            <span>Search For You</span>
+            <span>Books Right Here</span>
+          </h2>
+
+          <div class="lirea-mobile-search-wrap">
+            <div class="lirea-mobile-search-pill">
+              <svg class="lirea-search-glass-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="lirea-mobile-book-search" class="lirea-mobile-search-field" placeholder="Search for a book..." autocomplete="off" aria-label="Search for a book">
+              <button type="button" id="lirea-mobile-search-go-btn" class="lirea-mobile-search-btn" aria-label="Submit search">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="lirea-mobile-cat-header">
+            <span class="lirea-mobile-cat-heading">Categories</span>
+            <a href="/categories.html" class="lirea-mobile-see-all">See All</a>
+          </div>
+
+          <div class="lirea-mobile-pills-rail" id="lirea-mobile-pills-rail">
+            <button type="button" class="lirea-m-pill active" onclick="if(window.switchNavMode)window.switchNavMode('all');">All</button>
+            <button type="button" class="lirea-m-pill" onclick="window.location.href='/categories.html?category=classics';">Romance</button>
+            <button type="button" class="lirea-m-pill" onclick="window.location.href='/categories.html?category=philosophy';">History</button>
+            <button type="button" class="lirea-m-pill" onclick="window.location.href='/categories.html?category=scifi';">Science</button>
+            <button type="button" class="lirea-m-pill" onclick="window.location.href='/categories.html?category=strategy';">Strategy</button>
+            <button type="button" class="lirea-m-pill" onclick="window.location.href='/categories.html?category=gothic';">Gothic</button>
+          </div>
+        </div>
+
 
         <!-- ========================================================
              LIRÉA MOBILE APP INTERFACE (Strictly Active on Phone Screens <= 767px)
@@ -1877,7 +1920,7 @@
        ON-DEMAND BOOK DOWNLOAD TO OFFLINE VAULT MODAL (DECOUPLED STORAGE)
        Zero Website Server Load • Personal IndexedDB Vault • Anti-Export DRM
        ======================================================== -->
-  <div id="book-download-modal" class="book-download-modal" aria-hidden="true" role="dialog" aria-labelledby="dl-modal-title">
+  <div id="book-download-modal" class="book-download-modal" aria-hidden="true" role="dialog" aria-labelledby="dl-modal-title" style="display:none;" inert>
     <div class="book-download-card">
       <button type="button" id="close-book-dl-btn" class="icon-btn book-dl-close-btn" aria-label="Close">✕</button>
       
@@ -3392,7 +3435,7 @@
        PAID BOOK PURCHASE & OWNERSHIP VERIFICATION MODAL
        Identifies Buyer via Google Account & Unlocks eBook Forever
        ======================================================== -->
-  <div id="purchase-book-modal" class="purchase-modal" aria-hidden="true">
+  <div id="purchase-book-modal" class="purchase-modal" aria-hidden="true" style="display:none;" inert>
     <div class="purchase-card">
       <button type="button" id="close-purchase-modal-btn" class="icon-btn purchase-close-btn" aria-label="Close">✕</button>
       <div class="purchase-book-preview">
