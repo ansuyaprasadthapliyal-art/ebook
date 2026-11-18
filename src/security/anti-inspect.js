@@ -51,16 +51,6 @@
     }
   }, { capture: true });
 
-  // 3. Anti-Debugger Tripwire (Production Only)
-  if (!isLocal) {
-    const launchTripwire = function () {
-      try {
-        (function () {
-          return false;
-        }['constructor']('debugger')());
-      } catch (_) {}
-    };
-
-    setInterval(launchTripwire, 1000);
-  }
+  // 3. Anti-Debugger Tripwire: Disabled to prevent browser thread freezes & crashes in production
+  // Keyboard shortcuts and contextmenu protection remain active.
 })();

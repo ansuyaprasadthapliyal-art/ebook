@@ -22,10 +22,7 @@
 
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://checkout.razorpay.com https://cdnjs.cloudflare.com; style-src 'self' https: 'unsafe-inline'; font-src 'self' https: data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https: wss: data: blob:;">
-  <script>
-    // Redirect browse section to Home section
-    window.location.replace('/' + window.location.search);
-  </script>
+  <!-- Browse section active without redirect loop -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Liréa Books</title>
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -683,7 +680,7 @@
     })();
   </script>
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-  <script type="module" crossorigin src="/assets/anti-inspect-C4zvNk-F.js"></script>
+  <script type="module" crossorigin src="/assets/anti-inspect-DQFn9kGw.js"></script>
 </head>
 <body>
 

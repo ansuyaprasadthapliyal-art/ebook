@@ -16890,8 +16890,9 @@ window.addEventListener('keydown', (e) => {
 }, true);
 
 window.addEventListener('pageshow', (e) => {
-  if (e.persisted && !isUserAuthenticated()) {
-    window.location.reload();
+  // Gracefully handle BFCache restore without wiping reader state or forcing page reload
+  if (e.persisted && typeof window.syncAuthStateUI === 'function') {
+    try { window.syncAuthStateUI(); } catch (_) {}
   }
 });
 
