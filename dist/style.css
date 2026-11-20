@@ -20682,7 +20682,9 @@ footer.blocksy-mega-footer,
 }
 
 .lirea-auth-overlay {
-  background: radial-gradient(circle at center, rgba(27, 34, 48, 0.85) 0%, rgba(12, 16, 23, 0.95) 100%) !important;
+  background: url('/login-sanctuary-backdrop.jpg') center center / cover no-repeat fixed !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
 }
 
 /* ========================================================
@@ -29452,9 +29454,9 @@ html.lirea-locked-out .lirea-auth-overlay {
   position: fixed !important;
   inset: 0 !important;
   z-index: 999999 !important;
-  background: rgba(10, 10, 14, 0.97) !important;
-  backdrop-filter: blur(28px) !important;
-  -webkit-backdrop-filter: blur(28px) !important;
+  background: url('/login-sanctuary-backdrop.jpg') center center / cover no-repeat fixed !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
 }
 
 html.lirea-locked-out #google-auth-gate .lirea-auth-card {
@@ -30710,4 +30712,140 @@ body,
     background: rgba(0, 0, 0, 0.38) !important;
     background-clip: padding-box !important;
   }
+}
+
+
+/* ========================================================
+   LIRÉA AUTH GATE SANCTUARY REDESIGN & SCROLLBAR NULLIFICATION
+   ======================================================== */
+.lirea-auth-overlay {
+  background: url('/login-sanctuary-backdrop.jpg') center center / cover no-repeat fixed !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+.lirea-auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  min-height: 560px;
+  background: #FAF8F5 !important;
+  border-radius: 36px !important;
+  border: 1px solid rgba(226, 221, 211, 0.9) !important;
+  box-shadow: 0 32px 80px -12px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.8) inset !important;
+  display: grid !important;
+  grid-template-columns: 1.05fr 0.95fr !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.lirea-auth-form-col {
+  padding: 42px 46px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  background: #FAF8F5 !important;
+  box-sizing: border-box !important;
+}
+
+.lirea-auth-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  font-size: 2.15rem !important;
+  font-weight: 700 !important;
+  color: #1A1A1A !important;
+  margin: 0 0 6px 0 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.15 !important;
+}
+
+.lirea-auth-subtitle {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 0.92rem !important;
+  color: #6B7280 !important;
+  margin: 0 !important;
+  font-weight: 400 !important;
+}
+
+.lirea-auth-badges-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr !important;
+  align-items: flex-start !important;
+  margin: 24px 0 20px 0 !important;
+  padding: 16px 0 !important;
+  border-top: 1px solid #EAE5DC !important;
+  border-bottom: 1px solid #EAE5DC !important;
+}
+
+.lirea-auth-badge-col {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  padding: 0 8px !important;
+  position: relative !important;
+}
+
+.lirea-auth-badge-col:not(:last-child)::after {
+  content: '' !important;
+  position: absolute !important;
+  right: 0 !important;
+  top: 12% !important;
+  height: 76% !important;
+  width: 1px !important;
+  background: #EAE5DC !important;
+}
+
+.lirea-auth-badge-icon {
+  width: 44px !important;
+  height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 8px !important;
+}
+
+.lirea-auth-badge-icon svg,
+.lirea-auth-badge-icon img {
+  width: 44px !important;
+  height: 44px !important;
+  display: block !important;
+}
+
+.lirea-auth-badge-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  color: #4B5563 !important;
+  line-height: 1.35 !important;
+  text-align: center !important;
+}
+
+/* Hardened Scrollbar Elimination for Locked-Out & Auth Gate */
+html.lirea-locked-out,
+body.lirea-locked-out,
+html:has(#google-auth-gate:not([style*="display: none"])),
+body:has(#google-auth-gate:not([style*="display: none"])),
+html:has(.lirea-auth-overlay.open),
+body:has(.lirea-auth-overlay.open),
+html.auth-modal-active,
+body.auth-modal-active {
+  overflow: hidden !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html.lirea-locked-out::-webkit-scrollbar,
+body.lirea-locked-out::-webkit-scrollbar,
+html:has(#google-auth-gate:not([style*="display: none"]))::-webkit-scrollbar,
+body:has(#google-auth-gate:not([style*="display: none"]))::-webkit-scrollbar,
+html:has(.lirea-auth-overlay.open)::-webkit-scrollbar,
+body:has(.lirea-auth-overlay.open)::-webkit-scrollbar,
+html.auth-modal-active::-webkit-scrollbar,
+body.auth-modal-active::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
 }
