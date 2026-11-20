@@ -86,9 +86,21 @@
       position: fixed !important;
       inset: 0 !important;
       z-index: 999999 !important;
-      background: url('login-sanctuary-backdrop.jpg') center center / cover no-repeat fixed !important;
+      background-color: #EFECE6 !important;
+      background-image: url('login-sanctuary-backdrop.webp'), url('data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASogABEAPx14rlGtJ64nsAwBwCOJZQC/OBgtIr8yOIlHX2AA/pd08yHewPLltwIUV6Zt991Sqzfj8EhnNq6WY7BmTP8oQLiDQo348B7ui2/JEdiHw0r2/fJHl7wViIooAAA=') !important;
+      background-position: center center !important;
+      background-size: cover !important;
+      background-repeat: no-repeat !important;
+      background-attachment: fixed !important;
       backdrop-filter: blur(8px) !important;
       -webkit-backdrop-filter: blur(8px) !important;
+    }
+    @media (max-width: 600px) {
+      html.lirea-locked-out #google-auth-gate,
+      html.lirea-locked-out .lirea-auth-overlay,
+      .lirea-auth-overlay.open {
+        background-image: url('login-sanctuary-backdrop-mobile.webp'), url('data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASogABEAPx14rlGtJ64nsAwBwCOJZQC/OBgtIr8yOIlHX2AA/pd08yHewPLltwIUV6Zt991Sqzfj8EhnNq6WY7BmTP8oQLiDQo348B7ui2/JEdiHw0r2/fJHl7wViIooAAA=') !important;
+      }
     }
 
     html.lirea-locked-out #google-auth-gate .lirea-auth-card {
@@ -170,6 +182,11 @@
   </script>
 
   <meta charset="UTF-8">
+  <!-- High-Priority Sanctuary Backdrop & Library Image Preload (0ms Instant Load) -->
+  <link rel="preload" as="image" href="/login-sanctuary-backdrop.webp" type="image/webp" fetchpriority="high" media="(min-width: 601px)">
+  <link rel="preload" as="image" href="/login-sanctuary-backdrop-mobile.webp" type="image/webp" fetchpriority="high" media="(max-width: 600px)">
+  <link rel="preload" as="image" href="/login-library-sanctuary.webp" type="image/webp" fetchpriority="high">
+
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://checkout.razorpay.com https://cdnjs.cloudflare.com; style-src 'self' https: 'unsafe-inline'; font-src 'self' https: data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https: wss: data: blob:;">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="google-site-verification" content="do2qvKvnQQjkXM51Itsg0Hy2E__UBALdckmWtafluRU">
@@ -202,7 +219,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-seal-512.png">
   <link rel="apple-touch-icon" href="/icon-seal-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-seal-192.png">
-  <link rel="stylesheet" href="/style.css?v=mwp1nuzj">
+  <link rel="stylesheet" href="/style.css?v=mwp4qx2g">
 
   <!-- Google Play Books Structured Data Schema -->
   <script type="application/ld+json">
@@ -472,7 +489,10 @@
       <!-- RIGHT COLUMN: USER UPLOADED LIBRARY SANCTUARY IMAGE -->
       <div class="lirea-auth-visual-col">
         <div class="lirea-auth-img-wrapper">
-          <img src="login-library-sanctuary.jpg" alt="Liréa Books Library Sanctuary" class="lirea-auth-bg-img" loading="eager">
+          <picture class="lirea-auth-picture">
+            <source srcset="login-library-sanctuary.webp" type="image/webp">
+            <img src="login-library-sanctuary.jpg" alt="Liréa Books Library Sanctuary" class="lirea-auth-bg-img" loading="eager" fetchpriority="high" decoding="async">
+          </picture>
           <div class="lirea-auth-img-overlay"></div>
         </div>
       </div>

@@ -2,7 +2,7 @@
 // Liréa Service Worker (v57) — Lightning Fast Speed, Cache-First Static Assets, Whispersync Background Sync & Web Share Target
 // ========================================================
 
-const CACHE_NAME = 'lirea-sanctuary-mwp20inp';
+const CACHE_NAME = 'lirea-sanctuary-mwp4r6v7';
 const WHISPERSYNC_DB = 'lirea_whispersync_db';
 const WHISPERSYNC_STORE = 'lirea_sync_queue';
 const WHISPERSYNC_TAG = 'lirea-whispersync-queue';
@@ -10,6 +10,12 @@ const SHARE_IMPORT_DB = 'lirea_shared_imports_db';
 const SHARE_IMPORT_STORE = 'shared_files';
 
 const PRECACHE_URLS = [
+  '/login-sanctuary-backdrop.webp',
+  '/login-sanctuary-backdrop-mobile.webp',
+  '/login-library-sanctuary.webp',
+  '/icons/badge-signin.svg',
+  '/icons/badge-library.svg',
+  '/icons/badge-secure.svg',
   '/',
   '/index.html',
   '/style.css',

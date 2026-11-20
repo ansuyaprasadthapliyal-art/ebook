@@ -20682,7 +20682,12 @@ footer.blocksy-mega-footer,
 }
 
 .lirea-auth-overlay {
-  background: url('/login-sanctuary-backdrop.jpg') center center / cover no-repeat fixed !important;
+  background-color: #EFECE6 !important;
+  background-image: url('/login-sanctuary-backdrop.webp'), url('data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASogABEAPx14rlGtJ64nsAwBwCOJZQC/OBgtIr8yOIlHX2AA/pd08yHewPLltwIUV6Zt991Sqzfj8EhnNq6WY7BmTP8oQLiDQo348B7ui2/JEdiHw0r2/fJHl7wViIooAAA=') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
 }
@@ -29454,7 +29459,12 @@ html.lirea-locked-out .lirea-auth-overlay {
   position: fixed !important;
   inset: 0 !important;
   z-index: 999999 !important;
-  background: url('/login-sanctuary-backdrop.jpg') center center / cover no-repeat fixed !important;
+  background-color: #EFECE6 !important;
+  background-image: url('/login-sanctuary-backdrop.webp'), url('data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASogABEAPx14rlGtJ64nsAwBwCOJZQC/OBgtIr8yOIlHX2AA/pd08yHewPLltwIUV6Zt991Sqzfj8EhnNq6WY7BmTP8oQLiDQo348B7ui2/JEdiHw0r2/fJHl7wViIooAAA=') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
 }
@@ -30719,7 +30729,12 @@ body,
    LIRÉA AUTH GATE SANCTUARY REDESIGN & SCROLLBAR NULLIFICATION
    ======================================================== */
 .lirea-auth-overlay {
-  background: url('/login-sanctuary-backdrop.jpg') center center / cover no-repeat fixed !important;
+  background-color: #EFECE6 !important;
+  background-image: url('/login-sanctuary-backdrop.webp'), url('data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASogABEAPx14rlGtJ64nsAwBwCOJZQC/OBgtIr8yOIlHX2AA/pd08yHewPLltwIUV6Zt991Sqzfj8EhnNq6WY7BmTP8oQLiDQo348B7ui2/JEdiHw0r2/fJHl7wViIooAAA=') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
 }
@@ -30848,4 +30863,13 @@ body.auth-modal-active::-webkit-scrollbar {
   width: 0 !important;
   height: 0 !important;
   background: transparent !important;
+}
+
+
+@media (max-width: 600px) {
+  .lirea-auth-overlay,
+  html.lirea-locked-out #google-auth-gate,
+  html.lirea-locked-out .lirea-auth-overlay {
+    background-image: url('/login-sanctuary-backdrop-mobile.webp'), url('data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASogABEAPx14rlGtJ64nsAwBwCOJZQC/OBgtIr8yOIlHX2AA/pd08yHewPLltwIUV6Zt991Sqzfj8EhnNq6WY7BmTP8oQLiDQo348B7ui2/JEdiHw0r2/fJHl7wViIooAAA=') !important;
+  }
 }
