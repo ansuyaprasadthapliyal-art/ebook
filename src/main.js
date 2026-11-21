@@ -21,6 +21,10 @@ import { initMasterAdmin } from './admin/index.js';
 import { initNotifications } from './notifications/notifications.js';
 import { initHomeCategories } from './components/home-category-controller.js';
 import { initUpdateNotification } from './pwa/update-notification.js';
+import { initViewModeController } from './components/view-mode-controller.js';
+import { initSlideOverPDP } from './components/SlideOverPDP.js';
+import { initMuseumListView } from './components/MuseumListView.js';
+import { initCommandPalette } from './components/CommandPalette.js';
 
 // Lazy-load Three.js 3D Book Carousel on demand / when scrolled into view
 function lazyLoad3DCarousel() {
@@ -66,6 +70,10 @@ if (typeof document !== 'undefined') {
     initNotifications();
     initHomeCategories();
     initUpdateNotification();
+    initViewModeController();
+    initSlideOverPDP();
+    initMuseumListView();
+    initCommandPalette();
     lazyLoad3DCarousel();
     lazyLoadBookImporter();
   };

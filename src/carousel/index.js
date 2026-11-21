@@ -1,3 +1,4 @@
+import { initRotundaPlacard } from '../components/RotundaPlacard.js';
 import { ThreeDBookCarousel } from '../components/ThreeDCarousel.js';
 
 export function init3DBookCarousel() {
@@ -254,26 +255,32 @@ export function init3DBookCarousel() {
     lightIntensity: 1.2,
     shadowOpacity: 0.65,
     sheen: 0.55,
+    onCenterChange: (book, idx) => {
+      if (window.__lireaRotundaPlacard && typeof window.__lireaRotundaPlacard.updateBook === 'function') {
+        window.__lireaRotundaPlacard.updateBook(book, idx);
+      }
+    },
     onSelectBook: (book) => {
       if (book && book.id) {
-        window.__lireaNavigatingToPdp = true;
-        try {
-          sessionStorage.setItem('lirea_pdp_preview', JSON.stringify({
-            id: book.slug || book.id,
-            canonicalId: book.id,
-            title: book.title,
-            author: book.author,
-            cover: book.cover,
-            category: book.category,
-            price: book.price || (book.tier === 'free' ? 'FREE' : '₹149.00'),
-            tier: book.tier || (book.price === 'FREE' ? 'free' : 'paid')
-          }));
-        } catch (_) {}
-        const targetSlug = book.slug || book.id;
-        const targetUrl = `/book.html?id=${encodeURIComponent(targetSlug)}`;
-        console.log('[3D Carousel] Navigating to product description with instant preview:', book.title, targetUrl);
-        window.location.href = targetUrl;
-        setTimeout(() => { window.__lireaNavigatingToPdp = false; }, 3000);
+        if (typeof window.__lireaOpenSlideOverPDP === 'function') {
+          window.__lireaOpenSlideOverPDP(book);
+        } else {
+          window.__lireaNavigatingToPdp = true;
+          try {
+            sessionStorage.setItem('lirea_pdp_preview', JSON.stringify({
+              id: book.slug || book.id,
+              canonicalId: book.id,
+              title: book.title,
+              author: book.author,
+              cover: book.cover,
+              category: book.category,
+              price: book.price || (book.tier === 'free' ? 'FREE' : '₹149.00'),
+              tier: book.tier || (book.price === 'FREE' ? 'free' : 'paid')
+            }));
+          } catch (_) {}
+          const targetSlug = book.slug || book.id;
+          window.location.href = `/book.html?id=${encodeURIComponent(targetSlug)}`;
+        }
       }
     }
   });
@@ -286,4 +293,11 @@ export function init3DBookCarousel() {
 
   // Expose on window for debugging & tests
   window.__lirea3DCarousel = carousel;
+
+  // Mount Shutabug-style Rotunda Room Alcove Placard
+  initRotundaPlacard(container);
+  if (curatedBooks && curatedBooks.length > 0 && window.__lireaRotundaPlacard) {
+    window.__lireaRotundaPlacard.updateBook(curatedBooks[0], 0);
+  }
+
 }
