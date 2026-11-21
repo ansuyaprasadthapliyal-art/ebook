@@ -1,4 +1,3 @@
-import { initRotundaPlacard } from '../components/RotundaPlacard.js';
 import { ThreeDBookCarousel } from '../components/ThreeDCarousel.js';
 
 export function init3DBookCarousel() {
@@ -294,10 +293,5 @@ export function init3DBookCarousel() {
   // Expose on window for debugging & tests
   window.__lirea3DCarousel = carousel;
 
-  // Mount Shutabug-style Rotunda Room Alcove Placard
-  initRotundaPlacard(container);
-  if (curatedBooks && curatedBooks.length > 0 && window.__lireaRotundaPlacard) {
-    window.__lireaRotundaPlacard.updateBook(curatedBooks[0], 0);
-  }
 
 }

@@ -31986,3 +31986,128 @@ body.auth-modal-active::-webkit-scrollbar {
 .lirea-museum-row-price {
   color: #C49E6C !important;
 }
+
+
+/* ==========================================================================
+   LIRÉA BESTSELLERS SHOWCASE SECTION (SHUTABUG ARCHITECTURE)
+   - Embedded directly in Store Flow (#ph-bestsellers-section)
+   - Scoped View Modes: ROTUNDA | SHELVES | LIST
+   - High-Prestige Luxury Neoclassical Styling
+   ========================================================================== */
+
+.lirea-bestsellers-section {
+  position: relative;
+  background: #111113;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 64px 0 80px;
+  margin: 32px 0 48px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.lirea-bestsellers-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.lirea-bestsellers-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.lirea-bestsellers-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #C49E6C;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.lirea-bestsellers-title {
+  font-family: "Cinzel", "Playfair Display", Georgia, serif;
+  font-size: clamp(24px, 3.2vw, 36px);
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 0.02em;
+  margin: 0 0 6px;
+}
+
+.lirea-bestsellers-sub {
+  font-size: 13px;
+  color: #A1A1AA;
+  margin: 0;
+  max-width: 640px;
+}
+
+.lirea-bestsellers-stage {
+  min-height: 540px;
+  position: relative;
+}
+
+.lirea-bestseller-rotunda-stage {
+  width: 100%;
+  height: 480px;
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.lirea-bestseller-rotunda-stage:active {
+  cursor: grabbing;
+}
+
+.lirea-bestsellers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  padding: 8px 0;
+}
+
+/* Scoped View Panes */
+.lirea-bs-view-pane {
+  animation: lireaFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes lireaFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tablet & Mobile Breakpoints */
+@media (max-width: 768px) {
+  .lirea-bestsellers-section {
+    padding: 36px 0 48px;
+  }
+
+  .lirea-bestsellers-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .lirea-bestseller-rotunda-stage {
+    height: 380px;
+  }
+
+  .lirea-bestsellers-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lirea-bestsellers-grid {
+    grid-template-columns: 1fr;
+  }
+}
