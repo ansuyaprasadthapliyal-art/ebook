@@ -224,35 +224,38 @@ export class BestsellerShowcaseController {
 
         <!-- Dynamic Content Stage -->
         <div class="lirea-bestsellers-stage" id="lirea-bestsellers-stage">
-          <!-- 1. 3D ROTUNDA ROOM -->
+          <!-- 1. 3D ROTUNDA ROOM WITH AUTHENTIC FLOATING SPATIAL HUD -->
           <div class="lirea-bs-view-pane" id="lirea-bs-pane-rotunda">
-            <div id="lirea-bestseller-rotunda-stage" class="lirea-bestseller-rotunda-stage" tabindex="0" role="region" aria-label="Interactive 3D Bestseller Gallery"></div>
+            <div id="lirea-bestseller-rotunda-stage" class="lirea-bestseller-rotunda-stage" tabindex="0" role="region" aria-label="Interactive 3D Floating Bestseller Gallery"></div>
             
-            <!-- Alcove Placard: "YOU ARE WALKING PAST..." -->
-            <div class="lirea-rotunda-placard-wrap" id="lirea-bs-placard-wrap">
-              <div class="lirea-rotunda-nav-controls">
-                <button type="button" class="lirea-rotunda-arrow-btn prev" id="lirea-bs-prev-btn" aria-label="Previous Alcove">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                </button>
-                <button type="button" class="lirea-rotunda-arrow-btn next" id="lirea-bs-next-btn" aria-label="Next Alcove">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </button>
-              </div>
-              <div class="lirea-rotunda-placard-center">
+            <!-- Authentic Floating Spatial HUD Overlay (Weightless, Zero Box, Sits Over Canvas) -->
+            <div class="lirea-bs-floating-hud" id="lirea-bs-floating-hud">
+              <!-- Center Floor Placard -->
+              <div class="lirea-bs-floating-center">
                 <span class="lirea-rotunda-kicker">YOU ARE WALKING PAST</span>
-                <h3 class="lirea-rotunda-title" id="lirea-bs-active-title">The Attention Advantage</h3>
-                <div class="lirea-rotunda-meta">
-                  <span class="lirea-rotunda-author" id="lirea-bs-active-author">Shivam Thapliyal</span>
-                  <span class="lirea-rotunda-dot">•</span>
+                <h3 class="lirea-bs-floating-title" id="lirea-bs-active-title">The Attention Advantage</h3>
+                <div class="lirea-bs-floating-meta">
+                  <span id="lirea-bs-active-author">Shivam Thapliyal</span>
+                  <span class="lirea-rotunda-dot">&bull;</span>
                   <span class="lirea-rotunda-tier" id="lirea-bs-active-tier">Author Premier Edition</span>
                 </div>
-                <button type="button" class="lirea-rotunda-action-btn" id="lirea-bs-enter-btn">
+                <button type="button" class="lirea-bs-enter-pill" id="lirea-bs-enter-btn">
                   <span>ENTER THE SANCTUARY</span>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                 </button>
               </div>
-              <div class="lirea-rotunda-prompt-wrap">
-                <span class="lirea-rotunda-prompt">SCROLL OR DRAG TO ROTATE BESTSELLERS &bull; CLICK ANY BOOK TO LOOK CLOSER</span>
+
+              <!-- Lower-Right Controls & Instruction (Matching Shutabug Floor Placement) -->
+              <div class="lirea-bs-floating-controls">
+                <div class="lirea-bs-nav-arrows">
+                  <button type="button" class="lirea-rotunda-arrow-btn prev" id="lirea-bs-prev-btn" aria-label="Previous Book">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                  </button>
+                  <button type="button" class="lirea-rotunda-arrow-btn next" id="lirea-bs-next-btn" aria-label="Next Book">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </button>
+                </div>
+                <span class="lirea-bs-prompt-text">SCROLL OR DRAG TO ROTATE &bull; CLICK ANY BOOK TO LOOK CLOSER</span>
               </div>
             </div>
           </div>
@@ -394,13 +397,14 @@ export class BestsellerShowcaseController {
           bookWidth: 3.8,
           bookHeight: 5.8,
           thickness: 0.38,
-          gap: 3.5,
-          curve: 0.6,
-          baseRotation: 59,
-          offsetY: 0.25,
-          cameraZ: 13.0,
-          fov: 50,
-          tiltAngle: 2,
+          gap: 3.6,
+          curve: 1.15,
+          baseRotation: 62,
+          offsetY: 0.68,
+          cameraZ: 10.6,
+          fov: 54,
+          tiltAngle: 3,
+          floatingEffect: true,
           dragSpeed: 1.6,
           momentum: 0.92,
           autoplaySpeed: 0.45,

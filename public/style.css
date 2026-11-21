@@ -32111,3 +32111,151 @@ body.auth-modal-active::-webkit-scrollbar {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   AUTHENTIC SHUTABUG FLOATING SPATIAL HUD FOR BESTSELLERS
+   - Pure Spatial Typography (Zero Enclosing Box)
+   - Floor-anchored Placard & Chevrons
+   - Atmospheric Cylindrical Vignette
+   ========================================================================== */
+
+.lirea-bs-view-pane#lirea-bs-pane-rotunda {
+  position: relative !important;
+  width: 100% !important;
+  height: 560px !important;
+  overflow: hidden !important;
+  border-radius: 12px !important;
+}
+
+.lirea-bestseller-rotunda-stage {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  cursor: grab !important;
+  touch-action: pan-y !important;
+}
+
+.lirea-bestseller-rotunda-stage:active {
+  cursor: grabbing !important;
+}
+
+.lirea-bs-floating-hud {
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  z-index: 15 !important;
+}
+
+.lirea-bs-floating-center {
+  position: absolute !important;
+  bottom: 28px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  text-align: center !important;
+  pointer-events: auto !important;
+  z-index: 20 !important;
+  width: 100% !important;
+  max-width: 580px !important;
+  padding: 0 16px !important;
+}
+
+.lirea-bs-floating-title {
+  font-family: "Cinzel", "Playfair Display", Georgia, serif !important;
+  font-size: clamp(22px, 3.2vw, 32px) !important;
+  font-weight: 600 !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9) !important;
+  margin: 0 0 4px !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.25 !important;
+}
+
+.lirea-bs-floating-meta {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  font-size: 13px !important;
+  color: #D4D4D8 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85) !important;
+  margin-bottom: 12px !important;
+}
+
+.lirea-bs-enter-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: rgba(196, 158, 108, 0.16) !important;
+  border: 1px solid rgba(196, 158, 108, 0.45) !important;
+  color: #F5E6D3 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  padding: 10px 24px !important;
+  border-radius: 9999px !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  cursor: pointer !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+.lirea-bs-enter-pill:hover {
+  background: #C49E6C !important;
+  color: #121214 !important;
+  border-color: #C49E6C !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 26px rgba(196, 158, 108, 0.55) !important;
+}
+
+.lirea-bs-floating-controls {
+  position: absolute !important;
+  bottom: 28px !important;
+  right: 28px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 8px !important;
+  pointer-events: auto !important;
+  z-index: 20 !important;
+}
+
+.lirea-bs-nav-arrows {
+  display: flex !important;
+  gap: 10px !important;
+}
+
+.lirea-bs-prompt-text {
+  font-size: 10px !important;
+  letter-spacing: 0.14em !important;
+  color: #71717A !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 768px) {
+  .lirea-bs-view-pane#lirea-bs-pane-rotunda {
+    height: 440px !important;
+  }
+
+  .lirea-bs-floating-center {
+    bottom: 60px !important;
+  }
+
+  .lirea-bs-floating-controls {
+    bottom: 12px !important;
+    right: 50% !important;
+    transform: translateX(50%) !important;
+    align-items: center !important;
+  }
+
+  .lirea-bs-prompt-text {
+    font-size: 9px !important;
+    letter-spacing: 0.1em !important;
+  }
+}

@@ -28,6 +28,8 @@ export class ThreeDBookCarousel {
     this.curve = options.curve ?? 0.6;
     this.baseRotation = options.baseRotation ?? 59;
     this.offsetY = options.offsetY ?? 0.35;
+    this.floatingEffect = options.floatingEffect ?? false;
+    this.clock = new THREE.Clock();
 
     this.dragSpeed = options.dragSpeed ?? 1.6;
     this.momentum = options.momentum ?? 0.92;
@@ -276,13 +278,14 @@ export class ThreeDBookCarousel {
     const f = THREE.MathUtils.degToRad(this.baseRotation); // 59 deg
     const h = this.bookWidth * 0.5 * (1 - Math.cos(f));
 
+    const time = this.clock ? this.clock.getElapsedTime() : 0;
     this.bookGroups.forEach((group, n) => {
       // Relative distance r from current animated offset
       const r = ((n - this.currentOffset + l) % c + c) % c - l;
       const d = Math.abs(r);
 
       // Expanded visible frame: 7-9 books gracefully curve across the wide horizon
-      if (d > 4.6) {
+      if (d > 4.8) {
         group.visible = false;
         return;
       }
@@ -292,16 +295,32 @@ export class ThreeDBookCarousel {
       group.userData.bookMesh.position.set(0, 0, 0);
 
       const s = this.bookWidth * 1.25;
-      group.userData.shadowMesh.scale.set(s, s * 0.75, 1);
-      group.userData.shadowMesh.position.set(0, -this.bookHeight / 2 - 0.02, 0);
-
       const u = Math.sign(r) || 0;
       const p = Math.min(1, d);
       const m = -u * f * p; // Tangential Y rotation
       const g = u * (d * this.gap + h * p); // Curved X position
-      const v = -d * 0.04 * this.curve; // Receding Z depth
 
-      group.position.set(g, this.offsetY, v);
+      let floatY = 0;
+      let v = -d * 0.04 * this.curve; // Receding Z depth
+
+      if (this.floatingEffect) {
+        // Authentic Shutabug deep cylindrical rotunda curvature
+        v = - (Math.pow(d, 1.42) * 1.55 * this.curve);
+        // Weightless levitation harmonic wave
+        floatY = Math.sin(time * 1.7 + n * 0.45) * 0.16;
+        // Soft responsive shadow pulsing with levitation
+        const shadowScale = Math.max(0.65, 1.0 - floatY * 0.5);
+        group.userData.shadowMesh.scale.set(s * shadowScale, s * 0.75 * shadowScale, 1);
+        group.userData.shadowMesh.position.set(0, -this.bookHeight / 2 - 0.22, 0);
+        if (group.userData.shadowMesh.material) {
+          group.userData.shadowMesh.material.opacity = Math.max(0.12, (0.55 - floatY * 0.5) * Math.max(0, 1 - d * 0.22));
+        }
+      } else {
+        group.userData.shadowMesh.scale.set(s, s * 0.75, 1);
+        group.userData.shadowMesh.position.set(0, -this.bookHeight / 2 - 0.02, 0);
+      }
+
+      group.position.set(g, this.offsetY + floatY, v);
       group.rotation.set(0, m, 0);
     });
   }
