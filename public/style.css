@@ -32259,3 +32259,653 @@ body.auth-modal-active::-webkit-scrollbar {
     letter-spacing: 0.1em !important;
   }
 }
+
+/* ========================================================
+   2026 ARCHITECTURAL GALLERY & SPLIT PDP (EXACT VIDEO REPLICA)
+   ======================================================== */
+
+#ph-bestsellers-section {
+  position: relative !important;
+  background: #F6F6F8 !important;
+  color: #18181B !important;
+  overflow: hidden !important;
+  padding: 48px 0 60px !important;
+  border-top: 1px solid #E4E4E7 !important;
+  border-bottom: 1px solid #E4E4E7 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+.lirea-gallery-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-end !important;
+  max-width: 1320px !important;
+  margin: 0 auto 24px !important;
+  padding: 0 28px !important;
+  gap: 20px !important;
+  flex-wrap: wrap !important;
+}
+
+.lirea-gallery-eyebrow {
+  display: block !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: #71717A !important;
+  margin-bottom: 6px !important;
+}
+
+.lirea-gallery-title {
+  font-size: clamp(24px, 3.2vw, 36px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: #111113 !important;
+  margin: 0 0 6px !important;
+  line-height: 1.15 !important;
+}
+
+.lirea-gallery-sub {
+  font-size: 13px !important;
+  color: #52525B !important;
+  margin: 0 !important;
+}
+
+.lirea-gallery-view-pill {
+  display: inline-flex !important;
+  background: #ECECED !important;
+  border: 1px solid #D4D4D8 !important;
+  border-radius: 9999px !important;
+  padding: 3px !important;
+  gap: 2px !important;
+}
+
+.lirea-gallery-toggle-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  padding: 6px 14px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #71717A !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.lirea-gallery-toggle-btn.active {
+  background: #FFFFFF !important;
+  color: #111113 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* 3D Rotunda Stage */
+#lirea-bs-pane-rotunda {
+  position: relative !important;
+  width: 100% !important;
+  height: 600px !important;
+  background: #F6F6F8 !important;
+  overflow: hidden !important;
+}
+
+#lirea-bestseller-rotunda-stage {
+  width: 100% !important;
+  height: 100% !important;
+  cursor: grab !important;
+}
+
+#lirea-bestseller-rotunda-stage:active {
+  cursor: grabbing !important;
+}
+
+/* Floor Spatial HUD */
+.lirea-gallery-floor-hud {
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  z-index: 10 !important;
+}
+
+.lirea-gallery-floor-center {
+  position: absolute !important;
+  bottom: 24px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  text-align: center !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  padding: 8px 16px !important;
+  transition: transform 0.2s ease !important;
+}
+
+.lirea-gallery-floor-center:hover {
+  transform: translateX(-50%) translateY(-2px) !important;
+}
+
+.lirea-gallery-floor-title {
+  font-size: clamp(20px, 2.8vw, 30px) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: #111113 !important;
+  margin: 0 0 4px !important;
+  line-height: 1.2 !important;
+}
+
+.lirea-gallery-floor-meta {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: #71717A !important;
+}
+
+.lirea-gallery-floor-controls {
+  position: absolute !important;
+  bottom: 24px !important;
+  right: 28px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 8px !important;
+  pointer-events: auto !important;
+}
+
+.lirea-gallery-nav-arrows {
+  display: flex !important;
+  gap: 8px !important;
+}
+
+.lirea-gallery-arrow-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: #FFFFFF !important;
+  border: 1px solid #D4D4D8 !important;
+  color: #18181B !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+  transition: all 0.2s ease !important;
+}
+
+.lirea-gallery-arrow-btn:hover {
+  background: #111113 !important;
+  color: #FFFFFF !important;
+  border-color: #111113 !important;
+}
+
+.lirea-gallery-prompt-text {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #8E8E93 !important;
+}
+
+/* 50/50 Split Product Detail View (Zoom In Result) */
+.lirea-gallery-split-pdp {
+  position: absolute !important;
+  inset: 0 !important;
+  background: #FFFFFF !important;
+  z-index: 25 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(20px) !important;
+  transition: opacity 0.35s ease, transform 0.35s ease !important;
+  overflow-y: auto !important;
+  padding: 40px 32px !important;
+}
+
+.lirea-gallery-split-pdp.active {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+
+.lirea-gallery-pdp-close {
+  position: absolute !important;
+  top: 24px !important;
+  right: 28px !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: #F4F4F6 !important;
+  border: 1px solid #E4E4E7 !important;
+  color: #18181B !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  z-index: 30 !important;
+  transition: all 0.2s ease !important;
+}
+
+.lirea-gallery-pdp-close:hover {
+  background: #18181B !important;
+  color: #FFFFFF !important;
+}
+
+.lirea-gallery-pdp-container {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 56px !important;
+  max-width: 1180px !important;
+  margin: 0 auto !important;
+  align-items: center !important;
+  min-height: 100% !important;
+}
+
+.lirea-gallery-pdp-left {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px !important;
+}
+
+.lirea-gallery-pdp-artwork-frame {
+  position: relative !important;
+  max-width: 420px !important;
+  width: 100% !important;
+  background: #FAFAFC !important;
+  padding: 24px !important;
+  border: 10px solid #18181B !important;
+  border-radius: 4px !important;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15) !important;
+  transition: border-color 0.25s ease !important;
+}
+
+.lirea-gallery-pdp-artwork-frame img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1) !important;
+}
+
+.lirea-gallery-pdp-frame-options {
+  display: flex !important;
+  gap: 12px !important;
+  margin-top: 20px !important;
+}
+
+.lirea-pdp-frame-dot {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50% !important;
+  cursor: pointer !important;
+  border: 2px solid transparent !important;
+  transition: transform 0.2s ease !important;
+}
+
+.lirea-pdp-frame-dot[data-frame-color="black"] { background: #18181B !important; }
+.lirea-pdp-frame-dot[data-frame-color="white"] { background: #E5E5E8 !important; border: 1px solid #D4D4D8 !important; }
+.lirea-pdp-frame-dot[data-frame-color="oak"] { background: #C49A6C !important; }
+
+.lirea-pdp-frame-dot.active {
+  outline: 2px solid #18181B !important;
+  outline-offset: 3px !important;
+}
+
+.lirea-gallery-pdp-right {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 22px !important;
+}
+
+.lirea-gallery-pdp-title {
+  font-size: clamp(26px, 3.4vw, 38px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: uppercase !important;
+  color: #111113 !important;
+  margin: 0 0 4px !important;
+  line-height: 1.15 !important;
+}
+
+.lirea-gallery-pdp-artist {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #71717A !important;
+  margin: 0 0 12px !important;
+}
+
+.lirea-gallery-pdp-price-row {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 14px !important;
+  padding-bottom: 16px !important;
+  border-bottom: 1px solid #E4E4E7 !important;
+}
+
+.lirea-gallery-pdp-price {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #111113 !important;
+}
+
+.lirea-gallery-pdp-vat {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  color: #71717A !important;
+}
+
+.lirea-gallery-selector-label {
+  display: block !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #52525B !important;
+  margin-bottom: 8px !important;
+}
+
+.lirea-gallery-pill-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+.lirea-gallery-pill-btn {
+  background: #F4F4F6 !important;
+  border: 1px solid #E4E4E7 !important;
+  border-radius: 4px !important;
+  padding: 9px 16px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  color: #18181B !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.lirea-gallery-pill-btn.active {
+  background: #18181B !important;
+  border-color: #18181B !important;
+  color: #FFFFFF !important;
+}
+
+.lirea-gallery-add-to-bag-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  background: #111113 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 4px !important;
+  padding: 16px 24px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  margin-top: 8px !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.lirea-gallery-add-to-bag-btn:hover {
+  opacity: 0.9 !important;
+}
+
+.lirea-gallery-accordion-wrap {
+  margin-top: 10px !important;
+  border-top: 1px solid #E4E4E7 !important;
+}
+
+.lirea-gallery-accordion {
+  border-bottom: 1px solid #E4E4E7 !important;
+  padding: 12px 0 !important;
+}
+
+.lirea-gallery-accordion summary {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: #27272A !important;
+  cursor: pointer !important;
+  list-style: none !important;
+}
+
+.lirea-gallery-accordion p {
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  color: #52525B !important;
+  margin: 8px 0 0 !important;
+}
+
+/* Slide-Over Bag Drawer (YOUR BAG) */
+.lirea-gallery-bag-drawer {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10000 !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.3s ease !important;
+}
+
+.lirea-gallery-bag-drawer.open {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.lirea-gallery-bag-backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+.lirea-gallery-bag-panel {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  height: 100% !important;
+  background: #FFFFFF !important;
+  color: #111113 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.15) !important;
+  transform: translateX(100%) !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  z-index: 10001 !important;
+}
+
+.lirea-gallery-bag-drawer.open .lirea-gallery-bag-panel {
+  transform: translateX(0) !important;
+}
+
+.lirea-gallery-bag-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 24px 28px !important;
+  border-bottom: 1px solid #E4E4E7 !important;
+}
+
+.lirea-gallery-bag-heading {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  margin: 0 !important;
+  color: #111113 !important;
+}
+
+.lirea-gallery-bag-close {
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  color: #71717A !important;
+  padding: 4px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.lirea-gallery-bag-close:hover {
+  color: #111113 !important;
+}
+
+.lirea-gallery-bag-items {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 24px 28px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important;
+}
+
+.lirea-gallery-bag-empty {
+  text-align: center !important;
+  padding: 48px 0 !important;
+  color: #71717A !important;
+  font-size: 14px !important;
+}
+
+.lirea-gallery-bag-item {
+  display: flex !important;
+  gap: 16px !important;
+  padding-bottom: 20px !important;
+  border-bottom: 1px solid #F4F4F6 !important;
+}
+
+.lirea-gallery-bag-thumb {
+  width: 72px !important;
+  height: 100px !important;
+  object-fit: cover !important;
+  border-radius: 3px !important;
+  border: 1px solid #E4E4E7 !important;
+}
+
+.lirea-gallery-bag-item-info {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.lirea-gallery-bag-item-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #111113 !important;
+  margin: 0 !important;
+}
+
+.lirea-gallery-bag-item-author {
+  font-size: 12px !important;
+  color: #71717A !important;
+  margin: 0 !important;
+}
+
+.lirea-gallery-bag-item-spec {
+  font-size: 11px !important;
+  color: #8E8E93 !important;
+  text-transform: uppercase !important;
+}
+
+.lirea-gallery-bag-item-bottom {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-top: 8px !important;
+}
+
+.lirea-gallery-bag-qty {
+  display: inline-flex !important;
+  align-items: center !important;
+  border: 1px solid #D4D4D8 !important;
+  border-radius: 4px !important;
+  gap: 8px !important;
+  padding: 2px 8px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.lirea-qty-btn {
+  background: transparent !important;
+  border: none !important;
+  font-size: 14px !important;
+  cursor: pointer !important;
+  padding: 0 4px !important;
+  color: #52525B !important;
+}
+
+.lirea-gallery-bag-item-price {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #111113 !important;
+}
+
+.lirea-gallery-bag-footer {
+  padding: 24px 28px !important;
+  border-top: 1px solid #E4E4E7 !important;
+  background: #FAFAFC !important;
+}
+
+.lirea-gallery-bag-subtotal-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  color: #111113 !important;
+  margin-bottom: 6px !important;
+}
+
+.lirea-gallery-bag-tax-note {
+  font-size: 11px !important;
+  color: #71717A !important;
+  margin: 0 0 16px !important;
+}
+
+.lirea-gallery-checkout-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  background: #111113 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 4px !important;
+  padding: 16px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.lirea-gallery-checkout-btn:hover {
+  opacity: 0.9 !important;
+}
+
+@media (max-width: 768px) {
+  .lirea-gallery-pdp-container {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+  .lirea-gallery-split-pdp {
+    padding: 28px 18px !important;
+  }
+  .lirea-gallery-floor-controls {
+    bottom: 12px !important;
+    right: 50% !important;
+    transform: translateX(50%) !important;
+    align-items: center !important;
+  }
+}
