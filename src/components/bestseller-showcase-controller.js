@@ -1,24 +1,25 @@
 // ========================================================
 // Liréa Books — Bestseller Showcase Controller
 // 100% Faithful Replica of "Websites in 2026" (Shutabug Video)
-// - Architectural Curved Plaster Wall & Studio Lighting
-// - Framed Collector Masterworks along Concave Wall
-// - Frictionless Horizontal Momentum Navigation
-// - Floor Spatial Typography & Minimalist Circular Controls
-// - Seamless Camera Dolly-Zoom into 50/50 Split PDP
-// - Minimalist Slide-Over Bag Drawer (YOUR BAG)
+// - Architectural Curved Corridor Spline Engine
+// - Mouse Scroll Dolly Walk ("SCROLL OR DRAG TO WALK AROUND")
+// - Wall-Mounted Artworks with Museum Placards
+// - Floor Spatial HUD: "YOU ARE WALKING PAST [COLLECTION]"
+// - Two-Stage Inspection ("CLICK TO OPEN IT • ESC TO STEP BACK")
+// - Seamless 50/50 Split Product Detail Page
+// - Slide-Over Bag Drawer (YOUR BAG)
 // ========================================================
 
-import { ThreeDGalleryWall } from './ThreeDGalleryWall.js';
+import { ThreeDCorridorEngine } from './ThreeDCorridorEngine.js';
 
 export class BestsellerShowcaseController {
   constructor() {
     this.section = document.getElementById('ph-bestsellers-section');
-    this.gallery = null;
+    this.corridor = null;
     this.books = this.getBestsellerBooks();
     this.currentMode = window.innerWidth <= 768 ? 'shelves' : 'rotunda';
     this.currentIndex = 0;
-    this.isGalleryInitialized = false;
+    this.isCorridorInitialized = false;
     this.selectedBook = null;
     this.selectedFormat = 'FRAMED PRINT';
     this.selectedSize = '50 x 70 CM';
@@ -189,7 +190,7 @@ export class BestsellerShowcaseController {
 
     this.renderContainer();
     this.bindSwitcherEvents();
-    this.bindGalleryEvents();
+    this.bindCorridorControls();
     this.bindPDPEvents();
     this.bindBagEvents();
     this.setMode(this.currentMode);
@@ -209,7 +210,7 @@ export class BestsellerShowcaseController {
   renderContainer() {
     this.section.innerHTML = `
       <div class="lirea-bestsellers-inner">
-        <!-- Minimalist Architectural Gallery Header -->
+        <!-- Minimalist Architectural Gallery Header (Matching Video Top Header) -->
         <div class="lirea-bestsellers-header lirea-gallery-header">
           <div class="lirea-bestsellers-header-left">
             <span class="lirea-gallery-eyebrow">EXHIBITION 01 • LIRÉA MASTERWORK CANON</span>
@@ -237,20 +238,23 @@ export class BestsellerShowcaseController {
 
         <!-- Dynamic Content Stage -->
         <div class="lirea-bestsellers-stage" id="lirea-bestsellers-stage">
-          <!-- 1. 2026 ARCHITECTURAL GALLERY ROOM -->
+          <!-- 1. 2026 ARCHITECTURAL CORRIDOR WALK -->
           <div class="lirea-bs-view-pane" id="lirea-bs-pane-rotunda">
-            <!-- 3D Canvas Stage -->
-            <div id="lirea-bestseller-rotunda-stage" class="lirea-bestseller-rotunda-stage" tabindex="0" role="region" aria-label="Interactive 3D Architectural Exhibition Wall"></div>
+            <!-- 3D Corridor Canvas Stage -->
+            <div id="lirea-bestseller-rotunda-stage" class="lirea-bestseller-rotunda-stage" tabindex="0" role="region" aria-label="Interactive 3D Architectural Exhibition Corridor"></div>
             
-            <!-- Floor Spatial HUD (Zero Box, Pure Floor Typography) -->
+            <!-- Floor Spatial HUD (Zero Box, Exact Video Floor Placement) -->
             <div class="lirea-gallery-floor-hud" id="lirea-gallery-floor-hud">
-              <!-- Center Floor Placard -->
-              <div class="lirea-gallery-floor-center" id="lirea-gallery-floor-center">
+              <!-- Center Floor Placard: "YOU ARE WALKING PAST [TITLE]" -->
+              <div class="lirea-gallery-floor-center" id="lirea-gallery-floor-center" title="Click to inspect this artwork">
+                <span class="lirea-gallery-walking-kicker">YOU ARE WALKING PAST</span>
                 <h3 class="lirea-gallery-floor-title" id="lirea-gallery-active-title">The Attention Advantage</h3>
-                <div class="lirea-gallery-floor-meta" id="lirea-gallery-active-author">Shivam Thapliyal &bull; Author Premier Edition</div>
+                <div class="lirea-gallery-floor-link" id="lirea-gallery-enter-link">
+                  <span>ENTER THE COLLECTION &rarr;</span>
+                </div>
               </div>
 
-              <!-- Lower-Right Navigation Arrows & Guidance -->
+              <!-- Lower-Right Navigation Arrows & Adaptive Guidance Prompt -->
               <div class="lirea-gallery-floor-controls">
                 <div class="lirea-gallery-nav-arrows">
                   <button type="button" class="lirea-gallery-arrow-btn prev" id="lirea-gallery-prev-btn" aria-label="Previous Artwork">
@@ -260,7 +264,9 @@ export class BestsellerShowcaseController {
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                   </button>
                 </div>
-                <span class="lirea-gallery-prompt-text">SCROLL OR DRAG TO ROTATE &bull; CLICK ANY ARTWORK TO INSPECT</span>
+                <span class="lirea-gallery-prompt-text" id="lirea-gallery-prompt-text">
+                  SCROLL OR DRAG TO WALK AROUND &bull; CLICK A PAINTING TO LOOK CLOSER
+                </span>
               </div>
             </div>
 
@@ -477,69 +483,89 @@ export class BestsellerShowcaseController {
     if (paneList) paneList.style.display = mode === 'list' ? 'block' : 'none';
 
     if (mode === 'rotunda') {
-      this.initOrResizeGallery();
+      this.initOrResizeCorridor();
     }
   }
 
-  initOrResizeGallery() {
+  initOrResizeCorridor() {
     const stage = document.getElementById('lirea-bestseller-rotunda-stage');
     if (!stage) return;
 
-    if (!this.isGalleryInitialized) {
-      this.isGalleryInitialized = true;
+    if (!this.isCorridorInitialized) {
+      this.isCorridorInitialized = true;
       try {
-        this.gallery = new ThreeDGalleryWall(stage, {
+        this.corridor = new ThreeDCorridorEngine(stage, {
           books: this.books,
-          wallRadius: 16,
-          wallHeight: 10,
-          frameWidth: 3.4,
-          frameHeight: 4.8,
-          angularGap: 0.32,
-          cameraZ: 10.8,
-          fov: 52,
-          onCenterChange: (book) => {
-            this.updateFloorPlacard(book);
+          onProximityChange: (book, idx, isFocused) => {
+            this.updateFloorPlacard(book, isFocused);
           },
-          onSelectPiece: (book) => {
+          onFocusPiece: (book, idx) => {
+            this.updateFloorPlacard(book, true);
+            this.updateInstructionPrompt(true);
+          },
+          onOpenPiece: (book, idx) => {
             this.openSplitPDP(book);
+          },
+          onStepBack: () => {
+            this.updateInstructionPrompt(false);
           }
         });
       } catch (err) {
-        console.error('Failed to init ThreeDGalleryWall:', err);
+        console.error('Failed to init ThreeDCorridorEngine:', err);
       }
     }
   }
 
-  updateFloorPlacard(book) {
+  updateFloorPlacard(book, isFocused) {
     if (!book) return;
     const titleEl = document.getElementById('lirea-gallery-active-title');
-    const authorEl = document.getElementById('lirea-gallery-active-author');
+    const linkEl = document.getElementById('lirea-gallery-enter-link');
+
     if (titleEl) titleEl.innerText = book.title;
-    if (authorEl) authorEl.innerHTML = `${book.author} &bull; ${book.tierLabel}`;
+    if (linkEl) {
+      linkEl.innerHTML = isFocused ? '<span>CLICK TO OPEN IT &rarr;</span>' : '<span>ENTER THE COLLECTION &rarr;</span>';
+    }
   }
 
-  bindGalleryEvents() {
+  updateInstructionPrompt(isFocused) {
+    const promptEl = document.getElementById('lirea-gallery-prompt-text');
+    if (!promptEl) return;
+    if (isFocused) {
+      promptEl.innerHTML = 'CLICK THE PAINTING TO OPEN IT &bull; ESC OR CLICK AWAY TO STEP BACK';
+    } else {
+      promptEl.innerHTML = 'SCROLL OR DRAG TO WALK AROUND &bull; CLICK A PAINTING TO LOOK CLOSER';
+    }
+  }
+
+  bindCorridorControls() {
     const prevBtn = document.getElementById('lirea-gallery-prev-btn');
     const nextBtn = document.getElementById('lirea-gallery-next-btn');
 
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
-        if (this.gallery) this.gallery.prev();
+        if (this.corridor) this.corridor.prev();
       });
     }
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        if (this.gallery) this.gallery.next();
+        if (this.corridor) this.corridor.next();
       });
     }
 
-    // Clicking floor placard also triggers zoom into active book
+    // Clicking floor placard focuses or opens active book
     const centerFloor = document.getElementById('lirea-gallery-floor-center');
     if (centerFloor) {
       centerFloor.addEventListener('click', () => {
-        if (this.gallery) {
-          const idx = this.gallery.getCurrentCenterIndex();
-          this.gallery.triggerSelectPiece(idx);
+        if (this.corridor) {
+          if (this.corridor.isFocused) {
+            const idx = this.corridor.focusedIndex;
+            if (this.books[idx]) {
+              this.openSplitPDP(this.books[idx]);
+            }
+          } else {
+            const nearestIdx = this.corridor.getNearestArtworkIndex();
+            this.corridor.focusOnPiece(nearestIdx);
+          }
         }
       });
     }
@@ -586,8 +612,8 @@ export class BestsellerShowcaseController {
     pdp.classList.remove('active');
     pdp.setAttribute('aria-hidden', 'true');
 
-    if (this.gallery) {
-      this.gallery.zoomOut();
+    if (this.corridor) {
+      this.corridor.stepBack();
     }
   }
 
@@ -703,7 +729,6 @@ export class BestsellerShowcaseController {
       </div>
     `).join('');
 
-    // Estimate subtotal
     let subtotal = 0;
     this.bagItems.forEach(item => {
       const num = parseInt(item.book.price.replace(/[^\d]/g, ''), 10) || 0;
@@ -773,4 +798,3 @@ export function initBestsellerShowcase() {
   }
   return null;
 }
-

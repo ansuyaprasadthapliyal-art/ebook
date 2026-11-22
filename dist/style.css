@@ -32909,3 +32909,32 @@ body.auth-modal-active::-webkit-scrollbar {
     align-items: center !important;
   }
 }
+
+.lirea-gallery-walking-kicker {
+  display: block !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: #71717A !important;
+  margin-bottom: 4px !important;
+}
+
+.lirea-gallery-floor-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #18181B !important;
+  border-bottom: 1px solid rgba(24, 24, 27, 0.4) !important;
+  padding-bottom: 2px !important;
+  margin-top: 4px !important;
+  transition: all 0.2s ease !important;
+}
+
+.lirea-gallery-floor-link:hover {
+  border-bottom-color: #18181B !important;
+  transform: translateY(-1px) !important;
+}
