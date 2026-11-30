@@ -1,0 +1,455 @@
+/* Liréa Digital eBook Full-Page PDP — Mobile Video Pattern + Tablet/Laptop Full-Page Split */
+.lirea-pdp-overlay {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 890;
+  display: none;
+  flex-direction: column;
+  background: #faf8f3;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #111110;
+}
+.lirea-pdp-overlay.is-open {
+  display: flex;
+}
+.lirea-pdp-sheet {
+  position: relative;
+  width: 100%;
+  min-height: calc(100dvh - 64px);
+  background: #faf8f3;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+}
+.lirea-pdp-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 28px;
+  border-bottom: 1px solid rgba(17, 17, 16, 0.08);
+  background: rgba(250, 248, 243, 0.96);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  flex-shrink: 0;
+}
+.lirea-pdp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(17, 17, 16, 0.12);
+  background: #ffffff;
+  color: #111110;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lirea-pdp-back:hover { background: #f0ece3; }
+.lirea-pdp-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lirea-pdp-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(17, 17, 16, 0.12);
+  background: #ffffff;
+  color: #111110;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.lirea-pdp-body {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+  gap: 28px;
+  align-items: start;
+  flex: 1;
+}
+/* LEFT: Visual Stage */
+.lirea-pdp-visual {
+  position: sticky;
+  top: 72px;
+  padding: 28px;
+  border-radius: 18px;
+  background: #f1ede4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 460px;
+}
+.lirea-pdp-thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.lirea-pdp-thumb {
+  width: 52px;
+  height: 64px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: #ffffff;
+  padding: 3px;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #3f3e3a;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.lirea-pdp-thumb.is-active {
+  border-color: #111110;
+}
+.lirea-pdp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.lirea-pdp-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+  min-height: 340px;
+}
+.lirea-pdp-cover-card {
+  position: relative;
+  max-width: 280px;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 22px 44px rgba(17, 17, 16, 0.24), -6px 0 0 rgba(17, 17, 16, 0.1);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  background: #fff;
+}
+.lirea-pdp-cover-card.is-3d {
+  transform: rotateY(-18deg) rotateX(4deg) scale(1.02);
+  box-shadow: 18px 26px 50px rgba(17, 17, 16, 0.32), -10px 0 0 #262523;
+}
+.lirea-pdp-cover-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 410px;
+  object-fit: cover;
+}
+.lirea-pdp-sample-box {
+  display: none;
+  max-width: 310px;
+  width: 100%;
+  background: #fffdf8;
+  border: 1px solid rgba(17, 17, 16, 0.12);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+  font-family: Georgia, serif;
+  line-height: 1.6;
+  font-size: 14px;
+  color: #242320;
+  white-space: pre-line;
+}
+.lirea-pdp-stage.show-sample .lirea-pdp-cover-card { display: none; }
+.lirea-pdp-stage.show-sample .lirea-pdp-sample-box { display: block; }
+.lirea-pdp-float-actions {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lirea-pdp-icon-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(17, 17, 16, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  color: #111110;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.lirea-pdp-icon-circle.is-saved {
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+/* RIGHT: Details & Quick Cards */
+.lirea-pdp-details {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lirea-pdp-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lirea-pdp-author {
+  font-size: 13px;
+  font-weight: 600;
+  color: #5c5a54;
+}
+.lirea-pdp-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111110;
+}
+.lirea-pdp-rating .star { color: #d97706; }
+.lirea-pdp-rating .count { color: #6e6c66; font-weight: 400; }
+.lirea-pdp-title {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111110;
+}
+/* 3 Quick Digital Spec Cards */
+.lirea-pdp-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.lirea-pdp-spec-card {
+  background: #ffffff;
+  border: 1px solid rgba(17, 17, 16, 0.1);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.lirea-pdp-spec-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #706d66;
+}
+.lirea-pdp-spec-val {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111110;
+}
+.lirea-pdp-spec-sub {
+  font-size: 11px;
+  color: #6e6c66;
+}
+/* Device Sync Strip */
+.lirea-pdp-sync-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #f0ece3;
+  font-size: 12.5px;
+  color: #2f2e2a;
+}
+.lirea-pdp-sample-link {
+  border: 0;
+  background: transparent;
+  color: #0284c7;
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+/* Editions */
+.lirea-pdp-editions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.lirea-pdp-edition-btn {
+  text-align: left;
+  padding: 10px 11px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(17, 17, 16, 0.12);
+  background: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lirea-pdp-edition-btn.is-active {
+  border-color: #111110;
+  background: #f5f2ea;
+}
+.lirea-pdp-edition-name { font-size: 12.5px; font-weight: 700; color: #111110; }
+.lirea-pdp-edition-meta { font-size: 11px; color: #6e6c66; }
+
+/* Price + One-Tap Action Dock */
+.lirea-pdp-cta-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+}
+.lirea-pdp-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.lirea-pdp-price {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #111110;
+}
+.lirea-pdp-instant-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: #15803d;
+  background: #dcfce7;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.lirea-pdp-cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.lirea-pdp-btn-bag {
+  height: 46px;
+  border-radius: 999px;
+  border: 1.5px solid #111110;
+  background: #ffd814;
+  color: #111110;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lirea-pdp-btn-buy {
+  height: 46px;
+  border-radius: 999px;
+  border: 0;
+  background: #111110;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lirea-pdp-btn-bag:hover { filter: brightness(0.96); }
+.lirea-pdp-btn-buy:hover { background: #292825; }
+
+/* Accordions */
+.lirea-pdp-accordions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+.lirea-pdp-acc {
+  border: 1px solid rgba(17, 17, 16, 0.1);
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 10px 14px;
+}
+.lirea-pdp-acc summary {
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.lirea-pdp-acc-body {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #4a4945;
+}
+
+/* Tablet (768px - 1024px) */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .lirea-pdp-sheet { width: 96vw; }
+  .lirea-pdp-body { grid-template-columns: 44% 56%; }
+  .lirea-pdp-visual { padding: 16px; gap: 10px; }
+  .lirea-pdp-details { padding: 18px 20px; }
+}
+
+/* Mobile (< 768px) — Exact Video Pattern (Everything Scannable on First Screen) */
+@media (max-width: 767px) {
+  .lirea-pdp-overlay {
+    top: 0;
+    z-index: 1000;
+  }
+  .lirea-pdp-sheet {
+    width: 100vw;
+    min-height: 100dvh;
+    border-radius: 0;
+    border: 0;
+  }
+  .lirea-pdp-header { padding: 10px 14px; }
+  .lirea-pdp-body {
+    grid-template-columns: 1fr;
+    padding: 0 0 calc(20px + env(safe-area-inset-bottom));
+    gap: 0;
+  }
+  .lirea-pdp-visual {
+    position: relative;
+    top: 0;
+    border-radius: 0;
+    min-height: 235px;
+    padding: 14px 14px 12px;
+    gap: 10px;
+  }
+  .lirea-pdp-stage { min-height: 210px; }
+  .lirea-pdp-cover-card { max-width: 148px; }
+  .lirea-pdp-cover-card img { max-height: 210px; }
+  .lirea-pdp-thumb { width: 44px; height: 52px; font-size: 10px; }
+  .lirea-pdp-float-actions { top: 8px; right: 8px; }
+  .lirea-pdp-details {
+    padding: 14px 16px 20px;
+    gap: 10px;
+  }
+  .lirea-pdp-title { font-size: 20px; }
+  .lirea-pdp-spec-grid { gap: 7px; }
+  .lirea-pdp-spec-card { padding: 8px 9px; }
+  .lirea-pdp-spec-val { font-size: 12.5px; }
+  .lirea-pdp-editions { gap: 6px; }
+  .lirea-pdp-edition-btn { padding: 8px; }
+  .lirea-pdp-price { font-size: 22px; }
+  .lirea-pdp-btn-bag, .lirea-pdp-btn-buy { height: 42px; font-size: 13.5px; }
+}

@@ -15,6 +15,14 @@ import { ThreeDCorridorEngine } from './ThreeDCorridorEngine.js';
 export class BestsellerShowcaseController {
   constructor() {
     this.section = document.getElementById('ph-bestsellers-section');
+    const navBtn = document.getElementById('nav-bestsellers-btn');
+    if (navBtn) {
+      navBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.href = '/bestsellers';
+      });
+    }
+    if (!this.section) return;
     this.corridor = null;
     this.books = this.getBestsellerBooks();
     this.currentMode = window.innerWidth <= 768 ? 'shelves' : 'rotunda';

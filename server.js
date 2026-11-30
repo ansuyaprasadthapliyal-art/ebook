@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import fs from 'fs';
 import crypto from 'crypto';
+import zlib from 'zlib';
 import { fileURLToPath } from 'url';
 import { createRazorpayOrder, verifyRazorpaySignature } from './api/razorpay-service.js';
 import { calculateAuthoritativeAmount } from './api/price-authority.js';
@@ -75,6 +76,63 @@ app.use(cors({
   credentials: true
 }));
 app.use(express.json());
+
+// Lightweight In-Memory Rate Limiter for /api/* (120 req/min per IP)
+const apiRateBuckets = new Map();
+setInterval(() => {
+  const now = Date.now();
+  for (const [ip, b] of apiRateBuckets) {
+    if (now > b.resetAt) apiRateBuckets.delete(ip);
+  }
+}, 60_000).unref();
+
+app.use('/api/', (req, res, next) => {
+  const ip = req.ip || req.socket?.remoteAddress || 'unknown';
+  const now = Date.now();
+  let bucket = apiRateBuckets.get(ip);
+  if (!bucket || now > bucket.resetAt) {
+    bucket = { count: 0, resetAt: now + 60_000 };
+    apiRateBuckets.set(ip, bucket);
+  }
+  bucket.count += 1;
+  if (bucket.count > 120) {
+    return res.status(429).json({ error: 'Too many requests, please slow down.' });
+  }
+  next();
+});
+
+// Lightweight Gzip Compression for JSON/Text responses
+app.use((req, res, next) => {
+  const acceptGz = (req.headers['accept-encoding'] || '').includes('gzip');
+  if (!acceptGz) return next();
+  const origJson = res.json.bind(res);
+  res.json = (body) => {
+    const raw = Buffer.from(JSON.stringify(body));
+    if (raw.length < 512) return origJson(body);
+    res.setHeader('Content-Encoding', 'gzip');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Vary', 'Accept-Encoding');
+    return res.send(zlib.gzipSync(raw, { level: 6 }));
+  };
+  next();
+});
+
+// Batched Async Telemetry Buffer (flushes every 5s + on shutdown)
+const telemetryQueue = [];
+function flushTelemetryBatch(sync = false) {
+  if (telemetryQueue.length === 0) return;
+  const batch = telemetryQueue.splice(0, telemetryQueue.length);
+  const logLine = batch.map(item => JSON.stringify(item)).join('\n') + '\n';
+  const logPath = path.resolve(__dirname, 'telemetry_batch.ndjson');
+  if (sync) {
+    try { fs.appendFileSync(logPath, logLine); } catch {}
+  } else {
+    fs.appendFile(logPath, logLine, () => {});
+  }
+}
+setInterval(() => flushTelemetryBatch(false), 5000).unref();
+process.on('SIGINT', () => { flushTelemetryBatch(true); process.exit(0); });
+process.on('SIGTERM', () => { flushTelemetryBatch(true); process.exit(0); });
 
 
 /* ========================================================
@@ -654,7 +712,33 @@ app.post('/api/verify-payment', (req, res) => {
 });
 
 /* ========================================================
-   6. STATIC ASSET SERVING (Public Storefront)
+   6. DEDICATED /bestsellers 3D GALLERY ROUTE + ASSETS
+   ======================================================== */
+const shutabugRoot = path.resolve(__dirname, 'shutabug_site');
+if (fs.existsSync(shutabugRoot)) {
+  app.get('/site.webmanifest', (req, res) => {
+    res.type('application/manifest+json').json({
+      name: 'Liréa Books Gallery',
+      short_name: 'Liréa',
+      start_url: '/bestsellers',
+      display: 'standalone'
+    });
+  });
+  app.get('/api/pricing/fx-rates', (req, res) => {
+    res.json({ rates: { USD: 1, GBP: 0.79, EUR: 0.92, NGN: 1550, INR: 84, ZAR: 18, KES: 129, SAR: 3.75, CAD: 1.38 } });
+  });
+  app.use('/_next', express.static(path.join(shutabugRoot, '_next'), { maxAge: '365d', immutable: true }));
+  app.use('/covers', express.static(path.join(shutabugRoot, 'covers'), { maxAge: '365d', immutable: true }));
+  app.get(['/books_meta.json', '/ebook_pdp.css', '/ebook_pdp.js'], (req, res) => {
+    res.sendFile(path.join(shutabugRoot, req.path));
+  });
+  app.get(['/bestsellers', '/bestsellers/', '/shop/prints/*'], (req, res) => {
+    res.sendFile(path.join(shutabugRoot, 'index.html'));
+  });
+}
+
+/* ========================================================
+   7. STATIC ASSET SERVING (Public Storefront)
    ======================================================== */
 app.use(express.static(path.resolve(__dirname, 'public')));
 app.use(express.static(path.resolve(__dirname, 'dist')));

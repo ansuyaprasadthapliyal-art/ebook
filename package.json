@@ -9,6 +9,7 @@
     "start": "node server.js",
     "prebuild": "node scripts/sync_assets.cjs",
     "build": "vite build",
+    "postbuild": "node scripts/sync_bestsellers_to_dist.cjs",
     "preview": "vite preview",
     "supabase": "supabase"
   },
