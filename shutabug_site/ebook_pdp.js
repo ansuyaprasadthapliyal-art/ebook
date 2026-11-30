@@ -3,6 +3,7 @@
   var activeBook = null;
   var selectedEdition = 'ebook';
   var bagCount = 0;
+  var galleryBasePath = window.location.pathname.indexOf('/shop/prints/') === 0 ? '/bestsellers' : (window.location.pathname || '/bestsellers');
 
   function loadMeta() {
     if (booksMeta) return Promise.resolve(booksMeta);
@@ -208,10 +209,12 @@
       });
 
       updatePriceDisplay();
+      document.title = book.title + ' — Liréa Books';
       overlay.classList.add('is-open');
       overlay.setAttribute('aria-hidden', 'false');
-      if (pushHistory && window.location.pathname !== path) {
-        history.pushState({ lireaPdp: path }, '', path);
+      if (pushHistory) {
+        var slug = path.split('/').filter(Boolean).pop() || 'book';
+        history.pushState({ lireaPdp: path }, '', galleryBasePath + '?book=' + encodeURIComponent(slug));
       }
     });
   }
@@ -221,8 +224,9 @@
     if (!overlay || !overlay.classList.contains('is-open')) return;
     overlay.classList.remove('is-open');
     overlay.setAttribute('aria-hidden', 'true');
-    if (window.location.pathname.indexOf('/shop/prints/') === 0) {
-      history.pushState({}, '', '/');
+    document.title = 'Bestsellers — Liréa Books';
+    if (window.location.search.indexOf('book=') !== -1 || window.location.pathname.indexOf('/shop/prints/') === 0) {
+      history.pushState({}, '', galleryBasePath || '/bestsellers');
     }
   }
 

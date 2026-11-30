@@ -7,7 +7,7 @@ A.finished.finally(function(){document.__reactViewTransition===A&&(document.__re
 <script>
 try{document.documentElement.dataset.view="gallery";for(var k in localStorage){if(localStorage.getItem(k)==="list")localStorage.setItem(k,"gallery");}}catch(e){}
 (function(){
-  function mountLirea(){
+  function mountLirea(){document.title="Bestsellers — Liréa Books";
     if(!document.querySelector('link[href="/ebook_pdp.css"]')){
       var l=document.createElement('link');l.rel='stylesheet';l.href='/ebook_pdp.css';document.head.appendChild(l);
     }
