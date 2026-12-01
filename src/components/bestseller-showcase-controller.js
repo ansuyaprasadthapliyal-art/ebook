@@ -19,7 +19,7 @@ export class BestsellerShowcaseController {
     if (navBtn) {
       navBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        window.location.href = '/bestsellers';
+        window.location.href = '/?bestsellers';
       });
     }
     if (!this.section) return;

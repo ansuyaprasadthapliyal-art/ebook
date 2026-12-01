@@ -1,9 +1,35 @@
 <!DOCTYPE html>
 <html lang="en" data-app-theme="paper-haven">
 <head>
+  <!-- Liréa /?bestsellers Seamless 3D Gallery Loader -->
+  <script>
+    (function() {
+      try {
+        if (new URLSearchParams(window.location.search).has('bestsellers')) {
+          window.__lireaBestsellersQueryMode = true;
+          document.documentElement.style.visibility = 'hidden';
+          fetch('/bestsellers/index.html', { cache: 'no-cache' })
+            .then(function(r) {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.text();
+            })
+            .then(function(html) {
+              document.open();
+              document.write(html);
+              document.close();
+            })
+            .catch(function() {
+              window.location.replace('/bestsellers');
+            });
+          return;
+        }
+      } catch (e) {}
+    })();
+  </script>
   <!-- Liréa Instant Anti-FOUC Mandatory Auth Lockdown Guard -->
   <script>
     (function() {
+      if (window.__lireaBestsellersQueryMode) return;
       try {
         var isAuthed = false;
         var activeGoogle = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
@@ -271,7 +297,7 @@
     })();
   </script>
 
-  <script type="module" crossorigin src="/assets/main-CFW6pVMN.js"></script>
+  <script type="module" crossorigin src="/assets/main-BGU-0HrE.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/anti-inspect-DQFn9kGw.js">
   <link rel="modulepreload" crossorigin href="/assets/audio-controller-DTD3OG2r.js">

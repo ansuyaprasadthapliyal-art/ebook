@@ -3,7 +3,10 @@
   var activeBook = null;
   var selectedEdition = 'ebook';
   var bagCount = 0;
-  var galleryBasePath = window.location.pathname.indexOf('/shop/prints/') === 0 ? '/bestsellers' : (window.location.pathname || '/bestsellers');
+  var isQueryGallery = window.location.search.indexOf('bestsellers') !== -1;
+  var galleryBasePath = isQueryGallery
+    ? '/?bestsellers'
+    : (window.location.pathname.indexOf('/shop/prints/') === 0 ? '/bestsellers' : (window.location.pathname || '/bestsellers'));
 
   function loadMeta() {
     if (booksMeta) return Promise.resolve(booksMeta);
@@ -214,7 +217,8 @@
       overlay.setAttribute('aria-hidden', 'false');
       if (pushHistory) {
         var slug = path.split('/').filter(Boolean).pop() || 'book';
-        history.pushState({ lireaPdp: path }, '', galleryBasePath + '?book=' + encodeURIComponent(slug));
+        var sep = galleryBasePath.indexOf('?') !== -1 ? '&' : '?';
+        history.pushState({ lireaPdp: path }, '', galleryBasePath + sep + 'book=' + encodeURIComponent(slug));
       }
     });
   }
