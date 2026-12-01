@@ -10297,8 +10297,7 @@ function bindUIEvents() {
   if (bestsellersNavBtn) {
     bestsellersNavBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      const target = document.getElementById('ph-bestsellers-section') || document.getElementById('ph-bestsellers-100-section') || document.getElementById('ph-paid-books-section');
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.location.href = '/?bestsellers';
     });
   }
 

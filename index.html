@@ -5,7 +5,8 @@
   <script>
     (function() {
       try {
-        if (new URLSearchParams(window.location.search).has('bestsellers')) {
+        var _bsParams = new URLSearchParams(window.location.search);
+        if (_bsParams.has('bestsellers') || _bsParams.get('view') === 'bestsellers') {
           window.__lireaBestsellersQueryMode = true;
           document.documentElement.style.visibility = 'hidden';
           fetch('/bestsellers/index.html', { cache: 'no-cache' })

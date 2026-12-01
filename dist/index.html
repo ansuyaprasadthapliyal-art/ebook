@@ -5,7 +5,8 @@
   <script>
     (function() {
       try {
-        if (new URLSearchParams(window.location.search).has('bestsellers')) {
+        var _bsParams = new URLSearchParams(window.location.search);
+        if (_bsParams.has('bestsellers') || _bsParams.get('view') === 'bestsellers') {
           window.__lireaBestsellersQueryMode = true;
           document.documentElement.style.visibility = 'hidden';
           fetch('/bestsellers/index.html', { cache: 'no-cache' })
@@ -297,7 +298,7 @@
     })();
   </script>
 
-  <script type="module" crossorigin src="/assets/main-BGU-0HrE.js"></script>
+  <script type="module" crossorigin src="/assets/main-Q8uKQeFG.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/anti-inspect-DQFn9kGw.js">
   <link rel="modulepreload" crossorigin href="/assets/audio-controller-DTD3OG2r.js">

@@ -1036,20 +1036,12 @@
         });
       }
 
-      // Topbar Bestsellers & My Library without page refresh
+      // Topbar Bestsellers -> dedicated 3D Gallery
       var navBestsellers = document.getElementById('nav-bestsellers-btn');
       if (navBestsellers) {
         navBestsellers.addEventListener('click', function(e) {
           e.preventDefault();
-          currentFilter = 'all';
-          currentSort = 'rating';
-          searchQuery = 'bestseller';
-          displayedCount = PAGE_SIZE;
-          var sInp = document.getElementById('browse-search-input');
-          if (sInp) sInp.value = 'bestseller';
-          renderBooks();
-          var mainGrid = document.getElementById('browse-books-grid');
-          if (mainGrid) mainGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          window.location.href = '/?bestsellers';
         });
       }
 
