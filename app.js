@@ -388,7 +388,9 @@ function initVideoPlayer() {
 
   // Allow intro video to play continuously to completion without abort timers
   introVideo.addEventListener('playing', () => {
-    document.body.classList.add('intro-playing');
+    if (isIntroActive) {
+      document.body.classList.add('intro-playing');
+    }
   });
 }
 
@@ -423,7 +425,8 @@ function isUserAuthenticated() {
 window.isUserAuthenticated = isUserAuthenticated;
 
 function finishIntro(instant = false) {
-  document.body.classList.remove('intro-playing');
+  document.body.classList.remove('intro-playing', 'auth-modal-open');
+  document.documentElement.classList.remove('intro-playing');
   if (!isIntroActive) return;
   isIntroActive = false;
 

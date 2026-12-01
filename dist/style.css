@@ -168,7 +168,8 @@ body {
   color: var(--text-primary);
   min-height: 100vh;
   min-height: 100dvh;
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -9366,7 +9367,7 @@ body.reader-active::-webkit-scrollbar,
 html, body {
   width: 100%;
   max-width: 100vw;
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
   -webkit-text-size-adjust: 100%;
   box-sizing: border-box;
 }
@@ -27866,7 +27867,13 @@ header.ph-navbar,
 
 html, body {
   max-width: 100vw !important;
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
+}
+html {
+  overflow-y: auto;
+}
+body:not(.intro-playing) {
+  overflow-y: visible !important;
 }
 
 /* 1. Universal Header & Navigation Adaptations */
