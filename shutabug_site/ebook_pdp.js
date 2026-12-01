@@ -3,10 +3,25 @@
   var activeBook = null;
   var selectedEdition = 'ebook';
   var bagCount = 0;
-  var isQueryGallery = window.location.search.indexOf('bestsellers') !== -1;
+  var isEmbedded = false;
+  try { isEmbedded = window.self !== window.top || window.location.search.indexOf('embedded=1') !== -1; } catch (e) {}
+  var isQueryGallery = isEmbedded || window.location.search.indexOf('bestsellers') !== -1;
   var galleryBasePath = isQueryGallery
     ? '/?bestsellers'
     : (window.location.pathname.indexOf('/shop/prints/') === 0 ? '/bestsellers' : (window.location.pathname || '/bestsellers'));
+  function setTabTitle(t) {
+    document.title = t;
+    if (isEmbedded) { try { window.parent.document.title = t; } catch (e) {} }
+  }
+  function pushGalleryUrl(url) {
+    try {
+      if (isEmbedded && window.parent && window.parent.history) {
+        window.parent.history.pushState({ lireaPdp: url }, '', url);
+      } else {
+        history.pushState({ lireaPdp: url }, '', url);
+      }
+    } catch (e) {}
+  }
 
   function loadMeta() {
     if (booksMeta) return Promise.resolve(booksMeta);
@@ -212,13 +227,13 @@
       });
 
       updatePriceDisplay();
-      document.title = book.title + ' — Liréa Books';
+      setTabTitle(book.title + ' — Liréa Books');
       overlay.classList.add('is-open');
       overlay.setAttribute('aria-hidden', 'false');
       if (pushHistory) {
         var slug = path.split('/').filter(Boolean).pop() || 'book';
         var sep = galleryBasePath.indexOf('?') !== -1 ? '&' : '?';
-        history.pushState({ lireaPdp: path }, '', galleryBasePath + sep + 'book=' + encodeURIComponent(slug));
+        pushGalleryUrl(galleryBasePath + sep + 'book=' + encodeURIComponent(slug));
       }
     });
   }
@@ -228,9 +243,9 @@
     if (!overlay || !overlay.classList.contains('is-open')) return;
     overlay.classList.remove('is-open');
     overlay.setAttribute('aria-hidden', 'true');
-    document.title = 'Bestsellers — Liréa Books';
-    if (window.location.search.indexOf('book=') !== -1 || window.location.pathname.indexOf('/shop/prints/') === 0) {
-      history.pushState({}, '', galleryBasePath || '/bestsellers');
+    setTabTitle('Bestsellers — Liréa Books');
+    if (window.location.search.indexOf('book=') !== -1 || window.location.pathname.indexOf('/shop/prints/') === 0 || isEmbedded) {
+      pushGalleryUrl(galleryBasePath || '/bestsellers');
     }
   }
 

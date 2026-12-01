@@ -64,7 +64,10 @@ function lazyLoadBookImporter() {
 if (typeof document !== 'undefined') {
   const onReady = () => {
     initBlocksyStore();
-    initDesktopHero();
+    if (!window.__lireaBestsellersQueryMode) {
+      initDesktopHero();
+      lazyLoad3DCarousel();
+    }
     initMasterAdmin();
     initNotifications();
     initHomeCategories();
@@ -72,7 +75,6 @@ if (typeof document !== 'undefined') {
     initBestsellerShowcase();
     initSlideOverPDP();
     initCommandPalette();
-    lazyLoad3DCarousel();
     lazyLoadBookImporter();
   };
 

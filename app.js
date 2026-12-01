@@ -10297,14 +10297,29 @@ function bindUIEvents() {
   if (bestsellersNavBtn) {
     bestsellersNavBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      window.location.href = '/?bestsellers';
+      if (typeof window.__openLireaBestsellersStage === 'function') {
+        window.__openLireaBestsellersStage(false);
+      } else {
+        window.location.href = '/?bestsellers';
+      }
     });
   }
+
+  document.querySelectorAll('.ph-brand, [data-nav-mode="home"]').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (typeof window.__closeLireaBestsellersStage === 'function') {
+        window.__closeLireaBestsellersStage(false);
+      }
+    });
+  });
 
   const libraryNavBtn = document.getElementById('nav-library-link-btn');
   if (libraryNavBtn) {
     libraryNavBtn.addEventListener('click', (e) => {
       e.preventDefault();
+      if (typeof window.__closeLireaBestsellersStage === 'function') {
+        window.__closeLireaBestsellersStage(false);
+      }
       const desktopLib = document.getElementById('lirea-desktop-library-section');
       const hero169 = document.getElementById('lirea-desktop-hero-16-9');
       const spot = document.getElementById('gpb-spotlight-card');
