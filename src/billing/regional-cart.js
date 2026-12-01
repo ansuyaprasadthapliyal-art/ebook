@@ -4,6 +4,11 @@
 // ========================================================
 export function openGpbBookDetails(book) {
   if (!book) return;
+  const targetId = book.id || book.slug || '';
+  if (targetId) {
+    window.location.href = `/book.html?id=${encodeURIComponent(targetId)}`;
+  }
+  return;
   const modal = document.getElementById('gpb-book-details-modal');
   if (!modal) return;
 
@@ -1608,7 +1613,7 @@ export function initRegionalCartModule() {
         suggestList.innerHTML = matches.map(book => {
           const isPaid = book.tier === 'paid';
           const isOwned = (typeof window.isBookOwned === 'function') ? window.isBookOwned(book.id) : false;
-          const priceBadge = isOwned ? 'Owned ✓' : (isPaid ? formatPrice(book.price || 12.99) : 'Free');
+          const priceBadge = isOwned ? 'Owned ✓' : (isPaid ? formatPrice(book.price || 12.99) : '₹0');
 
           return `
             <div class="gpb-search-item" data-search-book-id="${book.id}">
@@ -1636,12 +1641,12 @@ export function initRegionalCartModule() {
       if (book) {
         autocompleteBox.style.display = 'none';
         autocompleteBox.setAttribute('aria-hidden', 'true');
-        openGpbBookDetails(book);
+        window.location.href = `/book.html?id=${encodeURIComponent(book.id)}`;
       }
     });
 
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.search-box')) {
+      if (!e.target.closest('.search-box, .dribbble-search-wrap, #gpb-search-autocomplete')) {
         autocompleteBox.style.display = 'none';
         autocompleteBox.setAttribute('aria-hidden', 'true');
       }

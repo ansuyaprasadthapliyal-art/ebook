@@ -157,6 +157,22 @@
       setTimeout(function () { btn.textContent = 'Add to Bag'; }, 1400);
     });
     el.querySelector('#lirea-pdp-buy-now').addEventListener('click', function () {
+      var base = Number((activeBook && activeBook.price) || 0);
+      var bookKey = (activeBook && (activeBook.id || activeBook.slug || activeBook.title)) || 'book';
+      if (base === 0 && selectedEdition === 'ebook') {
+        var unlocked = false;
+        try {
+          var list = JSON.parse(localStorage.getItem('lirea_purchased_books_v1') || '[]');
+          unlocked = Array.isArray(list) && list.indexOf(bookKey) !== -1;
+          if (!unlocked) {
+            if (!Array.isArray(list)) list = [];
+            list.push(bookKey);
+            localStorage.setItem('lirea_purchased_books_v1', JSON.stringify(list));
+            updatePriceDisplay();
+            return;
+          }
+        } catch (e) {}
+      }
       window.location.href = '/reader.html?book=' + encodeURIComponent(activeBook ? activeBook.title : 'book');
     });
 
@@ -170,8 +186,14 @@
     var priceEl = document.getElementById('lirea-pdp-price');
     var buyBtn = document.getElementById('lirea-pdp-buy-now');
     if (base === 0 && selectedEdition === 'ebook') {
-      priceEl.textContent = 'FREE';
-      buyBtn.textContent = 'Start Reading Now';
+      var bookKey = activeBook.id || activeBook.slug || activeBook.title || 'book';
+      var isUnlocked = false;
+      try {
+        var list = JSON.parse(localStorage.getItem('lirea_purchased_books_v1') || '[]');
+        isUnlocked = Array.isArray(list) && list.indexOf(bookKey) !== -1;
+      } catch (e) {}
+      priceEl.textContent = '₹0';
+      buyBtn.textContent = isUnlocked ? 'Read Now (Unlocked)' : 'Buy for ₹0';
     } else {
       var mult = selectedEdition === 'bundle' ? 1.5 : (selectedEdition === 'audio' ? 1.2 : 1);
       var finalPrice = (base === 0 ? 4.99 : base * mult).toFixed(2);

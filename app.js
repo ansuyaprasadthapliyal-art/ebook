@@ -442,7 +442,7 @@ function finishIntro(instant = false) {
     }, 600);
   }
 
-  if (authenticated) {
+  if (authenticated || window.__lireaBestsellersQueryMode || document.documentElement.classList.contains('lirea-bestsellers-active')) {
     document.documentElement.classList.remove('unauthenticated', 'lirea-locked-out');
     document.body.classList.remove('unauthenticated', 'lirea-locked-out');
     if (mainSite) {
@@ -451,7 +451,9 @@ function finishIntro(instant = false) {
       mainSite.style.visibility = 'visible';
       mainSite.classList.add('authenticated-active');
     }
-    activateHomeTabAfterIntro();
+    if (authenticated) {
+      activateHomeTabAfterIntro();
+    }
     closeGoogleAuthGate();
   } else {
     document.documentElement.classList.add('unauthenticated', 'lirea-locked-out');
@@ -1999,24 +2001,19 @@ function saveUserPurchasedBooks() {
 
 function isBookOwned(bookId) {
   if (!bookId) return false;
-  if (isVipFreeUser()) return true; // ansuyaprasadthapliyal@gmail.com: all books 100% free and owned
   const book = (typeof libraryBooks !== 'undefined' ? libraryBooks.find(b => b.id === bookId) : null) || (typeof window !== 'undefined' && window.libraryBooks ? window.libraryBooks.find(b => b.id === bookId) : null);
-  // Free books, public domain editions (pg-*), and imported books are always owned with 100% free access
-  if (book && (book.tier === 'free' || book.price === 'FREE' || book.isImported || String(bookId).startsWith('pg-') || String(bookId).startsWith('book-free-'))) {
-    return true;
-  }
-  if (String(bookId).startsWith('pg-') || String(bookId).startsWith('book-free-')) {
+  if (book && book.isImported) {
     return true;
   }
 
-  // Anti-Tampering Security Guard: Paid books strictly require an authenticated Google user
-  const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
-  const isAuthed = Boolean(activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local' && activeUser.email.includes('@'));
-  if (!isAuthed) {
-    return false; // Paid books can NEVER be owned by unauthenticated or guest users
-  }
+  let localPurchased = [];
+  try {
+    const raw = localStorage.getItem('lirea_purchased_books_v1');
+    if (raw) localPurchased = JSON.parse(raw);
+  } catch (_) {}
 
-  return Array.isArray(purchasedBookIds) && purchasedBookIds.includes(bookId);
+  return (Array.isArray(purchasedBookIds) && purchasedBookIds.includes(bookId)) ||
+         (Array.isArray(localPurchased) && localPurchased.includes(bookId));
 }
 window.isBookOwned = isBookOwned;
 
@@ -2434,6 +2431,7 @@ function enforceMandatoryAuthCheck() {
 window.enforceMandatoryAuthCheck = enforceMandatoryAuthCheck;
 
 function openGoogleAuthGate(force = false) {
+  if (window.__lireaBestsellersQueryMode || document.documentElement.classList.contains('lirea-bestsellers-active')) return;
   if (!force && typeof isVipFreeUser === 'function' && isVipFreeUser()) return; // VIP users are never gated unless forced
   const authGate = document.getElementById('google-auth-gate');
   if (!authGate) return;

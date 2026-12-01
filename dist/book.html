@@ -1776,13 +1776,18 @@
           var isFree = (b.price === 'FREE' || b.tier === 'free' || b.price === '₹0.00' || b.price === '₹0' || b.price === 0) && b.id !== 'book-focus-architecture';
           if (priceDisplay) {
             if (isFree) {
-              priceDisplay.textContent = 'FREE';
+              var _freeUnlocked = false;
+              try {
+                var _plist = JSON.parse(localStorage.getItem('lirea_purchased_books_v1') || '[]');
+                _freeUnlocked = Array.isArray(_plist) && _plist.includes(b.id);
+              } catch (_) {}
+              priceDisplay.textContent = '₹0';
               priceDisplay.style.color = '#059669';
-              if (guaranteeText) guaranteeText.textContent = 'Complete unabridged edition • 100% Free to read in browser';
-              if (buyBtnText) buyBtnText.textContent = 'Start Reading Free';
+              if (guaranteeText) guaranteeText.textContent = 'Complete unabridged edition • ₹0 instant unlock (no payment required)';
+              if (buyBtnText) buyBtnText.textContent = _freeUnlocked ? 'Read Now (Unlocked)' : 'Buy for ₹0';
               if (priceOrig) priceOrig.style.display = 'none';
               if (discountTag) {
-                discountTag.textContent = '100% Free';
+                discountTag.textContent = '₹0 Edition';
                 discountTag.style.background = '#ecfdf5';
                 discountTag.style.color = '#059669';
                 discountTag.style.display = 'inline-block';
@@ -2356,11 +2361,26 @@
           badgeChip.textContent = 'Free Masterwork';
         }
         if (buyBtnText) {
-          buyBtnText.textContent = 'Start Reading Free';
+          var _fUnlocked = false;
+          try {
+            var _flist = JSON.parse(localStorage.getItem('lirea_purchased_books_v1') || '[]');
+            _fUnlocked = Array.isArray(_flist) && _flist.includes(book.id);
+          } catch (_) {}
+          buyBtnText.textContent = _fUnlocked ? 'Read Now (Unlocked)' : 'Buy for ₹0';
         }
         if (buyBtn) {
           buyBtn.onclick = function(e) {
             e.preventDefault();
+            var _flist = [];
+            try { _flist = JSON.parse(localStorage.getItem('lirea_purchased_books_v1') || '[]'); } catch (_) {}
+            if (!Array.isArray(_flist)) _flist = [];
+            if (!_flist.includes(book.id)) {
+              _flist.push(book.id);
+              try { localStorage.setItem('lirea_purchased_books_v1', JSON.stringify(_flist)); } catch (_) {}
+              if (typeof showToast === 'function') showToast('🎉 Unlocked "' + book.title + '" for ₹0! Added to your library.');
+              if (buyBtnText) buyBtnText.textContent = 'Read Now (Unlocked)';
+              return;
+            }
             window.location.href = '/?book=' + encodeURIComponent(book.slug || book.id);
           };
         }
@@ -2400,21 +2420,40 @@
         var isPurchased = Array.isArray(purchasedList) && purchasedList.includes(book.id);
 
         if (isPurchased) {
-          if (buyBtnText) buyBtnText.textContent = 'Read Now (Purchased)';
+          if (buyBtnText) buyBtnText.textContent = 'Read Now (Unlocked)';
           if (buyBtn) {
             buyBtn.onclick = function() {
               window.location.href = '/?book=' + encodeURIComponent(book.id);
             };
           }
         } else {
-          if (buyBtnText) buyBtnText.textContent = 'Buy Ebook — ' + book.price;
+          var _cp = String(book.price || '').replace(/[^0-9.]/g, '');
+          var _np = parseFloat(_cp);
+          var isZeroRupee = (book.tier === 'free' || book.price === 'FREE' || _cp === '0' || _cp === '0.00' || _np === 0);
+          if (isZeroRupee) {
+            var priceMainEl = document.getElementById('pdp-price-display');
+            if (priceMainEl) priceMainEl.textContent = '₹0';
+            if (buyBtnText) buyBtnText.textContent = 'Buy for ₹0';
+          } else {
+            if (buyBtnText) buyBtnText.textContent = 'Buy Ebook — ' + book.price;
+          }
           if (buyBtn) {
             buyBtn.onclick = function(e) {
               e.preventDefault();
               var cleanPrice = String(book.price || '').replace(/[^0-9.]/g, '');
               var numPrice = parseFloat(cleanPrice);
               if (book.tier === 'free' || book.price === 'FREE' || cleanPrice === '0' || cleanPrice === '0.00' || numPrice === 0) {
-                window.location.href = '/?book=' + encodeURIComponent(book.slug || book.id);
+                try {
+                  var list = JSON.parse(localStorage.getItem('lirea_purchased_books_v1') || '[]');
+                  if (!Array.isArray(list)) list = [];
+                  if (!list.includes(book.id)) list.push(book.id);
+                  localStorage.setItem('lirea_purchased_books_v1', JSON.stringify(list));
+                } catch (_) {}
+                showToast('🎉 Unlocked "' + book.title + '" for ₹0! Added to your library.');
+                if (buyBtnText) buyBtnText.textContent = 'Read Now (Unlocked)';
+                buyBtn.onclick = function() {
+                  window.location.href = '/?book=' + encodeURIComponent(book.id);
+                };
                 return;
               }
 

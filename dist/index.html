@@ -11,16 +11,28 @@
       overflow: hidden !important;
     }
     html.lirea-bestsellers-active #intro-screen,
+    html.lirea-bestsellers-active #intro-container,
     html.lirea-bestsellers-active #google-auth-gate,
+    html.lirea-bestsellers-active #google-auth-gate.open.active,
     html.lirea-bestsellers-active .lirea-auth-overlay,
+    html.lirea-bestsellers-active .lirea-auth-overlay.open.active,
     html.lirea-bestsellers-active main.app-main > *:not(header.ph-navbar) {
       display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      z-index: -1 !important;
     }
-    html.lirea-bestsellers-active #main-site {
+    html.lirea-bestsellers-active #main-site,
+    html.lirea-bestsellers-active .app-shell {
       display: block !important;
       visibility: visible !important;
+      opacity: 1 !important;
     }
     html.lirea-bestsellers-active header.ph-navbar {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
       position: fixed !important;
       top: 0 !important;
       left: 0 !important;
@@ -54,6 +66,7 @@
         document.documentElement.classList.remove('lirea-locked-out', 'unauthenticated');
         document.documentElement.classList.add('lirea-bestsellers-active');
         if (document.body) document.body.classList.remove('intro-playing', 'lirea-locked-out', 'unauthenticated');
+        if (typeof window.finishIntro === 'function') { try { window.finishIntro(true); } catch (e) {} }
         document.title = 'Bestsellers — Liréa Books';
         var btn = document.getElementById('nav-bestsellers-btn');
         if (btn) btn.classList.add('active');
@@ -365,7 +378,7 @@
     })();
   </script>
 
-  <script type="module" crossorigin src="/assets/main-B8qa73IQ.js"></script>
+  <script type="module" crossorigin src="/assets/main-DV4X8hB8.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/anti-inspect-DQFn9kGw.js">
   <link rel="modulepreload" crossorigin href="/assets/audio-controller-DTD3OG2r.js">
