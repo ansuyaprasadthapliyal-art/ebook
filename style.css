@@ -30873,6 +30873,27 @@ body.auth-modal-active::-webkit-scrollbar {
 }
 
 
+@media (max-width: 900px) {
+  .lirea-auth-card {
+    grid-template-columns: 1fr !important;
+    min-height: auto !important;
+    max-height: 92dvh !important;
+    overflow-y: auto !important;
+    border-radius: 24px !important;
+  }
+  .lirea-auth-visual-col {
+    height: 150px !important;
+    min-height: 150px !important;
+    order: -1 !important;
+  }
+  .lirea-auth-form-col {
+    padding: 22px 20px !important;
+  }
+  .lirea-auth-google-btn, #google-signin-btn {
+    white-space: nowrap !important;
+  }
+}
+
 @media (max-width: 600px) {
   .lirea-auth-overlay,
   html.lirea-locked-out #google-auth-gate,

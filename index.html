@@ -53,6 +53,11 @@
     html.lirea-bestsellers-active #lirea-bestsellers-stage {
       display: block;
     }
+    @media (max-width: 768px) {
+      #lirea-bestsellers-stage {
+        height: calc(100dvh - 64px - 62px);
+      }
+    }
   </style>
   <script>
     (function() {
@@ -78,6 +83,10 @@
           frame.src = '/bestsellers?embedded=1';
           (document.body || document.documentElement).appendChild(frame);
         }
+        window.addEventListener('resize', function() {
+          var f = document.getElementById('lirea-bestsellers-stage');
+          if (f && f.contentWindow) { try { f.contentWindow.dispatchEvent(new Event('resize')); } catch (e) {} }
+        });
         if (!skipPush && !isBsUrl()) {
           history.pushState({ lireaBestsellers: true }, '', '/?bestsellers');
         }
@@ -307,7 +316,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta http-equiv="Permissions-Policy" content="autoplay=*, speaker-selection=*">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="manifest" href="/manifest.json?v=5">
   <meta name="theme-color" content="#0d1117">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -721,7 +731,7 @@
         <div class="ph-navbar-inner">
           <!-- Left: Brand -->
           <div class="ph-navbar-brand-wrap">
-            <a href="#" class="ph-brand" data-nav-mode="home" aria-label="Liréa Books Home">
+            <a href="/" class="ph-brand" data-nav-mode="home" aria-label="Liréa Books Home">
               <img src="logo-seal.png?v=3" alt="Liréa Books Logo" class="ph-brand-logo">
               <span class="ph-brand-text">Liréa Books</span>
             </a>
@@ -739,7 +749,7 @@
 
           <!-- Section 4: Search Bar -->
           <div class="dribbble-search-wrap ph-search-wrap">
-            <input type="search" id="library-search" class="dribbble-search-input ph-search-input" placeholder="Search books, authors, genres..." autocomplete="off" aria-label="Search books">
+            <input type="search" id="library-search" class="dribbble-search-input ph-search-input" placeholder="Search books, authors..." autocomplete="off" aria-label="Search books">
             <button type="button" class="dribbble-search-btn" id="dribbble-search-submit-btn" aria-label="Search">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
@@ -4187,6 +4197,10 @@
     <a href="/categories.html" class="lirea-bottom-nav-item lirea-mobile-nav-link">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
       <span>Shelves</span>
+    </a>
+    <a href="/?bestsellers" class="lirea-bottom-nav-item lirea-mobile-nav-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span>Bestsellers</span>
     </a>
     <a href="/?view=favorites" class="lirea-bottom-nav-item lirea-mobile-nav-link">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
