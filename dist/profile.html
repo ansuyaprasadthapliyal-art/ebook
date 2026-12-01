@@ -567,8 +567,10 @@
 
       document.getElementById('profile-welcome-title').textContent = 'Welcome, ' + firstName;
       document.getElementById('profile-current-date').textContent = dateStr;
-      document.getElementById('profile-topbar-avatar-preview').src = pic;
-      document.getElementById('profile-card-avatar-img').src = pic;
+      const topbarAv = document.getElementById('profile-topbar-avatar-preview');
+      if (topbarAv) topbarAv.src = pic;
+      const cardAv = document.getElementById('profile-card-avatar-img');
+      if (cardAv) cardAv.src = pic;
       document.getElementById('profile-card-user-name').textContent = name;
       document.getElementById('profile-card-user-email').textContent = email;
       document.getElementById('profile-primary-email').textContent = email;
@@ -738,8 +740,10 @@
         localStorage.setItem('lirea_active_google_account_v1', JSON.stringify(user));
         localStorage.setItem('lirea_user', JSON.stringify(user));
 
-        document.getElementById('profile-card-avatar-img').src = selectedAvatarSrc;
-        document.getElementById('profile-topbar-avatar-preview').src = selectedAvatarSrc;
+        const cardAv = document.getElementById('profile-card-avatar-img');
+        if (cardAv) cardAv.src = selectedAvatarSrc;
+        const topbarAv = document.getElementById('profile-topbar-avatar-preview');
+        if (topbarAv) topbarAv.src = selectedAvatarSrc;
         closeAvatarModal();
         alert('Avatar updated successfully!');
       }
@@ -778,7 +782,8 @@
       if (avatarCircle) avatarCircle.addEventListener('click', openAvatarModal);
 
       // Photo upload
-      document.getElementById('profile-avatar-file-upload').addEventListener('change', (e) => {
+      const avatarUploadEl = document.getElementById('profile-avatar-file-upload');
+      if (avatarUploadEl) avatarUploadEl.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
 
@@ -808,8 +813,10 @@
             localStorage.setItem('lirea_active_google_account_v1', JSON.stringify(user));
             localStorage.setItem('lirea_user', JSON.stringify(user));
 
-            document.getElementById('profile-card-avatar-img').src = dataUrl;
-            document.getElementById('profile-topbar-avatar-preview').src = dataUrl;
+            const cardAv = document.getElementById('profile-card-avatar-img');
+            if (cardAv) cardAv.src = dataUrl;
+            const topbarAv = document.getElementById('profile-topbar-avatar-preview');
+            if (topbarAv) topbarAv.src = dataUrl;
             alert('Profile photo updated!');
           };
           img.src = ev.target.result;
@@ -818,7 +825,8 @@
       });
 
       // Add email
-      document.getElementById('profile-add-email-btn').addEventListener('click', () => {
+      const addEmailBtn = document.getElementById('profile-add-email-btn');
+      if (addEmailBtn) addEmailBtn.addEventListener('click', () => {
         const email = prompt('Enter additional email address:');
         if (email && email.includes('@')) {
           const list = document.getElementById('profile-emails-list');

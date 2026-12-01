@@ -38,7 +38,7 @@ export class SlideOverPDP {
           <!-- LEFT: BOOK COVER & VISUAL STAGE -->
           <div class="lirea-pdp-visual-col">
             <div class="lirea-pdp-cover-wrap">
-              <img src="" alt="" id="lirea-pdp-cover-img" class="lirea-pdp-cover-img" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" id="lirea-pdp-cover-img" class="lirea-pdp-cover-img" />
               <div class="lirea-pdp-cover-glow"></div>
             </div>
             <div class="lirea-pdp-look-inside-bar">

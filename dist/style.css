@@ -32055,11 +32055,14 @@ body.auth-modal-active::-webkit-scrollbar {
 
 .lirea-bestseller-rotunda-stage {
   width: 100%;
-  height: 480px;
+  height: clamp(540px, 72vh, 720px);
   position: relative;
   overflow: hidden;
-  touch-action: pan-y;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
   cursor: grab;
+  background: #F0EFEB;
 }
 
 .lirea-bestseller-rotunda-stage:active {

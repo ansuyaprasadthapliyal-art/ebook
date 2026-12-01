@@ -20,17 +20,17 @@
         var s = localStorage.getItem('lirea_admin_session_v1');
         if (!s) {
           document.documentElement.style.visibility = 'hidden';
-          window.location.replace('/admin');
+          window.location.replace('/?auth=required');
         } else {
           var p = JSON.parse(s);
           if (!p || !p.authenticated || (p.expiresAt && Date.now() > p.expiresAt)) {
             document.documentElement.style.visibility = 'hidden';
-            window.location.replace('/admin');
+            window.location.replace('/?auth=required');
           }
         }
       } catch (_) {
         document.documentElement.style.visibility = 'hidden';
-        window.location.replace('/admin');
+        window.location.replace('/?auth=required');
       }
     })();
   </script>

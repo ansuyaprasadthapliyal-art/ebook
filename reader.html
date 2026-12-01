@@ -30,8 +30,13 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     const bookId = params.get('book') || params.get('id') || '';
+    const readerMode = params.get('reader');
     if (bookId) {
-      window.location.replace('/?book=' + encodeURIComponent(bookId));
+      const q = new URLSearchParams({ book: bookId });
+      if (readerMode) q.set('reader', readerMode);
+      window.location.replace('/?' + q.toString());
+    } else if (readerMode) {
+      window.location.replace('/?reader=' + encodeURIComponent(readerMode));
     } else {
       window.location.replace('/browse.html');
     }
