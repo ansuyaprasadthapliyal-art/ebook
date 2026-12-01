@@ -63,17 +63,35 @@ function lazyLoadBookImporter() {
 
 if (typeof document !== 'undefined') {
   const onReady = () => {
-    initBlocksyStore();
+    let storeInitsRan = false;
+    const runStoreInits = () => {
+      if (storeInitsRan) return;
+      storeInitsRan = true;
+      initBlocksyStore();
+      initHomeCategories();
+      initBestsellerShowcase();
+      initSlideOverPDP();
+    };
+
+    const isLockedOut = document.documentElement.classList.contains('lirea-locked-out');
+    if (isLockedOut) {
+      window.addEventListener('lirea:auth-unlocked', runStoreInits, { once: true });
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(runStoreInits, { timeout: 2500 });
+      } else {
+        setTimeout(runStoreInits, 1500);
+      }
+    } else {
+      runStoreInits();
+    }
+
     if (!window.__lireaBestsellersQueryMode) {
       initDesktopHero();
       lazyLoad3DCarousel();
     }
     initMasterAdmin();
     initNotifications();
-    initHomeCategories();
     initUpdateNotification();
-    initBestsellerShowcase();
-    initSlideOverPDP();
     initCommandPalette();
     lazyLoadBookImporter();
   };

@@ -23,11 +23,21 @@ const coversSync = syncDir('covers', 'public/covers', f => f.endsWith('.svg') ||
 console.log(`Books: ${booksSync.total} files (${booksSync.synced} updated to public/books)`);
 console.log(`Covers: ${coversSync.total} files (${coversSync.synced} updated to public/covers)`);
 
-// Sync root legal and style files to public
-['privacy.html', 'terms.html', 'style.css', 'logo-seal.png'].forEach(f => {
+// Sync root legal and style files to public (minify style.css via esbuild)
+['privacy.html', 'terms.html', 'logo-seal.png'].forEach(f => {
   if (fs.existsSync(f)) fs.copyFileSync(f, path.join('public', f));
 });
-console.log('Legal, style, and logo assets synchronized to public/');
+if (fs.existsSync('style.css')) {
+  let cssOut = fs.readFileSync('style.css', 'utf8');
+  try {
+    const esbuild = require('esbuild');
+    cssOut = esbuild.transformSync(cssOut, { loader: 'css', minify: true }).code;
+  } catch (e) {
+    console.warn('esbuild CSS minification skipped:', e.message);
+  }
+  fs.writeFileSync(path.join('public', 'style.css'), cssOut);
+}
+console.log('Legal, minified style, and logo assets synchronized to public/');
 
 // Automatically update Service Worker cache name with build timestamp for instant cache-busting
 const swPath = 'sw.js';

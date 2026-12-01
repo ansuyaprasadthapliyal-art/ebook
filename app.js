@@ -2466,6 +2466,12 @@ function closeGoogleAuthGate() {
   authGate.setAttribute('aria-hidden', 'true');
   authGate.style.setProperty('display', 'none', 'important');
   authGate.style.setProperty('pointer-events', 'none', 'important');
+  if (typeof window.__lireaLoadPostAuthAssets === 'function') {
+    window.__lireaLoadPostAuthAssets();
+  }
+  try {
+    window.dispatchEvent(new CustomEvent('lirea:auth-unlocked'));
+  } catch (e) {}
 }
 window.closeGoogleAuthGate = closeGoogleAuthGate;
 
