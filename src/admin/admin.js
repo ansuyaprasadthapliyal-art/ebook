@@ -7,6 +7,7 @@
 
 import REAL_CATALOG_DATA from './real_books_catalog_data.js';
 import CURATED_OPTIONS from './curated_options_data.js';
+import { supabase } from '../lib/supabase.js';
 
 // Local storage keys
 const CUSTOM_BOOKS_KEY = 'lirea_custom_books_v1';
@@ -23,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initReportsInteractions();
   initModalsAndPopovers();
   initBookEditorModal();
+  initSupabaseCloudSync();
 });
 
 /* ========================================================
@@ -1142,4 +1144,130 @@ function initBookEditorModal() {
       });
     });
   }
+}
+
+
+/* ========================================================
+   9. SUPABASE LIVE CLOUD DATABASE & PURCHASES SYNC
+   ======================================================== */
+function initSupabaseCloudSync() {
+  const refreshBtn = document.getElementById('supabase-refresh-btn');
+  const exportBtn = document.getElementById('sb-export-csv-btn');
+  const badgeEl = document.getElementById('supabase-connection-badge');
+  const purchasesCountEl = document.getElementById('sb-stat-purchases-count');
+  const booksCountEl = document.getElementById('sb-stat-books-count');
+  const purchasesTbody = document.getElementById('supabase-purchases-tbody');
+  const booksTbody = document.getElementById('supabase-books-tbody');
+  let latestPurchases = [];
+
+  function escHtml(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  async function loadLiveSupabaseData() {
+    if (!supabase) {
+      if (badgeEl) badgeEl.textContent = '● Supabase Not Configured';
+      if (purchasesTbody) purchasesTbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#ef4444;padding:24px;">Supabase client unavailable.</td></tr>';
+      return;
+    }
+
+    if (badgeEl) badgeEl.textContent = '● Syncing Supabase...';
+
+    // 1. Live Books Catalog (publicly readable via RLS)
+    try {
+      const { data: booksData, count: booksCount, error: booksErr } = await supabase
+        .from('books')
+        .select('id, title, author, category, price_inr, is_paid', { count: 'exact' })
+        .order('title', { ascending: true })
+        .limit(100);
+
+      if (booksErr) throw booksErr;
+      const totalBooks = typeof booksCount === 'number' ? booksCount : (booksData ? booksData.length : 0);
+      if (booksCountEl) booksCountEl.textContent = String(totalBooks);
+
+      if (booksTbody) {
+        if (!booksData || booksData.length === 0) {
+          booksTbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:24px;">No books synced in public.books yet. Run supabase/migrations/20261201000001_catalog_and_free_unlock.sql in Supabase SQL Editor.</td></tr>';
+        } else {
+          booksTbody.innerHTML = booksData.map(b => `
+            <tr>
+              <td><code>${escHtml(b.id)}</code></td>
+              <td><strong>${escHtml(b.title)}</strong></td>
+              <td>${escHtml(b.author)}</td>
+              <td>${escHtml(b.category)}</td>
+              <td>₹${Number(b.price_inr || 0).toFixed(0)}</td>
+              <td><span class="admin-status-pill ${b.is_paid ? 'amber' : 'green'}">${b.is_paid ? 'Paid' : '₹0 Free'}</span></td>
+            </tr>
+          `).join('');
+        }
+      }
+      if (badgeEl) badgeEl.textContent = '● Supabase Connected';
+    } catch (err) {
+      if (badgeEl) badgeEl.textContent = '● Supabase Error';
+      if (booksCountEl) booksCountEl.textContent = '0';
+      if (booksTbody) booksTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#ef4444;padding:24px;">Books query error: ${escHtml(err.message || err)}</td></tr>`;
+    }
+
+    // 2. Live Purchases Feed (requires authenticated session / admin RLS)
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const hasSession = Boolean(sessionData && sessionData.session);
+      const { data: purchData, count: purchCount, error: purchErr } = await supabase
+        .from('purchases')
+        .select('user_id, book_id, created_at', { count: 'exact' })
+        .order('created_at', { ascending: false })
+        .limit(100);
+
+      if (purchErr) throw purchErr;
+      latestPurchases = purchData || [];
+      const totalPurch = typeof purchCount === 'number' ? purchCount : latestPurchases.length;
+      if (purchasesCountEl) purchasesCountEl.textContent = String(totalPurch);
+
+      if (purchasesTbody) {
+        if (latestPurchases.length === 0) {
+          purchasesTbody.innerHTML = hasSession
+            ? '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:24px;">Connected to Supabase — 0 verified purchases recorded yet.</td></tr>'
+            : '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:24px;">Connected to Supabase. Sign in with your Admin Google account on the storefront to view protected customer purchases (RLS).</td></tr>';
+        } else {
+          purchasesTbody.innerHTML = latestPurchases.map(p => `
+            <tr>
+              <td>${escHtml(new Date(p.created_at).toLocaleString())}</td>
+              <td><code>${escHtml(String(p.user_id || '').slice(0, 8))}…</code></td>
+              <td><code>${escHtml(p.book_id)}</code></td>
+              <td>Verified</td>
+              <td><span class="admin-status-pill green">Unlocked</span></td>
+              <td>Supabase Cloud</td>
+            </tr>
+          `).join('');
+        }
+      }
+    } catch (err) {
+      if (purchasesCountEl) purchasesCountEl.textContent = '0';
+      if (purchasesTbody) purchasesTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;padding:24px;">Purchases query: ${escHtml(err.message || 'Requires admin Supabase session')}</td></tr>`;
+    }
+  }
+
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', loadLiveSupabaseData);
+  }
+  document.querySelectorAll('[data-view="supabase"]').forEach(btn => {
+    btn.addEventListener('click', loadLiveSupabaseData);
+  });
+  if (exportBtn) {
+    exportBtn.addEventListener('click', () => {
+      const rows = [['created_at', 'user_id', 'book_id']].concat(
+        latestPurchases.map(p => [p.created_at, p.user_id, p.book_id])
+      );
+      const csv = rows.map(r => r.map(c => `"${String(c || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'lirea-supabase-purchases.csv';
+      a.click();
+    });
+  }
+
+  loadLiveSupabaseData();
 }

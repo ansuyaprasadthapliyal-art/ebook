@@ -24,4 +24,17 @@ export const supabase = (supabaseUrl && supabaseAnonKey)
 
 if (typeof window !== 'undefined') {
   window.__lireaSupabase = supabase;
+  if (supabase) {
+    supabase.auth.getSession().then(async ({ data }) => {
+      if (!data || !data.session) return;
+      try {
+        const { data: rows } = await supabase.from('purchases').select('book_id');
+        if (Array.isArray(rows) && rows.length > 0) {
+          const existing = JSON.parse(localStorage.getItem('lirea_purchased_books_v1') || '[]');
+          const merged = Array.from(new Set([...(Array.isArray(existing) ? existing : []), ...rows.map(r => r.book_id)]));
+          localStorage.setItem('lirea_purchased_books_v1', JSON.stringify(merged));
+        }
+      } catch (_) {}
+    }).catch(() => {});
+  }
 }

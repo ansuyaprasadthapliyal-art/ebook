@@ -2368,6 +2368,9 @@
             if (!_flist.includes(book.id)) {
               _flist.push(book.id);
               try { localStorage.setItem('lirea_purchased_books_v1', JSON.stringify(_flist)); } catch (_) {}
+              if (window.__lireaSupabase && typeof window.__lireaSupabase.rpc === 'function') {
+                window.__lireaSupabase.rpc('unlock_free_book', { p_book_id: book.id }).catch(function(){});
+              }
               if (typeof showToast === 'function') showToast('🎉 Unlocked "' + book.title + '" for ₹0! Added to your library.');
               if (buyBtnText) buyBtnText.textContent = 'Read Now (Unlocked)';
               return;
@@ -2439,6 +2442,9 @@
                   if (!Array.isArray(list)) list = [];
                   if (!list.includes(book.id)) list.push(book.id);
                   localStorage.setItem('lirea_purchased_books_v1', JSON.stringify(list));
+                  if (window.__lireaSupabase && typeof window.__lireaSupabase.rpc === 'function') {
+                    window.__lireaSupabase.rpc('unlock_free_book', { p_book_id: book.id }).catch(function(){});
+                  }
                 } catch (_) {}
                 showToast('🎉 Unlocked "' + book.title + '" for ₹0! Added to your library.');
                 if (buyBtnText) buyBtnText.textContent = 'Read Now (Unlocked)';
