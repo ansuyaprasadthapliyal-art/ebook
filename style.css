@@ -32969,3 +32969,30 @@ body.auth-modal-active::-webkit-scrollbar {
   border-bottom-color: #18181B !important;
   transform: translateY(-1px) !important;
 }
+
+/* Mobile-Wide Overflow & Grid Containment Hardening */
+@media (max-width: 768px) {
+  html:not(.lirea-locked-out):not(.lirea-bestsellers-active),
+  html:not(.lirea-locked-out):not(.lirea-bestsellers-active) body {
+    overflow-x: clip !important;
+    max-width: 100vw !important;
+  }
+  .lirea-mobile-pills-rail {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: auto !important;
+  }
+  .lirea-m-pill {
+    flex-shrink: 0 !important;
+  }
+  .lirea-ecom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .lirea-ecom-card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
