@@ -271,16 +271,25 @@
     }
   }
 
-  // Intercept clicks on any /shop/prints/ book link (both DOM links & Next.js router navigation)
+  // Intercept clicks on any /shop/prints/ book link or ?collection= link
   document.addEventListener('click', function (e) {
-    var link = e.target && e.target.closest ? e.target.closest('a[href*="/shop/prints/"]') : null;
-    if (link) {
-      var href = link.getAttribute('href');
-      if (href && href.split('/').length >= 5) {
-        e.preventDefault();
-        e.stopPropagation();
-        openPDP(href, true);
+    var link = e.target && e.target.closest ? e.target.closest('a[href*="/shop/prints"]') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('collection=') !== -1) {
+      e.preventDefault();
+      e.stopPropagation();
+      try {
+        (window.parent && window.parent !== window ? window.parent : window).location.href = '/browse.html';
+      } catch (err) {
+        window.location.href = '/browse.html';
       }
+      return;
+    }
+    if (href.split('/').length >= 5) {
+      e.preventDefault();
+      e.stopPropagation();
+      openPDP(href, true);
     }
   }, true);
 
