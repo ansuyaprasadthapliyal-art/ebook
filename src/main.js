@@ -73,6 +73,26 @@ if (typeof document !== 'undefined') {
       initSlideOverPDP();
     };
 
+    let fullAppInitsRan = false;
+    const runFullAppInits = () => {
+      if (fullAppInitsRan) return;
+      fullAppInitsRan = true;
+      runStoreInits();
+      initDesktopHero();
+      lazyLoad3DCarousel();
+      initMasterAdmin();
+      initCommandPalette();
+      lazyLoadBookImporter();
+    };
+
+    if (window.__lireaBestsellersQueryMode) {
+      // Keep /?bestsellers main thread free for the 3D gallery iframe
+      initNotifications();
+      initUpdateNotification();
+      window.addEventListener('lirea:bestsellers-closed', runFullAppInits, { once: true });
+      return;
+    }
+
     const isLockedOut = document.documentElement.classList.contains('lirea-locked-out');
     if (isLockedOut) {
       window.addEventListener('lirea:auth-unlocked', runStoreInits, { once: true });
@@ -85,10 +105,8 @@ if (typeof document !== 'undefined') {
       runStoreInits();
     }
 
-    if (!window.__lireaBestsellersQueryMode) {
-      initDesktopHero();
-      lazyLoad3DCarousel();
-    }
+    initDesktopHero();
+    lazyLoad3DCarousel();
     initMasterAdmin();
     initNotifications();
     initUpdateNotification();

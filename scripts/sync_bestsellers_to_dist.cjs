@@ -41,10 +41,21 @@ fs.writeFileSync(path.join(DIST, 'bestsellers.html'), galleryHtml);
 const nextCount = copyDirSync(path.join(SRC, '_next'), path.join(DIST, '_next'));
 const coverCount = copyDirSync(path.join(SRC, 'covers'), path.join(DIST, 'covers'));
 
-// 3. Copy PDP & catalog assets
+// 3. Copy & minify PDP & catalog assets
 for (const file of ['books_meta.json', 'ebook_pdp.css', 'ebook_pdp.js']) {
   const s = path.join(SRC, file);
-  if (fs.existsSync(s)) fs.copyFileSync(s, path.join(DIST, file));
+  if (!fs.existsSync(s)) continue;
+  const dest = path.join(DIST, file);
+  if (file.endsWith('.js') || file.endsWith('.css')) {
+    let content = fs.readFileSync(s, 'utf8');
+    try {
+      const esbuild = require('esbuild');
+      content = esbuild.transformSync(content, { loader: file.endsWith('.js') ? 'js' : 'css', minify: true }).code;
+    } catch (e) {}
+    fs.writeFileSync(dest, content);
+  } else {
+    fs.copyFileSync(s, dest);
+  }
 }
 
 // 4. Write valid site.webmanifest & .nojekyll into dist/ (prevents GitHub Pages from skipping _next/)

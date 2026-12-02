@@ -53,8 +53,45 @@
     html.lirea-bestsellers-active #lirea-bestsellers-stage {
       display: block;
     }
+    #lirea-bestsellers-loader {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      width: 100vw;
+      height: calc(100dvh - 64px);
+      z-index: 41;
+      background: #f3efe6;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 14px;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #5a4e3c;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: opacity 0.25s ease;
+    }
+    html.lirea-bestsellers-active #lirea-bestsellers-loader {
+      display: flex;
+    }
+    html.lirea-bestsellers-loaded #lirea-bestsellers-loader {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .lirea-bs-spinner {
+      width: 30px;
+      height: 30px;
+      border: 2.5px solid rgba(90, 78, 60, 0.18);
+      border-top-color: #7c1f24;
+      border-radius: 50%;
+      animation: lireaBsSpin 0.75s linear infinite;
+    }
+    @keyframes lireaBsSpin { to { transform: rotate(360deg); } }
     @media (max-width: 768px) {
-      #lirea-bestsellers-stage {
+      #lirea-bestsellers-stage,
+      #lirea-bestsellers-loader {
         height: calc(100dvh - 64px - 62px);
       }
     }
@@ -75,12 +112,22 @@
         document.title = 'Bestsellers — Liréa Books';
         var btn = document.getElementById('nav-bestsellers-btn');
         if (btn) btn.classList.add('active');
+        var loader = document.getElementById('lirea-bestsellers-loader');
+        if (!loader) {
+          loader = document.createElement('div');
+          loader.id = 'lirea-bestsellers-loader';
+          loader.innerHTML = '<div class="lirea-bs-spinner" aria-hidden="true"></div><span>Opening Bestsellers Gallery…</span>';
+          (document.body || document.documentElement).appendChild(loader);
+        }
         var frame = document.getElementById('lirea-bestsellers-stage');
         if (!frame) {
           frame = document.createElement('iframe');
           frame.id = 'lirea-bestsellers-stage';
           frame.title = 'Liréa Bestsellers 3D Gallery';
           frame.src = '/bestsellers?embedded=1';
+          frame.addEventListener('load', function() {
+            document.documentElement.classList.add('lirea-bestsellers-loaded');
+          });
           (document.body || document.documentElement).appendChild(frame);
         }
         window.addEventListener('resize', function() {
@@ -93,9 +140,17 @@
       };
       window.__closeLireaBestsellersStage = function(skipPush) {
         document.documentElement.classList.remove('lirea-bestsellers-active');
+        window.__lireaBestsellersQueryMode = false;
         var btn = document.getElementById('nav-bestsellers-btn');
         if (btn) btn.classList.remove('active');
         document.title = 'Liréa Books';
+        if (typeof window.__lireaLoadPostAuthAssets === 'function') {
+          window.__lireaLoadPostAuthAssets();
+        }
+        if (typeof window.__lireaStreamBackgroundCatalogs === 'function') {
+          window.__lireaStreamBackgroundCatalogs();
+        }
+        try { window.dispatchEvent(new CustomEvent('lirea:bestsellers-closed')); } catch (e) {}
         if (!skipPush && isBsUrl()) {
           history.pushState({}, '', '/');
         }
@@ -3984,7 +4039,10 @@
       };
 
       // Idle Pre-warmer for background catalogs (Game Level-1 Background Stream)
+      var _bgStreamed = false;
       function streamBackgroundCatalogs() {
+        if (_bgStreamed) return;
+        _bgStreamed = true;
         var catalogs = [
           '/books/trending_100_catalog.js',
           '/books/illustrated_100_catalog.js',
@@ -4005,17 +4063,20 @@
         }
         setTimeout(loadNext, 1000); // Wait 1 second after home render before background streaming
       }
+      window.__lireaStreamBackgroundCatalogs = streamBackgroundCatalogs;
 
-      if (window.requestIdleCallback) {
-        requestIdleCallback(streamBackgroundCatalogs, { timeout: 3000 });
-      } else {
-        setTimeout(streamBackgroundCatalogs, 2000);
+      if (!window.__lireaBestsellersQueryMode) {
+        if (window.requestIdleCallback) {
+          requestIdleCallback(streamBackgroundCatalogs, { timeout: 3000 });
+        } else {
+          setTimeout(streamBackgroundCatalogs, 2000);
+        }
       }
     })();
   </script>
   <script>
     window.__lireaLoadPostAuthAssets = function() {
-      if (window.__lireaPostAuthAssetsLoaded) return;
+      if (window.__lireaPostAuthAssetsLoaded || window.__lireaBestsellersQueryMode) return;
       window.__lireaPostAuthAssetsLoaded = true;
       var urls = [
         'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js',
@@ -4029,7 +4090,7 @@
         document.head.appendChild(s);
       });
     };
-    if (!document.documentElement.classList.contains('lirea-locked-out')) {
+    if (!document.documentElement.classList.contains('lirea-locked-out') && !window.__lireaBestsellersQueryMode) {
       window.__lireaLoadPostAuthAssets();
     }
   </script>
