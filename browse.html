@@ -678,6 +678,9 @@
     })();
   </script>
   <script type="module" src="/src/security/anti-inspect.js"></script>
+  <script type="speculationrules">
+    {"prefetch":[{"where":{"href_matches":["/","/categories.html","/?bestsellers","/profile.html"]},"eagerness":"moderate"}]}
+  </script>
 </head>
 <body>
 
@@ -690,7 +693,7 @@
       <!-- Left: Brand -->
       <div class="ph-navbar-brand-wrap">
         <a href="/" class="ph-brand" aria-label="Liréa Books Home">
-          <img src="/logo-seal.png?v=4" alt="Liréa Books Logo" class="ph-brand-logo">
+          <img src="/logo-seal-sm.webp" alt="Liréa Books Logo" class="ph-brand-logo">
           <span class="ph-brand-text">Liréa Books</span>
         </a>
       </div>

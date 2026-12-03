@@ -592,6 +592,9 @@
   </script>
 
   <script type="module" src="/src/security/anti-inspect.js"></script>
+  <script type="speculationrules">
+    {"prefetch":[{"where":{"href_matches":["/browse.html","/categories.html","/?bestsellers","/profile.html"]},"eagerness":"moderate"}]}
+  </script>
 </head>
 <body>
 
@@ -739,7 +742,7 @@
       <div class="lirea-auth-form-col">
         <!-- Top Brand Pill (Dark red wax seal logo from Image 2) -->
         <div class="lirea-auth-brand-pill">
-          <img src="logo-seal.png?v=3" alt="Liréa Seal" class="lirea-brand-pill-seal">
+          <img src="/logo-seal-sm.webp" alt="Liréa Seal" class="lirea-brand-pill-seal">
           <span class="lirea-brand-pill-title">Liréa</span>
         </div>
 
@@ -838,7 +841,7 @@
     <aside class="app-sidebar" id="app-sidebar" aria-label="Library Navigation Drawer">
       <div class="sidebar-header-row">
         <div class="sidebar-brand">
-          <img src="logo-seal.png?v=3" alt="Liréa Books Logo" class="wax-logo-img">
+          <img src="/logo-seal-sm.webp" alt="Liréa Books Logo" class="wax-logo-img">
           <span class="brand-title">Liréa Books</span>
         </div>
         <button type="button" id="nav-drawer-close-btn" class="nav-drawer-close-btn" aria-label="Close Navigation Menu">✕</button>
@@ -940,7 +943,7 @@
           <!-- Left: Brand -->
           <div class="ph-navbar-brand-wrap">
             <a href="/" class="ph-brand" data-nav-mode="home" aria-label="Liréa Books Home">
-              <img src="logo-seal.png?v=3" alt="Liréa Books Logo" class="ph-brand-logo">
+              <img src="/logo-seal-sm.webp" alt="Liréa Books Logo" class="ph-brand-logo">
               <span class="ph-brand-text">Liréa Books</span>
             </a>
           </div>

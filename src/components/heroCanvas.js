@@ -19,7 +19,7 @@ export function initHeroCanvas() {
     if (!ctx) return;
 
     const img = new Image();
-    img.src = 'assets/hero-character-clean.png';
+    img.src = 'assets/hero-character-clean.webp';
 
     img.onload = () => {
       canvas.width = 1024;

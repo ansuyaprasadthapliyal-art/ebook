@@ -9,21 +9,27 @@ import './lib/supabase.js';
 import './auth/index.js';
 import './auth/avatar-modal.js';
 import './tracking/index.js';
-import './sync/whispersync.js';
-import './pwa/os-integration.js';
-import './reader/xray.js';
 import './search/library-search.js';
 import './reader/index.js';
-import './reader/audio-controller.js';
 import { initBlocksyStore } from './blocksy/blocksy-store.js';
 import { initDesktopHero } from './hero/desktop-hero.js';
-import { initMasterAdmin } from './admin/index.js';
 import { initNotifications } from './notifications/notifications.js';
 import { initHomeCategories } from './components/home-category-controller.js';
 import { initUpdateNotification } from './pwa/update-notification.js';
 import { initBestsellerShowcase } from './components/bestseller-showcase-controller.js';
 import { initSlideOverPDP } from './components/SlideOverPDP.js';
-import { initCommandPalette } from './components/CommandPalette.js';
+
+let _deferredExtrasLoaded = false;
+function loadDeferredExtras() {
+  if (_deferredExtrasLoaded) return;
+  _deferredExtrasLoaded = true;
+  import('./sync/whispersync.js').catch(() => {});
+  import('./pwa/os-integration.js').catch(() => {});
+  import('./reader/xray.js').catch(() => {});
+  import('./reader/audio-controller.js').catch(() => {});
+  import('./admin/index.js').then(m => m.initMasterAdmin && m.initMasterAdmin()).catch(() => {});
+  import('./components/CommandPalette.js').then(m => m.initCommandPalette && m.initCommandPalette()).catch(() => {});
+}
 
 // Lazy-load Three.js 3D Book Carousel on demand / when scrolled into view
 function lazyLoad3DCarousel() {
@@ -80,9 +86,8 @@ if (typeof document !== 'undefined') {
       runStoreInits();
       initDesktopHero();
       lazyLoad3DCarousel();
-      initMasterAdmin();
-      initCommandPalette();
       lazyLoadBookImporter();
+      loadDeferredExtras();
     };
 
     if (window.__lireaBestsellersQueryMode) {
@@ -95,7 +100,10 @@ if (typeof document !== 'undefined') {
 
     const isLockedOut = document.documentElement.classList.contains('lirea-locked-out');
     if (isLockedOut) {
-      window.addEventListener('lirea:auth-unlocked', runStoreInits, { once: true });
+      window.addEventListener('lirea:auth-unlocked', () => {
+        runStoreInits();
+        loadDeferredExtras();
+      }, { once: true });
       if (typeof window.requestIdleCallback === 'function') {
         window.requestIdleCallback(runStoreInits, { timeout: 2500 });
       } else {
@@ -103,14 +111,17 @@ if (typeof document !== 'undefined') {
       }
     } else {
       runStoreInits();
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(loadDeferredExtras, { timeout: 1500 });
+      } else {
+        setTimeout(loadDeferredExtras, 600);
+      }
     }
 
     initDesktopHero();
     lazyLoad3DCarousel();
-    initMasterAdmin();
     initNotifications();
     initUpdateNotification();
-    initCommandPalette();
     lazyLoadBookImporter();
   };
 

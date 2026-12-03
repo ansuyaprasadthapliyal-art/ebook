@@ -24,7 +24,7 @@ console.log(`Books: ${booksSync.total} files (${booksSync.synced} updated to pub
 console.log(`Covers: ${coversSync.total} files (${coversSync.synced} updated to public/covers)`);
 
 // Sync root legal and style files to public (minify style.css via esbuild)
-['privacy.html', 'terms.html', 'logo-seal.png'].forEach(f => {
+['privacy.html', 'terms.html', 'logo-seal.png', 'logo-seal-sm.webp'].forEach(f => {
   if (fs.existsSync(f)) fs.copyFileSync(f, path.join('public', f));
 });
 if (fs.existsSync('style.css')) {
