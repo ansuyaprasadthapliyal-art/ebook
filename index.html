@@ -544,9 +544,25 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-seal-192.png">
   <link rel="preload" as="image" href="/login-sanctuary-backdrop-mobile.webp" media="(max-width: 600px)" fetchpriority="high">
   <link rel="preload" as="image" href="/login-sanctuary-backdrop.webp" media="(min-width: 601px)">
-  <link id="lirea-main-css" rel="stylesheet" href="/style.css?v=mwqnwur8" media="print" onload="this.media='all'">
-  <script>if(window.__lireaBestsellersQueryMode||!document.documentElement.classList.contains('lirea-locked-out')){var _m=document.getElementById('lirea-main-css');if(_m)_m.media='all';}</script>
-  <noscript><link rel="stylesheet" href="/style.css?v=mwqnwur8"></noscript>
+  <script>
+    window.__lireaEnsureStoreCss = function() {
+      if (window.__lireaStoreCssLoaded) return;
+      window.__lireaStoreCssLoaded = true;
+      ['/style.css?v=mwqnwur8', '/styles/tactile-ui.css'].forEach(function(h) {
+        var l = document.createElement('link');
+        l.rel = 'stylesheet';
+        l.href = h;
+        document.head.appendChild(l);
+      });
+    };
+    if (window.__lireaBestsellersQueryMode || !document.documentElement.classList.contains('lirea-locked-out')) {
+      window.__lireaEnsureStoreCss();
+    }
+  </script>
+  <noscript>
+    <link rel="stylesheet" href="/style.css?v=mwqnwur8">
+    <link rel="stylesheet" href="/styles/tactile-ui.css">
+  </noscript>
 
   <!-- Google Play Books Structured Data Schema -->
   <script type="application/ld+json">
@@ -568,9 +584,7 @@
   }
   </script>
 
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="/styles/tactile-ui.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="/styles/tactile-ui.css"></noscript>
+  <!-- GSI & tactile-ui loaded on demand post-auth -->
 
   <script>
     // Global Figma Occasion Theme Listener
@@ -596,7 +610,6 @@
     })();
   </script>
 
-  <script type="module" src="/src/security/anti-inspect.js"></script>
   <script type="speculationrules">
     {"prefetch":[{"where":{"href_matches":["/browse.html","/categories.html","/?bestsellers","/profile.html"]},"eagerness":"moderate"}]}
   </script>
@@ -4054,7 +4067,7 @@
       }
       window.__lireaStreamBackgroundCatalogs = streamBackgroundCatalogs;
 
-      if (!window.__lireaBestsellersQueryMode) {
+      if (!window.__lireaBestsellersQueryMode && !document.documentElement.classList.contains('lirea-locked-out')) {
         if (window.requestIdleCallback) {
           requestIdleCallback(streamBackgroundCatalogs, { timeout: 3000 });
         } else {
@@ -4065,9 +4078,16 @@
   </script>
   <script>
     window.__lireaLoadPostAuthAssets = function() {
+      if (typeof window.__lireaEnsureStoreCss === 'function') {
+        window.__lireaEnsureStoreCss();
+      }
+      if (typeof window.__lireaStreamBackgroundCatalogs === 'function') {
+        window.__lireaStreamBackgroundCatalogs();
+      }
       if (window.__lireaPostAuthAssetsLoaded || window.__lireaBestsellersQueryMode) return;
       window.__lireaPostAuthAssetsLoaded = true;
       var urls = [
+        'https://accounts.google.com/gsi/client',
         'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js',
         '/books/pdp_catalog_micro.js',
         '/cover_engine.js'
