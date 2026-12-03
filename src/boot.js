@@ -1,5 +1,8 @@
 // Lightweight entry router so /?bestsellers and unauthenticated / do not download 1.5 MB of storefront JS
-const loadMain = () => {
+const loadMain = async () => {
+  if (typeof window !== 'undefined' && typeof window.__lireaMountAppShell === 'function') {
+    await window.__lireaMountAppShell();
+  }
   if (typeof document !== 'undefined' && document.readyState !== 'loading' && !window.__lireaDclShimInstalled) {
     window.__lireaDclShimInstalled = true;
     const origDocAdd = document.addEventListener.bind(document);
