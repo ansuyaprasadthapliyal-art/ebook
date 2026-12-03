@@ -1,4 +1,4 @@
-// Lightweight entry router so /?bestsellers does not download or execute the full 3D storefront bundle
+// Lightweight entry router so /?bestsellers and unauthenticated / do not download 1.5 MB of storefront JS
 const loadMain = () => {
   if (typeof document !== 'undefined' && document.readyState !== 'loading' && !window.__lireaDclShimInstalled) {
     window.__lireaDclShimInstalled = true;
@@ -23,20 +23,41 @@ const loadMain = () => {
   return import('./main.js');
 };
 
-if (typeof window !== 'undefined' && !window.__lireaBestsellersQueryMode) {
-  loadMain();
-} else if (typeof window !== 'undefined') {
-  let loaded = false;
-  const loadOnce = () => {
-    if (loaded) return;
-    loaded = true;
+function hasOAuthCallback() {
+  try {
+    const s = window.location.search || '';
+    const h = window.location.hash || '';
+    return s.includes('code=') || s.includes('error=') || h.includes('access_token=') || h.includes('error=') || Boolean(sessionStorage.getItem('lirea_oauth_return_state_v1'));
+  } catch (_) {
+    return false;
+  }
+}
+
+if (typeof window !== 'undefined') {
+  if (window.__lireaBestsellersQueryMode) {
+    let loaded = false;
+    const loadOnce = () => {
+      if (loaded) return;
+      loaded = true;
+      loadMain();
+    };
+    window.addEventListener('lirea:bestsellers-closed', loadOnce, { once: true });
+    document.addEventListener('click', (e) => {
+      const t = e.target;
+      if (t && t.closest && t.closest('#nav-avatar-btn, #nav-search-trigger, .ph-search-bar, #nav-cart-btn')) {
+        loadOnce();
+      }
+    }, { capture: true, once: true });
+  } else if (document.documentElement.classList.contains('lirea-locked-out') && !hasOAuthCallback()) {
+    import('./auth-gate-lite.js').then((m) => {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => m.initAuthGateLite(), { once: true });
+      } else {
+        m.initAuthGateLite();
+      }
+    });
+    window.addEventListener('lirea:auth-unlocked', () => loadMain(), { once: true });
+  } else {
     loadMain();
-  };
-  window.addEventListener('lirea:bestsellers-closed', loadOnce, { once: true });
-  document.addEventListener('click', (e) => {
-    const t = e.target;
-    if (t && t.closest && t.closest('#nav-avatar-btn, #nav-search-trigger, .ph-search-bar, #nav-cart-btn')) {
-      loadOnce();
-    }
-  }, { capture: true, once: true });
+  }
 }
