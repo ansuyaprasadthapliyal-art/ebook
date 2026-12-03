@@ -242,18 +242,23 @@
       inset: 0 !important;
       z-index: 999999 !important;
       background-color: #EFECE6 !important;
-      background-image: url('login-sanctuary-backdrop.webp'), url('data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASogABEAPx14rlGtJ64nsAwBwCOJZQC/OBgtIr8yOIlHX2AA/pd08yHewPLltwIUV6Zt991Sqzfj8EhnNq6WY7BmTP8oQLiDQo348B7ui2/JEdiHw0r2/fJHl7wViIooAAA=') !important;
       background-position: center center !important;
       background-size: cover !important;
       background-repeat: no-repeat !important;
-
+    }
+    @media (min-width: 601px) {
+      html.lirea-locked-out #google-auth-gate,
+      html.lirea-locked-out .lirea-auth-overlay,
+      .lirea-auth-overlay.open {
+        background-image: url('/login-sanctuary-backdrop.webp') !important;
+      }
     }
     @media (max-width: 600px) {
       html.lirea-locked-out #google-auth-gate,
       html.lirea-locked-out .lirea-auth-overlay,
       .lirea-auth-overlay.open {
         padding: 12px !important;
-        background-image: url('login-sanctuary-backdrop-mobile.webp'), url('data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASogABEAPx14rlGtJ64nsAwBwCOJZQC/OBgtIr8yOIlHX2AA/pd08yHewPLltwIUV6Zt991Sqzfj8EhnNq6WY7BmTP8oQLiDQo348B7ui2/JEdiHw0r2/fJHl7wViIooAAA=') !important;
+        background-image: url('/login-sanctuary-backdrop-mobile.webp') !important;
       }
     }
 
@@ -519,8 +524,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta http-equiv="Permissions-Policy" content="autoplay=*, speaker-selection=*">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=optional" rel="stylesheet"></noscript>
   <link rel="manifest" href="/manifest.json?v=5">
   <meta name="theme-color" content="#0d1117">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -833,8 +838,9 @@
       <div class="lirea-auth-visual-col">
         <div class="lirea-auth-img-wrapper">
           <picture class="lirea-auth-picture">
+            <source media="(max-width: 600px)" srcset="/login-library-sanctuary-mobile.webp" type="image/webp">
             <source srcset="login-library-sanctuary.webp" type="image/webp">
-            <img src="login-library-sanctuary.jpg" alt="Liréa Books Library Sanctuary" class="lirea-auth-bg-img" loading="eager" fetchpriority="high" decoding="async">
+            <img src="login-library-sanctuary.jpg" alt="Liréa Books Library Sanctuary" class="lirea-auth-bg-img" width="896" height="520" loading="eager" fetchpriority="high" decoding="async">
           </picture>
           <div class="lirea-auth-img-overlay"></div>
         </div>
