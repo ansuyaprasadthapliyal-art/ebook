@@ -2450,6 +2450,9 @@ function openGoogleAuthGate(force = false) {
 window.openGoogleAuthGate = openGoogleAuthGate;
 
 function closeGoogleAuthGate() {
+  if (typeof window.__lireaMountAppShell === 'function') {
+    window.__lireaMountAppShell();
+  }
   if (document.documentElement.classList.contains('lirea-locked-out')) {
     const active = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
     if (!active || !active.email || active.email === 'reader@lirea.local' || !active.email.includes('@')) {

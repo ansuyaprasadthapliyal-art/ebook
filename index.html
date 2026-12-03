@@ -507,7 +507,6 @@
   <!-- High-Priority Sanctuary Backdrop & Library Image Preload (0ms Instant Load) -->
   <link rel="preload" as="image" href="/login-sanctuary-backdrop.webp" type="image/webp" fetchpriority="high" media="(min-width: 601px)">
   <link rel="preload" as="image" href="/login-sanctuary-backdrop-mobile.webp" type="image/webp" fetchpriority="high" media="(max-width: 600px)">
-  <link rel="preload" as="image" href="/login-library-sanctuary.webp" type="image/webp" fetchpriority="high">
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://checkout.razorpay.com https://cdnjs.cloudflare.com; style-src 'self' https: 'unsafe-inline'; font-src 'self' https: data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https: wss: data: blob:;">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -531,7 +530,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Liréa Books">
   <meta name="application-name" content="Liréa Books">
-  <link rel="icon" type="image/svg+xml" href="/logo-seal.png?v=4">
+  <link rel="icon" type="image/webp" href="/logo-seal-sm.webp">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-seal-32.png">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
@@ -847,6 +846,7 @@
     </div>
   </div>
 
+  <template id="lirea-app-shell-tpl">
   <!-- ========================================================
        BOOXREADER-INSPIRED APPLICATION SHELL (LIRÉA READER)
        ======================================================== -->
@@ -2365,7 +2365,7 @@
           </svg>
         </button>
 
-        <img src="logo-seal.png?v=3" alt="Liréa" class="wax-logo-img reader-wax-logo" title="Kindle Reader Sanctuary">
+        <img src="/logo-seal-sm.webp" alt="Liréa" class="wax-logo-img reader-wax-logo" title="Kindle Reader Sanctuary">
 
         <div class="lirea-title-cluster gpb-title-cluster" style="cursor:pointer;" title="Tap to view Table of Contents">
           <span id="reader-book-title" class="lirea-book-title gpb-book-title kindle-book-title">Activate</span>
@@ -2473,7 +2473,7 @@
     <div id="reader-sample-paywall" class="reader-sample-paywall" style="display:none;" aria-hidden="true">
       <div class="sample-paywall-card">
         <div class="sample-paywall-brand">
-          <img src="logo-seal.png?v=3" alt="Lir&eacute;a Seal" class="wax-logo-img">
+          <img src="/logo-seal-sm.webp" alt="Lir&eacute;a Seal" class="wax-logo-img">
           <span>Lir&eacute;a Collector Edition</span>
         </div>
         <h3 id="sample-paywall-title">Enjoyed the Sample?</h3>
@@ -2522,7 +2522,7 @@
     <div id="lirea-translate-popover" class="lirea-translate-popover lirea-polyglot-sanctum" hidden>
       <div class="lirea-polyglot-head">
         <div class="lirea-polyglot-brand-tag">
-          <img src="logo-seal.png?v=3" alt="Liréa Wax Seal" class="lirea-polyglot-seal">
+          <img src="/logo-seal-sm.webp" alt="Liréa Wax Seal" class="lirea-polyglot-seal">
           <div>
             <div class="lirea-polyglot-pill">POLYGLOT SANCTUM</div>
             <h3 class="lirea-polyglot-title">Neural Literature Translation</h3>
@@ -3774,7 +3774,7 @@
       <div class="quote-card-preview-area">
         <div id="quote-canvas-card" class="quote-card-artistic theme-gradient-aurora">
           <div class="quote-card-watermark-seal">
-            <img src="logo-seal.png?v=3" alt="Liréa" class="quote-card-seal-icon">
+            <img src="/logo-seal-sm.webp" alt="Liréa" class="quote-card-seal-icon">
           </div>
           <div class="quote-card-quotation-mark">“</div>
           <blockquote id="quote-card-text" class="quote-card-blockquote">
@@ -3862,7 +3862,7 @@
   <!-- PWA Offline Install Banner for Android / iPad / Desktop -->
   <div id="pwa-install-banner" class="pwa-install-banner" style="display: none;">
     <div class="pwa-banner-content">
-      <img src="logo-seal.png?v=3" alt="Liréa" class="pwa-banner-logo">
+      <img src="/logo-seal-sm.webp" alt="Liréa" class="pwa-banner-logo">
       <div class="pwa-banner-text">
         <strong>Install Liréa App</strong>
         <span>Full-screen offline sanctuary with zero browser bars</span>
@@ -4103,14 +4103,13 @@
       window.__lireaLoadPostAuthAssets();
     }
   </script>
-  <script type="module" src="/src/boot.js"></script>
   <!-- receipt-printer loaded on demand -->
   <!-- Mandatory Non-Optional Regional & Language Preferences Modal -->
   <div id="regional-preference-modal" class="regional-preference-modal" aria-hidden="true" style="display:none !important;">
     <div class="regional-modal-backdrop"></div>
     <div class="regional-modal-card">
       <div class="regional-modal-brand">
-        <img src="logo-seal.png?v=3" alt="Lir&eacute;a Seal" class="wax-logo-img">
+        <img src="/logo-seal-sm.webp" alt="Lir&eacute;a Seal" class="wax-logo-img">
         <div>
           <h2 class="regional-modal-title">Select Your Region &amp; Language</h2>
           <p class="regional-modal-kicker">Mandatory Onboarding &bull; Permanent Billing Preference</p>
@@ -4471,9 +4470,25 @@
       <span>Profile</span>
     </a>
   </nav>
+  </template>
+  <script>
+    window.__lireaMountAppShell = function() {
+      var tpl = document.getElementById('lirea-app-shell-tpl');
+      if (tpl && tpl.parentNode) {
+        tpl.parentNode.replaceChild(tpl.content.cloneNode(true), tpl);
+      }
+    };
+    if (!document.documentElement.classList.contains('lirea-locked-out')) {
+      window.__lireaMountAppShell();
+    }
+  </script>
+  <script type="module" src="/src/boot.js"></script>
 
   <script>
     window.dismissGoogleAuthGate = function() {
+      if (typeof window.__lireaMountAppShell === 'function') {
+        window.__lireaMountAppShell();
+      }
       document.documentElement.classList.remove('lirea-locked-out', 'unauthenticated', 'auth-modal-active');
       document.body.classList.remove('lirea-locked-out', 'unauthenticated', 'auth-modal-active');
       const gate = document.getElementById('google-auth-gate');
