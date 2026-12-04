@@ -306,8 +306,9 @@
     .pdp-container {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 32px 24px 80px;
+      padding: 24px 16px 80px;
       width: 100%;
+      box-sizing: border-box;
       flex: 1;
     }
 
@@ -348,10 +349,20 @@
       margin-bottom: 48px;
     }
     @media (max-width: 860px) {
+      html, body {
+        overflow-x: clip;
+        max-width: 100vw;
+      }
       .pdp-hero {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 28px;
         text-align: left;
+      }
+      .pdp-cover-col,
+      .pdp-details-col {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
       }
     }
 
@@ -598,10 +609,13 @@
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
+      max-width: 100%;
     }
     .pdp-btn-primary {
       flex: 2;
-      min-width: 200px;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
       background: var(--primary);
       color: #ffffff;
       border: none;
@@ -1513,6 +1527,9 @@
         bottom: 0 !important;
         left: 0 !important;
         right: 0 !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        box-sizing: border-box !important;
         background: #ffffff !important;
         border-radius: 0 !important;
         border: none !important;
@@ -1530,6 +1547,9 @@
       }
       .pdp-btn-primary {
         width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
         background: #1e293b !important;
         color: #ffffff !important;
         border-radius: 16px !important;
@@ -1541,10 +1561,11 @@
       }
     }
 </style>
-  <script type="module" crossorigin src="/assets/book-D8Mbpain.js"></script>
+  <script type="module" crossorigin src="/assets/book-BM2t6NdO.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/assets/anti-inspect-DQFn9kGw.js">
-  <link rel="modulepreload" crossorigin href="/assets/audio-controller-DTD3OG2r.js">
+  <link rel="modulepreload" crossorigin href="/assets/razorpay-checkout-S0yhk3Eg.js">
+  <link rel="modulepreload" crossorigin href="/assets/audio-controller-BcP_lOJ4.js">
   <link rel="stylesheet" crossorigin href="/assets/audio-controller-Qd01mh-2.css">
 </head>
 <body>
@@ -1553,7 +1574,7 @@
   <header class="pdp-nav">
     <div class="pdp-nav-inner">
       <a href="/" class="pdp-brand">
-        <img src="/logo-seal.png?v=4" alt="Liréa Books" class="pdp-brand-logo">
+        <img src="/logo-seal-sm.webp" alt="Liréa Books" class="pdp-brand-logo">
         <span>Liréa Books</span>
       </a>
 

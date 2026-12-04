@@ -1,1708 +1,213 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>
-    // Liréa Hardened Error Boundary & Single-Shot Recovery Circuit Breaker
-    window.addEventListener('error', function(e) {
-      var msg = (e && e.message) || '';
-      var isChunkError = /Loading chunk [\d]+ failed|Failed to fetch dynamically imported module/i.test(msg);
-      if (isChunkError) {
-        var key = 'lirea_reload_circuit_breaker';
-        var attempts = parseInt(sessionStorage.getItem(key) || '0', 10);
-        if (attempts < 1) {
-          sessionStorage.setItem(key, String(attempts + 1));
-          console.warn('[Liréa Circuit Breaker]: Recovering missing bundle once...');
-          window.location.reload(true);
-        } else {
-          console.error('[Liréa Circuit Breaker]: Reload limit reached. Suppressing reload loop.', msg);
-        }
-      }
-    }, true);
-  </script>
-
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://checkout.razorpay.com https://cdnjs.cloudflare.com; style-src 'self' https: 'unsafe-inline'; font-src 'self' https: data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https: wss: data: blob:;">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Literary Categories & Collections | Liréa Books</title>
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
-  <style>
-    /* ========================================================
-       LIRÉA GRAND SANCTUARY CATALOG & FOLIO GALLERY STYLES
-       ======================================================== */
-    :root {
-      --bg-editorial: #fcfbf9;
-      --bg-card: #ffffff;
-      --text-title: #0f172a;
-      --text-muted: #64748b;
-      --accent-gold: #b45309;
-      --accent-gold-light: #fef3c7;
-      --accent-gold-dark: #92400e;
-      --border-subtle: rgba(226, 232, 240, 0.85);
-      --card-radius: 16px;
-      --cover-aspect: 2 / 3;
-    }
-
-    body {
-      background-color: var(--bg-editorial);
-      color: var(--text-title);
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      box-sizing: border-box;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    .categories-navbar {
-      position: absolute !important;
-      top: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      width: 100% !important;
-      background: transparent !important;
-      border: none !important;
-      border-bottom: none !important;
-      box-shadow: none !important;
-    }
-
-    .categories-main {
-      padding-top: 100px;
-      padding-bottom: 80px;
-      max-width: 1400px;
-      margin: 0 auto;
-      width: 100%;
-      box-sizing: border-box;
-      padding-left: 24px;
-      padding-right: 24px;
-      flex: 1;
-    }
-
-    .categories-hero {
-      text-align: center;
-      margin-bottom: 36px;
-      padding: 16px 16px 0 16px;
-    }
-
-    .categories-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(180, 83, 9, 0.08);
-      color: var(--accent-gold);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 9999px;
-      margin-bottom: 12px;
-    }
-
-    .categories-title {
-      font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
-      font-size: 2.85rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-title);
-      margin: 0 0 12px 0;
-      line-height: 1.15;
-    }
-
-    .categories-subtitle {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 720px;
-      margin: 0 auto;
-      line-height: 1.6;
-    }
-
-    /* Sanctuary Category Filter Tabs */
-    .sanctuary-filter-nav {
-      margin-bottom: 28px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 4px;
-    }
-
-    .sanctuary-filter-nav::-webkit-scrollbar {
-      display: none;
-    }
-
-    .sanctuary-filter-pills {
-      display: flex;
-      gap: 10px;
-      justify-content: flex-start;
-      flex-wrap: wrap;
-    }
-
-    .sanctuary-pill {
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      color: #334155;
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 9px 18px;
-      border-radius: 9999px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-    }
-
-    .sanctuary-pill:hover {
-      border-color: rgba(180, 83, 9, 0.4);
-      color: var(--accent-gold-dark);
-      transform: translateY(-1px);
-    }
-
-    .sanctuary-pill.active {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
-    }
-
-    .sanctuary-pill .pill-count {
-      background: rgba(255, 255, 255, 0.18);
-      font-size: 0.72rem;
-      padding: 2px 7px;
-      border-radius: 9999px;
-      font-weight: 700;
-    }
-
-    .sanctuary-pill:not(.active) .pill-count {
-      background: #f1f5f9;
-      color: #64748b;
-    }
-
-    /* Controls Bar: Search & Counter & Sort */
-    .sanctuary-controls-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 32px;
-      flex-wrap: wrap;
-      background: #ffffff;
-      padding: 14px 20px;
-      border-radius: 14px;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .sanctuary-search-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .sanctuary-search-input {
-      border: none;
-      background: transparent;
-      outline: none;
-      font-family: inherit;
-      font-size: 0.92rem;
-      width: 100%;
-      color: var(--text-title);
-    }
-
-    .sanctuary-search-input::placeholder {
-      color: #94a3b8;
-    }
-
-    .sanctuary-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    .sanctuary-sort-select {
-      border: 1px solid #e2e8f0;
-      background: #f8fafc;
-      color: #334155;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
-      outline: none;
-      cursor: pointer;
-    }
-
-    /* ========================================================
-       GALLERY PEDESTAL SHOWCASE & NATIVE READER ARCHITECTURE
-       ======================================================== */
-    .folio-books-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 28px 24px;
-      margin-bottom: 48px;
-    }
-
-    @media (max-width: 1100px) {
-      .folio-books-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 24px 20px;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .folio-books-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px 14px;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .folio-books-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px 10px;
-      }
-    }
-
-    /* Luxury Pedestal Book Card (Surfeit Reference Theme) */
-    .folio-book-card {
-      background: transparent;
-      border: none;
-      border-radius: 16px;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      cursor: pointer;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .folio-book-card:hover {
-      transform: translateY(-6px);
-    }
-
-    /* Soft Neutral Floating Gallery Pedestal Frame */
-    .folio-pedestal-frame {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background: #f4f5f7;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(226, 232, 240, 0.6);
-      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .folio-book-card:hover .folio-pedestal-frame {
-      background: #eef1f5;
-      border-color: rgba(180, 83, 9, 0.25);
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
-    }
-
-    /* Floating Book Cover with 3D Spine Shadow */
-    .folio-pedestal-cover {
-      max-height: 82%;
-      max-width: 80%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 3px 6px 6px 3px;
-      box-shadow: 6px 10px 22px -3px rgba(15, 23, 42, 0.28), 2px 4px 8px -2px rgba(15, 23, 42, 0.15), -1px 0 3px rgba(0, 0, 0, 0.1);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      display: block;
-    }
-
-    .folio-book-card:hover .folio-pedestal-cover {
-      transform: scale(1.05) translateY(-3px) rotate(0.5deg);
-    }
-
-    /* Classy Crimson Bookmark Ribbon Badge */
-    .folio-pedestal-ribbon {
-      position: absolute;
-      top: 0;
-      right: 16px;
-      width: 16px;
-      height: 28px;
-      background: #dc2626;
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
-      z-index: 4;
-      transition: height 0.25s ease;
-    }
-
-    .folio-book-card:hover .folio-pedestal-ribbon {
-      height: 32px;
-      background: #b91c1c;
-    }
-
-    /* Free Ribbon Variant */
-    .folio-pedestal-ribbon.ribbon-free {
-      background: #059669;
-    }
-    .folio-book-card:hover .folio-pedestal-ribbon.ribbon-free {
-      background: #047857;
-    }
-
-    /* Minimal Editorial Details Stack */
-    .folio-pedestal-meta {
-      padding: 12px 4px 6px 4px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .folio-pedestal-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--text-title);
-      line-height: 1.35;
-      margin: 0 0 3px 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 2.7em;
-      transition: color 0.2s ease;
-    }
-
-    .folio-book-card:hover .folio-pedestal-title {
-      color: var(--accent-gold-dark);
-    }
-
-    .folio-pedestal-collection {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #64748b;
-      margin: 0 0 2px 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .folio-pedestal-author {
-      font-size: 0.85rem;
-      color: #334155;
-      margin: 0 0 8px 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .folio-pedestal-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: auto;
-      padding-top: 4px;
-      border-top: 1px solid rgba(226, 232, 240, 0.6);
-    }
-
-    .folio-pedestal-price {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .folio-pedestal-price.free {
-      color: #059669;
-    }
-
-    .folio-pedestal-rating {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #b45309;
-      background: rgba(180, 83, 9, 0.08);
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
-
-    /* Sub-Category Visual Showcase Strip (Reference 1) */
-    .category-visual-strip {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      scroll-snap-type: x proximity;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding: 8px 4px 18px 4px;
-      margin-bottom: 28px;
-    }
-
-    .category-visual-strip::-webkit-scrollbar {
-      display: none;
-    }
-
-    .category-visual-card {
-      flex: 0 0 auto;
-      width: 110px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.22s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .category-visual-card:hover {
-      border-color: var(--accent-gold);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
-    }
-
-    .category-visual-card.active {
-      background: #0f172a;
-      border-color: #0f172a;
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
-    }
-
-    .category-visual-thumb {
-      width: 44px;
-      height: 60px;
-      object-fit: cover;
-      border-radius: 4px;
-      box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.2);
-    }
-
-    .category-visual-name {
-      font-size: 0.78rem;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .category-visual-card.active .category-visual-name {
-      color: #ffffff;
-    }
-
-        /* Load More Button */
-    .sanctuary-load-more-wrap {
-      text-align: center;
-      margin-top: 12px;
-      margin-bottom: 40px;
-    }
-
-    .sanctuary-load-more-btn {
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-title);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      padding: 12px 28px;
-      border-radius: 9999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    }
-
-    .sanctuary-load-more-btn:hover {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
-    }
-
-    .categories-footer {
-      background: #ffffff;
-      border-top: 1px solid var(--border-subtle);
-      padding: 32px 24px;
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    .categories-footer a {
-      color: var(--text-title);
-      text-decoration: none;
-      font-weight: 600;
-      margin: 0 8px;
-    }
-
-    .categories-footer a:hover {
-      color: var(--accent-gold);
-    }
-
-    @media (max-width: 768px) {
-      .categories-navbar .ph-nav-menu,
-      .ph-navbar .ph-nav-menu,
-      .ph-nav-menu {
-        display: none !important;
-      }
-      .categories-navbar .ph-navbar-inner {
-        padding: 0 16px !important;
-        justify-content: space-between !important;
-      }
-      .categories-title { font-size: 2.1rem; }
-      .sanctuary-filter-pills { flex-wrap: nowrap; overflow-x: auto; }
-      .categories-main { padding-top: 80px; padding-left: 16px; padding-right: 16px; }
-    }
-  </style>
-  <meta name="apple-mobile-web-app-title" content="Liréa Books">
-  <meta name="application-name" content="Liréa Books">
-  <link rel="manifest" href="/manifest.json?v=5">
-  <script type="module" src="/src/security/anti-inspect.js"></script>
-<style>
-    /* ========================================================
-       EXACT SURFEIT (DESKTOP) & MOBILE BOOKSTORE REFERENCE THEME
-       ======================================================== */
-    body {
-      background: #ffffff !important;
-      color: #0f172a;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    .categories-main {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 0 32px 80px 32px;
-      background: #ffffff;
-    }
-
-    /* DESKTOP HERO: Split Category Heading + Right Sub-Category Visual Shelf */
-    .gallery-hero-section {
-      display: flex;
-      flex-direction: column;
-      margin-top: 48px;
-      margin-bottom: 24px;
-    }
-
-    @media (min-width: 769px) {
-      .folio-pedestal-rating {
-        display: none !important;
-      }
-    }
-
-    .gallery-hero-inner {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 32px;
-      padding-bottom: 28px;
-    }
-
-    .gallery-hero-left {
-      flex-shrink: 0;
-    }
-
-    .gallery-hero-title {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 4.5rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      color: #0f172a;
-      margin: 0;
-      line-height: 1;
-      text-transform: capitalize;
-    }
-
-    .gallery-hero-right {
-      flex: 1;
-      display: flex;
-      justify-content: flex-end;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-    .gallery-hero-right::-webkit-scrollbar { display: none; }
-
-    .gallery-subcat-shelf {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-
-    .subcat-block {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      cursor: pointer;
-      text-decoration: none;
-      background: transparent;
-      border: none;
-      padding: 0;
-      outline: none;
-    }
-
-    .subcat-fanned-box {
-      width: 86px;
-      height: 98px;
-      background: #f4f5f7;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      transition: all 0.22s ease;
-    }
-
-    .subcat-block:hover .subcat-fanned-box {
-      background: #e9ecef;
-      transform: translateY(-3px);
-    }
-
-    .subcat-block.active .subcat-fanned-box {
-      box-shadow: 0 0 0 2px #0f172a;
-      background: #eef1f5;
-    }
-
-    .subcat-cover {
-      position: absolute;
-      height: 76%;
-      max-width: 52px;
-      object-fit: contain;
-      box-shadow: 1px 4px 10px rgba(0, 0, 0, 0.16);
-      border-radius: 2px;
-      transition: transform 0.22s ease;
-    }
-
-    .subcat-cover-1 {
-      left: 12px;
-      top: 13px;
-      z-index: 1;
-      transform: rotate(-5deg);
-    }
-
-    .subcat-cover-2 {
-      right: 12px;
-      top: 10px;
-      z-index: 2;
-      transform: rotate(4deg);
-    }
-
-    .subcat-block:hover .subcat-cover-1 {
-      transform: rotate(-8deg) translateX(-2px);
-    }
-    .subcat-block:hover .subcat-cover-2 {
-      transform: rotate(7deg) translateX(2px);
-    }
-
-    .subcat-name {
-      margin-top: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #64748b;
-      transition: color 0.2s ease;
-      letter-spacing: -0.01em;
-    }
-
-    .subcat-block.active .subcat-name,
-    .subcat-block:hover .subcat-name {
-      color: #0f172a;
-      font-weight: 700;
-    }
-
-    /* Minimal Underlined Filter & Sort Bar (Image 1) */
-    .gallery-filter-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 14px 0 16px 0;
-      margin-bottom: 36px;
-    }
-
-    .gallery-filter-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .gallery-filter-label {
-      background: transparent;
-      border: none;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #0f172a;
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .gallery-search-inline {
-      display: inline-flex;
-      align-items: center;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 20px;
-      padding: 4px 12px;
-      gap: 6px;
-    }
-
-    .gallery-search-inline input {
-      border: none;
-      outline: none;
-      background: transparent;
-      font-size: 0.82rem;
-      width: 170px;
-      color: #0f172a;
-    }
-
-    .gallery-filter-right {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #64748b;
-    }
-
-    /* DESKTOP 4-COLUMN GALLERY GRID (IMAGE 1) */
-    .folio-books-grid {
-      display: grid !important;
-      grid-template-columns: repeat(4, 1fr) !important;
-      gap: 36px 28px !important;
-      margin-bottom: 60px;
-    }
-
-    .folio-book-card {
-      background: transparent !important;
-      border: none !important;
-      border-radius: 0 !important;
-      padding: 0 !important;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      cursor: pointer;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    /* Clean Neutral Pedestal Rectangle Frame (Image 1) */
-    .folio-pedestal-frame {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background: #f4f5f7;
-      border-radius: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      border: none !important;
-      transition: background 0.22s ease, transform 0.22s ease;
-    }
-
-    .folio-book-card:hover .folio-pedestal-frame {
-      background: #eef0f3;
-      transform: translateY(-4px);
-    }
-
-    .folio-pedestal-cover {
-      max-height: 80%;
-      max-width: 80%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      box-shadow: 4px 12px 24px -2px rgba(15, 23, 42, 0.22), 1px 3px 8px -1px rgba(15, 23, 42, 0.12);
-      border-radius: 2px 4px 4px 2px;
-      transition: transform 0.25s ease;
-    }
-
-    .folio-book-card:hover .folio-pedestal-cover {
-      transform: scale(1.04);
-    }
-
-    /* Classy Hanging Bookmark Ribbon (Reference 2) */
-    .folio-pedestal-ribbon {
-      position: absolute;
-      top: 0;
-      right: 14px;
-      width: 14px;
-      height: 25px;
-      background: #dc2626;
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
-      z-index: 4;
-      transition: height 0.2s ease;
-    }
-
-    .folio-book-card:hover .folio-pedestal-ribbon {
-      height: 28px;
-    }
-
-    .folio-pedestal-ribbon.ribbon-free {
-      background: #059669;
-    }
-
-    /* Desktop Editorial Typography Stack (Image 1) */
-    .folio-pedestal-meta {
-      padding: 14px 2px 0 2px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .folio-pedestal-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #0f172a;
-      line-height: 1.3;
-      margin: 0 0 3px 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      letter-spacing: -0.01em;
-    }
-
-    .folio-pedestal-collection {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: #64748b;
-      margin: 0 0 2px 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .folio-pedestal-author {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: #64748b;
-      margin: 0 0 5px 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .folio-pedestal-price {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #0f172a;
-      margin: 0;
-    }
-
-    .folio-pedestal-price.free {
-      color: #059669;
-    }
-
-    /* MOBILE APP LAYOUT & THEME (IMAGE 2) */
-    .mobile-app-container {
-      display: none;
-    }
-
-    .mobile-bottom-nav {
-      display: none;
-    }
-
-    @media (max-width: 768px) {
-      .gallery-hero-section {
-        display: none !important;
-      }
-
-      .categories-main {
-        padding: 0 16px 84px 16px !important;
-      }
-
-      .mobile-app-container {
-        display: block !important;
-        padding-top: 14px;
-        margin-bottom: 20px;
-      }
-
-      .mobile-top-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 20px;
-      }
-
-      .mobile-menu-icon {
-        background: transparent;
-        border: none;
-        padding: 4px;
-        color: #0f172a;
-        cursor: pointer;
-      }
-
-      .mobile-avatar-circle img {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        object-fit: cover;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-      }
-
-      .mobile-search-prompt {
-        font-size: 1.55rem;
-        font-weight: 800;
-        line-height: 1.25;
-        letter-spacing: -0.02em;
-        color: #0f172a;
-        margin: 0 0 16px 0;
-      }
-
-      .mobile-search-bar {
-        display: flex;
-        align-items: center;
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 14px;
-        padding: 4px 6px 4px 14px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-        margin-bottom: 24px;
-      }
-
-      .mobile-search-input {
-        flex: 1;
-        border: none;
-        outline: none;
-        font-size: 0.95rem;
-        background: transparent;
-        color: #0f172a;
-        padding: 8px 4px;
-      }
-
-      .mobile-search-btn {
-        width: 40px;
-        height: 40px;
-        background: #1e293b;
-        border: none;
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        color: #ffffff;
-        flex-shrink: 0;
-      }
-
-      .mobile-cat-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 12px;
-      }
-
-      .mobile-cat-title {
-        font-size: 1.15rem;
-        font-weight: 800;
-        color: #0f172a;
-        letter-spacing: -0.01em;
-      }
-
-      .mobile-see-all {
-        font-size: 0.84rem;
-        font-weight: 600;
-        color: #94a3b8;
-        cursor: pointer;
-      }
-
-      .mobile-cat-pills {
-        display: flex;
-        gap: 10px;
-        width: 100%;
-        max-width: 100%;
-        box-sizing: border-box;
-        overflow-x: auto;
-        padding-bottom: 6px;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-      }
-      .mobile-cat-pills::-webkit-scrollbar { display: none; }
-
-      .mobile-pill {
-        flex-shrink: 0;
-        padding: 9px 20px;
-        border-radius: 20px;
-        border: none;
-        font-size: 0.88rem;
-        font-weight: 600;
-        background: #f1f5f9;
-        color: #475569;
-        white-space: nowrap;
-        cursor: pointer;
-        transition: all 0.2s ease;
-      }
-
-      .mobile-pill.active {
-        background: #1e293b;
-        color: #ffffff;
-        box-shadow: 0 4px 12px rgba(30, 41, 59, 0.2);
-      }
-
-      /* Mobile 2-Column Grid (Image 2) */
-      html, body {
-        overflow-x: clip !important;
-        max-width: 100vw !important;
-      }
-
-      .folio-books-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 18px 14px !important;
-        width: 100% !important;
-        max-width: 100% !important;
-      }
-
-      .folio-book-card {
-        min-width: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-      }
-
-      .folio-pedestal-frame {
-        border-radius: 18px !important;
-        background: #f4f5f7 !important;
-        max-width: 100% !important;
-        overflow: hidden !important;
-      }
-
-      .folio-pedestal-collection,
-      .folio-pedestal-author {
-        display: none !important;
-      }
-
-      .folio-mobile-meta-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 4px;
-        margin-bottom: 3px;
-      }
-
-      .folio-pedestal-title {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-        font-size: 0.96rem !important;
-        font-weight: 800 !important;
-        color: #0f172a !important;
-        margin: 0 !important;
-        white-space: nowrap !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
-        flex: 1;
-      }
-
-      .folio-pedestal-rating {
-        display: inline-flex;
-        align-items: center;
-        gap: 2px;
-        font-size: 0.76rem;
-        font-weight: 700;
-        color: #dc2626;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-
-      .folio-pedestal-price {
-        font-size: 0.86rem !important;
-        font-weight: 600 !important;
-        color: #94a3b8 !important;
-      }
-
-      /* Fixed Mobile Bottom Nav (Image 2) */
-      .mobile-bottom-nav {
-        display: flex !important;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 64px;
-        background: #ffffff;
-        border-top: 1px solid #f1f5f9;
-        justify-content: space-around;
-        align-items: center;
-        z-index: 1000;
-        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-      }
-
-      .mobile-nav-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 4px;
-        font-size: 0.7rem;
-        font-weight: 600;
-        color: #94a3b8;
-        text-decoration: none;
-      }
-
-      .mobile-nav-item.active {
-        color: #0f172a;
-      }
-    }
-</style>
-  <script type="speculationrules">
-    {"prefetch":[{"where":{"href_matches":["/","/browse.html","/?bestsellers","/profile.html"]},"eagerness":"moderate"}]}
-  </script>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://checkout.razorpay.com https://cdnjs.cloudflare.com; style-src 'self' https: 'unsafe-inline'; font-src 'self' https: data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https: wss: data: blob:;" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Literary Categories &amp; Curated Books | Liréa Books</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/src/styles/home-marquee.css" />
+  <link rel="stylesheet" href="/src/styles/fable-books-categories.css" />
 </head>
-<body>
+<body class="fbk-body">
 
-  <!-- ========================================================
-       TOP NAVIGATION BAR
-       ======================================================== -->
-  <header class="ph-navbar dribbble-navbar categories-navbar">
-    <div class="ph-navbar-inner">
-      <!-- Left: Brand -->
-      <div class="ph-navbar-brand-wrap">
-        <a href="/" class="ph-brand" aria-label="Liréa Books Home">
-          <img src="/logo-seal-sm.webp" alt="Liréa Books Logo" class="ph-brand-logo">
-          <span class="ph-brand-text">Liréa Books</span>
-        </a>
-      </div>
-
-      <!-- Navigation Links -->
-      <nav class="ph-nav-menu" aria-label="Main Navigation">
-        <a href="/" class="ph-nav-link" id="nav-home-btn" title="Home">Home</a>
-        <a href="/categories.html" class="ph-nav-link active" id="nav-categories-btn" title="Categories">Categories</a>
-        <a href="/?bestsellers" class="ph-nav-link" id="nav-bestsellers-btn" title="Bestsellers">Bestsellers</a>
-        <a href="/?view=library" class="ph-nav-link" id="nav-library-link-btn" title="My Library">
-          <span>My Library</span>
-          <span class="ph-nav-badge" id="cat-lib-badge">1</span>
-        </a>
-      </nav>
-
-      <!-- Search Bar -->
-      <div class="dribbble-search-wrap ph-search-wrap">
-        <input type="search" id="cat-search-input" class="dribbble-search-input ph-search-input" placeholder="Search categories and themes..." autocomplete="off" aria-label="Search categories">
-        <button type="button" class="dribbble-search-btn" id="cat-search-submit-btn" aria-label="Search">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  <!-- 1. STICKY WHITE HEADER (60px) -->
+  <header class="fbk-header">
+    <div class="fbk-nav-inner">
+      <div class="fbk-nav-left">
+        <button type="button" id="fbk-mobile-menu-btn" class="fbk-icon-btn fbk-mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
           </svg>
         </button>
-      </div>
 
-      <!-- Utility Actions -->
-      <div class="ph-nav-actions">
-        <!-- Cart Icon Button -->
-        <a href="/?view=library" class="lirea-nav-icon-btn lirea-nav-cart-btn" id="cat-cart-btn" title="Cart / Saved Books" aria-label="Shopping Cart">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          <span class="ph-nav-badge lirea-cart-badge" id="cat-cart-count" style="display:none;">0</span>
+        <a class="fbk-logo" href="/">
+          <span class="fbk-logo-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+          </span>
+          <span>liréa</span>
         </a>
 
-        <!-- Profile Avatar Button -->
-        <div class="ph-account-wrap" id="cat-auth-wrap">
-          <button type="button" class="ph-nav-login-glass-btn ph-unified-auth-pill" id="cat-profile-btn" title="Profile" aria-label="Profile and Account Menu">
-            <span class="ph-avatar-wrap">
-              <img id="cat-avatar-img" src="/assets/avatars/avatar-02.png" alt="User Profile" class="ph-avatar-img">
-            </span>
-            <svg class="ph-auth-pill-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
+        <nav class="fbk-nav-links" aria-label="Primary">
+          <a class="fbk-nav-link" href="/?bestsellers">Bestsellers</a>
+          <a class="fbk-nav-link" href="/browse.html">Books</a>
+          <a class="fbk-nav-link active" href="/categories.html" aria-current="page">Categories</a>
+          <a class="fbk-nav-link" href="/">Library</a>
+        </nav>
+      </div>
 
-          <!-- Luxury Micro-Popover Dropdown -->
-          <div id="cat-dropdown-panel" class="account-dropdown-panel lirea-micro-popover" role="dialog" aria-label="Account Menu" style="display:none;">
-            <div class="lirea-popover-header">
-              <div class="lirea-popover-user-row">
-                <div class="lirea-popover-avatar-wrap">
-                  <span id="cat-dropdown-avatar" class="lirea-popover-avatar">
-                    <img id="cat-dropdown-avatar-img" src="/assets/avatars/avatar-02.png" alt="User Profile" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
-                  </span>
-                </div>
-                <div class="lirea-popover-meta">
-                  <div id="cat-dropdown-user-name" class="lirea-popover-name">Reader</div>
-                  <div id="cat-dropdown-user-email" class="lirea-popover-email">reader@lireabooks.me</div>
-                </div>
-              </div>
-              <button type="button" id="cat-switcher-close-btn" class="lirea-popover-close-btn" aria-label="Close menu" title="Close">✕</button>
-            </div>
-
-            <div class="lirea-popover-actions">
-              <a href="/profile.html" class="lirea-popover-action-btn" title="Account Settings">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                <span>Account Settings</span>
-              </a>
-              <a href="/about.html" class="lirea-popover-action-btn" title="About Us">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="12" y1="16" x2="12" y2="12"></line>
-                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                </svg>
-                <span>About Us</span>
-              </a>
-              <a href="/contact.html" class="lirea-popover-action-btn" title="Contact Us">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-                <span>Contact Us</span>
-              </a>
-              <button type="button" id="cat-signout-btn" class="lirea-popover-signout-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                  <polyline points="16 17 21 12 16 7"></polyline>
-                  <line x1="21" y1="12" x2="9" y2="12"></line>
-                </svg>
-                <span id="cat-signout-label">Sign out of all accounts</span>
-              </button>
-            </div>
-          </div>
-        </div>
+      <div class="fbk-nav-right">
+        <a class="fbk-icon-btn" href="/profile.html" aria-label="Account">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- ========================================================
-       MAIN LITERARY SANCTUARIES & GRAND FOLIO CATALOG
-       ======================================================== -->
-  
-  <main class="categories-main">
-    <!-- ========================================================
-         DESKTOP HERO SECTION (IMAGE 1: SURFEIT REFERENCE)
-         ======================================================== -->
-    <section class="gallery-hero-section">
-      <div class="gallery-hero-inner">
-        <div class="gallery-hero-left">
-          <h1 class="gallery-hero-title" id="activeCategoryHeading">Fiction</h1>
-        </div>
-        <div class="gallery-hero-right">
-          <div class="gallery-subcat-shelf" id="gallerySubcatShelf">
-            <button type="button" class="subcat-block active" data-category="all" aria-label="All Categories">
-              <div class="subcat-fanned-box">
-                <img class="subcat-cover subcat-cover-1" src="/covers/the-attention-advantage.jpg" alt="All 1">
-                <img class="subcat-cover subcat-cover-2" src="/covers/meditations.jpg" alt="All 2">
-              </div>
-              <span class="subcat-name">All</span>
-            </button>
-            <button type="button" class="subcat-block" data-category="classics" aria-label="Classics">
-              <div class="subcat-fanned-box">
-                <img class="subcat-cover subcat-cover-1" src="/covers/book-paid-5.jpg" alt="Classic 1">
-                <img class="subcat-cover subcat-cover-2" src="/covers/book-free-11.jpg" alt="Classic 2">
-              </div>
-              <span class="subcat-name">Classic</span>
-            </button>
-            <button type="button" class="subcat-block" data-category="philosophy" aria-label="Philosophy">
-              <div class="subcat-fanned-box">
-                <img class="subcat-cover subcat-cover-1" src="/covers/book-paid-15.jpg" alt="Philosophy 1">
-                <img class="subcat-cover subcat-cover-2" src="/covers/book-paid-2.jpg" alt="Philosophy 2">
-              </div>
-              <span class="subcat-name">Philosophy</span>
-            </button>
-            <button type="button" class="subcat-block" data-category="gothic" aria-label="Thriller">
-              <div class="subcat-fanned-box">
-                <img class="subcat-cover subcat-cover-1" src="/covers/book-paid-4.jpg" alt="Gothic 1">
-                <img class="subcat-cover subcat-cover-2" src="/covers/book-free-9.jpg" alt="Gothic 2">
-              </div>
-              <span class="subcat-name">Thriller</span>
-            </button>
-            <button type="button" class="subcat-block" data-category="scifi" aria-label="Sci-Fi">
-              <div class="subcat-fanned-box">
-                <img class="subcat-cover subcat-cover-1" src="/covers/book-free-10.jpg" alt="Sci-Fi 1">
-                <img class="subcat-cover subcat-cover-2" src="/covers/book-free-12.jpg" alt="Sci-Fi 2">
-              </div>
-              <span class="subcat-name">Sci-Fi</span>
-            </button>
-            <button type="button" class="subcat-block" data-category="strategy" aria-label="Strategy">
-              <div class="subcat-fanned-box">
-                <img class="subcat-cover subcat-cover-1" src="/covers/book-paid-2.jpg" alt="Strategy 1">
-                <img class="subcat-cover subcat-cover-2" src="/covers/book-focus-architecture.jpg" alt="Strategy 2">
-              </div>
-              <span class="subcat-name">Strategy</span>
-            </button>
-            <button type="button" class="subcat-block" data-category="illustrated" aria-label="Fine Art">
-              <div class="subcat-fanned-box">
-                <img class="subcat-cover subcat-cover-1" src="/covers/book-free-12.jpg" alt="Fine Art 1">
-                <img class="subcat-cover subcat-cover-2" src="/covers/bestseller-100.jpg" alt="Fine Art 2">
-              </div>
-              <span class="subcat-name">Fine Art</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Minimal Underlined Filter & Sort Bar (Image 1) -->
-      <div class="gallery-filter-bar">
-        <div class="gallery-filter-left">
-          <button type="button" class="gallery-filter-label" id="galleryFilterBtn">
-            <span>Filter & Sort</span>
-          </button>
-          <div class="gallery-search-inline">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="sanctuary-search-input" placeholder="Search titles..." autocomplete="off">
-          </div>
-        </div>
-        <div class="gallery-filter-right">
-          <span class="gallery-items-count"><strong id="sanctuary-shown-count" style="color: #0f172a;">648</strong> Items</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================
-         MOBILE BOOKSTORE APP SECTION (IMAGE 2 REFERENCE)
-         ======================================================== -->
-    <div class="mobile-app-container">
-      <div class="mobile-top-bar">
-        <button type="button" class="mobile-menu-icon" aria-label="Menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-        <a href="/profile.html" class="mobile-avatar-circle">
-          <img src="/assets/avatar-02-DVQcWAAk.png" alt="Profile">
-        </a>
-      </div>
-
-      <div class="mobile-search-block">
-        <h2 class="mobile-search-prompt">Search For You<br>Books Right Here</h2>
-        <div class="mobile-search-bar">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="mobile-search-input" class="mobile-search-input" placeholder="Search for a book" autocomplete="off">
-          <button type="button" class="mobile-search-btn" id="mobileSearchBtn" aria-label="Search">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="mobile-categories-row">
-        <div class="mobile-cat-header">
-          <span class="mobile-cat-title">Categories</span>
-          <span class="mobile-see-all" id="mobileSeeAllBtn">See All</span>
-        </div>
-        <div class="mobile-cat-pills" id="mobileCatPills">
-          <button type="button" class="mobile-pill active" data-category="all">All</button>
-          <button type="button" class="mobile-pill" data-category="classics">Classic</button>
-          <button type="button" class="mobile-pill" data-category="philosophy">Philosophy</button>
-          <button type="button" class="mobile-pill" data-category="gothic">Thriller</button>
-          <button type="button" class="mobile-pill" data-category="scifi">Sci-Fi</button>
-          <button type="button" class="mobile-pill" data-category="strategy">Strategy</button>
-          <button type="button" class="mobile-pill" data-category="illustrated">Fine Art</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4-Column (Desktop) & 2-Column (Mobile) Books Grid -->
-    <div class="folio-books-grid" id="sanctuary-books-grid">
-      <!-- Dynamically Populated with Exact Reference Cards -->
-    </div>
-
-    <!-- Hidden compatibility elements to prevent JS errors -->
-    <div style="display:none;" id="sanctuary-filter-pills"></div>
-    <select style="display:none;" id="sanctuary-sort-select"><option value="curated">Curated</option></select>
-    <div style="display:none;" id="sanctuary-total-count">648</div>
-
-    <!-- Load More Button -->
-    <div class="sanctuary-load-more-wrap" style="text-align: center; margin-top: 30px;">
-      <button type="button" id="sanctuary-load-more-btn" class="sanctuary-load-more-btn" style="background: #1e293b; color: white; border: none; padding: 12px 28px; border-radius: 24px; font-weight: 600; cursor: pointer;">
-        Load More Masterworks
-      </button>
-    </div>
-  </main>
-
-  <!-- Fixed Mobile Bottom Navigation Bar (Image 2) -->
-  <nav class="mobile-bottom-nav">
-    <a href="/index.html" class="mobile-nav-item">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-      <span>Home</span>
-    </a>
-    <a href="/categories.html" class="mobile-nav-item active">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-      <span>Libraries</span>
-    </a>
-    <a href="/?view=favorites" class="mobile-nav-item">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      <span>Favorite</span>
-    </a>
-    <a href="/profile.html" class="mobile-nav-item">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span>Profile</span>
-    </a>
+  <nav id="fbk-mobile-drawer" class="fbk-mobile-drawer" aria-label="Mobile Navigation">
+    <a href="/?bestsellers">Bestsellers</a>
+    <a href="/browse.html">Books</a>
+    <a href="/categories.html">Categories</a>
+    <a href="/">Library Home</a>
+    <a href="/about.html">About</a>
   </nav>
 
+  <!-- 2. NOTICE BANNER (#f8f8f8) -->
+  <div class="fbk-notice-bar">
+    <span class="fbk-notice-icon" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="16" x2="12" y2="12" />
+        <line x1="12" y1="8" x2="12.01" y2="8" />
+      </svg>
+    </span>
+    <span>Read 350+ curated ebooks free or unlock premier editions with Whispersync offline sync.</span>
+  </div>
 
-  <footer class="categories-footer">
-    <div style="margin-bottom: 12px;">
-      <a href="/">Home</a>
-      <span>•</span>
-      <a href="/">Browse</a>
-      <span>•</span>
-      <a href="/categories.html">Categories</a>
-      <span>•</span>
-      <a href="/about.html">About</a>
-      <span>•</span>
-      <a href="/privacy.html">Privacy</a>
-      <span>•</span>
-      <a href="/terms.html">Terms</a>
+  <!-- 3. WARM CREAM MASTHEAD HERO (#f7f4eb) -->
+  <section class="fbk-hero">
+    <div class="fbk-hero-inner">
+      <div>
+        <h1 class="fbk-hero-h1">
+          Read the
+          <span class="fbk-circled-word">
+            books
+            <svg viewBox="0 0 200 90" fill="none" aria-hidden="true">
+              <ellipse cx="100" cy="45" rx="92" ry="34" stroke="#4F8111" stroke-width="4" transform="rotate(-4 100 45)" />
+            </svg>
+          </span>
+          <br />Everyone’s<br />Talking about
+        </h1>
+        <p class="fbk-hero-sub">
+          Explore curated categories, save your favorites, and read anywhere in our distraction-free sanctuary.
+        </p>
+        <button type="button" id="fbk-search-trigger" class="fbk-search-trigger">
+          <span>Search curated ebooks…</span>
+          <span class="fbk-search-circle" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="fbk-hero-collage" aria-hidden="true">
+        <div class="fbk-collage-note">✨ Highlight &amp; Save</div>
+        <div class="fbk-collage-card">
+          <img id="fbk-hero-collage-img" src="/covers/book-paid-5.jpg" alt="" width="240" height="360" />
+        </div>
+        <div class="fbk-collage-pill">
+          <span>Highlight</span>
+          <span style="opacity:0.4;">|</span>
+          <span>X-Ray</span>
+          <span style="opacity:0.4;">|</span>
+          <span>Read Now</span>
+        </div>
+      </div>
     </div>
-    <div>&copy; 2026 Liréa Books. Preserved with devotion for intellectual sovereignty.</div>
+  </section>
+
+  <!-- 3B. 2-ROW ANIMATED 2:3 BOOK COVER MARQUEE -->
+  <section id="lirea-categories-marquee" class="lirea-marquee-showcase" aria-label="Featured Books Showcase">
+    <div class="lirea-marquee-stack">
+      <div class="lirea-marquee-row lirea-marquee-row--upper">
+        <div class="lirea-marquee-track" id="lirea-cat-marquee-upper"></div>
+      </div>
+      <div class="lirea-marquee-row lirea-marquee-row--lower">
+        <div class="lirea-marquee-track" id="lirea-cat-marquee-lower"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CURATED HORIZONTAL SHELVES + VALUE PROPS -->
+  <main id="fbk-shelves-container" class="fbk-shelves-wrap"></main>
+
+  <!-- 5. SEARCH MODAL DIALOG -->
+  <div id="fbk-modal-backdrop" class="fbk-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="fbk-modal-title">
+    <div class="fbk-modal">
+      <div class="fbk-modal-top">
+        <h2 id="fbk-modal-title" class="fbk-modal-title">Search curated books</h2>
+        <button type="button" id="fbk-modal-close" class="fbk-modal-close" aria-label="Close search">✕</button>
+      </div>
+      <input type="search" id="fbk-modal-input" class="fbk-modal-input" placeholder="Search by title, author, or category…" autocomplete="off" />
+      <div id="fbk-modal-results" class="fbk-modal-results"></div>
+    </div>
+  </div>
+
+  <!-- 6. DARK FOOTER (#070607) -->
+  <footer class="fbk-footer">
+    <div class="fbk-footer-inner">
+      <div class="fbk-footer-top">
+        <div class="fbk-footer-brand">
+          <a class="fbk-logo" href="/" style="color:#fff;">
+            <span class="fbk-logo-mark" style="background:#0d4a33;" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </span>
+            <span>liréa</span>
+          </a>
+        </div>
+
+        <div class="fbk-footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/?bestsellers">Bestsellers</a></li>
+            <li><a href="/browse.html">All Books</a></li>
+            <li><a href="/categories.html">Categories</a></li>
+          </ul>
+        </div>
+
+        <div class="fbk-footer-col">
+          <h4>Library</h4>
+          <ul>
+            <li><a href="/profile.html">My Profile</a></li>
+            <li><a href="/">Home</a></li>
+          </ul>
+        </div>
+
+        <div class="fbk-footer-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="/about.html">About Liréa</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="fbk-footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fbk-footer-bottom">
+        <span>©2026 Liréa Books. All rights reserved.</span>
+        <div class="fbk-footer-legal">
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+          <a href="/about.html">About</a>
+        </div>
+      </div>
+    </div>
   </footer>
 
-  <script>
-    (function() {
-      // 1. Sync User Profile Avatar
-      try {
-        var rawUser = localStorage.getItem('lirea_active_google_account_v1') || localStorage.getItem('lirea_google_user_v1');
-        if (rawUser) {
-          var u = JSON.parse(rawUser);
-          if (u && (u.picture || u.avatar)) {
-            var img = document.getElementById('cat-avatar-img');
-            if (img) img.src = u.picture || u.avatar;
-          }
-        }
-      } catch (e) {}
-
-      // 2. Profile Popover
-      var catProfileBtn = document.getElementById('cat-profile-btn');
-      var catDropdown = document.getElementById('cat-dropdown-panel');
-      var catCloseBtn = document.getElementById('cat-switcher-close-btn');
-      if (catProfileBtn && catDropdown) {
-        catProfileBtn.addEventListener('click', function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-          var isHidden = catDropdown.style.display === 'none';
-          catDropdown.style.display = isHidden ? 'block' : 'none';
-        });
-        if (catCloseBtn) {
-          catCloseBtn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            catDropdown.style.display = 'none';
-          });
-        }
-        document.addEventListener('click', function(e) {
-          if (catDropdown && catDropdown.style.display !== 'none') {
-            if (!catDropdown.contains(e.target) && !catProfileBtn.contains(e.target)) {
-              catDropdown.style.display = 'none';
-            }
-          }
-        });
-      }
-
-      // 3. Grand Folio Sanctuary Catalog Engine
-      var masterBooks = [];
-      var filteredBooks = [];
-      var displayedCount = 100;
-      var currentCategory = 'all';
-      var currentSearch = '';
-      var currentSort = 'curated';
-
-      var grid = document.getElementById('sanctuary-books-grid');
-      var shownCountEl = document.getElementById('sanctuary-shown-count');
-      var totalCountEl = document.getElementById('sanctuary-total-count');
-      var loadMoreBtn = document.getElementById('sanctuary-load-more-btn');
-      var searchInput = document.getElementById('sanctuary-search-input');
-      var sortSelect = document.getElementById('sanctuary-sort-select');
-      var pillsContainer = document.getElementById('sanctuary-filter-pills');
-
-      // Check URL search parameters
-      var urlParams = new URLSearchParams(window.location.search);
-      var categoryParam = urlParams.get('category') || 'all';
-      currentCategory = categoryParam.toLowerCase();
-
-      function escapeHtml(str) {
-        return (str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function getTierBadge(book) {
-        if (book.tier === 'author_special' || book.id === 'book-focus-architecture') {
-          return '<span class="folio-tier-badge badge-special">Author Premier</span>';
-        }
-        if (book.tier === 'free' || book.price === 'FREE' || book.price === '₹0.00') {
-          return '<span class="folio-tier-badge badge-free">Classic</span>';
-        }
-        return '<span class="folio-tier-badge badge-paid">Collector</span>';
-      }
-
-      function getPricePill(book) {
-        if (book.price === 'FREE' || book.tier === 'free') {
-          return '<span class="folio-price-pill free">FREE</span>';
-        }
-        return '<span class="folio-price-pill">' + escapeHtml(book.price || '₹149.00') + '</span>';
-      }
-
-      
-      function renderCard(b) {
-        var card = document.createElement('div');
-        card.className = 'folio-book-card';
-        card.setAttribute('role', 'article');
-        card.setAttribute('aria-label', b.title + ' by ' + b.author);
-        card.setAttribute('data-book-id', b.id);
-        card.setAttribute('data-category', (b.category || '').toLowerCase());
-        card.setAttribute('data-tier', b.tier || (b.price === 'FREE' ? 'free' : 'paid'));
-
-        var coverSrc = b.cover || '/covers/book-focus-architecture.jpg';
-        var isFree = (b.price === 'FREE' || b.tier === 'free' || b.price === '₹0.00');
-        var priceFormatted = isFree ? 'Free' : escapeHtml(b.price || '₹179');
-        var ribbonClass = isFree ? 'folio-pedestal-ribbon ribbon-free' : 'folio-pedestal-ribbon';
-        var catName = b.category || 'Vintage Classics';
-        var ratingVal = b.rating ? b.rating.toFixed(1) : '4.6';
-
-        card.innerHTML = 
-          '<div class="folio-pedestal-frame">' +
-            '<div class="' + ribbonClass + '" aria-hidden="true"></div>' +
-            '<img class="folio-pedestal-cover" loading="lazy" decoding="async" src="' + escapeHtml(coverSrc) + '" alt="' + escapeHtml(b.title) + '" onerror="this.onerror=null;this.src=\'/covers/book-focus-architecture.jpg\';">' +
-          '</div>' +
-          '<div class="folio-pedestal-meta">' +
-            '<div class="folio-mobile-meta-row">' +
-              '<h3 class="folio-pedestal-title">' + escapeHtml(b.title) + '</h3>' +
-              '<span class="folio-pedestal-rating">★ ' + ratingVal + '</span>' +
-            '</div>' +
-            '<div class="folio-pedestal-collection">' + escapeHtml(catName) + '</div>' +
-            '<div class="folio-pedestal-author">' + escapeHtml(b.author) + '</div>' +
-            '<div class="folio-pedestal-price' + (isFree ? ' free' : '') + '">' + priceFormatted + '</div>' +
-          '</div>';
-
-        card.addEventListener('click', function() {
-          try {
-            sessionStorage.setItem('lirea_pdp_preview', JSON.stringify({
-              id: b.slug || b.id,
-              canonicalId: b.id,
-              title: b.title,
-              author: b.author,
-              cover: b.cover,
-              category: b.category,
-              price: b.price || (b.tier === 'free' ? 'FREE' : '₹179'),
-              tier: b.tier || (b.price === 'FREE' ? 'free' : 'paid')
-            }));
-          } catch (_) {}
-          var targetSlug = b.slug || b.id;
-          window.location.href = '/book.html?id=' + encodeURIComponent(targetSlug);
-        });
-
-        return card;
-      }
-
-      function applyFilters() {
-        filteredBooks = masterBooks.filter(function(b) {
-          // Category filter
-          if (currentCategory !== 'all') {
-            var cat = (b.category || '').toLowerCase();
-            var title = (b.title || '').toLowerCase();
-            if (currentCategory === 'philosophy' && !cat.includes('philosophy') && !cat.includes('stoic')) return false;
-            if (currentCategory === 'classics' && !cat.includes('classic') && !cat.includes('epic') && !cat.includes('antiquity')) return false;
-            if (currentCategory === 'gothic' && !cat.includes('gothic') && !cat.includes('romantic') && !cat.includes('horror')) return false;
-            if (currentCategory === 'scifi' && !cat.includes('sci-fi') && !cat.includes('speculative') && !cat.includes('future')) return false;
-            if (currentCategory === 'illustrated' && !cat.includes('illustrated') && !cat.includes('art') && !cat.includes('folio')) return false;
-            if (currentCategory === 'strategy' && !cat.includes('strategy') && !cat.includes('eastern') && !cat.includes('war')) return false;
-          }
-
-          // Search filter
-          if (currentSearch) {
-            var q = currentSearch.toLowerCase();
-            var matchTitle = (b.title || '').toLowerCase().includes(q);
-            var matchAuthor = (b.author || '').toLowerCase().includes(q);
-            var matchCategory = (b.category || '').toLowerCase().includes(q);
-            if (!matchTitle && !matchAuthor && !matchCategory) return false;
-          }
-
-          return true;
-        });
-
-        // Sorting
-        if (currentSort === 'title-asc') {
-          filteredBooks.sort(function(a, b) { return a.title.localeCompare(b.title); });
-        } else if (currentSort === 'author-asc') {
-          filteredBooks.sort(function(a, b) { return a.author.localeCompare(b.author); });
-        }
-
-        renderGrid();
-      }
-
-      function renderGrid() {
-        if (!grid) return;
-        grid.innerHTML = '';
-
-        var toShow = filteredBooks.slice(0, displayedCount);
-        toShow.forEach(function(b) {
-          grid.appendChild(renderCard(b));
-        });
-
-        if (shownCountEl) shownCountEl.textContent = toShow.length;
-        if (totalCountEl) totalCountEl.textContent = filteredBooks.length;
-
-        if (loadMoreBtn) {
-          if (displayedCount >= filteredBooks.length) {
-            loadMoreBtn.style.display = 'none';
-          } else {
-            loadMoreBtn.style.display = 'inline-block';
-            loadMoreBtn.textContent = 'Load Next ' + Math.min(50, filteredBooks.length - displayedCount) + ' Masterworks';
-          }
-        }
-      }
-
-      // Sanctuary Pills Event Listener
-      if (pillsContainer) {
-        var pills = pillsContainer.querySelectorAll('.sanctuary-pill');
-        pills.forEach(function(pill) {
-          if (pill.getAttribute('data-category') === currentCategory) {
-            pills.forEach(function(p) { p.classList.remove('active'); });
-            pill.classList.add('active');
-          }
-          pill.addEventListener('click', function() {
-            pills.forEach(function(p) { p.classList.remove('active'); });
-            pill.classList.add('active');
-            currentCategory = pill.getAttribute('data-category') || 'all';
-            displayedCount = 100;
-            applyFilters();
-          });
-        });
-      }
-
-      // Search Listener
-      if (searchInput) {
-        searchInput.addEventListener('input', function() {
-          currentSearch = (searchInput.value || '').trim();
-          displayedCount = 100;
-          applyFilters();
-        });
-      }
-
-      // Sort Listener
-      if (sortSelect) {
-        sortSelect.addEventListener('change', function() {
-          currentSort = sortSelect.value;
-          applyFilters();
-        });
-      }
-
-      // Load More Listener
-      if (loadMoreBtn) {
-        loadMoreBtn.addEventListener('click', function() {
-          displayedCount += 50;
-          renderGrid();
-        });
-      }
-
-      // Load Catalog Data
-      fetch('/lirea_master_catalog.json')
-        .then(function(res) { return res.json(); })
-        .then(function(data) {
-          if (Array.isArray(data) && data.length > 0) {
-            masterBooks = data;
-            applyFilters();
-          }
-        })
-        .catch(function(err) {
-          console.warn('[Liréa Sanctuary Catalog]: Falling back to local catalog index...', err);
-        });
-
-    })();
-  </script>
+  <script type="module" src="/src/categories-fable.js"></script>
 </body>
 </html>

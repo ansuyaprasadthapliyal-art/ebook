@@ -679,6 +679,9 @@
       } catch (_) {}
     })();
   </script>
+  <script type="speculationrules">
+    {"prefetch":[{"where":{"href_matches":["/","/categories.html","/?bestsellers","/profile.html"]},"eagerness":"moderate"}]}
+  </script>
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="/assets/anti-inspect-DQFn9kGw.js"></script>
 </head>
@@ -693,7 +696,7 @@
       <!-- Left: Brand -->
       <div class="ph-navbar-brand-wrap">
         <a href="/" class="ph-brand" aria-label="Liréa Books Home">
-          <img src="/logo-seal.png?v=4" alt="Liréa Books Logo" class="ph-brand-logo">
+          <img src="/logo-seal-sm.webp" alt="Liréa Books Logo" class="ph-brand-logo">
           <span class="ph-brand-text">Liréa Books</span>
         </a>
       </div>
@@ -861,13 +864,13 @@
   </footer>
 
   <!-- Book Catalogs -->
-  <script src="/books/pdp_catalog_micro.js"></script>
-  <script src="/books/free_paid_catalog.js"></script>
-  <script src="/books/titan_authors_catalog.js"></script>
-  <script src="/books/bestsellers_100_catalog.js"></script>
-  <script src="/books/trending_100_catalog.js"></script>
-  <script src="/books/illustrated_100_catalog.js"></script>
-  <script src="/books/new_100_bestsellers_catalog.js"></script>
+  <script src="/books/pdp_catalog_micro.js" defer></script>
+  <script src="/books/free_paid_catalog.js" defer></script>
+  <script src="/books/titan_authors_catalog.js" defer></script>
+  <script src="/books/bestsellers_100_catalog.js" defer></script>
+  <script src="/books/trending_100_catalog.js" defer></script>
+  <script src="/books/illustrated_100_catalog.js" defer></script>
+  <script src="/books/new_100_bestsellers_catalog.js" defer></script>
   
   <script>
     (function() {

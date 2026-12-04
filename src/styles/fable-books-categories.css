@@ -1,0 +1,789 @@
+/* ==========================================================================
+   Fable.co/books Layout System for Liréa Categories (/categories.html)
+   Exact Color Tokens, 162x243 (2:3) Book Shelves & Responsive Carousel
+   ========================================================================== */
+
+:root {
+  --fbk-white: #ffffff;
+  --fbk-cream: #f7f4eb;
+  --fbk-cream-light: #fcf9f5;
+  --fbk-pearl-200: #ebe7d9;
+  --fbk-gray-light: #f8f8f8;
+  --fbk-black: #070607;
+  --fbk-ink: #1b1a1b;
+  --fbk-ink-secondary: #4b4649;
+  --fbk-ink-muted: #746e72;
+  --fbk-border: #e1e0e1;
+  --fbk-green: #4f8111;
+  --fbk-olive: #526c03;
+  --fbk-font-serif: 'Newsreader', 'Fraunces', Georgia, 'Times New Roman', serif;
+  --fbk-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.fbk-body {
+  margin: 0;
+  font-family: var(--fbk-font-sans);
+  color: var(--fbk-ink);
+  background: var(--fbk-white);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   1. STICKY WHITE HEADER (60px)
+   ========================================================================== */
+.fbk-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 60px;
+  background: var(--fbk-white);
+  box-shadow: 0 2px 3px -2px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+}
+
+.fbk-nav-inner {
+  width: 100%;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.fbk-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.fbk-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+  color: var(--fbk-ink);
+}
+
+.fbk-logo-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #1b1a1b;
+  display: grid;
+  place-items: center;
+}
+
+.fbk-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.fbk-nav-link {
+  position: relative;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--fbk-ink);
+  padding: 18px 0;
+  opacity: 0.82;
+  transition: opacity 0.15s ease;
+}
+
+.fbk-nav-link:hover,
+.fbk-nav-link.active {
+  opacity: 1;
+}
+
+.fbk-nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: var(--fbk-green);
+  border-radius: 2px;
+}
+
+.fbk-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.fbk-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--fbk-border);
+  background: var(--fbk-white);
+  color: var(--fbk-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fbk-mobile-menu-btn {
+  display: none;
+  border: 0;
+}
+
+.fbk-mobile-drawer {
+  display: none;
+  position: fixed;
+  inset: 60px 0 0 0;
+  background: var(--fbk-white);
+  z-index: 99;
+  padding: 24px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fbk-mobile-drawer.open {
+  display: flex;
+}
+
+.fbk-mobile-drawer a {
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: var(--fbk-cream);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   2. SUBTLE NOTICE BANNER (#f8f8f8)
+   ========================================================================== */
+.fbk-notice-bar {
+  min-height: 56px;
+  background: var(--fbk-gray-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 20px;
+  font-size: 0.85rem;
+  color: var(--fbk-ink-secondary);
+  text-align: center;
+}
+
+.fbk-notice-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--fbk-white);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================================================
+   3. WARM CREAM MASTHEAD HERO (#f7f4eb)
+   ========================================================================== */
+.fbk-hero {
+  background: var(--fbk-cream);
+  padding: 56px 24px 64px;
+}
+
+.fbk-hero-inner {
+  max-width: 1070px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+  min-height: 490px;
+}
+
+.fbk-hero-h1 {
+  margin: 0 0 18px;
+  font-family: var(--fbk-font-serif);
+  font-weight: 400;
+  font-size: clamp(2.9rem, 5.2vw, 4.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--fbk-ink);
+}
+
+.fbk-circled-word {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.fbk-circled-word svg {
+  position: absolute;
+  left: -10%;
+  top: -10%;
+  width: 120%;
+  height: 124%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.fbk-hero-sub {
+  margin: 0 0 28px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--fbk-ink-secondary);
+  max-width: 390px;
+}
+
+.fbk-search-trigger {
+  width: 100%;
+  max-width: 447px;
+  height: 52px;
+  border-radius: 999px;
+  background: var(--fbk-white);
+  border: 1px solid rgba(27, 26, 27, 0.12);
+  padding: 0 6px 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--fbk-ink-muted);
+  font-size: 0.94rem;
+  box-shadow: 0 4px 14px rgba(27, 26, 27, 0.05);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.fbk-search-trigger:hover {
+  border-color: rgba(27, 26, 27, 0.28);
+  box-shadow: 0 6px 20px rgba(27, 26, 27, 0.09);
+}
+
+.fbk-search-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--fbk-ink);
+  color: var(--fbk-white);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Right Collage Graphic */
+.fbk-hero-collage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 360px;
+}
+
+.fbk-collage-card {
+  position: relative;
+  width: 240px;
+  aspect-ratio: 2 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 44px rgba(27, 26, 27, 0.22);
+  transform: rotate(-3deg);
+  background: var(--fbk-pearl-200);
+}
+
+.fbk-collage-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fbk-collage-pill {
+  position: absolute;
+  bottom: 22px;
+  right: 8%;
+  background: var(--fbk-ink);
+  color: var(--fbk-white);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+}
+
+.fbk-collage-note {
+  position: absolute;
+  top: 24px;
+  left: 6%;
+  background: var(--fbk-white);
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fbk-ink);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================================================
+   4. CURATED HORIZONTAL SHELVES (#ffffff)
+   Exact Fable /books specs: 162x243px (2:3), 8px radius, 30px desktop gap
+   ========================================================================== */
+.fbk-shelves-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 56px 32px 64px;
+}
+
+.fbk-shelf {
+  margin-bottom: 64px;
+}
+
+.fbk-shelf-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.fbk-shelf-h2 {
+  margin: 0;
+  font-family: var(--fbk-font-serif);
+  font-weight: 400;
+  font-size: 2.25rem;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--fbk-ink);
+}
+
+.fbk-shelf-sub {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.42;
+  color: var(--fbk-ink-secondary);
+}
+
+.fbk-shelf-arrows {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.fbk-arrow-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--fbk-border);
+  background: var(--fbk-white);
+  color: var(--fbk-ink);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.fbk-arrow-btn:hover:not(:disabled) {
+  background: var(--fbk-cream);
+}
+
+.fbk-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.fbk-shelf-track {
+  display: flex;
+  gap: 30px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+
+.fbk-shelf-track::-webkit-scrollbar {
+  display: none;
+}
+
+.fbk-book-card {
+  flex: 0 0 162px;
+  width: 162px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.fbk-book-cover-wrap {
+  width: 162px;
+  height: 243px;
+  aspect-ratio: 2 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--fbk-pearl-200);
+  box-shadow: 0 4px 12px rgba(27, 26, 27, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fbk-book-card:hover .fbk-book-cover-wrap {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(27, 26, 27, 0.16);
+}
+
+.fbk-book-cover-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fbk-book-title {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.33;
+  letter-spacing: -0.015em;
+  color: var(--fbk-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fbk-book-author {
+  font-size: 0.65rem;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--fbk-ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   5. VALUE PROPOSITION 3-CARD ROW ("What's different about reading on Liréa")
+   ========================================================================== */
+.fbk-value-section {
+  margin: 16px 0 72px;
+}
+
+.fbk-value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.fbk-value-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--fbk-cream);
+  display: flex;
+  flex-direction: column;
+  min-height: 460px;
+}
+
+.fbk-value-art {
+  flex: 1 1 65%;
+  background: var(--fbk-cream-light);
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+
+.fbk-value-copy {
+  flex: 0 0 35%;
+  padding: 22px 24px 26px;
+  text-align: center;
+}
+
+.fbk-value-copy h3 {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.33;
+  color: var(--fbk-ink);
+}
+
+.fbk-value-copy p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--fbk-ink-secondary);
+}
+
+/* ==========================================================================
+   6. SEARCH MODAL DIALOG
+   ========================================================================== */
+.fbk-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(7, 6, 7, 0.52);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 72px 16px 24px;
+}
+
+.fbk-modal-backdrop.open {
+  display: flex;
+}
+
+.fbk-modal {
+  width: 100%;
+  max-width: 680px;
+  max-height: 82vh;
+  background: var(--fbk-white);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.fbk-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fbk-modal-title {
+  margin: 0;
+  font-family: var(--fbk-font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.fbk-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--fbk-border);
+  background: var(--fbk-white);
+  font-size: 1rem;
+}
+
+.fbk-modal-input {
+  width: 100%;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid var(--fbk-border);
+  padding: 0 20px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.fbk-modal-input:focus {
+  border-color: var(--fbk-ink);
+}
+
+.fbk-modal-results {
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 16px;
+  padding-top: 4px;
+}
+
+.fbk-modal-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 32px 12px;
+  color: var(--fbk-ink-muted);
+  font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   7. DARK FOOTER (#070607)
+   ========================================================================== */
+.fbk-footer {
+  background: var(--fbk-black);
+  color: var(--fbk-white);
+  padding: 52px 32px 36px;
+}
+
+.fbk-footer-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.fbk-footer-top {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(4, 1fr);
+  gap: 28px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.fbk-footer-col h4 {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.fbk-footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.fbk-footer-col a {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.fbk-footer-bottom {
+  padding-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.fbk-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   RESPONSIVE MOBILE (<= 768px — Matches Fable /books 390px Layout)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .fbk-nav-inner {
+    padding: 0 18px;
+  }
+
+  .fbk-nav-links {
+    display: none;
+  }
+
+  .fbk-mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .fbk-nav-left {
+    gap: 0;
+  }
+
+  .fbk-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .fbk-hero {
+    padding: 36px 20px 44px;
+  }
+
+  .fbk-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    min-height: auto;
+    text-align: center;
+  }
+
+  .fbk-hero-sub {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .fbk-search-trigger {
+    margin: 0 auto;
+  }
+
+  .fbk-hero-collage {
+    min-height: 260px;
+  }
+
+  .fbk-collage-card {
+    width: 175px;
+  }
+
+  .fbk-shelves-wrap {
+    padding: 36px 20px 48px;
+  }
+
+  .fbk-shelf {
+    margin-bottom: 42px;
+  }
+
+  .fbk-shelf-h2 {
+    font-size: 1.45rem;
+  }
+
+  .fbk-shelf-arrows {
+    display: none;
+  }
+
+  .fbk-shelf-track {
+    gap: 10px;
+    touch-action: pan-y;
+  }
+
+  .fbk-value-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .fbk-value-card {
+    flex-direction: row;
+    min-height: 160px;
+  }
+
+  .fbk-value-art {
+    flex: 0 0 42%;
+    padding: 16px;
+  }
+
+  .fbk-value-copy {
+    flex: 1;
+    text-align: left;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .fbk-value-copy h3 {
+    font-size: 0.92rem;
+  }
+
+  .fbk-value-copy p {
+    font-size: 0.78rem;
+  }
+
+  .fbk-footer-top {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fbk-footer-brand {
+    grid-column: 1 / -1;
+  }
+}

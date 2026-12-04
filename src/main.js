@@ -1,6 +1,7 @@
 import './security/anti-inspect.js';
 // Liréa Books — Main Application Entry Point
 import './styles/tailwind.css';
+import './styles/home-marquee.css';
 // style.css is already loaded via <link rel="stylesheet" href="/style.css"> in HTML to avoid ES module MIME conflicts
 import './billing/regional-cart.js';
 import './billing/razorpay-checkout.js';
@@ -18,6 +19,7 @@ import { initHomeCategories } from './components/home-category-controller.js';
 import { initUpdateNotification } from './pwa/update-notification.js';
 import { initBestsellerShowcase } from './components/bestseller-showcase-controller.js';
 import { initSlideOverPDP } from './components/SlideOverPDP.js';
+import { initHomeMarquee } from './components/home-marquee.js';
 
 let _deferredExtrasLoaded = false;
 function loadDeferredExtras() {
@@ -77,6 +79,7 @@ if (typeof document !== 'undefined') {
       initHomeCategories();
       initBestsellerShowcase();
       initSlideOverPDP();
+      initHomeMarquee();
     };
 
     let fullAppInitsRan = false;
