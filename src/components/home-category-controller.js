@@ -11,36 +11,32 @@ export function initHomeCategories() {
   function getAllBooks() {
     const books = [];
     const seen = new Set();
+    const seenTitles = new Set();
 
     const add = (b, defaultTier) => {
       if (!b || !b.id || seen.has(b.id)) return;
+      const normTitle = String(b.title || '').trim().toLowerCase();
+      if (normTitle && seenTitles.has(normTitle)) return;
       seen.add(b.id);
+      if (normTitle) seenTitles.add(normTitle);
 
       const isFree = (b.tier === 'free' || b.price === 'FREE' || b.isPaid === false) && b.id !== 'book-focus-architecture' && b.id !== 'bestseller-76';
       const tier = isFree ? 'free' : 'paid';
 
       let priceCurrent = 'FREE';
-      let priceOrig = '₹249';
-      let savePill = 'Save 100%';
+      let priceOrig = '';
+      let savePill = '';
 
       if (!isFree) {
         if (typeof b.price === 'number') {
           priceCurrent = '₹' + b.price;
-          priceOrig = '₹' + (b.origPrice || Math.round(b.price * 2));
-          const diff = (b.origPrice || (b.price * 2)) - b.price;
-          savePill = `Save ₹${diff} (50%)`;
+          priceOrig = b.origPrice ? ('₹' + b.origPrice) : '';
         } else if (typeof b.price === 'string' && b.price.startsWith('₹')) {
           priceCurrent = b.price.split('.')[0];
-          priceOrig = '₹299';
-          savePill = 'Save ₹150 (50%)';
         } else if (b.id === 'book-focus-architecture') {
           priceCurrent = '₹399';
-          priceOrig = '₹799';
-          savePill = 'Save ₹400 (50%)';
         } else {
           priceCurrent = '₹149';
-          priceOrig = '₹299';
-          savePill = 'Save ₹150 (50%)';
         }
       }
 
@@ -173,9 +169,9 @@ export function initHomeCategories() {
           <div class="lirea-ecom-price-row">
             <div class="lirea-ecom-price-group">
               <span class="lirea-ecom-price-current" style="${priceCurrentStyle}">${b.priceCurrent}</span>
-              <span class="lirea-ecom-price-orig">${b.priceOrig}</span>
+              ${b.priceOrig ? `<span class="lirea-ecom-price-orig">${b.priceOrig}</span>` : ''}
             </div>
-            <span class="lirea-ecom-save-pill" style="${savePillStyle}">${b.savePill}</span>
+            ${b.savePill ? `<span class="lirea-ecom-save-pill" style="${savePillStyle}">${b.savePill}</span>` : ''}
           </div>
           ${isFree ? `
             <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function'){try{var _fl=JSON.parse(localStorage.getItem('lirea_purchased_books_v1')||'[]');if(Array.isArray(_fl)&&!_fl.includes('${targetSlug}')){_fl.push('${targetSlug}');localStorage.setItem('lirea_purchased_books_v1',JSON.stringify(_fl));}}catch(_){}if(window.__lireaSupabase&&typeof window.__lireaSupabase.rpc==='function'){window.__lireaSupabase.rpc('unlock_free_book',{p_book_id:'${targetSlug}'}).catch(function(){});}openBookInReader('${targetSlug}',1);}else{window.location.href='/?book=' + encodeURIComponent('${targetSlug}');}">

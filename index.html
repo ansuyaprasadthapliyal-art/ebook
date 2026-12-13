@@ -2,75 +2,7 @@
 <html lang="en" data-app-theme="paper-haven">
 <head>
   <meta charset="UTF-8">
-  <!-- Liréa /?bestsellers Embedded Stage (Keeps Exact Liréa Navbar Intact) -->
-  <style>
-    html.lirea-bestsellers-active,
-    html.lirea-bestsellers-active body {
-      height: 100dvh !important;
-      max-height: 100dvh !important;
-      overflow: hidden !important;
-    }
-    html.lirea-bestsellers-active #intro-screen,
-    html.lirea-bestsellers-active #intro-container,
-    html.lirea-bestsellers-active #google-auth-gate,
-    html.lirea-bestsellers-active #google-auth-gate.open.active,
-    html.lirea-bestsellers-active .lirea-auth-overlay,
-    html.lirea-bestsellers-active .lirea-auth-overlay.open.active,
-    html.lirea-bestsellers-active main.app-main > *:not(header.ph-navbar) {
-      display: none !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-      z-index: -1 !important;
-    }
-    html.lirea-bestsellers-active #main-site,
-    html.lirea-bestsellers-active .app-shell {
-      display: block !important;
-      visibility: visible !important;
-      opacity: 1 !important;
-    }
-    html.lirea-bestsellers-active header.ph-navbar {
-      display: flex !important;
-      visibility: visible !important;
-      opacity: 1 !important;
-      pointer-events: auto !important;
-      position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      z-index: 200 !important;
-    }
-    #lirea-bestsellers-stage {
-      display: none;
-      position: fixed;
-      top: 74px;
-      left: 0;
-      width: 100vw;
-      height: calc(100dvh - 74px);
-      border: 0;
-      z-index: 40;
-      background: #f3efe6;
-    }
-    #lirea-bestsellers-stage.lirea-bs-prewarmed {
-      display: block;
-      visibility: hidden;
-      pointer-events: none;
-      z-index: -1;
-      opacity: 0;
-    }
-    html.lirea-bestsellers-active #lirea-bestsellers-stage {
-      display: block;
-      visibility: visible;
-      pointer-events: auto;
-      z-index: 40;
-      opacity: 1;
-    }
-    @media (max-width: 768px) {
-      #lirea-bestsellers-stage {
-        top: 64px;
-        height: calc(100dvh - 64px - 62px);
-      }
-    }
-  </style>
+  <!-- Liréa Native In-App /?bestsellers Controller (Zero Iframe, <50ms Switch) -->
   <script>
     (function() {
       function isBsUrl() {
@@ -81,107 +13,35 @@
       }
       window.__openLireaBestsellersStage = function(skipPush) {
         document.documentElement.classList.remove('lirea-locked-out', 'unauthenticated');
-        document.documentElement.classList.add('lirea-bestsellers-active');
         if (document.body) document.body.classList.remove('intro-playing', 'lirea-locked-out', 'unauthenticated');
         if (typeof window.finishIntro === 'function') { try { window.finishIntro(true); } catch (e) {} }
-        document.title = 'Bestsellers — Liréa Books';
-        var btn = document.getElementById('nav-bestsellers-btn');
-        if (btn) btn.classList.add('active');
-        try {
-          document.querySelectorAll('.lirea-mobile-bottom-nav .lirea-bottom-nav-item').forEach(function(el) {
-            var h = el.getAttribute('href') || '';
-            el.classList.toggle('active', h.indexOf('bestsellers') !== -1);
-          });
-        } catch (e) {}
-        function syncStageOffset(f) {
-          if (!f) return;
-          var hdr = document.querySelector('header.ph-navbar');
-          var topPx = hdr ? Math.round(hdr.getBoundingClientRect().height) : (window.innerWidth <= 768 ? 64 : 74);
-          if (topPx < 48) topPx = window.innerWidth <= 768 ? 64 : 74;
-          var botPx = window.innerWidth <= 768 ? 62 : 0;
-          f.style.top = topPx + 'px';
-          f.style.height = 'calc(100dvh - ' + (topPx + botPx) + 'px)';
+        if (typeof window.switchNavMode === 'function') {
+          window.switchNavMode('bestsellers');
+        } else {
+          window.__lireaBestsellersQueryMode = true;
         }
-        var frame = document.getElementById('lirea-bestsellers-stage');
-        if (!frame) {
-          frame = document.createElement('iframe');
-          frame.id = 'lirea-bestsellers-stage';
-          frame.title = 'Liréa Bestsellers 3D Gallery';
-          frame.src = '/bestsellers?embedded=1';
-          frame.addEventListener('load', function() {
-            document.documentElement.classList.add('lirea-bestsellers-loaded');
-          });
-          (document.body || document.documentElement).appendChild(frame);
-        }
-        syncStageOffset(frame);
-        window.addEventListener('resize', function() {
-          var f = document.getElementById('lirea-bestsellers-stage');
-          syncStageOffset(f);
-          if (f && f.contentWindow) { try { f.contentWindow.dispatchEvent(new Event('resize')); } catch (e) {} }
-        });
         if (!skipPush && !isBsUrl()) {
-          history.pushState({ lireaBestsellers: true }, '', '/?bestsellers');
+          try { history.pushState({ lireaBestsellers: true }, '', '/?bestsellers'); } catch (e) {}
         }
       };
       window.__closeLireaBestsellersStage = function(skipPush) {
-        document.documentElement.classList.remove('lirea-bestsellers-active');
         window.__lireaBestsellersQueryMode = false;
-        var btn = document.getElementById('nav-bestsellers-btn');
-        if (btn) btn.classList.remove('active');
-        try {
-          document.querySelectorAll('.lirea-mobile-bottom-nav .lirea-bottom-nav-item').forEach(function(el) {
-            var h = el.getAttribute('href') || '';
-            el.classList.toggle('active', h === '/index.html' || h === '/');
-          });
-        } catch (e) {}
+        if (typeof window.switchNavMode === 'function') {
+          window.switchNavMode('home');
+        }
         document.title = 'Liréa Books';
-        if (typeof window.__lireaLoadPostAuthAssets === 'function') {
-          window.__lireaLoadPostAuthAssets();
-        }
-        if (typeof window.__lireaStreamBackgroundCatalogs === 'function') {
-          window.__lireaStreamBackgroundCatalogs();
-        }
-        try { window.dispatchEvent(new CustomEvent('lirea:bestsellers-closed')); } catch (e) {}
         if (!skipPush && isBsUrl()) {
-          history.pushState({}, '', '/');
+          try { history.pushState({}, '', '/'); } catch (e) {}
         }
       };
       if (isBsUrl()) {
         window.__lireaBestsellersQueryMode = true;
-        document.documentElement.classList.add('lirea-bestsellers-active');
         document.title = 'Bestsellers — Liréa Books';
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', function() { window.__openLireaBestsellersStage(true); });
-        } else {
-          window.__openLireaBestsellersStage(true);
-        }
       }
       window.addEventListener('popstate', function() {
         if (isBsUrl()) window.__openLireaBestsellersStage(true);
         else window.__closeLireaBestsellersStage(true);
       });
-      function prewarmBestsellers() {
-        try {
-          if (window.__lireaBestsellersQueryMode || document.getElementById('lirea-bestsellers-stage')) return;
-          if (navigator.connection && navigator.connection.saveData) return;
-          var frame = document.createElement('iframe');
-          frame.id = 'lirea-bestsellers-stage';
-          frame.className = 'lirea-bs-prewarmed';
-          frame.title = 'Liréa Bestsellers 3D Gallery';
-          frame.src = '/bestsellers?embedded=1';
-          frame.addEventListener('load', function() {
-            document.documentElement.classList.add('lirea-bestsellers-loaded');
-          });
-          (document.body || document.documentElement).appendChild(frame);
-        } catch (e) {}
-      }
-      window.addEventListener('load', function() {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(prewarmBestsellers, { timeout: 2500 });
-        } else {
-          setTimeout(prewarmBestsellers, 1200);
-        }
-      }, { once: true });
     })();
   </script>
   <!-- Liréa Instant Anti-FOUC Mandatory Auth Lockdown Guard -->

@@ -94,10 +94,15 @@ if (typeof document !== 'undefined') {
     };
 
     if (window.__lireaBestsellersQueryMode) {
-      // Keep /?bestsellers main thread free for the 3D gallery iframe
-      initNotifications();
-      initUpdateNotification();
-      window.addEventListener('lirea:bestsellers-closed', runFullAppInits, { once: true });
+      runStoreInits();
+      if (typeof window.switchNavMode === 'function') {
+        window.switchNavMode('bestsellers');
+      }
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(loadDeferredExtras, { timeout: 1500 });
+      } else {
+        setTimeout(loadDeferredExtras, 600);
+      }
       return;
     }
 

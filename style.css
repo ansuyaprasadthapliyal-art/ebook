@@ -33092,3 +33092,34 @@ html, body, .app-shell, .app-main {
     font-size: clamp(1.75rem, 7vw, 2.25rem) !important;
   }
 }
+
+/* ========================================================
+   LIRÉA EDITORIAL 2:3 BOOK CARD POLISH
+   ======================================================== */
+.lirea-ecom-card {
+  border-radius: 14px !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease !important;
+}
+.lirea-ecom-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.14) !important;
+}
+.lirea-ecom-cover-container {
+  aspect-ratio: 2 / 3 !important;
+  height: auto !important;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f5f2eb;
+}
+.lirea-ecom-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.lirea-ecom-book-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

@@ -10224,6 +10224,7 @@ function bindUIEvents() {
     });
 
     const viewLibrary = document.getElementById('view-library');
+    const bestsellersSection = document.getElementById('ph-bestsellers-section');
     const adminSection = document.getElementById('admin-dashboard-section');
     const profileSection = document.getElementById('profile-settings-section');
     const aboutSection = document.getElementById('about-page-section');
@@ -10231,6 +10232,7 @@ function bindUIEvents() {
 
     // Hide all view sections first
     if (viewLibrary) viewLibrary.style.display = 'none';
+    if (bestsellersSection) bestsellersSection.style.display = 'none';
     if (adminSection) adminSection.style.display = 'none';
     if (profileSection) profileSection.style.display = 'none';
     if (aboutSection) aboutSection.style.display = 'none';
@@ -10248,7 +10250,22 @@ function bindUIEvents() {
       if (appMain) appMain.scrollTop = 0;
     }
 
-    if (activeNavMode === 'admin') {
+    if (activeNavMode === 'bestsellers') {
+      if (bestsellersSection) {
+        bestsellersSection.style.display = 'block';
+        if (window.__lireaBestsellerController && typeof window.__lireaBestsellerController.setMode === 'function') {
+          window.__lireaBestsellerController.setMode(window.__lireaBestsellerController.currentMode || 'shelves');
+        }
+      }
+      try {
+        const u = new URL(window.location.href);
+        if (!u.searchParams.has('bestsellers')) {
+          history.pushState({ lireaBestsellers: true }, '', '/?bestsellers');
+        }
+      } catch (_) {}
+      document.title = 'Bestsellers — Liréa Books';
+      resetScrollTop();
+    } else if (activeNavMode === 'admin') {
       if (adminSection) {
         adminSection.style.display = 'block';
         renderAdminDashboard();
@@ -10297,6 +10314,9 @@ function bindUIEvents() {
   }
   window.switchNavMode = switchNavMode;
   window.setActiveNavMode = switchNavMode;
+  if (window.__lireaBestsellersQueryMode) {
+    setTimeout(() => switchNavMode('bestsellers'), 0);
+  }
 
   // Bind all nav-mode triggers (Top Navigation Links, Centered Logo, Sidebar Nav, and Subnav Tabs)
   document.querySelectorAll('[data-nav-mode]').forEach(btn => {

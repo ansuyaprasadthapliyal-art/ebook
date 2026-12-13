@@ -744,18 +744,6 @@
     "cover": "/covers/book-free-39.jpg"
   },
   {
-    "number": 63,
-    "id": "bestseller-62",
-    "slug": "a-study-in-scarlet",
-    "title": "A Study in Scarlet",
-    "author": "Sir Arthur Conan Doyle",
-    "category": "Thriller",
-    "year": "1887",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/book-free-39.jpg"
-  },
-  {
     "number": 64,
     "id": "bestseller-64",
     "slug": "the-strange-case-of-dr-jekyll-and-mr-hyde",
@@ -780,18 +768,6 @@
     "cover": "/covers/bestseller-65.jpg"
   },
   {
-    "number": 66,
-    "id": "bestseller-65",
-    "slug": "treasure-island",
-    "title": "Treasure Island",
-    "author": "Robert Louis Stevenson",
-    "category": "Travel",
-    "year": "1883",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-66.jpg"
-  },
-  {
     "number": 67,
     "id": "bestseller-67",
     "slug": "the-time-machine",
@@ -804,55 +780,7 @@
     "cover": "/covers/bestseller-67.jpg"
   },
   {
-    "number": 68,
-    "id": "bestseller-67",
-    "slug": "the-time-machine",
-    "title": "The Time Machine",
-    "author": "H. G. Wells",
-    "category": "Sci-Fi",
-    "year": "1895",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-67.jpg"
-  },
-  {
-    "number": 69,
-    "id": "bestseller-9",
-    "slug": "the-invisible-man",
-    "title": "The Invisible Man",
-    "author": "H. G. Wells",
-    "category": "Sci-Fi",
-    "year": "1897",
-    "price": "₹149.00",
-    "tier": "paid",
-    "cover": "/covers/book-free-44.jpg"
-  },
-  {
-    "number": 70,
-    "id": "bestseller-10",
-    "slug": "the-island-of-doctor-moreau",
-    "title": "The Island of Doctor Moreau",
-    "author": "H. G. Wells",
-    "category": "Sci-Fi",
-    "year": "1896",
-    "price": "₹149.00",
-    "tier": "bestseller",
-    "cover": "/covers/book-free-45.jpg"
-  },
-  {
     "number": 71,
-    "id": "bestseller-71",
-    "slug": "the-woman-in-white",
-    "title": "The Woman in White",
-    "author": "Wilkie Collins",
-    "category": "Thriller",
-    "year": "1859",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/book-free-105.jpg"
-  },
-  {
-    "number": 72,
     "id": "bestseller-71",
     "slug": "the-woman-in-white",
     "title": "The Woman in White",
@@ -888,18 +816,6 @@
     "cover": "/covers/book-free-106.jpg"
   },
   {
-    "number": 75,
-    "id": "bestseller-74",
-    "slug": "the-turn-of-the-screw",
-    "title": "The Turn of the Screw",
-    "author": "Henry James",
-    "category": "Horror",
-    "year": "1898",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/book-free-106.jpg"
-  },
-  {
     "number": 76,
     "id": "bestseller-76",
     "slug": "meditations",
@@ -910,18 +826,6 @@
     "price": "₹0.00",
     "tier": "paid",
     "cover": "/covers/book-free-21.jpg"
-  },
-  {
-    "number": 77,
-    "id": "bestseller-76",
-    "slug": "meditations",
-    "title": "Meditations",
-    "author": "Marcus Aurelius",
-    "category": "Philosophy",
-    "year": "180 AD",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-77.jpg"
   },
   {
     "number": 78,
@@ -970,30 +874,6 @@
     "price": "₹0.00",
     "tier": "paid",
     "cover": "/covers/bestseller-81.jpg"
-  },
-  {
-    "number": 82,
-    "id": "bestseller-81",
-    "slug": "the-book-of-five-rings",
-    "title": "The Book of Five Rings",
-    "author": "Miyamoto Musashi",
-    "category": "Philosophy",
-    "year": "1645",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-81.jpg"
-  },
-  {
-    "number": 83,
-    "id": "bestseller-49",
-    "slug": "tao-te-ching",
-    "title": "Tao Te Ching",
-    "author": "Laozi",
-    "category": "Philosophy",
-    "year": "c. 400 BC",
-    "price": "₹149.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-49.jpg"
   },
   {
     "number": 84,
@@ -1092,18 +972,6 @@
     "cover": "/covers/bestseller-91.jpg"
   },
   {
-    "number": 92,
-    "id": "bestseller-91",
-    "slug": "thus-spoke-zarathustra",
-    "title": "Thus Spoke Zarathustra",
-    "author": "Friedrich Nietzsche",
-    "category": "Philosophy",
-    "year": "1883",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-92.jpg"
-  },
-  {
     "number": 93,
     "id": "bestseller-93",
     "slug": "golden-sayings-of-epictetus",
@@ -1186,18 +1054,6 @@
     "price": "₹0.00",
     "tier": "paid",
     "cover": "/covers/bestseller-99.jpg"
-  },
-  {
-    "number": 100,
-    "id": "bestseller-99",
-    "slug": "the-symposium",
-    "title": "The Symposium",
-    "author": "Plato",
-    "category": "Philosophy",
-    "year": "385 BC",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-100.jpg"
   },
   {
     "number": 101,
@@ -1812,18 +1668,6 @@
     "cover": "/covers/bestseller-151.jpg"
   },
   {
-    "number": 152,
-    "id": "bestseller-151",
-    "slug": "the-murders-in-the-rue-morgue",
-    "title": "The Murders in the Rue Morgue",
-    "author": "Edgar Allan Poe",
-    "category": "Mystery",
-    "year": "1841",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-152.jpg"
-  },
-  {
     "number": 153,
     "id": "bestseller-153",
     "slug": "the-tell-tale-heart-and-other-tales",
@@ -1992,30 +1836,6 @@
     "cover": "/covers/bestseller-166.jpg"
   },
   {
-    "number": 167,
-    "id": "bestseller-166",
-    "slug": "rebecca",
-    "title": "Rebecca",
-    "author": "Daphne du Maurier",
-    "category": "Mystery",
-    "year": "1938",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-167.jpg"
-  },
-  {
-    "number": 168,
-    "id": "bestseller-12",
-    "slug": "journey-to-the-center-of-the-earth",
-    "title": "Journey to the Center of the Earth",
-    "author": "Jules Verne",
-    "category": "Adventure",
-    "year": "1864",
-    "price": "₹149.00",
-    "tier": "paid",
-    "cover": "/covers/book-free-95.jpg"
-  },
-  {
     "number": 169,
     "id": "bestseller-169",
     "slug": "around-the-world-in-eighty-days",
@@ -2050,18 +1870,6 @@
     "price": "₹0.00",
     "tier": "paid",
     "cover": "/covers/bestseller-171.jpg"
-  },
-  {
-    "number": 172,
-    "id": "bestseller-171",
-    "slug": "the-call-of-cthulhu",
-    "title": "The Call of Cthulhu",
-    "author": "H. P. Lovecraft",
-    "category": "Mystery",
-    "year": "1928",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-172.jpg"
   },
   {
     "number": 173,
@@ -2134,18 +1942,6 @@
     "price": "₹0.00",
     "tier": "paid",
     "cover": "/covers/bestseller-178.jpg"
-  },
-  {
-    "number": 179,
-    "id": "bestseller-178",
-    "slug": "she-a-history-of-adventure",
-    "title": "She: A History of Adventure",
-    "author": "H. Rider Haggard",
-    "category": "Mystery",
-    "year": "1887",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-179.jpg"
   },
   {
     "number": 180,
@@ -2316,18 +2112,6 @@
     "cover": "/covers/bestseller-193.jpg"
   },
   {
-    "number": 194,
-    "id": "bestseller-193",
-    "slug": "the-lodger",
-    "title": "The Lodger",
-    "author": "Marie Belloc Lowndes",
-    "category": "Mystery",
-    "year": "1913",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-194.jpg"
-  },
-  {
     "number": 195,
     "id": "bestseller-195",
     "slug": "trent-s-last-case",
@@ -2340,31 +2124,7 @@
     "cover": "/covers/bestseller-195.jpg"
   },
   {
-    "number": 196,
-    "id": "bestseller-195",
-    "slug": "trent-s-last-case",
-    "title": "Trent's Last Case",
-    "author": "E. C. Bentley",
-    "category": "Mystery",
-    "year": "1913",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-196.jpg"
-  },
-  {
     "number": 197,
-    "id": "bestseller-197",
-    "slug": "the-man-who-was-thursday",
-    "title": "The Man Who Was Thursday",
-    "author": "G. K. Chesterton",
-    "category": "Mystery",
-    "year": "1908",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/book-free-223.jpg"
-  },
-  {
-    "number": 198,
     "id": "bestseller-197",
     "slug": "the-man-who-was-thursday",
     "title": "The Man Who Was Thursday",
@@ -2398,30 +2158,6 @@
     "price": "₹0.00",
     "tier": "paid",
     "cover": "/covers/bestseller-200.jpg"
-  },
-  {
-    "number": 201,
-    "id": "bestseller-200",
-    "slug": "greenmantle",
-    "title": "Greenmantle",
-    "author": "John Buchan",
-    "category": "Mystery",
-    "year": "1916",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-200.jpg"
-  },
-  {
-    "number": 202,
-    "id": "bestseller-28",
-    "slug": "the-master-key-system",
-    "title": "The Master Key System",
-    "author": "Charles F. Haanel",
-    "category": "Personal Growth",
-    "year": "1916",
-    "price": "₹149.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-202.jpg"
   },
   {
     "number": 203,
@@ -2520,30 +2256,6 @@
     "cover": "/covers/bestseller-210.jpg"
   },
   {
-    "number": 211,
-    "id": "bestseller-210",
-    "slug": "creative-mind-and-success",
-    "title": "Creative Mind and Success",
-    "author": "Ernest Holmes",
-    "category": "Mindset",
-    "year": "1919",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-211.jpg"
-  },
-  {
-    "number": 212,
-    "id": "bestseller-6",
-    "slug": "the-game-of-life-and-how-to-play-it",
-    "title": "The Game of Life and How to Play It",
-    "author": "Florence Scovel Shinn",
-    "category": "Self-Help",
-    "year": "1925",
-    "price": "₹149.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-6.jpg"
-  },
-  {
     "number": 213,
     "id": "bestseller-213",
     "slug": "the-ideal-made-real",
@@ -2568,18 +2280,6 @@
     "cover": "/covers/bestseller-214.jpg"
   },
   {
-    "number": 215,
-    "id": "bestseller-214",
-    "slug": "thought-vibration-or-the-law-of-attraction",
-    "title": "Thought Vibration, or the Law of Attraction",
-    "author": "William Walker Atkinson",
-    "category": "Mindset",
-    "year": "1906",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-215.jpg"
-  },
-  {
     "number": 216,
     "id": "bestseller-216",
     "slug": "the-secret-of-success",
@@ -2590,18 +2290,6 @@
     "price": "₹0.00",
     "tier": "paid",
     "cover": "/covers/bestseller-216.jpg"
-  },
-  {
-    "number": 217,
-    "id": "bestseller-216",
-    "slug": "the-secret-of-success",
-    "title": "The Secret of Success",
-    "author": "William Walker Atkinson",
-    "category": "Mindset",
-    "year": "1908",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-217.jpg"
   },
   {
     "number": 218,
@@ -2844,30 +2532,6 @@
     "cover": "/covers/bestseller-237.jpg"
   },
   {
-    "number": 238,
-    "id": "bestseller-237",
-    "slug": "jnana-yoga-path-of-knowledge",
-    "title": "Jnana Yoga: Path of Knowledge",
-    "author": "Swami Vivekananda",
-    "category": "Mindset",
-    "year": "1902",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-238.jpg"
-  },
-  {
-    "number": 239,
-    "id": "bestseller-43",
-    "slug": "character-building-thought-power",
-    "title": "Character Building Thought Power",
-    "author": "Ralph Waldo Trine",
-    "category": "Self-Help",
-    "year": "1899",
-    "price": "₹149.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-43.jpg"
-  },
-  {
     "number": 240,
     "id": "bestseller-240",
     "slug": "the-greatest-thing-in-the-world",
@@ -2998,18 +2662,6 @@
     "price": "₹0.00",
     "tier": "paid",
     "cover": "/covers/bestseller-250.jpg"
-  },
-  {
-    "number": 251,
-    "id": "bestseller-250",
-    "slug": "character-the-grandest-thing-in-the-world",
-    "title": "Character: The Grandest Thing in the World",
-    "author": "Orison Swett Marden",
-    "category": "Mindset",
-    "year": "1899",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-251.jpg"
   },
   {
     "number": 252,
@@ -3214,18 +2866,6 @@
     "price": "₹0.00",
     "tier": "paid",
     "cover": "/covers/bestseller-268.jpg"
-  },
-  {
-    "number": 269,
-    "id": "bestseller-268",
-    "slug": "the-analects-of-confucius",
-    "title": "The Analects of Confucius",
-    "author": "Confucius",
-    "category": "Philosophy",
-    "year": "c. 475 BC",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-269.jpg"
   },
   {
     "number": 270,
@@ -3540,18 +3180,6 @@
     "cover": "/covers/bestseller-295.jpg"
   },
   {
-    "number": 296,
-    "id": "bestseller-295",
-    "slug": "in-praise-of-idleness-and-other-essays",
-    "title": "In Praise of Idleness and Other Essays",
-    "author": "Bertrand Russell",
-    "category": "Philosophy",
-    "year": "1935",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-296.jpg"
-  },
-  {
     "number": 297,
     "id": "bestseller-297",
     "slug": "the-bhagavad-gita-the-song-of-god",
@@ -3598,18 +3226,6 @@
     "price": "₹0.00",
     "tier": "paid",
     "cover": "/covers/bestseller-300.jpg"
-  },
-  {
-    "number": 301,
-    "id": "bestseller-300",
-    "slug": "the-autobiography-of-malcolm-x",
-    "title": "The Autobiography of Malcolm X",
-    "author": "Malcolm X & Alex Haley",
-    "category": "Philosophy",
-    "year": "1965",
-    "price": "₹0.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-301.jpg"
   },
   {
     "number": 302,
@@ -3910,18 +3526,6 @@
     "cover": "/covers/bestseller-328.jpg"
   },
   {
-    "number": 329,
-    "id": "bestseller-58",
-    "slug": "from-the-earth-to-the-moon",
-    "title": "From the Earth to the Moon",
-    "author": "Jules Verne",
-    "category": "Sci-Fi",
-    "year": "1865",
-    "price": "₹149.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-329.jpg"
-  },
-  {
     "number": 330,
     "id": "pg-11703",
     "slug": "the-swiss-family-robinson",
@@ -4019,30 +3623,6 @@
     "price": "FREE",
     "tier": "free",
     "cover": "/covers/bestseller-338.jpg"
-  },
-  {
-    "number": 339,
-    "id": "bestseller-53",
-    "slug": "a-princess-of-mars",
-    "title": "A Princess of Mars",
-    "author": "Edgar Rice Burroughs",
-    "category": "Sci-Fi",
-    "year": "1912",
-    "price": "₹149.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-339.jpg"
-  },
-  {
-    "number": 340,
-    "id": "bestseller-60",
-    "slug": "flatland-a-romance-of-many-dimensions",
-    "title": "Flatland: A Romance of Many Dimensions",
-    "author": "Edwin A. Abbott",
-    "category": "Sci-Fi & Satire",
-    "year": "1884",
-    "price": "₹149.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-340.jpg"
   },
   {
     "number": 341,
@@ -5661,7 +5241,8 @@
     "title": "The Mysterious Affair at Styles",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/bestseller-478.jpg"
+    "cover": "/covers/bestseller-478.jpg",
+    "author": "Agatha Christie"
   },
   {
     "number": 479,
@@ -5670,7 +5251,8 @@
     "title": "Eloquent JavaScript",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/bestseller-479.jpg"
+    "cover": "/covers/bestseller-479.jpg",
+    "author": "Marijn Haverbeke"
   },
   {
     "number": 480,
@@ -5715,19 +5297,8 @@
     "title": "Up from Slavery",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/bestseller-483.jpg"
-  },
-  {
-    "number": 484,
-    "id": "bestseller-36",
-    "slug": "the-interpretation-of-dreams",
-    "title": "The Interpretation of Dreams",
-    "author": "Sigmund Freud",
-    "category": "Psychology",
-    "year": "1899",
-    "price": "₹149.00",
-    "tier": "paid",
-    "cover": "/covers/bestseller-484.jpg"
+    "cover": "/covers/bestseller-483.jpg",
+    "author": "Booker T. Washington"
   },
   {
     "number": 485,
@@ -5736,7 +5307,8 @@
     "title": "Bushido: The Soul of Japan",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/bestseller-485.jpg"
+    "cover": "/covers/bestseller-485.jpg",
+    "author": "Inazo Nitobe"
   },
   {
     "number": 486,
@@ -5745,7 +5317,8 @@
     "title": "Anne of Green Gables",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/bestseller-486.jpg"
+    "cover": "/covers/bestseller-486.jpg",
+    "author": "L. M. Montgomery"
   },
   {
     "number": 487,
@@ -5754,7 +5327,8 @@
     "title": "The Science of Being Well",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/bestseller-487.jpg"
+    "cover": "/covers/bestseller-487.jpg",
+    "author": "Wallace D. Wattles"
   },
   {
     "number": 488,
@@ -5787,7 +5361,8 @@
     "title": "The Hungry Stones & Kabuliwala",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/bestseller-490.jpg"
+    "cover": "/covers/bestseller-490.jpg",
+    "author": "Rabindranath Tagore"
   },
   {
     "number": 491,
@@ -5808,7 +5383,8 @@
     "title": "On Liberty",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/bestseller-492.jpg"
+    "cover": "/covers/bestseller-492.jpg",
+    "author": "John Stuart Mill"
   },
   {
     "number": 493,
@@ -5817,7 +5393,8 @@
     "title": "Leaves of Grass",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/bestseller-493.jpg"
+    "cover": "/covers/bestseller-493.jpg",
+    "author": "Walt Whitman"
   },
   {
     "number": 494,
@@ -5838,7 +5415,8 @@
     "title": "The Ten Books on Architecture",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/bestseller-495.jpg"
+    "cover": "/covers/bestseller-495.jpg",
+    "author": "Vitruvius"
   },
   {
     "number": 496,
@@ -5847,7 +5425,8 @@
     "title": "The Seven Lamps of Architecture",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/bestseller-496.jpg"
+    "cover": "/covers/bestseller-496.jpg",
+    "author": "John Ruskin"
   },
   {
     "number": 497,
@@ -5856,7 +5435,8 @@
     "title": "The Montessori Method",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/bestseller-497.jpg"
+    "cover": "/covers/bestseller-497.jpg",
+    "author": "Maria Montessori"
   },
   {
     "number": 498,
@@ -5865,7 +5445,8 @@
     "title": "Emile, or On Education",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/bestseller-498.jpg"
+    "cover": "/covers/bestseller-498.jpg",
+    "author": "Jean-Jacques Rousseau"
   },
   {
     "number": 499,
@@ -5899,7 +5480,7 @@
     "author": "Oscar Wilde",
     "category": "Gothic, Drama & Wit",
     "year": 1895,
-    "price": "₹0.00",
+    "price": "FREE",
     "tier": "free",
     "cover": "/covers/book-free-30.jpg"
   },
@@ -6272,7 +5853,8 @@
     "title": "Mind Power: The Secret of Mental Magic",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-131.jpg"
+    "cover": "/covers/book-free-131.jpg",
+    "author": "William Walker Atkinson"
   },
   {
     "number": 538,
@@ -6281,7 +5863,8 @@
     "title": "The Kybalion: Hermetic Philosophy",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-132.jpg"
+    "cover": "/covers/book-free-132.jpg",
+    "author": "Three Initiates"
   },
   {
     "number": 539,
@@ -6290,7 +5873,8 @@
     "title": "Talks to Teachers on Psychology and Life's Ideals",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-133.jpg"
+    "cover": "/covers/book-free-133.jpg",
+    "author": "William James"
   },
   {
     "number": 540,
@@ -6299,7 +5883,8 @@
     "title": "How to Get What You Want",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-134.jpg"
+    "cover": "/covers/book-free-134.jpg",
+    "author": "Orison Swett Marden"
   },
   {
     "number": 541,
@@ -6318,7 +5903,8 @@
     "title": "Psychopathology of Everyday Life",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-136.jpg"
+    "cover": "/covers/book-free-136.jpg",
+    "author": "Sigmund Freud"
   },
   {
     "number": 543,
@@ -6327,7 +5913,8 @@
     "title": "The Mastery of Destiny",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-137.jpg"
+    "cover": "/covers/book-free-137.jpg",
+    "author": "Christian D. Larson"
   },
   {
     "number": 544,
@@ -6336,7 +5923,8 @@
     "title": "Cosmic Consciousness: A Study in the Evolution of the Human Mind",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-138.jpg"
+    "cover": "/covers/book-free-138.jpg",
+    "author": "Richard Maurice Bucke"
   },
   {
     "number": 545,
@@ -6345,7 +5933,8 @@
     "title": "Poise and Power",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-139.jpg"
+    "cover": "/covers/book-free-139.jpg",
+    "author": "Christian D. Larson"
   },
   {
     "number": 546,
@@ -6354,7 +5943,8 @@
     "title": "The Hindu-Yogi Science of Breath",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-141.jpg"
+    "cover": "/covers/book-free-141.jpg",
+    "author": "Yogi Ramacharaka"
   },
   {
     "number": 547,
@@ -6363,7 +5953,8 @@
     "title": "The Light of Asia",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-142.jpg"
+    "cover": "/covers/book-free-142.jpg",
+    "author": "Sir Edwin Arnold"
   },
   {
     "number": 548,
@@ -6372,7 +5963,8 @@
     "title": "The Book of Tea",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-143.jpg"
+    "cover": "/covers/book-free-143.jpg",
+    "author": "Kakuzo Okakura"
   },
   {
     "number": 549,
@@ -6381,7 +5973,8 @@
     "title": "Principles of War",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-144.jpg"
+    "cover": "/covers/book-free-144.jpg",
+    "author": "Carl von Clausewitz"
   },
   {
     "number": 550,
@@ -6390,7 +5983,8 @@
     "title": "The Power of Concentration",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-145.jpg"
+    "cover": "/covers/book-free-145.jpg",
+    "author": "Theron Q. Dumont"
   },
   {
     "number": 551,
@@ -6399,7 +5993,8 @@
     "title": "The Gospel of Wealth and Other Timely Essays",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-146.jpg"
+    "cover": "/covers/book-free-146.jpg",
+    "author": "Andrew Carnegie"
   },
   {
     "number": 552,
@@ -6408,7 +6003,8 @@
     "title": "The Hidden Power and Other Papers upon Mental Science",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-147.jpg"
+    "cover": "/covers/book-free-147.jpg",
+    "author": "Thomas Troward"
   },
   {
     "number": 553,
@@ -6417,7 +6013,8 @@
     "title": "Random Reminiscences of Men and Events",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-148.jpg"
+    "cover": "/covers/book-free-148.jpg",
+    "author": "John D. Rockefeller"
   },
   {
     "number": 554,
@@ -6426,7 +6023,8 @@
     "title": "The Dore Lectures on Mental Science",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-149.jpg"
+    "cover": "/covers/book-free-149.jpg",
+    "author": "Thomas Troward"
   },
   {
     "number": 555,
@@ -6435,7 +6033,8 @@
     "title": "Lessons in Truth",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-150.jpg"
+    "cover": "/covers/book-free-150.jpg",
+    "author": "H. Emilie Cady"
   },
   {
     "number": 556,
@@ -6444,7 +6043,8 @@
     "title": "New Hampshire: A Poem with Notes and Grace Notes",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-151.jpg"
+    "cover": "/covers/book-free-151.jpg",
+    "author": "Robert Frost"
   },
   {
     "number": 557,
@@ -6453,7 +6053,8 @@
     "title": "North of Boston",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-152.jpg"
+    "cover": "/covers/book-free-152.jpg",
+    "author": "Robert Frost"
   },
   {
     "number": 558,
@@ -6472,7 +6073,8 @@
     "title": "The Waste Land",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-154.jpg"
+    "cover": "/covers/book-free-154.jpg",
+    "author": "T. S. Eliot"
   },
   {
     "number": 560,
@@ -6481,7 +6083,8 @@
     "title": "The Rubaiyat of Omar Khayyam",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-155.jpg"
+    "cover": "/covers/book-free-155.jpg",
+    "author": "Omar Khayyam"
   },
   {
     "number": 561,
@@ -6490,7 +6093,8 @@
     "title": "Songs of Innocence and of Experience",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-156.jpg"
+    "cover": "/covers/book-free-156.jpg",
+    "author": "William Blake"
   },
   {
     "number": 562,
@@ -6509,7 +6113,8 @@
     "title": "The Mill on the Floss",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-161.jpg"
+    "cover": "/covers/book-free-161.jpg",
+    "author": "George Eliot"
   },
   {
     "number": 564,
@@ -6518,7 +6123,8 @@
     "title": "The Mayor of Casterbridge",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-164.jpg"
+    "cover": "/covers/book-free-164.jpg",
+    "author": "Thomas Hardy"
   },
   {
     "number": 565,
@@ -6527,7 +6133,8 @@
     "title": "The Tenant of Wildfell Hall",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-167.jpg"
+    "cover": "/covers/book-free-167.jpg",
+    "author": "Anne Brontë"
   },
   {
     "number": 566,
@@ -6536,7 +6143,8 @@
     "title": "Villette",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-168.jpg"
+    "cover": "/covers/book-free-168.jpg",
+    "author": "Charlotte Brontë"
   },
   {
     "number": 567,
@@ -6545,7 +6153,8 @@
     "title": "North and South",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-169.jpg"
+    "cover": "/covers/book-free-169.jpg",
+    "author": "Elizabeth Gaskell"
   },
   {
     "number": 568,
@@ -6554,7 +6163,8 @@
     "title": "Cranford",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-170.jpg"
+    "cover": "/covers/book-free-170.jpg",
+    "author": "Elizabeth Gaskell"
   },
   {
     "number": 569,
@@ -6563,7 +6173,8 @@
     "title": "Hard Times",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-172.jpg"
+    "cover": "/covers/book-free-172.jpg",
+    "author": "Charles Dickens"
   },
   {
     "number": 570,
@@ -6572,7 +6183,8 @@
     "title": "The Pickwick Papers",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-173.jpg"
+    "cover": "/covers/book-free-173.jpg",
+    "author": "Charles Dickens"
   },
   {
     "number": 571,
@@ -6581,7 +6193,8 @@
     "title": "Nicholas Nickleby",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-174.jpg"
+    "cover": "/covers/book-free-174.jpg",
+    "author": "Charles Dickens"
   },
   {
     "number": 572,
@@ -6590,7 +6203,8 @@
     "title": "Our Mutual Friend",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-175.jpg"
+    "cover": "/covers/book-free-175.jpg",
+    "author": "Charles Dickens"
   },
   {
     "number": 573,
@@ -6599,7 +6213,8 @@
     "title": "The Portrait of a Lady",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-176.jpg"
+    "cover": "/covers/book-free-176.jpg",
+    "author": "Henry James"
   },
   {
     "number": 574,
@@ -6608,7 +6223,8 @@
     "title": "The Ambassadors",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-177.jpg"
+    "cover": "/covers/book-free-177.jpg",
+    "author": "Henry James"
   },
   {
     "number": 575,
@@ -6617,7 +6233,8 @@
     "title": "Daisy Miller",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-178.jpg"
+    "cover": "/covers/book-free-178.jpg",
+    "author": "Henry James"
   },
   {
     "number": 576,
@@ -6626,7 +6243,8 @@
     "title": "Ethan Frome",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-181.jpg"
+    "cover": "/covers/book-free-181.jpg",
+    "author": "Edith Wharton"
   },
   {
     "number": 577,
@@ -6635,7 +6253,8 @@
     "title": "My Antonia",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-182.jpg"
+    "cover": "/covers/book-free-182.jpg",
+    "author": "Willa Cather"
   },
   {
     "number": 578,
@@ -6644,7 +6263,8 @@
     "title": "O Pioneers!",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-183.jpg"
+    "cover": "/covers/book-free-183.jpg",
+    "author": "Willa Cather"
   },
   {
     "number": 579,
@@ -6653,7 +6273,8 @@
     "title": "The Awakening",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-184.jpg"
+    "cover": "/covers/book-free-184.jpg",
+    "author": "Kate Chopin"
   },
   {
     "number": 580,
@@ -6662,7 +6283,8 @@
     "title": "The Red Badge of Courage",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-185.jpg"
+    "cover": "/covers/book-free-185.jpg",
+    "author": "Stephen Crane"
   },
   {
     "number": 581,
@@ -6671,7 +6293,8 @@
     "title": "Life on the Mississippi",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-186.jpg"
+    "cover": "/covers/book-free-186.jpg",
+    "author": "Mark Twain"
   },
   {
     "number": 582,
@@ -6680,7 +6303,8 @@
     "title": "The Innocents Abroad",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-187.jpg"
+    "cover": "/covers/book-free-187.jpg",
+    "author": "Mark Twain"
   },
   {
     "number": 583,
@@ -6689,7 +6313,8 @@
     "title": "A Modest Proposal",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-188.jpg"
+    "cover": "/covers/book-free-188.jpg",
+    "author": "Jonathan Swift"
   },
   {
     "number": 584,
@@ -6698,7 +6323,8 @@
     "title": "Moll Flanders",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-191.jpg"
+    "cover": "/covers/book-free-191.jpg",
+    "author": "Daniel Defoe"
   },
   {
     "number": 585,
@@ -6707,7 +6333,8 @@
     "title": "A Journal of the Plague Year",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-192.jpg"
+    "cover": "/covers/book-free-192.jpg",
+    "author": "Daniel Defoe"
   },
   {
     "number": 586,
@@ -6716,7 +6343,8 @@
     "title": "The History of Tom Jones, a Foundling",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-193.jpg"
+    "cover": "/covers/book-free-193.jpg",
+    "author": "Henry Fielding"
   },
   {
     "number": 587,
@@ -6725,7 +6353,8 @@
     "title": "The Life and Opinions of Tristram Shandy, Gentleman",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-194.jpg"
+    "cover": "/covers/book-free-194.jpg",
+    "author": "Laurence Sterne"
   },
   {
     "number": 588,
@@ -6734,7 +6363,8 @@
     "title": "Evelina",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-195.jpg"
+    "cover": "/covers/book-free-195.jpg",
+    "author": "Fanny Burney"
   },
   {
     "number": 589,
@@ -6743,7 +6373,8 @@
     "title": "The Pilgrim's Progress",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-199.jpg"
+    "cover": "/covers/book-free-199.jpg",
+    "author": "John Bunyan"
   },
   {
     "number": 590,
@@ -6752,7 +6383,8 @@
     "title": "Rob Roy",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-201.jpg"
+    "cover": "/covers/book-free-201.jpg",
+    "author": "Sir Walter Scott"
   },
   {
     "number": 591,
@@ -6761,7 +6393,8 @@
     "title": "The Last of the Mohicans",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-202.jpg"
+    "cover": "/covers/book-free-202.jpg",
+    "author": "James Fenimore Cooper"
   },
   {
     "number": 592,
@@ -6770,7 +6403,8 @@
     "title": "The Deerslayer",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-203.jpg"
+    "cover": "/covers/book-free-203.jpg",
+    "author": "James Fenimore Cooper"
   },
   {
     "number": 593,
@@ -6779,7 +6413,8 @@
     "title": "The Blithedale Romance",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-204.jpg"
+    "cover": "/covers/book-free-204.jpg",
+    "author": "Nathaniel Hawthorne"
   },
   {
     "number": 594,
@@ -6788,7 +6423,8 @@
     "title": "The House of the Seven Gables",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-205.jpg"
+    "cover": "/covers/book-free-205.jpg",
+    "author": "Nathaniel Hawthorne"
   },
   {
     "number": 595,
@@ -6797,7 +6433,8 @@
     "title": "Uncle Tom's Cabin",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-206.jpg"
+    "cover": "/covers/book-free-206.jpg",
+    "author": "Harriet Beecher Stowe"
   },
   {
     "number": 596,
@@ -6806,7 +6443,8 @@
     "title": "Bartleby, the Scrivener",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-207.jpg"
+    "cover": "/covers/book-free-207.jpg",
+    "author": "Herman Melville"
   },
   {
     "number": 597,
@@ -6815,7 +6453,8 @@
     "title": "The Piazza Tales",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-208.jpg"
+    "cover": "/covers/book-free-208.jpg",
+    "author": "Herman Melville"
   },
   {
     "number": 598,
@@ -6824,7 +6463,8 @@
     "title": "Typee: A Peep at Polynesian Life",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-209.jpg"
+    "cover": "/covers/book-free-209.jpg",
+    "author": "Herman Melville"
   },
   {
     "number": 599,
@@ -6833,7 +6473,8 @@
     "title": "The Secret Agent",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-211.jpg"
+    "cover": "/covers/book-free-211.jpg",
+    "author": "Joseph Conrad"
   },
   {
     "number": 600,
@@ -6842,7 +6483,8 @@
     "title": "Poems by Emily Dickinson",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-212.jpg"
+    "cover": "/covers/book-free-212.jpg",
+    "author": "Emily Dickinson"
   },
   {
     "number": 601,
@@ -6851,7 +6493,8 @@
     "title": "Shakespeare's Sonnets",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-213.jpg"
+    "cover": "/covers/book-free-213.jpg",
+    "author": "William Shakespeare"
   },
   {
     "number": 602,
@@ -6860,7 +6503,8 @@
     "title": "Utopia",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-216.jpg"
+    "cover": "/covers/book-free-216.jpg",
+    "author": "Thomas More"
   },
   {
     "number": 603,
@@ -6869,7 +6513,8 @@
     "title": "Women in Love",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-217.jpg"
+    "cover": "/covers/book-free-217.jpg",
+    "author": "D. H. Lawrence"
   },
   {
     "number": 604,
@@ -6878,7 +6523,8 @@
     "title": "Sons and Lovers",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-218.jpg"
+    "cover": "/covers/book-free-218.jpg",
+    "author": "D. H. Lawrence"
   },
   {
     "number": 605,
@@ -6887,7 +6533,8 @@
     "title": "Howard's End",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-219.jpg"
+    "cover": "/covers/book-free-219.jpg",
+    "author": "E. M. Forster"
   },
   {
     "number": 606,
@@ -6896,7 +6543,8 @@
     "title": "A Room with a View",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-220.jpg"
+    "cover": "/covers/book-free-220.jpg",
+    "author": "E. M. Forster"
   },
   {
     "number": 607,
@@ -6905,7 +6553,8 @@
     "title": "Of Human Bondage",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-221.jpg"
+    "cover": "/covers/book-free-221.jpg",
+    "author": "W. Somerset Maugham"
   },
   {
     "number": 608,
@@ -6914,7 +6563,8 @@
     "title": "The Moon and Sixpence",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-222.jpg"
+    "cover": "/covers/book-free-222.jpg",
+    "author": "W. Somerset Maugham"
   },
   {
     "number": 609,
@@ -6923,7 +6573,8 @@
     "title": "Discourse on the Method of Rightly Conducting One's Reason",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-227.jpg"
+    "cover": "/covers/book-free-227.jpg",
+    "author": "René Descartes"
   },
   {
     "number": 610,
@@ -6932,7 +6583,8 @@
     "title": "The Iron Heel",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-228.jpg"
+    "cover": "/covers/book-free-228.jpg",
+    "author": "Jack London"
   },
   {
     "number": 611,
@@ -6941,7 +6593,8 @@
     "title": "Herland",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-free-229.jpg"
+    "cover": "/covers/book-free-229.jpg",
+    "author": "Charlotte Perkins Gilman"
   },
   {
     "number": 612,
@@ -6950,7 +6603,8 @@
     "title": "Looking Backward: 2000 to 1887",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-free-230.jpg"
+    "cover": "/covers/book-free-230.jpg",
+    "author": "Edward Bellamy"
   },
   {
     "number": 613,
@@ -6980,7 +6634,8 @@
     "title": "The Principles of Psychology",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-paid-35.jpg"
+    "cover": "/covers/book-paid-35.jpg",
+    "author": "William James"
   },
   {
     "number": 616,
@@ -6989,7 +6644,8 @@
     "title": "A General Introduction to Psychoanalysis",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-paid-36.jpg"
+    "cover": "/covers/book-paid-36.jpg",
+    "author": "Sigmund Freud"
   },
   {
     "number": 617,
@@ -6998,7 +6654,8 @@
     "title": "Totem and Taboo",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-paid-37.jpg"
+    "cover": "/covers/book-paid-37.jpg",
+    "author": "Sigmund Freud"
   },
   {
     "number": 618,
@@ -7019,7 +6676,8 @@
     "title": "Psychology of the Unconscious",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-paid-39.jpg"
+    "cover": "/covers/book-paid-39.jpg",
+    "author": "Carl Jung"
   },
   {
     "number": 620,
@@ -7028,7 +6686,8 @@
     "title": "Above Life's Turmoil",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-paid-40.jpg"
+    "cover": "/covers/book-paid-40.jpg",
+    "author": "James Allen"
   },
   {
     "number": 621,
@@ -7037,7 +6696,8 @@
     "title": "Fourteen Lessons in Yogi Philosophy and Oriental Occultism",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-paid-41.jpg"
+    "cover": "/covers/book-paid-41.jpg",
+    "author": "Yogi Ramacharaka"
   },
   {
     "number": 622,
@@ -7056,7 +6716,8 @@
     "title": "Thoughts Are Things",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-paid-44.jpg"
+    "cover": "/covers/book-paid-44.jpg",
+    "author": "Prentice Mulford"
   },
   {
     "number": 624,
@@ -7065,7 +6726,8 @@
     "title": "Thought Vibration or the Law of Attraction in the Thought World",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-paid-45.jpg"
+    "cover": "/covers/book-paid-45.jpg",
+    "author": "William Walker Atkinson"
   },
   {
     "number": 625,
@@ -7074,7 +6736,8 @@
     "title": "Kwaidan: Stories and Studies of Strange Things",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-paid-46.jpg"
+    "cover": "/covers/book-paid-46.jpg",
+    "author": "Lafcadio Hearn"
   },
   {
     "number": 626,
@@ -7083,7 +6746,8 @@
     "title": "Glimpses of Unfamiliar Japan",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-paid-47.jpg"
+    "cover": "/covers/book-paid-47.jpg",
+    "author": "Lafcadio Hearn"
   },
   {
     "number": 627,
@@ -7092,7 +6756,8 @@
     "title": "On War",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-paid-48.jpg"
+    "cover": "/covers/book-paid-48.jpg",
+    "author": "Carl von Clausewitz"
   },
   {
     "number": 628,
@@ -7101,7 +6766,8 @@
     "title": "The Influence of Sea Power Upon History",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-paid-50.jpg"
+    "cover": "/covers/book-paid-50.jpg",
+    "author": "Alfred Thayer Mahan"
   },
   {
     "number": 629,
@@ -7110,7 +6776,8 @@
     "title": "Democracy in America",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-paid-51.jpg"
+    "cover": "/covers/book-paid-51.jpg",
+    "author": "Alexis de Tocqueville"
   },
   {
     "number": 630,
@@ -7119,7 +6786,8 @@
     "title": "On the Principles of Political Economy and Taxation",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-paid-52.jpg"
+    "cover": "/covers/book-paid-52.jpg",
+    "author": "David Ricardo"
   },
   {
     "number": 631,
@@ -7128,7 +6796,8 @@
     "title": "The Economic Consequences of the Peace",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-paid-53.jpg"
+    "cover": "/covers/book-paid-53.jpg",
+    "author": "John Maynard Keynes"
   },
   {
     "number": 632,
@@ -7137,7 +6806,8 @@
     "title": "Progress and Poverty",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-paid-54.jpg"
+    "cover": "/covers/book-paid-54.jpg",
+    "author": "Henry George"
   },
   {
     "number": 633,
@@ -7146,7 +6816,8 @@
     "title": "The Art and Science of Personal Magnetism",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-paid-56.jpg"
+    "cover": "/covers/book-paid-56.jpg",
+    "author": "Theron Q. Dumont"
   },
   {
     "number": 634,
@@ -7155,7 +6826,8 @@
     "title": "The Empire of Business",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-paid-57.jpg"
+    "cover": "/covers/book-paid-57.jpg",
+    "author": "Andrew Carnegie"
   },
   {
     "number": 635,
@@ -7164,7 +6836,8 @@
     "title": "My Life and Work",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-paid-58.jpg"
+    "cover": "/covers/book-paid-58.jpg",
+    "author": "Henry Ford"
   },
   {
     "number": 636,
@@ -7174,7 +6847,7 @@
     "author": "F. Scott Fitzgerald",
     "category": "Jazz Age & Modernist Fiction",
     "year": 1920,
-    "price": "₹0.00",
+    "price": "FREE",
     "tier": "free",
     "cover": "/covers/book-paid-60.jpg"
   },
@@ -7186,7 +6859,7 @@
     "author": "F. Scott Fitzgerald",
     "category": "Jazz Age & Modernist Fiction",
     "year": 1922,
-    "price": "₹0.00",
+    "price": "FREE",
     "tier": "free",
     "cover": "/covers/book-paid-61.jpg"
   },
@@ -7209,7 +6882,8 @@
     "title": "The Art of Money Getting; or, Golden Rules for Making Money",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-paid-65.jpg"
+    "cover": "/covers/book-paid-65.jpg",
+    "author": "P. T. Barnum"
   },
   {
     "number": 640,
@@ -7218,7 +6892,8 @@
     "title": "The Principles of Scientific Management",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-paid-66.jpg"
+    "cover": "/covers/book-paid-66.jpg",
+    "author": "Frederick Winslow Taylor"
   },
   {
     "number": 641,
@@ -7227,7 +6902,8 @@
     "title": "Nostromo: A Tale of the Seaboard",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-paid-67.jpg"
+    "cover": "/covers/book-paid-67.jpg",
+    "author": "Joseph Conrad"
   },
   {
     "number": 642,
@@ -7236,7 +6912,8 @@
     "title": "Under Western Eyes",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-paid-68.jpg"
+    "cover": "/covers/book-paid-68.jpg",
+    "author": "Joseph Conrad"
   },
   {
     "number": 643,
@@ -7245,7 +6922,8 @@
     "title": "The Praise of Folly",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-paid-69.jpg"
+    "cover": "/covers/book-paid-69.jpg",
+    "author": "Desiderius Erasmus"
   },
   {
     "number": 644,
@@ -7254,7 +6932,8 @@
     "title": "The Analysis of Mind",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-paid-72.jpg"
+    "cover": "/covers/book-paid-72.jpg",
+    "author": "Bertrand Russell"
   },
   {
     "number": 645,
@@ -7263,7 +6942,8 @@
     "title": "Tractatus Logico-Philosophicus",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-paid-73.jpg"
+    "cover": "/covers/book-paid-73.jpg",
+    "author": "Ludwig Wittgenstein"
   },
   {
     "number": 646,
@@ -7272,7 +6952,8 @@
     "title": "Martin Eden",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-paid-76.jpg"
+    "cover": "/covers/book-paid-76.jpg",
+    "author": "Jack London"
   },
   {
     "number": 647,
@@ -7281,7 +6962,8 @@
     "title": "An Essay Concerning Human Understanding",
     "price": "₹149.00",
     "tier": "paid",
-    "cover": "/covers/book-paid-78.jpg"
+    "cover": "/covers/book-paid-78.jpg",
+    "author": "John Locke"
   },
   {
     "number": 648,
@@ -7290,6 +6972,7 @@
     "title": "A Treatise of Human Nature",
     "price": "FREE",
     "tier": "free",
-    "cover": "/covers/book-paid-79.jpg"
+    "cover": "/covers/book-paid-79.jpg",
+    "author": "David Hume"
   }
 ]

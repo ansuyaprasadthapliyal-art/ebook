@@ -37,21 +37,7 @@ function hasOAuthCallback() {
 }
 
 if (typeof window !== 'undefined') {
-  if (window.__lireaBestsellersQueryMode) {
-    let loaded = false;
-    const loadOnce = () => {
-      if (loaded) return;
-      loaded = true;
-      loadMain();
-    };
-    window.addEventListener('lirea:bestsellers-closed', loadOnce, { once: true });
-    document.addEventListener('click', (e) => {
-      const t = e.target;
-      if (t && t.closest && t.closest('#nav-avatar-btn, #nav-search-trigger, .ph-search-bar, #nav-cart-btn')) {
-        loadOnce();
-      }
-    }, { capture: true, once: true });
-  } else if (document.documentElement.classList.contains('lirea-locked-out') && !hasOAuthCallback()) {
+  if (!window.__lireaBestsellersQueryMode && document.documentElement.classList.contains('lirea-locked-out') && !hasOAuthCallback()) {
     import('./auth-gate-lite.js').then((m) => {
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => m.initAuthGateLite(), { once: true });

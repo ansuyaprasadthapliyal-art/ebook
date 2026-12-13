@@ -15,13 +15,6 @@ import { ThreeDCorridorEngine } from './ThreeDCorridorEngine.js';
 export class BestsellerShowcaseController {
   constructor() {
     this.section = document.getElementById('ph-bestsellers-section');
-    const navBtn = document.getElementById('nav-bestsellers-btn');
-    if (navBtn) {
-      navBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        window.location.href = '/?bestsellers';
-      });
-    }
     if (!this.section) return;
     this.corridor = null;
     this.books = this.getBestsellerBooks();
@@ -46,7 +39,7 @@ export class BestsellerShowcaseController {
         tierLabel: 'Author Premier Edition',
         category: 'Neuro-Architecture & Focus',
         price: 'FREE',
-        origPrice: '₹499',
+        origPrice: null,
         rating: '5.0',
         reviews: '5,820',
         coverUrl: '/covers/book-focus-architecture.jpg',
@@ -203,12 +196,15 @@ export class BestsellerShowcaseController {
     this.bindBagEvents();
     this.setMode(this.currentMode);
 
-    // Navbar anchor listener: smooth scroll to Bestsellers
+    // Navbar anchor listener: open native Liréa Bestsellers view in-app
     const navBtn = document.getElementById('nav-bestsellers-btn');
-    if (navBtn) {
+    if (navBtn && !navBtn._lireaBsBound) {
+      navBtn._lireaBsBound = true;
       navBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        this.section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (typeof window.switchNavMode === 'function') {
+          window.switchNavMode('bestsellers');
+        }
       });
     }
 
