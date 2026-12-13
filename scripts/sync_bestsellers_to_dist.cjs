@@ -31,7 +31,7 @@ if (!fs.existsSync(DIST) || !fs.existsSync(SRC)) {
 let galleryHtml = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
 const apiGuard = '<script>try{window.posthog={init:function(){},capture:function(){},identify:function(){},register:function(){},opt_out_capturing:function(){},has_opted_out_capturing:function(){return true;}};var _f=window.fetch;window.fetch=function(u){var s=typeof u==="string"?u:(u&&u.url)||String(u);if(s.indexOf("posthog.com")!==-1){return Promise.resolve(new Response("{}",{status:200,headers:{"Content-Type":"application/json"}}));}if(s.indexOf("_rsc=")!==-1){return Promise.resolve(new Response("",{status:200,headers:{"Content-Type":"text/x-component"}}));}if(s.indexOf("/api/pricing/fx-rates")!==-1){return Promise.resolve(new Response(JSON.stringify({rates:{USD:1,GBP:0.79,EUR:0.92,NGN:1550,INR:84,ZAR:18,KES:129,SAR:3.75,CAD:1.38}}),{status:200,headers:{"Content-Type":"application/json"}}));}if(s.indexOf("/api/")===0||s.indexOf(location.origin+"/api/")===0){return Promise.resolve(new Response(JSON.stringify({user:null,ok:true}),{status:200,headers:{"Content-Type":"application/json"}}));}return _f.apply(this,arguments);};}catch(e){}</script>';
 if (!galleryHtml.includes('/api/pricing/fx-rates')) {
-  galleryHtml = galleryHtml.replace('<script src="/ebook_pdp.js"', apiGuard + '<script src="/ebook_pdp.js"');
+  galleryHtml = galleryHtml.replace('<head>', '<head>' + apiGuard);
 }
 fs.mkdirSync(path.join(DIST, 'bestsellers'), { recursive: true });
 fs.writeFileSync(path.join(DIST, 'bestsellers', 'index.html'), galleryHtml);

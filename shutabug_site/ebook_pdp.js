@@ -107,7 +107,7 @@
 
     el.querySelector('#lirea-pdp-close-btn').addEventListener('click', closePDP);
     el.querySelector('#lirea-pdp-search-btn').addEventListener('click', function () {
-      window.location.href = '/browse.html';
+      window.location.href = '/categories.html';
     });
 
     // Thumbnail switcher (Cover / 3D / Sample)
@@ -280,9 +280,9 @@
       e.preventDefault();
       e.stopPropagation();
       try {
-        (window.parent && window.parent !== window ? window.parent : window).location.href = '/browse.html';
+        (window.parent && window.parent !== window ? window.parent : window).location.href = '/categories.html';
       } catch (err) {
-        window.location.href = '/browse.html';
+        window.location.href = '/categories.html';
       }
       return;
     }

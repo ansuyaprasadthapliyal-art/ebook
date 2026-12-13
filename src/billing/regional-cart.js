@@ -1378,7 +1378,7 @@ export function initRegionalCartModule() {
   if (emptyBrowseBtn) {
     emptyBrowseBtn.addEventListener('click', () => {
       closeCartDrawer();
-      window.location.href = '/browse.html';
+      window.location.href = '/';
     });
   }
   if (checkoutBtn) checkoutBtn.addEventListener('click', () => {

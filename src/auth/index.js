@@ -1360,7 +1360,7 @@ export class LireaGoogleAuthManager {
         if (dropdown) { dropdown.setAttribute('hidden', ''); dropdown.style.display = 'none'; }
         const target = document.getElementById('ph-free-books-section') || document.getElementById('bookshelf-grid');
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        else window.location.href = '/browse.html?category=free';
+        else window.location.href = '/categories.html';
       });
     }
 
