@@ -178,7 +178,7 @@ export function initHomeCategories() {
             <span class="lirea-ecom-save-pill" style="${savePillStyle}">${b.savePill}</span>
           </div>
           ${isFree ? `
-            <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); window.location.href='/?book=' + encodeURIComponent('${targetSlug}');">
+            <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function'){try{var _fl=JSON.parse(localStorage.getItem('lirea_purchased_books_v1')||'[]');if(Array.isArray(_fl)&&!_fl.includes('${targetSlug}')){_fl.push('${targetSlug}');localStorage.setItem('lirea_purchased_books_v1',JSON.stringify(_fl));}}catch(_){}if(window.__lireaSupabase&&typeof window.__lireaSupabase.rpc==='function'){window.__lireaSupabase.rpc('unlock_free_book',{p_book_id:'${targetSlug}'}).catch(function(){});}openBookInReader('${targetSlug}',1);}else{window.location.href='/?book=' + encodeURIComponent('${targetSlug}');}">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
               <span>Read Free</span>
             </button>

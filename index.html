@@ -652,39 +652,39 @@
     })();
   </script>
   <div id="intro-container" class="intro-container">
-    <script>
-      (function() {
-        if (document.documentElement.classList.contains('lirea-locked-out')) {
-          var ic = document.getElementById('intro-container');
-          if (ic) ic.style.display = 'none';
-          return;
-        }
-        var c = window.__lireaVideo || { video: 'videos/laptop/scene-3-silk.mp4?v=4', poster: 'videos/posters/scene-3-silk.jpg' };
-        document.write('<video id="intro-video" class="intro-video" playsinline webkit-playsinline autoplay muted preload="auto" poster="' + c.poster + '" src="' + c.video + '">Your browser does not support HTML5 video.</video>');
-      })();
-    </script>
-    <noscript>
-      <video id="intro-video" class="intro-video" playsinline webkit-playsinline autoplay muted preload="auto" poster="videos/posters/scene-3-silk.jpg" src="videos/laptop/scene-3-silk.mp4?v=4"></video>
-    </noscript>
+    <video id="intro-video" class="intro-video" playsinline webkit-playsinline autoplay muted preload="metadata">Your browser does not support HTML5 video.</video>
+    <button type="button" id="intro-skip-btn" aria-label="Skip intro" style="position:fixed;right:20px;bottom:24px;z-index:10002;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.28);background:rgba(15,23,42,0.68);color:#fff;font-size:13px;font-weight:600;backdrop-filter:blur(8px);cursor:pointer;">Skip &rarr;</button>
   </div>
   <script>
     (function () {
       var v = document.getElementById('intro-video');
       var container = document.getElementById('intro-container');
+      var skipBtn = document.getElementById('intro-skip-btn');
       if (!v) return;
+
+      var prefersReducedMotion = false;
+      try { prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err) {}
+      var saveData = false;
+      try { saveData = Boolean(navigator.connection && navigator.connection.saveData); } catch (err) {}
+
+      if (document.documentElement.classList.contains('lirea-locked-out') || prefersReducedMotion || saveData) {
+        if (container) container.style.display = 'none';
+        window.__pendingFinishIntro = true;
+        return;
+      }
+
+      var c = window.__lireaVideo || { video: 'videos/laptop/scene-3-silk.mp4?v=4', poster: 'videos/posters/scene-3-silk.jpg' };
+      v.poster = c.poster;
+      v.src = c.video;
 
       document.body.classList.add('intro-playing');
 
       var hashStr = window.location.hash || '';
       var searchStr = window.location.search || '';
       var hasOAuthReturn = false;
-      try {
-        hasOAuthReturn = Boolean(sessionStorage.getItem('lirea_oauth_return_state_v1'));
-      } catch (e) {}
+      try { hasOAuthReturn = Boolean(sessionStorage.getItem('lirea_oauth_return_state_v1')); } catch (err) {}
       var introAlreadySeen = false;
-      try {
-        introAlreadySeen = Boolean(sessionStorage.getItem('lirea_intro_seen_v1'));
-      } catch (e) {}
+      try { introAlreadySeen = Boolean(sessionStorage.getItem('lirea_intro_seen_v1')); } catch (err) {}
 
       if (
         introAlreadySeen ||
@@ -693,7 +693,8 @@
         hashStr.indexOf('error=') !== -1 ||
         searchStr.indexOf('code=') !== -1 ||
         searchStr.indexOf('error=') !== -1 ||
-        searchStr.indexOf('view=') !== -1
+        searchStr.indexOf('view=') !== -1 ||
+        searchStr.indexOf('book=') !== -1
       ) {
         document.body.classList.remove('intro-playing');
         window.__pendingFinishIntro = true;
@@ -701,14 +702,19 @@
           container.classList.add('fade-out');
           container.style.display = 'none';
         }
+        try { v.pause(); v.removeAttribute('src'); v.load(); } catch (err) {}
         return;
       }
 
       var hasEntered = false;
+      var stallTimer = null;
+      var maxTimer = null;
       function triggerEnter() {
         if (hasEntered) return;
         hasEntered = true;
-        try { sessionStorage.setItem('lirea_intro_seen_v1', 'true'); } catch (e) {}
+        if (stallTimer) clearTimeout(stallTimer);
+        if (maxTimer) clearTimeout(maxTimer);
+        try { sessionStorage.setItem('lirea_intro_seen_v1', 'true'); } catch (err) {}
         document.body.classList.remove('intro-playing');
         if (typeof window.finishIntro === 'function') {
           window.finishIntro(false);
@@ -718,30 +724,35 @@
             container.classList.add('fade-out');
             setTimeout(function() {
               if (container) container.style.display = 'none';
-              try { v.pause(); } catch (e) {}
-            }, 600);
+              try { v.pause(); v.removeAttribute('src'); v.load(); } catch (err) {}
+            }, 450);
           }
         }
       }
 
-      // Video plays continuously through to its natural completion
       v.addEventListener('ended', triggerEnter);
       v.addEventListener('error', triggerEnter);
+      v.addEventListener('stalled', function () {
+        if (stallTimer) clearTimeout(stallTimer);
+        stallTimer = setTimeout(triggerEnter, 1500);
+      });
+      v.addEventListener('playing', function () {
+        if (stallTimer) { clearTimeout(stallTimer); stallTimer = null; }
+      });
 
-      // Tap / click anywhere on screen allows instant entrance
-      if (container) {
-        container.addEventListener('click', triggerEnter, { once: true });
-      }
+      stallTimer = setTimeout(function () {
+        if (v.readyState < 2 || v.paused) triggerEnter();
+      }, 2500);
+      maxTimer = setTimeout(triggerEnter, 6000);
 
-      // Direct start
+      if (skipBtn) skipBtn.addEventListener('click', function (ev) { ev.stopPropagation(); triggerEnter(); }, { once: true });
+      if (container) container.addEventListener('click', triggerEnter, { once: true });
+
       v.defaultMuted = true;
       v.muted = true;
       var playPromise = v.play();
       if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(function () {
-          v.muted = true;
-          v.play().catch(function () {});
-        });
+        playPromise.catch(function () { triggerEnter(); });
       }
     })();
   </script>

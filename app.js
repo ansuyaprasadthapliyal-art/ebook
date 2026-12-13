@@ -10236,12 +10236,24 @@ function bindUIEvents() {
     if (aboutSection) aboutSection.style.display = 'none';
     if (contactSection) contactSection.style.display = 'none';
 
+    function resetScrollTop() {
+      try {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } catch (_) {
+        window.scrollTo(0, 0);
+      }
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      const appMain = document.querySelector('.app-main');
+      if (appMain) appMain.scrollTop = 0;
+    }
+
     if (activeNavMode === 'admin') {
       if (adminSection) {
         adminSection.style.display = 'block';
         renderAdminDashboard();
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      resetScrollTop();
     } else if (activeNavMode === 'profile') {
       if (profileSection) {
         profileSection.style.display = 'block';
@@ -10249,19 +10261,20 @@ function bindUIEvents() {
           renderProfileSettingsView();
         }
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      resetScrollTop();
     } else if (activeNavMode === 'about') {
       if (aboutSection) {
         aboutSection.style.display = 'block';
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      resetScrollTop();
     } else if (activeNavMode === 'contact') {
       if (contactSection) {
         contactSection.style.display = 'block';
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      resetScrollTop();
     } else if (activeNavMode === 'account') {
       switchNavMode('profile');
+      return;
     } else {
       if (viewLibrary) viewLibrary.style.display = 'block';
       if (activeNavMode === 'paid' || activeNavMode === 'free' || activeNavMode === 'manga') {
@@ -10274,14 +10287,13 @@ function bindUIEvents() {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
         activeNavMode = 'home';
+      } else {
+        resetScrollTop();
       }
       renderBookshelf();
     }
 
     closeNavDrawer();
-    if (window.innerWidth <= 920) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
   }
   window.switchNavMode = switchNavMode;
   window.setActiveNavMode = switchNavMode;

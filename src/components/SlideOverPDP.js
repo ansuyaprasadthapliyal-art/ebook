@@ -167,7 +167,21 @@ export class SlideOverPDP {
     if (primaryCta) {
       primaryCta.addEventListener('click', () => {
         if (!this.currentBook) return;
+        const bookId = this.currentBook.id || this.currentBook.slug;
         const slug = this.currentBook.slug || this.currentBook.id;
+        const isFree = this.currentBook.tier === 'free' || this.currentBook.price === 'FREE';
+        if (isFree && bookId) {
+          try {
+            const list = JSON.parse(localStorage.getItem('lirea_purchased_books_v1') || '[]');
+            if (Array.isArray(list) && !list.includes(bookId)) {
+              list.push(bookId);
+              localStorage.setItem('lirea_purchased_books_v1', JSON.stringify(list));
+            }
+          } catch (_) {}
+          if (window.__lireaSupabase && typeof window.__lireaSupabase.rpc === 'function') {
+            window.__lireaSupabase.rpc('unlock_free_book', { p_book_id: bookId }).catch(() => {});
+          }
+        }
         this.close();
         if (typeof window.openBookInReader === 'function') {
           window.openBookInReader(slug);

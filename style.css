@@ -32996,3 +32996,99 @@ body.auth-modal-active::-webkit-scrollbar {
     max-width: 100% !important;
   }
 }
+
+/* ========================================================
+   LIRÉA 200X UNIFIED MULTI-DEVICE RESPONSIVE LAYER
+   Breakpoints: Mobile (<=640px), Tablet/Small Laptop (641-1024px), Desktop (>=1025px)
+   ======================================================== */
+html, body, .app-shell, .app-main {
+  max-width: 100%;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+
+.lirea-desktop-hero-16-9,
+.lirea-hero-stage-16-9 {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: clamp(380px, 64dvh, 680px);
+  box-sizing: border-box !important;
+  overflow: hidden;
+}
+
+.lirea-hero-headline {
+  font-size: clamp(1.75rem, 4.2vw, 3.6rem) !important;
+  line-height: 1.08 !important;
+}
+
+.lirea-hero-search-bar {
+  width: min(100%, 540px) !important;
+  max-width: calc(100% - 24px) !important;
+}
+
+.lirea-3d-stage-wrapper,
+.lirea-3d-carousel-stage {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: clamp(240px, 38dvh, 420px);
+}
+
+.lirea-ecom-cat-scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+}
+
+.lirea-ecom-pill {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.about-page-section,
+.contact-page-section,
+.profile-settings-section {
+  padding-top: clamp(72px, 9vh, 104px) !important;
+  padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+  padding-inline: clamp(16px, 4vw, 32px) !important;
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+  .ph-navbar {
+    width: calc(100% - 24px) !important;
+    padding-inline: 14px !important;
+  }
+  .lirea-desktop-hero-16-9,
+  .lirea-hero-stage-16-9 {
+    min-height: clamp(340px, 54dvh, 520px);
+    padding-top: 76px !important;
+  }
+  .lirea-ecom-hero-banner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 24px 20px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-main {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .lirea-desktop-hero-16-9,
+  .lirea-hero-stage-16-9 {
+    min-height: clamp(300px, 46dvh, 440px);
+    padding-top: 16px !important;
+  }
+  .lirea-ecom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  .editorial-title {
+    font-size: clamp(1.75rem, 7vw, 2.25rem) !important;
+  }
+}

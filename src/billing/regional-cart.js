@@ -1445,10 +1445,14 @@ export function initRegionalCartModule() {
         videoModal.style.display = 'flex';
         videoModal.setAttribute('aria-hidden', 'false');
         if (ambientVideoEl) {
-        if (!ambientVideoEl.src) {
-          ambientVideoEl.src = 'videos/laptop/scene-1-lotus.mp4?v=3';
-        }
-        ambientVideoEl.currentTime = 0;
+          const isMobile = window.innerWidth <= 640;
+          const targetSrc = isMobile ? 'videos/mobile/scene-2-petals.mp4?v=4' : 'videos/laptop/scene-1-lotus.mp4?v=3';
+          ambientVideoEl.preload = 'metadata';
+          ambientVideoEl.poster = isMobile ? 'videos/posters/scene-2-petals.jpg' : 'videos/posters/scene-1-lotus.jpg';
+          if (!ambientVideoEl.src || !ambientVideoEl.src.includes(targetSrc)) {
+            ambientVideoEl.src = targetSrc;
+          }
+          ambientVideoEl.currentTime = 0;
           ambientVideoEl.play().catch(() => {});
         }
       }
@@ -1461,6 +1465,8 @@ export function initRegionalCartModule() {
       videoModal.setAttribute('aria-hidden', 'true');
       if (ambientVideoEl) {
         ambientVideoEl.pause();
+        ambientVideoEl.removeAttribute('src');
+        ambientVideoEl.load();
       }
     }
   }
