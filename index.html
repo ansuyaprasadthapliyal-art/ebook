@@ -50,8 +50,19 @@
       z-index: 40;
       background: #f3efe6;
     }
+    #lirea-bestsellers-stage.lirea-bs-prewarmed {
+      display: block;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0;
+    }
     html.lirea-bestsellers-active #lirea-bestsellers-stage {
       display: block;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 40;
+      opacity: 1;
     }
     @media (max-width: 768px) {
       #lirea-bestsellers-stage {
@@ -149,6 +160,28 @@
         if (isBsUrl()) window.__openLireaBestsellersStage(true);
         else window.__closeLireaBestsellersStage(true);
       });
+      function prewarmBestsellers() {
+        try {
+          if (window.__lireaBestsellersQueryMode || document.getElementById('lirea-bestsellers-stage')) return;
+          if (navigator.connection && navigator.connection.saveData) return;
+          var frame = document.createElement('iframe');
+          frame.id = 'lirea-bestsellers-stage';
+          frame.className = 'lirea-bs-prewarmed';
+          frame.title = 'Liréa Bestsellers 3D Gallery';
+          frame.src = '/bestsellers?embedded=1';
+          frame.addEventListener('load', function() {
+            document.documentElement.classList.add('lirea-bestsellers-loaded');
+          });
+          (document.body || document.documentElement).appendChild(frame);
+        } catch (e) {}
+      }
+      window.addEventListener('load', function() {
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(prewarmBestsellers, { timeout: 2500 });
+        } else {
+          setTimeout(prewarmBestsellers, 1200);
+        }
+      }, { once: true });
     })();
   </script>
   <!-- Liréa Instant Anti-FOUC Mandatory Auth Lockdown Guard -->

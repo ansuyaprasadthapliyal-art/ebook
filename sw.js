@@ -2,7 +2,7 @@
 // Liréa Service Worker (v57) — Lightning Fast Speed, Cache-First Static Assets, Whispersync Background Sync & Web Share Target
 // ========================================================
 
-const CACHE_NAME = 'lirea-sanctuary-mxlekxou';
+const CACHE_NAME = 'lirea-sanctuary-mxlf55qt';
 const WHISPERSYNC_DB = 'lirea_whispersync_db';
 const WHISPERSYNC_STORE = 'lirea_sync_queue';
 const WHISPERSYNC_TAG = 'lirea-whispersync-queue';
@@ -236,6 +236,31 @@ self.addEventListener('fetch', (event) => {
             return caches.match('/covers/cover-fallback.svg');
           }
           return new Response('', { status: 404 });
+        });
+      })
+    );
+    return;
+  }
+
+  // Bestsellers immutable chunks & catalog: Cache-First for <50ms repeat opens
+  if (
+    url.pathname.startsWith('/_next/static/immutable/') ||
+    url.pathname === '/books_meta.json' ||
+    url.pathname === '/ebook_pdp.js' ||
+    url.pathname === '/ebook_pdp.css' ||
+    url.pathname === '/bestsellers' ||
+    url.pathname === '/bestsellers/' ||
+    url.pathname === '/bestsellers.html'
+  ) {
+    event.respondWith(
+      caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return networkResponse;
         });
       })
     );

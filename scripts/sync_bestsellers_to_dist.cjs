@@ -53,6 +53,13 @@ for (const file of ['books_meta.json', 'ebook_pdp.css', 'ebook_pdp.js']) {
       content = esbuild.transformSync(content, { loader: file.endsWith('.js') ? 'js' : 'css', minify: true }).code;
     } catch (e) {}
     fs.writeFileSync(dest, content);
+  } else if (file === 'books_meta.json') {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(s, 'utf8'));
+      fs.writeFileSync(dest, JSON.stringify(parsed));
+    } catch (e) {
+      fs.copyFileSync(s, dest);
+    }
   } else {
     fs.copyFileSync(s, dest);
   }
