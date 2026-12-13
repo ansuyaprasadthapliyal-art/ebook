@@ -33123,3 +33123,11 @@ html, body, .app-shell, .app-main {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Strictly hide Bestsellers on Home; show only when active */
+html:not(.lirea-bestsellers-active) #ph-bestsellers-section {
+  display: none !important;
+}
+html.lirea-bestsellers-active #ph-bestsellers-section {
+  display: block !important;
+}

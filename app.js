@@ -10231,6 +10231,10 @@ function bindUIEvents() {
     const contactSection = document.getElementById('contact-page-section');
 
     // Hide all view sections first
+    document.documentElement.classList.remove('lirea-bestsellers-active');
+    if (window.__lireaBestsellerController && window.__lireaBestsellerController.corridor && typeof window.__lireaBestsellerController.corridor.pause === 'function') {
+      window.__lireaBestsellerController.corridor.pause();
+    }
     if (viewLibrary) viewLibrary.style.display = 'none';
     if (bestsellersSection) bestsellersSection.style.display = 'none';
     if (adminSection) adminSection.style.display = 'none';
@@ -10251,10 +10255,13 @@ function bindUIEvents() {
     }
 
     if (activeNavMode === 'bestsellers') {
+      document.documentElement.classList.add('lirea-bestsellers-active');
       if (bestsellersSection) {
         bestsellersSection.style.display = 'block';
         if (window.__lireaBestsellerController && typeof window.__lireaBestsellerController.setMode === 'function') {
-          window.__lireaBestsellerController.setMode(window.__lireaBestsellerController.currentMode || 'shelves');
+          requestAnimationFrame(() => {
+            window.__lireaBestsellerController.setMode(window.__lireaBestsellerController.currentMode || 'rotunda');
+          });
         }
       }
       try {

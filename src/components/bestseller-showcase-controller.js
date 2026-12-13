@@ -18,7 +18,7 @@ export class BestsellerShowcaseController {
     if (!this.section) return;
     this.corridor = null;
     this.books = this.getBestsellerBooks();
-    this.currentMode = window.innerWidth <= 768 ? 'shelves' : 'rotunda';
+    this.currentMode = 'rotunda';
     this.currentIndex = 0;
     this.isCorridorInitialized = false;
     this.selectedBook = null;
@@ -194,7 +194,9 @@ export class BestsellerShowcaseController {
     this.bindCorridorControls();
     this.bindPDPEvents();
     this.bindBagEvents();
-    this.setMode(this.currentMode);
+    if (document.documentElement.classList.contains('lirea-bestsellers-active') || window.__lireaBestsellersQueryMode) {
+      this.setMode(this.currentMode);
+    }
 
     // Navbar anchor listener: open native Liréa Bestsellers view in-app
     const navBtn = document.getElementById('nav-bestsellers-btn');
@@ -517,6 +519,8 @@ export class BestsellerShowcaseController {
       } catch (err) {
         console.error('Failed to init ThreeDCorridorEngine:', err);
       }
+    } else if (this.corridor && typeof this.corridor.resume === 'function') {
+      this.corridor.resume();
     }
   }
 
@@ -535,9 +539,9 @@ export class BestsellerShowcaseController {
     const promptEl = document.getElementById('lirea-gallery-prompt-text');
     if (!promptEl) return;
     if (isFocused) {
-      promptEl.innerHTML = 'CLICK THE PAINTING TO OPEN IT &bull; ESC OR CLICK AWAY TO STEP BACK';
+      promptEl.innerHTML = 'CLICK THE BOOK TO OPEN IT &bull; ESC OR CLICK AWAY TO STEP BACK';
     } else {
-      promptEl.innerHTML = 'SCROLL OR DRAG TO WALK AROUND &bull; CLICK A PAINTING TO LOOK CLOSER';
+      promptEl.innerHTML = 'SCROLL OR DRAG TO WALK AROUND &bull; CLICK A BOOK TO LOOK CLOSER';
     }
   }
 

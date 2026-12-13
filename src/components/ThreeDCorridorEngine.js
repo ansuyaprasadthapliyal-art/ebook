@@ -2,14 +2,18 @@ import * as THREE from 'three';
 
 /**
  * ThreeDCorridorEngine
- * 100% Faithful Replica of the 2026 Architectural Corridor Walk (Shutabug Video):
- * - Viewer walks down a continuous curved gallery corridor on mouse scroll
- * - Artworks mounted along the curved plaster wall with museum wall placards below
- * - "YOU ARE WALKING PAST [COLLECTION]" dynamic floor tracking
- * - Interactive States:
- *     Walking: "SCROLL OR DRAG TO WALK AROUND • CLICK A PAINTING TO LOOK CLOSER"
- *     Focused: "CLICK THE PAINTING TO OPEN IT • ESC OR CLICK AWAY TO STEP BACK"
- * - Two-stage inspection: Click to frame closer -> Click to open 50/50 Split PDP
+ * 100% Authentic Replica of the Shutabug Architectural Rotunda Corridor:
+ * - Circular gallery room with outer cylinder wall (R=12.0), inner cylinder wall (R=7.4),
+ *   and ring floor (R=7.2 to 12.2).
+ * - Eye-level camera walks along the circular midpoint path (R=9.7, H=1.55m) with subtle head bobbing.
+ * - Camera looks forward along the curve (+0.32 rad) with pointer offset and 42° FOV.
+ * - Wheel scrolling drives walk.target += 0.0009 * clamp(delta, -120, 120) with smooth frame damping.
+ * - Pointer drag drives walk.target -= 0.0022 * dist with velocity inertia.
+ * - Artworks mounted at R=11.97 with lamp wall glow, floor pool light, and museum placards.
+ * - Two-stage interactive focus:
+ *     Click once -> camera glides 2.2m directly in front of the artwork at eye level.
+ *     Click again -> opens 50/50 Split PDP.
+ *     Click away / ESC -> steps back smoothly to the walking corridor.
  */
 export class ThreeDCorridorEngine {
   constructor(container, options = {}) {
@@ -19,55 +23,59 @@ export class ThreeDCorridorEngine {
     this.books = options.books || [];
     this.numBooks = this.books.length;
 
-    // Corridor Dimensions
-    this.corridorRadiusX = options.corridorRadiusX ?? 24;
-    this.corridorRadiusZ = options.corridorRadiusZ ?? 16;
-    this.wallHeight = options.wallHeight ?? 9.5;
-    this.wallOffset = options.wallOffset ?? 5.5; // Wall distance from camera path
-
-    this.frameWidth = options.frameWidth ?? 3.2;
-    this.frameHeight = options.frameHeight ?? 4.5;
-    this.frameDepth = options.frameDepth ?? 0.14;
-    this.mattingWidth = options.mattingWidth ?? 0.24;
-
-    this.fov = options.fov ?? 54;
-    this.cameraHeight = options.cameraHeight ?? 0.0;
-
+    // Callbacks
     this.onProximityChange = options.onProximityChange || null;
     this.onFocusPiece = options.onFocusPiece || null;
     this.onOpenPiece = options.onOpenPiece || null;
     this.onStepBack = options.onStepBack || null;
 
-    // Spline & Motion State
-    this.targetProgress = 0.0;
-    this.currentProgress = 0.0;
-    this.velocity = 0;
+    // Shutabug Exact Rotunda Constants
+    this.g = 2.5 / 12; // Angular spacing between artworks: ~0.20833 rad (~11.94 deg)
+    this.R_outer = 12.0;
+    this.R_inner = 7.4;
+    this.R_walk = 9.7;
+    this.R_art = 11.97;
+    this.R_inner_art = 7.43;
+    this.wallHeight = 3.6;
+    this.cameraHeight = 1.55;
+    this.cameraFov = 42;
+
+    // Walk State
+    this.walk = {
+      at: -0.2,
+      target: -0.2,
+      moved: 0
+    };
+
+    // Camera Kinematics
+    this.camPos = new THREE.Vector3(0, this.cameraHeight, this.R_walk);
+    this.camLook = new THREE.Vector3(0, 1.5, this.R_walk);
+    this.targetCamPos = new THREE.Vector3();
+    this.targetCamLook = new THREE.Vector3();
+    this.normalVector = new THREE.Vector3();
+    this.artworkWorldPos = new THREE.Vector3();
+
+    // Pointer & Drag State
+    this.pointer = { x: 0, y: 0 };
+    this.dragState = null;
     this.isDragging = false;
-    this.hasDragged = false;
-    this.startX = 0;
-    this.startY = 0;
-    this.lastX = 0;
-    this.lastY = 0;
 
     // Two-Stage Focus State
-    // false = Walking along corridor
-    // true = Camera focused directly in front of an artwork
     this.isFocused = false;
     this.focusedIndex = -1;
+    this.focusedMesh = null;
     this.lastProximityIndex = -1;
 
-    // Animation & Kinematics
-    this.isCameraAnimating = false;
-    this.animStartTime = 0;
-    this.animDuration = 700;
-    this.animStartPos = new THREE.Vector3();
-    this.animTargetPos = new THREE.Vector3();
-    this.animStartLookAt = new THREE.Vector3();
-    this.animTargetLookAt = new THREE.Vector3();
-    this.currentLookAt = new THREE.Vector3();
-
-    this.disposed = false;
+    // Raycasting & Interaction
+    this.raycaster = new THREE.Raycaster();
+    this.mouseCoords = new THREE.Vector2();
     this.artworkMeshes = [];
+
+    // Clock
+    this.clock = new THREE.Clock();
+    this.disposed = false;
+    this.paused = false;
+    this._rafId = null;
 
     this.init();
   }
@@ -76,26 +84,25 @@ export class ThreeDCorridorEngine {
     const width = this.container.clientWidth || 1200;
     const height = this.container.clientHeight || 580;
 
-    // 1. Scene & Studio Lighting
+    // 1. Scene Setup
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0xF6F6F8);
-    this.scene.fog = new THREE.FogExp2(0xF6F6F8, 0.016);
+    // Authentic Light Architectural Palette: #f0efeb background
+    this.scene.background = new THREE.Color(0xF0EFEB);
 
-    // 2. Camera Setup
-    this.camera = new THREE.PerspectiveCamera(this.fov, width / height, 0.1, 150);
+    // 2. Camera Setup (FOV: 42° exact as Shutabug)
+    this.camera = new THREE.PerspectiveCamera(this.cameraFov, width / height, 0.1, 60);
     this.scene.add(this.camera);
 
-    // 3. WebGL Renderer with Soft Shadow Mapping
+    // 3. WebGL Renderer
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
+      alpha: true,
       powerPreference: 'high-performance'
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     this.renderer.setSize(width, height);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.06;
-    this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.toneMappingExposure = 1.05;
 
     this.renderer.domElement.style.width = '100%';
     this.renderer.domElement.style.height = '100%';
@@ -106,612 +113,675 @@ export class ThreeDCorridorEngine {
     }
     this.container.appendChild(this.renderer.domElement);
 
-    // 4. Lighting Rig
+    // 4. Studio Lighting
     this.setupLighting();
 
-    // 5. Build Spline Tracks
-    this.buildSplineTracks();
+    // 5. Shared Glow Materials (Lamps & Floor Pools)
+    this.glowTexture = this.createRadialGlowTexture();
+    this.lampMaterial = new THREE.MeshBasicMaterial({
+      color: 0xFFF1D6,
+      opacity: 0.22,
+      transparent: true,
+      map: this.glowTexture,
+      depthWrite: false,
+      toneMapped: false,
+      blending: THREE.AdditiveBlending
+    });
+    this.poolMaterial = new THREE.MeshBasicMaterial({
+      color: 0xFFE8C2,
+      opacity: 0.05,
+      transparent: true,
+      map: this.glowTexture,
+      depthWrite: false,
+      toneMapped: false,
+      blending: THREE.AdditiveBlending
+    });
 
-    // 6. Build Curved Corridor Wall & Architectural Floor
-    this.buildCorridorArchitecture();
+    // 6. Build Rotunda Architecture (Floor, Outer Wall, Inner Wall)
+    this.buildRotundaArchitecture();
 
-    // 7. Mount Framed Masterworks & Wall Placards along Corridor Wall
-    this.mountCorridorArtworks();
+    // 7. Mount Artworks & Wall Placards
+    this.mountArtworks();
 
-    // 8. Position Camera at Initial Progress
-    this.updateCameraToSpline(this.currentProgress);
-
-    // 9. Input & Interaction Listeners (Mouse Scroll, Touch, Drag, Click)
+    // 8. Event Listeners
     this.bindEvents();
 
-    // 10. Start Render Animation Loop
+    // 9. Initial Camera Alignment
+    this.updateCameraInstant();
+
+    // 10. Start Animation Loop
     this.animate = this.animate.bind(this);
     requestAnimationFrame(this.animate);
 
-    // Initial proximity notify
+    // Trigger initial proximity
     this.checkProximity();
   }
 
   setupLighting() {
-    // Ambient soft studio illumination
-    const ambient = new THREE.AmbientLight(0xFFFFFF, 1.45);
+    // Soft museum illumination
+    const ambient = new THREE.AmbientLight(0xFFFFFF, 1.2);
     this.scene.add(ambient);
 
-    // Main overhead key light
-    const keyLight = new THREE.DirectionalLight(0xFFFDF8, 1.6);
-    keyLight.position.set(10, 20, 15);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.width = 1024;
-    keyLight.shadow.mapSize.height = 1024;
-    keyLight.shadow.camera.near = 1;
-    keyLight.shadow.camera.far = 60;
-    keyLight.shadow.bias = -0.0004;
-    keyLight.shadow.radius = 2.5;
-    this.scene.add(keyLight);
-
-    // Secondary fill light
-    const fillLight = new THREE.DirectionalLight(0xEEEEF8, 0.75);
-    fillLight.position.set(-15, 12, -10);
-    this.scene.add(fillLight);
-
-    // Soft architectural hemisphere floor bounce
-    const hemiLight = new THREE.HemisphereLight(0xFFFFFF, 0xE0E0E6, 0.7);
+    const hemiLight = new THREE.HemisphereLight(0xFFFFFF, 0xD3D1CB, 0.6);
     this.scene.add(hemiLight);
+
+    const dirLight1 = new THREE.DirectionalLight(0xFFFBF0, 0.8);
+    dirLight1.position.set(0, 10, 0);
+    this.scene.add(dirLight1);
   }
 
-  buildSplineTracks() {
-    // A. Camera Path Spline: An elegant S-curved elliptical corridor track
-    // Points define the walking trajectory through the architectural gallery
-    const rx = this.corridorRadiusX;
-    const rz = this.corridorRadiusZ;
+  createRadialGlowTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+    grad.addColorStop(0.35, 'rgba(255, 255, 255, 0.55)');
+    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 256, 256);
 
-    const camPoints = [
-      new THREE.Vector3(0, this.cameraHeight, -rz),
-      new THREE.Vector3(rx * 0.65, this.cameraHeight, -rz * 0.75),
-      new THREE.Vector3(rx, this.cameraHeight, 0),
-      new THREE.Vector3(rx * 0.75, this.cameraHeight, rz * 0.75),
-      new THREE.Vector3(0, this.cameraHeight, rz),
-      new THREE.Vector3(-rx * 0.75, this.cameraHeight, rz * 0.75),
-      new THREE.Vector3(-rx, this.cameraHeight, 0),
-      new THREE.Vector3(-rx * 0.65, this.cameraHeight, -rz * 0.75)
-    ];
-
-    this.cameraSpline = new THREE.CatmullRomCurve3(camPoints, true, 'centripetal');
-
-    // B. Wall Path Spline: Offset outward to form the continuous curved wall
-    const wallPoints = [];
-    const numSamples = 64;
-    for (let i = 0; i < numSamples; i++) {
-      const u = i / numSamples;
-      const pt = this.cameraSpline.getPointAt(u);
-      const tangent = this.cameraSpline.getTangentAt(u);
-      // Normal vector pointing outward to the right of travel direction
-      const normal = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize();
-      const wallPt = pt.clone().add(normal.multiplyScalar(this.wallOffset));
-      wallPoints.push(wallPt);
-    }
-    this.wallSpline = new THREE.CatmullRomCurve3(wallPoints, true, 'centripetal');
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
   }
 
-  buildCorridorArchitecture() {
-    // 1. Continuous Curved Plaster Wall Mesh
-    // Extrude a vertical ribbon wall along the wall spline
-    const wallPts = this.wallSpline.getPoints(120);
-    const wallGeo = new THREE.BufferGeometry();
-    const positions = [];
-    const normals = [];
-    const uvs = [];
-
-    const hTop = this.wallHeight / 2;
-    const hBottom = -this.wallHeight / 2;
-
-    for (let i = 0; i < wallPts.length; i++) {
-      const p1 = wallPts[i];
-      const p2 = wallPts[(i + 1) % wallPts.length];
-
-      // Two triangles forming a wall quad between p1 and p2
-      // v1: p1 top, v2: p1 bottom, v3: p2 bottom
-      // v4: p1 top, v5: p2 bottom, v6: p2 top
-      const quad = [
-        p1.x, hTop, p1.z,
-        p1.x, hBottom, p1.z,
-        p2.x, hBottom, p2.z,
-
-        p1.x, hTop, p1.z,
-        p2.x, hBottom, p2.z,
-        p2.x, hTop, p2.z
-      ];
-
-      positions.push(...quad);
-
-      // Inward-facing normal
-      const u = i / wallPts.length;
-      const tan = this.wallSpline.getTangentAt(u);
-      const norm = new THREE.Vector3(tan.z, 0, -tan.x).normalize();
-
-      for (let k = 0; k < 6; k++) {
-        normals.push(norm.x, norm.y, norm.z);
-        uvs.push((i / wallPts.length) * 8, k % 2 === 0 ? 1 : 0);
-      }
-    }
-
-    wallGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-    wallGeo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
-    wallGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-
-    const wallMat = new THREE.MeshStandardMaterial({
-      color: 0xF8F8FA,
-      roughness: 0.90,
-      metalness: 0.02,
-      side: THREE.DoubleSide
-    });
-
-    const wallMesh = new THREE.Mesh(wallGeo, wallMat);
-    wallMesh.receiveShadow = true;
-    this.scene.add(wallMesh);
-    this.wallMesh = wallMesh;
-
-    // 2. Architectural Floor Plane with Soft Horizon Boundary
-    const floorGeo = new THREE.PlaneGeometry(160, 160);
+  buildRotundaArchitecture() {
+    // A. Floor Ring: Radius 7.2 to 12.2, Color #D3D1CB
+    const floorGeo = new THREE.RingGeometry(7.2, 12.2, 160);
     const floorMat = new THREE.MeshStandardMaterial({
-      color: 0xEDEDF0,
-      roughness: 0.88,
-      metalness: 0.04
+      color: 0xD3D1CB,
+      roughness: 0.85,
+      metalness: 0.05
     });
-
     const floorMesh = new THREE.Mesh(floorGeo, floorMat);
     floorMesh.rotation.x = -Math.PI / 2;
-    floorMesh.position.y = -this.frameHeight / 2 - 1.1; // Sits below artwork bases
-    floorMesh.receiveShadow = true;
+    floorMesh.position.y = 0;
+    floorMesh.name = 'rotunda_floor';
     this.scene.add(floorMesh);
-    this.floorMesh = floorMesh;
+
+    // B. Outer Wall: Cylinder Radius 12.0, Height 3.6, Color #FBFAF7
+    // BackSide renders interior of cylinder facing inward
+    const outerWallGeo = new THREE.CylinderGeometry(12.0, 12.0, 3.6, 160, 1, true);
+    const outerWallMat = new THREE.MeshStandardMaterial({
+      color: 0xFBFAF7,
+      roughness: 0.94,
+      metalness: 0.02,
+      side: THREE.BackSide
+    });
+    const outerWallMesh = new THREE.Mesh(outerWallGeo, outerWallMat);
+    outerWallMesh.position.y = 1.8;
+    outerWallMesh.name = 'outer_wall';
+    this.scene.add(outerWallMesh);
+
+    // C. Inner Wall: Cylinder Radius 7.4, Height 3.6, Color #F4F3EF
+    // FrontSide renders exterior of inner cylinder facing outward into corridor
+    const innerWallGeo = new THREE.CylinderGeometry(7.4, 7.4, 3.6, 120, 1, true);
+    const innerWallMat = new THREE.MeshStandardMaterial({
+      color: 0xF4F3EF,
+      roughness: 0.94,
+      metalness: 0.02,
+      side: THREE.FrontSide
+    });
+    const innerWallMesh = new THREE.Mesh(innerWallGeo, innerWallMat);
+    innerWallMesh.position.y = 1.8;
+    innerWallMesh.name = 'inner_wall';
+    this.scene.add(innerWallMesh);
   }
 
-  mountCorridorArtworks() {
-    this.artworkGroup = new THREE.Group();
-    this.scene.add(this.artworkGroup);
+  mountArtworks() {
+    this.artworkMeshes = [];
+    const texLoader = new THREE.TextureLoader();
+    texLoader.setCrossOrigin('anonymous');
 
-    const textureLoader = new THREE.TextureLoader();
+    const totalSlots = Math.max(this.numBooks, 12);
 
-    this.books.forEach((book, idx) => {
-      // Calculate spline progress u for this artwork
-      const u = idx / this.numBooks;
+    for (let i = 0; i < totalSlots; i++) {
+      const bookIndex = i % this.numBooks;
+      const book = this.books[bookIndex];
+      const angle = i * this.g;
 
-      // Position on wall spline
-      const wallPt = this.wallSpline.getPointAt(u);
-      const tangent = this.wallSpline.getTangentAt(u);
+      // Outer Artwork Slot Group
+      const outerGroup = new THREE.Group();
+      outerGroup.position.set(
+        this.R_art * Math.sin(angle),
+        0,
+        this.R_art * Math.cos(angle)
+      );
+      // Face inward towards the corridor center
+      outerGroup.rotation.y = angle + Math.PI;
 
-      // Normal facing inward away from wall (into corridor)
-      const normal = new THREE.Vector3(tangent.z, 0, -tangent.x).normalize();
+      // 1. Lamp Glow on Wall behind artwork
+      const lampGeo = new THREE.PlaneGeometry(2.5, 3.0);
+      const lampMesh = new THREE.Mesh(lampGeo, this.lampMaterial);
+      lampMesh.position.set(0, 1.8, 0.01);
+      outerGroup.add(lampMesh);
 
-      // Artwork mount position slightly proud of wall surface
-      const mountPt = wallPt.clone().add(normal.clone().multiplyScalar(0.08));
+      // 2. Pool Glow on Floor below artwork
+      const poolGeo = new THREE.PlaneGeometry(2.6, 2.0);
+      const poolMesh = new THREE.Mesh(poolGeo, this.poolMaterial);
+      poolMesh.position.set(0, 0.02, 1.1);
+      poolMesh.rotation.x = -Math.PI / 2;
+      outerGroup.add(poolMesh);
 
-      const pieceGroup = new THREE.Group();
-      pieceGroup.userData = {
-        index: idx,
-        book: book,
-        u: u,
-        mountPt: mountPt,
-        normal: normal,
-        tangent: tangent
-      };
+      // 3. Framed Painting Mesh
+      const ratio = 0.72; // Standard book / print aspect ratio (e.g. 50x70cm)
+      const frameHeight = 1.45;
+      const frameWidth = frameHeight * ratio;
 
-      pieceGroup.position.copy(mountPt);
-
-      // Align rotation: piece faces inward along the normal vector
-      const rotY = Math.atan2(normal.x, normal.z);
-      pieceGroup.rotation.y = rotY;
-
-      // A. Frame Outer Border
-      const w = this.frameWidth;
-      const h = this.frameHeight;
-      const d = this.frameDepth;
-      const mw = this.mattingWidth;
-
-      const frameGeo = new THREE.BoxGeometry(w, h, d);
-      const frameMat = new THREE.MeshStandardMaterial({
-        color: 0x18181C,
-        roughness: 0.75,
-        metalness: 0.1
-      });
-      const frameMesh = new THREE.Mesh(frameGeo, frameMat);
-      frameMesh.castShadow = true;
-      frameMesh.receiveShadow = true;
-      pieceGroup.add(frameMesh);
-
-      // B. Museum Matting (Passe-partout)
-      const matGeo = new THREE.PlaneGeometry(w - 0.08, h - 0.08);
-      const matMat = new THREE.MeshStandardMaterial({
-        color: 0xFAFAFC,
-        roughness: 0.95,
-        metalness: 0.0
-      });
-      const matMesh = new THREE.Mesh(matGeo, matMat);
-      matMesh.position.z = d / 2 + 0.005;
-      pieceGroup.add(matMesh);
-
-      // C. High-Res Cover Artwork
-      const artW = w - mw * 2;
-      const artH = h - mw * 2;
-      const artGeo = new THREE.PlaneGeometry(artW, artH);
-      const canvasMat = new THREE.MeshStandardMaterial({
-        color: 0xEAEAEA,
-        roughness: 0.8
-      });
-      const artMesh = new THREE.Mesh(artGeo, canvasMat);
-      artMesh.position.z = d / 2 + 0.01;
-      pieceGroup.add(artMesh);
-      pieceGroup.userData.artMesh = artMesh;
-
-      if (book.coverUrl) {
-        textureLoader.load(book.coverUrl, (tex) => {
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.minFilter = THREE.LinearMipmapLinearFilter;
-          tex.generateMipmaps = true;
-          artMesh.material = new THREE.MeshStandardMaterial({
-            map: tex,
-            roughness: 0.45,
-            metalness: 0.05
-          });
-          artMesh.material.needsUpdate = true;
-        });
-      }
-
-      // D. Subtle Glass Sheen
-      const glassGeo = new THREE.PlaneGeometry(w - 0.08, h - 0.08);
-      const glassMat = new THREE.MeshPhysicalMaterial({
-        color: 0xFFFFFF,
+      // Texture loader with fallback procedural cover
+      const coverTexture = this.loadCoverTexture(texLoader, book);
+      const artworkMat = new THREE.MeshBasicMaterial({
+        map: coverTexture,
         transparent: true,
-        opacity: 0.07,
-        roughness: 0.1,
-        transmission: 0.9
+        toneMapped: false
       });
-      const glassMesh = new THREE.Mesh(glassGeo, glassMat);
-      glassMesh.position.z = d / 2 + 0.015;
-      pieceGroup.add(glassMesh);
 
-      // E. Miniature Museum Wall Placard directly underneath on the wall (as in video frame 05.0s)
-      const placardCanvas = document.createElement('canvas');
-      placardCanvas.width = 512;
-      placardCanvas.height = 256;
-      const ctx = placardCanvas.getContext('2d');
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.0)';
-      ctx.fillRect(0, 0, 512, 256);
+      const artworkGeo = new THREE.PlaneGeometry(frameWidth, frameHeight);
+      const artworkMesh = new THREE.Mesh(artworkGeo, artworkMat);
+      artworkMesh.position.set(0, 1.6, 0.03);
+      artworkMesh.userData = {
+        isArtwork: true,
+        index: bookIndex,
+        slotIndex: i,
+        book: book,
+        group: outerGroup,
+        width: frameWidth,
+        height: frameHeight
+      };
+      outerGroup.add(artworkMesh);
+      this.artworkMeshes.push(artworkMesh);
 
-      // Author / Artist
-      ctx.fillStyle = '#27272A';
-      ctx.font = '600 28px -apple-system, sans-serif';
-      ctx.fillText(book.author, 20, 60);
+      // Frame Border (Elegant thin dark edge around painting)
+      const borderGeo = new THREE.PlaneGeometry(frameWidth + 0.06, frameHeight + 0.06);
+      const borderMat = new THREE.MeshBasicMaterial({ color: 0x1A1A1A });
+      const borderMesh = new THREE.Mesh(borderGeo, borderMat);
+      borderMesh.position.set(0, 1.6, 0.02);
+      outerGroup.add(borderMesh);
 
-      // Title
-      ctx.fillStyle = '#71717A';
-      ctx.font = '400 24px -apple-system, sans-serif';
-      ctx.fillText(book.title.length > 28 ? book.title.substring(0, 26) + '...' : book.title, 20, 105);
-
-      // Collection
-      ctx.fillStyle = '#A1A1AA';
-      ctx.font = '700 18px -apple-system, sans-serif';
-      ctx.fillText((book.category || 'CANONICAL MASTERWORK').toUpperCase(), 20, 145);
-
-      const placardTex = new THREE.CanvasTexture(placardCanvas);
-      placardTex.minFilter = THREE.LinearFilter;
-      const placardGeo = new THREE.PlaneGeometry(1.8, 0.9);
+      // 4. Museum Placard / Label
+      const placardTex = this.createPlacardTexture(
+        book.author,
+        book.title,
+        book.category || 'BESTSELLER'
+      );
+      const labelW = 0.50;
+      const labelH = 0.25;
+      const placardGeo = new THREE.PlaneGeometry(labelW, labelH);
       const placardMat = new THREE.MeshBasicMaterial({
         map: placardTex,
         transparent: true,
-        opacity: 0.85
+        toneMapped: false
       });
       const placardMesh = new THREE.Mesh(placardGeo, placardMat);
-      placardMesh.position.set(0, -h / 2 - 0.65, d / 2 + 0.005);
-      pieceGroup.add(placardMesh);
+      placardMesh.position.set(
+        -frameWidth / 2 + 0.25,
+        1.6 - frameHeight / 2 - 0.10 - labelH / 2,
+        0.03
+      );
+      outerGroup.add(placardMesh);
 
-      this.artworkGroup.add(pieceGroup);
-      this.artworkMeshes.push(pieceGroup);
-    });
+      this.scene.add(outerGroup);
+
+      // Inner Wall Artwork (Opposite wall in corridor)
+      const innerGroup = new THREE.Group();
+      const innerAngle = angle + 0.04;
+      innerGroup.position.set(
+        this.R_inner_art * Math.sin(innerAngle),
+        0,
+        this.R_inner_art * Math.cos(innerAngle)
+      );
+      // Face outward into corridor towards the viewer
+      innerGroup.rotation.y = innerAngle;
+
+      const innerLampGeo = new THREE.PlaneGeometry(2.3, 2.8);
+      const innerLampMesh = new THREE.Mesh(innerLampGeo, this.lampMaterial);
+      innerLampMesh.position.set(0, 1.8, 0.01);
+      innerGroup.add(innerLampMesh);
+
+      const innerArtMat = new THREE.MeshBasicMaterial({
+        map: coverTexture,
+        transparent: true,
+        toneMapped: false,
+        color: 0xDDDDDD
+      });
+      const innerArtGeo = new THREE.PlaneGeometry(frameWidth * 0.85, frameHeight * 0.85);
+      const innerArtMesh = new THREE.Mesh(innerArtGeo, innerArtMat);
+      innerArtMesh.position.set(0, 1.6, 0.03);
+      innerGroup.add(innerArtMesh);
+
+      this.scene.add(innerGroup);
+    }
   }
 
-  updateCameraToSpline(progress) {
-    if (this.isFocused || this.isCameraAnimating) return;
+  loadCoverTexture(loader, book) {
+    if (book.coverUrl) {
+      const tex = loader.load(
+        book.coverUrl,
+        (t) => {
+          t.colorSpace = THREE.SRGBColorSpace;
+          t.minFilter = THREE.LinearMipmapLinearFilter;
+          t.generateMipmaps = true;
+          t.needsUpdate = true;
+        },
+        undefined,
+        () => {
+          return this.createProceduralCover(book);
+        }
+      );
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+    return this.createProceduralCover(book);
+  }
 
-    // Wrap progress 0.0 to 1.0
-    const u = ((progress % 1.0) + 1.0) % 1.0;
+  createProceduralCover(book) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 600;
+    canvas.height = 840;
+    const ctx = canvas.getContext('2d');
 
-    // Camera position on corridor spline
-    const pos = this.cameraSpline.getPointAt(u);
-    this.camera.position.set(pos.x, this.cameraHeight, pos.z);
+    const grad = ctx.createLinearGradient(0, 0, 600, 840);
+    grad.addColorStop(0, '#1E232E');
+    grad.addColorStop(0.5, '#12151B');
+    grad.addColorStop(1, '#0A0C10');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 600, 840);
 
-    // Look-ahead vector along the curve
-    const lookAheadU = ((u + 0.045) % 1.0 + 1.0) % 1.0;
-    const lookAheadPt = this.cameraSpline.getPointAt(lookAheadU);
+    ctx.strokeStyle = '#D4AF37';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(30, 30, 540, 780);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(38, 38, 524, 764);
 
-    // Subtle tangent angle inward toward the wall to frame artworks naturally
-    const tangent = this.cameraSpline.getTangentAt(u);
-    const normal = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize();
-    const targetLookAt = lookAheadPt.clone().add(normal.multiplyScalar(this.wallOffset * 0.35));
+    ctx.fillStyle = '#D4AF37';
+    ctx.font = '500 20px "Cinzel", "Playfair Display", Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText((book.category || 'MASTERWORK').toUpperCase(), 300, 120);
 
-    this.currentLookAt.copy(targetLookAt);
-    this.camera.lookAt(this.currentLookAt);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '600 42px "Cinzel", "Playfair Display", Georgia, serif';
+    const words = (book.title || 'Masterwork').split(' ');
+    let line = '';
+    let y = 320;
+    for (let w of words) {
+      const test = line ? `${line} ${w}` : w;
+      if (ctx.measureText(test).width > 460 && line) {
+        ctx.fillText(line, 300, y);
+        y += 50;
+        line = w;
+      } else {
+        line = test;
+      }
+    }
+    if (line) ctx.fillText(line, 300, y);
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+    ctx.font = 'italic 26px "Playfair Display", Georgia, serif';
+    ctx.fillText(book.author || 'Liréa Editions', 300, y + 80);
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  createPlacardTexture(artist, title, series) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#F7F6F2';
+    ctx.fillRect(0, 0, 512, 256);
+
+    ctx.fillStyle = '#1A1A1A';
+    ctx.textBaseline = 'top';
+
+    const truncate = (text, maxWidth) => {
+      let t = text;
+      while (t.length > 1 && ctx.measureText(t).width > maxWidth) {
+        t = t.slice(0, -1);
+      }
+      return t === text ? t : `${t.trimEnd()}…`;
+    };
+
+    ctx.font = '600 48px "Playfair Display", Georgia, serif';
+    if (artist) ctx.fillText(truncate(artist, 452), 30, 30);
+
+    ctx.font = 'italic 400 44px "Playfair Display", Georgia, serif';
+    ctx.fillText(truncate(title || '', 452), 30, 96);
+
+    ctx.font = '500 24px ui-monospace, "SF Mono", Menlo, monospace';
+    ctx.globalAlpha = 0.6;
+    ctx.fillText(truncate((series || '').toUpperCase(), 452), 30, 196);
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return tex;
   }
 
   bindEvents() {
-    const el = this.container;
+    const el = this.renderer.domElement;
 
-    // 1. Mouse Scroll (Mouse Wheel Drives Walking Forward/Backward)
-    const onWheel = (e) => {
+    // 1. Mouse Wheel Scroll (Exact Shutabug delta handler)
+    this.onWheel = (e) => {
       e.preventDefault();
       if (this.isFocused) {
-        // Step back if user scrolls away while focused
         this.stepBack();
-        return;
       }
-      const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      // Scroll down = walk forward
-      this.targetProgress += delta * 0.00032;
+      const delta = e.deltaMode === 1 ? (e.deltaY + e.deltaX) * 16 : (e.deltaY + e.deltaX);
+      this.walk.target += 0.0009 * Math.max(-120, Math.min(120, delta));
+      this.walk.moved = performance.now();
     };
-    el.addEventListener('wheel', onWheel, { passive: false });
+    el.addEventListener('wheel', this.onWheel, { passive: false });
 
-    // 2. Drag & Touch Pan
-    const onPointerDown = (e) => {
-      this.isDragging = true;
-      this.hasDragged = false;
-      this.startX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
-      this.startY = e.clientY || (e.touches && e.touches[0].clientY) || 0;
-      this.lastX = this.startX;
-      this.lastY = this.startY;
-      this.velocity = 0;
-    };
-
-    const onPointerMove = (e) => {
-      if (!this.isDragging) return;
-      const clientX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
-      const clientY = e.clientY || (e.touches && e.touches[0].clientY) || 0;
-
-      const dx = clientX - this.lastX;
-      const dy = clientY - this.lastY;
-
-      if (Math.abs(clientX - this.startX) > 4 || Math.abs(clientY - this.startY) > 4) {
-        this.hasDragged = true;
-      }
-
-      if (!this.isFocused) {
-        // Vertical or horizontal drag drives corridor walk
-        const dominantDelta = Math.abs(dy) > Math.abs(dx) ? -dy : dx;
-        this.targetProgress += dominantDelta * 0.00065;
-      }
-
-      this.lastX = clientX;
-      this.lastY = clientY;
-    };
-
-    const onPointerUp = (e) => {
-      if (!this.isDragging) return;
+    // 2. Pointer Drag & Move
+    this.onPointerDown = (e) => {
+      this.dragState = {
+        id: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        t: e.timeStamp,
+        v: 0
+      };
       this.isDragging = false;
+    };
 
-      if (!this.hasDragged) {
-        // Click raycast
-        this.handleClickRaycast(e);
+    this.onPointerMove = (e) => {
+      const rect = el.getBoundingClientRect();
+      this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      this.pointer.y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+
+      if (!this.dragState || this.dragState.id !== e.pointerId) return;
+
+      const dx = e.clientX - this.dragState.x;
+      const dy = e.clientY - this.dragState.y;
+      const dist = Math.abs(dx) >= Math.abs(dy) ? dx : dy;
+
+      if (Math.abs(dist) > 3) {
+        this.isDragging = true;
+        if (this.isFocused) {
+          this.stepBack();
+        }
+      }
+
+      this.walk.target -= 0.0022 * dist;
+      if (Math.abs(dist) > 3) {
+        this.walk.moved = performance.now();
+      }
+
+      const dt = Math.max(1, e.timeStamp - this.dragState.t);
+      this.dragState.v = 0.6 * this.dragState.v + (dist / dt) * 0.4;
+      this.dragState.t = e.timeStamp;
+      this.dragState.x = e.clientX;
+      this.dragState.y = e.clientY;
+    };
+
+    this.onPointerUp = (e) => {
+      if (this.dragState && this.dragState.id === e.pointerId) {
+        if (this.isDragging && !(e.timeStamp - this.dragState.t > 80)) {
+          this.walk.target -= 220 * Math.max(-3, Math.min(3, this.dragState.v)) * 0.0022;
+          this.walk.moved = performance.now();
+        }
+        this.dragState = null;
       }
     };
 
-    el.addEventListener('pointerdown', onPointerDown);
-    window.addEventListener('pointermove', onPointerMove);
-    window.addEventListener('pointerup', onPointerUp);
+    el.addEventListener('pointerdown', this.onPointerDown);
+    window.addEventListener('pointermove', this.onPointerMove);
+    window.addEventListener('pointerup', this.onPointerUp);
+    el.addEventListener('pointercancel', () => { this.dragState = null; });
 
-    // 3. ESC key to step back
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && this.isFocused) {
-        this.stepBack();
+    // 3. Click Handler for Two-Stage Focus & Open PDP
+    this.onClick = (e) => {
+      if (this.isDragging) return;
+
+      const rect = el.getBoundingClientRect();
+      this.mouseCoords.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      this.mouseCoords.y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+
+      this.raycaster.setFromCamera(this.mouseCoords, this.camera);
+      const hits = this.raycaster.intersectObjects(this.artworkMeshes, false);
+
+      if (hits.length > 0) {
+        const hitMesh = hits[0].object;
+        const bookIdx = hitMesh.userData.index;
+        const book = hitMesh.userData.book;
+
+        if (this.isFocused && this.focusedIndex === bookIdx) {
+          // STAGE 2: Click while already focused -> Open 50/50 Split PDP!
+          if (this.onOpenPiece) {
+            this.onOpenPiece(book, bookIdx);
+          }
+        } else {
+          // STAGE 1: Focus on artwork directly in front
+          this.focusOnArtwork(hitMesh);
+        }
+      } else {
+        if (this.isFocused) {
+          this.stepBack();
+        }
       }
-    });
+    };
+    el.addEventListener('click', this.onClick);
 
-    // 4. Resize Observer
-    this.resizeObserver = new ResizeObserver(() => {
-      if (this.disposed) return;
-      const w = this.container.clientWidth;
-      const h = this.container.clientHeight;
-      if (w <= 0 || h <= 0) return;
+    // 4. Keyboard Navigation (Arrow Keys & ESC)
+    this.onKeyDown = (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        if (this.isFocused) this.stepBack();
+        this.walk.target += 2 * this.g;
+        this.walk.moved = performance.now();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        if (this.isFocused) this.stepBack();
+        this.walk.target -= 2 * this.g;
+        this.walk.moved = performance.now();
+      } else if (e.key === 'Escape') {
+        if (this.isFocused) {
+          this.stepBack();
+        }
+      } else if (e.key === 'Enter') {
+        const nearestIdx = this.getNearestArtworkIndex();
+        if (nearestIdx >= 0) {
+          const nearestMesh = this.artworkMeshes[nearestIdx];
+          if (this.isFocused) {
+            if (this.onOpenPiece) {
+              this.onOpenPiece(nearestMesh.userData.book, nearestMesh.userData.index);
+            }
+          } else {
+            this.focusOnArtwork(nearestMesh);
+          }
+        }
+      }
+    };
+    window.addEventListener('keydown', this.onKeyDown);
+
+    // 5. Window Resize
+    this.onResize = () => {
+      if (!this.container || this.disposed) return;
+      const w = this.container.clientWidth || 1200;
+      const h = this.container.clientHeight || 580;
       this.camera.aspect = w / h;
       this.camera.updateProjectionMatrix();
       this.renderer.setSize(w, h);
-    });
-    this.resizeObserver.observe(this.container);
+    };
+    window.addEventListener('resize', this.onResize);
   }
 
-  handleClickRaycast(e) {
-    const rect = this.container.getBoundingClientRect();
-    const mouse = new THREE.Vector2(
-      ((e.clientX - rect.left) / rect.width) * 2 - 1,
-      -((e.clientY - rect.top) / rect.height) * 2 + 1
+  updateCameraInstant() {
+    const a = this.walk.at;
+    this.camPos.set(
+      this.R_walk * Math.sin(a),
+      this.cameraHeight,
+      this.R_walk * Math.cos(a)
     );
+    const c = a + 0.32;
+    this.camLook.set(
+      this.R_walk * Math.sin(c),
+      1.5,
+      this.R_walk * Math.cos(c)
+    );
+    this.camera.position.copy(this.camPos);
+    this.camera.lookAt(this.camLook);
+  }
 
-    const raycaster = new THREE.Raycaster();
-    raycaster.setFromCamera(mouse, this.camera);
+  focusOnArtwork(mesh) {
+    this.isFocused = true;
+    this.focusedMesh = mesh;
+    this.focusedIndex = mesh.userData.index;
 
-    const intersects = raycaster.intersectObjects(this.artworkGroup.children, true);
-    if (intersects.length > 0) {
-      let topObj = intersects[0].object;
-      while (topObj.parent && topObj.parent !== this.artworkGroup) {
-        topObj = topObj.parent;
-      }
-
-      if (topObj && topObj.userData && typeof topObj.userData.index === 'number') {
-        const clickedIdx = topObj.userData.index;
-
-        if (this.isFocused && this.focusedIndex === clickedIdx) {
-          // Stage 2: Second click on focused artwork opens 50/50 Split PDP!
-          if (this.onOpenPiece) {
-            this.onOpenPiece(this.books[clickedIdx], clickedIdx);
-          }
-        } else {
-          // Stage 1: Focus smoothly directly in front of this artwork!
-          this.focusOnPiece(clickedIdx);
-        }
-      }
-    } else {
-      // Clicked away into empty corridor space
-      if (this.isFocused) {
-        this.stepBack();
-      }
+    if (this.onFocusPiece) {
+      this.onFocusPiece(mesh.userData.book, this.focusedIndex);
     }
   }
 
   focusOnPiece(idx) {
-    if (this.isCameraAnimating) return;
-    const piece = this.artworkMeshes[idx];
-    if (!piece) return;
-
-    this.isFocused = true;
-    this.focusedIndex = idx;
-
-    // Calculate camera target directly in front of the artwork
-    const normal = piece.userData.normal;
-    const mountPt = piece.userData.mountPt;
-
-    // Camera stands 5.2 units in front along the normal, eye-level with frame
-    const targetPos = mountPt.clone().add(normal.clone().multiplyScalar(5.2));
-    const targetLookAt = mountPt.clone();
-
-    this.animStartPos.copy(this.camera.position);
-    this.animTargetPos.copy(targetPos);
-
-    this.animStartLookAt.copy(this.currentLookAt);
-    this.animTargetLookAt.copy(targetLookAt);
-
-    this.isCameraAnimating = true;
-    this.animStartTime = performance.now();
-    this.animDuration = 700;
-
-    if (this.onFocusPiece) {
-      this.onFocusPiece(this.books[idx], idx);
-    }
+    if (idx < 0 || idx >= this.artworkMeshes.length) return;
+    this.focusOnArtwork(this.artworkMeshes[idx]);
   }
 
   stepBack() {
-    if (!this.isFocused || this.isCameraAnimating) return;
-
     this.isFocused = false;
-    const piece = this.artworkMeshes[this.focusedIndex];
-    if (piece) {
-      this.targetProgress = piece.userData.u;
-      this.currentProgress = piece.userData.u;
-    }
+    this.focusedMesh = null;
     this.focusedIndex = -1;
-
-    // Calculate normal corridor camera position at current progress
-    const u = ((this.currentProgress % 1.0) + 1.0) % 1.0;
-    const camPos = this.cameraSpline.getPointAt(u);
-    const lookAheadPt = this.cameraSpline.getPointAt((u + 0.045) % 1.0);
-    const tangent = this.cameraSpline.getTangentAt(u);
-    const normal = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize();
-    const targetLookAt = lookAheadPt.clone().add(normal.multiplyScalar(this.wallOffset * 0.35));
-
-    this.animStartPos.copy(this.camera.position);
-    this.animTargetPos.set(camPos.x, this.cameraHeight, camPos.z);
-
-    this.animStartLookAt.copy(this.currentLookAt);
-    this.animTargetLookAt.copy(targetLookAt);
-
-    this.isCameraAnimating = true;
-    this.animStartTime = performance.now();
-    this.animDuration = 600;
 
     if (this.onStepBack) {
       this.onStepBack();
     }
-  }
-
-  next() {
-    if (this.isFocused) {
-      const nextIdx = (this.focusedIndex + 1) % this.numBooks;
-      this.focusOnPiece(nextIdx);
-    } else {
-      const nearestIdx = this.getNearestArtworkIndex();
-      const nextIdx = (nearestIdx + 1) % this.numBooks;
-      this.targetProgress = nextIdx / this.numBooks;
-    }
+    this.checkProximity();
   }
 
   prev() {
-    if (this.isFocused) {
-      const prevIdx = (this.focusedIndex - 1 + this.numBooks) % this.numBooks;
-      this.focusOnPiece(prevIdx);
-    } else {
-      const nearestIdx = this.getNearestArtworkIndex();
-      const prevIdx = (nearestIdx - 1 + this.numBooks) % this.numBooks;
-      this.targetProgress = prevIdx / this.numBooks;
-    }
+    if (this.isFocused) this.stepBack();
+    this.walk.target -= 2 * this.g;
+    this.walk.moved = performance.now();
+  }
+
+  next() {
+    if (this.isFocused) this.stepBack();
+    this.walk.target += 2 * this.g;
+    this.walk.moved = performance.now();
   }
 
   getNearestArtworkIndex() {
-    const u = ((this.currentProgress % 1.0) + 1.0) % 1.0;
-    let nearestIdx = 0;
-    let minDist = 1000;
-
-    this.artworkMeshes.forEach((mesh, idx) => {
-      let d = Math.abs(mesh.userData.u - u);
-      if (d > 0.5) d = 1.0 - d;
-      if (d < minDist) {
-        minDist = d;
-        nearestIdx = idx;
-      }
-    });
-
-    return nearestIdx;
+    const a = this.walk.at;
+    const nearestSlot = Math.round(a / this.g);
+    const numSlots = this.artworkMeshes.length;
+    if (numSlots === 0) return -1;
+    const slotMod = ((nearestSlot % numSlots) + numSlots) % numSlots;
+    return slotMod;
   }
 
   checkProximity() {
-    const nearestIdx = this.isFocused ? this.focusedIndex : this.getNearestArtworkIndex();
-    if (nearestIdx !== this.lastProximityIndex) {
-      this.lastProximityIndex = nearestIdx;
-      if (this.onProximityChange && this.books[nearestIdx]) {
-        this.onProximityChange(this.books[nearestIdx], nearestIdx, this.isFocused);
+    const nearestSlot = this.getNearestArtworkIndex();
+    if (nearestSlot >= 0 && nearestSlot < this.artworkMeshes.length) {
+      const mesh = this.artworkMeshes[nearestSlot];
+      if (this.lastProximityIndex !== mesh.userData.index) {
+        this.lastProximityIndex = mesh.userData.index;
+        if (this.onProximityChange) {
+          this.onProximityChange(mesh.userData.book, mesh.userData.index, this.isFocused);
+        }
       }
+    }
+  }
+
+  pause() {
+    this.paused = true;
+    if (this._rafId) {
+      cancelAnimationFrame(this._rafId);
+      this._rafId = null;
+    }
+  }
+
+  resume() {
+    if (this.disposed) return;
+    const wasPaused = this.paused;
+    this.paused = false;
+    if (typeof this.onResize === 'function') this.onResize();
+    if (wasPaused || !this._rafId) {
+      this.clock.getDelta();
+      this._rafId = requestAnimationFrame(this.animate);
     }
   }
 
   animate() {
-    if (this.disposed) return;
-    requestAnimationFrame(this.animate);
+    if (this.disposed || this.paused) {
+      this._rafId = null;
+      return;
+    }
+    this._rafId = requestAnimationFrame(this.animate);
 
-    // 1. Momentum walking interpolation along corridor spline
-    if (!this.isFocused && !this.isCameraAnimating) {
-      this.currentProgress += (this.targetProgress - this.currentProgress) * 0.085;
-      this.updateCameraToSpline(this.currentProgress);
+    const delta = Math.min(this.clock.getDelta(), 1 / 30);
+    const elapsedTime = this.clock.getElapsedTime();
+
+    // 1. Damped Walk Kinematics towards walk.target (Shutabug exact)
+    this.walk.at += (this.walk.target - this.walk.at) * Math.min(1, 2.4 * delta);
+    const a = this.walk.at;
+
+    // 2. Normal Walking Corridor Position & LookAt
+    const bob = 0.012 * Math.sin(1.4 * elapsedTime);
+    this.camPos.set(
+      this.R_walk * Math.sin(a),
+      this.cameraHeight + bob,
+      this.R_walk * Math.cos(a)
+    );
+
+    // Look ahead along curve by +0.32 rad with pointer mouse influence
+    const c = a + 0.32 + 0.25 * this.pointer.x;
+    this.camLook.set(
+      this.R_walk * Math.sin(c),
+      1.5 + 0.25 * this.pointer.y,
+      this.R_walk * Math.cos(c)
+    );
+
+    // 3. Compute Target Camera Pos & LookAt
+    if (this.isFocused && this.focusedMesh) {
+      // Stand 2.2m directly in front of the focused artwork at eye level
+      this.focusedMesh.getWorldPosition(this.artworkWorldPos);
+      this.focusedMesh.getWorldDirection(this.normalVector);
+
+      this.targetCamPos.copy(this.artworkWorldPos).addScaledVector(this.normalVector, 2.2);
+      this.targetCamLook.copy(this.artworkWorldPos);
+      this.targetCamLook.y -= 0.15;
+    } else {
+      this.targetCamPos.copy(this.camPos);
+      this.targetCamLook.copy(this.camLook);
+    }
+
+    // 4. Smooth Camera Lerp
+    const lerpSpeed = Math.min(1, delta * (this.isFocused ? 3.6 : 3.0));
+    this.camera.position.lerp(this.targetCamPos, lerpSpeed);
+
+    if (!this.smoothedLookAt) {
+      this.smoothedLookAt = this.targetCamLook.clone();
+    } else {
+      this.smoothedLookAt.lerp(this.targetCamLook, lerpSpeed);
+    }
+    this.camera.lookAt(this.smoothedLookAt);
+
+    // 5. Update Proximity HUD
+    if (!this.isFocused) {
       this.checkProximity();
     }
 
-    // 2. Camera Dolly Animation (Focus / Step Back)
-    if (this.isCameraAnimating) {
-      const now = performance.now();
-      const elapsed = now - this.animStartTime;
-      const progress = Math.min(1, elapsed / this.animDuration);
-
-      // Silky cubic ease-out
-      const ease = 1 - Math.pow(1 - progress, 3);
-
-      this.camera.position.lerpVectors(this.animStartPos, this.animTargetPos, ease);
-      this.currentLookAt.lerpVectors(this.animStartLookAt, this.animTargetLookAt, ease);
-      this.camera.lookAt(this.currentLookAt);
-
-      if (progress >= 1) {
-        this.isCameraAnimating = false;
-        this.checkProximity();
-      }
-    }
-
-    // 3. Render Scene
+    // 6. Render Frame
     this.renderer.render(this.scene, this.camera);
   }
 
-  dispose() {
+  destroy() {
     this.disposed = true;
-    if (this.resizeObserver) {
-      this.resizeObserver.disconnect();
+    const el = this.renderer?.domElement;
+    if (el) {
+      el.removeEventListener('wheel', this.onWheel);
+      el.removeEventListener('pointerdown', this.onPointerDown);
+      el.removeEventListener('click', this.onClick);
     }
-    if (this.renderer && this.renderer.domElement && this.renderer.domElement.parentNode) {
-      this.renderer.domElement.parentNode.removeChild(this.renderer.domElement);
-    }
+    window.removeEventListener('pointermove', this.onPointerMove);
+    window.removeEventListener('pointerup', this.onPointerUp);
+    window.removeEventListener('keydown', this.onKeyDown);
+    window.removeEventListener('resize', this.onResize);
+
     if (this.renderer) {
       this.renderer.dispose();
     }
