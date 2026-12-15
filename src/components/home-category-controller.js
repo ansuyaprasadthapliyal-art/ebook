@@ -46,12 +46,12 @@ export function initHomeCategories() {
 
       let cover = b.coverUrl || b.cover || '/covers/book-paid-2.jpg';
       if (b.id === 'book-focus-architecture') cover = '/covers/book-focus-architecture.jpg?v=prev2';
-      if (b.id === 'bestseller-76' || /meditations/i.test(title)) cover = '/covers/meditations_master_edition.jpg';
+      if (b.id === 'bestseller-76' || /meditations/i.test(title)) cover = '/covers/meditations-penguin.jpg';
       if (b.id === 'bestseller-102' || /madame bovary/i.test(title)) cover = '/covers/madame-bovary.jpg';
       if (b.id === 'bestseller-78' || /art of war/i.test(title)) cover = '/covers/bestseller-78.svg';
       if (b.id === 'bestseller-67' || /time machine/i.test(title)) cover = '/covers/bestseller-67.jpg?v=fineart1';
       if (b.id === 'bestseller-22' || /dorian gray/i.test(title)) cover = '/covers/bestseller-22.jpg?v=fineart1';
-      if (b.id === 'bestseller-16' || /crime and punishment/i.test(title)) cover = '/covers/bestseller-16.jpg?v=fineart1';
+      if (b.id === 'bestseller-16' || /crime and punishment/i.test(title)) cover = '/covers/crime-and-punishment.jpg';
       if (b.id === 'bestseller-17' || /brothers karamazov/i.test(title)) cover = '/covers/bestseller-17.jpg?v=fineart1';
       if (b.id === 'bestseller-117' || b.id === 'bestseller-15' || /metamorphosis/i.test(title)) cover = '/covers/kafka-metamorphosis.jpg';
       if (b.id === 'bestseller-26' || /science of getting rich/i.test(title)) cover = '/covers/bestseller-26.svg';

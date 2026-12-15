@@ -27,6 +27,40 @@ wobnimo-mascot,
 html,
 body,
 [data-app-theme="paper-haven"],
+/* Whole-site black theme variables (default on all pages). */
+[data-app-theme="obsidian-slate"] {
+  --bg-app: #111111;
+  --bg-sidebar: #161616;
+  --bg-surface: #1e1e1e;
+  --bg-elevated: #262626;
+  --bg-reader: #141414;
+  --text-primary: #f5f5f5;
+  --text-secondary: #a6a6a6;
+  --text-muted: #8a8a8a;
+  --border-color: #383838;
+  --border-strong: #444444;
+  --accent-crimson: #c99a52;
+  --accent-teal: #c99a52;
+  --accent-cyan: #c99a52;
+  --accent-gold: #c99a52;
+  --accent-soft: rgba(201, 154, 82, 0.12);
+  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.45), 0 2px 6px -1px rgba(0, 0, 0, 0.3);
+  --shadow-spatial: 0 12px 32px -4px rgba(0, 0, 0, 0.5);
+  --glass-blur: none;
+  --bg-pattern: none;
+  --ph-bg: #111111;
+  --ph-surface: #1e1e1e;
+  --ph-surface-soft: #262626;
+  --ph-text: #f5f5f5;
+  --ph-text-muted: #a6a6a6;
+  --ph-caramel: #c99a52;
+  --ph-caramel-hover: #d9ae6b;
+  --ph-caramel-light: #2a2118;
+  --ph-border: #383838;
+  --ph-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --ph-shadow-hover: 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
 [data-app-theme="teal"],
 [data-app-theme="eyecare"],
 [data-app-theme="wooden"],
@@ -21104,10 +21138,7 @@ html.dark .lirea-hero-stage-16-9 {
 }
 
 .lirea-word.gold .scatter-char {
-  background: linear-gradient(135deg, #c59b27 0%, #e8c75d 40%, #bf9221 70%, #9e7414 100%);
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  color: transparent !important;
+  color: #b45309;
 }
 
 .lirea-word.navy .scatter-char {
@@ -29841,7 +29872,9 @@ html.lirea-locked-out #lirea-auth-close-btn {
 }
 
 .lirea-bundles-title {
-  font-family: Georgia, \'Times New Roman\', serif;°0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.2rem;
+  font-weight: 600;
   color: #0f172a;
   margin: 0 0 0.5rem 0;
   line-height: 1.2;
@@ -29974,7 +30007,9 @@ html.lirea-locked-out #lirea-auth-close-btn {
 }
 
 .lirea-bundle-name {
-  font-family: Georgia, \'Times New Roman\', serif;°0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
   color: #0f172a;
   margin: 0 0 0.35rem 0;
   line-height: 1.25;
@@ -33126,4 +33161,10 @@ html:not(.lirea-bestsellers-active) #ph-bestsellers-section {
 }
 html.lirea-bestsellers-active #ph-bestsellers-section {
   display: block !important;
+}
+
+/* Obsidian body override: counter GPB white body rule on pages without gooey css. */
+html[data-app-theme="obsidian-slate"] body {
+  background: #111111 !important;
+  color: #f5f5f5 !important;
 }

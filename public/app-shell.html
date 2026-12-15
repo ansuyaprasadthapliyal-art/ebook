@@ -409,41 +409,100 @@
              16:9 RESPONSIVE HERO SECTION (DESKTOP, TABLET & FOLDABLE LANDSCAPE)
              Anime/Webtoon Reader Arising + Scattered Letter Assembly
              ======================================================== -->
-                                <section class="lirea-desktop-hero-16-9" id="lirea-desktop-hero-16-9" aria-label="Featured Hero Showcase">
-          <div class="lirea-hero-stage-16-9">
-            <!-- Center Column: Kinetic Typography & Search Bar -->
-            <div class="lirea-hero-header-wrap">
-              <!-- Staggered Scattered Typography -->
-              <h1 class="lirea-hero-headline" id="lirea-hero-headline" aria-label="MODERN STORIES FOR MODERN LIVES">
-                <div class="lirea-headline-line line-1">
-                  <span class="lirea-word gold">MODERN</span>
-                  <span class="lirea-word navy">STORIES</span>
-                  <span class="lirea-word navy">FOR</span>
-                </div>
-                <div class="lirea-headline-line line-2">
-                  <span class="lirea-word gold">MODERN</span>
-                  <span class="lirea-word navy">LIVES</span>
-                </div>
-              </h1>
+        <section class="shot-section" aria-label="Featured books">
+          <div class="shot-inner">
+            <h1 class="shot-wordmark" aria-label="Read books on Liréa">
+              <span aria-hidden="true">B</span>
+              <span class="shot-o" aria-hidden="true">O<span class="shot-dots"><i class="shot-dot-blue"></i><i class="shot-dot-pink"></i></span></span>
+              <span class="shot-spines" aria-hidden="true">
+                <span style="--spine:#8e2f26;--ink:#f5e6d3">Pride and Prejudice</span>
+                <span style="--spine:#1f3a5f;--ink:#f2d38b">The Great Gatsby</span>
+                <span style="--spine:#27604a;--ink:#eaf2e4">The Time Machine</span>
+                <span style="--spine:#5b2333;--ink:#e8c75d">Meditations</span>
+                <span style="--spine:#e8dcc3;--ink:#5b4632">Sense and Sensibility</span>
+              </span>
+              <span aria-hidden="true">O</span><span aria-hidden="true">K</span>
+            </h1>
+            <div class="shot-rule" aria-hidden="true"><span></span></div>
 
-              <!-- Interactive Search Bar -->
-              <form class="lirea-hero-search-bar" id="lirea-hero-search-form" onsubmit="event.preventDefault(); window.__lireaHeroSearchSubmit &amp;&amp; window.__lireaHeroSearchSubmit();">
-                <div class="lirea-search-icon-wrap" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                  </svg>
-                </div>
-                <input type="text" id="lirea-hero-search-input" class="lirea-hero-search-input" placeholder="I am looking for..." autocomplete="off" aria-label="Search catalog" />
-                <button type="submit" id="lirea-hero-search-btn" class="lirea-hero-search-btn">
-                  READ NOW
-                </button>
-              </form>
+            <div class="shot-cats">
+              <a class="shot-cat-card" href="/categories.html?category=classics" data-fade-content>
+                <span class="shot-book3d"><img src="/covers/pride-and-prejudice.jpg" alt="Pride and Prejudice cover"></span>
+                <span class="shot-cat-label"><i class="shot-dot-pink"></i>Classics</span>
+              </a>
+              <a class="shot-cat-card" href="/categories.html?category=philosophy" data-fade-content>
+                <span class="shot-book3d"><img src="/covers/crime-and-punishment.jpg" alt="Crime and Punishment cover"></span>
+                <span class="shot-cat-label"><i class="shot-dot-amber"></i>Philosophy</span>
+              </a>
+              <a class="shot-cat-card" href="/categories.html?category=strategy" data-fade-content>
+                <span class="shot-book3d"><img src="/covers/zero-to-one.jpg" alt="Zero to One cover"></span>
+                <span class="shot-cat-label"><i class="shot-dot-pink"></i>Strategy &amp; War</span>
+              </a>
             </div>
 
-            <!-- Central 3D Interactive Book Carousel -->
-            <div class="lirea-3d-stage-wrapper">
-              <div id="lirea-3d-carousel-stage" class="lirea-3d-carousel-stage" tabindex="0" role="region" aria-label="Interactive 3D Book Gallery"></div>
+            <div class="shot-manifesto" data-fade-content>
+              <h2>We believe one book can change the direction of a life.</h2>
+              <div>
+                <p>Liréa keeps free classics and focus books on one shelf, ready to open in your browser.</p>
+                <p>Every edition syncs to your library, so the page you left is waiting on any device.</p>
+                <a href="#ph-free-books-section">See free books</a>
+              </div>
+            </div>
+
+            <div class="shot-products">
+              <a class="shot-product" href="/book.html?id=bestseller-105" data-fade-content>
+                <span class="shot-book3d"><img src="/covers/pride-and-prejudice.jpg" alt="Pride and Prejudice cover"></span>
+                <span class="shot-prod-title">Pride and Prejudice</span>
+                <span class="shot-prod-price">Free</span>
+              </a>
+              <a class="shot-product" href="/book.html?id=bestseller-1" data-fade-content>
+                <span class="shot-book3d"><img src="/covers/great-gatsby.jpg" alt="The Great Gatsby cover"></span>
+                <span class="shot-prod-title">The Great Gatsby</span>
+                <span class="shot-prod-price">₹129</span>
+              </a>
+              <a class="shot-product" href="/book.html?id=bestseller-101" data-fade-content>
+                <span class="shot-book3d"><img src="/covers/ulysses.jpg" alt="Ulysses cover"></span>
+                <span class="shot-prod-title">Ulysses</span>
+                <span class="shot-prod-price">Free</span>
+              </a>
+              <a class="shot-product" href="/book.html?id=bestseller-76" data-fade-content>
+                <span class="shot-book3d"><img src="/covers/meditations-penguin.jpg" alt="Meditations cover"></span>
+                <span class="shot-prod-title">Meditations</span>
+                <span class="shot-prod-price">Free</span>
+              </a>
+            </div>
+
+            <nav class="shot-index" aria-label="Book categories">
+              <a class="shot-index-row is-active" href="/categories.html?category=classics"><span class="shot-arrow" aria-hidden="true">⟶</span>Classics</a>
+              <a class="shot-index-row" href="/categories.html?category=philosophy"><span class="shot-arrow" aria-hidden="true">⟶</span>Philosophy</a>
+              <a class="shot-index-row" href="/categories.html?category=psychology"><span class="shot-arrow" aria-hidden="true">⟶</span>Psychology</a>
+              <a class="shot-index-row" href="/categories.html?category=strategy"><span class="shot-arrow" aria-hidden="true">⟶</span>Strategy &amp; War</a>
+              <a class="shot-index-row" href="/categories.html?category=scifi"><span class="shot-arrow" aria-hidden="true">⟶</span>Sci-Fi &amp; Speculative</a>
+              <a class="shot-index-row" href="/categories.html?category=mythology"><span class="shot-arrow" aria-hidden="true">⟶</span>Epics &amp; Mythology</a>
+              <div class="shot-float" aria-hidden="true">
+                <img src="/covers/pride-and-prejudice.jpg" alt="">
+                <span class="shot-float-title">Pride and Prejudice</span>
+                <span class="shot-float-price">Free</span>
+              </div>
+            </nav>
+
+            <div class="shot-authors" data-fade-content>
+              <div>
+                <h2>Our authors: read anyone.</h2>
+                <p>Liréa gathers public domain classics and modern focus writing in one quiet shelf.</p>
+                <p>Open a book in seconds. No account needed for free editions.</p>
+                <a href="/about.html">How Lireá works</a>
+              </div>
+              <div class="shot-author-cards">
+                <a class="shot-author-card" href="/book.html?id=bestseller-105">
+                  <span class="shot-monogram" aria-hidden="true">JA</span>
+                  <span class="shot-author-name"><i></i>Jane Austen</span>
+                </a>
+                <a class="shot-author-card" href="/book.html?id=bestseller-76">
+                  <span class="shot-monogram" aria-hidden="true">MA</span>
+                  <span class="shot-author-name"><i></i>Marcus Aurelius</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -476,15 +535,15 @@
           <!-- Bestsellers moved to dedicated /bestsellers 3D Gallery route -->
 
           <section class="lirea-bundles-section" id="lirea-bundles-section">
-            <div class="lirea-bundles-header">
-              <span class="lirea-bundles-badge">★ HIGH VALUE READER BUNDLES &bull; SAVE UP TO 67%</span>
+            <div class="lirea-bundles-header" data-fade-content>
+              <span class="lirea-bundles-badge">Reader bundles, save up to 67%</span>
               <h2 class="lirea-bundles-title">Curated Master Packs for Deep Thinkers</h2>
               <p class="lirea-bundles-subtitle">Unlock 3 foundational masterworks in a single collection. Fully synced across your devices with offline access and Whispersync.</p>
             </div>
 
             <div class="lirea-bundles-grid">
               <!-- Bundle 1: Stoic Power Trilogy -->
-              <div class="lirea-bundle-card">
+              <div class="lirea-bundle-card" data-fade-content>
                 <div class="lirea-bundle-fan">
                   <img src="covers/meditations_master_edition.jpg" alt="Meditations" class="lirea-bundle-fan-cover fan-left" loading="lazy">
                   <img src="covers/bestseller-39.jpg" alt="Enchiridion" class="lirea-bundle-fan-cover fan-center" loading="lazy">
@@ -507,7 +566,7 @@
               </div>
 
               <!-- Bundle 2: The Art of Strategy & Power -->
-              <div class="lirea-bundle-card">
+              <div class="lirea-bundle-card" data-fade-content>
                 <div class="lirea-bundle-fan">
                   <img src="covers/bestseller-78.svg" alt="The Art of War" class="lirea-bundle-fan-cover fan-left" loading="lazy">
                   <img src="covers/bestseller-80.jpg" alt="The Prince" class="lirea-bundle-fan-cover fan-center" loading="lazy">
@@ -530,7 +589,7 @@
               </div>
 
               <!-- Bundle 3: Wealth & Mindset Mastery -->
-              <div class="lirea-bundle-card">
+              <div class="lirea-bundle-card" data-fade-content>
                 <div class="lirea-bundle-fan">
                   <img src="covers/psychology-of-money.jpg" alt="The Psychology of Money" class="lirea-bundle-fan-cover fan-left" loading="lazy">
                   <img src="covers/rich-dad-poor-dad.jpg" alt="Rich Dad Poor Dad" class="lirea-bundle-fan-cover fan-center" loading="lazy">
@@ -558,7 +617,7 @@
           <section class="lirea-ecom-section" id="ph-free-books-section">
             <div class="lirea-ecom-section-header">
               <div class="lirea-ecom-header-left">
-                <span class="lirea-ecom-section-eyebrow">🌿 100% FREE EDITIONS &bull; ZERO SUBSCRIPTION</span>
+                <span class="lirea-ecom-section-eyebrow">Free editions, no subscription</span>
                 <h2 class="lirea-ecom-section-title">Top Free Books</h2>
               </div>
               <button type="button" class="lirea-ecom-view-all" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?tier=free';">
@@ -1101,6 +1160,7 @@
 
       
 
+    
     </main>
   </div>
 

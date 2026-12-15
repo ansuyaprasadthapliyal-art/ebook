@@ -20,6 +20,18 @@
   --fbk-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+[data-app-theme="obsidian-slate"] {
+  --fbk-white: #1e1e1e;
+  --fbk-cream: #111111;
+  --fbk-cream-light: #1a1a1a;
+  --fbk-pearl-200: #262626;
+  --fbk-gray-light: #202020;
+  --fbk-ink: #f5f5f5;
+  --fbk-ink-secondary: #a6a6a6;
+  --fbk-ink-muted: #8a8a8a;
+  --fbk-border: #383838;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }

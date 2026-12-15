@@ -1716,8 +1716,8 @@ let readerSettings = loadJSON(STORAGE_KEYS.settings, {
   lighting: 'daylight',
   brightness: 100
 });
-let websiteTheme = 'paper-haven';
-try { localStorage.setItem(STORAGE_KEYS.websiteTheme, 'paper-haven'); } catch (e) {}
+let websiteTheme = 'obsidian-slate';
+try { localStorage.setItem(STORAGE_KEYS.websiteTheme, 'obsidian-slate'); } catch (e) {}
 
 let deviceId = getOrCreateDeviceId();
 let accountsDb = loadJSON(STORAGE_KEYS.accountsDb, {});
@@ -9637,10 +9637,10 @@ if (typeof window !== 'undefined') {
 }
 
 function applyWebsiteTheme() {
-  websiteTheme = 'paper-haven';
-  document.documentElement.setAttribute('data-app-theme', 'paper-haven');
-  try { localStorage.setItem('lirea_website_theme_v1', 'paper-haven'); } catch(e) {}
-  try { localStorage.setItem('lirea_theme', 'paper-haven'); } catch(e) {}
+  websiteTheme = 'obsidian-slate';
+  document.documentElement.setAttribute('data-app-theme', 'obsidian-slate');
+  try { localStorage.setItem('lirea_website_theme_v1', 'obsidian-slate'); } catch(e) {}
+  try { localStorage.setItem('lirea_theme', 'obsidian-slate'); } catch(e) {}
 }
 
 function escapeHTML(str) {

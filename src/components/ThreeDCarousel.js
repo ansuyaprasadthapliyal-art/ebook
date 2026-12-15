@@ -33,7 +33,7 @@ export class ThreeDBookCarousel {
 
     this.dragSpeed = options.dragSpeed ?? 1.6;
     this.momentum = options.momentum ?? 0.92;
-    this.autoplaySpeed = options.autoplaySpeed ?? 0.55;
+    this.autoplaySpeed = options.autoplaySpeed ?? 0;
     this.snapToCenter = options.snapToCenter ?? true;
 
     this.lightIntensity = options.lightIntensity ?? 1.2;
