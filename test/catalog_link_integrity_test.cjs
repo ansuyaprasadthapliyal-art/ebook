@@ -83,18 +83,22 @@ testCases.forEach(tc => {
   console.log(`✓ Both "${tc.slug}" and "${tc.legacyId}" -> "${tc.expectedTitle}"`);
 });
 
-// TEST 3: Index.html Static Card Integrity
-console.log('\n--- Test 3: Static Cards in index.html ---');
+// TEST 3: Static Card Integrity (cards live in app-shell.html, mounted by index.html)
+console.log('\n--- Test 3: Static Cards in app-shell.html ---');
 const indexHtml = fs.readFileSync('index.html', 'utf8');
+const appShellHtml = fs.readFileSync('public/app-shell.html', 'utf8');
+
+assert(indexHtml.includes("fetch('/app-shell.html')"), 'index.html must mount app-shell.html');
+console.log('✓ index.html mounts /app-shell.html');
 
 // Ensure pdp_catalog_micro.js is loaded
-assert(indexHtml.includes('/books/pdp_catalog_micro.js'), 'index.html must load /books/pdp_catalog_micro.js');
-console.log('✓ index.html includes /books/pdp_catalog_micro.js');
+assert(appShellHtml.includes('/books/pdp_catalog_micro.js'), 'app-shell.html must load /books/pdp_catalog_micro.js');
+console.log('✓ app-shell.html includes /books/pdp_catalog_micro.js');
 
 // Ensure Card 10 (Jekyll) does NOT have bestseller-102
 const card10Regex = /<!-- Free Book 5: Dr\. Jekyll and Mr\. Hyde -->\s*<div class="lirea-ecom-card group" data-book-id="([^"]+)"/;
-const matchCard10 = indexHtml.match(card10Regex);
-assert(matchCard10, 'Card 10 for Dr. Jekyll must exist in index.html');
+const matchCard10 = appShellHtml.match(card10Regex);
+assert(matchCard10, 'Card 10 for Dr. Jekyll must exist in app-shell.html');
 assert(matchCard10[1] !== 'bestseller-102', `Card 10 must NOT use bestseller-102! Found: ${matchCard10[1]}`);
 assert(matchCard10[1] === 'dr-jekyll-and-mr-hyde', `Card 10 must use dr-jekyll-and-mr-hyde, found: ${matchCard10[1]}`);
 console.log(`✓ Card 10 correctly uses data-book-id="${matchCard10[1]}"`);
