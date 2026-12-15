@@ -23,8 +23,30 @@ const loadMain = async () => {
       if (!runLateDcl(type, fn)) return origWinAdd(type, fn, opts);
     };
   }
+  initLenis();
   return import('./main.js');
 };
+
+let lenisStarted = false;
+async function initLenis() {
+  if (lenisStarted || typeof window === 'undefined') return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  lenisStarted = true;
+  try {
+    const { default: Lenis } = await import('lenis');
+    const lenis = new Lenis({ lerp: 0.1 });
+    window.__lireaLenis = lenis;
+    const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    document.querySelectorAll('#cart-drawer, #reader-view, .lirea-reader-overlay').forEach(el => el.setAttribute('data-lenis-prevent', ''));
+    const syncLock = () => {
+      if (document.documentElement.classList.contains('lirea-locked-out')) lenis.stop();
+      else lenis.start();
+    };
+    syncLock();
+    new MutationObserver(syncLock).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+}
 
 function hasOAuthCallback() {
   try {
