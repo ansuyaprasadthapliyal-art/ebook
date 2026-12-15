@@ -30009,9 +30009,9 @@ html.lirea-locked-out #lirea-auth-close-btn {
 }
 
 .lirea-bundle-name {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  font-weight: 600;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
   color: #0f172a;
   margin: 0 0 0.35rem 0;
   line-height: 1.25;
