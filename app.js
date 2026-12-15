@@ -442,7 +442,7 @@ function finishIntro(instant = false) {
     }, 600);
   }
 
-  if (authenticated || window.__lireaBestsellersQueryMode || document.documentElement.classList.contains('lirea-bestsellers-active')) {
+  if (authenticated || window.__lireaBestsellersQueryMode || window.__lireaBrowseMode || document.documentElement.classList.contains('lirea-bestsellers-active')) {
     document.documentElement.classList.remove('unauthenticated', 'lirea-locked-out');
     document.body.classList.remove('unauthenticated', 'lirea-locked-out');
     if (mainSite) {
@@ -2407,7 +2407,7 @@ function maybeShowGoogleAuthAfterIntro() {
 
 function enforceMandatoryAuthCheck() {
   const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
-  const isAuthed = Boolean(activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local' && activeUser.email.includes('@'));
+  const isAuthed = Boolean((activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local' && activeUser.email.includes('@')) || (typeof window !== 'undefined' && window.__lireaBrowseMode));
   if (isAuthed) {
     document.documentElement.classList.remove('unauthenticated', 'lirea-locked-out');
     document.body.classList.remove('unauthenticated', 'lirea-locked-out');

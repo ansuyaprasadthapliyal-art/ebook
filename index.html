@@ -70,10 +70,10 @@
           }
         }
         if (!isAuthed) {
-          document.documentElement.classList.add('lirea-locked-out', 'unauthenticated');
+          window.__lireaBrowseMode = true;
         }
       } catch (err) {
-        document.documentElement.classList.add('lirea-locked-out', 'unauthenticated');
+        window.__lireaBrowseMode = true;
       }
     })();
   </script>
