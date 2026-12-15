@@ -151,32 +151,15 @@ export function initHomeCategories() {
 
     return `
       <div class="lirea-ecom-card group" data-book-id="${targetSlug}" data-preview-enc="${previewData}" onclick="if (window.__lireaNavigateFromEnc) window.__lireaNavigateFromEnc(this); else window.location.href='/book.html?id=' + encodeURIComponent('${targetSlug}');">
-        <div class="lirea-ecom-card-badge ${isFree ? 'lirea-ecom-badge-free' : 'lirea-ecom-badge-discount'}" style="${badgeStyle}">
-          ${b.badge}
-        </div>
         <div class="lirea-ecom-cover-container">
           <img src="${b.cover}" alt="${b.title}" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='/covers/cover-fallback.svg'" />
         </div>
         <div class="lirea-ecom-card-info">
-          <span class="lirea-ecom-category-label">${b.category}</span>
           <h3 class="lirea-ecom-book-title" title="${b.title}">${b.title}</h3>
-          <p class="lirea-ecom-book-author">${b.author}</p>
-          <div class="lirea-ecom-rating-row">
-            <span class="lirea-ecom-stars">★★★★★</span>
-            <span class="lirea-ecom-rating-num">${b.rating}</span>
-            <span class="lirea-ecom-reviews-num">(${b.reviews})</span>
-          </div>
-          <div class="lirea-ecom-price-row">
-            <div class="lirea-ecom-price-group">
-              <span class="lirea-ecom-price-current" style="${priceCurrentStyle}">${b.priceCurrent}</span>
-              ${b.priceOrig ? `<span class="lirea-ecom-price-orig">${b.priceOrig}</span>` : ''}
-            </div>
-            ${b.savePill ? `<span class="lirea-ecom-save-pill" style="${savePillStyle}">${b.savePill}</span>` : ''}
-          </div>
           ${isFree ? `
             <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function'){try{var _fl=JSON.parse(localStorage.getItem('lirea_purchased_books_v1')||'[]');if(Array.isArray(_fl)&&!_fl.includes('${targetSlug}')){_fl.push('${targetSlug}');localStorage.setItem('lirea_purchased_books_v1',JSON.stringify(_fl));}}catch(_){}if(window.__lireaSupabase&&typeof window.__lireaSupabase.rpc==='function'){window.__lireaSupabase.rpc('unlock_free_book',{p_book_id:'${targetSlug}'}).catch(function(){});}openBookInReader('${targetSlug}',1);}else{window.location.href='/?book=' + encodeURIComponent('${targetSlug}');}">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-              <span>Read Free</span>
+              <span>Read free</span>
             </button>
           ` : `
             <div class="lirea-ecom-btn-row">

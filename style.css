@@ -29873,11 +29873,12 @@ html.lirea-locked-out #lirea-auth-close-btn {
 
 .lirea-bundles-title {
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 2.2rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 600;
   color: #0f172a;
   margin: 0 0 0.5rem 0;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 [data-app-theme="midnight-nebula"] .lirea-bundles-title,
@@ -30008,11 +30009,12 @@ html.lirea-locked-out #lirea-auth-close-btn {
 
 .lirea-bundle-name {
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.3rem;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
   font-weight: 600;
   color: #0f172a;
   margin: 0 0 0.35rem 0;
   line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 [data-app-theme="midnight-nebula"] .lirea-bundle-name,
