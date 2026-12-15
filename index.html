@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-app-theme="paper-haven">
+<html lang="en" data-app-theme="obsidian-slate">
 <head>
   <script>
     // Liréa Zero-Disruption Live Update & ChunkLoadError Recovery
@@ -87,10 +87,10 @@
           }
         }
         if (!isAuthed) {
-          document.documentElement.classList.add('lirea-locked-out', 'unauthenticated');
+          window.__lireaBrowseMode = true;
         }
       } catch (err) {
-        document.documentElement.classList.add('lirea-locked-out', 'unauthenticated');
+        window.__lireaBrowseMode = true;
       }
     })();
   </script>
@@ -457,7 +457,7 @@
     window.__lireaEnsureStoreCss = function() {
       if (window.__lireaStoreCssLoaded) return;
       window.__lireaStoreCssLoaded = true;
-      ['https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap', '/style.css?v=mwqnwur8', '/styles/tactile-ui.css'].forEach(function(h) {
+      ['https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap', '/style.css?v=mwqnwur11', '/gooey-nav.css?v=21', '/styles/tactile-ui.css'].forEach(function(h) {
         var l = document.createElement('link');
         l.rel = 'stylesheet';
         l.href = h;
@@ -469,7 +469,8 @@
     }
   </script>
   <noscript>
-    <link rel="stylesheet" href="/style.css?v=mwqnwur8">
+    <link rel="stylesheet" href="/style.css?v=mwqnwur11">
+    <link rel="stylesheet" href="/gooey-nav.css?v=21">
     <link rel="stylesheet" href="/styles/tactile-ui.css">
   </noscript>
 
@@ -585,7 +586,7 @@
 
       var c = window.__lireaVideo || { video: 'videos/laptop/scene-3-silk.mp4?v=4', poster: 'videos/posters/scene-3-silk.jpg' };
       v.poster = c.poster;
-      v.src = c.video;
+      if (window.requestIdleCallback) { window.requestIdleCallback(function () { if (!(container && container.style.display === 'none')) v.src = c.video; }, { timeout: 2500 }); } else { setTimeout(function () { if (!(container && container.style.display === 'none')) v.src = c.video; }, 1200); }
 
       document.body.classList.add('intro-playing');
 
@@ -763,6 +764,9 @@
       window.__lireaMountAppShell();
     }
   </script>
+  <script src="/fade-content.js?v=1" defer></script>
+  <script src="/sticker-footer.js?v=1" defer></script>
+  <script src="/gooey-nav.js?v=3" defer></script>
   <script type="module" src="/src/boot.js"></script>
 
   <script>

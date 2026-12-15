@@ -442,7 +442,7 @@ function finishIntro(instant = false) {
     }, 600);
   }
 
-  if (authenticated || window.__lireaBestsellersQueryMode || document.documentElement.classList.contains('lirea-bestsellers-active')) {
+  if (authenticated || window.__lireaBestsellersQueryMode || window.__lireaBrowseMode || document.documentElement.classList.contains('lirea-bestsellers-active')) {
     document.documentElement.classList.remove('unauthenticated', 'lirea-locked-out');
     document.body.classList.remove('unauthenticated', 'lirea-locked-out');
     if (mainSite) {
@@ -1716,8 +1716,8 @@ let readerSettings = loadJSON(STORAGE_KEYS.settings, {
   lighting: 'daylight',
   brightness: 100
 });
-let websiteTheme = 'paper-haven';
-try { localStorage.setItem(STORAGE_KEYS.websiteTheme, 'paper-haven'); } catch (e) {}
+let websiteTheme = 'obsidian-slate';
+try { localStorage.setItem(STORAGE_KEYS.websiteTheme, 'obsidian-slate'); } catch (e) {}
 
 let deviceId = getOrCreateDeviceId();
 let accountsDb = loadJSON(STORAGE_KEYS.accountsDb, {});
@@ -2407,7 +2407,7 @@ function maybeShowGoogleAuthAfterIntro() {
 
 function enforceMandatoryAuthCheck() {
   const activeUser = (typeof window !== 'undefined' && window.__lireaGoogleAuth && window.__lireaGoogleAuth.currentUser) || currentUser;
-  const isAuthed = Boolean(activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local' && activeUser.email.includes('@'));
+  const isAuthed = Boolean((activeUser && activeUser.email && activeUser.email !== 'reader@lirea.local' && activeUser.email.includes('@')) || (typeof window !== 'undefined' && window.__lireaBrowseMode));
   if (isAuthed) {
     document.documentElement.classList.remove('unauthenticated', 'lirea-locked-out');
     document.body.classList.remove('unauthenticated', 'lirea-locked-out');
@@ -9637,10 +9637,10 @@ if (typeof window !== 'undefined') {
 }
 
 function applyWebsiteTheme() {
-  websiteTheme = 'paper-haven';
-  document.documentElement.setAttribute('data-app-theme', 'paper-haven');
-  try { localStorage.setItem('lirea_website_theme_v1', 'paper-haven'); } catch(e) {}
-  try { localStorage.setItem('lirea_theme', 'paper-haven'); } catch(e) {}
+  websiteTheme = 'obsidian-slate';
+  document.documentElement.setAttribute('data-app-theme', 'obsidian-slate');
+  try { localStorage.setItem('lirea_website_theme_v1', 'obsidian-slate'); } catch(e) {}
+  try { localStorage.setItem('lirea_theme', 'obsidian-slate'); } catch(e) {}
 }
 
 function escapeHTML(str) {

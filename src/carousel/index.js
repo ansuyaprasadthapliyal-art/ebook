@@ -30,8 +30,8 @@ export function init3DBookCarousel() {
       author: 'F. Scott Fitzgerald',
       tier: 'paid',
       tierLabel: 'Classic Masterpiece',
-      coverUrl: '/covers/book-paid-5.jpg',
-      fallbackCoverUrl: '/covers/book-paid-5.jpg',
+      coverUrl: '/covers/great-gatsby.jpg',
+      fallbackCoverUrl: '/covers/great-gatsby.jpg',
       description: 'A lavish portrait of the Jazz Age, obsessed love, and the elusive nature of the American Dream.'
     },
     {
@@ -41,8 +41,8 @@ export function init3DBookCarousel() {
       author: 'Napoleon Hill',
       tier: 'paid',
       tierLabel: 'Collector Edition',
-      coverUrl: '/covers/book-paid-2.jpg',
-      fallbackCoverUrl: '/covers/book-paid-2.jpg',
+      coverUrl: '/covers/think-and-grow-rich.jpg',
+      fallbackCoverUrl: '/covers/think-and-grow-rich.jpg',
       description: 'The landmark philosophy of individual achievement and wealth consciousness synthesized from 500 titans of industry.'
     },
     {
@@ -74,8 +74,8 @@ export function init3DBookCarousel() {
       author: 'George S. Clason',
       tier: 'paid',
       tierLabel: 'Timeless Wealth',
-      coverUrl: '/covers/book-paid-4.jpg',
-      fallbackCoverUrl: '/covers/book-paid-4.jpg',
+      coverUrl: '/covers/richest-man-in-babylon.jpg',
+      fallbackCoverUrl: '/covers/richest-man-in-babylon.jpg',
       description: 'Ancient Babylonian financial parables providing timeless principles of acquiring, compounding, and safeguarding wealth.'
     },
     {
@@ -107,8 +107,8 @@ export function init3DBookCarousel() {
       author: 'H. G. Wells',
       tier: 'free',
       tierLabel: 'Sci-Fi Benchmark',
-      coverUrl: '/covers/book-free-12.jpg',
-      fallbackCoverUrl: '/covers/book-free-12.jpg',
+      coverUrl: '/covers/time-machine.jpg',
+      fallbackCoverUrl: '/covers/time-machine.jpg',
       description: 'The pioneering journey into the distant year 802,701 AD exploring the evolution and fate of human civilization.'
     },
     {
@@ -129,8 +129,8 @@ export function init3DBookCarousel() {
       author: 'Edwin Arnold / Vyasa',
       tier: 'free',
       tierLabel: 'Sacred Philosophy',
-      coverUrl: '/covers/book-free-68.jpg',
-      fallbackCoverUrl: '/covers/book-free-68.jpg',
+      coverUrl: '/covers/bhagavad-gita.jpg',
+      fallbackCoverUrl: '/covers/bhagavad-gita.jpg',
       description: 'The timeless spiritual dialogue on duty, dharma, devotion, and the nature of selfless action.'
     },
     {
@@ -140,8 +140,8 @@ export function init3DBookCarousel() {
       author: 'James Allen',
       tier: 'paid',
       tierLabel: 'Mindset Masterpiece',
-      coverUrl: '/covers/book-paid-3.jpg',
-      fallbackCoverUrl: '/covers/book-paid-3.jpg',
+      coverUrl: '/covers/as-a-man-thinketh.jpg',
+      fallbackCoverUrl: '/covers/as-a-man-thinketh.jpg',
       description: 'The inspirational guide to cultivating noble thoughts, personal mastery, and inner power.'
     },
     {
@@ -249,7 +249,7 @@ export function init3DBookCarousel() {
     tiltAngle: 2,
     dragSpeed: 1.6,
     momentum: 0.92,
-    autoplaySpeed: 0.55,
+    autoplaySpeed: 0,
     snapToCenter: true,
     lightIntensity: 1.2,
     shadowOpacity: 0.65,

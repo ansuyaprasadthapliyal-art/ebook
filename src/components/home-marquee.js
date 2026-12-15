@@ -3,6 +3,8 @@ import catalog from '../admin/real_books_catalog.json';
 function getRealJpgBooks() {
   const seen = new Set();
   return catalog.filter((book) => {
+    if (book.id === 'bestseller-299' || book.id === 'book-free-10') return false;
+    if (/benjamin franklin/i.test(book.title || '')) return false;
     const cover = book.coverUrl || book.cover || '';
     if (!cover.startsWith('/covers/')) return false;
     if (!/\.(jpg|jpeg|png|webp)$/i.test(cover)) return false;

@@ -147,7 +147,7 @@ export class BestsellerShowcaseController {
         origPrice: '₹199',
         rating: '5.0',
         reviews: '4,560',
-        coverUrl: '/covers/book-free-10.jpg',
+        coverUrl: '/covers/richest-man-in-babylon.jpg',
         description: 'The legendary parables of ancient Babylon illuminating the timeless laws of building enduring prosperity.'
       },
       {

@@ -360,6 +360,7 @@ let appliedPromoCode = "";
 export function openCartDrawer() {
   const modal = document.getElementById('lirea-digital-cart-modal');
   if (!modal) return;
+  modal.removeAttribute('inert');
   modal.style.display = 'flex';
   setTimeout(() => {
     modal.classList.add('open');
@@ -372,6 +373,7 @@ export function closeCartDrawer() {
   const modal = document.getElementById('lirea-digital-cart-modal');
   if (modal) {
     modal.classList.remove('open');
+    modal.setAttribute('inert', '');
     modal.setAttribute('aria-hidden', 'true');
     setTimeout(() => {
       modal.style.display = 'none';

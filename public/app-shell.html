@@ -25,14 +25,6 @@
           <span class="nav-badge" id="nav-home-badge" style="display:none;">0</span>
         </button>
 
-        <button class="nav-item" data-nav-mode="paid" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-          </svg>
-          <span>Shop</span>
-          <span class="nav-badge" id="nav-paid-badge">50</span>
-        </button>
 
         <button class="nav-item" data-nav-mode="admin" id="sidebar-admin-btn" type="button">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -109,35 +101,20 @@
            ======================================================== -->
       <header class="ph-navbar dribbble-navbar">
         <div class="ph-navbar-inner">
-          <!-- Left: Brand -->
-          <div class="ph-navbar-brand-wrap">
-            <a href="/" class="ph-brand" data-nav-mode="home" aria-label="Liréa Books Home">
-              <img src="/logo-seal-sm.webp" alt="Liréa Books Logo" class="ph-brand-logo">
-              <span class="ph-brand-text">Liréa Books</span>
-            </a>
-          </div>
+          <!-- Left: Brand mark only -->
+          <a href="/" class="ph-brand" data-nav-mode="home" aria-label="Liréa Books Home">
+            <img src="/logo-seal-sm.webp" alt="" class="ph-brand-logo">
+          </a>
 
-          <!-- Section 1, 2, 3: Browse Categories, Bestsellers, My Library -->
-          <nav class="ph-nav-menu" aria-label="Main Navigation">
-                        <a href="categories.html" class="ph-nav-link" id="nav-categories-btn" title="Categories">Categories</a>
-            <button type="button" class="ph-nav-link" id="nav-bestsellers-btn" title="Bestsellers">Bestsellers</button>
-            <button type="button" class="ph-nav-link" id="nav-library-link-btn" title="My Library">
-              <span>My Library</span>
-            </button>
-          </nav>
-
-          <!-- Section 4: Search Bar -->
-          <div class="dribbble-search-wrap ph-search-wrap">
-            <input type="search" id="library-search" class="dribbble-search-input ph-search-input" placeholder="Search books, authors..." autocomplete="off" aria-label="Search books">
-            <button type="button" class="dribbble-search-btn" id="dribbble-search-submit-btn" aria-label="Search">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </button>
-            <div id="gpb-search-autocomplete" class="gpb-search-autocomplete" style="display:none;" aria-hidden="true">
-              <div id="gpb-search-suggest-list" class="gpb-search-suggest-list"></div>
-            </div>
+          <!-- Center: Gooey navigation -->
+          <div class="ph-center-cluster">
+            <svg class="gooey-defs" aria-hidden="true" focusable="false"><defs><filter id="gooey-goo" x="-60%" y="-160%" width="220%" height="420%"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" /><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -10" /></filter></defs></svg>
+            <nav class="gooey-nav" aria-label="Primary" data-gooey-nav>
+              <span class="gooey-layer" aria-hidden="true"><span class="gooey-pill"></span></span>
+              <a href="/" class="gooey-link ph-nav-link" data-gooey-item aria-current="page">Home</a>
+              <button type="button" class="gooey-link ph-nav-link" id="nav-bestsellers-btn" title="Bestsellers" data-gooey-item>Bestsellers</button>
+              <button type="button" class="gooey-link ph-nav-link" id="nav-library-link-btn" title="My Library" data-gooey-item><span>My Library</span></button>
+            </nav>
           </div>
 
           <!-- Section 5 & 6: Cart & Profile (with Notification Bell) -->
@@ -432,41 +409,100 @@
              16:9 RESPONSIVE HERO SECTION (DESKTOP, TABLET & FOLDABLE LANDSCAPE)
              Anime/Webtoon Reader Arising + Scattered Letter Assembly
              ======================================================== -->
-                                <section class="lirea-desktop-hero-16-9" id="lirea-desktop-hero-16-9" aria-label="Featured Hero Showcase">
-          <div class="lirea-hero-stage-16-9">
-            <!-- Center Column: Kinetic Typography & Search Bar -->
-            <div class="lirea-hero-header-wrap">
-              <!-- Staggered Scattered Typography -->
-              <h1 class="lirea-hero-headline" id="lirea-hero-headline" aria-label="MODERN STORIES FOR MODERN LIVES">
-                <div class="lirea-headline-line line-1">
-                  <span class="lirea-word gold">MODERN</span>
-                  <span class="lirea-word navy">STORIES</span>
-                  <span class="lirea-word navy">FOR</span>
-                </div>
-                <div class="lirea-headline-line line-2">
-                  <span class="lirea-word gold">MODERN</span>
-                  <span class="lirea-word navy">LIVES</span>
-                </div>
-              </h1>
+        <section class="shot-section" aria-label="Featured books">
+          <div class="shot-inner">
+            <h1 class="shot-wordmark" aria-label="Read books on Liréa">
+              <span aria-hidden="true">B</span>
+              <span class="shot-o" aria-hidden="true">O<span class="shot-dots"><i class="shot-dot-blue"></i><i class="shot-dot-pink"></i></span></span>
+              <span class="shot-spines" aria-hidden="true">
+                <span style="--spine:#8e2f26;--ink:#f5e6d3">Pride and Prejudice</span>
+                <span style="--spine:#1f3a5f;--ink:#f2d38b">The Great Gatsby</span>
+                <span style="--spine:#27604a;--ink:#eaf2e4">The Time Machine</span>
+                <span style="--spine:#5b2333;--ink:#e8c75d">Meditations</span>
+                <span style="--spine:#e8dcc3;--ink:#5b4632">Sense and Sensibility</span>
+              </span>
+              <span aria-hidden="true">O</span><span aria-hidden="true">K</span>
+            </h1>
+            <div class="shot-rule" aria-hidden="true"><span></span></div>
 
-              <!-- Interactive Search Bar -->
-              <form class="lirea-hero-search-bar" id="lirea-hero-search-form" onsubmit="event.preventDefault(); window.__lireaHeroSearchSubmit &amp;&amp; window.__lireaHeroSearchSubmit();">
-                <div class="lirea-search-icon-wrap" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                  </svg>
-                </div>
-                <input type="text" id="lirea-hero-search-input" class="lirea-hero-search-input" placeholder="I am looking for..." autocomplete="off" aria-label="Search catalog" />
-                <button type="submit" id="lirea-hero-search-btn" class="lirea-hero-search-btn">
-                  READ NOW
-                </button>
-              </form>
+            <div class="shot-cats">
+              <a class="shot-cat-card" href="/categories.html?category=classics" data-fade-content>
+                <span class="shot-book3d"><img src="/covers/pride-and-prejudice.jpg" alt="Pride and Prejudice cover"></span>
+                <span class="shot-cat-label"><i class="shot-dot-pink"></i>Classics</span>
+              </a>
+              <a class="shot-cat-card" href="/categories.html?category=philosophy" data-fade-content>
+                <span class="shot-book3d"><img src="/covers/crime-and-punishment.jpg" alt="Crime and Punishment cover"></span>
+                <span class="shot-cat-label"><i class="shot-dot-amber"></i>Philosophy</span>
+              </a>
+              <a class="shot-cat-card" href="/categories.html?category=strategy" data-fade-content>
+                <span class="shot-book3d"><img src="/covers/zero-to-one.jpg" alt="Zero to One cover"></span>
+                <span class="shot-cat-label"><i class="shot-dot-pink"></i>Strategy &amp; War</span>
+              </a>
             </div>
 
-            <!-- Central 3D Interactive Book Carousel -->
-            <div class="lirea-3d-stage-wrapper">
-              <div id="lirea-3d-carousel-stage" class="lirea-3d-carousel-stage" tabindex="0" role="region" aria-label="Interactive 3D Book Gallery"></div>
+            <div class="shot-manifesto" data-fade-content>
+              <h2>We believe one book can change the direction of a life.</h2>
+              <div>
+                <p>Liréa keeps free classics and focus books on one shelf, ready to open in your browser.</p>
+                <p>Every edition syncs to your library, so the page you left is waiting on any device.</p>
+                <a href="#ph-free-books-section">See free books</a>
+              </div>
+            </div>
+
+            <div class="shot-products">
+              <a class="shot-product" href="/book.html?id=bestseller-105" data-fade-content>
+                <span class="shot-book3d"><img src="/covers/pride-and-prejudice.jpg" alt="Pride and Prejudice cover"></span>
+                <span class="shot-prod-title">Pride and Prejudice</span>
+                <span class="shot-prod-price">Free</span>
+              </a>
+              <a class="shot-product" href="/book.html?id=bestseller-1" data-fade-content>
+                <span class="shot-book3d"><img src="/covers/great-gatsby.jpg" alt="The Great Gatsby cover"></span>
+                <span class="shot-prod-title">The Great Gatsby</span>
+                <span class="shot-prod-price">₹129</span>
+              </a>
+              <a class="shot-product" href="/book.html?id=bestseller-101" data-fade-content>
+                <span class="shot-book3d"><img src="/covers/ulysses.jpg" alt="Ulysses cover"></span>
+                <span class="shot-prod-title">Ulysses</span>
+                <span class="shot-prod-price">Free</span>
+              </a>
+              <a class="shot-product" href="/book.html?id=bestseller-76" data-fade-content>
+                <span class="shot-book3d"><img src="/covers/meditations-penguin.jpg" alt="Meditations cover"></span>
+                <span class="shot-prod-title">Meditations</span>
+                <span class="shot-prod-price">Free</span>
+              </a>
+            </div>
+
+            <nav class="shot-index" aria-label="Book categories">
+              <a class="shot-index-row is-active" href="/categories.html?category=classics"><span class="shot-arrow" aria-hidden="true">⟶</span>Classics</a>
+              <a class="shot-index-row" href="/categories.html?category=philosophy"><span class="shot-arrow" aria-hidden="true">⟶</span>Philosophy</a>
+              <a class="shot-index-row" href="/categories.html?category=psychology"><span class="shot-arrow" aria-hidden="true">⟶</span>Psychology</a>
+              <a class="shot-index-row" href="/categories.html?category=strategy"><span class="shot-arrow" aria-hidden="true">⟶</span>Strategy &amp; War</a>
+              <a class="shot-index-row" href="/categories.html?category=scifi"><span class="shot-arrow" aria-hidden="true">⟶</span>Sci-Fi &amp; Speculative</a>
+              <a class="shot-index-row" href="/categories.html?category=mythology"><span class="shot-arrow" aria-hidden="true">⟶</span>Epics &amp; Mythology</a>
+              <div class="shot-float" aria-hidden="true">
+                <img src="/covers/pride-and-prejudice.jpg" alt="">
+                <span class="shot-float-title">Pride and Prejudice</span>
+                <span class="shot-float-price">Free</span>
+              </div>
+            </nav>
+
+            <div class="shot-authors" data-fade-content>
+              <div>
+                <h2>Our authors: read anyone.</h2>
+                <p>Liréa gathers public domain classics and modern focus writing in one quiet shelf.</p>
+                <p>Open a book in seconds. No account needed for free editions.</p>
+                <a href="/about.html">How Lireá works</a>
+              </div>
+              <div class="shot-author-cards">
+                <a class="shot-author-card" href="/book.html?id=bestseller-105">
+                  <span class="shot-monogram" aria-hidden="true">JA</span>
+                  <span class="shot-author-name"><i></i>Jane Austen</span>
+                </a>
+                <a class="shot-author-card" href="/book.html?id=bestseller-76">
+                  <span class="shot-monogram" aria-hidden="true">MA</span>
+                  <span class="shot-author-name"><i></i>Marcus Aurelius</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -489,60 +525,6 @@
 
         <div id="lirea-ecommerce-store" class="lirea-ecommerce-store max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20">
 
-          <!-- 1. Quick Category Nav Strip (Pill Filters) -->
-          <div class="lirea-ecom-cat-strip">
-            <div class="lirea-ecom-cat-scroll" id="lirea-ecom-cat-pills">
-              <button type="button" class="lirea-ecom-pill active" onclick="if(window.switchNavMode) window.switchNavMode('all');">✨ All Books</button>
-              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-free-books-section')?.scrollIntoView({behavior:'smooth'});">🌿 Top Free (350+)</button>
-              <button type="button" class="lirea-ecom-pill" onclick="document.getElementById('ph-deals-section')?.scrollIntoView({behavior:'smooth'});">🔥 Best Deals</button>
-              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/categories.html?category=philosophy';">📜 Philosophy &amp; Stoicism</button>
-              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/categories.html?category=psychology';">🧠 Psychology &amp; Focus</button>
-              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/categories.html?category=classics';">🏛️ Classic Literature</button>
-              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/categories.html?category=strategy';">⚔️ Strategy &amp; Power</button>
-              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/categories.html?category=scifi';">🌌 Sci-Fi &amp; Speculative</button>
-              <button type="button" class="lirea-ecom-pill" onclick="window.location.href='/categories.html?category=mythology';">⚡ Epics &amp; Mythology</button>
-            </div>
-          </div>
-
-          <!-- 2. Hero Promotional Banner Card (Figma MegaMart Dark Curved Banner) -->
-          <div class="lirea-ecom-hero-banner">
-            <div class="lirea-ecom-hero-bg-glow"></div>
-            <div class="lirea-ecom-hero-content">
-              <span class="lirea-ecom-hero-badge">★ CURATED MASTER EDITIONS &bull; UP TO 70% OFF</span>
-              <h2 class="lirea-ecom-hero-heading">READ ANYWHERE.<br>ZERO DISTRACTIONS.</h2>
-              <p class="lirea-ecom-hero-sub">Over 350+ legal editions, philosophy treatises, and premier founder releases. Read completely free or grab premier masterworks with Whispersync offline sync.</p>
-              <div class="lirea-ecom-hero-actions">
-                <button type="button" class="lirea-ecom-hero-btn-primary" onclick="if(typeof openBookInReader==='function')openBookInReader('the-attention-advantage');">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                  <span>Start Reading Free</span>
-                </button>
-                <button type="button" class="lirea-ecom-hero-btn-secondary" onclick="document.getElementById('ph-deals-section')?.scrollIntoView({behavior:'smooth'});">
-                  <span>Explore Collection Deals</span>
-                </button>
-              </div>
-              <div class="lirea-ecom-hero-dots">
-                <span class="dot active"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-              </div>
-            </div>
-            <div class="lirea-ecom-hero-visual">
-              <div class="lirea-ecom-book-showcase">
-                <div class="lirea-ecom-book-stack back-left">
-                  <img src="covers/book-paid-15.jpg" alt="Meditations" onerror="this.src='covers/cover-fallback.svg'">
-                </div>
-                <div class="lirea-ecom-book-stack center-main">
-                  <img src="covers/book-paid-15.jpg" alt="Meditations" onerror="this.src='covers/cover-fallback.svg'">
-                  <div class="lirea-ecom-book-tag">★ PREMIER EDITION</div>
-                </div>
-                <div class="lirea-ecom-book-stack back-right">
-                  <img src="covers/book-free-9.jpg" alt="The Art of War" onerror="this.src='covers/cover-fallback.svg'">
-                </div>
-              </div>
-            </div>
-          </div>
-
           <!-- Deals / Bestsellers moved to /bestsellers 3D Gallery -->
 
           <!-- 4. SHOP FROM TOP CATEGORIES (Figma MegaMart Circular Category Badges) -->
@@ -553,24 +535,22 @@
           <!-- Bestsellers moved to dedicated /bestsellers 3D Gallery route -->
 
           <section class="lirea-bundles-section" id="lirea-bundles-section">
-            <div class="lirea-bundles-header">
-              <span class="lirea-bundles-badge">★ HIGH VALUE READER BUNDLES &bull; SAVE UP TO 67%</span>
+            <div class="lirea-bundles-header" data-fade-content>
+
               <h2 class="lirea-bundles-title">Curated Master Packs for Deep Thinkers</h2>
               <p class="lirea-bundles-subtitle">Unlock 3 foundational masterworks in a single collection. Fully synced across your devices with offline access and Whispersync.</p>
             </div>
 
             <div class="lirea-bundles-grid">
               <!-- Bundle 1: Stoic Power Trilogy -->
-              <div class="lirea-bundle-card">
+              <div class="lirea-bundle-card" data-fade-content>
                 <div class="lirea-bundle-fan">
-                  <img src="covers/meditations.jpg" alt="Meditations" class="lirea-bundle-fan-cover fan-left" loading="lazy">
-                  <img src="covers/book-paid-15.jpg" alt="Stoic Wisdom" class="lirea-bundle-fan-cover fan-center" loading="lazy">
-                  <img src="covers/book-free-11.jpg" alt="Letters from a Stoic" class="lirea-bundle-fan-cover fan-right" loading="lazy">
+                  <img src="covers/meditations_master_edition.jpg" alt="Meditations" class="lirea-bundle-fan-cover fan-left" loading="lazy">
+                  <img src="covers/bestseller-39.jpg" alt="Enchiridion" class="lirea-bundle-fan-cover fan-center" loading="lazy">
+                  <img src="covers/bestseller-40.jpg" alt="Letters from a Stoic" class="lirea-bundle-fan-cover fan-right" loading="lazy">
                 </div>
                 <div class="lirea-bundle-meta">
-                  <span class="lirea-bundle-tag">Resilience & Inner Calm</span>
                   <h3 class="lirea-bundle-name">The Stoic Mastery Trilogy</h3>
-                  <p class="lirea-bundle-desc">Marcus Aurelius' <em>Meditations</em>, Epictetus' <em>Enchiridion</em>, and Seneca's timeless moral letters. Unshakeable mental clarity in chaotic times.</p>
                   <div class="lirea-bundle-pricing">
                     <span class="lirea-bundle-price">₹199</span>
                     <span class="lirea-bundle-orig-price">₹597</span>
@@ -578,22 +558,20 @@
                   </div>
                   <button type="button" class="lirea-bundle-btn" onclick="window.location.href='/book.html?id=meditations';">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                    <span>Unlock 3-Book Bundle</span>
+                    <span>Unlock Bundle</span>
                   </button>
                 </div>
               </div>
 
               <!-- Bundle 2: The Art of Strategy & Power -->
-              <div class="lirea-bundle-card">
+              <div class="lirea-bundle-card" data-fade-content>
                 <div class="lirea-bundle-fan">
-                  <img src="covers/book-free-9.jpg" alt="Art of War" class="lirea-bundle-fan-cover fan-left" loading="lazy">
-                  <img src="covers/book-paid-5.jpg" alt="The Prince" class="lirea-bundle-fan-cover fan-center" loading="lazy">
-                  <img src="covers/book-paid-4.jpg" alt="Five Rings" class="lirea-bundle-fan-cover fan-right" loading="lazy">
+                  <img src="covers/bestseller-78.svg" alt="The Art of War" class="lirea-bundle-fan-cover fan-left" loading="lazy">
+                  <img src="covers/bestseller-80.jpg" alt="The Prince" class="lirea-bundle-fan-cover fan-center" loading="lazy">
+                  <img src="covers/bestseller-81.jpg" alt="Book of Five Rings" class="lirea-bundle-fan-cover fan-right" loading="lazy">
                 </div>
                 <div class="lirea-bundle-meta">
-                  <span class="lirea-bundle-tag">Power & Leadership</span>
                   <h3 class="lirea-bundle-name">The Strategic Mind Pack</h3>
-                  <p class="lirea-bundle-desc">Sun Tzu's <em>The Art of War</em>, Machiavelli's <em>The Prince</em>, and Miyamoto Musashi's strategy treatise. The blueprints of tactical dominance.</p>
                   <div class="lirea-bundle-pricing">
                     <span class="lirea-bundle-price">₹199</span>
                     <span class="lirea-bundle-orig-price">₹597</span>
@@ -601,22 +579,20 @@
                   </div>
                   <button type="button" class="lirea-bundle-btn" onclick="window.location.href='/book.html?id=bestseller-47';">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                    <span>Unlock 3-Book Bundle</span>
+                    <span>Unlock Bundle</span>
                   </button>
                 </div>
               </div>
 
               <!-- Bundle 3: Wealth & Mindset Mastery -->
-              <div class="lirea-bundle-card">
+              <div class="lirea-bundle-card" data-fade-content>
                 <div class="lirea-bundle-fan">
-                  <img src="covers/book-paid-2.jpg" alt="Think and Grow Rich" class="lirea-bundle-fan-cover fan-left" loading="lazy">
-                  <img src="covers/the-attention-advantage.jpg" alt="Attention Advantage" class="lirea-bundle-fan-cover fan-center" loading="lazy">
-                  <img src="covers/book-paid-4.jpg" alt="Richest Man" class="lirea-bundle-fan-cover fan-right" loading="lazy">
+                  <img src="covers/psychology-of-money.jpg" alt="The Psychology of Money" class="lirea-bundle-fan-cover fan-left" loading="lazy">
+                  <img src="covers/rich-dad-poor-dad.jpg" alt="Rich Dad Poor Dad" class="lirea-bundle-fan-cover fan-center" loading="lazy">
+                  <img src="covers/intelligent-investor.jpg" alt="The Intelligent Investor" class="lirea-bundle-fan-cover fan-right" loading="lazy">
                 </div>
                 <div class="lirea-bundle-meta">
-                  <span class="lirea-bundle-tag">Wealth & High Focus</span>
                   <h3 class="lirea-bundle-name">Wealth & Focus Mastery</h3>
-                  <p class="lirea-bundle-desc">Napoleon Hill's <em>Think and Grow Rich</em>, <em>The Richest Man in Babylon</em>, and <em>The Attention Advantage</em>. Rewire your financial instincts.</p>
                   <div class="lirea-bundle-pricing">
                     <span class="lirea-bundle-price">₹199</span>
                     <span class="lirea-bundle-orig-price">₹597</span>
@@ -624,93 +600,10 @@
                   </div>
                   <button type="button" class="lirea-bundle-btn" onclick="window.location.href='/book.html?id=the-attention-advantage';">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                    <span>Unlock 3-Book Bundle</span>
+                    <span>Unlock Bundle</span>
                   </button>
                 </div>
               </div>
-            </div>
-          </section>
-
-          <section class="lirea-ecom-section">
-            <div class="lirea-ecom-section-header">
-              <div class="lirea-ecom-header-left">
-                <span class="lirea-ecom-section-eyebrow">🎯 CURATED COLLECTIONS</span><section class="lirea-ecom-section">
-            <div class="lirea-ecom-section-header">
-              <div class="lirea-ecom-header-left">
-                <span class="lirea-ecom-section-eyebrow">🎯 CURATED COLLECTIONS</span>
-                <h2 class="lirea-ecom-section-title">Shop From Top Categories</h2>
-              </div>
-              <button type="button" class="lirea-ecom-view-all" onclick="window.location.href='/categories.html';">
-                <span>View All Categories</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-              </button>
-            </div>
-            <div class="lirea-ecom-categories-row">
-
-              <div class="lirea-ecom-cat-card" onclick="window.location.href='/categories.html?category=all';">
-                <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #e0f2fe, #bae6fd);">
-                  <span>✨</span>
-                </div>
-                <span class="lirea-ecom-cat-title">All Masterworks</span>
-                <span class="lirea-ecom-cat-count">648 Editions</span>
-              </div>
-
-              <div class="lirea-ecom-cat-card" onclick="window.location.href='/categories.html?category=philosophy';">
-                <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #fef3c7, #fde68a);">
-                  <span>🏛️</span>
-                </div>
-                <span class="lirea-ecom-cat-title">Philosophy</span>
-                <span class="lirea-ecom-cat-count">75 Editions</span>
-              </div>
-
-              <div class="lirea-ecom-cat-card" onclick="window.location.href='/categories.html?category=classics';">
-                <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #fed7aa, #fdba74);">
-                  <span>📜</span>
-                </div>
-                <span class="lirea-ecom-cat-title">Classics & Epics</span>
-                <span class="lirea-ecom-cat-count">78 Editions</span>
-              </div>
-
-              <div class="lirea-ecom-cat-card" onclick="window.location.href='/categories.html?category=gothic';">
-                <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #ffe4e6, #fecdd3);">
-                  <span>🕯️</span>
-                </div>
-                <span class="lirea-ecom-cat-title">Gothic & Horror</span>
-                <span class="lirea-ecom-cat-count">36 Editions</span>
-              </div>
-
-              <div class="lirea-ecom-cat-card" onclick="window.location.href='/categories.html?category=scifi';">
-                <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #cffafe, #a5f3fc);">
-                  <span>🚀</span>
-                </div>
-                <span class="lirea-ecom-cat-title">Sci-Fi</span>
-                <span class="lirea-ecom-cat-count">42 Editions</span>
-              </div>
-
-              <div class="lirea-ecom-cat-card" onclick="window.location.href='/categories.html?category=strategy';">
-                <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #dcfce7, #bbf7d0);">
-                  <span>⚔️</span>
-                </div>
-                <span class="lirea-ecom-cat-title">Strategy & War</span>
-                <span class="lirea-ecom-cat-count">38 Editions</span>
-              </div>
-
-              <div class="lirea-ecom-cat-card" onclick="window.location.href='/categories.html?category=illustrated';">
-                <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #f3e8ff, #e9d5ff);">
-                  <span>🎨</span>
-                </div>
-                <span class="lirea-ecom-cat-title">Fine Art</span>
-                <span class="lirea-ecom-cat-count">30 Editions</span>
-              </div>
-
-              <div class="lirea-ecom-cat-card" onclick="window.location.href='/categories.html?category=illustrated';">
-                <div class="lirea-ecom-cat-circle" style="background: linear-gradient(135deg, #fef08a, #fde047);">
-                  <span>⚡</span>
-                </div>
-                <span class="lirea-ecom-cat-title">Comics & Graphic</span>
-                <span class="lirea-ecom-cat-count">98 Editions</span>
-              </div>
-
             </div>
           </section>
 
@@ -718,7 +611,6 @@
           <section class="lirea-ecom-section" id="ph-free-books-section">
             <div class="lirea-ecom-section-header">
               <div class="lirea-ecom-header-left">
-                <span class="lirea-ecom-section-eyebrow">🌿 100% FREE EDITIONS &bull; ZERO SUBSCRIPTION</span>
                 <h2 class="lirea-ecom-section-title">Top Free Books</h2>
               </div>
               <button type="button" class="lirea-ecom-view-all" onclick="if(window.switchNavMode) window.switchNavMode('free'); else window.location.href='/browse.html?tier=free';">
@@ -730,183 +622,43 @@
 
               <!-- Free Book 1: The Attention Advantage -->
               <div class="lirea-ecom-card group" data-book-id="book-focus-architecture" onclick="window.location.href='/book.html?id=book-focus-architecture';">
-                <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
                 <div class="lirea-ecom-cover-container">
-                  <img src="covers/book-focus-architecture.jpg?v=prev2" alt="The Attention Advantage" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
+                  <img src="covers/the-attention-advantage.jpg" alt="The Attention Advantage" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
                 </div>
                 <div class="lirea-ecom-card-info">
-                  <span class="lirea-ecom-category-label">Psychology & Focus</span>
                   <h3 class="lirea-ecom-book-title" title="The Attention Advantage">The Attention Advantage</h3>
-                  <p class="lirea-ecom-book-author">Shivam Thapliyal</p>
-                  <div class="lirea-ecom-rating-row">
-                    <span class="lirea-ecom-stars">★★★★★</span>
-                    <span class="lirea-ecom-rating-num">5.0</span>
-                    <span class="lirea-ecom-reviews-num">(2,480)</span>
-                  </div>
-                  <div class="lirea-ecom-price-row">
-                    <div class="lirea-ecom-price-group">
-                      <span class="lirea-ecom-price-current">₹0</span>
-                      <span class="lirea-ecom-price-orig">₹199</span>
-                    </div>
-                    <span class="lirea-ecom-save-pill">Save ₹199 (100%)</span>
-                  </div>
                   <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('book-focus-architecture');">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-                    <span>Read Now</span>
+                    <span>Read free</span>
                   </button>
                 </div>
               </div>
 
               <!-- Free Book 2: The Art of War -->
-              <div class="lirea-ecom-card group" data-book-id="the-art-of-war" onclick="window.location.href='/book.html?id=the-art-of-war';">
-                <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
-                <div class="lirea-ecom-cover-container">
-                  <img src="covers/book-free-9.jpg" alt="The Art of War" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
-                </div>
-                <div class="lirea-ecom-card-info">
-                  <span class="lirea-ecom-category-label">Strategy & Tactics</span>
-                  <h3 class="lirea-ecom-book-title" title="The Art of War">The Art of War</h3>
-                  <p class="lirea-ecom-book-author">Sun Tzu</p>
-                  <div class="lirea-ecom-rating-row">
-                    <span class="lirea-ecom-stars">★★★★★</span>
-                    <span class="lirea-ecom-rating-num">4.9</span>
-                    <span class="lirea-ecom-reviews-num">(1,840)</span>
-                  </div>
-                  <div class="lirea-ecom-price-row">
-                    <div class="lirea-ecom-price-group">
-                      <span class="lirea-ecom-price-current">₹0</span>
-                      <span class="lirea-ecom-price-orig">₹299</span>
-                    </div>
-                    <span class="lirea-ecom-save-pill">Save ₹299 (100%)</span>
-                  </div>
-                  <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('the-art-of-war');">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-                    <span>Read Now</span>
-                  </button>
-                </div>
               </div>
 
               <!-- Free Book 3: Meditations -->
-              <div class="lirea-ecom-card group" data-book-id="meditations" onclick="window.location.href='/book.html?id=meditations';">
-                <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
-                <div class="lirea-ecom-cover-container">
-                  <img src="covers/meditations_hd.jpg" alt="Meditations" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
-                </div>
-                <div class="lirea-ecom-card-info">
-                  <span class="lirea-ecom-category-label">Philosophy & Stoicism</span>
-                  <h3 class="lirea-ecom-book-title" title="Meditations">Meditations</h3>
-                  <p class="lirea-ecom-book-author">Marcus Aurelius</p>
-                  <div class="lirea-ecom-rating-row">
-                    <span class="lirea-ecom-stars">★★★★★</span>
-                    <span class="lirea-ecom-rating-num">5.0</span>
-                    <span class="lirea-ecom-reviews-num">(3,120)</span>
-                  </div>
-                  <div class="lirea-ecom-price-row">
-                    <div class="lirea-ecom-price-group">
-                      <span class="lirea-ecom-price-current">₹0</span>
-                      <span class="lirea-ecom-price-orig">₹199</span>
-                    </div>
-                    <span class="lirea-ecom-save-pill">Save ₹199 (100%)</span>
-                  </div>
-                  <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('meditations');">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-                    <span>Read Now</span>
-                  </button>
-                </div>
               </div>
 
               <!-- Free Book 4: The Time Machine -->
-              <div class="lirea-ecom-card group" data-book-id="the-time-machine" onclick="window.location.href='/book.html?id=the-time-machine';">
-                <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
-                <div class="lirea-ecom-cover-container">
-                  <img src="covers/book-free-12.jpg" alt="The Time Machine" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
-                </div>
-                <div class="lirea-ecom-card-info">
-                  <span class="lirea-ecom-category-label">Sci-Fi & Speculative</span>
-                  <h3 class="lirea-ecom-book-title" title="The Time Machine">The Time Machine</h3>
-                  <p class="lirea-ecom-book-author">H. G. Wells</p>
-                  <div class="lirea-ecom-rating-row">
-                    <span class="lirea-ecom-stars">★★★★★</span>
-                    <span class="lirea-ecom-rating-num">4.8</span>
-                    <span class="lirea-ecom-reviews-num">(1,250)</span>
-                  </div>
-                  <div class="lirea-ecom-price-row">
-                    <div class="lirea-ecom-price-group">
-                      <span class="lirea-ecom-price-current">₹0</span>
-                      <span class="lirea-ecom-price-orig">₹199</span>
-                    </div>
-                    <span class="lirea-ecom-save-pill">Save ₹199 (100%)</span>
-                  </div>
-                  <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('the-time-machine');">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-                    <span>Read Now</span>
-                  </button>
-                </div>
               </div>
 
               <!-- Free Book 5: Dr. Jekyll and Mr. Hyde -->
               <div class="lirea-ecom-card group" data-book-id="dr-jekyll-and-mr-hyde" onclick="window.location.href='/book.html?id=dr-jekyll-and-mr-hyde';">
-                <div class="lirea-ecom-card-badge lirea-ecom-badge-free">100% FREE</div>
                 <div class="lirea-ecom-cover-container">
-                  <img src="covers/book-free-10.jpg" alt="Dr. Jekyll and Mr. Hyde" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
+                  <img src="covers/bestseller-64.jpg" alt="Dr. Jekyll and Mr. Hyde" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='covers/cover-fallback.svg'">
                 </div>
                 <div class="lirea-ecom-card-info">
-                  <span class="lirea-ecom-category-label">Classic Mystery</span>
                   <h3 class="lirea-ecom-book-title" title="Dr. Jekyll and Mr. Hyde">Dr. Jekyll and Mr. Hyde</h3>
-                  <p class="lirea-ecom-book-author">Robert Louis Stevenson</p>
-                  <div class="lirea-ecom-rating-row">
-                    <span class="lirea-ecom-stars">★★★★★</span>
-                    <span class="lirea-ecom-rating-num">4.8</span>
-                    <span class="lirea-ecom-reviews-num">(1,420)</span>
-                  </div>
-                  <div class="lirea-ecom-price-row">
-                    <div class="lirea-ecom-price-group">
-                      <span class="lirea-ecom-price-current">₹0</span>
-                      <span class="lirea-ecom-price-orig">₹299</span>
-                    </div>
-                    <span class="lirea-ecom-save-pill">Save ₹299 (100%)</span>
-                  </div>
                   <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function')openBookInReader('dr-jekyll-and-mr-hyde');">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-                    <span>Read Now</span>
+                    <span>Read free</span>
                   </button>
                 </div>
               </div>
 
             </div>
           </section>
-
-          <!-- 6. VALUE PROPOSITION & TRUST BADGES (MegaMart Trust Row) -->
-          <div class="lirea-ecom-trust-grid">
-            <div class="lirea-ecom-trust-card">
-              <div class="lirea-ecom-trust-icon">⚡</div>
-              <div class="lirea-ecom-trust-text">
-                <h4>Instant 3D Reader</h4>
-                <p>Interactive page physics, typography controls &amp; Night Light mode.</p>
-              </div>
-            </div>
-            <div class="lirea-ecom-trust-card">
-              <div class="lirea-ecom-trust-icon">🌿</div>
-              <div class="lirea-ecom-trust-text">
-                <h4>100% Free Sanctuary</h4>
-                <p>Over 350+ unabridged classics with zero fees, subscriptions, or ads.</p>
-              </div>
-            </div>
-            <div class="lirea-ecom-trust-card">
-              <div class="lirea-ecom-trust-icon">🔄</div>
-              <div class="lirea-ecom-trust-text">
-                <h4>Whispersync Cloud</h4>
-                <p>Your reading place and bookmarks sync across Laptop, Tablet &amp; Phone.</p>
-              </div>
-            </div>
-            <div class="lirea-ecom-trust-card">
-              <div class="lirea-ecom-trust-icon">📴</div>
-              <div class="lirea-ecom-trust-text">
-                <h4>Offline PWA App</h4>
-                <p>Install on desktop or mobile and read without an internet connection.</p>
-              </div>
-            </div>
-          </div>
 
         </div>
         <!-- (No footer rendered - clean ending) -->
@@ -1293,6 +1045,56 @@
 
       
 
+    
+    
+      <footer class="ssf" data-ssf-root style="--ssf-wmh:min(50svh,430px)">
+        <div class="ssf-top">
+          <a class="ssf-nav" href="/" aria-label="Liréa home">
+            <svg viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><path d="" fill="currentColor"/></svg>
+            <span>home</span>
+          </a>
+          <a class="ssf-logo" href="/" aria-label="Liréa, home">
+            <svg data-ssf-logo aria-hidden="true" focusable="false"></svg>
+          </a>
+          <a class="ssf-chat" href="/contact.html" aria-label="Contact us">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6A9.4 9.4 0 0 0 3.9 16.8L2.7 21.3L7.3 20.1A9.4 9.4 0 1 0 12 2.6Z" fill="currentColor"/><path d="M8.6 7.6C9.2 7.2 9.7 7.4 10 8L10.6 9.5C10.8 12.2 11.8 13.2 13.2 13.9C13.6 13.5 14 13.2 14.5 13.4L16 14C16.6 14.3 16.8 14.8 16.4 15.4C15.7 16.4 14.6 16.8 13.4 16.3C10.6 15.2 8.8 13.4 7.7 10.6C7.2 9.4 7.6 8.3 8.6 7.6Z" fill="var(--ssf-paper)"/></svg>
+          </a>
+        </div>
+        <div class="ssf-panel">
+          <div class="ssf-cols" style="--ssf-n:3">
+            <div class="ssf-col" style="--c:0">
+              <h3 class="ssf-tag">Start here</h3>
+              <ul class="ssf-big">
+                <li class="ssf-line" style="--i:0"><a href="#ph-free-books-section">free classics</a></li>
+                <li class="ssf-line" style="--i:1"><a href="/?bestsellers">bestsellers</a></li>
+              </ul>
+            </div>
+            <div class="ssf-col" style="--c:1">
+              <h3 class="ssf-tag">Library</h3>
+              <address class="ssf-big" style="font-style:normal">
+                <span class="ssf-line" style="--i:0"><span>645 books</span></span>
+                <span class="ssf-line" style="--i:1"><span>569 free books</span></span>
+              </address>
+              <a class="ssf-map" href="/categories.html">Browse categories<svg viewBox="0 0 88 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 5C7 1 11 1 15 4S24 8 29 4S38 0 43 4S52 8 57 4S66 1 71 4S80 7 87 3" data-draw=""/></svg></a>
+            </div>
+            <div class="ssf-col" style="--c:2">
+              <h3 class="ssf-tag">Contact</h3>
+              <ul class="ssf-big">
+                <li class="ssf-line" style="--i:0"><a href="/contact.html">Contact us</a></li>
+                <li class="ssf-line" style="--i:1"><a href="/contact.html">send us a message<span class="ssf-ast">*</span></a></li>
+              </ul>
+              <p class="ssf-note">*we reply by email and in the app. no phone calls, texts are lovely.</p>
+            </div>
+          </div>
+          <div class="ssf-stage">
+            <div class="ssf-stage-in" data-ssf-stage>
+              <button type="button" class="ssf-wm-btn" data-ssf-replay aria-label="Write liréa again">
+                <svg class="ssf-wm" data-ssf-wm aria-hidden="true" focusable="false"></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </footer>
     </main>
   </div>
 

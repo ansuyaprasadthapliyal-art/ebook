@@ -46,12 +46,12 @@ export function initHomeCategories() {
 
       let cover = b.coverUrl || b.cover || '/covers/book-paid-2.jpg';
       if (b.id === 'book-focus-architecture') cover = '/covers/book-focus-architecture.jpg?v=prev2';
-      if (b.id === 'bestseller-76' || /meditations/i.test(title)) cover = '/covers/meditations_master_edition.jpg';
-      if (b.id === 'bestseller-102' || /madame bovary/i.test(title)) cover = '/covers/bestseller-102.svg';
+      if (b.id === 'bestseller-76' || /meditations/i.test(title)) cover = '/covers/meditations-penguin.jpg';
+      if (b.id === 'bestseller-102' || /madame bovary/i.test(title)) cover = '/covers/madame-bovary.jpg';
       if (b.id === 'bestseller-78' || /art of war/i.test(title)) cover = '/covers/bestseller-78.svg';
       if (b.id === 'bestseller-67' || /time machine/i.test(title)) cover = '/covers/bestseller-67.jpg?v=fineart1';
       if (b.id === 'bestseller-22' || /dorian gray/i.test(title)) cover = '/covers/bestseller-22.jpg?v=fineart1';
-      if (b.id === 'bestseller-16' || /crime and punishment/i.test(title)) cover = '/covers/bestseller-16.jpg?v=fineart1';
+      if (b.id === 'bestseller-16' || /crime and punishment/i.test(title)) cover = '/covers/crime-and-punishment.jpg';
       if (b.id === 'bestseller-17' || /brothers karamazov/i.test(title)) cover = '/covers/bestseller-17.jpg?v=fineart1';
       if (b.id === 'bestseller-117' || b.id === 'bestseller-15' || /metamorphosis/i.test(title)) cover = '/covers/kafka-metamorphosis.jpg';
       if (b.id === 'bestseller-26' || /science of getting rich/i.test(title)) cover = '/covers/bestseller-26.svg';
@@ -151,32 +151,15 @@ export function initHomeCategories() {
 
     return `
       <div class="lirea-ecom-card group" data-book-id="${targetSlug}" data-preview-enc="${previewData}" onclick="if (window.__lireaNavigateFromEnc) window.__lireaNavigateFromEnc(this); else window.location.href='/book.html?id=' + encodeURIComponent('${targetSlug}');">
-        <div class="lirea-ecom-card-badge ${isFree ? 'lirea-ecom-badge-free' : 'lirea-ecom-badge-discount'}" style="${badgeStyle}">
-          ${b.badge}
-        </div>
         <div class="lirea-ecom-cover-container">
           <img src="${b.cover}" alt="${b.title}" class="lirea-ecom-cover-img" loading="lazy" decoding="async" onerror="this.src='/covers/cover-fallback.svg'" />
         </div>
         <div class="lirea-ecom-card-info">
-          <span class="lirea-ecom-category-label">${b.category}</span>
           <h3 class="lirea-ecom-book-title" title="${b.title}">${b.title}</h3>
-          <p class="lirea-ecom-book-author">${b.author}</p>
-          <div class="lirea-ecom-rating-row">
-            <span class="lirea-ecom-stars">★★★★★</span>
-            <span class="lirea-ecom-rating-num">${b.rating}</span>
-            <span class="lirea-ecom-reviews-num">(${b.reviews})</span>
-          </div>
-          <div class="lirea-ecom-price-row">
-            <div class="lirea-ecom-price-group">
-              <span class="lirea-ecom-price-current" style="${priceCurrentStyle}">${b.priceCurrent}</span>
-              ${b.priceOrig ? `<span class="lirea-ecom-price-orig">${b.priceOrig}</span>` : ''}
-            </div>
-            ${b.savePill ? `<span class="lirea-ecom-save-pill" style="${savePillStyle}">${b.savePill}</span>` : ''}
-          </div>
           ${isFree ? `
             <button type="button" class="lirea-ecom-btn-read" onclick="event.stopPropagation(); if(typeof openBookInReader==='function'){try{var _fl=JSON.parse(localStorage.getItem('lirea_purchased_books_v1')||'[]');if(Array.isArray(_fl)&&!_fl.includes('${targetSlug}')){_fl.push('${targetSlug}');localStorage.setItem('lirea_purchased_books_v1',JSON.stringify(_fl));}}catch(_){}if(window.__lireaSupabase&&typeof window.__lireaSupabase.rpc==='function'){window.__lireaSupabase.rpc('unlock_free_book',{p_book_id:'${targetSlug}'}).catch(function(){});}openBookInReader('${targetSlug}',1);}else{window.location.href='/?book=' + encodeURIComponent('${targetSlug}');}">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-              <span>Read Free</span>
+              <span>Read free</span>
             </button>
           ` : `
             <div class="lirea-ecom-btn-row">
@@ -215,7 +198,7 @@ export function initHomeCategories() {
       const grid = document.getElementById(s.gridId);
       if (!grid) return;
 
-      const booksInCat = getBooksByCategory(s.cat, allBooks);
+      const booksInCat = (s.cat === 'free' ? getBooksByCategory(s.cat, allBooks).filter(b => !['bestseller-78','bestseller-76','bestseller-67','bestseller-299','book-free-10'].includes(b.id) && !/benjamin franklin/i.test(b.title || '')) : getBooksByCategory(s.cat, allBooks));
       const isExpanded = expandedState[s.cat] === true;
       const count = isExpanded ? s.expandedCount : s.initialCount;
       const displayBooks = booksInCat.slice(0, count);
