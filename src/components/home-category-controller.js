@@ -198,7 +198,7 @@ export function initHomeCategories() {
       const grid = document.getElementById(s.gridId);
       if (!grid) return;
 
-      const booksInCat = (s.cat === 'free' ? getBooksByCategory(s.cat, allBooks).filter(b => !['bestseller-78','bestseller-76','bestseller-67','bestseller-299','book-free-10'].includes(b.id) && !/benjamin franklin/i.test(b.title || '')) : getBooksByCategory(s.cat, allBooks));
+      const booksInCat = (s.cat === 'free' ? getBooksByCategory(s.cat, allBooks).filter(b => !['bestseller-78','bestseller-76','bestseller-67','bestseller-299','book-free-10','bestseller-64'].includes(b.id) && !/benjamin franklin/i.test(b.title || '') && !/jekyll/i.test(b.title || '')) : getBooksByCategory(s.cat, allBooks));
       const isExpanded = expandedState[s.cat] === true;
       const count = isExpanded ? s.expandedCount : s.initialCount;
       const displayBooks = booksInCat.slice(0, count);
