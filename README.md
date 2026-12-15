@@ -1,183 +1,107 @@
-# THE FOCUS ARCHITECTURE · PROJECT OVERVIEW & COPILOT CONTEXT GUIDE
+# Liréa Books
 
-Welcome! This repository contains a complete, production-grade interactive book inspired by the cognitive neuroscience research of **Dr. Sahar Yousef** (UC Berkeley Haas Cognitive Neuroscientist). It also includes a web-based interactive reading engine and an automated PDF book publishing pipeline.
+Liréa Books is a static bookstore and reading site. Pages are plain HTML built with Vite. Books are JSON files in `books/`. Covers live in `covers/`. Payment goes through Razorpay. User data and login use Supabase.
 
----
+The repo also holds one full manuscript, `books/book-focus-architecture.json`. Its title field reads "The Attention Advantage" and its author field reads "Shivam Thapliyal". The file has 16 chapter entries and 1,078 blocks. Each block is one string of text in `chapters[].paragraphs[]`.
 
-## 1. Project Mission & Identity
-- **Book Title**: *The Focus Architecture: A Neuroscientist's Operating System for Deep Work in the Age of Constant Interruption*
-- **Subject / Inspiration**: Dr. Sahar Yousef's neuroscience research (featured on *Figuring Out with Raj Shamani* and her Berkeley lectures).
-- **Core Theme**: High-performance cognitive focus, biological prime times, attention residue elimination, digital boundary design, and dopamine resets.
-- **Tone**: Socratic, interactive, direct reader-narrator dialogue, research-backed, motivational.
-- **Volume**: 8 comprehensive chapters, calibrated to ~350–385 pages in royal octavo print / reader layout (57,121 words, 1,001 structured paragraphs).
-
----
-
-## 2. Repository File Architecture
+## Run it
 
 ```
-C:\Users\story\Downloads\EBOOK\
-│
-├── .github/
-│   └── copilot-instructions.md            # Custom system prompt for GitHub Copilot
-├── books/
-│   ├── book-focus-architecture.json       # MASTER SOURCE: 8 full chapters, 57k words, 1,001 paras
-│   ├── book1.json ... book12.json         # Reference classic books in the bookstore catalog
-│   └── ...
-├── scratch/
-│   ├── build_book_pdf.ps1                 # Automated PowerShell script for Headless Chrome PDF generation
-│   └── the_focus_architecture_printable.html # Generated print-ready HTML with fonts, headers & CSS
-│
-├── The_Focus_Architecture_Dr_Sahar_Yousef.pdf # Current compiled 350-page PDF edition (2.16 MB)
-│
-├── index.html                             # Web Book Reader & Catalog storefront
-├── app.js                                 # Web app logic, reader state, catalog manager, font controls
-├── styles.css                             # Typography, reader themes (Sepia, Dark, Paper, Cyberpunk), layout
-├── README.md                              # This master overview file
+npm ci
+npm run dev      serves the Vite app on port 3000
+npm run build    copies books/ and covers/ into public/, then builds into dist/
+npm run preview  serves the built site
+node server.js   runs the local Node server
 ```
 
----
+There is no `test` script in `package.json`. Run the four suites in `test/` one file at a time with `node test/<name>.cjs`. Two suites pass on `main` today, `admin_auth_test.cjs` and `admin_catalog_test.cjs`. The other two fail on `main`, and a separate PR fixes them.
 
-## 3. The 8 Chapters Summary
+## How a page loads
 
-1. **Chapter I: The Attention Economy & The Divided Mind**
-   - *Key concepts*: The attention extraction business model, Central Executive Network (CEN) vs Default Mode Network (DMN), the metabolic cost of attentional toggling.
-2. **Chapter II: The Anatomy of a Cognitive Leak**
-   - *Key concepts*: Phone Brain Drain effect (Ward et al., UT Austin), physical proximity of smartphones, subconscious cognitive siphon.
-3. **Chapter III: The Myth of Multitasking & The Residue Trap**
-   - *Key concepts*: Dr. Sophie Leroy's attention residue, task-switching penalties, the 23-minute re-immersion tax (Gloria Mark).
-4. **Chapter IV: Chronobiology & Your Biological Prime Time (BPT)**
-   - *Key concepts*: Circadian rhythms, chronotypes, isolating your peak 2-3 hour daily cognitive window, protecting BPT with non-negotiable boundaries.
-5. **Chapter V: The Architecture of Focus — Designing the Sacred Space**
-   - *Key concepts*: Environmental cueing, behavioral conditioning, creating physical/digital "Focus Sanctuaries", the "Cognitive Gear" principle.
-6. **Chapter VI: The Science of Habit & If-Then Cognitive Programming**
-   - *Key concepts*: Peter Gollwitzer's Implementation Intentions (`IF [trigger], THEN [action]`), pre-deciding responses to distractions.
-7. **Chapter VII: Rest as a Weapon — The Science of Cognitive Recovery**
-   - *Key concepts*: The 3M Break Framework (Micro, Meso, Macro breaks), restorative non-screen resting, brain default network defragmentation.
-8. **Chapter VIII: The Long Horizon — Sustaining Deep Work in a Distracted World**
-   - *Key concepts*: The Dopamine Reset protocol, long-term cognitive endurance, digital boundaries, The Charter of Cognitive Sovereignty.
+`index.html` fetches `/app-shell.html` and mounts the shop markup from it. `src/boot.js` then decides what loads next. Signed-out visitors get the intro video and the auth gate first. Signed-in visitors get `src/main.js`, which loads `app.js`, the reader, search, billing, and the home controllers. Book text and covers come from the `public/` mirror, not from `books/` at runtime.
 
----
-
-## 4. Chapter Content Structure (JSON Format)
-
-In `books/book-focus-architecture.json`, each chapter consists of structured paragraphs containing distinct didactic blocks:
-- **`[THE NARRATOR'S MIRROR]`**: Direct, piercing Socratic questions challenging the reader's daily habits.
-- **`[THE COGNITIVE LABORATORY]`**: Deep neurological breakdowns (fMRI studies, neurochemistry, neurobiology).
-- **`[THE SOCRATIC COACHING SALON]`**: Dialogue tackling reader resistance, corporate hurdles, and real-world friction.
-- **`[MASTERCLASS WORKBOOK SUITE]`**: Practical diagnostic rubrics, self-audit scoring tables, and field protocols.
-- **`[ILLUSTRATION ARCHITECTURE: Visual Anchor #...]`**: Placeholder directives detailing ideal visual diagrams for future generation.
-
----
-
-## 5. How GitHub Copilot Should Work with This Repository
-
-When prompting or using GitHub Copilot (in VS Code or Desktop App):
-1. **Writing & Expanding Text**:
-   - Maintain the formal, warm, yet intellectually rigorous tone of Dr. Sahar Yousef.
-   - Ground all advice in peer-reviewed neuroscience and cognitive psychology (CEN, DMN, prefrontal cortex, dopamine, circadian biology).
-   - Keep the Socratic back-and-forth between narrator and reader alive.
-2. **Modifying the Web Reader (`app.js`, `styles.css`)**:
-   - The reader dynamically loads books from the `books/` directory via `fetch()`.
-   - `book-focus-architecture` is registered with the `★ PREMIER EDITION` tag.
-3. **Compiling the Book PDF**:
-   - To re-generate the PDF after making changes to the book JSON:
-     ```powershell
-     powershell -ExecutionPolicy Bypass -File "scratch\build_book_pdf.ps1"
-     ```
-   - This script generates `the_focus_architecture_printable.html` and calls Google Chrome Headless to compile `The_Focus_Architecture_Dr_Sahar_Yousef.pdf`.
-
----
-
-## 6. Issues Found, Not Fixed (Phase 0 Audit)
-
-The following architectural and runtime issues were identified during the Phase 0 modular restructuring and are documented for resolution in upcoming phases (Phase 1+):
-
-1. **Client-Side Paid Content Storage & Verification**:
-   - *Issue*: Paid book unlock state is stored client-side in `localStorage` (`lirea_purchased_books_v1`) and client IndexedDB (`lirea_personal_vault_v1`). Any user can simulate purchase without backend validation.
-   - *Resolution Plan (Phase 1)*: Hook book access directly into Supabase RLS policies and verified rows in `public.payments`.
-
-2. **Mock Server Endpoints on Static GitHub Pages (`/api/accounts`)**:
-   - *Issue*: `syncAccountsToServer()` and `fetchAccountsFromServer()` attempted `fetch('/api/accounts')`, which returns 404 on static GitHub Pages hosting.
-   - *Resolution Plan (Phase 1)*: Replace mock endpoints with Supabase `profiles` and `accounts_db` sync.
-
-3. **Google Identity (GIS) Client ID & Local IP Mismatches**:
-   - *Issue*: `GOOGLE_OAUTH_CLIENT_ID` was hardcoded; Google GIS blocks raw local IPs (`127.0.0.1` / network IPs) with Error 400 origin mismatch.
-   - *Resolution Plan (Phase 1)*: Transition authentication fully to Supabase Auth Google provider.
-
-4. **Public Unauthenticated Translation Endpoint (`gtx`)**:
-   - *Issue*: In-reader multilingual translation relies on the unauthenticated public endpoint `translate.googleapis.com/translate_a/single?client=gtx`, which has no uptime guarantee and is susceptible to IP rate-limiting.
-   - *Resolution Plan (Phase 1)*: Consider caching translation dictionaries in Supabase or using an authorized Edge Function translation proxy.
-
-5. **Hardcoded Fallback Chapters for Catalog Entries**:
-   - *Issue*: Category books fall back to truncated 1-chapter samples if remote bundles are offline.
-   - *Resolution Plan (Phase 1)*: Stream full chapter texts from Supabase storage / database tables.
-
-6. **Paid Book JSON Files Publicly Downloadable (`public/books/`)**:
-   - *Issue*: Paid book JSON payloads (e.g. `book-paid-1.json` through `book-paid-55.json`) reside in `public/books/` and are copied directly into `dist/books/`, making the full text of paid collector books publicly downloadable over HTTP (`https://lireabooks.me/books/book-paid-*.json`) by anyone without authentication or purchase validation.
-   - *Resolution Plan (Phase 1)*: Relocate paid book contents out of the public static folder into authenticated Supabase Storage buckets or protected database tables with strict RLS policies, only accessible via signed URLs or an Edge Function after verifying payment records in `public.payments`.
-
-7. **Quote-Based Highlight Matching Across Dynamic Page Boundaries**:
-   - *Issue*: Highlights and notes are matched against page HTML by literal substring replacement of quote text (`quote: cleanQ`). When dynamic responsive reflow or font size scaling places a sentence or paragraph break across two distinct rendered pages, a highlight that spans that page boundary may not match on either individual page sheet, and identical/duplicate text phrases within the same page will mark multiple times.
-   - *Resolution Plan (Phase 2)*: Implement Range / Node offset anchoring tied to persistent DOM element identifiers or paragraph index + character offset ranges rather than pure raw substring searching.
-
-8. **No Visible File Upload Button on Mobile Viewports (390x844)**:
-   - *Issue*: On the live production site (`https://lireabooks.me`), there is no visible file input, upload button, or import menu in either the topbar or sidebar drawer. The only import path is desktop window drag-and-drop (`window.addEventListener('drop')`). Consequently, users on mobile devices (e.g. 390x844 viewport) where desktop drag-and-drop does not exist have no way to upload personal PDF or EPUB files into the vault.
-   - *Resolution Plan (Phase 2)*: Surface an explicit, accessible "Import Book" button inside the personal vault section and mobile drawer that programmatically triggers `#file-import-input` across all screen sizes.
-
----
-
-## 7. Reading Telemetry & Analytics Event Schema (Phase 1)
-
-In Phase 1, telemetry is managed by `ReaderTrackingEmitter` (`src/tracking/index.js`), mounted globally on `window.__lireaTracking`. All telemetry acts as a pure in-memory event bus with zero network requests or third-party tracking calls.
-
-### Emitted Events and Payloads
-
-#### 1. `reader:page_view`
-Emitted when a book is initially opened (`openBook`) or when an explicit chapter/page jump occurs (`goToPage`).
-
-```typescript
-{
-  event: "reader:page_view",
-  bookId: string,                  // Active book ID (e.g. "book-free-1", "book-free-5")
-  chapterIndex: number,            // 0-indexed active chapter number
-  offset: {
-    paragraphIndex: number,        // 0-indexed paragraph anchor in current chapter
-    charOffset: number             // Character offset within paragraph (0 if paragraph start)
-  },
-  wordsVisible: number,            // Word count of visible spread content via [\p{L}\p{N}]+
-  timestamp: number,               // Unix epoch milliseconds (Date.now())
-  metadata: Record<string, any>    // Extension metadata map (default: {})
-}
+```mermaid
+flowchart TD
+    V([Visitor browser]) -->|loads| P[HTML pages and public/app-shell.html]
+    P -->|module script| B[src/boot.js]
+    B -->|signed out| G[Intro video and auth gate]
+    B -->|signed in| M[src/main.js and app.js]
+    M -->|fetch JSON| BK[(public/books mirror)]
+    M -->|fetch images| CV[(public/covers mirror)]
+    M -->|login and data| SB[(Supabase)]
+    M -->|checkout| RZ{{Razorpay api/}}
+    G -.->|catalog script never loads| BK
 ```
 
-#### 2. `reader:page_turn`
-Emitted on each next or previous page turn navigation (`turnNext`, `turnPrev`).
+One line summary: the browser loads the page shell, `boot.js` splits signed-out from signed-in visitors, and signed-in code fetches book files, covers, Supabase data, and Razorpay checkout.
 
-```typescript
-{
-  event: "reader:page_turn",
-  bookId: string,                  // Active book ID
-  chapterIndex: number,            // 0-indexed chapter number of new current anchor
-  offset: {
-    paragraphIndex: number,        // 0-indexed paragraph anchor of first visible paragraph
-    charOffset: number             // Character offset within paragraph (default: 0)
-  },
-  wordsVisible: number,            // Word count of visible spread content on new sheet
-  timestamp: number,               // Unix epoch milliseconds (Date.now())
-  metadata: Record<string, any>    // Extension metadata map (default: {})
-}
+The dashed arrow is the current failure path. Signed-out visitors do not load the catalog script, so the book list stays hidden behind the gate even though the book files are deployed.
+
+## Folder map
+
+Counts come from `git ls-files` on `main`, 11,830 tracked files in total. One folder holds one kind of thing. When two folders hold the same thing, the copy is listed here so the duplication is visible.
+
+| Folder | Holds | Note |
+|---|---|---|
+| `books/` | 645 book JSON files | Source of truth for book text |
+| `covers/` | 1,619 cover images | Source of truth for covers |
+| `public/` | 2,605 files | Static mirror, plus hand-written `app-shell.html`, manifest, and service worker. `scripts/sync_assets.cjs` copies `books/` and `covers/` here at build time |
+| `dist/` | 2,627 files | Vite build output, currently tracked in git |
+| `src/` | 81 files | `boot.js` entry point, then `reader/`, `auth/`, `billing/`, `search/`, `tracking/`, `carousel/`, and other feature folders |
+| `scripts/` | 134 files | Build, sync, audit, and deploy helpers, many written for one-off runs |
+| `api/` | 4 files | Razorpay order and payment verification endpoints |
+| `server.js` | 1 file | Local Node server |
+| `supabase/` | Migrations and config | Database schema and server functions |
+| `test/` | 4 files | The suites described under Run it |
+| `tests/` | Older suites and recorded results | Not wired into any script |
+| `videos/`, `assets/`, `fonts/` | Intro media, images, fonts | Loaded by the pages |
+| root HTML files | `index.html`, `book.html`, `categories.html`, `profile.html`, `about.html`, `contact.html`, `verify-otp.html`, `admin.html`, `privacy.html`, `terms.html` | The Vite page inputs listed in `vite.config.js` |
+| `app.js`, `style.css` | Legacy monoliths | Still loaded by the pages. Split only the part being changed |
+
+## Target structure
+
+The current tree works, but book files live in two places, build output is tracked, and `scripts/` holds one-off helpers next to build-critical ones. The target below keeps the same stack and changes only where files live. This follows the folder rules in the ICM harness the owner keeps locally: one home per fact, links instead of copies, factory files apart from run output, and a check at the end of every step.
+
+```
+AGENTS.md                 short catalog, routes each kind of task to its folder
+README.md                 this file, setup and map
+src/                      app code, one folder per job (reader, auth, billing, search, tracking)
+books/                    book JSON shelf, the only copy
+covers/                   cover shelf, the only copy
+public/                   hand-written static files only (app-shell, manifest, service worker)
+api/                      Razorpay endpoints
+supabase/                 migrations and config
+scripts/                  build factory only (sync checks, link check, size check)
+test/                     suites, run from one npm script
+dist/                     build output, not tracked
+_archive/                 dead scripts and old results, moved here after a link check
 ```
 
-### Telemetry Normalization Rules
-Every emitted event is normalized by `ReaderTrackingEmitter.prototype.emit(event, payload)`:
-- `event`: Required event name string (`reader:page_view`, `reader:page_turn`).
-- `bookId`: Fallback to `'unknown'` if undefined.
-- `chapterIndex`: Strictly cast to a number, fallback `0`.
-- `offset`: Object guaranteed to have numeric `paragraphIndex` and `charOffset`.
-- `wordsVisible`: Calculated using `countWords(text)` with Unicode property character matching `[\p{L}\p{N}]+`.
-- `timestamp`: Defaults to `Date.now()`.
-- `metadata`: Guaranteed to be an object (`payload.metadata || {}`).
-- An in-memory ring buffer of the last 100 events is retained (`this.history`) accessible via `getRecentEvents(limit)`.
+Routing, in short form. Reader work goes to `src/reader/`. Login work goes to `src/auth/`. Payment work goes to `api/` and `src/billing/`. Book text changes go to one file in `books/`. Cover changes go to one file in `covers/`. Build changes go to `vite.config.js` and `scripts/`. Anything with no home yet gets a note in the README first, then a folder when the work repeats.
 
+## Reading telemetry
 
+`src/tracking/index.js` defines `ReaderTrackingEmitter`, mounted on `window.__lireaTracking`. It keeps events in memory only. No network call ships them.
+
+Two events exist today. `reader:page_view` fires when a book opens or jumps to a chapter. `reader:page_turn` fires on next and previous page turns. Both carry `bookId`, `chapterIndex`, an `offset` with `paragraphIndex` and `charOffset`, `wordsVisible`, `timestamp`, and a `metadata` object. Missing fields fall back to `unknown`, `0`, or an empty object inside `emit`. The emitter keeps a capped history and exposes it through `getRecentEvents(limit)`.
+
+## Known problems
+
+Verified in code during the audit for this README. Kept short on purpose, each item names the file that proves it.
+
+1. Paid unlock state sits in `localStorage` under `lirea_purchased_books_v1` in `app.js`. Anyone can set that key by hand.
+2. `app.js` fetches `/api/accounts` in two places. Static GitHub Pages hosting has no such route, so those calls return 404 there.
+3. The Google client ID is a constant in `app.js` (`GOOGLE_OAUTH_CLIENT_ID`). Local IPs fail GIS origin checks, so local sign-in needs a matching origin or the Supabase provider.
+4. In-reader translation calls `translate.googleapis.com` with `client=gtx` in `app.js`. That endpoint has no uptime promise and rate limits by IP.
+5. Paid book JSON sits in `public/books/`. `git ls-files` counts 54 `book-paid` files there, and the build copies them into `dist/books/`. Anyone can download a paid book over HTTP today.
+
+## Cleanup order
+
+Each step is its own PR, with the tests in `test/` run before and after.
+
+1. Books first. Signed-out visitors can browse and open free books. Keep the purchase gate on paid books only.
+2. Stop tracking `dist/`. Build it in CI. `.github/workflows/deploy.yml` already runs `npm run build`.
+3. Serve `books/` and `covers/` once. Remove the build-time copy into `public/` in `scripts/sync_assets.cjs` after checking every reference.
+4. Add one test script for `test/` and run it in CI before deploy.
+5. Split `app.js` and `style.css` only in the module being changed.
+6. Fix the known problems above, starting with paid JSON in `public/books/`.
