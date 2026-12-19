@@ -2135,6 +2135,7 @@
           price: price,
           badge: badge,
           desc: desc,
+          sampleExcerpt: raw.sampleExcerpt,
           chapters: raw.chapters || []
         });
       }
@@ -2314,7 +2315,7 @@
           discountTag.style.display = 'inline-block';
         }
         if (guaranteeNote) {
-          guaranteeNote.textContent = 'Complete unabridged edition • 100% Free to read in browser';
+          guaranteeNote.textContent = 'Complete unabridged edition. Sign in to read for free.';
         }
         if (badgeChip) {
           badgeChip.textContent = 'Free Masterwork';
@@ -2540,35 +2541,42 @@
           }
         }
 
-        // Dynamically load real chapter content for this book
         var sampleBody = document.querySelector('.pdp-sample-body');
         if (sampleBody) {
-          sampleBody.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-muted);font-family:sans-serif;">Loading chapter preview...</div>';
-          fetch('/books/' + encodeURIComponent(book.id) + '.json')
-            .then(function(res) {
-              if (!res.ok) throw new Error('Not found');
-              return res.json();
-            })
-            .then(function(data) {
-              var chap = (data.chapters && data.chapters[0]) || null;
-              if (chap) {
-                var html = '<h2 style="font-family:Literata,Georgia,serif;font-size:1.4rem;margin-bottom:16px;">' + (chap.title || 'Chapter 1') + '</h2>';
-                if (Array.isArray(chap.content)) {
-                  html += chap.content.slice(0, 10).map(function(p) { return '<p>' + p + '</p>'; }).join('');
-                } else if (typeof chap.content === 'string') {
-                  html += '<p>' + chap.content.slice(0, 2200) + '...</p>';
-                }
-                sampleBody.innerHTML = html;
-              } else {
-                throw new Error('No chapters');
-              }
-            })
-            .catch(function() {
-              sampleBody.innerHTML = '<h2 style="font-family:Literata,Georgia,serif;font-size:1.4rem;margin-bottom:8px;">Chapter 1 — ' + book.title + '</h2>' +
-                '<p style="font-style:italic;color:var(--text-muted);margin-bottom:16px;">By ' + book.author + ' &bull; Official Digital Edition</p>' +
-                '<p>' + book.description + '</p>' +
-                '<p style="margin-top:16px;color:var(--text-muted);">This complete unabridged edition includes custom typography, 3D interactive page turns, and Whispersync device sync. Tap "Buy Ebook" or "Start Reading" to begin.</p>';
+          function showExcerpt(chapter) {
+            var entries = chapter && [chapter.paragraphs, chapter.content].map(function(value) {
+              if (typeof value === 'string') return [value.slice(0, 2200) + (value.length > 2200 ? '…' : '')];
+              return Array.isArray(value) ? value : [];
+            }).find(function(values) {
+              return values.some(function(value) { return typeof value === 'string' && value.trim(); });
             });
+            sampleBody.textContent = 'No readable sample is available for this title.';
+            if (!entries) return;
+
+            var heading = document.createElement('h2');
+            heading.textContent = chapter.title || 'Chapter 1';
+            sampleBody.replaceChildren(heading);
+            entries.filter(function(value) {
+              return typeof value === 'string' && value.trim();
+            }).slice(0, 10).forEach(function(value) {
+              var paragraph = document.createElement('p');
+              paragraph.textContent = value;
+              sampleBody.appendChild(paragraph);
+            });
+          }
+
+          if (book.tier !== 'free' || book.sampleExcerpt) {
+            showExcerpt(book.sampleExcerpt);
+          } else {
+            sampleBody.textContent = 'Loading chapter preview...';
+            fetch('/books/' + encodeURIComponent(book.id) + '.json')
+              .then(function(res) {
+                if (!res.ok) throw new Error('Not found');
+                return res.json();
+              })
+              .then(function(data) { showExcerpt(data.chapters && data.chapters[0]); })
+              .catch(function() { showExcerpt(null); });
+          }
         }
 
         sampleModal.classList.add('active');
