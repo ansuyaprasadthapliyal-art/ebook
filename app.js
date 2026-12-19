@@ -5446,7 +5446,7 @@ const LIREA_BOOK_FULLTEXT_MAP = {
 };
 window.LIREA_BOOK_FULLTEXT_MAP = LIREA_BOOK_FULLTEXT_MAP;
 
-async function ensureFullBookLoaded(book, desiredPage = null) {
+async function ensureFullBookLoaded(book, desiredPage = null, resumePage = null) {
   window.ensureFullBookLoaded = ensureFullBookLoaded;
   console.log('[ensureFullBookLoaded] START for book:', book ? book.id : 'null');
   if (!book) return;
@@ -5507,6 +5507,8 @@ async function ensureFullBookLoaded(book, desiredPage = null) {
         const savedProg = readingProgress[book.id];
         if (desiredPage !== null && desiredPage <= book.pages.length) {
           currentPageNumber = desiredPage;
+        } else if (desiredPage === null && resumePage !== null) {
+          currentPageNumber = resumePage <= book.pages.length ? resumePage : 1;
         } else if (currentPageNumber <= 1 && savedProg && savedProg.pageNumber && savedProg.pageNumber <= book.pages.length) {
           currentPageNumber = savedProg.pageNumber;
         } else if (currentPageNumber > book.pages.length) {
@@ -6802,6 +6804,8 @@ async function openBookInReader(bookOrId, targetPageNum = null) {
   // 2. Render initial pages (Cover spread) immediately with zero wait
   ensureBookPagesBuilt(book, false);
   const savedProg = readingProgress[book.id];
+  const savedPage = savedProg?.pageNumber;
+  const resumePage = !isSample && Number.isInteger(savedPage) && savedPage > 0 ? savedPage : null;
   if (targetPageNum !== null) {
     currentPageNumber = targetPageNum;
   } else if (savedProg && savedProg.pageNumber) {
@@ -6828,7 +6832,7 @@ async function openBookInReader(bookOrId, targetPageNum = null) {
       loader.removeAttribute('hidden');
     }
     try {
-      await ensureFullBookLoaded(book, targetPageNum);
+      await ensureFullBookLoaded(book, targetPageNum, resumePage);
     } finally {
       if (loader) {
         loader.classList.remove('active', 'riffle-active');
@@ -15468,10 +15472,9 @@ window.__lireaSyncHostUser = (userObj) => {
     purchasedBookIds = Array.from(new Set([...accOwned, ...vaultOwned]));
     saveUserPurchasedBooks();
 
-    // Load isolated reading progress for the switched account
-    readingProgress = (existingAcc && existingAcc.readingProgress && typeof existingAcc.readingProgress === 'object')
-      ? { ...existingAcc.readingProgress }
-      : {};
+    // Restore the same account-scoped map written by the reader.
+    const scopedProgress = loadJSON(`lirea_progress_map_${finalUid}`, null);
+    readingProgress = { ...existingAcc.readingProgress, ...scopedProgress };
     saveJSON(STORAGE_KEYS.progress, readingProgress);
 
     // Load isolated recent books
