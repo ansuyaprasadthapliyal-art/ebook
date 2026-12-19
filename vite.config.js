@@ -103,6 +103,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         book: resolve(__dirname, 'book.html'),
+        browse: resolve(__dirname, 'browse.html'),
         categories: resolve(__dirname, 'categories.html'),
         profile: resolve(__dirname, 'profile.html'),
         about: resolve(__dirname, 'about.html'),
