@@ -2973,74 +2973,28 @@ function handleBookCardClick(bookId) {
 // 5. RENDER WORKSPACE SECTIONS (HOME, RECENT, PAID BOOK, FREE BOOK)
 // ========================================================
 function renderContinueBanner() {
-  const container = document.getElementById('continue-reading-card');
+  const container = document.getElementById('home-resume-book');
   if (!container) return;
+  const button = container.querySelector('button');
+  container.hidden = true;
+  button.onclick = null;
+  button.textContent = '';
 
-  let lastId = null;
-  try { lastId = localStorage.getItem(STORAGE_KEYS.lastBookId); } catch (e) {}
+  const user = window.__lireaGoogleAuth?.currentUser || currentUser;
+  if (!user?.id || !user.email || !isUserAuthenticated()) return;
+  const progress = loadJSON(`lirea_progress_map_${user.id}`, {});
+  const timestamp = id => Number(loadJSON(`lirea_progress_${user.id}_${id}`, null)?.timestamp) || 0;
+  const bookId = Object.keys(progress || {}).reverse().sort((a, b) => timestamp(b) - timestamp(a))[0];
+  const saved = progress?.[bookId];
+  if (!Number.isInteger(saved?.pageNumber) || saved.pageNumber < 2) return;
 
-  const activeBooks = libraryBooks.filter(b => !isBookQuarantined(b));
-  let book = null;
-  if (activeCategoryFilter !== 'all') {
-    book = activeBooks.find(b => b.id === lastId && b.category === activeCategoryFilter) ||
-           activeBooks.find(b => b.category === activeCategoryFilter);
-  }
-  if (!book) {
-    book = activeBooks.find(b => b.id === lastId) || activeBooks[0];
-  }
-  if (!book) return;
+  const book = libraryBooks.find(item => item.id === bookId) ||
+    Object.values(window.__LIREA_MICRO_CATALOG || {}).find(item => item.id === bookId);
+  if (!book || isBookQuarantined(book) || (isBookPaid(book) && !isBookOwned(bookId))) return;
 
-  const totalPages = (book.pages && book.pages.length) ? book.pages.length : (book.pageCount || 120);
-  const prog = readingProgress[book.id] || { chapterIndex: 0, pageNumber: 1, pct: 15 };
-  const savedPage = Math.max(1, Math.min(totalPages, prog.pageNumber || 1));
-  const chapTitle = getChapterTitleForPage(book, savedPage);
-  const coverUrl = book.customCoverUrl || book.coverUrl || book.coverImage || `covers/${book.id}.jpg?v=prev1`;
-  const wordsPerMinute = 220;
-  const pagesLeftInChapter = Math.max(1, Math.min(15, totalPages - savedPage));
-  const minsLeft = Math.max(1, Math.round((pagesLeftInChapter * 250) / wordsPerMinute));
-  const percent = Math.max(5, Math.min(100, prog.pct || Math.round((savedPage / totalPages) * 100)));
-
-  container.className = 'continue-reading-card continue-banner';
-  container.innerHTML = `
-    <div style="display:flex; align-items:center; gap:18px;">
-      <img src="${coverUrl}" alt="${escapeHTML(book.title)}" class="continue-reading-cover" loading="eager" onerror="this.onerror=null; this.src='covers/cover-fallback.svg';" />
-      <div>
-        <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.06em; color:#6B7280; text-transform:uppercase;">
-          CONTINUE READING • PAGE ${savedPage} OF ${totalPages} (${escapeHTML(book.format || 'PDF')})
-        </div>
-        <h3 style="margin:4px 0 2px; font-size:1.15rem; color:#111827; font-weight:700;">${escapeHTML(book.title)}</h3>
-        <div style="font-size:0.85rem; color:#4B5563;">
-          ${escapeHTML(book.author)} — ${escapeHTML(chapTitle)}
-        </div>
-        <div style="display:flex; align-items:center; gap:12px; margin-top:8px;">
-          <div style="width:140px; height:6px; background:#E5E7EB; border-radius:99px; overflow:hidden;">
-            <div style="width:${percent}%; height:100%; background:#D97706; border-radius:99px;"></div>
-          </div>
-          <span style="font-size:0.78rem; font-weight:600; color:#059669;">
-            ${percent}% • ~${minsLeft} mins left in Chapter
-          </span>
-        </div>
-      </div>
-    </div>
-    <button class="btn-continue-cta resume-btn" type="button" data-open-book="${book.id}" style="padding:10px 20px; border-radius:99px; border:1px solid #D1D5DB; background:#FFF; font-weight:700; cursor:pointer; color:#111827; display:inline-flex; align-items:center; gap:6px;">
-      <span>Continue reading</span>
-      <span aria-hidden="true">&rarr;</span>
-    </button>
-  `;
-
-  container.onclick = (e) => {
-    if (!e.target.closest('button')) {
-      handleBookCardClick(book.id);
-    }
-  };
-
-  const btn = container.querySelector('[data-open-book]');
-  if (btn) {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      handleBookCardClick(book.id);
-    });
-  }
+  button.textContent = `Continue reading: ${book.title}`;
+  button.onclick = () => openBookInReader(bookId);
+  container.hidden = false;
 }
 
 function createBookCardHTML(book) {
@@ -5446,7 +5400,7 @@ const LIREA_BOOK_FULLTEXT_MAP = {
 };
 window.LIREA_BOOK_FULLTEXT_MAP = LIREA_BOOK_FULLTEXT_MAP;
 
-async function ensureFullBookLoaded(book, desiredPage = null) {
+async function ensureFullBookLoaded(book, desiredPage = null, resumePage = null) {
   window.ensureFullBookLoaded = ensureFullBookLoaded;
   console.log('[ensureFullBookLoaded] START for book:', book ? book.id : 'null');
   if (!book) return;
@@ -5507,6 +5461,8 @@ async function ensureFullBookLoaded(book, desiredPage = null) {
         const savedProg = readingProgress[book.id];
         if (desiredPage !== null && desiredPage <= book.pages.length) {
           currentPageNumber = desiredPage;
+        } else if (desiredPage === null && resumePage !== null) {
+          currentPageNumber = resumePage <= book.pages.length ? resumePage : 1;
         } else if (currentPageNumber <= 1 && savedProg && savedProg.pageNumber && savedProg.pageNumber <= book.pages.length) {
           currentPageNumber = savedProg.pageNumber;
         } else if (currentPageNumber > book.pages.length) {
@@ -6509,6 +6465,7 @@ const debouncedSaveReadingProgress = debounce((bookId, chapterIndex, pageNumber,
       timestamp: Date.now()
     });
     saveJSON(`lirea_progress_map_${activeAuthUser.id}`, readingProgress);
+    if (!readerModal?.classList.contains('open')) renderContinueBanner();
   }
   if (typeof enqueueOfflineSyncAction === 'function') {
     enqueueOfflineSyncAction('save_progress', { bookId, chapterIndex, pageNumber, pct });
@@ -6802,6 +6759,8 @@ async function openBookInReader(bookOrId, targetPageNum = null) {
   // 2. Render initial pages (Cover spread) immediately with zero wait
   ensureBookPagesBuilt(book, false);
   const savedProg = readingProgress[book.id];
+  const savedPage = savedProg?.pageNumber;
+  const resumePage = !isSample && Number.isInteger(savedPage) && savedPage > 0 ? savedPage : null;
   if (targetPageNum !== null) {
     currentPageNumber = targetPageNum;
   } else if (savedProg && savedProg.pageNumber) {
@@ -6828,7 +6787,7 @@ async function openBookInReader(bookOrId, targetPageNum = null) {
       loader.removeAttribute('hidden');
     }
     try {
-      await ensureFullBookLoaded(book, targetPageNum);
+      await ensureFullBookLoaded(book, targetPageNum, resumePage);
     } finally {
       if (loader) {
         loader.classList.remove('active', 'riffle-active');
@@ -15468,10 +15427,9 @@ window.__lireaSyncHostUser = (userObj) => {
     purchasedBookIds = Array.from(new Set([...accOwned, ...vaultOwned]));
     saveUserPurchasedBooks();
 
-    // Load isolated reading progress for the switched account
-    readingProgress = (existingAcc && existingAcc.readingProgress && typeof existingAcc.readingProgress === 'object')
-      ? { ...existingAcc.readingProgress }
-      : {};
+    // Restore the same account-scoped map written by the reader.
+    const scopedProgress = loadJSON(`lirea_progress_map_${finalUid}`, null);
+    readingProgress = { ...existingAcc.readingProgress, ...scopedProgress };
     saveJSON(STORAGE_KEYS.progress, readingProgress);
 
     // Load isolated recent books
